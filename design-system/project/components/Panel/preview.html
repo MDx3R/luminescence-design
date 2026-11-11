@@ -1,0 +1,81 @@
+<!-- @dsCard group="Навигация" width=400 height=640 -->
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+.panel{width:340px;height:100%;min-height:560px;background:var(--surface);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.head{display:flex;align-items:center;gap:var(--space-2);height:48px;padding:0 var(--space-2) 0 var(--space-4);flex:0 0 auto}
+.head .name{flex:1 1 0;font-size:16px;font-weight:600;line-height:1.4}
+.ib{width:var(--control-sm);height:var(--control-sm);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.who{display:flex;align-items:center;gap:10px;padding:var(--space-1) var(--space-4) 14px}
+.tile{width:36px;height:36px;flex:0 0 36px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:#EEEEFB;color:var(--accent)}
+.id{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:1px}
+.lead{align-self:flex-start;max-width:100%;display:inline-flex;align-items:center;gap:var(--space-1);margin-left:-6px;padding:2px var(--space-1\.5);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--ink);font-size:14px;font-weight:600}
+.lead span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead svg{flex:0 0 auto;color:var(--subtle)}
+.role{font-size:12px;line-height:1.35;color:var(--subtle);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec{padding:var(--space-1) var(--space-4) 0;font-size:12px;line-height:1.35;font-weight:500;color:var(--subtle)}
+.body{flex:1 1 0;min-height:0;padding:var(--space-4);display:flex;flex-direction:column;gap:18px}
+.acard{display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-3);border:1px solid #DCDCF7;border-radius:var(--radius-lg);background:#F7F7FE}
+.grow{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px}
+.auto{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--space-2);height:28px;font-size:14px;font-weight:500;color:var(--accent-ink)}
+.mark{width:20px;height:20px;flex:0 0 20px;border-radius:var(--radius-sm);background:#EEEEFC;display:inline-flex;align-items:center;justify-content:center}
+.sub{font-size:12px;line-height:1.35;color:var(--subtle)}
+.sw{position:relative;width:30px;height:18px;flex:0 0 30px;margin-top:4px;border:0;border-radius:var(--radius-pill);background:var(--accent);padding:0}
+.sw i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:var(--radius-pill);background:var(--surface);box-shadow:0 1px 2px rgba(31,30,29,0.2);transform:translateX(12px);font-style:normal}
+.fld{display:flex;flex-direction:column;gap:var(--space-1\.5)}
+.lbl{font-size:12px;line-height:1.35;color:var(--muted)}
+.seg{display:flex;gap:var(--space-0\.5);padding:var(--space-0\.5);border-radius:var(--radius-md);background:var(--fill)}
+.seg button{flex:1 1 0;height:var(--seg-h);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted);font-size:12px}
+.seg button.on{background:var(--surface);color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgba(31,30,29,0.10)}
+.seg button:disabled{opacity:0.45;cursor:default}
+.gen{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--hover)}
+.disc{display:inline-flex;align-items:center;gap:var(--space-1\.5);height:28px;margin-left:-6px;padding:0 var(--space-1\.5);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted);font-size:14px;line-height:1.4}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style></head>
+<body>
+<aside class="panel" aria-label="Настройки чата">
+<div class="head"><span class="name">Настройки чата</span><button class="ib" type="button" aria-label="Скрыть панель"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
+<div class="who">
+<span class="tile" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5 12 5l9.5 4.5L12 14zM6.5 11.5v4c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4M21.5 9.5v5"/></svg></span>
+<span class="id">
+<button class="lead" type="button" aria-haspopup="listbox" aria-label="Сменить оркестратора"><span>Научный руководитель</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<span class="role">Оркестратор этого чата</span>
+</span>
+</div>
+<div class="sec">Модель в этом чате</div>
+<div class="body">
+<div class="acard">
+<span class="grow">
+<span class="auto"><span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><defs><radialGradient id="qa-panel"><stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop><stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#qa-panel)"></circle><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle></svg></span>Auto</span>
+<span class="sub">Модель подбирается под каждый запрос</span>
+</span>
+<button class="sw" type="button" role="switch" aria-checked="true" aria-label="Auto"><i></i></button>
+</div>
+<div class="fld">
+<span class="lbl">Глубина рассуждений</span>
+<div class="seg" role="radiogroup" aria-label="Глубина рассуждений">
+<button class="on" type="button" role="radio" aria-checked="true">Гибкая</button>
+<button type="button" role="radio" aria-checked="false" disabled>Низкая</button>
+<button type="button" role="radio" aria-checked="false" disabled>Средняя</button>
+<button type="button" role="radio" aria-checked="false" disabled>Высокая</button>
+</div>
+</div>
+<div class="fld">
+<span class="lbl">Длинная история</span>
+<div class="seg" role="radiogroup" aria-label="Длинная история">
+<button class="on" type="button" role="radio" aria-checked="true">Сжимать</button>
+<button type="button" role="radio" aria-checked="false">Окно</button>
+</div>
+</div>
+<div class="gen">
+<button class="disc" type="button" aria-expanded="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Параметры генерации</button>
+</div>
+</div>
+</aside>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!-- @dsCard group="Чат" height=500 -->
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Permission</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.pair{display:flex;flex-direction:column;align-items:stretch;gap:var(--space-6);width:100%}
+.col{min-width:0}
+.cap{margin:0 0 var(--space-2);font-size:12px;line-height:1.35;color:var(--subtle)}
+.ask{border:1px solid var(--line-control);border-radius:14px;background:var(--surface);box-shadow:var(--shadow-hairline)}
+.head{display:flex;align-items:center;gap:var(--space-1\.5);height:var(--row-h);padding:0 var(--space-1\.5) 0 calc(var(--space-4) + var(--space-1\.5))}
+.wait{width:var(--space-1\.5);height:var(--space-1\.5);flex:0 0 var(--space-1\.5);border-radius:var(--radius-pill);background:var(--wait)}
+.meta{font-size:12px;line-height:1.35;font-weight:500;color:var(--subtle)}
+.grow{flex:1 1 0}
+.pg{width:var(--seg-h);height:var(--seg-h);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.pg.off{color:var(--faint)}
+.body{display:flex;align-items:flex-start;gap:var(--space-2);padding:0 var(--space-4) var(--space-2)}
+.tile{width:28px;height:28px;flex:0 0 28px;border-radius:var(--radius-md);display:inline-flex;align-items:center;justify-content:center}
+.tile.web{background:var(--cite-tint);color:var(--cite)}
+.tile.del{background:var(--danger-tint);color:var(--danger)}
+.copy{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--space-0\.5);padding-top:var(--space-1)}
+h2{margin:0;font-size:16px;line-height:1.4;font-weight:600}
+.sub{font-size:14px;line-height:1.4;color:var(--subtle)}
+.files{display:flex;flex-direction:column;margin-top:var(--space-1\.5)}
+.frow{display:flex;align-items:center;gap:var(--space-2);width:100%;height:var(--row-h);padding:0 var(--space-2) 0 0;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--ink);text-align:left;font-size:14px;line-height:1.4}
+.frow:hover{background:var(--hover)}
+.frow span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow .when{margin-left:auto;color:var(--subtle);flex:0 0 auto}
+.foot{display:flex;align-items:center;gap:var(--space-1\.5);padding:0 var(--space-2) var(--space-2) var(--space-4)}
+.alt{flex:1 1 0;min-width:0;height:var(--space-6);border:0;outline:none;background:transparent;font:inherit;font-size:14px;line-height:1.4;color:var(--ink)}
+.alt::placeholder{color:var(--faint)}
+.btn{height:var(--row-h);padding:0 var(--space-3);border-radius:var(--radius-md);border:1px solid transparent;background:transparent;font-size:14px;line-height:1.4;white-space:nowrap}
+.btn.ghost{color:var(--muted)}
+.btn.ink{background:var(--ink);color:var(--on-ink);font-weight:500}
+.btn.danger{background:var(--danger);color:var(--on-ink);font-weight:500}
+</style></head>
+<body>
+<div class="pair">
+
+<section class="col">
+<p class="cap">Безопасное действие</p>
+<div class="ask" role="alertdialog" aria-label="Искать в интернете?">
+<div class="head">
+<span class="wait" aria-hidden="true"></span>
+<span class="meta">Нужно разрешение</span>
+<span class="grow"></span>
+<button class="pg off" type="button" aria-label="Предыдущий запрос" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+<span class="meta">1 из 2</span>
+<button class="pg" type="button" aria-label="Следующий запрос"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div class="body">
+<span class="tile web" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5s1.1-6 3.5-8.5z"/></svg></span>
+<div class="copy">
+<h2>Искать в интернете?</h2>
+<span class="sub">Запрос «RAG evaluation benchmark 2025–2026», откроет до 5 страниц.</span>
+</div>
+</div>
+<div class="foot">
+<input class="alt" placeholder="Или скажите, что сделать иначе…" aria-label="Что сделать иначе">
+<button class="btn ghost" type="button">Отклонить</button>
+<button class="btn ink" type="button">Разрешить</button>
+</div>
+</div>
+</section>
+
+<section class="col">
+<p class="cap">Опасное действие · со списком файлов</p>
+<div class="ask" role="alertdialog" aria-label="Удалить 2 файла из папки?">
+<div class="head">
+<span class="wait" aria-hidden="true"></span>
+<span class="meta">Нужно разрешение</span>
+<span class="grow"></span>
+<button class="pg" type="button" aria-label="Предыдущий запрос"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+<span class="meta">2 из 2</span>
+<button class="pg off" type="button" aria-label="Следующий запрос" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div class="body">
+<span class="tile del" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15"/><path d="M9.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v2"/><path d="M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7"/></svg></span>
+<div class="copy">
+<h2>Удалить 2 файла из папки?</h2>
+<div class="files">
+<button class="frow" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"/></svg><span>Черновик введения (старый).md</span><span class="when">изменён 12 сен</span></button>
+<button class="frow" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"/></svg><span>Глава 2 — копия.md</span><span class="when">изменён 3 окт</span></button>
+</div>
+</div>
+</div>
+<div class="foot">
+<input class="alt" placeholder="Или скажите, что сделать иначе…" aria-label="Что сделать иначе">
+<button class="btn ghost" type="button">Отклонить</button>
+<button class="btn danger" type="button">Удалить</button>
+</div>
+</div>
+</section>
+
+</div>
+</body>
+</html>

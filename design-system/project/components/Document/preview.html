@@ -1,0 +1,139 @@
+<!-- @dsCard group="Редактор" width=772 height=2680 -->
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Document</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+button{font:inherit}
+.views{display:flex;flex-direction:column;align-items:stretch;gap:var(--space-6);width:100%}
+.views>div{width:100%;min-width:0}
+.cap{margin:0 0 var(--space-2);font-size:12px;line-height:1.35;font-weight:500;color:var(--subtle)}
+.doc{box-sizing:border-box;width:100%;padding:var(--space-6) var(--space-6) var(--space-6) var(--space-10)}
+h1,h2{position:relative}
+h1{margin:0 0 var(--space-4);font-size:26px;line-height:1.25;font-weight:600;letter-spacing:-0.01em}
+h2{margin:var(--space-6) 0 var(--space-2);font-size:18px;line-height:1.35;font-weight:600}
+.lv{position:absolute;right:100%;margin-right:var(--space-2);height:20px;padding:0 var(--space-1);border:0;border-radius:var(--radius-xs);background:transparent;color:var(--faint);font:600 12px/20px Inter,system-ui,sans-serif}
+h1 .lv{top:7px}
+h2 .lv{top:3px}
+p{margin:0 0 var(--space-4)}
+a{color:var(--accent-ink);text-decoration:none}
+code.inl{font:500 15px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--fill);border-radius:var(--radius-xs);padding:0 var(--space-1)}
+.c{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-0\.5);height:20px;padding:0 var(--space-1\.5);margin:0 var(--space-0\.5);border:0;border-radius:var(--radius-xs);background:var(--cite-tint);color:var(--cite);font:500 10.5px/1 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;vertical-align:1px}
+.c::before{content:'['}
+.c::after{content:']'}
+ul{margin:0 0 var(--space-4);padding-left:var(--space-5)}
+.cap-tbl{margin:0 0 var(--space-1);font-size:14px;font-weight:500}
+.tbl{box-sizing:border-box;width:100%;margin:0 0 var(--space-4);font-size:16px;line-height:1.6}
+.tbl-line{display:grid;grid-template-columns:repeat(3,minmax(60px,1fr));width:100%}
+.tbl-h,.tbl-c{box-sizing:border-box;min-height:34px;min-width:0;padding:7px 10px;text-align:left;border-right:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong)}
+.tbl-h{background:#F8F7F3;font-weight:600;border-top:1px solid var(--line-strong)}
+.tbl-line>.tbl-h:first-child,.tbl-line>.tbl-c:first-child{border-left:1px solid var(--line-strong)}
+blockquote{margin:0 0 var(--space-4);padding-left:var(--space-4)}
+hr{border:0;border-top:1px solid var(--line);margin:var(--space-4) 0}
+.block{margin:0 0 var(--space-4);padding:var(--space-3) 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font:400 15px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:pre-wrap}
+.img{display:flex;align-items:center;justify-content:center;padding:var(--space-8);background:var(--fill);border-radius:var(--radius-md);color:var(--muted)}
+figcaption{margin-top:var(--space-2);font-size:14px;line-height:1.5;font-weight:500}
+figure{margin:0}
+.src{box-sizing:border-box;width:100%;margin:0;padding:var(--space-6);font:400 15px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:pre-wrap}
+</style></head>
+<body>
+<div class="views">
+<div>
+<p class="cap">Визуальный режим</p>
+<article class="doc">
+<h1><span class="lv">H1</span>Глава 1. Обзор литературы</h1>
+<h2><span class="lv">H2</span>1.1 Генерация с извлечением (RAG)</h2>
+<p>Большие языковые модели хорошо справляются с генерацией текста, но склонны к <strong>фактическим ошибкам</strong>, когда отвечают <em>«по памяти»</em> <button class="c" type="button">1</button>. Подход <u>retrieval-augmented generation</u> <s>заменяет</s> дополняет модель поиском: перед ответом <code class="inl">retrieve</code> достаёт фрагменты и передаёт их вместе с <a href="#q">вопросом</a> <button class="c" type="button">2</button>.</p>
+<p>В образовательном контексте это особенно важно, потому что студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст. Исследования последних лет показывают, что RAG заметно снижает долю выдуманных фактов по сравнению с ответами без поиска <button class="c" type="button">3</button>.</p>
+<h2><span class="lv">H2</span>1.2 Применение в высшем образовании</h2>
+<p>Выделяют три основных сценария использования:</p>
+<ul>
+<li>ассистент по учебному курсу, отвечающий по материалам дисциплины;</li>
+<li>помощь в написании курсовых и выпускных работ <button class="c" type="button">4</button>;</li>
+<li>проверка оформления по стандартам вуза и ГОСТ.</li>
+</ul>
+<p class="cap-tbl">Таблица 1 — Сценарии и требования к источникам</p>
+<div class="tbl" role="table">
+<div class="tbl-line" role="row">
+<div class="tbl-h" role="columnheader">Сценарий</div>
+<div class="tbl-h" role="columnheader">Источники</div>
+<div class="tbl-h" role="columnheader">Как проверить</div>
+</div>
+<div class="tbl-line" role="row">
+<div class="tbl-c" role="cell">Ассистент по курсу</div>
+<div class="tbl-c" role="cell">материалы дисциплины</div>
+<div class="tbl-c" role="cell">цитата из лекции</div>
+</div>
+<div class="tbl-line" role="row">
+<div class="tbl-c" role="cell">Курсовые и ВКР</div>
+<div class="tbl-c" role="cell">обзоры, статьи</div>
+<div class="tbl-c" role="cell">ссылка на страницу</div>
+</div>
+<div class="tbl-line" role="row">
+<div class="tbl-c" role="cell">Проверка оформления</div>
+<div class="tbl-c" role="cell">ГОСТ, методичка</div>
+<div class="tbl-c" role="cell">пункт стандарта</div>
+</div>
+</div>
+<p>При этом остаются открытыми вопросы качества источников и академической честности.</p>
+<blockquote>Студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст.</blockquote>
+<hr>
+<pre class="block">retrieve(query, k=5)</pre>
+<pre class="block">$$
+R(q) = LM(q, retrieve(q))
+$$</pre>
+<figure>
+<div class="img" role="img" aria-label="Схема извлечения фрагментов"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4.5 16.5 4.5-4 3 3 3-2.5 4.5 4"/></svg></div>
+<figcaption>Схема извлечения фрагментов</figcaption>
+</figure>
+</article>
+</div>
+<div>
+<p class="cap">Исходный Markdown</p>
+<pre class="src"># Глава 1. Обзор литературы
+
+## 1.1 Генерация с извлечением (RAG)
+
+Большие языковые модели хорошо справляются с генерацией текста, но склонны к **фактическим ошибкам**, когда отвечают *«по памяти»* [1]. Подход &lt;u&gt;retrieval-augmented generation&lt;/u&gt; ~~заменяет~~ дополняет модель поиском: перед ответом `retrieve` достаёт фрагменты и передаёт их вместе с [вопросом](#q) [2].
+
+В образовательном контексте это особенно важно, потому что студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст. Исследования последних лет показывают, что RAG заметно снижает долю выдуманных фактов по сравнению с ответами без поиска [3].
+
+## 1.2 Применение в высшем образовании
+
+Выделяют три основных сценария использования:
+
+- ассистент по учебному курсу, отвечающий по материалам дисциплины;
+- помощь в написании курсовых и выпускных работ [4];
+- проверка оформления по стандартам вуза и ГОСТ.
+
+Таблица 1 — Сценарии и требования к источникам
+
+| Сценарий | Источники | Как проверить |
+|---|---|---|
+| Ассистент по курсу | материалы дисциплины | цитата из лекции |
+| Курсовые и ВКР | обзоры, статьи | ссылка на страницу |
+| Проверка оформления | ГОСТ, методичка | пункт стандарта |
+
+При этом остаются открытыми вопросы качества источников и академической честности
+
+&gt; Студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст.
+
+---
+
+```
+retrieve(query, k=5)
+```
+
+$$
+R(q) = LM(q, retrieve(q))
+$$
+
+![Схема извлечения фрагментов](scheme.png)
+
+[1]: source://Обзор методов машинного обучения.pdf#p12
+[2]: source://Систематический обзор RAG-систем.pdf#p3</pre>
+</div>
+</div>
+</body>
+</html>

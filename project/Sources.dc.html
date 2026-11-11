@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Источники</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FAF9F5}
+a{color:#4A4ACF}a:hover{color:#2F2FA8}
+button{font-family:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #5B5BD6;outline-offset:2px}
+@media (max-width: 900px){.lum-side{display:none !important}}
+.tip{position:relative}
+.tip:hover::after,.tip:focus-visible::after{content:attr(data-tip);position:absolute;z-index:60;white-space:nowrap;padding:4px 8px;border-radius:6px;background:#1F1E1D;color:#FAF9F5;font:500 12px/1.35 Inter,system-ui,sans-serif;pointer-events:none}
+.tip-r:hover::after,.tip-r:focus-visible::after{left:calc(100% + 8px);top:50%;transform:translateY(-50%)}
+.tip-b:hover::after,.tip-b:focus-visible::after{top:calc(100% + 6px);left:50%;transform:translateX(-50%)}
+.tip-bl:hover::after,.tip-bl:focus-visible::after{top:calc(100% + 6px);right:0}
+.tip-t:hover::after,.tip-t:focus-visible::after{bottom:calc(100% + 6px);left:50%;transform:translateX(-50%)}
+.ib{width:30px;height:30px;border-radius:6px;border:0;background:transparent;color:#66645E;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.ib:hover{background:#EFEDE6;color:#1F1E1D}
+.ib-on,.ib-on:hover{background:#E8E6DC;color:#1F1E1D}
+.row:hover{background:#EFEDE6}
+.cite{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin:0 2px;border-radius:4px;border:0;background:#E8F0FE;color:#1D4ED8;font:500 10.5px/1 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;vertical-align:1px;cursor:pointer}
+.cite:hover{background:#D6E4FD}
+.spin{animation:lumspin .9s linear infinite}
+@keyframes lumspin{to{transform:rotate(360deg)}}
+.caret{display:inline-block;width:7px;height:14px;margin-left:2px;vertical-align:-2px;background:#1F1E1D;animation:lumblink 1s steps(2) infinite}
+@keyframes lumblink{50%{opacity:0}}
+.pulse{animation:lumpulse 1.4s ease-in-out infinite}
+@keyframes lumpulse{50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){.spin,.caret,.pulse{animation:none}}
+*{scrollbar-width:thin;scrollbar-color:#D6D3C9 transparent}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}
+*::-webkit-scrollbar-thumb{background:#D6D3C9;border-radius:4px}
+.fu{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:4px 10px 4px 24px;border:0;border-radius:6px;background:transparent;text-align:left;font-size:16px;line-height:1.5;color:#66645E;cursor:pointer}
+.fu:hover{background:#EFEDE6;color:#1F1E1D}
+.fu .fu-e{position:absolute;left:8px;top:0;height:50%;width:10px;box-sizing:border-box;border-left:1px solid #DAD8CE;border-bottom:1px solid #DAD8CE;border-bottom-left-radius:8px}
+.fu .fu-c{position:absolute;left:8px;top:50%;bottom:0;width:1px;background:#DAD8CE}
+.fu .fu-go{margin-left:auto;display:inline-flex;color:#5B5BD6;opacity:0;transform:translateX(-4px);transition:opacity .12s,transform .12s}
+.fu:hover .fu-go{opacity:1;transform:none}
+.rz{width:100%;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:#1F1E1D;cursor:pointer;font-size:16px;text-align:left}
+.rz:hover{background:#FAF9F5}
+.st{width:100%;display:flex;align-items:flex-start;gap:12px;padding:6px 8px;margin-left:0;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;color:#1F1E1D}
+.st:hover{background:#F4F3EE}
+.src{flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;gap:6px;height:28px;box-sizing:border-box;padding:0 10px 0 5px;border-radius:999px;background:#FFFFFF;font-size:12px;color:#1F1E1D;border:1px solid #E8E6DC}
+.src:hover{background:#F4F3EE}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px;border-radius:999px;border:0;background:transparent;color:#1F1E1D;cursor:pointer;font-size:14px;line-height:1.4}
+.chip:hover{background:#EFEDE6}
+.chip-on,.chip-on:hover{background:#E8E6DC}
+.num{font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:16px;padding:0 16px;border-bottom:1px solid #E8E6DC}
+.tab{position:relative;height:36px;padding:0;border:0;background:transparent;font-size:14px;line-height:1.4;color:#75726B;cursor:pointer}
+.tab:hover{color:#1F1E1D}
+.tab-on{color:#1F1E1D;font-weight:500}
+.tab-on::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:#5B5BD6}
+.fld{display:flex;flex-direction:column;gap:6px}
+.lbl{font-size:12px;line-height:1.35;color:#66645E}
+.inp{height:32px;box-sizing:border-box;padding:0 10px;border-radius:8px;border:1px solid #DAD8CE;background:#FFFFFF;color:#1F1E1D;font:inherit;font-size:16px;min-width:0}
+.inp:focus{outline:2px solid #5B5BD6;outline-offset:-1px;border-color:transparent}
+.seg{display:flex;gap:2px;padding:2px;border-radius:8px;background:#F0EEE7}
+.seg button{flex:1 1 0;height:26px;border:0;border-radius:6px;background:transparent;color:#66645E;font-size:12px;cursor:pointer}
+.seg button:hover{color:#1F1E1D}
+.seg .seg-on{background:#FFFFFF;color:#1F1E1D;font-weight:500;box-shadow:0 1px 2px rgba(31,30,29,0.10)}
+.mseg button{flex:1 1 0;padding:0;display:flex;align-items:center;justify-content:center}
+.mrow{width:100%;display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;color:#1F1E1D;font-size:14px;line-height:1.4}
+.mrow:hover{background:#F4F3EE}
+.mrow-on,.mrow-on:hover{background:#F0EEE7}
+.acard{display:flex;flex-direction:column;gap:12px;padding:12px;border:1px solid #E8E6DC;border-radius:12px;background:#FFFFFF;transition:background .12s,border-color .12s}
+.tip-br:hover::after,.tip-br:focus-visible::after{top:calc(100% + 6px);left:0}
+.pick{position:absolute;z-index:40;display:flex;flex-direction:column;border-radius:12px;border:1px solid #E3E1D8;background:#FFFFFF;box-shadow:0 8px 24px rgba(31,30,29,0.12);overflow:hidden}
+.pick-head{display:flex;align-items:center;gap:4px;height:40px;flex:0 0 40px;padding:0 8px 0 4px;border-bottom:1px solid #F0EEE7;font-size:14px;line-height:1.4;font-weight:500;color:#1F1E1D}
+.pick-foot{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border:0;border-radius:6px;background:transparent;color:#1F1E1D;cursor:pointer;text-align:left;font-size:14px;line-height:1.4}
+.pick-foot:hover{background:#F4F3EE}
+.mname{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;max-width:100%;height:28px;margin-left:-6px;padding:0 6px;border:0;border-radius:8px;background:transparent;color:#1F1E1D;font:inherit;font-size:14px;line-height:1.4;font-weight:500;cursor:pointer}
+.mname:hover{background:#F0EEE7}
+.cb{position:relative;width:16px;height:16px;flex:0 0 16px;border-radius:5px;border:1.5px solid #C9C6BB;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.cb-on{background:#5B5BD6;border-color:#5B5BD6}
+.cb-imp{background:#EEEEFB;border-color:#B9B9EE}
+.acard-on{background:#F7F7FE;border-color:#DCDCF7}
+.combo{display:flex;align-items:center;gap:10px;height:44px;box-sizing:border-box;padding:0 10px;border:1px solid #DAD8CE;border-radius:10px;background:#FFFFFF;cursor:pointer;color:#1F1E1D}
+.combo:hover{background:#FAF9F5}
+.ptile{width:24px;height:24px;flex:0 0 24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.trow{display:flex;align-items:center;gap:10px;padding:8px 2px}
+.sw{position:relative;width:30px;height:18px;flex:0 0 30px;border-radius:999px;border:0;padding:0;cursor:pointer;background:#DAD8CE;transition:background .12s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(31,30,29,0.2);transition:transform .12s}
+.sw-on{background:#5B5BD6}
+.sw-on::after{transform:translateX(12px)}
+.sw:disabled{cursor:default;opacity:.55}
+.disc{display:flex;align-items:center;gap:6px;height:28px;margin-left:-6px;padding:0 6px;border:0;border-radius:6px;background:transparent;color:#66645E;font-size:14px;line-height:1.4;cursor:pointer}
+.disc:hover{background:#F4F3EE;color:#1F1E1D}
+.att{position:relative;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 8px;border:1px solid #E8E6DC;border-radius:10px;background:#FFFFFF}
+.att .att-act{display:inline-flex;gap:2px;opacity:0;transition:opacity .12s}
+.att:hover .att-act,.att:focus-within .att-act{opacity:1}
+.drop{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:1.5px dashed #DAD8CE;border-radius:10px;background:#FAF9F5;cursor:pointer}
+.drop:hover{border-color:#5B5BD6;background:#F4F4FD}
+.card{border:1px solid #E8E6DC;border-radius:12px;background:#FFFFFF}
+kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;border:0;background:#EFEDE6;color:#66645E;font:500 12px/1.35 Inter,system-ui,sans-serif;white-space:nowrap}
+
+.tip-l:hover::after,.tip-l:focus-visible::after{right:calc(100% + 8px);top:50%;transform:translateY(-50%)}
+.tip-r:hover::after,.tip-r:focus-visible::after{left:calc(100% + 8px);top:50%;transform:translateY(-50%)}
+.tip-t:hover::after,.tip-t:focus-visible::after{bottom:calc(100% + 6px);left:50%;transform:translateX(-50%)}
+.btn-ink{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;border:0;background:#1F1E1D;color:#FAF9F5;cursor:pointer;font-size:14px;line-height:1.4;font-weight:500}
+.btn-ink:hover{background:#3D3B37}
+.btn-ink:disabled{background:#DAD8CE;color:#FFFFFF;cursor:default}
+.btn-line{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;border-radius:8px;border:1px solid #E3E1D8;background:#FFFFFF;color:#1F1E1D;cursor:pointer;font-size:14px;line-height:1.4}
+.btn-line:hover{background:#F4F3EE}
+.mi{width:100%;display:flex;align-items:center;gap:9px;height:36px;padding:0 8px;border-radius:6px;border:0;background:transparent;color:#1F1E1D;cursor:pointer;text-align:left;font-size:14px;line-height:1.4}
+.mi:hover{background:#EFEDE6}
+.mi svg{color:#66645E;flex:0 0 16px}
+.mi-danger,.mi-danger svg{color:#C2410C}
+.sec{display:flex;align-items:center;gap:4px;height:28px;padding:0 2px 0 8px}
+.sec .sec-add{opacity:0;transition:opacity .12s}
+.sec:hover .sec-add,.sec .sec-add:focus-visible{opacity:1}
+.irow{position:relative}
+.irow .more{position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:5px;opacity:0}
+.irow:hover .more,.irow .more:focus-visible{opacity:1}
+.irow:hover .rmeta{visibility:hidden}
+.irow .hst{display:none}
+.irow:hover .hst{display:inline-flex}
+.li{width:100%;display:flex;align-items:center;gap:8px;height:36px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:#1F1E1D;cursor:pointer;text-align:left;font-size:14px;line-height:1.4}
+.li:hover{background:#EFEDE6}
+.li-on,.li-on:hover{background:#E8E6DC}
+.area{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;border:0;background:#E8F0FE;color:#1D4ED8;font-size:12px;cursor:pointer;white-space:nowrap}
+.area:hover{background:#D6E4FD}
+.tag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:999px;border:0;background:#F1ECFD;color:#6D28D9;font:10.5px 'JetBrains Mono',monospace;cursor:pointer;white-space:nowrap}
+.tag:hover{background:#E6DDFB}
+.f-on{box-shadow:inset 0 0 0 1.5px currentColor}
+.sug{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 6px;border-radius:999px;border:1px dashed #A5A5EC;background:#FFFFFF;color:#4A4ACF;font-size:12px;cursor:pointer;white-space:nowrap}
+.sug:hover{background:#F4F4FD}
+.addc{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:999px;border:0;background:transparent;color:#75726B;font-size:12px;cursor:pointer}
+.addc:hover{background:#F0EEE7;color:#1F1E1D}
+.bar{position:relative;height:4px;border-radius:2px;background:#EFEDE6;overflow:hidden}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#5B5BD6}
+.qrow{position:relative;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px}
+.qrow:hover{background:#FAF9F5}
+.qrow .qx{opacity:0}
+.qrow:hover .qx,.qrow .qx:focus-visible{opacity:1}
+.lcard{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #E8E6DC;border-radius:12px;background:#FFFFFF;cursor:pointer;text-align:left;font:inherit;color:#1F1E1D;transition:border-color .12s,box-shadow .12s}
+.lcard:hover{border-color:#D6D3C9;box-shadow:0 2px 8px rgba(31,30,29,0.06)}
+.lcard .lgo{opacity:0;transition:opacity .12s}
+.lcard:hover .lgo{opacity:1}
+.ttl{font-size:16px;font-weight:600;line-height:1.4;color:#1F1E1D}
+.starter{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:1px solid #E8E6DC;border-radius:10px;background:#FFFFFF;color:#1F1E1D;cursor:pointer;text-align:left;font:inherit;font-size:16px}
+.starter:hover{background:#FAF9F5;border-color:#D6D3C9}
+.starter .sgo{margin-left:auto;color:#5B5BD6;opacity:0}
+.starter:hover .sgo{opacity:1}
+.fade{-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.hue{width:20px;height:20px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(31,30,29,0.08)}
+.hue-on{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #1F1E1D}
+.lnk{border:0;background:transparent;padding:0;color:#4A4ACF;font:inherit;cursor:pointer}
+.lnk:hover{color:#2F2FA8}
+.d-a{background:#E3F4E8;color:#14532D;border-radius:2px;box-shadow:0 0 0 1px #E3F4E8}.d-d{background:#FDE8E4;color:#9F2D1F;text-decoration:line-through;text-decoration-color:rgba(159,45,31,0.55);border-radius:2px}.vrow{position:relative;width:100%;display:flex;align-items:center;gap:6px;height:36px;padding:0 10px;border:0;border-radius:6px;background:transparent;text-align:left;cursor:pointer;color:#1F1E1D;font:inherit;font-size:14px;line-height:1.4}.vrow:hover{background:#EFEDE6}.vrow-on,.vrow-on:hover{background:#E8E6DC}.vwrap{position:relative}.vwrap .more{position:absolute;right:4px;top:6px;width:22px;height:22px;border-radius:5px;opacity:0}.vwrap:hover .more,.vwrap .more:focus-visible{opacity:1}</style>
+</helmet>
+<div onKeyDown="{{onKey}}" tabIndex="-1" style="position: relative; outline: none; font-family: Inter, system-ui, sans-serif; color: #1F1E1D; background: #FAF9F5; font-size: 16px; line-height: 1.5; display: flex; width: 1780px; height: 900px; overflow: hidden">
+<!-- ТУЛБАР -->
+<nav aria-label="Основные разделы" style="flex: 0 0 48px; height: 900px; box-sizing: border-box; padding: 10px 0; background: #F4F3EE; border-right: 1px solid #E8E6DC; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<button class="ib tip tip-r" data-tip="Главная" aria-label="Главная" aria-pressed="false" style="width: 34px; height: 34px; margin-bottom: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #5B5BD6; box-shadow: 0 0 10px rgba(91,91,214,0.55)"></span></button>
+<button class="ib tip tip-r" data-tip="Папки и чаты" aria-label="Папки и чаты" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h3.2a2 2 0 0 1 1.5.7l1.3 1.5h6A2.5 2.5 0 0 1 20.5 9.7v7.8A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z"></path></svg></button>
+<button class="ib tip tip-r" data-tip="Мои агенты" aria-label="Мои агенты" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"></circle><path d="M3 19.5a6 6 0 0 1 12 0"></path><path d="M16 5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.5a6 6 0 0 1 3 5"></path></svg></button>
+<button class="ib tip tip-r" data-tip="Библиотека агентов" aria-label="Библиотека агентов" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="2"></rect><path d="M17 14v6M14 17h6"></path></svg></button>
+<button class="ib tip tip-r ib-on" data-tip="Источники" aria-label="Источники" aria-pressed="true" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"></path><path d="M12 6.5v14"></path></svg></button>
+<div style="flex: 1 1 0"></div>
+<button class="ib tip tip-r" data-tip="Настройки" aria-label="Настройки" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button>
+<button class="ib tip tip-r" data-tip="Аккаунт" aria-label="Аккаунт" style="width: 34px; height: 34px"><span style="width: 24px; height: 24px; border-radius: 50%; background: #E8E6DC; color: #66645E; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">Д</span></button>
+</nav>
+
+<sc-if value="{{sideOpen}}" hint-placeholder-val="{{ true }}"><!-- ПАНЕЛЬ ИСТОЧНИКОВ: три сворачиваемых раздела, у каждого «+»; области и теги — пользовательские -->
+<aside aria-label="Источники" style="position: relative; flex: 0 0 280px; width: 280px; height: 900px; box-sizing: border-box; border-right: 1px solid #E8E6DC; display: flex; flex-direction: column; background: #FAF9F5">
+<div style="display: flex; align-items: center; gap: 2px; height: 48px; padding: 0 8px 0 16px; flex: 0 0 auto"><span style="flex: 1 1 0; font-size: 16px; font-weight: 600; line-height: 1.4">Источники</span><button onClick="{{openUpload}}" class="ib tip tip-b" data-tip="Добавить источник · Ctrl + U" aria-label="Добавить источник · Ctrl + U"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><button onClick="{{openSearch}}" class="ib tip tip-bl" data-tip="Найти в источниках · Ctrl + K" aria-label="Найти в источниках"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg></button></div>
+<div style="flex: 0 0 auto; padding: 4px 8px 6px"><div class="seg mseg" role="tablist" aria-label="Тип источника"><sc-for list="{{types}}" as="ty" hint-placeholder-count="4"><button onClick="{{ty.pick}}" class="tip {{ty.tip}} {{ty.cls}}" role="tab" aria-selected="{{ty.on}}" data-tip="{{ty.l}}" aria-label="{{ty.l}}"><sc-if value="{{ty.isAll}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="2"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="2"></rect></svg></sc-if><sc-if value="{{ty.isFile}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"></path><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"></path></svg></sc-if><sc-if value="{{ty.isLink}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17"></path><path d="M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5s1.1-6 3.5-8.5z"></path></svg></sc-if><sc-if value="{{ty.isSaved}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-3.2L5.5 20V5.5a1 1 0 0 1 1-1z"></path></svg></sc-if></button></sc-for></div></div>
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 0 8px 16px; display: flex; flex-direction: column; gap: 1px">
+<div class="sec" style="margin-top: {{areasMt}}px"><button onClick="{{toggle_areas}}" aria-expanded="{{open_areas}}" style="flex: 1 1 0; display: flex; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; color: #75726B; cursor: pointer; font-size: 12px; line-height: 1.35; font-weight: 500; text-align: left">Области<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{rot_areas}}deg)"><path d="m6 9 6 6 6-6"></path></svg></button><button onClick="{{newArea}}" class="ib sec-add tip tip-bl" data-tip="Новая область" aria-label="Новая область" style="width: 22px; height: 22px; border-radius: 5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+<sc-if value="{{open_areas}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{addingArea}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px; border-radius: 6px; background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #5B5BD6"><span style="width: 8px; height: 8px; margin: 0 4px; border-radius: 3px; background: {{newAreaColor}}; flex: 0 0 8px"></span><input value="{{newAreaName}}" onChange="{{onNewArea}}" onKeyDown="{{onNewAreaKey}}" onBlur="{{onNewAreaKey}}" autoFocus="true" placeholder="Название области" aria-label="Название области" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #1F1E1D"></div>
+</sc-if>
+<sc-for list="{{areas}}" as="ar" hint-placeholder-count="4">
+<sc-if value="{{ar.editing}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px; border-radius: 6px; background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #5B5BD6"><span style="width: 8px; height: 8px; margin: 0 4px; border-radius: 3px; background: {{ar.dot}}; flex: 0 0 8px"></span><input value="{{renVal}}" onChange="{{onRen}}" onKeyDown="{{onRenKey}}" onBlur="{{onRenKey}}" autoFocus="true" placeholder="Название области" aria-label="Название области" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #1F1E1D"></div>
+</sc-if>
+<sc-if value="{{ar.idle}}" hint-placeholder-val="{{ true }}"><div class="irow" onContextMenu="{{ar.ctx}}"><button onClick="{{ar.pick}}" onDoubleClick="{{ar.rename}}" class="li {{ar.cls}}" aria-pressed="{{ar.on}}"><span style="width: 8px; height: 8px; margin: 0 4px; border-radius: 3px; background: {{ar.dot}}; flex: 0 0 8px"></span><span style="flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ar.name}}</span><span class="num rmeta" style="width: 22px; text-align: right; font-size: 12px; line-height: 1.35; color: #A8A59B">{{ar.n}}</span></button><button onClick="{{ar.ctx}}" class="ib more tip tip-bl" data-tip="Действия" aria-label="Действия с областью"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="18.5" cy="12" r="1"></circle></svg></button></div></sc-if>
+</sc-for>
+</sc-if>
+<div class="sec" style="margin-top: {{tagsMt}}px"><button onClick="{{toggle_tags}}" aria-expanded="{{open_tags}}" style="flex: 1 1 0; display: flex; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; color: #75726B; cursor: pointer; font-size: 12px; line-height: 1.35; font-weight: 500; text-align: left">Теги<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{rot_tags}}deg)"><path d="m6 9 6 6 6-6"></path></svg></button><button onClick="{{toggleEditTags}}" class="ib sec-add tip tip-b {{editTagsCls}}" data-tip="{{editTagsTip}}" aria-label="{{editTagsTip}}" style="width: 22px; height: 22px; border-radius: 5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"></path></svg></button><button onClick="{{newTag}}" class="ib sec-add tip tip-bl" data-tip="Новый тег" aria-label="Новый тег" style="width: 22px; height: 22px; border-radius: 5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+<sc-if value="{{open_tags}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 4px; padding: 2px 8px 4px"><sc-if value="{{addingTag}}" hint-placeholder-val="{{ false }}"><span class="tag" style="padding: 0 6px; box-shadow: inset 0 0 0 1.5px #6D28D9; background: #FFFFFF">#<input value="{{newTagName}}" onChange="{{onNewTag}}" onKeyDown="{{onNewTagKey}}" onBlur="{{onNewTagKey}}" autoFocus="true" placeholder="тег" aria-label="Новый тег" style="width: 9ch; border: 0; outline: none; background: transparent; font: inherit; color: inherit; padding: 0"></span></sc-if><sc-for list="{{tags}}" as="tg" hint-placeholder-count="6"><sc-if value="{{tg.editing}}" hint-placeholder-val="{{ false }}"><span class="tag" style="padding: 0 6px; box-shadow: inset 0 0 0 1.5px #6D28D9; background: #FFFFFF">#<input value="{{renVal}}" onChange="{{onRen}}" onKeyDown="{{onRenKey}}" onBlur="{{onRenKey}}" autoFocus="true" aria-label="Название тега" style="width: {{tg.w}}ch; border: 0; outline: none; background: transparent; font: inherit; color: inherit; padding: 0"></span></sc-if><sc-if value="{{tg.view}}" hint-placeholder-val="{{ true }}"><button onClick="{{tg.pick}}" onContextMenu="{{tg.ctx}}" class="{{tg.cls}}" aria-pressed="{{tg.on}}">{{tg.label}}</button></sc-if><sc-if value="{{tg.edit}}" hint-placeholder-val="{{ false }}"><span class="tag" style="padding: 0 2px 0 8px; gap: 2px"><button onClick="{{tg.rename}}" class="tip tip-t" data-tip="Переименовать" style="border: 0; background: transparent; padding: 0; font: inherit; color: inherit; cursor: text">{{tg.label}}</button><button onClick="{{tg.remove}}" class="tip tip-t" data-tip="Удалить тег" aria-label="Удалить тег" style="width: 18px; height: 18px; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"></path></svg></button></span></sc-if></sc-for><sc-if value="{{tagsMore}}" hint-placeholder-val="{{ true }}"><button onClick="{{showAllTags}}" class="addc">ещё {{tagsRest}}</button></sc-if><sc-if value="{{editTags}}" hint-placeholder-val="{{ false }}"><button onClick="{{toggleEditTags}}" class="addc" style="color: #4A4ACF; font-weight: 500">Готово</button></sc-if></div>
+</sc-if>
+<div class="sec" style="margin-top: {{listMt}}px"><button onClick="{{toggle_list}}" aria-expanded="{{open_list}}" style="flex: 1 1 0; display: flex; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; color: #75726B; cursor: pointer; font-size: 12px; line-height: 1.35; font-weight: 500; text-align: left">{{listTitle}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{rot_list}}deg)"><path d="m6 9 6 6 6-6"></path></svg></button><sc-if value="{{hasFilter}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearFilter}}" class="addc" style="height: 22px">Сбросить</button></sc-if><button onClick="{{openUpload}}" class="ib sec-add tip tip-bl" data-tip="Добавить источники · Ctrl + U" aria-label="Добавить источники · Ctrl + U" style="width: 22px; height: 22px; border-radius: 5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+<sc-if value="{{open_list}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{list}}" as="it" hint-placeholder-count="8">
+<div class="irow" onContextMenu="{{it.ctx}}"><button onClick="{{it.open}}" class="li {{it.cls}}" style="height: {{it.h}}px; align-items: flex-start; padding-top: 7px"><span style="display: inline-flex; color: {{it.icColor}}; padding-top: 1px"><sc-if value="{{it.kFile}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"></path><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"></path></svg></sc-if><sc-if value="{{it.kLink}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17"></path><path d="M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5s1.1-6 3.5-8.5z"></path></svg></sc-if><sc-if value="{{it.kChat}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5a3 3 0 0 1-3 3H9.3l-4.5 3.2a.5.5 0 0 1-.8-.4V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"></path></svg></sc-if><sc-if value="{{it.kDoc}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"></path><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"></path><path d="M9 13.5h6M9 16.5h4"></path></svg></sc-if></span><sc-if value="{{it.isIdx}}" hint-placeholder-val="{{ false }}"><span class="tip tip-br" data-tip="{{it.stTip}}" style="display: inline-flex; padding-top: 2px"><svg class="spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B5BD6" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5"></path></svg></span></sc-if><sc-if value="{{it.isErr}}" hint-placeholder-val="{{ false }}"><span class="tip tip-br" data-tip="{{it.stTip}}" style="display: inline-flex; padding-top: 2px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 8v4.5"></path><path d="M12 16h.01"></path></svg></span></sc-if><span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 1px; padding-right: 18px"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{it.nameColor}}">{{it.name}}</span><sc-if value="{{it.hasQuote}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; line-height: 1.35; color: #75726B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">…{{it.q1}}<mark style="background: #FDF1C7; color: #1F1E1D; border-radius: 2px">{{it.qm}}</mark>{{it.q2}}…</span></sc-if></span></button><button onClick="{{it.ctx}}" class="ib more tip tip-bl" data-tip="Действия" aria-label="Действия"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="18.5" cy="12" r="1"></circle></svg></button></div>
+</sc-for>
+<sc-if value="{{listEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding: 10px 8px; font-size: 14px; color: #75726B">Ничего не нашлось</div></sc-if>
+</sc-if>
+</div>
+<sc-if value="{{menuOn}}" hint-placeholder-val="{{ false }}">
+<div onClick="{{closeMenu}}" style="position: fixed; inset: 0; z-index: 39"></div>
+<div class="pick" role="menu" style="left: 200px; top: {{menuY}}px; width: 236px; padding: 4px">
+<sc-for list="{{menu}}" as="mi" hint-placeholder-count="6"><sc-if value="{{mi.sep}}" hint-placeholder-val="{{ false }}"><div style="height: 1px; margin: 4px 6px; background: #F0EEE7"></div></sc-if><sc-if value="{{mi.item}}" hint-placeholder-val="{{ true }}"><button onClick="{{mi.run}}" class="{{mi.cls}}" role="menuitem"><sc-if value="{{mi.i_chat}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5a3 3 0 0 1-3 3H9.3l-4.5 3.2a.5.5 0 0 1-.8-.4V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"></path></svg></sc-if><sc-if value="{{mi.i_sliders}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></sc-if><sc-if value="{{mi.i_hist}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"></path><path d="M3.5 4.5v4h4"></path><path d="M12 8v4l2.8 1.8"></path></svg></sc-if><sc-if value="{{mi.i_edit}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"></path></svg></sc-if><sc-if value="{{mi.i_export}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path><path d="M4.5 16v1.5A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5V16"></path></svg></sc-if><sc-if value="{{mi.i_retry}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"></path><path d="M20 4.5v4h-4"></path></svg></sc-if><sc-if value="{{mi.i_folder}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h3.2a2 2 0 0 1 1.5.7l1.3 1.5h6A2.5 2.5 0 0 1 20.5 9.7v7.8A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z"></path></svg></sc-if><sc-if value="{{mi.i_trash}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15"></path><path d="M9.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v2"></path><path d="M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7"></path></svg></sc-if>{{mi.l}}</button></sc-if><sc-if value="{{mi.isColors}}" hint-placeholder-val="{{ false }}"><div role="radiogroup" aria-label="Цвет области" style="display: flex; gap: 8px; padding: 8px 10px"><sc-for list="{{mi.colors}}" as="c" hint-placeholder-count="6"><button onClick="{{c.pick}}" class="{{c.cls}}" role="radio" aria-checked="{{c.on}}" aria-label="Цвет" style="width: 16px; height: 16px; background: {{c.c}}"></button></sc-for></div></sc-if></sc-for>
+</div>
+</sc-if>
+</aside>
+
+</sc-if>
+<sc-if value="{{findOpen}}" hint-placeholder-val="{{ false }}">
+<div onClick="{{closeSearch}}" style="position: absolute; inset: 0; z-index: 40; background: rgba(31,30,29,0.16)"></div>
+<div role="dialog" aria-label="Поиск источников" style="position: absolute; left: 570px; top: 96px; z-index: 41; width: 640px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(31,30,29,0.06), 0 24px 60px rgba(31,30,29,0.20); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 14px 0 18px; border-bottom: 1px solid #F0EEE7">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg>
+<sc-if value="{{findScoped}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 4px 0 10px; border-radius: 999px; background: #F0EEE7; color: #1F1E1D; font-size: 16px; font-weight: 500; white-space: nowrap">{{findScope}}<button onClick="{{findUnscope}}" aria-label="Искать во всех источниках" class="tip tip-b" data-tip="Искать везде · Backspace" style="width: 18px; height: 18px; border-radius: 999px; border: 0; background: transparent; color: #75726B; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></span></sc-if>
+<label style="flex: 1 1 0; min-width: 0"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Запрос</span>
+<input value="{{findQ}}" onChange="{{onFindQ}}" onKeyDown="{{findKey}}" autoFocus="true" placeholder="{{findPh}}" style="width: 100%; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #1F1E1D"></label>
+<button onClick="{{clearFind}}" aria-label="Очистить и закрыть" class="ib tip tip-bl" data-tip="Очистить · Esc" style="flex: 0 0 auto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"></path></svg></button>
+</div>
+<div style="max-height: 440px; overflow-y: auto; padding: 6px 8px 8px">
+<sc-for list="{{findGroups}}" as="fg" hint-placeholder-count="2">
+<div style="padding: 10px 12px 4px; font-size: 12px; line-height: 1.35; color: #A8A59B">{{fg.title}}</div>
+<sc-for list="{{fg.items}}" as="fi" hint-placeholder-count="3">
+<button onClick="{{fi.pick}}" onMouseEnter="{{fi.hover}}" aria-selected="{{fi.active}}" style="width: 100%; display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 8px; border: 0; background: {{fi.bg}}; color: #1F1E1D; cursor: pointer; text-align: left; font-size: 14px; line-height: 1.4">
+<span style="width: 16px; height: 16px; flex: 0 0 16px; display: inline-flex; color: #75726B" aria-hidden="true">
+<sc-if value="{{fi.kFile}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"></path><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"></path></svg></sc-if>
+<sc-if value="{{fi.kLink}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17"></path><path d="M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5s1.1-6 3.5-8.5z"></path></svg></sc-if>
+<sc-if value="{{fi.kChat}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5a3 3 0 0 1-3 3H9.3l-4.5 3.2a.5.5 0 0 1-.8-.4V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"></path></svg></sc-if>
+<sc-if value="{{fi.kDoc}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"></path><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"></path><path d="M9 13.5h6M9 16.5h4"></path></svg></sc-if>
+<sc-if value="{{fi.isCmd}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></sc-if>
+</span>
+<span style="flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{fi.pre}}<mark style="background: #FDF0C4; color: inherit; border-radius: 3px">{{fi.hit}}</mark>{{fi.post}}</span>
+<span style="flex: 1 1 0"></span>
+<sc-if value="{{fi.hasWhere}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; line-height: 1.4; color: #A8A59B; white-space: nowrap">{{fi.where}}</span></sc-if>
+<sc-if value="{{fi.hasKey}}" hint-placeholder-val="{{ false }}"><kbd>{{fi.key}}</kbd></sc-if>
+</button>
+</sc-for>
+</sc-for>
+<sc-if value="{{findNone}}" hint-placeholder-val="{{ false }}"><div style="padding: 18px 12px; font-size: 14px; color: #75726B">{{findNoneText}}</div></sc-if>
+</div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 18px; height: 34px; font-size: 12px; line-height: 1.35; color: #A8A59B">
+<span><b>↑↓</b> навигация</span><span><b>↵</b> открыть</span><span><b>esc</b> отмена</span><sc-if value="{{findScoped}}" hint-placeholder-val="{{ false }}"><span><b>Backspace</b> искать везде</span></sc-if>
+</div>
+</div>
+</sc-if>
+<!-- ОТКРЫТЫЙ ИСТОЧНИК: тот же редактор, что у документов папки; сохранение вручную, каждое — версия -->
+<main aria-label="Источник" style="position: relative; flex: 1 1 0; min-width: 0; height: 900px; display: flex; flex-direction: column; background: #FFFFFF">
+<div style="flex: 0 0 auto; display: flex; align-items: center; gap: 4px; height: 48px; padding: 0 8px; border-bottom: 1px solid #EFEDE6; background: #FAF9F5"><button onClick="{{toggleSide}}" class="ib tip tip-br" data-tip="{{sideTip}}" aria-label="{{sideTip}}" aria-pressed="{{sideOpen}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M9 4v16"></path></svg></button><span style="min-width: 0; margin-left: 4px; display: inline-flex; align-items: center; font-size: 16px; line-height: 1.4; white-space: nowrap; overflow: hidden"><span style="color: #75726B">Источники</span><span style="margin: 0 7px; color: #A8A59B" aria-hidden="true">/</span><span aria-hidden="true" style="display: inline-flex; flex: 0 0 auto; margin-right: 7px; color: {{cur.icColor}}"><sc-if value="{{cur.kFile}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"></path><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"></path></svg></sc-if><sc-if value="{{cur.kLink}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17"></path><path d="M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5s1.1-6 3.5-8.5z"></path></svg></sc-if><sc-if value="{{cur.kChat}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5a3 3 0 0 1-3 3H9.3l-4.5 3.2a.5.5 0 0 1-.8-.4V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"></path></svg></sc-if><sc-if value="{{cur.kDoc}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"></path><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"></path><path d="M9 13.5h6M9 16.5h4"></path></svg></sc-if></span><span style="font-weight: 500; overflow: hidden; text-overflow: ellipsis">{{cur.name}}</span></span><span class="tip tip-b" data-tip="Все правки сохранены" aria-label="Сохранено" style="display: inline-flex; margin-left: 6px; color: #15803D"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg></span><div style="flex: 1 1 0"></div><div role="radiogroup" aria-label="Вид" style="display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: #F0EEE7">
+<button role="radio" aria-checked="{{viewVisual}}" onClick="{{toVisual}}" class="tip tip-b" data-tip="Визуальный режим" aria-label="Визуальный режим" style="width: 30px; height: 26px; border-radius: 6px; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; background: {{visBg}}; color: {{visFg}}; box-shadow: {{visShadow}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14"></path><path d="M5 11h10"></path><path d="M5 16h14"></path></svg></button>
+<button role="radio" aria-checked="{{viewSource}}" onClick="{{toSource}}" class="tip tip-b" data-tip="Исходный Markdown" aria-label="Исходный Markdown" style="width: 30px; height: 26px; border-radius: 6px; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; background: {{srcBg}}; color: {{srcFg}}; box-shadow: {{srcShadow}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"></rect><path d="M6 15V9l2.5 3L11 9v6"></path><path d="M15.5 9v6"></path><path d="m13.5 13 2 2 2-2"></path></svg></button>
+</div><span style="position: relative; display: inline-flex; margin-left: 4px"><button onClick="{{toggleToc}}" aria-haspopup="menu" aria-expanded="{{tocOpen}}" class="ib tip tip-b {{tocCls}}" data-tip="Оглавление" aria-label="Оглавление"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg></button></span><button onClick="{{openSettingsCur}}" class="ib tip tip-bl" data-tip="Настройки источника" aria-label="Настройки источника"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></button></div>
+<sc-if value="{{tocOpen}}" hint-placeholder-val="{{ false }}">
+<div role="menu" aria-label="Оглавление" class="pick" style="top: 44px; right: 8px; z-index: 40; width: 280px; padding: 6px">
+<sc-for list="{{toc}}" as="tc" hint-placeholder-count="3">
+<button role="menuitem" aria-current="{{tc.on}}" onClick="{{tc.go}}" class="mrow" style="padding: 7px 8px 7px {{tc.pad}}px; background: {{tc.bg}}; font-weight: {{tc.weight}}; color: {{tc.fg}}">
+<span style="flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{tc.l}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if><div style="flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 40px max(48px, calc((100% - 720px) / 2)) 120px">
+<h1 id="stoc-title" style="scroll-margin-top: 24px; margin: 0 0 10px; font-size: 26px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em">{{cur.title}}</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 24px; font-size: 14px; color: #75726B"><span>{{cur.meta}}</span><sc-if value="{{cur.hasChips}}" hint-placeholder-val="{{ true }}"><span style="width: 3px; height: 3px; border-radius: 50%; background: #C9C6BB"></span></sc-if><sc-for list="{{cur.areas}}" as="ca" hint-placeholder-count="1"><span class="area" style="cursor: default">{{ca}}</span></sc-for><sc-for list="{{cur.tags}}" as="ct" hint-placeholder-count="2"><span class="tag" style="cursor: default">{{ct}}</span></sc-for></div>
+<sc-if value="{{noView}}" hint-placeholder-val="{{ true }}"><sc-if value="{{cur.err}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding: 12px 14px; border-radius: 12px; background: #FEF3EE; border: 1px solid #F8D9C8"><span style="display: inline-flex; color: #C2410C"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 8v4.5"></path><path d="M12 16h.01"></path></svg></span><span style="flex: 1 1 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 16px; font-weight: 500">Не удалось прочитать файл</span><span style="font-size: 14px; color: #75726B">Скан без текстового слоя: в нём только изображения страниц</span></span><button onClick="{{ocr}}" class="btn-ink">Распознать текст</button><button class="btn-line">Заменить файл</button></div></sc-if>
+<sc-if value="{{cur.idx}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; padding: 12px 14px; border-radius: 12px; background: #F7F7FE; border: 1px solid #E3E3FA"><span style="display: flex; align-items: baseline; gap: 8px"><span style="flex: 1 1 0; font-size: 16px; font-weight: 500">{{cur.idxTitle}}</span><span class="num" style="font-size: 12px; line-height: 1.35; color: #75726B">{{cur.pct}}%</span></span><div class="bar"><span style="width: {{cur.pct}}%"></span></div></div></sc-if>
+<!-- содержимое источника (под метаданными) — rendered или raw Markdown --><sc-if value="{{viewVisual}}" hint-placeholder-val="{{ true }}"><sc-for list="{{cur.blocks}}" as="b" hint-placeholder-count="4"><sc-if value="{{b.h}}" hint-placeholder-val="{{ false }}"><h2 id="{{b.id}}" style="margin: 26px 0 8px; scroll-margin-top: 24px; font-size: 18px; font-weight: 600; line-height: 1.35; letter-spacing: -0.005em; color: #1F1E1D">{{b.t}}</h2></sc-if><sc-if value="{{b.p}}" hint-placeholder-val="{{ true }}"><p style="margin: 0 0 14px; font-size: 16px; line-height: 1.6; color: #1F1E1D">{{b.t}}</p></sc-if></sc-for></sc-if><sc-if value="{{viewSource}}" hint-placeholder-val="{{ false }}"><pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.6; color: #1F1E1D; white-space: pre-wrap">{{cur.md}}</pre></sc-if><!--/body--></sc-if><sc-if value="{{viewing}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 10px; margin-bottom: 24px; padding: 8px 8px 8px 14px; border-radius: 12px; background: {{hv.bg}}; border: 1px solid {{hv.bd}}"><span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 16px; font-weight: 500">{{hv.title}}</span><span style="font-size: 12px; line-height: 1.35; color: #66645E">{{hv.sub}}</span></span><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; line-height: 1.35; color: #66645E; white-space: nowrap">Изменения<button onClick="{{toggleDiff}}" role="switch" aria-checked="{{diffOn}}" aria-label="Подсветить изменения" class="{{diffCls}}"></button></span><span style="width: 1px; height: 20px; background: #E3E1D8"></span><sc-if value="{{hv.old}}" hint-placeholder-val="{{ true }}"><button onClick="{{hv.restore}}" class="btn-ink" style="height: 36px">Восстановить</button></sc-if><button onClick="{{backToCur}}" class="ib tip tip-bl" data-tip="{{hv.backTip}}" aria-label="{{hv.backTip}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"></path></svg></button></div></sc-if><sc-if value="{{viewing}}" hint-placeholder-val="{{ false }}"><sc-for list="{{hv.paras}}" as="hp" hint-placeholder-count="3"><p style="margin: 0 0 14px; font-size: 16px; line-height: 1.6; color: #1F1E1D"><sc-for list="{{hp}}" as="sg" hint-placeholder-count="2"><span class="{{sg.c}}">{{sg.t}}</span></sc-for></p></sc-for></sc-if>
+</div>
+<div style="position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; border: 1px solid #E3E1D8; background: #FFFFFF; box-shadow: 0 8px 24px rgba(31,30,29,0.12); white-space: nowrap"><button onClick="{{openSettingsCur}}" class="chip tip tip-t" data-tip="Области, теги и настройки"><span style="color: #1D4ED8; display: inline-flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"></path><path d="M12 6.5v14"></path></svg></span>{{cur.areaTxt}}<span style="color: #6D28D9; font-family: 'JetBrains Mono', monospace; font-size: 10.5px">{{cur.tagTxt}}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><span style="width: 1px; height: 18px; background: #EFEDE6" aria-hidden="true"></span><span style="position: relative; display: inline-flex"><button onClick="{{toggleHPopIsl}}" class="chip tip tip-t" data-tip="История версий" aria-haspopup="dialog" aria-expanded="{{hpopIsl}}" style="color: {{islVerFg}}; background: {{islVerBg}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#66645E" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"></path><path d="M3.5 4.5v4h4"></path><path d="M12 8v4l2.8 1.8"></path></svg><span class="num">{{islVer}}</span></button><sc-if value="{{hpopIsl}}" hint-placeholder-val="{{ false }}"><div onClick="{{closeHPop}}" style="position: fixed; inset: 0; z-index: 39"></div><div class="pick" role="dialog" aria-label="Версии" style="left: 50%; bottom: 40px; transform: translateX(-50%); width: max-content; min-width: 230px; padding: 0; white-space: normal"><div style="display: flex; align-items: center; height: 36px; padding: 0 12px; font-size: 12px; line-height: 1.35; color: #75726B; border-bottom: 1px solid #F0EEE7"><span style="flex: 1 1 0">Версии · {{versN}}</span></div><div style="padding: 4px; max-height: 280px; overflow-y: auto"><sc-for list="{{versTop}}" as="w" hint-placeholder-count="3"><button onClick="{{w.pick}}" class="{{w.cls}}" aria-current="{{w.on}}"><span class="num" style="flex: 0 0 auto; font-size: 16px; font-weight: 500; color: #1F1E1D">{{w.n}}</span><sc-if value="{{w.current}}" hint-placeholder-val="{{ false }}"><span style="flex: 0 0 auto; font-size: 14px; color: #66645E">текущая</span></sc-if><span style="flex: 1 1 0; min-width: 12px"></span><span class="num" style="flex: 0 0 auto; font-size: 14px"><span style="color: #15803D">{{w.plus}}</span> <span style="color: #B42318">{{w.minus}}</span></span><span class="num" style="flex: 0 0 auto; margin-left: 4px; font-size: 14px; color: #66645E">{{w.at}}</span></button></sc-for></div></div></sc-if></span><span style="width: 1px; height: 18px; background: #EFEDE6" aria-hidden="true"></span><button class="chip tip tip-t" data-tip="Нет несохранённых правок" style="color: #A8A59B; cursor: default"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9.5L19 7.5V18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 1-2z"></path><path d="M9 4v4h6"></path><path d="M9 20v-5h6v5"></path></svg>Сохранить</button><span style="position: relative; display: inline-flex"><button onClick="{{toggleIslMenu}}" class="ib tip tip-t" data-tip="Ещё" aria-label="Ещё" aria-haspopup="menu" aria-expanded="{{islMenuOn}}" style="width: 30px; height: 30px; border-radius: 999px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="18.5" cy="12" r="1"></circle></svg></button><sc-if value="{{islMenuOn}}" hint-placeholder-val="{{ false }}"><div onClick="{{closeIslMenu}}" style="position: fixed; inset: 0; z-index: 39"></div><div class="pick" role="menu" style="right: -4px; bottom: 40px; width: 236px; padding: 4px; white-space: normal"><sc-for list="{{islMenu}}" as="mi" hint-placeholder-count="5"><sc-if value="{{mi.sep}}" hint-placeholder-val="{{ false }}"><div style="height: 1px; margin: 4px 6px; background: #F0EEE7"></div></sc-if><sc-if value="{{mi.item}}" hint-placeholder-val="{{ true }}"><button onClick="{{mi.run}}" class="{{mi.cls}}" role="menuitem"><sc-if value="{{mi.i_chat}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5a3 3 0 0 1-3 3H9.3l-4.5 3.2a.5.5 0 0 1-.8-.4V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"></path></svg></sc-if><sc-if value="{{mi.i_sliders}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></sc-if><sc-if value="{{mi.i_hist}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"></path><path d="M3.5 4.5v4h4"></path><path d="M12 8v4l2.8 1.8"></path></svg></sc-if><sc-if value="{{mi.i_edit}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"></path></svg></sc-if><sc-if value="{{mi.i_export}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path><path d="M4.5 16v1.5A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5V16"></path></svg></sc-if><sc-if value="{{mi.i_retry}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"></path><path d="M20 4.5v4h-4"></path></svg></sc-if><sc-if value="{{mi.i_folder}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h3.2a2 2 0 0 1 1.5.7l1.3 1.5h6A2.5 2.5 0 0 1 20.5 9.7v7.8A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z"></path></svg></sc-if><sc-if value="{{mi.i_trash}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15"></path><path d="M9.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v2"></path><path d="M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7"></path></svg></sc-if>{{mi.l}}</button></sc-if></sc-for></div></sc-if></span></div>
+</main>
+
+<!-- Обоснование решения (вне интерфейса) -->
+<section aria-label="Обоснование" style="flex: 0 0 340px; height: 900px; box-sizing: border-box; padding: 28px 24px; border-left: 1px dashed #DAD8CE; background: #F4F3EE; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.4; color: #3D3B37">
+<div style="font-size: 12px; line-height: 1.35; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #75726B">Почему так</div>
+<sc-for list="{{notes}}" as="nt" hint-placeholder-count="6">
+<div style="display: flex; gap: 10px">
+<span style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 50%; background: #E8E8FB; color: #4A4ACF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">{{nt.n}}</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; color: #1F1E1D">{{nt.t}}</span><span>{{nt.d}}</span></div>
+</div>
+</sc-for>
+<div style="margin-top: 4px; padding-top: 12px; border-top: 1px solid #E3E1D8; font-size: 12px; line-height: 1.35; color: #75726B">Попробуйте: «+» у Областей и Тегов, двойной клик по области или карандаш у тегов, правый клик по области (цвет, удаление), «…» у источника → «Настройки источника», «v3» на островке → выбор версии (переключатель «Изменения», «Восстановить»), строку с ошибкой, <kbd>Ctrl + U</kbd>.</div>
+</section>
+<sc-if value="{{upOpen}}" hint-placeholder-val="{{ false }}">
+<div onClick="{{closeUpload}}" style="position: absolute; left: 0; top: 0; bottom: 0; right: 340px; z-index: 70; background: rgba(31,30,29,0.18)"></div>
+<div role="dialog" aria-modal="true" aria-label="Добавить источники" style="position: absolute; z-index: 71; left: calc(48px + (100% - 340px - 48px) / 2); top: 50%; transform: translate(-50%, -50%); width: 560px; max-height: 820px; box-sizing: border-box; display: flex; flex-direction: column; border-radius: 14px; border: 1px solid #E3E1D8; background: #FFFFFF; box-shadow: 0 24px 64px rgba(31,30,29,0.18); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 10px 0 20px; flex: 0 0 auto"><span style="flex: 1 1 0; font-size: 16px; line-height: 1.4; font-weight: 600">Добавить источники</span><button onClick="{{closeUpload}}" class="ib tip tip-bl" data-tip="Закрыть · Esc" aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"></path></svg></button></div>
+<div style="padding: 0 20px 14px; flex: 0 0 auto"><div class="seg" role="tablist" style="width: 240px"><button onClick="{{modeFiles}}" class="{{up.filesCls}}" role="tab" aria-selected="{{up.isFiles}}">Файлы</button><button onClick="{{modeLink}}" class="{{up.linkCls}}" role="tab" aria-selected="{{up.isLink}}">Ссылка</button></div></div>
+<div style="flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: 0 20px 18px; display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{up.isFiles}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{addFile}}" class="drop" style="flex-direction: column; justify-content: center; gap: 8px; height: 112px; font: inherit; color: #1F1E1D"><span style="width: 36px; height: 36px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E8E6DC; display: inline-flex; align-items: center; justify-content: center; color: #66645E"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4.5"></path><path d="m7.5 9 4.5-4.5L16.5 9"></path><path d="M4.5 15v2.5A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5V15"></path></svg></span><span style="font-size: 16px">Перетащите файлы или <span style="color: #4A4ACF; font-weight: 500">выберите</span></span></button>
+<sc-if value="{{up.hasQueue}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 2px; margin: -6px -10px 0">
+<sc-for list="{{up.queue}}" as="f" hint-placeholder-count="4">
+<div class="qrow"><span style="width: 32px; height: 32px; flex: 0 0 32px; border-radius: 8px; background: {{f.tint}}; color: {{f.hue}}; display: inline-flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 600; letter-spacing: 0.02em">{{f.ext}}</span><div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 5px"><div style="display: flex; align-items: baseline; gap: 8px"><span style="flex: 1 1 0; min-width: 0; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.name}}</span><span class="num" style="flex: 0 0 auto; font-size: 12px; line-height: 1.35; color: {{f.stColor}}">{{f.status}}</span></div><sc-if value="{{f.busy}}" hint-placeholder-val="{{ false }}"><div class="bar"><span style="width: {{f.pct}}%"></span></div></sc-if><sc-if value="{{f.idle}}" hint-placeholder-val="{{ true }}"><span class="num" style="font-size: 12px; line-height: 1.35; color: #A8A59B">{{f.meta}}</span></sc-if></div><sc-if value="{{f.err}}" hint-placeholder-val="{{ false }}"><button onClick="{{f.retry}}" class="ib tip tip-bl" data-tip="Распознать текст на скане" aria-label="Распознать текст на скане" style="width: 26px; height: 26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"></path><path d="M20 4.5v4h-4"></path></svg></button></sc-if><sc-if value="{{f.ok}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; color: #15803D"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></sc-if><button onClick="{{f.remove}}" class="ib qx tip tip-bl" data-tip="Убрать из списка" aria-label="Убрать из списка" style="width: 26px; height: 26px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"></path></svg></button></div>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{up.isLink}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid #DAD8CE; background: #FFFFFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg><input value="{{up.url}}" onChange="{{onUrl}}" placeholder="https://" aria-label="Адрес страницы или PDF" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #1F1E1D"></div>
+<sc-if value="{{up.hasUrl}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 12px; padding: 12px; border: 1px solid #E8E6DC; border-radius: 12px; background: #FAF9F5"><span style="width: 36px; height: 36px; flex: 0 0 36px; border-radius: 8px; background: #B31B1B; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">arX</span><div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 500; line-height: 1.4">Retrieval-Augmented Generation for Large Language Models: A Survey</span><span style="font-size: 12px; line-height: 1.35; color: #75726B">arxiv.org · есть PDF, 21 стр.</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; gap: 10px"><span style="flex: 1 1 0; font-size: 16px">Следить за изменениями</span><button onClick="{{toggleWatch}}" role="switch" aria-checked="{{up.watch}}" aria-label="Следить за изменениями" class="{{up.watchCls}}"></button></div><sc-if value="{{up.watch}}" hint-placeholder-val="{{ true }}"><div class="seg" role="radiogroup" aria-label="Как часто проверять"><sc-for list="{{up.freq}}" as="fq" hint-placeholder-count="3"><button onClick="{{fq.pick}}" class="{{fq.cls}}" role="radio" aria-checked="{{fq.on}}">{{fq.l}}</button></sc-for></div></sc-if></div>
+</sc-if>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 14px; padding-top: 16px; border-top: 1px solid #F0EEE7">
+<div class="fld"><span class="lbl">Области</span><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><sc-for list="{{up.areas}}" as="c" hint-placeholder-count="2"><button onClick="{{c.remove}}" class="{{c.cls}} tip tip-t" data-tip="Убрать" aria-label="Убрать {{c.name}}">{{c.label}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"></path></svg></button></sc-for><sc-for list="{{up.areasSug}}" as="c" hint-placeholder-count="2"><button onClick="{{c.add}}" class="sug tip tip-t" data-tip="Предложено по содержанию · добавить"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="qa-upAreas"><stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop><stop offset="1" stop-color="#5B5BD6" stop-opacity="0"></stop></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#qa-upAreas)"></circle><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z" fill="#5B5BD6" stroke="#5B5BD6" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="12.3" cy="11.8" r="3.2" fill="#5B5BD6"></circle></svg>{{c.label}}</button></sc-for><span style="position: relative; display: inline-flex"><button onClick="{{apOpen_upAreas}}" class="addc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Область</button><sc-if value="{{apShow_upAreas}}" hint-placeholder-val="{{ false }}"><div onClick="{{apClose}}" style="position: fixed; inset: 0; z-index: 79"></div><div class="pick" style="z-index: 80; left: 0; top: 30px; width: 260px"><div style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px; border-bottom: 1px solid #F0EEE7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A8A59B" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg><input value="{{ap.q}}" onChange="{{onApQ}}" onKeyDown="{{onApKey}}" autoFocus="true" placeholder="{{ap.ph}}" aria-label="{{ap.ph}}" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px"></div><div style="max-height: 220px; overflow-y: auto; padding: 4px"><sc-for list="{{ap.items}}" as="o" hint-placeholder-count="4"><button onClick="{{o.toggle}}" class="mi" role="menuitemcheckbox" aria-checked="{{o.on}}" style="gap: 10px"><span class="{{o.cb}}"><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg></sc-if></span><sc-if value="{{o.isArea}}" hint-placeholder-val="{{ true }}"><span style="width: 8px; height: 8px; border-radius: 3px; background: {{o.dot}}; flex: 0 0 8px"></span><span style="flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{o.name}}</span></sc-if><sc-if value="{{o.isTag}}" hint-placeholder-val="{{ false }}"><span style="flex: 1 1 0; font: 14px 'JetBrains Mono', monospace; color: #6D28D9">#{{o.name}}</span></sc-if></button></sc-for><sc-if value="{{ap.none}}" hint-placeholder-val="{{ false }}"><div style="padding: 8px 10px; font-size: 14px; color: #75726B">Нет совпадений</div></sc-if></div><sc-if value="{{ap.canCreate}}" hint-placeholder-val="{{ false }}"><div style="padding: 4px; border-top: 1px solid #F0EEE7"><button onClick="{{apCreate}}" class="pick-foot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A4ACF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span style="color: #4A4ACF">{{ap.createLabel}}</span></button></div></sc-if></div></sc-if></span></div>
+</div>
+<div class="fld"><span class="lbl">Теги</span><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><sc-for list="{{up.tags}}" as="c" hint-placeholder-count="2"><button onClick="{{c.remove}}" class="{{c.cls}} tip tip-t" data-tip="Убрать" aria-label="Убрать {{c.name}}">{{c.label}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"></path></svg></button></sc-for><sc-for list="{{up.tagsSug}}" as="c" hint-placeholder-count="2"><button onClick="{{c.add}}" class="sug tip tip-t" data-tip="Предложено по содержанию · добавить"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="qa-upTags"><stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop><stop offset="1" stop-color="#5B5BD6" stop-opacity="0"></stop></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#qa-upTags)"></circle><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z" fill="#5B5BD6" stroke="#5B5BD6" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="12.3" cy="11.8" r="3.2" fill="#5B5BD6"></circle></svg>{{c.label}}</button></sc-for><span style="position: relative; display: inline-flex"><button onClick="{{apOpen_upTags}}" class="addc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Тег</button><sc-if value="{{apShow_upTags}}" hint-placeholder-val="{{ false }}"><div onClick="{{apClose}}" style="position: fixed; inset: 0; z-index: 79"></div><div class="pick" style="z-index: 80; left: 0; top: 30px; width: 260px"><div style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px; border-bottom: 1px solid #F0EEE7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A8A59B" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg><input value="{{ap.q}}" onChange="{{onApQ}}" onKeyDown="{{onApKey}}" autoFocus="true" placeholder="{{ap.ph}}" aria-label="{{ap.ph}}" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px"></div><div style="max-height: 220px; overflow-y: auto; padding: 4px"><sc-for list="{{ap.items}}" as="o" hint-placeholder-count="4"><button onClick="{{o.toggle}}" class="mi" role="menuitemcheckbox" aria-checked="{{o.on}}" style="gap: 10px"><span class="{{o.cb}}"><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg></sc-if></span><sc-if value="{{o.isArea}}" hint-placeholder-val="{{ true }}"><span style="width: 8px; height: 8px; border-radius: 3px; background: {{o.dot}}; flex: 0 0 8px"></span><span style="flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{o.name}}</span></sc-if><sc-if value="{{o.isTag}}" hint-placeholder-val="{{ false }}"><span style="flex: 1 1 0; font: 14px 'JetBrains Mono', monospace; color: #6D28D9">#{{o.name}}</span></sc-if></button></sc-for><sc-if value="{{ap.none}}" hint-placeholder-val="{{ false }}"><div style="padding: 8px 10px; font-size: 14px; color: #75726B">Нет совпадений</div></sc-if></div><sc-if value="{{ap.canCreate}}" hint-placeholder-val="{{ false }}"><div style="padding: 4px; border-top: 1px solid #F0EEE7"><button onClick="{{apCreate}}" class="pick-foot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A4ACF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span style="color: #4A4ACF">{{ap.createLabel}}</span></button></div></sc-if></div></sc-if></span></div>
+</div>
+</div>
+</div>
+<div style="flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 12px 16px 12px 20px; border-top: 1px solid #F0EEE7"><span class="num" style="flex: 1 1 0; font-size: 12px; line-height: 1.35; color: {{up.footColor}}">{{up.foot}}</span><button onClick="{{closeUpload}}" class="btn-line">Отмена</button><button onClick="{{submit}}" class="btn-ink" disabled="{{up.cantSubmit}}">{{up.submit}}</button></div>
+</div>
+</sc-if>
+<sc-if value="{{setOpen}}" hint-placeholder-val="{{ false }}">
+<div onClick="{{closeSet}}" style="position: absolute; left: 0; top: 0; bottom: 0; right: 340px; z-index: 70; background: rgba(31,30,29,0.18)"></div>
+<div role="dialog" aria-modal="true" aria-label="Настройки источника" style="position: absolute; z-index: 71; left: calc(48px + (100% - 340px - 48px) / 2); top: 50%; transform: translate(-50%, -50%); width: 520px; max-height: 820px; box-sizing: border-box; display: flex; flex-direction: column; border-radius: 14px; border: 1px solid #E3E1D8; background: #FFFFFF; box-shadow: 0 24px 64px rgba(31,30,29,0.18); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 10px 0 20px; flex: 0 0 auto"><span style="width: 30px; height: 30px; flex: 0 0 30px; border-radius: 8px; background: #F4F3EE; color: {{set.icColor}}; display: inline-flex; align-items: center; justify-content: center"><sc-if value="{{set.kFile}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"></path><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"></path></svg></sc-if><sc-if value="{{set.kLink}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17"></path><path d="M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5s1.1-6 3.5-8.5z"></path></svg></sc-if><sc-if value="{{set.kChat}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5a3 3 0 0 1-3 3H9.3l-4.5 3.2a.5.5 0 0 1-.8-.4V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"></path></svg></sc-if><sc-if value="{{set.kDoc}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"></path><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"></path><path d="M9 13.5h6M9 16.5h4"></path></svg></sc-if></span><span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 1.4; font-weight: 600">Настройки источника</span><span style="font-size: 12px; line-height: 1.35; color: #75726B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{set.kindLabel}}</span></span><button onClick="{{closeSet}}" class="ib tip tip-bl" data-tip="Закрыть · Esc" aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"></path></svg></button></div>
+<div style="flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 18px">
+<label class="fld"><span class="lbl">Название</span><input class="inp" value="{{set.name}}" onChange="{{onSetName}}" style="height: 36px"></label>
+<div class="fld"><span class="lbl">Области</span><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><sc-for list="{{set.areas}}" as="c" hint-placeholder-count="2"><button onClick="{{c.remove}}" class="{{c.cls}} tip tip-t" data-tip="Убрать" aria-label="Убрать {{c.name}}">{{c.label}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"></path></svg></button></sc-for><span style="position: relative; display: inline-flex"><button onClick="{{apOpen_setAreas}}" class="addc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Область</button><sc-if value="{{apShow_setAreas}}" hint-placeholder-val="{{ false }}"><div onClick="{{apClose}}" style="position: fixed; inset: 0; z-index: 79"></div><div class="pick" style="z-index: 80; left: 0; top: 30px; width: 260px"><div style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px; border-bottom: 1px solid #F0EEE7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A8A59B" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg><input value="{{ap.q}}" onChange="{{onApQ}}" onKeyDown="{{onApKey}}" autoFocus="true" placeholder="{{ap.ph}}" aria-label="{{ap.ph}}" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px"></div><div style="max-height: 220px; overflow-y: auto; padding: 4px"><sc-for list="{{ap.items}}" as="o" hint-placeholder-count="4"><button onClick="{{o.toggle}}" class="mi" role="menuitemcheckbox" aria-checked="{{o.on}}" style="gap: 10px"><span class="{{o.cb}}"><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg></sc-if></span><sc-if value="{{o.isArea}}" hint-placeholder-val="{{ true }}"><span style="width: 8px; height: 8px; border-radius: 3px; background: {{o.dot}}; flex: 0 0 8px"></span><span style="flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{o.name}}</span></sc-if><sc-if value="{{o.isTag}}" hint-placeholder-val="{{ false }}"><span style="flex: 1 1 0; font: 14px 'JetBrains Mono', monospace; color: #6D28D9">#{{o.name}}</span></sc-if></button></sc-for><sc-if value="{{ap.none}}" hint-placeholder-val="{{ false }}"><div style="padding: 8px 10px; font-size: 14px; color: #75726B">Нет совпадений</div></sc-if></div><sc-if value="{{ap.canCreate}}" hint-placeholder-val="{{ false }}"><div style="padding: 4px; border-top: 1px solid #F0EEE7"><button onClick="{{apCreate}}" class="pick-foot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A4ACF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span style="color: #4A4ACF">{{ap.createLabel}}</span></button></div></sc-if></div></sc-if></span></div>
+</div>
+<div class="fld"><span class="lbl">Теги</span><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><sc-for list="{{set.tags}}" as="c" hint-placeholder-count="2"><button onClick="{{c.remove}}" class="{{c.cls}} tip tip-t" data-tip="Убрать" aria-label="Убрать {{c.name}}">{{c.label}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"></path></svg></button></sc-for><span style="position: relative; display: inline-flex"><button onClick="{{apOpen_setTags}}" class="addc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Тег</button><sc-if value="{{apShow_setTags}}" hint-placeholder-val="{{ false }}"><div onClick="{{apClose}}" style="position: fixed; inset: 0; z-index: 79"></div><div class="pick" style="z-index: 80; left: 0; top: 30px; width: 260px"><div style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px; border-bottom: 1px solid #F0EEE7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A8A59B" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg><input value="{{ap.q}}" onChange="{{onApQ}}" onKeyDown="{{onApKey}}" autoFocus="true" placeholder="{{ap.ph}}" aria-label="{{ap.ph}}" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px"></div><div style="max-height: 220px; overflow-y: auto; padding: 4px"><sc-for list="{{ap.items}}" as="o" hint-placeholder-count="4"><button onClick="{{o.toggle}}" class="mi" role="menuitemcheckbox" aria-checked="{{o.on}}" style="gap: 10px"><span class="{{o.cb}}"><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg></sc-if></span><sc-if value="{{o.isArea}}" hint-placeholder-val="{{ true }}"><span style="width: 8px; height: 8px; border-radius: 3px; background: {{o.dot}}; flex: 0 0 8px"></span><span style="flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{o.name}}</span></sc-if><sc-if value="{{o.isTag}}" hint-placeholder-val="{{ false }}"><span style="flex: 1 1 0; font: 14px 'JetBrains Mono', monospace; color: #6D28D9">#{{o.name}}</span></sc-if></button></sc-for><sc-if value="{{ap.none}}" hint-placeholder-val="{{ false }}"><div style="padding: 8px 10px; font-size: 14px; color: #75726B">Нет совпадений</div></sc-if></div><sc-if value="{{ap.canCreate}}" hint-placeholder-val="{{ false }}"><div style="padding: 4px; border-top: 1px solid #F0EEE7"><button onClick="{{apCreate}}" class="pick-foot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A4ACF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span style="color: #4A4ACF">{{ap.createLabel}}</span></button></div></sc-if></div></sc-if></span></div>
+</div>
+<sc-if value="{{set.isLink}}" hint-placeholder-val="{{ false }}"><div class="fld" style="padding-top: 16px; border-top: 1px solid #F0EEE7"><span class="lbl">Проверять обновления</span><div class="seg" role="radiogroup" aria-label="Проверять обновления"><sc-for list="{{set.freq}}" as="fq" hint-placeholder-count="4"><button onClick="{{fq.pick}}" class="{{fq.cls}}" role="radio" aria-checked="{{fq.on}}">{{fq.l}}</button></sc-for></div><div style="display: flex; align-items: center; gap: 10px; margin-top: 6px"><span class="num" style="flex: 1 1 0; font-size: 14px; color: #75726B">{{set.checked}}</span><button onClick="{{checkNow}}" class="btn-line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"></path><path d="M20 4.5v4h-4"></path></svg>Проверить сейчас</button></div></div></sc-if>
+<sc-if value="{{set.isFile}}" hint-placeholder-val="{{ true }}"><div class="fld" style="padding-top: 16px; border-top: 1px solid #F0EEE7"><span class="lbl">Файл</span><div style="display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; border: 1px solid #E8E6DC; border-radius: 10px"><span style="width: 30px; height: 30px; flex: 0 0 30px; border-radius: 8px; background: #FDECEC; color: #B42318; display: inline-flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 600">{{set.ext}}</span><span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{set.file}}</span><span class="num" style="font-size: 12px; line-height: 1.35; color: #75726B">{{set.size}}</span></span><button class="ib tip tip-b" data-tip="Скачать оригинал" aria-label="Скачать оригинал"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path><path d="M4.5 16v1.5A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5V16"></path></svg></button><button class="ib tip tip-bl" data-tip="Заменить файл" aria-label="Заменить файл"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4.5"></path><path d="m7.5 9 4.5-4.5L16.5 9"></path><path d="M4.5 15v2.5A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5V15"></path></svg></button></div><div style="display: flex; align-items: center; gap: 10px; margin-top: 6px"><span style="flex: 1 1 0; font-size: 16px">Распознавать текст на сканах</span><button onClick="{{toggleOcr}}" role="switch" aria-checked="{{set.ocr}}" aria-label="Распознавать текст на сканах" class="{{set.ocrCls}}"></button></div></div></sc-if>
+<sc-if value="{{set.isSaved}}" hint-placeholder-val="{{ false }}"><div class="fld" style="padding-top: 16px; border-top: 1px solid #F0EEE7"><span class="lbl">Сохранено из</span><div style="display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; border: 1px solid #E8E6DC; border-radius: 10px"><span style="display: inline-flex; color: {{set.icColor}}"><sc-if value="{{set.kFile}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"></path><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"></path></svg></sc-if><sc-if value="{{set.kLink}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17"></path><path d="M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5s1.1-6 3.5-8.5z"></path></svg></sc-if><sc-if value="{{set.kChat}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5a3 3 0 0 1-3 3H9.3l-4.5 3.2a.5.5 0 0 1-.8-.4V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"></path></svg></sc-if><sc-if value="{{set.kDoc}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"></path><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"></path><path d="M9 13.5h6M9 16.5h4"></path></svg></sc-if></span><span style="flex: 1 1 0; min-width: 0; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{set.origin}}</span><button class="btn-line" style="height: 28px">Открыть</button></div></div></sc-if>
+</div>
+<div style="flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 12px 16px 12px 12px; border-top: 1px solid #F0EEE7"><button onClick="{{deleteSet}}" class="mi mi-danger" style="width: auto; height: 36px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15"></path><path d="M9.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v2"></path><path d="M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7"></path></svg>Удалить источник</button><div style="flex: 1 1 0"></div><button onClick="{{closeSet}}" class="btn-ink">Готово</button></div>
+</div>
+</sc-if>
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; left: {{toastX}}px; bottom: 76px; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 8px 0 14px; border-radius: 10px; background: #1F1E1D; color: #FAF9F5; font-size: 14px; line-height: 1.4; box-shadow: 0 8px 24px rgba(31,30,29,0.2); white-space: nowrap">{{toast}}<sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}"><button onClick="{{undo}}" style="height: 26px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: #A5A5EC; font: inherit; font-weight: 500; cursor: pointer">Отменить</button></sc-if><span style="width: 4px"></span></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1780,"height":900}}'>
+const COLORS = ['#3B82F6', '#0EA5E9', '#6366F1', '#14B8A6', '#8B5CF6', '#F59E0B', '#EF4444', '#64748B'];
+const AREAS0 = [{ k: 'th', name: 'Теория', color: '#3B82F6' }, { k: 'me', name: 'Методология', color: '#0EA5E9' }, { k: 'gost', name: 'Нормативка', color: '#6366F1' }, { k: 'data', name: 'Данные', color: '#14B8A6' }];
+const TAGN = ['rag', 'обзор', 'препринт', 'оформление', 'гост', 'метрики', 'эмбеддинги', 'ml', 'код', 'эксперимент', 'датасет'];
+const TAGS0 = TAGN.map((n, i) => ({ k: 'g' + i, name: n }));
+const TK = (n) => 'g' + TAGN.indexOf(n);
+const SRC = [
+  { id: 's1', name: 'Систематический обзор RAG-систем.pdf', kind: 'file', ext: 'PDF', size: '4,2 МБ', areas: ['th'], tags: ['rag', 'обзор'], ver: 'v3', meta: 'PDF · 34 стр. · добавлен 12 окт.', q: 'retrieval-augmented generation снижает долю выдуманных фактов' },
+  { id: 's2', name: 'Обзор методов машинного обучения.pdf', kind: 'file', ext: 'PDF', size: '18,6 МБ', areas: ['th'], tags: ['ml', 'обзор'], ver: 'v1', meta: 'PDF · 212 стр. · добавлен 3 окт.', q: 'модели по памяти склонны к фактическим ошибкам' },
+  { id: 's3', name: 'ГОСТ Р 7.0.100-2018', kind: 'file', ext: 'PDF', size: '2,3 МБ', areas: ['gost'], tags: ['гост', 'оформление'], ver: 'v1', meta: 'PDF · 124 стр. · добавлен 1 окт.', q: 'библиографическая запись электронного ресурса' },
+  { id: 's4', name: 'Методичка кафедры по ВКР.docx', kind: 'file', ext: 'DOC', size: '640 КБ', areas: ['gost', 'me'], tags: ['оформление'], ver: 'v2', meta: 'DOCX · 18 стр. · добавлен 29 сент.', q: 'объём обзорной главы не более трети работы' },
+  { id: 's5', name: 'RAG for LLMs: A Survey', kind: 'link', ext: 'arX', areas: ['th'], tags: ['rag', 'препринт'], ver: 'v2', freq: 'week', meta: 'arxiv.org · проверяется раз в неделю', q: 'naive, advanced and modular RAG' },
+  { id: 's6', name: 'Документация LangChain: RAG', kind: 'link', ext: 'WEB', areas: ['me'], tags: ['rag', 'код'], ver: 'v5', freq: 'day', meta: 'python.langchain.com · проверяется раз в день', q: 'retriever возвращает документы по запросу' },
+  { id: 's7', name: 'Ответ про метрики Recall@k', kind: 'chat', ext: '', areas: ['me'], tags: ['метрики'], ver: 'v1', meta: 'Сохранено из чата', origin: 'Чат «Метрики качества ответов»', q: 'доля вопросов, где нужный фрагмент попал в top-k' },
+  { id: 's8', name: 'План эксперимента', kind: 'doc', ext: '', areas: ['me', 'data'], tags: ['эксперимент'], ver: 'v4', meta: 'Сохранено из документа папки', origin: 'ML-курсовая / План эксперимента', q: 'сравниваем три конфигурации ретривера' },
+  { id: 's9', name: 'Датасет вопросов студентов.csv', kind: 'file', ext: 'CSV', size: '310 КБ', areas: ['data'], tags: ['датасет'], ver: 'v1', meta: 'CSV · 1 240 строк · добавлен вчера', q: 'вопрос, курс, ответ преподавателя' },
+  { id: 's10', name: 'Лекция 4. Векторный поиск.pptx', kind: 'file', ext: 'PPT', size: '7,9 МБ', areas: ['th'], tags: ['эмбеддинги'], ver: '', status: 'index', meta: 'PPTX · загружено только что', q: '' },
+  { id: 's11', name: 'scan_2019_vak.pdf', kind: 'file', ext: 'PDF', size: '6,8 МБ', areas: [], tags: [], ver: '', status: 'error', meta: 'PDF · скан без текстового слоя', q: '' },
+  { id: 's12', name: 'Эмбеддинги для русского языка', kind: 'link', ext: 'WEB', areas: ['th', 'data'], tags: ['эмбеддинги', 'препринт'], ver: 'v1', freq: 'manual', meta: 'habr.com · без отслеживания', q: 'сравнение моделей на задаче поиска' }
+].map((s) => ({ ...s, tags: s.tags.map(TK) }));
+const SECT = { s1: ['Введение', 'Три поколения RAG', 'Сравнение на открытых наборах', 'Метрики'] };
+const BODY = {
+  s1: ['Большие языковые модели хорошо справляются с генерацией текста, но склонны к фактическим ошибкам, когда отвечают «по памяти». Подход retrieval-augmented generation дополняет модель поиском по внешним источникам: перед ответом система извлекает релевантные фрагменты и передаёт их модели вместе с вопросом.',
+       'В обзоре рассмотрено 112 работ 2020–2024 годов. Мы выделяем три поколения систем: наивный RAG с одним шагом поиска, продвинутый RAG с переформулировкой запроса и переранжированием, и модульный RAG, где поиск, память и генерация собираются из независимых блоков.',
+       'Сравнение на открытых наборах вопросов показывает, что даже простой ретривер снижает долю выдуманных фактов на 30–45 % по сравнению с ответами без поиска. Основные потери качества приходятся на этап извлечения: если нужный фрагмент не попал в top-k, модель редко восстанавливает его сама.',
+       'Отдельно разобраны метрики: Recall@k и MRR для поиска, доля утверждений с подтверждающей цитатой для генерации и экспертная оценка полезности.']
+};
+// ── version history ───────────────────────────────────────────
+// a version = paragraphs of segments [text, kind]; kind is relative to the previous version: '' same, 'a' added, 'd' removed
+const S1P = BODY.s1;
+const S1_CUT = S1P[2].indexOf(' по сравнению с ответами без поиска');
+const VERS0 = {
+  s1: [
+    { n: 1, at: '12 окт., 18:40', o: 'file', origin: 'Загружен файл · PDF, 34 стр.',
+      paras: [[[S1P[0], '']], [[S1P[1].replace('112', '98').replace('2020–2024', '2020–2023'), '']],
+        [[S1P[2].replace(' по сравнению с ответами без поиска', ''), '']], [['Предварительные результаты опубликованы в препринте 2023 года и здесь не повторяются.', '']]] },
+    { n: 2, at: '20 окт., 10:05', o: 'user', origin: 'Ручная правка', plus: '+2', minus: '−4',
+      paras: [[[S1P[0], '']],
+        [['В обзоре рассмотрено ', ''], ['98', 'd'], ['112', 'a'], [' работ 2020–', ''], ['2023', 'd'], ['2024', 'a'], [S1P[1].slice(S1P[1].indexOf(' годов.')), '']],
+        [[S1P[2].replace(' по сравнению с ответами без поиска', ''), '']], [['Предварительные результаты опубликованы в препринте 2023 года и здесь не повторяются.', 'd']]] },
+    { n: 3, at: '28 окт., 14:20', o: 'chat', origin: 'Правка из чата «Обзор для главы 1»', plus: '+4', minus: '−1',
+      paras: [[[S1P[0], '']], [[S1P[1], '']], [[S1P[2].slice(0, S1_CUT), ''], [' по сравнению с ответами без поиска', 'a'], [S1P[2].slice(S1_CUT + ' по сравнению с ответами без поиска'.length), '']], [[S1P[3], 'a']]] }
+  ]
+};
+const ORIGIN_FIRST = { file: ['file', 'Загружен файл'], link: ['link', 'Ссылка добавлена'], chat: ['chat', 'Сохранено из чата'], doc: ['file', 'Сохранено из документа папки'] };
+const plainOf = (paras) => paras.map((p) => p.filter((s) => s[1] !== 'd').map((s) => s[0]).join('')).filter((t) => t);
+// paragraph-level diff for generated and restored versions
+const diffParas = (prev, next) => { const out = next.map((t) => [[t, prev.includes(t) ? '' : 'a']]); prev.filter((t) => !next.includes(t)).forEach((t) => out.push([[t, 'd']])); return out; };
+const genVers = (s, body) => {
+  const n = parseInt((s.ver || 'v1').slice(1), 10) || 1, list = [];
+  const older = body.length > 1 ? body.slice(0, -1) : body;
+  for (let i = 1; i <= n; i++) {
+    const first = i === 1, last = i === n;
+    const [o, origin] = first ? ORIGIN_FIRST[s.kind] : s.kind === 'link' ? ['link', 'Страница изменилась · автопроверка'] : s.id === 's4' && i === 2 ? ['file', 'Заменён файл · DOCX, 18 стр.'] : ['user', 'Ручная правка'];
+    const paras = last && !first ? diffParas(older, body) : (first && last ? body : older).map((t) => [[t, '']]);
+    list.push({ n: i, at: (5 + i * 4) + ' окт., ' + (9 + i) + ':' + (i * 7 % 60 < 10 ? '0' : '') + (i * 7 % 60), o, origin,
+      plus: first ? '' : '+' + (2 + i), minus: first ? '' : '−' + (i % 3), paras });
+  }
+  return list;
+};
+const FREQ = [['day', 'Раз в день'], ['week', 'Раз в неделю'], ['month', 'Раз в месяц']];
+const FREQ_SET = [['manual', 'Вручную'], ['day', 'Раз в день'], ['week', 'Раз в неделю'], ['month', 'Раз в месяц']];
+const FREQ_TXT = { manual: 'без отслеживания', day: 'проверяется раз в день', week: 'проверяется раз в неделю', month: 'проверяется раз в месяц' };
+const MK = ['chat', 'sliders', 'hist', 'edit', 'export', 'retry', 'folder', 'trash'];
+const KIND_LABEL = { file: 'Файл', link: 'Ссылка', chat: 'Ответ из чата', doc: 'Документ папки' };
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { q: '', search: false, type: 'all', area: null, tag: null, closedSec: {}, allTags: false, open: 's1', menu: null, gone: {}, toast: null,
+      areas: AREAS0, tags: TAGS0, srcEdit: {}, idx: { s10: 46 },
+      addingArea: false, newAreaName: '', addingTag: false, newTagName: '', ren: null, renVal: '', editTags: false,
+      ap: null, set: null,
+      hist: false, hpop: null, islMenu: false, sideOpen: true, hvSel: null, diff: true, vMenu: null, vNaming: null, vName: '', vNames: {}, vGone: {}, vAdded: {},
+      up: false, mode: 'files', url: 'https://arxiv.org/abs/2312.10997', watch: true, freq: 'week',
+      queue: [
+        { id: 'q1', name: 'Lewis et al. 2020 — Retrieval-Augmented Generation.pdf', ext: 'PDF', size: '2,1 МБ', st: 'ok', meta: '2,1 МБ · 19 стр.' },
+        { id: 'q2', name: 'Gao et al. 2024 — RAG Survey.pdf', ext: 'PDF', size: '3,4 МБ', st: 'read', pct: 64 },
+        { id: 'q3', name: 'Конспект семинара 5.docx', ext: 'DOC', size: '480 КБ', st: 'load', pct: 32 },
+        { id: 'q4', name: 'scan_page_12.pdf', ext: 'PDF', size: '6,8 МБ', st: 'err' }
+      ],
+      upAreas: ['th'], upAreasSug: ['me'], upTags: [TK('rag')], upTagsSug: [TK('обзор'), TK('препринт')] };
+  }
+  flash(t, undo) { this.setState({ toast: t }); this.undoFn = undo || null; clearTimeout(this.tt); this.tt = setTimeout(() => { this.undoFn = null; this.setState({ toast: null }); }, undo ? 6000 : 2600); }
+
+  tick() {
+    const st = this.state;
+    const idx = { ...st.idx }; let moved = false;
+    Object.keys(idx).forEach((k) => { if (idx[k] < 100) { idx[k] = Math.min(100, idx[k] + 3); moved = true; } });
+    if (moved) {
+      const done = Object.keys(idx).filter((k) => idx[k] >= 100 && st.idx[k] < 100);
+      const srcEdit = { ...st.srcEdit }; done.forEach((k) => { srcEdit[k] = { ...(srcEdit[k] || {}), status: '', ver: 'v1' }; });
+      this.setState({ idx, srcEdit });
+    }
+    if (!st.up) return;
+    let qm = false;
+    const queue = st.queue.map((f) => {
+      if (f.st === 'load' || f.st === 'read') { qm = true; const pct = Math.min(100, (f.pct || 0) + (f.st === 'load' ? 9 : 6));
+        if (pct >= 100) return f.st === 'load' ? { ...f, st: 'read', pct: 8 } : { ...f, st: 'ok', meta: f.size + ' · ' + (f.ext === 'DOC' ? '7 стр.' : '21 стр.') };
+        return { ...f, pct }; }
+      return f; });
+    if (qm) this.setState({ queue });
+  }
+  renderVals() {
+    if (!this._boot) { this._boot = true; setInterval(() => this.tick(), 700); }
+    const st = this.state;
+    const kf = (k) => ({ kFile: k === 'file', kLink: k === 'link', kChat: k === 'chat', kDoc: k === 'doc' });
+    const KCOL = { file: '#66645E', link: '#0E7490', chat: '#4A4ACF', doc: '#B45309' };
+    const areaOf = (k) => st.areas.find((a) => a.k === k);
+    const tagOf = (k) => st.tags.find((t) => t.k === k);
+    const full = (s) => { const e = st.srcEdit[s.id] || {}; const m = { ...s, ...e };
+      return { ...m, areas: m.areas.filter(areaOf), tags: m.tags.filter(tagOf), status: e.status !== undefined ? e.status : s.status }; };
+    const live = SRC.filter((s) => !st.gone[s.id]).map(full);
+    const pass = (s) => (st.type === 'all' || (st.type === 'saved' ? (s.kind === 'chat' || s.kind === 'doc') : s.kind === st.type))
+      && (!st.area || s.areas.includes(st.area)) && (!st.tag || s.tags.includes(st.tag));
+    const items = live.filter(pass);
+    const menuAt = (e, m) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); const y = e && e.currentTarget ? e.currentTarget.getBoundingClientRect().top : 300; this.setState({ menu: { ...m, y } }); };
+    const list = items.map((s) => {
+      const on = s.id === st.open;
+      const isIdx = s.status === 'index', isErr = s.status === 'error', isWatch = s.kind === 'link' && (s.freq || 'manual') !== 'manual' && !isIdx && !isErr;
+      return { name: s.name, cls: on ? 'li-on' : '', ...kf(s.kind), icColor: KCOL[s.kind], nameColor: isIdx ? '#75726B' : '#1F1E1D', h: 36, hasQuote: false, q1: '', qm: '', q2: '',
+        isIdx, isErr, isWatch, ver: isIdx || isErr ? '' : s.ver || '',
+        stTip: isIdx ? 'Читаем и индексируем · ' + (st.idx[s.id] || 0) + '%' : isErr ? 'Не удалось прочитать · откройте, чтобы исправить' : isWatch ? 'Следим за изменениями · ' + FREQ_TXT[s.freq].replace('проверяется ', '') : '',
+        open: () => this.setState({ open: s.id, menu: null, hvSel: null, vMenu: null }),
+        ctx: (e) => menuAt(e, { kind: 'src', id: s.id }) };
+    });
+    const types = [['all', 'Все', 'isAll', 'tip-b'], ['file', 'Файлы', 'isFile', 'tip-b'], ['link', 'Ссылки', 'isLink', 'tip-b'], ['saved', 'Сохранённые', 'isSaved', 'tip-bl']].map(([k, l, kind, tip]) => ({ l, tip, on: st.type === k, cls: st.type === k ? 'seg-on' : '', isAll: kind === 'isAll', isFile: kind === 'isFile', isLink: kind === 'isLink', isSaved: kind === 'isSaved', pick: () => this.setState({ type: k }) }));
+    const ren = st.ren;
+    const startRen = (kind, id, name) => this.setState({ ren: { kind, id }, renVal: name, menu: null });
+    const areas = st.areas.map((a) => { const editing = !!ren && ren.kind === 'area' && ren.id === a.k;
+      return { name: a.name, dot: a.color, n: live.filter((s) => s.areas.includes(a.k)).length, on: st.area === a.k, cls: st.area === a.k ? 'li-on' : '', editing, idle: !editing,
+        pick: () => this.setState({ area: st.area === a.k ? null : a.k }), rename: () => startRen('area', a.k, a.name), ctx: (e) => menuAt(e, { kind: 'area', id: a.k }) }; });
+    const shownTags = st.allTags || st.editTags ? st.tags : st.tags.slice(0, 7);
+    const tags = shownTags.map((t) => { const editing = !!ren && ren.kind === 'tag' && ren.id === t.k;
+      return { label: '#' + t.name, on: st.tag === t.k, cls: 'tag' + (st.tag === t.k ? ' f-on' : ''), editing, view: !editing && !st.editTags, edit: !editing && st.editTags, w: Math.max(3, (st.renVal || '').length + 1),
+        pick: () => this.setState({ tag: st.tag === t.k ? null : t.k }), rename: () => startRen('tag', t.k, t.name), ctx: (e) => menuAt(e, { kind: 'tag', id: t.k }),
+        remove: () => delTag(t.k) }; });
+    const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return n + ' ' + (m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c); };
+    const delArea = (k) => { const a = areaOf(k); const n = live.filter((s) => s.areas.includes(k)).length; const prev = st.areas;
+      this.setState({ areas: st.areas.filter((x) => x.k !== k), area: st.area === k ? null : st.area, menu: null });
+      this.flash('Область «' + a.name + '» удалена' + (n ? ' · ' + plural(n, 'источник остался', 'источника остались', 'источников остались') + ' без неё' : ''), () => this.setState({ areas: prev })); };
+    const delTag = (k) => { const t = tagOf(k); const n = live.filter((s) => s.tags.includes(k)).length; const prev = this.state.tags;
+      this.setState({ tags: this.state.tags.filter((x) => x.k !== k), tag: this.state.tag === k ? null : this.state.tag, menu: null });
+      this.flash('Тег #' + t.name + ' удалён' + (n ? ' · снят с ' + plural(n, 'источника', 'источников', 'источников') : ''), () => this.setState({ tags: prev })); };
+    const hasFilter = st.type !== 'all' || !!st.area || !!st.tag;
+    // menus
+    const mi = (l, k, run, danger) => ({ item: true, sep: false, isColors: false, l, cls: 'mi' + (danger ? ' mi-danger' : ''), ...Object.fromEntries(MK.map((x) => ['i_' + x, x === k])), run: () => { this.setState({ menu: null }); run(); } });
+    const SEP = { sep: true, item: false, isColors: false };
+    const M = st.menu;
+    let menu = [];
+    if (M && M.kind === 'src') { const s = live.find((x) => x.id === M.id);
+      if (s) { const byType = s.kind === 'file' ? [mi('Скачать оригинал', 'export', () => this.flash('Скачивание началось'))]
+          : s.kind === 'link' ? [mi('Проверить обновления сейчас', 'retry', () => this.flash('Проверено · страница не изменилась'))]
+          : s.kind === 'chat' ? [mi('Перейти к чату', 'chat', () => {})] : [mi('Открыть документ папки', 'folder', () => {})];
+        menu = [mi('Спросить в новом чате', 'chat', () => {}), mi('Настройки источника', 'sliders', () => this.setState({ set: s.id })), mi('История версий', 'hist', () => this.setState({ open: s.id, hpop: 'isl', hvSel: null, menu: null })), SEP, ...byType,
+          mi('Добавить в источники папки', 'folder', () => this.flash('Добавлено в источники папки «ML-курсовая»')), SEP,
+          mi('Удалить', 'trash', () => delSrc(s.id), true)]; } }
+    if (M && M.kind === 'area') { const a = areaOf(M.id);
+      if (a) menu = [mi('Переименовать', 'edit', () => startRen('area', a.k, a.name)),
+        { item: false, sep: false, isColors: true, colors: COLORS.map((c) => ({ c, on: a.color === c, cls: 'hue' + (a.color === c ? ' hue-on' : ''), pick: () => this.setState({ areas: this.state.areas.map((x) => x.k === a.k ? { ...x, color: c } : x) }) })) },
+        SEP, mi('Удалить область', 'trash', () => delArea(a.k), true)]; }
+    if (M && M.kind === 'tag') { const t = tagOf(M.id);
+      if (t) menu = [mi('Переименовать', 'edit', () => startRen('tag', t.k, t.name)), SEP, mi('Удалить тег', 'trash', () => delTag(t.k), true)]; }
+    const delSrc = (id) => { this.setState({ gone: { ...this.state.gone, [id]: true }, open: this.state.open === id ? 's2' : this.state.open, set: null, menu: null }); this.flash('Источник удалён', () => this.setState({ gone: { ...this.state.gone, [id]: false } })); };
+    // new / rename inputs
+    const commitArea = (e) => { const v = st.newAreaName.trim();
+      if (e.type === 'keydown' && e.key === 'Escape') return this.setState({ addingArea: false, newAreaName: '' });
+      if (e.type === 'keydown' && e.key !== 'Enter') return;
+      if (!v) return this.setState({ addingArea: false });
+      this.setState({ areas: [...st.areas, { k: 'a' + Date.now(), name: v, color: COLORS[st.areas.length % COLORS.length] }], addingArea: false, newAreaName: '' }); this.flash('Область «' + v + '» создана'); };
+    const commitTag = (e) => { const v = st.newTagName.trim().replace(/^#/, '').replace(/\s+/g, '-').toLowerCase();
+      if (e.type === 'keydown' && e.key === 'Escape') return this.setState({ addingTag: false, newTagName: '' });
+      if (e.type === 'keydown' && e.key !== 'Enter') return;
+      if (!v) return this.setState({ addingTag: false });
+      this.setState({ tags: [{ k: 't' + Date.now(), name: v }, ...st.tags], addingTag: false, newTagName: '' }); this.flash('Тег #' + v + ' создан'); };
+    const commitRen = (e) => { if (!st.ren) return;
+      if (e.type === 'keydown' && e.key === 'Escape') return this.setState({ ren: null });
+      if (e.type === 'keydown' && e.key !== 'Enter') return;
+      const v = st.ren.kind === 'tag' ? st.renVal.trim().replace(/^#/, '').replace(/\s+/g, '-').toLowerCase() : st.renVal.trim();
+      if (!v) return this.setState({ ren: null });
+      if (st.ren.kind === 'area') this.setState({ areas: st.areas.map((a) => a.k === st.ren.id ? { ...a, name: v } : a), ren: null });
+      else this.setState({ tags: st.tags.map((t) => t.k === st.ren.id ? { ...t, name: v } : t), ren: null }); };
+    // current source
+    const cs = live.find((s) => s.id === st.open) || live[0];
+    const pct = st.idx[cs.id] || 0;
+    const cur = { name: cs.name, title: cs.name.replace(/\.(pdf|docx|pptx|csv)$/i, ''), ...kf(cs.kind), icColor: KCOL[cs.kind], ver: cs.ver || 'v1', verTip: 'Версия ' + (cs.ver || 'v1').slice(1) + ' · сохранена 28 окт.',
+      meta: cs.kind === 'link' ? cs.meta.split(' · ')[0] + ' · ' + FREQ_TXT[cs.freq || 'manual'] : cs.meta, areas: cs.areas.map((k) => areaOf(k).name), tags: cs.tags.map((k) => '#' + tagOf(k).name),
+      areaTxt: cs.areas.length ? cs.areas.map((k) => areaOf(k).name).join(', ') : 'Без области', tagTxt: cs.tags.length ? '#' + tagOf(cs.tags[0]).name + (cs.tags.length > 1 ? ' +' + (cs.tags.length - 1) : '') : '',
+      hasChips: cs.areas.length + cs.tags.length > 0, hasVer: !!cs.ver, err: cs.status === 'error', idx: cs.status === 'index', pct, idxTitle: cs.id === 's11' ? 'Распознаём текст на сканах' : 'Читаем и индексируем',
+      body: cs.status === 'error' ? [] : cs.status === 'index' ? ['Текст появится здесь, когда закончится индексация. Источник уже можно добавить в чат — ответы подтянутся, как только он будет готов.'] :
+        BODY[cs.id] || [cs.q ? cs.q.charAt(0).toUpperCase() + cs.q.slice(1) + '.' : '', 'Источник открывается в том же редакторе, что и документы папки: правки из любого чата подсвечиваются и становятся новой версией только после «Сохранить».'] };
+    cur.blocks = []; cur.body.forEach((t, i) => { const h = (SECT[cs.id] || [])[i]; if (h) cur.blocks.push({ h: true, p: false, t: h, id: 'stoc-' + i }); if (t) cur.blocks.push({ h: false, p: true, t, id: '' }); });
+    cur.md = cur.blocks.map((b) => (b.h ? '## ' : '') + b.t).join('\n\n');
+    // popover «+ Область / + Тег»
+    const target = (key) => key === 'upAreas' ? st.upAreas : key === 'upTags' ? st.upTags : key === 'setAreas' ? (setSrc ? setSrc.areas : []) : (setSrc ? setSrc.tags : []);
+    const setSrc = st.set ? live.find((s) => s.id === st.set) : null;
+    const editSrc = (id, patch) => this.setState({ srcEdit: { ...this.state.srcEdit, [id]: { ...(this.state.srcEdit[id] || {}), ...patch } } });
+    const setTarget = (key, arr) => { if (key === 'upAreas') this.setState({ upAreas: arr }); else if (key === 'upTags') this.setState({ upTags: arr });
+      else if (setSrc) editSrc(setSrc.id, key === 'setAreas' ? { areas: arr } : { tags: arr }); };
+    const AP = st.ap;
+    let ap = { q: '', ph: '', items: [], none: false, canCreate: false, createLabel: '' };
+    let apCreate = () => {};
+    if (AP) { const isArea = AP.key.endsWith('Areas'); const pool = isArea ? st.areas : st.tags; const sel = target(AP.key); const qq = AP.q.trim().toLowerCase().replace(/^#/, '');
+      const its = pool.filter((o) => !qq || o.name.toLowerCase().includes(qq));
+      ap = { q: AP.q, ph: isArea ? 'Найти или создать область' : 'Найти или создать тег', none: its.length === 0 && !qq,
+        items: its.map((o) => { const on = sel.includes(o.k); return { name: o.name, dot: o.color, isArea, isTag: !isArea, on, cb: 'cb' + (on ? ' cb-on' : ''), toggle: () => setTarget(AP.key, on ? sel.filter((x) => x !== o.k) : [...sel, o.k]) }; }),
+        canCreate: !!qq && !pool.some((o) => o.name.toLowerCase() === qq), createLabel: isArea ? 'Создать область «' + AP.q.trim() + '»' : 'Создать тег #' + qq.replace(/\s+/g, '-') };
+      apCreate = () => { if (!ap.canCreate) return; const k = (isArea ? 'a' : 't') + Date.now();
+        if (isArea) this.setState({ areas: [...st.areas, { k, name: AP.q.trim(), color: COLORS[st.areas.length % COLORS.length] }], ap: { ...AP, q: '' } });
+        else this.setState({ tags: [{ k, name: qq.replace(/\s+/g, '-') }, ...st.tags], ap: { ...AP, q: '' } });
+        setTarget(AP.key, [...sel, k]); }; }
+    const apFns = {}; ['upAreas', 'upTags', 'setAreas', 'setTags'].forEach((k) => { apFns['apOpen_' + k] = () => this.setState({ ap: AP && AP.key === k ? null : { key: k, q: '' } }); apFns['apShow_' + k] = !!AP && AP.key === k; });
+    // upload
+    const HUE = { PDF: ['#FDECEC', '#B42318'], DOC: ['#E8F0FE', '#1D4ED8'], PPT: ['#FFF1E6', '#C2410C'], CSV: ['#E7F6EC', '#15803D'] };
+    const queue = st.queue.map((f) => ({ ...f, tint: (HUE[f.ext] || HUE.PDF)[0], hue: (HUE[f.ext] || HUE.PDF)[1], busy: f.st === 'load' || f.st === 'read', idle: f.st === 'ok' || f.st === 'err', ok: f.st === 'ok', err: f.st === 'err',
+      status: f.st === 'ok' ? 'Готово' : f.st === 'read' ? 'Читаем текст · ' + f.pct + '%' : f.st === 'load' ? 'Загрузка · ' + f.pct + '%' : 'Не удалось прочитать',
+      stColor: f.st === 'err' ? '#C2410C' : f.st === 'ok' ? '#15803D' : '#75726B', meta: f.st === 'err' ? f.size + ' · скан без текста' : f.meta,
+      remove: () => this.setState({ queue: this.state.queue.filter((x) => x.id !== f.id) }),
+      retry: () => this.setState({ queue: this.state.queue.map((x) => x.id === f.id ? { ...x, st: 'read', pct: 4 } : x) }) }));
+    const nOk = queue.filter((f) => !f.err).length, nErr = queue.filter((f) => f.err).length;
+    const files = st.mode === 'files';
+    const chipsOf = (selKey, sugKey, isArea) => ({
+      sel: st[selKey].filter(isArea ? areaOf : tagOf).map((k) => { const o = isArea ? areaOf(k) : tagOf(k); return { name: o.name, label: isArea ? o.name : '#' + o.name, cls: isArea ? 'area' : 'tag', remove: () => this.setState({ [selKey]: this.state[selKey].filter((x) => x !== k) }) }; }),
+      sug: st[sugKey].filter(isArea ? areaOf : tagOf).map((k) => { const o = isArea ? areaOf(k) : tagOf(k); return { label: isArea ? o.name : '#' + o.name, add: () => this.setState({ [selKey]: [...this.state[selKey], k], [sugKey]: this.state[sugKey].filter((x) => x !== k) }) }; }) });
+    const ca = chipsOf('upAreas', 'upAreasSug', true), ct = chipsOf('upTags', 'upTagsSug', false);
+    const up = { isFiles: files, isLink: !files, filesCls: files ? 'seg-on' : '', linkCls: files ? '' : 'seg-on', queue, hasQueue: queue.length > 0,
+      url: st.url, hasUrl: /^https?:\/\/\S+\.\S+/.test(st.url), watch: st.watch, watchCls: 'sw' + (st.watch ? ' sw-on' : ''),
+      freq: FREQ.map(([k, l]) => ({ l, on: st.freq === k, cls: st.freq === k ? 'seg-on' : '', pick: () => this.setState({ freq: k }) })),
+      areas: ca.sel, areasSug: ca.sug, tags: ct.sel, tagsSug: ct.sug,
+      foot: files && nErr ? nErr + ' не прочитан' : '', footColor: '#C2410C',
+      submit: files ? (nOk ? 'Добавить ' + plural(nOk, 'источник', 'источника', 'источников') : 'Добавить') : 'Добавить ссылку',
+      cantSubmit: files ? nOk === 0 : !/^https?:\/\/\S+\.\S+/.test(st.url) };
+    // settings dialog
+    const set = setSrc ? { ...kf(setSrc.kind), icColor: KCOL[setSrc.kind], kindLabel: KIND_LABEL[setSrc.kind] + ' · ' + setSrc.meta.split(' · ').slice(0, 2).join(' · '), name: setSrc.name,
+      areas: setSrc.areas.map((k) => ({ name: areaOf(k).name, label: areaOf(k).name, cls: 'area', remove: () => editSrc(setSrc.id, { areas: setSrc.areas.filter((x) => x !== k) }) })),
+      tags: setSrc.tags.map((k) => ({ name: tagOf(k).name, label: '#' + tagOf(k).name, cls: 'tag', remove: () => editSrc(setSrc.id, { tags: setSrc.tags.filter((x) => x !== k) }) })),
+      isLink: setSrc.kind === 'link', isFile: setSrc.kind === 'file', isSaved: setSrc.kind === 'chat' || setSrc.kind === 'doc',
+      freq: FREQ_SET.map(([k, l]) => ({ l, on: (setSrc.freq || 'manual') === k, cls: (setSrc.freq || 'manual') === k ? 'seg-on' : '', pick: () => editSrc(setSrc.id, { freq: k }) })),
+      checked: (setSrc.freq || 'manual') === 'manual' ? 'Последняя проверка 21 окт.' : 'Проверено сегодня в 09:12 · изменений нет',
+      ext: setSrc.ext, file: setSrc.name, size: (setSrc.size || '') + (setSrc.meta.split(' · ')[1] ? ' · ' + setSrc.meta.split(' · ')[1] : ''),
+      ocr: setSrc.ocr !== false, ocrCls: 'sw' + (setSrc.ocr !== false ? ' sw-on' : ''), origin: setSrc.origin || '' } : {};
+    // island «…»: actions for the open source
+    const islRun = (fn) => () => { this.setState({ islMenu: false }); fn(); };
+    const islByType = cs.kind === 'file' ? [mi('Скачать оригинал', 'export', islRun(() => this.flash('Скачивание началось')))]
+      : cs.kind === 'link' ? [mi('Проверить обновления сейчас', 'retry', islRun(() => this.flash('Проверено · страница не изменилась')))]
+      : cs.kind === 'chat' ? [mi('Перейти к чату', 'chat', islRun(() => {}))] : [mi('Открыть документ папки', 'folder', islRun(() => {}))];
+    const islMenu = [mi('Спросить в новом чате', 'chat', islRun(() => this.flash('Новый чат с источником «' + cs.name + '»'))), SEP, ...islByType,
+      mi('Добавить в источники папки', 'folder', islRun(() => this.flash('Добавлено в источники папки «ML-курсовая»'))), SEP,
+      mi('Удалить', 'trash', islRun(() => delSrc(cs.id)), true)];
+    // version history of the open source
+    const curBody = cur.body;
+    const vKey = cs.id;
+    const vBase = (VERS0[vKey] || genVers(cs, curBody)).concat(st.vAdded[vKey] || []).filter((v) => !(st.vGone[vKey] || {})[v.n]);
+    const vCur = vBase[vBase.length - 1];
+    const vSel = vBase.find((v) => v.n === st.hvSel) || vCur;
+    const vNameOf = (v) => ((st.vNames[vKey] || {})[v.n] !== undefined ? st.vNames[vKey][v.n] : v.name) || '';
+    const restoreV = (v) => {
+      const n = Math.max(...vBase.map((x) => x.n)) + 1;
+      const nv = { n, at: 'только что', o: 'restore', origin: 'Восстановлена из v' + v.n + (vNameOf(v) ? ' «' + vNameOf(v) + '»' : ''), paras: diffParas(plainOf(vCur.paras), plainOf(v.paras)) };
+      const cA = nv.paras.filter((x) => x[0][1] === 'a').length, cD = nv.paras.filter((x) => x[0][1] === 'd').length;
+      nv.plus = '+' + cA * 3; nv.minus = '−' + cD * 3;
+      const added = { ...st.vAdded, [vKey]: [...(st.vAdded[vKey] || []), nv] };
+      const prevVer = cs.ver;
+      this.setState({ vAdded: added, hvSel: null, vMenu: null, srcEdit: { ...st.srcEdit, [vKey]: { ...(st.srcEdit[vKey] || {}), ver: 'v' + n } } });
+      this.flash('v' + v.n + ' восстановлена как v' + n, () => this.setState({ vAdded: { ...this.state.vAdded, [vKey]: (this.state.vAdded[vKey] || []).filter((x) => x.n !== n) }, hvSel: null,
+        srcEdit: { ...this.state.srcEdit, [vKey]: { ...(this.state.srcEdit[vKey] || {}), ver: prevVer } } }));
+    };
+    const vers = [...vBase].reverse().map((v) => {
+      const current = v === vCur, name = vNameOf(v);
+      return { n: 'v' + v.n, name, named: !!name, current, on: st.hvSel !== null && v === vSel, cls: 'vrow' + (st.hvSel !== null && v === vSel ? ' vrow-on' : ''),
+        at: v.at, origin: v.origin, plus: v.plus || '', minus: v.minus || '', hasDelta: !!(v.plus || v.minus),
+        o_file: v.o === 'file', o_chat: v.o === 'chat', o_user: v.o === 'user', o_link: v.o === 'link', o_restore: v.o === 'restore', o_ocr: v.o === 'ocr',
+        naming: st.vNaming === v.n, view: st.vNaming !== v.n, menuOpen: st.vMenu === v.n, isFile: cs.kind === 'file',
+        nameLabel: name ? 'Переименовать версию' : 'Назвать версию',
+        delColor: current ? '#A8A59B' : '#B42318', delTip: current ? 'Текущую версию удалить нельзя' : 'Удалить без возможности восстановления',
+        pick: () => this.setState({ hvSel: v.n, vMenu: null, hpop: null }),
+        menu: () => this.setState({ vMenu: st.vMenu === v.n ? null : v.n }),
+        rename: () => this.setState({ vNaming: v.n, vName: name, vMenu: null }),
+        restore: () => { if (!current) restoreV(v); },
+        download: () => { this.setState({ vMenu: null }); this.flash('Скачивается файл версии v' + v.n); },
+        remove: () => { if (current) return; this.setState({ vGone: { ...st.vGone, [vKey]: { ...(st.vGone[vKey] || {}), [v.n]: true } }, vMenu: null, hvSel: v === vSel ? null : st.hvSel });
+          this.flash('Версия v' + v.n + ' удалена', () => this.setState({ vGone: { ...this.state.vGone, [vKey]: { ...(this.state.vGone[vKey] || {}), [v.n]: false } } })); } };
+    });
+    const vIdx = vBase.indexOf(vSel), vPrev = vIdx > 0 ? vBase[vIdx - 1] : null;
+    const showDiff = st.diff && !!vPrev;
+    const hvParas = vSel.paras.map((p) => p.filter((s) => showDiff || s[1] !== 'd').map((s) => ({ t: s[0], c: showDiff ? (s[1] === 'a' ? 'd-a' : s[1] === 'd' ? 'd-d' : '') : '' })));
+    const selName = vNameOf(vSel), isOld = vSel !== vCur;
+    const hv = { paras: hvParas, old: isOld, restore: () => restoreV(vSel), backTip: 'Вернуться к текущей версии',
+      title: 'v' + vSel.n + (selName ? ' «' + selName + '»' : '') + (isOld ? '' : ' · текущая'),
+      sub: vSel.at + (isOld ? '' : ' · только просмотр')
+        + (st.diff ? (vPrev ? ' · отличия от v' + vPrev.n : ' · первая версия') : ''),
+      bg: isOld ? '#F3F3FD' : '#F7F6F2', bd: isOld ? '#DCDCF7' : '#E8E6DC', ic: isOld ? '#4A4ACF' : '#75726B' };
+    const TYPE_L = { file: 'Файлы', link: 'Ссылки', saved: 'Сохранённые' };
+    const scopeName = st.tag ? '#' + ((tagOf(st.tag) || {}).name || '') : st.area ? ((areaOf(st.area) || {}).name || '') : (TYPE_L[st.type] || '');
+    const canScope = !!scopeName, scoped = canScope && st.srcScope !== false;
+    const pq = (st.q || '').trim().toLowerCase();
+    const pool = live.filter((s) => !scoped || pass(s));
+    const split = (name) => { const i = pq ? name.toLowerCase().indexOf(pq) : -1; return { pre: i < 0 ? name : name.slice(0, i), hit: i < 0 ? '' : name.slice(i, i + pq.length), post: i < 0 ? '' : name.slice(i + pq.length) }; };
+    const whereOf = (s) => {
+      if (pq && (s.q || '').toLowerCase().includes(pq) && !s.name.toLowerCase().includes(pq)) { const i = s.q.toLowerCase().indexOf(pq); return '…' + s.q.slice(Math.max(0, i - 12), i + pq.length + 16) + '…'; }
+      return (s.areas || []).map((k) => (areaOf(k) || {}).name).filter(Boolean).slice(0, 2).join(', ');
+    };
+    const mkSrc = (s) => { const w = whereOf(s); return { ...split(s.name), ...kf(s.kind), isCmd: false, hasWhere: !!w, where: w, hasKey: false, key: '', pick: () => this.setState({ search: false, q: '', palSel: 0, srcScope: true, open: s.id, menu: null, hvSel: null, vMenu: null }) }; };
+    const addCmd = { name: 'Добавить источник', key: 'Ctrl + U', run: () => this.setState({ search: false, q: '', palSel: 0, srcScope: true, up: true }) };
+    const cmdRow = (c) => ({ ...split(c.name), kFile: false, kLink: false, kChat: false, kDoc: false, isCmd: true, hasWhere: false, where: '', hasKey: true, key: c.key, pick: c.run });
+    let rawFind;
+    if (!pq) rawFind = [{ title: scoped ? 'Недавние · ' + scopeName : 'Недавние', items: pool.slice(0, 5).map(mkSrc) }, { title: 'Команды', items: [cmdRow(addCmd)] }];
+    else rawFind = [
+      { title: 'Файлы', items: pool.filter((s) => s.kind === 'file' && (s.name.toLowerCase().includes(pq) || (s.q || '').toLowerCase().includes(pq))).slice(0, 6).map(mkSrc) },
+      { title: 'Ссылки', items: pool.filter((s) => s.kind === 'link' && (s.name.toLowerCase().includes(pq) || (s.q || '').toLowerCase().includes(pq))).slice(0, 6).map(mkSrc) },
+      { title: 'Сохранённые', items: pool.filter((s) => (s.kind === 'chat' || s.kind === 'doc') && (s.name.toLowerCase().includes(pq) || (s.q || '').toLowerCase().includes(pq))).slice(0, 4).map(mkSrc) },
+      { title: 'Команды', items: addCmd.name.toLowerCase().includes(pq) ? [cmdRow(addCmd)] : [] }
+    ];
+    rawFind = rawFind.filter((g) => g.items.length);
+    const findFlat = [].concat(...rawFind.map((g) => g.items));
+    const findSel = Math.min(st.palSel || 0, Math.max(findFlat.length - 1, 0));
+    let findIdx = 0;
+    const findGroups = rawFind.map((g) => ({ title: g.title, items: g.items.map((it) => { const i = findIdx++; return { ...it, active: i === findSel, bg: i === findSel ? '#F0EEE7' : 'transparent', hover: () => { if (st.palSel !== i) this.setState({ palSel: i }); } }; }) }));
+    this.findFlat = findFlat; this.findSelNow = findSel;
+    return {
+      toggleSide: () => this.setState({ sideOpen: !this.state.sideOpen }), sideOpen: this.state.sideOpen, sideTip: this.state.sideOpen ? 'Скрыть панель · Ctrl + \\' : 'Показать панель',
+      viewVisual: (st.view || 'visual') === 'visual', viewSource: st.view === 'source', toVisual: () => this.setState({ view: 'visual', tocOpen: false }), toSource: () => this.setState({ view: 'source', tocOpen: false }),
+      ...(() => { const sg = (on) => ({ bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#1F1E1D' : '#66645E', sh: on ? '0 1px 2px rgba(0,0,0,0.08)' : 'none' }); const a = sg(st.view !== 'source'), b = sg(st.view === 'source');
+        return { visBg: a.bg, visFg: a.fg, visShadow: a.sh, srcBg: b.bg, srcFg: b.fg, srcShadow: b.sh }; })(),
+      tocOpen: !!st.tocOpen, tocCls: st.tocOpen ? 'ib-on' : '', toggleToc: () => this.setState({ tocOpen: !st.tocOpen, hpop: null, islMenu: false }),
+      toc: (() => { const hs = cur.blocks.filter((b) => b.h); const list = [{ id: 'stoc-title', l: cur.title, lv: 1 }].concat(hs.map((b) => ({ id: b.id, l: b.t, lv: 2 })));
+        return list.map(({ id, l, lv }) => { const on = id === (st.tocAt || (hs[0] ? hs[0].id : 'stoc-title'));
+          return { l, on, pad: lv === 1 ? 10 : 24, weight: lv === 1 ? 600 : on ? 500 : 400, bg: on ? '#F4F3EE' : 'transparent', fg: '#1F1E1D',
+            go: () => { if (st.view === 'source') this.setState({ view: 'visual' }); setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); this.setState({ tocAt: id, tocOpen: false }); } }; }); })(),
+      islVer: st.hvSel !== null ? 'v' + vSel.n : cur.ver, islVerFg: st.hvSel !== null && vSel !== vCur ? '#4A4ACF' : '#1F1E1D', islVerBg: st.hvSel !== null && vSel !== vCur ? '#EEEEFB' : 'transparent',
+      hist: st.hist, viewing: st.hvSel !== null, noView: st.hvSel === null, histBtnCls: 'ib tip tip-b' + (st.hpop === 'head' ? ' ib-on' : ''),
+      islMenu, islMenuOn: st.islMenu, toggleIslMenu: () => this.setState({ islMenu: !st.islMenu, hpop: null }), closeIslMenu: () => this.setState({ islMenu: false }),
+      hpopHead: st.hpop === 'head', hpopIsl: st.hpop === 'isl', closeHPop: () => this.setState({ hpop: null }),
+      toggleHPopHead: () => this.setState({ hpop: st.hpop === 'head' ? null : 'head' }), toggleHPopIsl: () => this.setState({ hpop: st.hpop === 'isl' ? null : 'isl' }),
+      openHist: () => this.setState({ hist: true, hpop: null }), versTop: vers, versN: String(vers.length),
+      backToCur: () => this.setState({ hvSel: null, hist: false, vMenu: null }),
+      closeHist: () => this.setState({ hist: false, hvSel: null, vMenu: null }),
+      diffOn: st.diff, diffCls: 'sw' + (st.diff ? ' sw-on' : ''), toggleDiff: () => this.setState({ diff: !st.diff }),
+      vers, hv, closeVMenu: () => this.setState({ vMenu: null }), vName: st.vName, onVName: (e) => this.setState({ vName: e.target.value }),
+      onVNameKey: (e) => { if (e.type === 'keydown' && e.key === 'Escape') return this.setState({ vNaming: null });
+        if (e.type === 'keydown' && e.key !== 'Enter') return; if (this.state.vNaming === null) return;
+        const n = this.state.vNaming; this.setState({ vNames: { ...this.state.vNames, [vKey]: { ...(this.state.vNames[vKey] || {}), [n]: this.state.vName.trim() } }, vNaming: null }); },
+      onKey: (e) => { if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); return this.setState({ search: true, q: '', palSel: 0, srcScope: true, menu: null }); } if (e.ctrlKey && e.key === '\\') { e.preventDefault(); return this.setState({ sideOpen: !st.sideOpen }); } if (e.key === 'Escape') { if (st.search) return this.setState({ search: false, q: '', palSel: 0, srcScope: true }); if (st.ap) return this.setState({ ap: null }); if (st.hpop) return this.setState({ hpop: null }); if (st.islMenu) return this.setState({ islMenu: false }); if (st.vMenu !== null) return this.setState({ vMenu: null }); if ((st.hist || st.hvSel !== null) && !st.up && !st.set && !st.menu) return this.setState({ hist: false, hvSel: null }); this.setState({ menu: null, up: false, set: null }); }
+        if ((e.ctrlKey || e.metaKey) && (e.key === 'u' || e.key === 'U')) { e.preventDefault(); this.setState({ up: true }); } },
+      findOpen: !!st.search, findQ: st.q || '', findPh: scoped ? 'Искать в «' + scopeName + '»…' : 'Название или текст', findScope: scopeName, findScoped: scoped,
+      findGroups, findNone: !findGroups.length, findNoneText: scoped ? 'В этом отборе ничего не нашлось · Backspace — искать везде' : 'Ничего не нашлось',
+      onFindQ: (e) => this.setState({ q: e.target.value, palSel: 0 }),
+      findUnscope: () => this.setState({ srcScope: false, palSel: 0 }),
+      findKey: (e) => { if (e.stopPropagation) e.stopPropagation(); const n = this.findFlat.length;
+        if (e.key === 'Backspace' && !st.q && scoped) this.setState({ srcScope: false, palSel: 0 });
+        else if (e.key === 'Escape') this.setState({ search: false, q: '', palSel: 0, srcScope: true });
+        else if (e.key === 'ArrowDown' && n) { if (e.preventDefault) e.preventDefault(); this.setState({ palSel: (this.findSelNow + 1) % n }); }
+        else if (e.key === 'ArrowUp' && n) { if (e.preventDefault) e.preventDefault(); this.setState({ palSel: (this.findSelNow - 1 + n) % n }); }
+        else if (e.key === 'Enter' && n) this.findFlat[this.findSelNow].pick(); },
+      clearFind: () => (st.q ? this.setState({ q: '', palSel: 0 }) : this.setState({ search: false, q: '', palSel: 0, srcScope: true })),
+      openSearch: () => this.setState({ search: true, q: '', palSel: 0, srcScope: true, menu: null }), closeSearch: () => this.setState({ search: false, q: '', palSel: 0, srcScope: true }),
+      openUpload: () => this.setState({ up: true }), closeUpload: () => this.setState({ up: false, ap: null }),
+      types, areas, tags,
+      ...Object.fromEntries(['areas', 'tags', 'list'].flatMap((k, i) => { const open = !st.closedSec[k];
+        return [['open_' + k, open], ['rot_' + k, open ? 0 : -90], [k + 'Mt', i ? 10 : 0], ['toggle_' + k, () => this.setState({ closedSec: { ...st.closedSec, [k]: open } })]]; })),
+      newArea: () => this.setState({ addingArea: true, newAreaName: '', closedSec: { ...st.closedSec, areas: false } }), addingArea: st.addingArea, newAreaName: st.newAreaName, newAreaColor: COLORS[st.areas.length % COLORS.length],
+      onNewArea: (e) => this.setState({ newAreaName: e.target.value }), onNewAreaKey: commitArea,
+      newTag: () => this.setState({ addingTag: true, newTagName: '', closedSec: { ...st.closedSec, tags: false } }), addingTag: st.addingTag, newTagName: st.newTagName,
+      onNewTag: (e) => this.setState({ newTagName: e.target.value }), onNewTagKey: commitTag,
+      renVal: st.renVal, onRen: (e) => this.setState({ renVal: e.target.value }), onRenKey: commitRen,
+      editTags: st.editTags, toggleEditTags: () => this.setState({ editTags: !st.editTags, ren: null, closedSec: { ...st.closedSec, tags: false } }), editTagsCls: st.editTags ? 'ib-on' : '', editTagsTip: st.editTags ? 'Готово' : 'Изменить теги',
+      tagsMore: !st.allTags && !st.editTags && st.tags.length > 7, tagsRest: String(st.tags.length - 7), showAllTags: () => this.setState({ allTags: true }),
+      listTitle: hasFilter ? 'Найдено · ' + items.length : 'Источники · ' + live.length, hasFilter, clearFilter: () => this.setState({ type: 'all', area: null, tag: null }),
+      list, listEmpty: list.length === 0, cur,
+      menuOn: !!M && menu.length > 0, menu, menuY: M ? Math.min(600, Math.max(60, M.y - 10)) : 0, closeMenu: () => this.setState({ menu: null }),
+      openSettingsCur: () => this.setState({ set: cs.id }), ocr: () => { this.setState({ idx: { ...st.idx, [cs.id]: 4 } }); editSrc(cs.id, { status: 'index' }); },
+      ap, apCreate, apClose: () => this.setState({ ap: null }), onApQ: (e) => this.setState({ ap: { ...st.ap, q: e.target.value } }),
+      onApKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); apCreate(); } }, ...apFns,
+      upOpen: st.up, up, modeFiles: () => this.setState({ mode: 'files' }), modeLink: () => this.setState({ mode: 'link' }),
+      onUrl: (e) => this.setState({ url: e.target.value }), toggleWatch: () => this.setState({ watch: !st.watch }),
+      addFile: () => this.setState({ queue: [...st.queue, { id: 'q' + Date.now(), name: 'Новый файл ' + (st.queue.length + 1) + '.pdf', ext: 'PDF', size: '1,2 МБ', st: 'load', pct: 6 }] }),
+      submit: () => { const n = files ? nOk : 1; this.setState({ up: false, ap: null }); this.flash(files ? 'Добавлено ' + plural(n, 'источник', 'источника', 'источников') + ' · индексация идёт в фоне' : 'Ссылка добавлена' + (st.watch ? ' · проверка ' + FREQ.find((f) => f[0] === st.freq)[1].toLowerCase() : '')); },
+      setOpen: !!setSrc, set, closeSet: () => this.setState({ set: null, ap: null }), onSetName: (e) => editSrc(setSrc.id, { name: e.target.value }),
+      checkNow: () => this.flash('Проверено · страница не изменилась'), toggleOcr: () => editSrc(setSrc.id, { ocr: !(setSrc.ocr !== false) }), deleteSet: () => delSrc(setSrc.id),
+      toastOn: !!st.toast, toast: st.toast || '', toastUndo: !!this.undoFn, toastX: 884, undo: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); },
+      notes: [
+        { t: 'Три раздела — один приём', d: 'Области, Теги и Источники сворачиваются по заголовку, «+» появляется при наведении: новая область, новый тег, загрузка. Тот же приём, что у Чатов и Документов в папке.' },
+        { t: 'Области и теги — ваши', d: 'Новая область или тег создаются прямо в списке: поле на месте, Enter — готово. Область переименовывается двойным кликом или из «…», там же цвет и удаление. Теги — карандашом: появляются × и переименование по клику.' },
+        { t: 'Удаление не трогает источники', d: 'Удаление области или тега снимает их с источников, сами источники остаются. Тост говорит, скольких это коснулось, и даёт «Отменить».' },
+        { t: 'Настройки источника', d: 'Из шапки, «…» в списке или чипа областей на островке: название, области и теги (поиск по своим и «Создать …» в одном поле), а дальше по типу — частота проверки ссылки и «Проверить сейчас», файл и распознавание сканов, откуда сохранён ответ или документ.' },
+        { t: 'Статус — слева от названия', d: 'Между значком типа и названием: пока источник читается — спиннер (процент в подсказке), при ошибке — оранжевый «!». Тип и статус видны одновременно. Справа в строке только «…» при наведении, ничего не сдвигается. Версий в панели нет: они в истории открытого источника. Ошибка ведёт в источник, где сверху причина и «Распознать текст».' },
+        { t: 'Шапка — путь, вид и настройки', d: 'В шапке путь, галочка сохранения, вид содержимого (как у документа папки: отрисованный Markdown или исходный текст), оглавление по заголовкам и настройки источника. Вид меняет только содержимое под метаданными — название, тип и области остаются как есть. Работа с текстом — на островке: области, версии, «Сохранить» и «…» (спросить в новом чате, скачать или проверить, добавить в папку, удалить).' },
+        { t: 'Версии — один список', d: '«v3» на островке открывает список: номер, дата и сколько строк добавлено и удалено. Клик — версия в редакторе только для чтения с подсветкой изменений и «Восстановить». Без отдельной панели.' },
+        { t: 'Откуда берутся версии', d: 'Только когда меняется текст: «Сохранить» после правок (ваших или из чата — видно, откуда), замена файла, изменение страницы по ссылке, повторное распознавание скана. Области, теги, название и настройки — не версии.' },
+        { t: 'Ничего не теряется', d: '«Восстановить» не откатывает историю, а делает копию новой текущей версией. В чат и поиск всегда идёт последняя версия.' },
+        { t: 'Загрузка — одно окно', d: 'Файлы или ссылка, очередь с реальными шагами, предложения ИИ пунктиром. «+ Область» и «+ Тег» — то же поле с поиском и созданием, что в настройках.' }
+      ].map((n, i) => ({ ...n, n: i + 1 }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>

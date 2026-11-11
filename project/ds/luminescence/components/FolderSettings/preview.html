@@ -1,0 +1,61 @@
+<!-- @dsCard group="Поиск и ввод" height=380 -->
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>FolderSettings</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+.dlg{width:var(--sidebar-w);box-sizing:border-box;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-palette);display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;align-items:center;gap:10px;padding:var(--space-3) var(--space-3) 10px}
+.tile{width:var(--control-md);height:var(--control-md);flex:0 0 var(--control-md);border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:var(--accent-tint);color:var(--accent-ink)}
+.name{flex:1 1 0;min-width:0;height:var(--control-md);box-sizing:border-box;padding:0 10px;border-radius:var(--radius-md);border:1px solid var(--line-control);background:var(--surface);font:inherit;font-size:16px;font-weight:500;color:var(--ink)}
+.name:focus{outline:2px solid var(--accent);outline-offset:2px}
+.body{padding:0 var(--space-1\.5) var(--space-1\.5);display:flex;flex-direction:column}
+.g{padding:var(--space-1) var(--space-2);font-size:12px;line-height:1.35;color:var(--faint)}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:var(--row-h);padding:var(--space-1\.5) var(--space-2);border:0;border-radius:var(--radius-md);background:transparent;color:var(--ink);font-size:14px;line-height:1.4;text-align:left}
+.lead{width:24px;height:24px;flex:0 0 24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center}
+.lead.letter{font-size:11px;font-weight:600;background:var(--accent-tint);color:var(--accent)}
+.lead.icon{color:var(--muted)}
+.stack{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
+.sub{font-size:12px;line-height:1.35;color:var(--subtle);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{display:inline-flex;color:var(--faint)}
+.sw{position:relative;width:36px;height:20px;flex:0 0 36px;border-radius:var(--radius-pill);background:var(--accent)}
+.sw i{position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:var(--radius-pill);background:var(--surface);box-shadow:var(--shadow-hairline)}
+.sep{height:1px;background:var(--line);margin:var(--space-1) 2px}
+.danger{color:var(--danger)}
+.danger .lead{color:var(--danger)}
+button:focus-visible,.name:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style></head>
+<body>
+<div class="dlg" role="dialog" aria-label="Настройки папки">
+<div class="top">
+<span class="tile" aria-hidden="true">M</span>
+<input class="name" value="ML-курсовая" aria-label="Название папки">
+</div>
+<div class="body">
+<div class="g">Для всех чатов папки</div>
+<button class="row" type="button">
+<span class="lead" style="background:var(--cite-tint);color:var(--cite)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"></path><path d="M12 6.5v14"></path></svg></span>
+<span class="stack"><span>Источники</span><span class="sub">Теория, #вуз/методички, #препринт</span></span>
+<span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+</button>
+<button class="row" type="button">
+<span class="lead letter">А</span>
+<span class="stack"><span>Оркестратор</span><span class="sub">Аналитик литературы</span></span>
+<span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+</button>
+<button class="row" type="button" role="switch" aria-checked="true">
+<span class="lead icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11"></path><path d="M4 12h7"></path><path d="M15 12h5" stroke-dasharray="1.5 3"></path><path d="M4 17h5" stroke-dasharray="1.5 3"></path></svg></span>
+<span class="stack">Автодополнение в документах</span>
+<span class="sw" aria-hidden="true"><i></i></span>
+</button>
+<div class="sep"></div>
+<button class="row danger" type="button">
+<span class="lead icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7"></path><path d="M6 7l.8 11.2A2 2 0 0 0 8.8 20h6.4a2 2 0 0 0 2-1.8L18 7"></path></svg></span>
+Удалить папку
+</button>
+</div>
+</div>
+</body>
+</html>

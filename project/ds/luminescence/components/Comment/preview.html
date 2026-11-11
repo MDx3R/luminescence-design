@@ -1,0 +1,94 @@
+<!-- @dsCard group="Редактор" height=860 -->
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Comment</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+.stack{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-6)}
+.cap{margin:0 0 var(--space-2);font-size:12px;line-height:1.35;font-weight:500;color:var(--subtle)}
+.box{width:400px;box-sizing:border-box;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-pop)}
+.field{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-1\.5);padding:var(--space-3) 14px var(--space-1)}
+.at{display:inline-flex;align-items:center;height:24px;padding:0 var(--space-2);border-radius:var(--radius-sm);background:var(--accent-tint);color:var(--accent-ink);font-size:16px;font-weight:500;white-space:nowrap}
+.ph{flex:1 1 120px;min-width:0;height:var(--seg-h);display:flex;align-items:center;color:var(--faint);font-size:16px}
+.foot{display:flex;align-items:center;justify-content:flex-end;padding:var(--space-1\.5) var(--space-2) var(--space-2) 14px}
+.send{width:var(--control-sm);height:var(--control-sm);border:0;border-radius:var(--radius-pill);background:var(--ink);color:var(--on-ink);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.send.note{background:var(--muted)}
+.frag{width:400px;margin:0 0 var(--space-2);font-size:16px;line-height:1.6}
+.mark{background:var(--note-tint);border-bottom:var(--space-0\.5) solid var(--note-line)}
+.thread{padding:var(--space-1\.5);display:flex;flex-direction:column;gap:var(--space-0\.5);font-size:14px;line-height:1.4}
+.msg{display:flex;gap:var(--space-2);padding:var(--space-1\.5) var(--space-2)}
+.av{width:20px;height:20px;flex:0 0 20px;border-radius:var(--radius-sm);display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:600}
+.av.me{background:var(--hover);color:var(--muted)}
+.av.ag{background:#FEF3E2;color:#B45309}
+.who{font-size:12px;line-height:1.35;color:var(--subtle)}
+.who b{color:var(--ink);font-weight:500}
+.at2{color:var(--accent-ink);font-weight:500}
+.reply{margin:var(--space-0\.5) var(--space-1);height:var(--row-h);padding:0 var(--space-3);border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--surface);color:var(--subtle);text-align:left;font-size:14px;line-height:1.4}
+.head{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3) var(--space-2)}
+.head .t{flex:1 1 0;min-width:0;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acts{display:flex;align-items:center;gap:var(--space-1\.5);padding:0 var(--space-3) var(--space-3)}
+.btn{height:var(--row-h);padding:0 var(--space-3);border-radius:var(--radius-sm);border:1px solid transparent;font-size:14px;line-height:1.4;font-weight:500}
+.btn.ink{background:var(--ink);color:var(--on-ink)}
+.btn.line{border-color:var(--line-strong);background:var(--surface);color:var(--ink);font-weight:400}
+.ib{width:28px;height:28px;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.quiet{margin-left:auto;border:0;background:transparent;color:var(--muted);font-size:14px;line-height:1.4;height:28px;padding:0 var(--space-2)}
+</style></head>
+<body>
+<div class="stack">
+
+<div>
+<p class="cap">Поле, с чипом агента</p>
+<div class="box" role="dialog" aria-label="Комментарий к фрагменту">
+<div class="field">
+<span class="at">@Аналитик литературы</span>
+<span class="ph">Что сделать с фрагментом?</span>
+</div>
+<div class="foot"><button class="send" type="button" aria-label="Отправить агенту · Enter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
+</div>
+</div>
+
+<div>
+<p class="cap">Заметка без чипа</p>
+<p class="frag"><span class="mark">В образовательном контексте это особенно важно, потому что студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст.</span></p>
+<div class="box" role="dialog" aria-label="Комментарий к фрагменту">
+<div class="field"><span class="ph">Заметка к фрагменту · @ — позвать агента</span></div>
+<div class="foot"><button class="send note" type="button" aria-label="Сохранить заметку · Enter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
+</div>
+</div>
+
+<div>
+<p class="cap">Комментарии к фрагменту</p>
+<div class="box thread" role="dialog" aria-label="Комментарии к фрагменту">
+<div class="msg">
+<span class="av me" aria-hidden="true">Д</span>
+<div><div class="who"><b>Вы</b> · сейчас</div><div><span class="at2">@Аналитик литературы </span>добавь пример из обзора</div></div>
+</div>
+<div class="msg">
+<span class="av ag" aria-hidden="true">А</span>
+<div><div class="who"><b>Аналитик литературы</b> · сейчас</div><div>Предложил правку прямо в тексте — примите или отклоните.</div></div>
+</div>
+<button class="reply" type="button">Ответить…</button>
+</div>
+</div>
+
+<div>
+<p class="cap">Предложенная правка</p>
+<div class="box" role="dialog" aria-label="Предложенная правка">
+<div class="head">
+<span class="av ag" aria-hidden="true">А</span>
+<span class="t">@Аналитик литературы · по комментарию «добавь пример из обзора»</span>
+</div>
+<div class="acts">
+<button class="btn ink" type="button">Принять</button>
+<button class="btn line" type="button">Отклонить</button>
+<button class="ib" type="button" aria-label="Другой вариант"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></svg></button>
+<button class="quiet" type="button">Уточнить</button>
+</div>
+</div>
+</div>
+
+</div>
+</body>
+</html>

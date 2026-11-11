@@ -1,0 +1,85 @@
+<!-- @dsCard group="Поиск и ввод" height=440 -->
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>FolderPicker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+.pick{width:var(--sidebar-w);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-pop);display:flex;flex-direction:column}
+.hd{display:flex;align-items:center;gap:var(--space-2);height:var(--palette-row-h);padding:0 var(--space-3);border-bottom:1px solid var(--line)}
+.hd svg{flex:0 0 auto;color:var(--subtle)}
+.hd input{flex:1 1 0;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:16px;color:var(--ink)}
+.hd input::placeholder{color:var(--faint)}
+.body{padding:var(--space-1) var(--space-1\.5) var(--space-1\.5);display:flex;flex-direction:column;gap:1px}
+.g{display:flex;align-items:center;padding:8px var(--space-2) 3px;font-size:12px;line-height:1.35;color:var(--faint)}
+.g span{flex:1 1 0}
+.frow{position:relative;display:flex;align-items:center}
+.row{display:flex;align-items:center;gap:9px;width:100%;height:var(--row-h);padding:0 var(--space-2);border:0;border-radius:7px;background:transparent;color:var(--ink);font-size:14px;line-height:1.4;text-align:left}
+.frow:hover:has(.pin) .row,.frow.is-hover:has(.pin) .row,.frow:focus-within:has(.pin) .row,.frow:has(.act:checked) .row{padding-right:calc(var(--space-8) + 24px + var(--space-2))}
+.row .t{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frow:hover .row,.frow.is-hover .row{background:var(--hover)}
+.row.on,.frow:hover .row.on,.frow.is-hover .row.on{background:var(--selected)}
+.tile{width:20px;height:20px;flex:0 0 20px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.loose{width:20px;height:20px;flex:0 0 20px;box-sizing:border-box;border-radius:5px;border:1px dashed var(--line-control);display:inline-flex;align-items:center;justify-content:center;color:var(--subtle)}
+.spin{width:14px;height:14px;flex:0 0 14px;box-sizing:border-box;border-radius:var(--radius-pill);border:1.6px solid var(--line-control);border-top-color:var(--accent);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.disc{width:20px;height:20px;flex:0 0 20px}
+.pin{position:absolute;right:var(--space-8);width:24px;height:24px;border:0;border-radius:5px;background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0;opacity:0}
+.dots{position:absolute;right:2px;top:0;width:26px;height:var(--row-h);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0;opacity:0}
+.frow.is-hover .pin,.frow:hover .pin,.frow:focus-within .pin,.frow:has(.act:checked) .pin,.frow.is-hover .dots,.frow:hover .dots,.frow:focus-within .dots,.frow:has(.act:checked) .dots{opacity:1}
+.frow .dots:hover{background:var(--hover);color:var(--ink)}
+label.dots{cursor:pointer}
+.frow.is-hover .spin,.frow:hover .spin,.frow:focus-within .spin,.frow.is-hover .disc,.frow:hover .disc,.frow:focus-within .disc{display:none}
+.ctl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.menu{display:none;position:absolute;left:calc(100% + var(--space-2));top:0;z-index:2;width:200px;box-sizing:border-box;padding:5px;border-radius:var(--radius-lg);border:1px solid var(--line-strong);background:var(--surface);box-shadow:var(--shadow-pop);flex-direction:column}
+.frow:has(.act:checked) .menu{display:flex}
+.mi{height:var(--row-h);display:flex;align-items:center;gap:9px;padding:0 var(--space-2);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--ink);font-size:14px;line-height:1.4;text-align:left}
+.mi svg{color:var(--muted);flex:0 0 auto}
+.mi:hover{background:var(--hover)}
+.foot{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-1\.5);border-top:1px solid var(--line)}
+.add{display:flex;align-items:center;gap:9px;flex:1 1 0;height:var(--row-h);padding:0 var(--space-2);border:0;border-radius:7px;background:transparent;color:var(--ink);font-size:14px;line-height:1.4;text-align:left}
+.add span.ic{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted)}
+.hint{padding-right:var(--space-2);font-size:12px;line-height:1.35;color:var(--faint);white-space:nowrap}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style></head>
+<body>
+<div class="pick" role="dialog" aria-label="Выбор папки">
+<label class="hd">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg>
+<input placeholder="Найти папку…" aria-label="Найти папку">
+</label>
+<div class="body">
+<div class="frow">
+<button class="row" type="button"><span class="loose" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5a3 3 0 0 1-3 3H9.3l-4.5 3.2a.5.5 0 0 1-.8-.4V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"></path></svg></span><span class="t">Без папки</span></button>
+</div>
+<div class="g"><span>Закреплённые</span></div>
+<div class="frow">
+<button class="row on" type="button" aria-current="true"><span class="tile" style="background:var(--accent-tint);color:var(--accent-ink)">M</span><span class="t">ML-курсовая</span><span class="spin" aria-label="Работает"></span></button>
+<button class="pin" type="button" aria-pressed="true" aria-label="Открепить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89"/><path d="m2 2 20 20"/><path d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11"/></svg></button><button class="dots" type="button" aria-label="Действия"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></button>
+</div>
+<div class="frow is-hover">
+<button class="row" type="button"><span class="tile" style="background:var(--wait-tint);color:var(--wait-ink)">В</span><span class="t">ВКР</span></button>
+<button class="pin" type="button" aria-pressed="true" aria-label="Открепить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89"/><path d="m2 2 20 20"/><path d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11"/></svg></button><button class="dots" type="button" aria-label="Действия"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></button>
+</div>
+<div class="g"><span>Недавние</span></div>
+<div class="frow is-hover">
+<button class="row" type="button"><span class="tile" style="background:var(--success-tint);color:var(--success)">С</span><span class="t">Статья в журнал</span><svg class="disc" viewBox="0 0 30 30" aria-label="Новое"><circle cx="15" cy="15" r="13" fill="var(--info-tint)"></circle><g transform="translate(3 3)" fill="none" stroke="var(--info)" stroke-width="var(--stroke-16)" stroke-linecap="round"><path d="M12 6v2.6M12 15.4v2.6M6 12h2.6M15.4 12h2.6"></path><path d="m7.2 7.2 1.8 1.8M15 15l1.8 1.8M16.8 7.2l-1.8 1.8M9 15l-1.8 1.8"></path></g></svg></button>
+<button class="pin" type="button" aria-pressed="false" aria-label="Закрепить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></button>
+<input class="ctl act" type="checkbox" id="fm" checked>
+<label class="dots" for="fm" aria-label="Действия: Статья в журнал"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></label>
+<div class="menu" role="menu">
+<button class="mi" type="button" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>Закрепить</button>
+<button class="mi" type="button" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h8"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Переименовать</button>
+<button class="mi" type="button" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Настройки</button>
+</div>
+</div>
+</div>
+<div class="foot">
+<button class="add" type="button"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></span>Новая папка</button>
+<span class="hint"><b>↑↓</b> <b>↵</b></span>
+</div>
+</div>
+</body>
+</html>

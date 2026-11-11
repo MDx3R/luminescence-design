@@ -1,0 +1,132 @@
+<!-- @dsCard group="Чат" height=1100 -->
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Composer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+button,textarea{font:inherit}
+button{cursor:pointer}
+.stack{display:flex;flex-direction:column;gap:var(--space-8)}
+.cap{margin:0 0 var(--space-2);font-size:12px;line-height:1.35;color:var(--subtle)}
+.slot{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2)}
+.box{width:100%;border:1px solid var(--line-control);border-radius:14px;background:var(--surface);box-shadow:var(--shadow-hairline)}
+.field{position:relative;display:block;padding:var(--space-3) var(--space-4) var(--space-1)}
+.field textarea{width:100%;resize:none;border:0;outline:none;background:transparent;color:var(--ink);font:inherit;font-size:16px;line-height:1.5}
+.field textarea::placeholder{color:var(--faint)}
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-1);padding:var(--space-1) var(--space-2) var(--space-2)}
+.grow{flex:1 1 var(--space-4)}
+.ib{width:var(--control-sm);height:var(--control-sm);border-radius:var(--radius-sm);border:0;background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.ib.on{background:var(--selected);color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:var(--space-1);height:28px;padding:0 var(--space-2);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--ink);font-size:12px;line-height:1.35}
+.chip.folder{color:var(--muted)}
+.tile{width:var(--icon-md);height:var(--icon-md);border-radius:var(--radius-xs);display:inline-flex;align-items:center;justify-content:center;background:var(--fill);color:var(--muted);font-size:10.5px;font-weight:600}
+.atile{width:var(--icon-lg);height:var(--icon-lg);flex:0 0 var(--icon-lg);border-radius:var(--radius-sm);display:inline-flex;align-items:center;justify-content:center;background:var(--accent-tint);color:var(--accent);font-size:10.5px;font-weight:600}
+.chev{color:var(--subtle);flex:0 0 auto}
+.wait{width:var(--space-1\.5);height:var(--space-1\.5);border-radius:var(--radius-pill);background:var(--wait)}
+.sep{width:1px;height:var(--icon-md);background:var(--line-strong)}
+.model{color:var(--accent-ink);font-weight:500}
+.send{width:var(--control-sm);height:var(--control-sm);border:0;border-radius:var(--radius-pill);background:var(--ink);color:var(--on-ink);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.voice{display:flex;align-items:center;gap:var(--space-2);margin:var(--space-0\.5) var(--space-2) 0;padding:var(--space-1\.5) var(--space-1\.5) var(--space-1\.5) 10px;border-radius:var(--radius-md);background:#FDF1F0}
+.rec{width:var(--space-2);height:var(--space-2);flex:0 0 var(--space-2);border-radius:var(--radius-pill);background:#D93025}
+.vlab{font-size:12px;line-height:1.35;color:var(--diff-del);white-space:nowrap}
+.wave{flex:1 1 0;min-width:0;height:var(--space-5);display:flex;align-items:center;gap:var(--space-0\.5);overflow:hidden}
+.wave i{width:var(--space-0\.5);flex:0 0 var(--space-0\.5);border-radius:var(--radius-xs);background:#E5A29C}
+.vbtn{height:var(--seg-h);padding:0 var(--space-2);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted);font-size:12px;line-height:1.35}
+.vbtn.done{padding:0 var(--space-2);background:var(--ink);color:var(--on-ink);font-weight:500}
+.pick{width:min(100%,400px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-pop);overflow:hidden}
+.ph{display:flex;align-items:center;gap:var(--space-1\.5);height:var(--palette-row-h);padding:0 var(--space-3);border-bottom:1px solid var(--fill);font-size:12px;line-height:1.35;color:var(--subtle)}
+.ph b{font-weight:500}
+.num{margin-left:auto;font-variant-numeric:tabular-nums}
+.hrow{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--ink);text-align:left}
+.hrow.on{background:var(--fill)}
+.ht{width:var(--space-6);height:var(--space-6);flex:0 0 var(--space-6);border-radius:var(--radius-sm);background:var(--cite-tint);color:var(--cite);display:inline-flex;align-items:center;justify-content:center}
+.hm{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
+.hm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hn{font-size:14px;line-height:1.4}
+.hs{font-size:12px;line-height:1.35;color:var(--subtle)}
+.pf{display:flex;align-items:center;gap:var(--space-1\.5);height:var(--control-md);padding:0 var(--space-3);border-top:1px solid var(--fill);font-size:12px;line-height:1.35;color:var(--subtle)}
+kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);border-radius:var(--radius-pill);background:var(--hover);color:var(--muted);font:500 12px/1 Inter,system-ui,sans-serif}
+.rows{display:flex;flex-direction:column;padding:var(--space-1)}
+</style></head>
+<body>
+<div class="stack">
+
+<section>
+<p class="cap">Покой · главная</p>
+<div class="box">
+<label class="field"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Сообщение агенту</span>
+<textarea rows="2" placeholder="С чего начнём? # — документ или источник"></textarea></label>
+<div class="bar">
+<button class="ib" type="button" aria-label="Прикрепить файл"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 11.5-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg></button>
+<button class="chip folder" type="button" aria-label="Где создать чат"><span class="tile">Б</span>Без папки<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button class="chip" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"/><path d="M12 6.5v14"/></svg>Все источники<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<span class="grow"></span>
+<button class="chip" type="button" aria-label="Оркестратор: Универсальный"><span class="atile">У</span>Универсальный<span class="wait" aria-label="Изменено в этом чате"></span><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<span class="sep" aria-hidden="true"></span>
+<button class="chip model" type="button"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11 9.6 14.2 2.7Z" fill="currentColor"/></svg>Auto<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button class="ib" type="button" aria-label="Голосовой ввод"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></button>
+<button class="send" type="button" aria-label="Отправить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</div>
+</div>
+</section>
+
+<section>
+<p class="cap">Слушаю</p>
+<div class="box">
+<label class="field"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Сообщение агенту</span>
+<textarea rows="2">Как оформить препринт по ГОСТ</textarea></label>
+<div class="voice" role="status">
+<span class="rec" aria-hidden="true"></span>
+<span class="vlab">Слушаю · 0:07</span>
+<span class="wave" aria-hidden="true"><i style="height:var(--space-1)"></i><i style="height:var(--space-2)"></i><i style="height:var(--icon-sm)"></i><i style="height:var(--space-5)"></i><i style="height:var(--icon-md)"></i><i style="height:var(--space-2)"></i><i style="height:var(--icon-lg)"></i><i style="height:var(--space-1)"></i><i style="height:var(--icon-sm)"></i><i style="height:var(--space-5)"></i><i style="height:var(--space-2)"></i><i style="height:var(--icon-md)"></i><i style="height:var(--space-1)"></i><i style="height:var(--icon-lg)"></i><i style="height:var(--icon-sm)"></i><i style="height:var(--space-2)"></i><i style="height:var(--space-5)"></i><i style="height:var(--space-1)"></i></span>
+<button class="vbtn" type="button">Отмена</button>
+<button class="vbtn done" type="button">Готово</button>
+</div>
+<div class="bar">
+<button class="ib" type="button" aria-label="Прикрепить документ или файл"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 11.5-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg></button>
+<button class="chip" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"/><path d="M12 6.5v14"/></svg>Все источники<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<span class="grow"></span>
+<button class="chip" type="button"><span class="atile">У</span>Универсальный<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<span class="sep" aria-hidden="true"></span>
+<button class="chip model" type="button"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11 9.6 14.2 2.7Z" fill="currentColor"/></svg>Auto<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button class="ib on" type="button" aria-pressed="true" aria-label="Остановить запись"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></button>
+<button class="send" type="button" aria-label="Отправить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</div>
+</div>
+</section>
+
+<section>
+<p class="cap"># · список источников</p>
+<div class="slot">
+<div class="pick" role="listbox" aria-label="Источники">
+<div class="ph"><span>Источники · «гост»</span><span class="num">4</span></div>
+<div class="rows">
+<button class="hrow on" type="button" role="option" aria-selected="true"><span class="ht"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7.5A2 2 0 0 0 5.5 5.5v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5"/></svg></span><span class="hm"><span class="hn"><b>ГОСТ</b> Р 7.0.100-2018</span><span class="hs">веб · docs.cntd.ru</span></span></button>
+<button class="hrow" type="button" role="option" aria-selected="false"><span class="ht"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7.5A2 2 0 0 0 5.5 5.5v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5"/></svg></span><span class="hm"><span class="hn"><b>ГОСТ</b> 7.32-2017.pdf</span><span class="hs">с. 22 · вуз/методички</span></span></button>
+<button class="hrow" type="button" role="option" aria-selected="false"><span class="ht"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7.5A2 2 0 0 0 5.5 5.5v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5"/></svg></span><span class="hm"><span class="hn">Методичка кафедры.pdf</span><span class="hs">с. 14 · вуз/методички</span></span></button>
+<button class="hrow" type="button" role="option" aria-selected="false"><span class="ht"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="2"/><path d="M4.5 10h15M10 10v9.5"/></svg></span><span class="hm"><span class="hn">Росстат 2025.xlsx</span><span class="hs">таблица · Данные</span></span></button>
+</div>
+<div class="pf"><kbd>Enter</kbd> вставить <kbd>Esc</kbd> закрыть</div>
+</div>
+<div class="box">
+<label class="field"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Сообщение агенту</span>
+<textarea rows="2"># гост</textarea></label>
+<div class="bar">
+<button class="ib" type="button" aria-label="Прикрепить документ или файл"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 11.5-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg></button>
+<button class="chip" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"/><path d="M12 6.5v14"/></svg>Все источники<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<span class="grow"></span>
+<button class="chip" type="button"><span class="atile">У</span>Универсальный<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<span class="sep" aria-hidden="true"></span>
+<button class="chip model" type="button"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11 9.6 14.2 2.7Z" fill="currentColor"/></svg>Auto<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button class="ib" type="button" aria-label="Голосовой ввод"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></button>
+<button class="send" type="button" aria-label="Отправить"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</div>
+</div>
+</div>
+</section>
+
+</div>
+</body>
+</html>
