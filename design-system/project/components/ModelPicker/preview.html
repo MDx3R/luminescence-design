@@ -79,17 +79,17 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <div class="pick" role="menu" aria-label="Модель ответа">
 <div class="list">
 <button class="q on" type="button" role="menuitemradio" aria-checked="true">
-<span class="col"><span class="nm auto"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="qa-menu"><stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop><stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#qa-menu)"></circle><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle></svg>Auto</span><span class="d">Модель подбирается под каждый запрос</span></span>
-<span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span>
+<span class="col"><span class="nm auto"><img src="../../assets/Icons/quick-actions.svg" alt="" width="16" height="16" aria-hidden="true">Auto</span><span class="d">Модель подбирается под каждый запрос</span></span>
+<span class="ck" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i></span>
 </button>
 <div class="sep"></div>
 <button class="q" type="button" role="menuitemradio" aria-checked="false"><span class="tile an" aria-hidden="true">A</span><span class="col"><span class="nm">Claude Opus 5.5</span><span class="d">Anthropic · 1M · медленнее · $$$</span></span></button>
 <button class="q" type="button" role="menuitemradio" aria-checked="false"><span class="tile an" aria-hidden="true">A</span><span class="col"><span class="nm">Claude Sonnet 5.5</span><span class="d">Anthropic · 1M · баланс · $$</span></span></button>
 <button class="q" type="button" role="menuitemradio" aria-checked="false"><span class="tile oa" aria-hidden="true">O</span><span class="col"><span class="nm">GPT-5</span><span class="d">OpenAI · 400K · $$$</span></span></button>
-<button class="q" type="button"><span class="tile all" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect></svg></span><span class="col"><span class="nm">Все модели</span><span class="d">Каталог: 11 моделей</span></span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span></button>
+<button class="q" type="button"><span class="tile all" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/layout-grid.svg);width:16px;height:16px" aria-hidden="true"></i></span><span class="col"><span class="nm">Все модели</span><span class="d">Каталог: 11 моделей</span></span><span class="chev" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px" aria-hidden="true"></i></span></button>
 </div>
 <div class="foot"><div class="sep"></div>
-<button class="act" type="button"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></span>Настроить модель</button>
+<button class="act" type="button"><span class="ic" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/sliders-horizontal.svg);width:16px;height:16px" aria-hidden="true"></i></span>Настроить модель</button>
 </div>
 </div>
 </div>
@@ -97,7 +97,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <p class="cap">Каталог</p>
 <div class="pick cat" role="listbox" aria-label="Каталог моделей">
 <div class="hd">
-<button class="back" type="button" aria-label="Назад"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+<button class="back" type="button" aria-label="Назад"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-left.svg);width:16px;height:16px" aria-hidden="true"></i></button>
 <input placeholder="Модель или провайдер…" aria-label="Поиск модели">
 </div>
 <div class="chips">
@@ -117,7 +117,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <button class="more" type="button">Показать больше</button>
 </div>
 <div class="foot"><div class="sep"></div>
-<button class="act" type="button"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></span>Настроить модель</button>
+<button class="act" type="button"><span class="ic" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/sliders-horizontal.svg);width:16px;height:16px" aria-hidden="true"></i></span>Настроить модель</button>
 </div>
 </div>
 </div>
@@ -126,16 +126,16 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <div class="pick" role="menu" aria-label="Модель ответа, выбрана Claude Sonnet 5.5">
 <div class="list">
 <button class="q" type="button" role="menuitemradio" aria-checked="false">
-<span class="col"><span class="nm auto"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="qa-menu2"><stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop><stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#qa-menu2)"></circle><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle></svg>Auto</span><span class="d">Модель подбирается под каждый запрос</span></span>
+<span class="col"><span class="nm auto"><img src="../../assets/Icons/quick-actions.svg" alt="" width="16" height="16" aria-hidden="true">Auto</span><span class="d">Модель подбирается под каждый запрос</span></span>
 </button>
 <div class="sep"></div>
 <button class="q" type="button" role="menuitemradio" aria-checked="false"><span class="tile an" aria-hidden="true">A</span><span class="col"><span class="nm">Claude Opus 5.5</span><span class="d">Anthropic · 1M · медленнее · $$$</span></span></button>
-<button class="q on" type="button" role="menuitemradio" aria-checked="true"><span class="tile an" aria-hidden="true">A</span><span class="col"><span class="nm">Claude Sonnet 5.5</span><span class="d">Anthropic · 1M · баланс · $$</span></span><span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></button>
+<button class="q on" type="button" role="menuitemradio" aria-checked="true"><span class="tile an" aria-hidden="true">A</span><span class="col"><span class="nm">Claude Sonnet 5.5</span><span class="d">Anthropic · 1M · баланс · $$</span></span><span class="ck" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i></span></button>
 <button class="q" type="button" role="menuitemradio" aria-checked="false"><span class="tile oa" aria-hidden="true">O</span><span class="col"><span class="nm">GPT-5</span><span class="d">OpenAI · 400K · $$$</span></span></button>
-<button class="q" type="button"><span class="tile all" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect></svg></span><span class="col"><span class="nm">Все модели</span><span class="d">Каталог: 11 моделей</span></span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span></button>
+<button class="q" type="button"><span class="tile all" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/layout-grid.svg);width:16px;height:16px" aria-hidden="true"></i></span><span class="col"><span class="nm">Все модели</span><span class="d">Каталог: 11 моделей</span></span><span class="chev" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px" aria-hidden="true"></i></span></button>
 </div>
 <div class="foot"><div class="sep"></div>
-<button class="act" type="button"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></span>Настроить модель</button>
+<button class="act" type="button"><span class="ic" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/sliders-horizontal.svg);width:16px;height:16px" aria-hidden="true"></i></span>Настроить модель</button>
 </div>
 </div>
 </div>
@@ -143,7 +143,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <p class="cap">Каталог, введён запрос</p>
 <div class="pick cat" role="listbox" aria-label="Каталог моделей, запрос sonnet, выбрана Claude Sonnet 5.5">
 <div class="hd">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg>
+<i class="glyph" style="--glyph:url(../../assets/Icons/search.svg);width:16px;height:16px" aria-hidden="true"></i>
 <input value="sonnet" aria-label="Поиск модели">
 </div>
 <div class="chips">
@@ -154,16 +154,16 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <div class="clist">
 <div class="gl">Недавние</div>
 <button class="crow" type="button" role="option" aria-selected="false"><span class="tile an">A</span><span class="stack"><span class="nm">Claude Opus 5.5</span><span class="d">1M · медленнее · $$$</span></span><span class="tag reason">рассуждения</span></button>
-<button class="crow on" type="button" role="option" aria-selected="true"><span class="tile an">A</span><span class="stack"><span class="nm">Claude Sonnet 5.5</span><span class="d">1M · баланс · $$</span></span><span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></button>
+<button class="crow on" type="button" role="option" aria-selected="true"><span class="tile an">A</span><span class="stack"><span class="nm">Claude Sonnet 5.5</span><span class="d">1M · баланс · $$</span></span><span class="ck" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i></span></button>
 <button class="crow" type="button" role="option" aria-selected="false"><span class="tile oa">O</span><span class="stack"><span class="nm">GPT-5</span><span class="d">400K · $$$</span></span><span class="tag reason">рассуждения</span></button>
 <div class="gl">Anthropic</div>
 <button class="crow" type="button" role="option" aria-selected="false"><span class="tile an">A</span><span class="stack"><span class="nm">Claude Opus 5.5</span><span class="d">1M · медленнее · $$$</span></span><span class="tag reason">рассуждения</span></button>
-<button class="crow on" type="button" role="option" aria-selected="true"><span class="tile an">A</span><span class="stack"><span class="nm">Claude Sonnet 5.5</span><span class="d">1M · баланс · $$</span></span><span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></button>
+<button class="crow on" type="button" role="option" aria-selected="true"><span class="tile an">A</span><span class="stack"><span class="nm">Claude Sonnet 5.5</span><span class="d">1M · баланс · $$</span></span><span class="ck" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i></span></button>
 <button class="crow" type="button" role="option" aria-selected="false"><span class="tile an">A</span><span class="stack"><span class="nm">Claude Haiku 5.5</span><span class="d">200K · быстрая · $</span></span><span class="tag fast">быстрая</span></button>
 <button class="more" type="button">Показать больше</button>
 </div>
 <div class="foot"><div class="sep"></div>
-<button class="act" type="button"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></span>Настроить модель</button>
+<button class="act" type="button"><span class="ic" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/sliders-horizontal.svg);width:16px;height:16px" aria-hidden="true"></i></span>Настроить модель</button>
 </div>
 </div>
 </div>
@@ -173,7 +173,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <div class="ttl">Модель</div>
 <div class="acard">
 <span class="grow">
-<span class="auto"><span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><defs><radialGradient id="qa-form"><stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop><stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#qa-form)"></circle><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle></svg></span>Auto</span>
+<span class="auto"><span class="mark" aria-hidden="true"><img src="../../assets/Icons/quick-actions.svg" alt="" width="16" height="16"></span>Auto</span>
 <span class="sub">Модель подбирается под каждый запрос</span>
 </span>
 <button class="sw" type="button" role="switch" aria-checked="true" aria-label="Auto"><i></i></button>
@@ -196,12 +196,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </div>
 </div>
 </div>
-<button class="disc" type="button" aria-expanded="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>Параметры генерации</button>
+<button class="disc" type="button" aria-expanded="false"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px" aria-hidden="true"></i>Параметры генерации</button>
 </div>
 <p class="cap next">Auto выключен</p>
 <div class="mcard">
 <span class="atile" aria-hidden="true">A</span>
-<span class="stack"><span class="nm">Claude Sonnet 5.5<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span><span class="sub">Anthropic · 1M · баланс · $$</span></span>
+<span class="stack"><span class="nm">Claude Sonnet 5.5<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></span><span class="sub">Anthropic · 1M · баланс · $$</span></span>
 <button class="sw off" type="button" role="switch" aria-checked="false" aria-label="Auto"><i></i></button>
 </div>
 </div>
