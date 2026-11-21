@@ -129,16 +129,15 @@ h2{margin:0;font-size:16px;line-height:1.4;font-weight:600}
       foot.style.height = '';
       foot.style.overflow = '';
       foot.style.alignContent = '';
+      foot.style.alignItems = '';
       mine.style.flexShrink = '';
       acts.style.flexShrink = '';
       acts.style.transform = '';
     }
     function glide(dx, dy, h0, h1) {
       cancelAnimationFrame(job);
+      acts.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
       foot.style.overflow = 'hidden';
-      foot.style.alignContent = 'flex-start';
-      mine.style.flexShrink = '0';
-      acts.style.flexShrink = '0';
       foot.style.height = Math.round(h0) + 'px';
       var t0 = performance.now();
       function frame(now) {
@@ -161,6 +160,10 @@ h2{margin:0;font-size:16px;line-height:1.4;font-weight:600}
       var first = animate ? acts.getBoundingClientRect() : null;
       foot.classList.toggle('filled', filled);
       grow();
+      foot.style.alignItems = 'flex-start';
+      foot.style.alignContent = 'flex-start';
+      mine.style.flexShrink = '0';
+      acts.style.flexShrink = '0';
       var h1 = foot.getBoundingClientRect().height;
       if (!first) return;
       var last = acts.getBoundingClientRect();

@@ -26,7 +26,9 @@ body{padding:16px}
 .q{flex:1;font-size:16px}.caret{display:inline-block;width:1px;height:18px;background:var(--ink);vertical-align:-3px;margin-left:1px}
 .list{padding:6px 8px 8px}.gh{padding:10px 12px 4px;font-size:12px;color:var(--faint)}
 .pi{display:flex;align-items:center;gap:12px;height:var(--palette-row-h);padding:0 12px;border-radius:var(--radius-md);font-size:14px}
-.pi svg{color:var(--subtle)}.pi i{flex:1}.pi.is-active{background:var(--fill)}
+.pi .glyph{flex:none;color:var(--subtle)}
+.pi .sp{flex:1}
+.pi.is-active{background:var(--fill)}
 .pi mark{background:var(--highlight);color:inherit;border-radius:3px}.pi .w{font-size:12px;color:var(--faint)}
 .ft{display:flex;justify-content:center;gap:18px;height:34px;align-items:center;font-size:12px;color:var(--faint)}
 .ft b{font-weight:600;color:var(--muted)}
@@ -42,11 +44,11 @@ body{padding:16px}
 </div>
 <div class="list">
 <div class="gh">Недавнее в папке</div>
-<div class="pi is-active"><i class="glyph" style="--glyph:url(../../assets/Icons/comment.svg);width:16px;height:16px" aria-hidden="true"></i><span><mark>Обзор</mark> аналогов</span><i></i><span class="w">Статья в журнал</span></div>
-<div class="pi"><i class="glyph" style="--glyph:url(../../assets/Icons/document.svg);width:16px;height:16px" aria-hidden="true"></i><span>Литературный <mark>обзор</mark>, глава 1</span><i></i><span class="w">Документы</span></div>
+<div class="pi is-active"><i class="glyph" style="--glyph:url(../../assets/Icons/comment.svg);width:16px;height:16px" aria-hidden="true"></i><span><mark>Обзор</mark> аналогов</span><span class="sp"></span><span class="w">Статья в журнал</span></div>
+<div class="pi"><i class="glyph" style="--glyph:url(../../assets/Icons/document.svg);width:16px;height:16px" aria-hidden="true"></i><span>Литературный <mark>обзор</mark>, глава 1</span><span class="sp"></span><span class="w">Документы</span></div>
 <div class="gh">Команды</div>
-<div class="pi"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:16px;height:16px" aria-hidden="true"></i><span>Новый чат в папке</span><i></i><kbd>Ctrl + N</kbd></div>
-<div class="pi"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:16px;height:16px" aria-hidden="true"></i><span>Сменить папку</span><i></i><kbd>Ctrl + O</kbd></div>
+<div class="pi"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:16px;height:16px" aria-hidden="true"></i><span>Новый чат в папке</span><span class="sp"></span><kbd>Ctrl + N</kbd></div>
+<div class="pi"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:16px;height:16px" aria-hidden="true"></i><span>Сменить папку</span><span class="sp"></span><kbd>Ctrl + O</kbd></div>
 </div>
 <div class="ft"><span><b>↑↓</b> навигация</span><span><b>↵</b> открыть</span><span><b>esc</b> отмена</span><span><b>Backspace</b> искать везде</span></div>
 </div>

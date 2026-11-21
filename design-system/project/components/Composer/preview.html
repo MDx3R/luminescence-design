@@ -1,4 +1,4 @@
-<!-- @dsCard group="Чат" height=2400 -->
+<!-- @dsCard group="Чат" height=2780 -->
 <!doctype html>
 <html lang="ru">
 <head><meta charset="utf-8"><title>Composer</title>
@@ -33,25 +33,29 @@ button{cursor:pointer}
 .wv svg{display:block;width:100%;height:100%}
 .time{font-size:12px;line-height:1.35;color:var(--subtle);font-variant-numeric:tabular-nums}
 .ib.yes{color:var(--ink)}
-.pick{width:min(100%,400px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-pop);overflow:hidden}
-.lbl,.pf{padding:var(--space-1\.5) var(--space-2);font-size:12px;line-height:1.35;color:var(--faint)}
-.pf{display:flex;align-items:center;gap:var(--space-1\.5);border-top:1px solid var(--fill);color:var(--subtle)}
-.hrow{display:flex;align-items:center;gap:10px;width:100%;padding:var(--space-1\.5) var(--space-2);border:0;border-radius:var(--radius-md);background:transparent;color:var(--ink);text-align:left;font-size:14px;line-height:1.4}
-.hrow.on{background:var(--selected)}
-.lead,.atile2{width:22px;height:22px;flex:0 0 22px;border-radius:var(--radius-sm);display:inline-flex;align-items:center;justify-content:center;font-weight:600}
-.lead{font-size:8.5px;letter-spacing:0.02em}
+.pick{width:min(100%,400px);display:flex;flex-direction:column;overflow:hidden}
+.draft{min-height:calc(16px * 1.5 * 2);font-size:16px;line-height:1.5}
+.tok{display:inline-flex;align-items:center;height:24px;margin:0 var(--space-0\.5);padding:0 var(--space-2);border:0;border-radius:var(--radius-pill);font-size:16px;line-height:1;font-weight:400;vertical-align:top}
+.col-ic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--icon-lg);height:var(--icon-lg)}
+.col-ic.doc{width:var(--icon-md);height:var(--icon-md)}
+.tok.src{background:var(--cite-tint);color:var(--cite)}
+.tok.ag{background:var(--accent-tint);color:var(--accent-ink)}
+.body{padding:2px var(--space-1\.5) var(--space-1\.5)}
+.g{padding:10px var(--space-2) var(--space-1);font-size:12px;line-height:1.35;color:var(--faint)}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:var(--row-h);padding:0 var(--space-2);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--ink);font-size:14px;line-height:1.4;text-align:left}
+.row.on{background:var(--selected)}
+.row .t{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead,.atile2{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+.atile2{width:20px;height:20px;border-radius:5px;background:var(--accent-tint);color:var(--accent-ink);font-size:11px}
+.lead{width:22px;height:22px;border-radius:var(--radius-sm);font-size:8.5px;letter-spacing:0.02em}
 .lead.pdf{background:var(--danger-tint);color:var(--danger)}
 .lead.web{background:var(--cite-tint);color:var(--cite)}
-.atile2{background:var(--accent-tint);color:var(--accent-ink);font-size:10.5px}
-.hn{flex:1 1 0;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hn b{font-weight:600}
-.meta{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;font-size:12px;line-height:1.35;font-weight:400}
-.meta.fit{flex:0 1 auto}
+.meta{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;font-size:12px;line-height:1.35;font-weight:400;color:var(--subtle)}
+.foot{display:flex;align-items:center;gap:var(--space-1\.5);padding:var(--space-1\.5);border-top:1px solid var(--line);font-size:12px;line-height:1.35;color:var(--subtle)}
 .area{color:var(--cite)}
 .tag{color:#6D28D9}
 .dot{color:var(--faint)}
 kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);border-radius:var(--radius-pill);background:var(--hover);color:var(--muted);font:500 12px/1 Inter,system-ui,sans-serif}
-.rows{display:flex;flex-direction:column;padding:var(--space-1)}
 .band{border-bottom:1px solid var(--line);padding-bottom:var(--space-3)}
 .wrow,.rsum,.frow{display:flex;align-items:center;gap:var(--space-2);min-width:0;padding:var(--space-3) var(--space-4) 0}
 .rsum{align-items:flex-start}
@@ -94,7 +98,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 <div class="bar">
 <button class="ib" type="button" aria-label="Прикрепить файл"><i class="glyph" style="--glyph:url(../../assets/Icons/paperclip.svg);width:18px;height:18px" aria-hidden="true"></i></button>
 <button class="chip folder" type="button" aria-label="Где создать чат"><span class="tile">Б</span>Без папки<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
-<button class="chip" type="button"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px;color:var(--muted)" aria-hidden="true"></i>Все источники<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
+<button class="chip" type="button"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px;color:var(--cite)" aria-hidden="true"></i>Все источники<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
 <span class="grow"></span>
 <button class="chip" type="button" aria-label="Оркестратор: Универсальный"><span class="atile">У</span>Универсальный<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
 <span class="sep" aria-hidden="true"></span>
@@ -120,24 +124,25 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 
 <section>
 <p class="cap">Образец · @ в правой панели</p>
-<div class="pick" role="listbox" aria-label="Позвать агента">
-<div class="lbl">Позвать в чат</div>
-<div class="rows">
-<button class="hrow on" type="button" role="option" aria-selected="true"><span class="atile2">А</span><span class="hn">Аналитик литературы</span><span class="meta fit dot">Обзор и библиография</span></button>
-<button class="hrow" type="button" role="option" aria-selected="false"><span class="atile2">М</span><span class="hn">Методолог</span><span class="meta fit dot">Проектирует исследование</span></button>
+<div class="pop pick" role="listbox" aria-label="Позвать агента">
+<div class="body">
+<div class="g">Позвать в чат</div>
+<button class="row on" type="button" role="option" aria-selected="true"><span class="atile2">А</span><span class="t">Аналитик литературы</span><span class="meta">Обзор и библиография</span></button>
+<button class="row" type="button" role="option" aria-selected="false"><span class="atile2">М</span><span class="t">Методолог</span><span class="meta">Проектирует исследование</span></button>
 </div>
+<div class="foot"><kbd>Enter</kbd> вставить <kbd>Esc</kbd> закрыть</div>
 </div>
 </section>
 
 <section>
 <p class="cap"># · список источников</p>
-<div class="pick" role="listbox" aria-label="Источники">
-<div class="lbl">Источники</div>
-<div class="rows">
-<button class="hrow on" type="button" role="option" aria-selected="true"><span class="lead web">WEB</span><span class="hn"><b>ГОСТ</b> Р 7.0.100-2018</span><span class="meta"><span class="area">Требования</span> <span class="dot">·</span> <span class="tag">#вуз/положения</span></span></button>
-<button class="hrow" type="button" role="option" aria-selected="false"><span class="lead pdf">PDF</span><span class="hn">Препринт arXiv 2409.01234</span><span class="meta"><span class="area">Теория, Препринты</span> <span class="dot">·</span> <span class="tag">#курсовая/обзоры, #препринт</span></span></button>
+<div class="pop pick" role="listbox" aria-label="Источники">
+<div class="body">
+<div class="g">Источники</div>
+<button class="row on" type="button" role="option" aria-selected="true"><span class="lead web">WEB</span><span class="t"><b>ГОСТ</b> Р 7.0.100-2018</span><span class="meta"><span class="area">Требования</span> <span class="dot">·</span> <span class="tag">#вуз/положения</span></span></button>
+<button class="row" type="button" role="option" aria-selected="false"><span class="lead pdf">PDF</span><span class="t">Препринт arXiv 2409.01234</span><span class="meta"><span class="area">Теория, Препринты</span> <span class="dot">·</span> <span class="tag">#курсовая/обзоры, #препринт</span></span></button>
 </div>
-<div class="pf"><kbd>Enter</kbd> вставить <kbd>Esc</kbd> закрыть</div>
+<div class="foot"><kbd>Enter</kbd> вставить <kbd>Esc</kbd> закрыть</div>
 </div>
 </section>
 
@@ -153,7 +158,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 </div>
 <div class="band">
 <div class="rsum">
-<button class="sum" type="button" aria-expanded="false"><i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px" aria-hidden="true"></i><span class="waitdot" aria-hidden="true"></span><span>2 файла</span></button>
+<button class="sum" type="button" aria-expanded="false"><span class="col-ic doc"><i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px" aria-hidden="true"></i></span><span class="waitdot" aria-hidden="true"></span><span>2 файла</span></button>
 <button class="ghost" type="button">Отклонить все</button>
 <button class="ink" type="button">Принять все</button>
 </div>
@@ -193,7 +198,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 <div class="box">
 <div class="band" role="status" aria-label="Сейчас работают">
 <div class="rsum">
-<button class="sum" type="button" aria-expanded="false"><i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px" aria-hidden="true"></i><span class="faces" aria-hidden="true"><span class="atile">Н</span><span class="atile" style="background:var(--info-tint);color:var(--info)">М</span><span class="atile" style="background:#FDF0E1;color:#B45309">А</span></span><span>5 агентов</span></button>
+<button class="sum" type="button" aria-expanded="false"><span class="col-ic"><i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px" aria-hidden="true"></i></span><span class="faces" aria-hidden="true"><span class="atile">Н</span><span class="atile" style="background:var(--info-tint);color:var(--info)">М</span><span class="atile" style="background:#FDF0E1;color:#B45309">А</span></span><span>5 агентов</span></button>
 <span class="mark" role="img" aria-label="Работает"><span class="spin"></span></span>
 </div>
 </div>
@@ -207,7 +212,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 <div class="box">
 <div class="band" role="status" aria-label="Сейчас работают">
 <div class="rsum">
-<button class="sum" type="button" aria-expanded="true"><i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px;transform:rotate(90deg)" aria-hidden="true"></i><span class="faces" aria-hidden="true"><span class="atile">Н</span><span class="atile" style="background:var(--info-tint);color:var(--info)">М</span><span class="atile" style="background:#FDF0E1;color:#B45309">А</span></span><span>5 агентов</span></button>
+<button class="sum" type="button" aria-expanded="true"><span class="col-ic"><i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px;transform:rotate(90deg)" aria-hidden="true"></i></span><span class="faces" aria-hidden="true"><span class="atile">Н</span><span class="atile" style="background:var(--info-tint);color:var(--info)">М</span><span class="atile" style="background:#FDF0E1;color:#B45309">А</span></span><span>5 агентов</span></button>
 </div>
 <div class="wlist">
 <div class="wrow"><span class="atile" aria-hidden="true">Н</span><span class="who"><span class="nm">Научный руководитель</span><span class="task">зовёт методолога</span></span><span class="mark" role="img" aria-label="Работает"><span class="spin"></span></span></div>
@@ -227,13 +232,13 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 <div class="box">
 <div class="band">
 <div class="rsum">
-<button class="sum" type="button" aria-expanded="true"><i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px;transform:rotate(90deg)" aria-hidden="true"></i><span class="waitdot" aria-hidden="true"></span><span>2 файла</span></button>
+<button class="sum" type="button" aria-expanded="true"><span class="col-ic doc"><i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px;transform:rotate(90deg)" aria-hidden="true"></i></span><span class="waitdot" aria-hidden="true"></span><span>2 файла</span></button>
 <button class="ghost" type="button">Отклонить все</button>
 <button class="ink" type="button">Принять все</button>
 </div>
 <div class="files">
-<button class="frow" type="button"><span class="path">глава-1.md</span><span class="diff"><span class="a">+12</span> <span class="d">−3</span></span></button>
-<button class="frow" type="button"><span class="path">список-литературы.md</span><span class="diff"><span class="a">+4</span> <span class="d">−1</span></span></button>
+<button class="frow" type="button"><i class="glyph" style="--glyph:url(../../assets/Icons/document.svg);width:16px;height:16px;color:var(--muted)" aria-hidden="true"></i><span class="path">глава-1.md</span><span class="diff"><span class="a">+12</span> <span class="d">−3</span></span></button>
+<button class="frow" type="button"><i class="glyph" style="--glyph:url(../../assets/Icons/document.svg);width:16px;height:16px;color:var(--muted)" aria-hidden="true"></i><span class="path">список-литературы.md</span><span class="diff"><span class="a">+4</span> <span class="d">−1</span></span></button>
 </div>
 </div>
 <label class="field"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Сообщение в чат папки</span>
@@ -248,7 +253,41 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 <textarea rows="2"># гост</textarea></label>
 <div class="bar">
 <button class="ib" type="button" aria-label="Прикрепить документ или файл"><i class="glyph" style="--glyph:url(../../assets/Icons/paperclip.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="chip" type="button"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px;color:var(--muted)" aria-hidden="true"></i>Все источники<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
+<button class="chip" type="button"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px;color:var(--cite)" aria-hidden="true"></i>Все источники<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
+<span class="grow"></span>
+<button class="chip" type="button"><span class="atile">У</span>Универсальный<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
+<span class="sep" aria-hidden="true"></span>
+<button class="chip model" type="button"><img src="../../assets/Icons/quick-actions.svg" alt="" width="16" height="16" aria-hidden="true">Auto<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
+<button class="ib" type="button" aria-label="Голосовой ввод"><i class="glyph" style="--glyph:url(../../assets/Icons/mic.svg);width:18px;height:18px" aria-hidden="true"></i></button>
+<button class="send" type="button" aria-label="Отправить"><i class="glyph" style="--glyph:url(../../assets/Icons/send.svg);width:16px;height:16px" aria-hidden="true"></i></button>
+</div>
+</div>
+</section>
+
+<section>
+<p class="cap">Источник выбран · #</p>
+<div class="box">
+<div class="field"><div class="draft">Сверь оформление с <span class="tok src">#ГОСТ Р 7.0.100</span></div></div>
+<div class="bar">
+<button class="ib" type="button" aria-label="Прикрепить документ или файл"><i class="glyph" style="--glyph:url(../../assets/Icons/paperclip.svg);width:18px;height:18px" aria-hidden="true"></i></button>
+<button class="chip" type="button"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px;color:var(--cite)" aria-hidden="true"></i>Все источники<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
+<span class="grow"></span>
+<button class="chip" type="button"><span class="atile">У</span>Универсальный<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
+<span class="sep" aria-hidden="true"></span>
+<button class="chip model" type="button"><img src="../../assets/Icons/quick-actions.svg" alt="" width="16" height="16" aria-hidden="true">Auto<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
+<button class="ib" type="button" aria-label="Голосовой ввод"><i class="glyph" style="--glyph:url(../../assets/Icons/mic.svg);width:18px;height:18px" aria-hidden="true"></i></button>
+<button class="send" type="button" aria-label="Отправить"><i class="glyph" style="--glyph:url(../../assets/Icons/send.svg);width:16px;height:16px" aria-hidden="true"></i></button>
+</div>
+</div>
+</section>
+
+<section>
+<p class="cap">Упоминание агента · @</p>
+<div class="box">
+<div class="field"><div class="draft"><span class="tok ag">@Аналитик литературы</span> посмотри список литературы</div></div>
+<div class="bar">
+<button class="ib" type="button" aria-label="Прикрепить документ или файл"><i class="glyph" style="--glyph:url(../../assets/Icons/paperclip.svg);width:18px;height:18px" aria-hidden="true"></i></button>
+<button class="chip" type="button"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px;color:var(--cite)" aria-hidden="true"></i>Все источники<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
 <span class="grow"></span>
 <button class="chip" type="button"><span class="atile">У</span>Универсальный<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
 <span class="sep" aria-hidden="true"></span>

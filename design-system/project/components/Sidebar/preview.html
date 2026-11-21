@@ -58,7 +58,12 @@ button:focus-visible,label:focus-visible{outline:2px solid var(--accent);outline
 .irow:has(input[type="radio"]:checked) .li,.irow:has(input[type="radio"]:checked) .li:hover{background:var(--selected)}
 .irow:has(input[type="radio"]:checked) .ic{color:var(--ink)}
 .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ic{width:16px;height:16px;flex:0 0 16px;color:var(--muted)}.fld-o{display:none}#gl:checked + .li .fld,#ch:checked + .li .fld{display:none}#gl:checked + .li .fld-o,#ch:checked + .li .fld-o{display:inline-flex}
+.ic{width:16px;height:16px;flex:0 0 16px;color:var(--muted)}
+.flds{position:relative;width:var(--icon-md);height:var(--icon-md);flex:0 0 var(--icon-md)}
+.flds .ic{position:absolute;inset:0;transition:opacity var(--duration-fast) var(--ease-standard)}
+.fld-o{opacity:0}
+#gl:checked + .li .fld,#ch:checked + .li .fld{opacity:0}
+#gl:checked + .li .fld-o,#ch:checked + .li .fld-o{opacity:1}
 .disc{width:20px;height:20px;flex:0 0 20px}
 .pin{display:none;order:1;width:var(--icon-md);height:var(--icon-md);flex:0 0 var(--icon-md);align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:var(--muted);cursor:pointer}
 .irow:hover .pin,.irow.is-hover .pin,.irow:focus-within .pin{display:inline-flex}
@@ -95,7 +100,7 @@ button:focus-visible,label:focus-visible{outline:2px solid var(--accent);outline
 .nest2{padding-left:calc(var(--space-2) + 2 * (var(--icon-md) + var(--space-2)))}
 .deep{display:none;flex-direction:column;gap:2px}
 #ch:checked ~ .deep{display:flex}
-.chev{transition:transform .15s}
+.chev{transition:transform var(--duration-fast) var(--ease-standard)}
 #gl:checked + .li .chev,#ch:checked + .li .chev{transform:rotate(90deg)}
 .seg{display:flex;gap:2px;padding:2px;margin:var(--space-1) var(--space-2) 6px;border-radius:var(--radius-md);background:var(--fill)}
 #xa:checked ~ .zlist label[for="xa"],#xt:checked ~ .zlist label[for="xt"],#xk:checked ~ .zlist label[for="xk"],#xs:checked ~ .zlist label[for="xs"]{background:var(--selected)}
@@ -206,11 +211,11 @@ button:focus-visible,label:focus-visible{outline:2px solid var(--accent);outline
 <div class="pane docs">
 <div class="phd"><span>Документы</span><button class="ib add" type="button" aria-label="Создать документ или папку"><i class="glyph" style="--glyph:url(../../assets/Icons/plus.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
 <input class="ctl" type="checkbox" id="gl" checked>
-<label class="li" for="gl"><i class="glyph ic chev" style="--glyph:url(../../assets/Icons/chevron-right.svg)" aria-hidden="true"></i><i class="glyph ic fld" style="--glyph:url(../../assets/Icons/folder.svg)" aria-hidden="true"></i><i class="glyph ic fld-o" style="--glyph:url(../../assets/Icons/folder-open.svg)" aria-hidden="true"></i><span class="t">Главы</span></label>
+<label class="li" for="gl"><i class="glyph ic chev" style="--glyph:url(../../assets/Icons/chevron-right.svg)" aria-hidden="true"></i><span class="flds"><i class="glyph ic fld" style="--glyph:url(../../assets/Icons/folder.svg)" aria-hidden="true"></i><i class="glyph ic fld-o" style="--glyph:url(../../assets/Icons/folder-open.svg)" aria-hidden="true"></i></span><span class="t">Главы</span></label>
 <div class="kids">
 <div class="irow"><label class="li nest"><i class="glyph ic" style="--glyph:url(../../assets/Icons/document.svg)" aria-hidden="true"></i><span class="t">Глава 1. Обзор литературы</span></label></div>
 <input class="ctl" type="checkbox" id="ch" checked>
-<label class="li nest" for="ch"><i class="glyph ic chev" style="--glyph:url(../../assets/Icons/chevron-right.svg)" aria-hidden="true"></i><i class="glyph ic fld" style="--glyph:url(../../assets/Icons/folder.svg)" aria-hidden="true"></i><i class="glyph ic fld-o" style="--glyph:url(../../assets/Icons/folder-open.svg)" aria-hidden="true"></i><span class="t">Черновики</span></label>
+<label class="li nest" for="ch"><i class="glyph ic chev" style="--glyph:url(../../assets/Icons/chevron-right.svg)" aria-hidden="true"></i><span class="flds"><i class="glyph ic fld" style="--glyph:url(../../assets/Icons/folder.svg)" aria-hidden="true"></i><i class="glyph ic fld-o" style="--glyph:url(../../assets/Icons/folder-open.svg)" aria-hidden="true"></i></span><span class="t">Черновики</span></label>
 <div class="deep">
 <div class="irow"><label class="li nest2"><i class="glyph ic" style="--glyph:url(../../assets/Icons/document.svg)" aria-hidden="true"></i><span class="t">Глава 2. Методология</span></label></div>
 </div>
