@@ -44,6 +44,7 @@ button:focus-visible,label:focus-visible{outline:2px solid var(--accent);outline
 .zone:hover{background:var(--hover)}
 .zslot{width:18px;height:18px;flex:0 0 18px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted)}
 #za:checked ~ .zlist label[for="za"],#zc:checked ~ .zlist label[for="zc"],#zd:checked ~ .zlist label[for="zd"]{background:var(--selected)}
+#za:checked ~ .zlist label[for="za"] .zslot,#zc:checked ~ .zlist label[for="zc"] .zslot,#zd:checked ~ .zlist label[for="zd"] .zslot{color:var(--ink)}
 .body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:var(--space-2) var(--space-2) 20px;display:flex;flex-direction:column}
 .pane{display:none;flex-direction:column;gap:2px}
 #za:checked ~ .body .agents,#zc:checked ~ .body .chats,#zd:checked ~ .body .docs{display:flex}
@@ -55,6 +56,7 @@ button:focus-visible,label:focus-visible{outline:2px solid var(--accent);outline
 .li{width:100%;height:var(--row-h);display:flex;align-items:center;gap:var(--space-2);padding:0 var(--space-2);border-radius:var(--radius-sm);color:var(--ink)}
 .li:hover,.irow:hover .li,.irow:focus-within .li,.irow.is-hover .li,.irow:has(.act:checked) .li{background:var(--hover)}
 .irow:has(input[type="radio"]:checked) .li,.irow:has(input[type="radio"]:checked) .li:hover{background:var(--selected)}
+.irow:has(input[type="radio"]:checked) .ic{color:var(--ink)}
 .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ic{width:16px;height:16px;flex:0 0 16px;color:var(--muted)}.fld-o{display:none}#gl:checked + .li .fld,#ch:checked + .li .fld{display:none}#gl:checked + .li .fld-o,#ch:checked + .li .fld-o{display:inline-flex}
 .disc{width:20px;height:20px;flex:0 0 20px}
@@ -97,6 +99,7 @@ button:focus-visible,label:focus-visible{outline:2px solid var(--accent);outline
 #gl:checked + .li .chev,#ch:checked + .li .chev{transform:rotate(90deg)}
 .seg{display:flex;gap:2px;padding:2px;margin:var(--space-1) var(--space-2) 6px;border-radius:var(--radius-md);background:var(--fill)}
 #xa:checked ~ .zlist label[for="xa"],#xt:checked ~ .zlist label[for="xt"],#xk:checked ~ .zlist label[for="xk"],#xs:checked ~ .zlist label[for="xs"]{background:var(--selected)}
+#xa:checked ~ .zlist label[for="xa"] .zslot,#xt:checked ~ .zlist label[for="xt"] .zslot,#xk:checked ~ .zlist label[for="xk"] .zslot,#xs:checked ~ .zlist label[for="xs"] .zslot{color:var(--ink)}
 #xa:checked ~ .body .pareas,#xt:checked ~ .body .ptags,#xk:checked ~ .body .pbases,#xs:checked ~ .body .psrc{display:flex}
 .acts{position:relative;display:flex;align-items:center;gap:2px}
 .froot,.flyin{box-sizing:border-box;padding:5px;border:1px solid var(--line-strong);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-pop)}
