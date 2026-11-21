@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="ru">
 <head><meta charset="utf-8"><title>SourcePicker</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
 body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
 button,label{font:inherit;cursor:pointer}
@@ -27,18 +27,18 @@ button:focus-visible,label:focus-visible,input:focus-visible{outline:2px solid v
 .pick:has(.libctl:checked) .all,.pick:has(.libctl:checked) .all:hover{background:var(--fill)}
 .tile{width:24px;height:24px;flex:0 0 24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
 .lead{width:22px;height:22px;flex:0 0 22px;border-radius:var(--radius-sm);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
-.lead.hash{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;font-weight:600}
 .lead.doc{font-size:8.5px;letter-spacing:0.02em}
 .stack2{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
 .nm{font-size:14px;font-weight:400;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lock .nm,.all .nm{font-weight:500}
-.nm.mono{font-size:10.5px;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
 .sub{font-size:12px;line-height:1.35;color:var(--subtle)}
 .via{display:none;gap:4px;font-size:11px;line-height:1.4;white-space:nowrap;overflow:hidden}
 .via .dim{color:var(--faint)}
 .via .v{display:none}
 .via .area{color:var(--cite)}
-.via .tagv{color:var(--accent-ink);font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.via .tagv{color:#6D28D9}
+.opt.area + .row .nm{color:var(--cite)}
+.opt.tag + .row .nm{color:#6D28D9}
 .meta{font-size:12px;line-height:1.35;color:var(--faint);white-space:nowrap}
 .lockic{display:inline-flex;color:var(--faint)}
 .ck{display:none;color:var(--accent);flex:0 0 auto}
@@ -157,15 +157,15 @@ button:focus-visible,label:focus-visible,input:focus-visible{outline:2px solid v
 <div class="body">
 <div class="top">
 <div class="row lock" title="Документы папки доступны в любом её чате">
-<span class="tile" style="background:var(--accent-tint);color:var(--accent-ink)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h3.2a2 2 0 0 1 1.5.7l1.3 1.5h6A2.5 2.5 0 0 1 20.5 9.7v7.8A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z"></path></svg></span>
+<span class="tile" style="background:var(--accent-tint);color:var(--accent-ink)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span>
 <span class="stack2"><span class="nm">Документы папки</span><span class="sub">6 документов</span></span>
-<span class="lockic" aria-label="Снять нельзя"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span>
+<span class="lockic" aria-label="Снять нельзя"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span>
 </div>
 <div class="sep"></div>
 <label class="row all" for="f-lib">
-<span class="tile" style="background:var(--cite-tint);color:var(--cite)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"></path><path d="M12 6.5v14"></path></svg></span>
+<span class="tile" style="background:var(--cite-tint);color:var(--cite)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"></path><path d="M12 6.5v14"></path></svg></span>
 <span class="stack2"><span class="nm">Все источники</span><span class="sub">14 источников</span></span>
-<span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span>
+<span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span>
 </label>
 </div>
 <div class="sec" data-title="области">
@@ -181,17 +181,17 @@ button:focus-visible,label:focus-visible,input:focus-visible{outline:2px solid v
 </div>
 <div class="sec">
 <div class="g">Теги</div>
-<div class="item" data-k="курсовая/теория"><input class="ctl opt tag" type="checkbox" id="f-teoria" data-id="teoria"><label class="row" for="f-teoria"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">курсовая/теория</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="курсовая/обзоры"><input class="ctl opt tag" type="checkbox" id="f-obzory" data-id="obzory"><label class="row" for="f-obzory"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">курсовая/обзоры</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="курсовая/методы"><input class="ctl opt tag" type="checkbox" id="f-metody" data-id="metody"><label class="row" for="f-metody"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">курсовая/методы</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="курсовая/данные"><input class="ctl opt tag" type="checkbox" id="f-dannye" data-id="dannye"><label class="row" for="f-dannye"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">курсовая/данные</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="курсовая/статистика"><input class="ctl opt tag" type="checkbox" id="f-sttag" data-id="sttag"><label class="row" for="f-sttag"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">курсовая/статистика</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="курсовая/этика"><input class="ctl opt tag" type="checkbox" id="f-etag" data-id="etag"><label class="row" for="f-etag"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">курсовая/этика</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="курсовая/педагогика"><input class="ctl opt tag" type="checkbox" id="f-ptag" data-id="ptag"><label class="row" for="f-ptag"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">курсовая/педагогика</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="вуз/методички"><input class="ctl opt tag" type="checkbox" id="f-vuzmet" data-id="vuzmet" checked><label class="row" for="f-vuzmet"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">вуз/методички</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="вуз/положения"><input class="ctl opt tag" type="checkbox" id="f-vuzpol" data-id="vuzpol"><label class="row" for="f-vuzpol"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">вуз/положения</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="препринт"><input class="ctl opt tag" type="checkbox" id="f-preprint" data-id="preprint" checked><label class="row" for="f-preprint"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">препринт</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="черновик"><input class="ctl opt tag" type="checkbox" id="f-chernovik" data-id="chernovik"><label class="row" for="f-chernovik"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">черновик</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="курсовая/теория"><input class="ctl opt tag" type="checkbox" id="f-teoria" data-id="teoria"><label class="row" for="f-teoria"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/теория</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="курсовая/обзоры"><input class="ctl opt tag" type="checkbox" id="f-obzory" data-id="obzory"><label class="row" for="f-obzory"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/обзоры</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="курсовая/методы"><input class="ctl opt tag" type="checkbox" id="f-metody" data-id="metody"><label class="row" for="f-metody"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/методы</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="курсовая/данные"><input class="ctl opt tag" type="checkbox" id="f-dannye" data-id="dannye"><label class="row" for="f-dannye"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/данные</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="курсовая/статистика"><input class="ctl opt tag" type="checkbox" id="f-sttag" data-id="sttag"><label class="row" for="f-sttag"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/статистика</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="курсовая/этика"><input class="ctl opt tag" type="checkbox" id="f-etag" data-id="etag"><label class="row" for="f-etag"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/этика</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="курсовая/педагогика"><input class="ctl opt tag" type="checkbox" id="f-ptag" data-id="ptag"><label class="row" for="f-ptag"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/педагогика</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="вуз/методички"><input class="ctl opt tag" type="checkbox" id="f-vuzmet" data-id="vuzmet" checked><label class="row" for="f-vuzmet"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">вуз/методички</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="вуз/положения"><input class="ctl opt tag" type="checkbox" id="f-vuzpol" data-id="vuzpol"><label class="row" for="f-vuzpol"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">вуз/положения</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="препринт"><input class="ctl opt tag" type="checkbox" id="f-preprint" data-id="preprint" checked><label class="row" for="f-preprint"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">препринт</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="черновик"><input class="ctl opt tag" type="checkbox" id="f-chernovik" data-id="chernovik"><label class="row" for="f-chernovik"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">черновик</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
 </div>
 <div class="sec">
 <div class="g">Документы</div>
@@ -214,8 +214,8 @@ button:focus-visible,label:focus-visible,input:focus-visible{outline:2px solid v
 </div>
 <div class="foot">
 <p class="foot-lib">Ищет по всем источникам и документам папки</p>
-<p class="foot-only">Только документы папки</p>
-<p class="foot-sel">Выбрано 3 · всего 6 источников</p>
+<p class="foot-only">Не выбрано ни одного источника</p>
+<p class="foot-sel">Выбрано 3 источника</p>
 <button class="disc" type="reset">Сбросить</button>
 <button class="btn" type="button">Готово</button>
 </div>
@@ -235,20 +235,20 @@ button:focus-visible,label:focus-visible,input:focus-visible{outline:2px solid v
 <div class="body">
 <div class="top">
 <div class="row lock" title="Документы папки доступны в любом её чате">
-<span class="tile" style="background:var(--accent-tint);color:var(--accent-ink)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h3.2a2 2 0 0 1 1.5.7l1.3 1.5h6A2.5 2.5 0 0 1 20.5 9.7v7.8A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z"></path></svg></span>
+<span class="tile" style="background:var(--accent-tint);color:var(--accent-ink)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span>
 <span class="stack2"><span class="nm">Документы папки</span><span class="sub">6 документов</span></span>
-<span class="lockic" aria-label="Снять нельзя"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span>
+<span class="lockic" aria-label="Снять нельзя"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span>
 </div>
 <div class="row lock" title="Знания оркестратора всегда с ним — в любом чате">
-<span class="tile" style="background:#EEEEFB;color:var(--accent)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z M6.5 11.5v4c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4 M21.5 9.5v5"></path></svg></span>
+<span class="tile" style="background:#EEEEFB;color:var(--accent)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z M6.5 11.5v4c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4 M21.5 9.5v5"></path></svg></span>
 <span class="stack2"><span class="nm">Знания · Научный руководитель</span><span class="sub">Требования, Методы · 4 док.</span></span>
-<span class="lockic" aria-label="Снять нельзя"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span>
+<span class="lockic" aria-label="Снять нельзя"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span>
 </div>
 <div class="sep"></div>
 <label class="row all" for="c-lib">
-<span class="tile" style="background:var(--cite-tint);color:var(--cite)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"></path><path d="M12 6.5v14"></path></svg></span>
+<span class="tile" style="background:var(--cite-tint);color:var(--cite)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"></path><path d="M12 6.5v14"></path></svg></span>
 <span class="stack2"><span class="nm">Все источники</span><span class="sub">14 источников</span></span>
-<span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span>
+<span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span>
 </label>
 </div>
 <div class="sec" data-title="области">
@@ -264,17 +264,17 @@ button:focus-visible,label:focus-visible,input:focus-visible{outline:2px solid v
 </div>
 <div class="sec">
 <div class="g">Теги</div>
-<div class="item" data-k="курсовая/теория"><input class="ctl opt tag" type="checkbox" id="c-teoria" data-id="teoria"><label class="row" for="c-teoria"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">курсовая/теория</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="курсовая/обзоры"><input class="ctl opt tag" type="checkbox" id="c-obzory" data-id="obzory"><label class="row" for="c-obzory"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">курсовая/обзоры</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="курсовая/методы"><input class="ctl opt tag" type="checkbox" id="c-metody" data-id="metody"><label class="row" for="c-metody"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">курсовая/методы</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="курсовая/данные"><input class="ctl opt tag" type="checkbox" id="c-dannye" data-id="dannye"><label class="row" for="c-dannye"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">курсовая/данные</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="курсовая/статистика"><input class="ctl opt tag" type="checkbox" id="c-sttag" data-id="sttag"><label class="row" for="c-sttag"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">курсовая/статистика</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="курсовая/этика"><input class="ctl opt tag" type="checkbox" id="c-etag" data-id="etag"><label class="row" for="c-etag"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">курсовая/этика</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="курсовая/педагогика"><input class="ctl opt tag" type="checkbox" id="c-ptag" data-id="ptag"><label class="row" for="c-ptag"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">курсовая/педагогика</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="вуз/методички"><input class="ctl opt tag" type="checkbox" id="c-vuzmet" data-id="vuzmet"><label class="row" for="c-vuzmet"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">вуз/методички</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="вуз/положения"><input class="ctl opt tag" type="checkbox" id="c-vuzpol" data-id="vuzpol"><label class="row" for="c-vuzpol"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">вуз/положения</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="препринт"><input class="ctl opt tag" type="checkbox" id="c-preprint" data-id="preprint"><label class="row" for="c-preprint"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">препринт</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
-<div class="item" data-k="черновик"><input class="ctl opt tag" type="checkbox" id="c-chernovik" data-id="chernovik"><label class="row" for="c-chernovik"><span class="lead hash" style="background:#EEEEFB;color:var(--accent-ink)">#</span><span class="stack2"><span class="nm mono">черновик</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="курсовая/теория"><input class="ctl opt tag" type="checkbox" id="c-teoria" data-id="teoria"><label class="row" for="c-teoria"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/теория</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="курсовая/обзоры"><input class="ctl opt tag" type="checkbox" id="c-obzory" data-id="obzory"><label class="row" for="c-obzory"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/обзоры</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="курсовая/методы"><input class="ctl opt tag" type="checkbox" id="c-metody" data-id="metody"><label class="row" for="c-metody"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/методы</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="курсовая/данные"><input class="ctl opt tag" type="checkbox" id="c-dannye" data-id="dannye"><label class="row" for="c-dannye"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/данные</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="курсовая/статистика"><input class="ctl opt tag" type="checkbox" id="c-sttag" data-id="sttag"><label class="row" for="c-sttag"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/статистика</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="курсовая/этика"><input class="ctl opt tag" type="checkbox" id="c-etag" data-id="etag"><label class="row" for="c-etag"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/этика</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="курсовая/педагогика"><input class="ctl opt tag" type="checkbox" id="c-ptag" data-id="ptag"><label class="row" for="c-ptag"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/педагогика</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="вуз/методички"><input class="ctl opt tag" type="checkbox" id="c-vuzmet" data-id="vuzmet"><label class="row" for="c-vuzmet"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">вуз/методички</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="вуз/положения"><input class="ctl opt tag" type="checkbox" id="c-vuzpol" data-id="vuzpol"><label class="row" for="c-vuzpol"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">вуз/положения</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="препринт"><input class="ctl opt tag" type="checkbox" id="c-preprint" data-id="preprint"><label class="row" for="c-preprint"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">препринт</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
+<div class="item" data-k="черновик"><input class="ctl opt tag" type="checkbox" id="c-chernovik" data-id="chernovik"><label class="row" for="c-chernovik"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">черновик</span></span><span class="cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></label></div>
 </div>
 <div class="sec">
 <div class="g">Документы</div>
@@ -297,8 +297,8 @@ button:focus-visible,label:focus-visible,input:focus-visible{outline:2px solid v
 </div>
 <div class="foot">
 <p class="foot-lib">Ищет по всем источникам и документам папки</p>
-<p class="foot-only">Только документы папки</p>
-<p class="foot-sel">Выбрано 0 · всего 0 источников</p>
+<p class="foot-only">Не выбрано ни одного источника</p>
+<p class="foot-sel">Не выбрано ни одного источника</p>
 <button class="disc" type="reset">Сбросить</button>
 <button class="btn" type="button">Готово</button>
 </div>
@@ -309,23 +309,17 @@ button:focus-visible,label:focus-visible,input:focus-visible{outline:2px solid v
 </div>
 <script>
 (function () {
-  function plural(n) {
-    var w = n % 10 === 1 && n % 100 !== 11 ? 'источник' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'источника' : 'источников';
-    return n + ' ' + w;
-  }
-  function reach(pick) {
-    var areas = [].map.call(pick.querySelectorAll('.area:checked'), function (el) { return el.dataset.id; });
-    var tags = [].map.call(pick.querySelectorAll('.tag:checked'), function (el) { return el.dataset.id; });
-    return [].filter.call(pick.querySelectorAll('.doc'), function (d) {
-      var as = (d.dataset.areas || '').split(/\s+/).filter(Boolean);
-      var ts = (d.dataset.tags || '').split(/\s+/).filter(Boolean);
-      return d.checked || as.some(function (a) { return areas.indexOf(a) >= 0; }) || ts.some(function (t) { return tags.indexOf(t) >= 0; });
-    }).length;
+  function chosen(n) {
+    if (n === 0) return 'Не выбрано ни одного источника';
+    var mod10 = n % 10, mod100 = n % 100;
+    var one = mod10 === 1 && mod100 !== 11;
+    var word = one ? 'источник' : mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20) ? 'источника' : 'источников';
+    return (one ? 'Выбран ' : 'Выбрано ') + n + ' ' + word;
   }
   function paint(pick) {
     var n = pick.querySelectorAll('.opt:checked').length;
     var line = pick.querySelector('.foot-sel');
-    if (line) line.textContent = 'Выбрано ' + n + ' · всего ' + plural(reach(pick));
+    if (line) line.textContent = chosen(n);
   }
   [].forEach.call(document.querySelectorAll('.pick'), function (pick) {
     var form = pick.querySelector('form');

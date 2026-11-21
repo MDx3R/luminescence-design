@@ -46,13 +46,13 @@ button{font:inherit;cursor:pointer}
 .chev.open{transform:rotate(90deg)}
 .prose{display:flex;flex-direction:column;gap:var(--space-3);font-size:16px;line-height:1.5}
 .prose p{margin:0}
-.c{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-0\.5);height:20px;padding:0 var(--space-1\.5);margin:0 var(--space-0\.5);border:0;border-radius:var(--radius-xs);background:var(--cite-tint);color:var(--cite);font:500 10.5px/1 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;vertical-align:1px}
+.c{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-0\.5);height:20px;padding:0 var(--space-1\.5);margin:0 var(--space-0\.5);border:0;border-radius:var(--radius-sm);background:var(--cite-tint);color:var(--cite);font:500 10.5px/1 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;vertical-align:1px}
 .c::before{content:'['}
 .c::after{content:']'}
 .caret{display:inline-block;width:var(--space-1\.5);height:1em;margin-left:var(--space-0\.5);background:var(--ink);vertical-align:-2px}
 .code{margin:0;padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:400 15px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
 .srcs{display:flex;flex-wrap:wrap;gap:var(--space-1\.5);min-width:0}
-.src{display:inline-flex;align-items:center;gap:var(--space-1\.5);height:28px;max-width:100%;padding:0 var(--space-2) 0 var(--space-1);border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink);font-size:12px;line-height:1.35}
+.src{display:inline-flex;align-items:center;gap:var(--space-1\.5);height:28px;max-width:100%;padding:0 var(--space-2);border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink);font-size:12px;line-height:1.35}
 .src .c{margin:0}
 .src .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .src .where{color:var(--faint);white-space:nowrap}
@@ -153,7 +153,7 @@ button{font:inherit;cursor:pointer}
 <div class="ans hover">
 <span class="q">За какой период брать публикации?</span>
 <span class="a">Последние 3 года</span>
-<button class="edit" type="button" aria-label="Изменить ответ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/></svg></button>
+<button class="edit" type="button" aria-label="Изменить ответ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/></svg></button>
 </div>
 <div class="ans">
 <span class="q">Где искать публикации?</span>
@@ -167,16 +167,16 @@ button{font:inherit;cursor:pointer}
 <p class="cap">Результат разрешения</p>
 <div class="reply">
 <div class="who"><span class="av wait" aria-hidden="true">А</span><b>Аналитик литературы</b><span>Sonnet 5.5</span></div>
-<div class="dline"><svg class="ok" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Поиск в интернете · разрешено один раз</span></div>
-<div class="dline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--subtle)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg><span>Удаление черновиков · отклонено</span></div>
-<div class="dline"><svg class="ok" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Удаление черновиков · разрешено</span><button class="back" type="button">Вернуть</button></div>
+<div class="dline"><svg class="ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Поиск в интернете · разрешено один раз</span></div>
+<div class="dline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--subtle)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg><span>Удаление черновиков · отклонено</span></div>
+<div class="dline"><svg class="ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Удаление черновиков · разрешено</span><button class="back" type="button">Вернуть</button></div>
 </div>
 </section>
 
 <section>
 <p class="cap">Что дальше</p>
 <div class="tree" role="list" aria-label="Что дальше">
-<div class="fu hover" role="listitem"><span class="elbow"></span><span class="stem"></span><span>Оформить весь список литературы по ГОСТ</span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+<div class="fu hover" role="listitem"><span class="elbow"></span><span class="stem"></span><span>Оформить весь список литературы по ГОСТ</span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
 <div class="fu" role="listitem"><span class="elbow"></span><span class="stem"></span><span>Проверить список на ошибки оформления</span></div>
 <button class="fu" type="button" role="listitem"><span class="elbow"></span><span class="book" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"/><path d="M12 6.5v14"/></svg></span><span class="save">Сохранить как источник</span></button>
 </div>
@@ -237,13 +237,13 @@ for Knowledge-Intensive NLP Tasks : preprint.
 <section>
 <p class="cap">Иконки шагов</p>
 <div class="lib" role="list" aria-label="Иконки шагов">
-<div class="libi" role="listitem"><span class="dot kdot route"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg></span><span>Маршрут</span></div>
-<div class="libi" role="listitem"><span class="dot kdot think"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><span>Мысль</span></div>
+<div class="libi" role="listitem"><span class="dot kdot route"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg></span><span>Маршрут</span></div>
+<div class="libi" role="listitem"><span class="dot kdot think"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><span>Мысль</span></div>
 <div class="libi" role="listitem"><span class="dot kdot book"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"/><path d="M12 6.5v14"/></svg></span><span>Источник</span></div>
-<div class="libi" role="listitem"><span class="dot kdot web"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.3 2.3 3.4 5.2 3.4 8.5s-1.1 6.2-3.4 8.5c-2.3-2.3-3.4-5.2-3.4-8.5s1.1-6.2 3.4-8.5z"/></svg></span><span>Веб</span></div>
-<div class="libi" role="listitem"><span class="dot kdot page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"/></svg></span><span>Страница</span></div>
-<div class="libi" role="listitem"><span class="dot kdot answer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M5 12h14"/><path d="M5 17h9"/></svg></span><span>Ответ</span></div>
-<div class="libi" role="listitem"><span class="dot kdot live"><svg class="spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/></svg></span><span>Идёт</span></div>
+<div class="libi" role="listitem"><span class="dot kdot web"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.3 2.3 3.4 5.2 3.4 8.5s-1.1 6.2-3.4 8.5c-2.3-2.3-3.4-5.2-3.4-8.5s1.1-6.2 3.4-8.5z"/></svg></span><span>Веб</span></div>
+<div class="libi" role="listitem"><span class="dot kdot page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"/></svg></span><span>Страница</span></div>
+<div class="libi" role="listitem"><span class="dot kdot answer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M5 12h14"/><path d="M5 17h9"/></svg></span><span>Ответ</span></div>
+<div class="libi" role="listitem"><span class="dot kdot live"><svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/></svg></span><span>Идёт</span></div>
 </div>
 </section>
 
@@ -256,13 +256,13 @@ for Knowledge-Intensive NLP Tasks : preprint.
 <span class="meta">7 шагов · 14,0 с</span>
 </button>
 <ol class="ol">
-<li class="step"><span class="line" aria-hidden="true"></span><div class="st"><span class="dot kdot route"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg></span><span class="txt"><span class="lab">Выбор модели · Sonnet 5.5</span><span class="sub">Нужны поиск по источникам и оформление по стандарту</span></span><span class="dur">0,3 с</span></div></li>
-<li class="step"><span class="line" aria-hidden="true"></span><div class="st"><span class="dot kdot think"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><span class="txt"><span class="lab">Рассуждение</span><span class="sub">Найти правило ГОСТ и сверить его с методичкой</span></span><span class="dur">1,1 с</span></div></li>
-<li class="step"><span class="line" aria-hidden="true"></span><div class="st"><span class="dot kdot route"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg></span><span class="txt"><span class="lab">Оркестратор позвал · Методолог</span><span class="sub">Хватит ли 50 вопросов, чтобы сравнить две системы?</span></span><span class="dur">0,4 с</span></div></li>
+<li class="step"><span class="line" aria-hidden="true"></span><div class="st"><span class="dot kdot route"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg></span><span class="txt"><span class="lab">Выбор модели · Sonnet 5.5</span><span class="sub">Нужны поиск по источникам и оформление по стандарту</span></span><span class="dur">0,3 с</span></div></li>
+<li class="step"><span class="line" aria-hidden="true"></span><div class="st"><span class="dot kdot think"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><span class="txt"><span class="lab">Рассуждение</span><span class="sub">Найти правило ГОСТ и сверить его с методичкой</span></span><span class="dur">1,1 с</span></div></li>
+<li class="step"><span class="line" aria-hidden="true"></span><div class="st"><span class="dot kdot route"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg></span><span class="txt"><span class="lab">Оркестратор позвал · Методолог</span><span class="sub">Хватит ли 50 вопросов, чтобы сравнить две системы?</span></span><span class="dur">0,4 с</span></div></li>
 <li class="step"><span class="line" aria-hidden="true"></span><div class="st"><span class="dot kdot book"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"/><path d="M12 6.5v14"/></svg></span><span class="txt"><span class="lab">Поиск по источникам</span><span class="sub">«электронный ресурс» → 3 фрагмента</span></span><span class="dur">1,2 с</span></div></li>
-<li class="step"><span class="line" aria-hidden="true"></span><div class="st"><span class="dot kdot web"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.3 2.3 3.4 5.2 3.4 8.5s-1.1 6.2-3.4 8.5c-2.3-2.3-3.4-5.2-3.4-8.5s1.1-6.2 3.4-8.5z"/></svg></span><span class="txt"><span class="lab">Поиск в интернете</span><span class="sub">«ГОСТ Р 7.0.100-2018» → 6 результатов</span></span><span class="dur">2,1 с</span></div></li>
-<li class="step"><span class="line" aria-hidden="true"></span><div class="st"><span class="dot kdot page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"/></svg></span><span class="txt"><span class="lab">Чтение страницы</span><span class="sub">docs.cntd.ru · п. 5.6, 9 КБ</span></span><span class="dur">1,4 с</span></div></li>
-<li class="step"><div class="st"><span class="dot kdot answer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M5 12h14"/><path d="M5 17h9"/></svg></span><span class="txt"><span class="lab">Ответ</span><span class="sub">1 240 токенов текста · 5 ссылок</span></span><span class="dur">7,1 с</span></div></li>
+<li class="step"><span class="line" aria-hidden="true"></span><div class="st"><span class="dot kdot web"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.3 2.3 3.4 5.2 3.4 8.5s-1.1 6.2-3.4 8.5c-2.3-2.3-3.4-5.2-3.4-8.5s1.1-6.2 3.4-8.5z"/></svg></span><span class="txt"><span class="lab">Поиск в интернете</span><span class="sub">«ГОСТ Р 7.0.100-2018» → 6 результатов</span></span><span class="dur">2,1 с</span></div></li>
+<li class="step"><span class="line" aria-hidden="true"></span><div class="st"><span class="dot kdot page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"/></svg></span><span class="txt"><span class="lab">Чтение страницы</span><span class="sub">docs.cntd.ru · п. 5.6, 9 КБ</span></span><span class="dur">1,4 с</span></div></li>
+<li class="step"><div class="st"><span class="dot kdot answer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M5 12h14"/><path d="M5 17h9"/></svg></span><span class="txt"><span class="lab">Ответ</span><span class="sub">1 240 токенов текста · 5 ссылок</span></span><span class="dur">7,1 с</span></div></li>
 </ol>
 </div>
 </section>
@@ -283,10 +283,10 @@ for Knowledge-Intensive NLP Tasks : preprint.
 <button class="act" type="button" aria-label="Закрыть сведения"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
 </div>
 <div class="kpis">
-<div class="kpi"><span class="k">Токены</span><b>20,1 тыс.</b><em>вход 18,4 · выход 1,7</em></div>
+<div class="kpi"><span class="k">Токены</span><b>20,1 тыс.</b><em>18,4 тыс. вход · 1,7 тыс. выход</em></div>
 <div class="kpi"><span class="k">Инструменты</span><b>3 вызова</b><em>0 ошибок</em></div>
 <div class="kpi"><span class="k">Источники</span><b>5 из 6</b><em>процитировано</em></div>
-<div class="kpi"><span class="k">Стоимость</span><b>2,1 ₽</b><em>кэш сэкономил 0,3 ₽</em></div>
+<div class="kpi"><span class="k">Стоимость</span><b>2,1 ₽</b><em>0,3 ₽ экономии</em></div>
 </div>
 <div class="block">
 <h4>Вход <span>· 18 400 токенов</span></h4>
@@ -313,9 +313,9 @@ for Knowledge-Intensive NLP Tasks : preprint.
 <div class="block" style="border-top:0;padding-top:0">
 <h4>Инструменты <span>· 3 вызова</span></h4>
 <div class="leg">
-<div><span class="nm">search_sources</span><span class="val" style="color:var(--subtle)">1 · 1,2 с · 3 фрагмента</span></div>
-<div><span class="nm">web_search</span><span class="val" style="color:var(--subtle)">1 · 2,1 с · 6 результатов</span></div>
-<div><span class="nm">fetch_page</span><span class="val" style="color:var(--subtle)">1 · 1,4 с · 9 КБ</span></div>
+<div><span class="nm">search_sources</span><span class="val" style="color:var(--subtle)">1 раз · 1,2 с · 3 фрагмента</span></div>
+<div><span class="nm">web_search</span><span class="val" style="color:var(--subtle)">1 раз · 2,1 с · 6 результатов</span></div>
+<div><span class="nm">fetch_page</span><span class="val" style="color:var(--subtle)">1 раз · 1,4 с · 9 КБ</span></div>
 </div>
 </div>
 <div class="block" style="border-top:0;padding-top:0">

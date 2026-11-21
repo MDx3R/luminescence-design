@@ -1,4 +1,4 @@
-<!-- @dsCard group="Чат" height=1200 -->
+<!-- @dsCard group="Чат" height=1360 -->
 <!doctype html>
 <html lang="ru">
 <head><meta charset="utf-8"><title>Ask</title>
@@ -12,27 +12,29 @@ button{cursor:pointer}
 .col{min-width:0}
 .cap{margin:0 0 var(--space-2);font-size:12px;line-height:1.35;color:var(--subtle)}
 .ask{border:1px solid var(--line-control);border-radius:14px;background:var(--surface);box-shadow:var(--shadow-hairline)}
-.head{display:flex;align-items:center;gap:var(--space-1\.5);height:var(--row-h);padding:0 var(--space-1\.5) 0 14px}
+.head{display:flex;align-items:center;gap:var(--space-1\.5);height:var(--row-h);padding:0 var(--space-1\.5) 0 var(--space-4)}
 .wait{width:var(--space-1\.5);height:var(--space-1\.5);flex:0 0 var(--space-1\.5);border-radius:var(--radius-pill);background:var(--wait)}
 .meta{font-size:12px;line-height:1.35;color:var(--subtle)}
 .grow{flex:1 1 0}
 .pg{width:var(--seg-h);height:var(--seg-h);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0}
 .pg.off{color:var(--faint)}
-.q{padding:0 14px var(--space-2);font-size:16px;line-height:1.5;font-weight:500}
-.opts{display:flex;flex-direction:column;padding:0 var(--space-1\.5)}
+.q{padding:0 var(--space-4) var(--space-2);font-size:16px;line-height:1.5;font-weight:500}
+.opts{display:flex;flex-direction:column;padding:0 var(--space-2)}
 .opt{display:flex;align-items:flex-start;gap:var(--space-2);width:100%;padding:7px var(--space-2);border:0;border-radius:var(--radius-md);background:transparent;color:var(--ink);text-align:left}
-.kn{flex:0 0 var(--space-5);width:var(--space-5);height:var(--space-5);border-radius:var(--radius-pill);background:var(--hover);color:var(--muted);font-size:12px;font-weight:500;display:inline-flex;align-items:center;justify-content:center}
+.kn{flex:0 0 var(--space-5);width:var(--space-5);height:var(--space-5);margin-top:var(--space-0\.5);border-radius:var(--radius-pill);background:var(--hover);color:var(--muted);font-size:12px;font-weight:500;display:inline-flex;align-items:center;justify-content:center}
 .opt.on .kn{background:var(--accent);color:var(--on-ink)}
-.cbx{flex:0 0 var(--icon-md);width:var(--icon-md);height:var(--icon-md);margin:var(--space-0\.5);border-radius:var(--radius-xs);border:1px solid var(--line-control);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;color:transparent}
+.cbx{flex:0 0 var(--icon-md);width:var(--icon-md);height:var(--icon-md);margin:var(--space-1) var(--space-0\.5) 0;border-radius:var(--radius-xs);border:1px solid var(--line-control);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;color:transparent}
 .opt.on .cbx{background:var(--accent);border-color:var(--accent);color:var(--on-ink)}
 .ot{flex:1 1 0;min-width:0}
 .osub{display:block;font-size:12px;line-height:1.35;color:var(--subtle)}
 .rec{display:inline-flex;align-items:center;height:var(--icon-lg);margin-left:var(--space-1\.5);padding:0 var(--space-2);border-radius:var(--radius-pill);background:var(--accent-tint);color:var(--accent-ink);font-size:12px;font-weight:500;vertical-align:1px}
-.pen{flex:0 0 var(--space-5);height:var(--space-5);display:inline-flex;align-items:center;justify-content:center;color:var(--faint)}
-.ainp{flex:1 1 0;min-width:0;height:var(--space-6);border:0;outline:none;background:transparent;font:inherit;font-size:16px;line-height:1.5;color:var(--ink)}
-.ainp::placeholder{color:var(--faint)}
-.foot{display:flex;align-items:center;justify-content:flex-end;gap:var(--space-1\.5);padding:var(--space-1\.5) var(--space-2) var(--space-2)}
-.btn{height:var(--row-h);padding:0 var(--space-3);border-radius:var(--radius-md);border:1px solid transparent;background:transparent;font-size:14px;line-height:1.4}
+.pen{flex:0 0 var(--space-5);width:var(--space-5);height:var(--space-5);margin-top:var(--space-0\.5);display:inline-flex;align-items:center;justify-content:center;color:var(--faint)}
+.mine{align-self:flex-start;flex:1 1 0;min-width:0;display:flex;align-items:flex-start;gap:var(--space-2);padding:var(--space-1\.5) 0}
+.ainp{flex:1 1 0;min-width:0;margin:0;font-size:16px;line-height:1.5;color:var(--ink)}
+.ainp.ph{color:var(--faint)}
+.foot{display:flex;align-items:flex-end;gap:var(--space-1\.5);padding:0 var(--space-2) var(--space-2) var(--space-4)}
+.acts{display:flex;flex:0 0 auto;align-items:flex-start;gap:var(--space-1\.5)}
+.btn{height:var(--row-h);padding:0 var(--space-3);border-radius:var(--radius-md);border:1px solid transparent;background:transparent;font-size:14px;line-height:1.4;white-space:nowrap}
 .btn.ghost{color:var(--muted)}
 .btn.ink{background:var(--ink);color:var(--on-ink);font-weight:500}
 </style></head>
@@ -46,18 +48,20 @@ button{cursor:pointer}
 <span class="wait" aria-hidden="true"></span>
 <span class="meta">Вопрос агента</span>
 <span class="grow"></span>
-<button class="pg off" type="button" aria-label="Предыдущий вопрос" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+<button class="pg off" type="button" aria-label="Предыдущий вопрос" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
 <span class="meta">1 из 2</span>
-<button class="pg" type="button" aria-label="Следующий вопрос"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+<button class="pg" type="button" aria-label="Следующий вопрос"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
 </div>
-<div class="q">За какой период брать публикации?</div>
+<div class="q">За какой период брать публикации для обзора, если методичка уже задаёт рамку первой главы?</div>
 <div class="opts" role="listbox" aria-label="За какой период брать публикации?">
 <button class="opt on" type="button" role="option" aria-selected="true"><span class="kn">1</span><span class="ot">Последние 3 года<span class="rec">рекомендую</span><span class="osub">2023–2026: RAG быстро меняется</span></span></button>
 <button class="opt" type="button" role="option" aria-selected="false"><span class="kn">2</span><span class="ot">Последние 5 лет<span class="osub">2021–2026</span></span></button>
-<button class="opt" type="button" role="option" aria-selected="false"><span class="kn">3</span><span class="ot">Без ограничений<span class="osub">вместе с первыми работами 2020 года</span></span></button>
-<label class="opt"><span class="pen" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/></svg></span><input class="ainp" placeholder="Свой вариант…" aria-label="Свой вариант"></label>
+<button class="opt" type="button" role="option" aria-selected="false"><span class="kn">3</span><span class="ot">Без ограничений по году, вместе с первыми работами 2020 года и более ранними обзорами<span class="osub">если в главе нужна история метода, а не только свежие статьи</span></span></button>
 </div>
-<div class="foot"><button class="btn ghost" type="button">Пропустить</button></div>
+<div class="foot">
+<div class="mine"><span class="pen" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/></svg></span><p class="ainp ph">Свой вариант…</p></div>
+<div class="acts"><button class="btn ghost" type="button">Пропустить</button></div>
+</div>
 </div>
 </section>
 
@@ -68,18 +72,19 @@ button{cursor:pointer}
 <span class="wait" aria-hidden="true"></span>
 <span class="meta">Вопрос агента</span>
 <span class="grow"></span>
+<button class="pg" type="button" aria-label="Предыдущий вопрос"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
 <span class="meta">2 из 2</span>
+<button class="pg off" type="button" aria-label="Следующий вопрос" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
 </div>
 <div class="q">Где искать публикации?</div>
 <div class="opts" role="listbox" aria-multiselectable="true" aria-label="Где искать публикации?">
 <button class="opt on" type="button" role="option" aria-selected="true"><span class="cbx" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="ot">Источники папки<span class="osub">ML-курсовая · 12 документов</span></span></button>
 <button class="opt on" type="button" role="option" aria-selected="true"><span class="cbx" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="ot">Интернет<span class="osub">arXiv, Google Scholar, eLibrary</span></span></button>
-<button class="opt" type="button" role="option" aria-selected="false"><span class="cbx" aria-hidden="true"></span><span class="ot">Только рецензируемые статьи<span class="osub">без препринтов</span></span></button>
-<label class="opt"><span class="pen" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/></svg></span><input class="ainp" placeholder="Свой вариант…" aria-label="Свой вариант"></label>
+<button class="opt" type="button" role="option" aria-selected="false"><span class="cbx" aria-hidden="true"></span><span class="ot">Только рецензируемые статьи, без препринтов и без пересказов, у которых нет ссылки на сам обзор<span class="osub">arXiv остаётся в поиске, но не попадает в список источников</span></span></button>
 </div>
 <div class="foot">
-<button class="btn ghost" type="button">Пропустить</button>
-<button class="btn ink" type="button">Ответить</button>
+<div class="mine"><span class="pen" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/></svg></span><p class="ainp">Брать и классические обзоры до 2020 года, если они задают метод, а свежие статьи ограничить 2023–2026, как в рекомендации</p></div>
+<div class="acts"><button class="btn ghost" type="button">Пропустить</button><button class="btn ink" type="button">Ответить</button></div>
 </div>
 </div>
 </section>

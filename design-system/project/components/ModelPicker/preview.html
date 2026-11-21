@@ -27,10 +27,8 @@ button{font:inherit;cursor:pointer}
 .foot{padding:0 var(--space-1\.5) var(--space-1\.5)}
 .act{display:flex;align-items:center;gap:10px;width:100%;padding:7px var(--space-2);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--ink);font-size:14px;line-height:1.4;text-align:left}
 .ic{width:24px;flex:0 0 24px;display:inline-flex;justify-content:center;color:var(--muted)}
-.ahead{display:flex;align-items:center;gap:var(--space-1);height:var(--palette-row-h);padding:0 var(--space-2) 0 var(--space-1);border-bottom:1px solid var(--fill);font-size:14px;line-height:1.4;font-weight:500}
-.back{width:28px;height:28px;padding:0;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
-.back svg{transform:rotate(180deg)}
 .hd{display:flex;align-items:center;gap:var(--space-2);height:var(--palette-row-h);padding:0 var(--space-3);border-bottom:1px solid var(--fill)}
+.hd .back{width:var(--icon-md);height:var(--icon-md);padding:0;border:0;border-radius:var(--radius-xs);background:transparent;color:var(--subtle);display:inline-flex;align-items:center;justify-content:center}
 .hd svg{flex:0 0 auto;color:var(--subtle)}
 .hd input{flex:1 1 0;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:16px;color:var(--ink)}
 .hd input::placeholder{color:var(--faint)}
@@ -82,13 +80,13 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <div class="list">
 <button class="q on" type="button" role="menuitemradio" aria-checked="true">
 <span class="col"><span class="nm auto"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="qa-menu"><stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop><stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#qa-menu)"></circle><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle></svg>Auto</span><span class="d">Модель подбирается под каждый запрос</span></span>
-<span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span>
+<span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span>
 </button>
 <div class="sep"></div>
 <button class="q" type="button" role="menuitemradio" aria-checked="false"><span class="tile an" aria-hidden="true">A</span><span class="col"><span class="nm">Claude Opus 5.5</span><span class="d">Anthropic · 1M · медленнее · $$$</span></span></button>
 <button class="q" type="button" role="menuitemradio" aria-checked="false"><span class="tile an" aria-hidden="true">A</span><span class="col"><span class="nm">Claude Sonnet 5.5</span><span class="d">Anthropic · 1M · баланс · $$</span></span></button>
 <button class="q" type="button" role="menuitemradio" aria-checked="false"><span class="tile oa" aria-hidden="true">O</span><span class="col"><span class="nm">GPT-5</span><span class="d">OpenAI · 400K · $$$</span></span></button>
-<button class="q" type="button"><span class="tile all" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect></svg></span><span class="col"><span class="nm">Все модели</span><span class="d">Каталог: 11 моделей</span></span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span></button>
+<button class="q" type="button"><span class="tile all" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect></svg></span><span class="col"><span class="nm">Все модели</span><span class="d">Каталог: 11 моделей</span></span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span></button>
 </div>
 <div class="foot"><div class="sep"></div>
 <button class="act" type="button"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></span>Настроить модель</button>
@@ -96,11 +94,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </div>
 </div>
 <div>
-<p class="cap">Все модели</p>
+<p class="cap">Каталог</p>
 <div class="pick cat" role="listbox" aria-label="Каталог моделей">
-<div class="ahead"><button class="back" type="button" aria-label="Назад"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>Все модели</div>
 <div class="hd">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg>
+<button class="back" type="button" aria-label="Назад"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
 <input placeholder="Модель или провайдер…" aria-label="Поиск модели">
 </div>
 <div class="chips">
@@ -133,9 +130,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </button>
 <div class="sep"></div>
 <button class="q" type="button" role="menuitemradio" aria-checked="false"><span class="tile an" aria-hidden="true">A</span><span class="col"><span class="nm">Claude Opus 5.5</span><span class="d">Anthropic · 1M · медленнее · $$$</span></span></button>
-<button class="q on" type="button" role="menuitemradio" aria-checked="true"><span class="tile an" aria-hidden="true">A</span><span class="col"><span class="nm">Claude Sonnet 5.5</span><span class="d">Anthropic · 1M · баланс · $$</span></span><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></button>
+<button class="q on" type="button" role="menuitemradio" aria-checked="true"><span class="tile an" aria-hidden="true">A</span><span class="col"><span class="nm">Claude Sonnet 5.5</span><span class="d">Anthropic · 1M · баланс · $$</span></span><span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></button>
 <button class="q" type="button" role="menuitemradio" aria-checked="false"><span class="tile oa" aria-hidden="true">O</span><span class="col"><span class="nm">GPT-5</span><span class="d">OpenAI · 400K · $$$</span></span></button>
-<button class="q" type="button"><span class="tile all" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect></svg></span><span class="col"><span class="nm">Все модели</span><span class="d">Каталог: 11 моделей</span></span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span></button>
+<button class="q" type="button"><span class="tile all" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect></svg></span><span class="col"><span class="nm">Все модели</span><span class="d">Каталог: 11 моделей</span></span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span></button>
 </div>
 <div class="foot"><div class="sep"></div>
 <button class="act" type="button"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></span>Настроить модель</button>
@@ -143,12 +140,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </div>
 </div>
 <div>
-<p class="cap">Все модели · выбрана Claude Sonnet 5.5</p>
-<div class="pick cat" role="listbox" aria-label="Каталог моделей, выбрана Claude Sonnet 5.5">
-<div class="ahead"><button class="back" type="button" aria-label="Назад"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>Все модели</div>
+<p class="cap">Каталог, введён запрос</p>
+<div class="pick cat" role="listbox" aria-label="Каталог моделей, запрос sonnet, выбрана Claude Sonnet 5.5">
 <div class="hd">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg>
-<input placeholder="Модель или провайдер…" aria-label="Поиск модели">
+<input value="sonnet" aria-label="Поиск модели">
 </div>
 <div class="chips">
 <button class="fchip on" type="button">Все</button>
@@ -158,11 +154,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <div class="clist">
 <div class="gl">Недавние</div>
 <button class="crow" type="button" role="option" aria-selected="false"><span class="tile an">A</span><span class="stack"><span class="nm">Claude Opus 5.5</span><span class="d">1M · медленнее · $$$</span></span><span class="tag reason">рассуждения</span></button>
-<button class="crow on" type="button" role="option" aria-selected="true"><span class="tile an">A</span><span class="stack"><span class="nm">Claude Sonnet 5.5</span><span class="d">1M · баланс · $$</span></span><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></button>
+<button class="crow on" type="button" role="option" aria-selected="true"><span class="tile an">A</span><span class="stack"><span class="nm">Claude Sonnet 5.5</span><span class="d">1M · баланс · $$</span></span><span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></button>
 <button class="crow" type="button" role="option" aria-selected="false"><span class="tile oa">O</span><span class="stack"><span class="nm">GPT-5</span><span class="d">400K · $$$</span></span><span class="tag reason">рассуждения</span></button>
 <div class="gl">Anthropic</div>
 <button class="crow" type="button" role="option" aria-selected="false"><span class="tile an">A</span><span class="stack"><span class="nm">Claude Opus 5.5</span><span class="d">1M · медленнее · $$$</span></span><span class="tag reason">рассуждения</span></button>
-<button class="crow on" type="button" role="option" aria-selected="true"><span class="tile an">A</span><span class="stack"><span class="nm">Claude Sonnet 5.5</span><span class="d">1M · баланс · $$</span></span><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></button>
+<button class="crow on" type="button" role="option" aria-selected="true"><span class="tile an">A</span><span class="stack"><span class="nm">Claude Sonnet 5.5</span><span class="d">1M · баланс · $$</span></span><span class="ck" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></button>
 <button class="crow" type="button" role="option" aria-selected="false"><span class="tile an">A</span><span class="stack"><span class="nm">Claude Haiku 5.5</span><span class="d">200K · быстрая · $</span></span><span class="tag fast">быстрая</span></button>
 <button class="more" type="button">Показать больше</button>
 </div>
