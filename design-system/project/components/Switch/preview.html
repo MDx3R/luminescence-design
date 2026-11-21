@@ -1,4 +1,4 @@
-<!-- @dsCard group="Поиск и ввод" height=140 -->
+<!-- @dsCard group="Поиск и ввод" height=320 -->
 <!doctype html>
 <html lang="ru">
 <head><meta charset="utf-8"><title>Switch</title>
@@ -6,18 +6,42 @@
 <style>
 body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
 button{font:inherit;cursor:pointer}
-.col{display:flex;flex-direction:column;gap:var(--space-2);max-width:280px}
-.sw{display:flex;align-items:center;justify-content:space-between;height:var(--row-h);padding:0 var(--space-4);border:0;background:transparent;color:var(--ink);font-size:14px;line-height:1.4}
+.layout{display:flex;align-items:flex-start;gap:var(--space-6)}
+.box,.names{display:grid;grid-template-rows:auto repeat(4,var(--row-h));row-gap:var(--space-3);align-items:center}
+.box{grid-template-columns:max-content max-content;column-gap:var(--space-6);padding:var(--space-4) var(--space-5);border:1px dashed var(--line-control);border-radius:var(--radius-lg)}
+.names{padding:var(--space-4) 0}
+.head{font-size:14px;line-height:1.4;font-weight:600;text-align:center}
+.ghost{visibility:hidden}
+.cell{display:inline-flex;align-items:center;gap:var(--space-2);height:var(--row-h);padding:0;border:0;background:transparent;color:var(--ink);font-size:16px;line-height:1}
 .track{width:36px;height:20px;border-radius:var(--radius-pill);background:var(--fill);position:relative;flex:0 0 36px}
 .track i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:var(--radius-pill);background:var(--surface);box-shadow:var(--shadow-hairline);font-style:normal}
-.sw.on .track{background:var(--accent)}
-.sw.on .track i{left:auto;right:2px}
-.sw.is-focus{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--radius-sm)}
+.on .track{background:var(--accent)}
+.on .track i{left:auto;right:2px}
+.hov:not(.on) .track{background:var(--line-control)}
+.prs:not(.on) .track{background:var(--scroll)}
+.ina{opacity:.45}
+.state{height:var(--row-h);display:flex;align-items:center;font-size:16px;line-height:1}
 </style></head>
 <body>
-<div class="col">
-<button class="sw" type="button" aria-pressed="false"><span>Автодополнение</span><span class="track"><i></i></span></button>
-<button class="sw on is-focus" type="button" aria-pressed="true"><span>Автодополнение</span><span class="track"><i></i></span></button>
+<div class="layout">
+<div class="box">
+<span class="head">default</span><span class="head">isChecked</span>
+<button class="cell" type="button" aria-pressed="false"><span class="track"><i></i></span><span>Label</span></button>
+<button class="cell on" type="button" aria-pressed="true"><span class="track"><i></i></span><span>Label</span></button>
+<button class="cell hov" type="button" aria-pressed="false"><span class="track"><i></i></span><span>Label</span></button>
+<button class="cell on hov" type="button" aria-pressed="true"><span class="track"><i></i></span><span>Label</span></button>
+<button class="cell prs" type="button" aria-pressed="false"><span class="track"><i></i></span><span>Label</span></button>
+<button class="cell on prs" type="button" aria-pressed="true"><span class="track"><i></i></span><span>Label</span></button>
+<button class="cell ina" type="button" aria-pressed="false"><span class="track"><i></i></span><span>Label</span></button>
+<button class="cell on ina" type="button" aria-pressed="true"><span class="track"><i></i></span><span>Label</span></button>
+</div>
+<div class="names">
+<span class="head ghost">default</span>
+<span class="state">default</span>
+<span class="state">isHovered</span>
+<span class="state">isPressed</span>
+<span class="state">isInactive</span>
+</div>
 </div>
 </body>
 </html>
