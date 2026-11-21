@@ -6,7 +6,7 @@
 <style>
 body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
 button{font:inherit;cursor:pointer}
-.pick{width:var(--sidebar-w);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-pop);display:flex;flex-direction:column}
+.pick{width:var(--sidebar-w);display:flex;flex-direction:column}
 .hd{display:flex;align-items:center;gap:var(--space-2);height:var(--palette-row-h);padding:0 var(--space-3);border-bottom:1px solid var(--line)}
 .hd svg{flex:0 0 auto;color:var(--subtle)}
 .hd input{flex:1 1 0;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:16px;color:var(--ink)}
@@ -33,7 +33,7 @@ button{font:inherit;cursor:pointer}
 label.dots{cursor:pointer}
 .frow.is-hover .spin,.frow:hover .spin,.frow:focus-within .spin,.frow.is-hover .disc,.frow:hover .disc,.frow:focus-within .disc{display:none}
 .ctl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.menu{display:none;position:absolute;left:calc(100% + var(--space-2));top:0;z-index:2;width:200px;box-sizing:border-box;padding:5px;border-radius:var(--radius-lg);border:1px solid var(--line-strong);background:var(--surface);box-shadow:var(--shadow-pop);flex-direction:column}
+.menu{display:none;position:absolute;left:calc(100% + var(--space-2));top:0;z-index:2;width:200px;box-sizing:border-box;padding:5px;flex-direction:column}
 .frow:has(.act:checked) .menu{display:flex}
 .mi{height:var(--row-h);display:flex;align-items:center;gap:9px;padding:0 var(--space-2);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--ink);font-size:14px;line-height:1.4;text-align:left}
 .mi svg{color:var(--muted);flex:0 0 auto}
@@ -47,7 +47,7 @@ label.dots{cursor:pointer}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style></head>
 <body>
-<div class="pick" role="dialog" aria-label="Выбор папки">
+<div class="pop pick" role="dialog" aria-label="Выбор папки">
 <label class="hd">
 <i class="glyph" style="--glyph:url(../../assets/Icons/search.svg);width:16px;height:16px" aria-hidden="true"></i>
 <input placeholder="Найти папку…" aria-label="Найти папку">
@@ -71,7 +71,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <button class="pin" type="button" aria-pressed="false" aria-label="Закрепить"><i class="glyph" style="--glyph:url(../../assets/Icons/pin.svg);width:16px;height:16px" aria-hidden="true"></i></button>
 <input class="ctl act" type="checkbox" id="fm" checked>
 <label class="dots" for="fm" aria-label="Действия: Статья в журнал"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></label>
-<div class="menu" role="menu">
+<div class="pop menu" role="menu">
 <button class="mi" type="button" role="menuitem"><i class="glyph" style="--glyph:url(../../assets/Icons/pin.svg);width:16px;height:16px" aria-hidden="true"></i>Закрепить</button>
 <button class="mi" type="button" role="menuitem"><i class="glyph" style="--glyph:url(../../assets/Icons/pencil.svg);width:16px;height:16px" aria-hidden="true"></i>Переименовать</button>
 <button class="mi" type="button" role="menuitem"><i class="glyph" style="--glyph:url(../../assets/Icons/sliders-horizontal.svg);width:16px;height:16px" aria-hidden="true"></i>Настройки</button>
