@@ -6,25 +6,18 @@
 <style>
 body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
 button{font:inherit;cursor:pointer}
-.row{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+.set{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
 .cap{font-size:12px;line-height:1.35;color:var(--subtle)}
-.btn{height:var(--row-h);padding:0 var(--space-3);border-radius:var(--radius-sm);border:1px solid transparent;background:transparent;color:var(--ink);font-size:14px;line-height:1.4}
-.btn.ink{background:var(--ink);color:var(--on-ink)}
-.btn.line{border-color:var(--line-strong);background:var(--surface)}
-.btn.ghost:hover,.btn.line:hover,.btn.is-hover{background:var(--hover)}
-.btn.ink:hover,.btn.ink.is-hover{background:var(--ink)}
-.btn.danger{color:var(--danger)}
-.btn:focus-visible,.btn.is-focus{outline:2px solid var(--accent);outline-offset:2px}
 </style></head>
 <body>
-<div class="row">
-<button class="btn ink">Сохранить</button>
-<button class="btn line">Не сейчас</button>
-<button class="btn ghost">Отмена</button>
-<button class="btn danger">Удалить</button>
-<button class="btn line is-hover">Наведение</button>
-<button class="btn ink is-focus">Фокус</button>
+<div class="set">
+<button class="button fill">Сохранить</button>
+<button class="button line">Не сейчас</button>
+<button class="button quiet">Отмена</button>
+<button class="button danger">Удалить</button>
+<button class="button line is-hover">Наведение</button>
+<button class="button fill is-focus">Фокус</button>
 </div>
-<div class="row cap" style="margin-top:8px"><span>заливка</span><span>контур</span><span>тихая</span><span>опасная</span></div>
+<div class="set cap" style="margin-top:8px"><span>заливка</span><span>контур</span><span>тихая</span><span>опасная</span></div>
 </body>
 </html>

@@ -13,27 +13,20 @@ button{font:inherit;cursor:pointer}
 .head{font-size:14px;line-height:1.4;font-weight:600;text-align:center}
 .ghost{visibility:hidden}
 .cell{display:flex;align-items:center;justify-content:center;height:var(--row-h)}
-.ib{border-radius:var(--radius-sm);border:0;background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0}
-.ib svg{width:18px;height:18px}
-.sm{width:var(--control-sm);height:var(--control-sm)}
-.tb{width:34px;height:34px}
-.hov{background:var(--hover);color:var(--ink)}
-.on{background:var(--selected);color:var(--ink)}
-.foc{outline:2px solid var(--accent);outline-offset:2px}
 .state{height:var(--row-h);display:flex;align-items:center;font-size:16px;line-height:1}
 </style></head>
 <body>
 <div class="layout">
 <div class="box">
 <span class="head">30</span><span class="head">34</span>
-<span class="cell"><button class="ib sm" type="button" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button></span>
-<span class="cell"><button class="ib tb" type="button" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button></span>
-<span class="cell"><button class="ib sm hov" type="button" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button></span>
-<span class="cell"><button class="ib tb hov" type="button" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button></span>
-<span class="cell"><button class="ib sm on" type="button" aria-pressed="true" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button></span>
-<span class="cell"><button class="ib tb on" type="button" aria-pressed="true" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button></span>
-<span class="cell"><button class="ib sm foc" type="button" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button></span>
-<span class="cell"><button class="ib tb foc" type="button" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button></span>
+<span class="cell"><button class="icon-button" type="button" aria-label="Поиск"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button></span>
+<span class="cell"><button class="icon-button toolbar" type="button" aria-label="Поиск"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button></span>
+<span class="cell"><button class="icon-button hov" type="button" aria-label="Поиск"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button></span>
+<span class="cell"><button class="icon-button toolbar hov" type="button" aria-label="Поиск"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button></span>
+<span class="cell"><button class="icon-button on" type="button" aria-pressed="true" aria-label="Поиск"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button></span>
+<span class="cell"><button class="icon-button toolbar on" type="button" aria-pressed="true" aria-label="Поиск"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button></span>
+<span class="cell"><button class="icon-button foc" type="button" aria-label="Поиск"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button></span>
+<span class="cell"><button class="icon-button toolbar foc" type="button" aria-label="Поиск"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></button></span>
 </div>
 <div class="names">
 <span class="head ghost">30</span>

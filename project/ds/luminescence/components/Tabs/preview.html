@@ -7,30 +7,29 @@
 body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
 button{font:inherit;cursor:pointer}
 .col{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3);width:280px}
-.seg{display:flex;gap:2px;padding:2px;width:100%;border-radius:var(--radius-md);background:var(--fill)}
-.seg button{flex:1;height:var(--seg-h);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;padding:0}
-.seg button:hover,.seg button.is-hover{color:var(--ink)}
-.seg button.is-on{background:var(--surface);color:var(--ink);font-weight:500;box-shadow:var(--shadow-hairline)}
-.seg button.is-focus{outline:2px solid var(--accent);outline-offset:2px}
-.seg button:disabled{opacity:.4;cursor:default;color:var(--muted)}
-.seg button:disabled:hover{color:var(--muted)}
-.seg.text{width:420px}
+.tabs{width:100%}
+.tabs button:hover,.tabs button.is-hover{color:var(--ink)}
+.tabs button.is-on{background:var(--surface);color:var(--ink);font-weight:500;box-shadow:var(--shadow-hairline)}
+.tabs button.is-focus{outline:2px solid var(--accent);outline-offset:2px}
+.tabs button:disabled{opacity:.4;cursor:default;color:var(--muted)}
+.tabs button:disabled:hover{color:var(--muted)}
+.tabs.text{width:420px}
 .names{margin-top:var(--space-3)}
-.seg.text button{padding:0 var(--space-1\.5);font-size:12px;line-height:1.35}
+.tabs.text button{padding:0 var(--space-1\.5);font-size:12px;line-height:1.35}
 .fields{display:flex;flex-direction:column;gap:var(--space-4);width:420px;margin-top:var(--space-6)}
 .fld{display:flex;flex-direction:column;gap:var(--space-1\.5)}
 .lbl{font-size:12px;line-height:1.35;color:var(--muted)}
 </style></head>
 <body>
 <div class="col">
-<div class="seg" role="tablist" aria-label="Тип источника">
+<div class="tabs" role="tablist" aria-label="Тип источника">
 <button type="button" class="is-on" role="tab" aria-selected="true" aria-label="Все"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></button>
 <button type="button" class="is-hover" role="tab" aria-label="Файлы"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"/></svg></button>
 <button type="button" role="tab" aria-label="Ссылки"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5s1.1-6 3.5-8.5z"/></svg></button>
 <button type="button" class="is-focus" role="tab" aria-label="Сохранённые"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-3.2L5.5 20V5.5a1 1 0 0 1 1-1z"/></svg></button>
 </div>
 </div>
-<div class="seg text names" role="tablist" aria-label="Тип источника, подписи">
+<div class="tabs text names" role="tablist" aria-label="Тип источника, подписи">
 <button type="button" class="is-on" role="tab" aria-selected="true">Все</button>
 <button type="button" class="is-hover" role="tab" aria-selected="false">Файлы</button>
 <button type="button" role="tab" aria-selected="false">Ссылки</button>
@@ -39,7 +38,7 @@ button{font:inherit;cursor:pointer}
 <div class="fields">
 <div class="fld">
 <span class="lbl">Глубина рассуждений</span>
-<div class="seg text" role="radiogroup" aria-label="Глубина рассуждений">
+<div class="tabs text" role="radiogroup" aria-label="Глубина рассуждений">
 <button type="button" class="is-on" role="radio" aria-checked="true" title="При модели Auto глубину тоже выбирает Auto">Гибкая</button>
 <button type="button" role="radio" aria-checked="false" disabled aria-disabled="true" title="При модели Auto глубину тоже выбирает Auto">Низкая</button>
 <button type="button" role="radio" aria-checked="false" disabled aria-disabled="true" title="При модели Auto глубину тоже выбирает Auto">Средняя</button>
@@ -48,7 +47,7 @@ button{font:inherit;cursor:pointer}
 </div>
 <div class="fld">
 <span class="lbl">Длинная история</span>
-<div class="seg text" role="radiogroup" aria-label="Длинная история">
+<div class="tabs text" role="radiogroup" aria-label="Длинная история">
 <button type="button" class="is-on" role="radio" aria-checked="true" title="Старые сообщения сжимаются в краткое содержание">Сжимать</button>
 <button type="button" role="radio" aria-checked="false" title="Агент видит только последние сообщения">Окно</button>
 </div>
