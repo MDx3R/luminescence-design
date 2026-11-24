@@ -9,7 +9,7 @@ body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/
 button{font:inherit;cursor:pointer}
 .stack{display:flex;flex-direction:column;align-items:stretch;gap:var(--space-6);width:min(100%,400px)}
 .cap{margin:0 0 var(--space-2);font-size:12px;line-height:1.35;font-weight:500;color:var(--subtle)}
-.box{width:100%;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-pop)}
+.box{width:100%}
 .field{padding:var(--space-3) var(--space-4) var(--space-1)}
 .at{display:inline-flex;align-items:center;max-width:100%;height:24px;padding:0 var(--space-2);border-radius:var(--radius-pill);background:var(--accent-tint);color:var(--accent-ink);font-size:16px;font-weight:500;line-height:1;white-space:nowrap;vertical-align:top;overflow:hidden;text-overflow:ellipsis}
 .with{white-space:nowrap}
@@ -48,7 +48,7 @@ button{font:inherit;cursor:pointer}
 
 <div>
 <p class="cap">Поле, с чипом агента · пустое</p>
-<div class="box" role="dialog" aria-label="Комментарий к фрагменту">
+<div class="pop box" role="dialog" aria-label="Комментарий к фрагменту">
 <div class="field">
 <p class="txt"><span class="at">@Аналитик литературы</span> <span class="ph">Что сделать с фрагментом?</span></p>
 </div>
@@ -58,7 +58,7 @@ button{font:inherit;cursor:pointer}
 
 <div>
 <p class="cap">Поле, с чипом агента · с текстом</p>
-<div class="box" role="dialog" aria-label="Комментарий к фрагменту">
+<div class="pop box" role="dialog" aria-label="Комментарий к фрагменту">
 <div class="field">
 <p class="txt">дополни содержание из <span class="with">источника X <span class="at">@Аналитик литературы</span></span></p>
 </div>
@@ -69,7 +69,7 @@ button{font:inherit;cursor:pointer}
 <div>
 <p class="cap">Заметка без чипа · пустая</p>
 <p class="frag"><span class="mark">В образовательном контексте это особенно важно, потому что студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст.</span></p>
-<div class="box" role="dialog" aria-label="Заметка к фрагменту">
+<div class="pop box" role="dialog" aria-label="Заметка к фрагменту">
 <div class="field"><p class="txt ph">Заметка к фрагменту. @ — позвать агента</p></div>
 <div class="foot"><button class="send note" type="button" aria-label="Сохранить заметку · Enter"><i class="glyph" style="--glyph:url(../../assets/Icons/send.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
 </div>
@@ -78,7 +78,7 @@ button{font:inherit;cursor:pointer}
 <div>
 <p class="cap">Заметка без чипа · с текстом</p>
 <p class="frag"><span class="mark">В образовательном контексте это особенно важно, потому что студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст.</span></p>
-<div class="box" role="dialog" aria-label="Заметка к фрагменту">
+<div class="pop box" role="dialog" aria-label="Заметка к фрагменту">
 <div class="field"><p class="txt">проверить, что ссылки ведут на обзор, а не на пересказ</p></div>
 <div class="foot"><button class="send note" type="button" aria-label="Сохранить заметку · Enter"><i class="glyph" style="--glyph:url(../../assets/Icons/send.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
 </div>

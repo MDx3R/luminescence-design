@@ -21,11 +21,10 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 body{padding:16px}
 .pal{width:640px;background:var(--surface);border-radius:var(--radius-lg);box-shadow:0 0 0 1px rgba(31,30,29,.06),var(--shadow-palette);overflow:hidden}
 .in{display:flex;align-items:center;gap:10px;height:56px;padding:0 14px 0 18px;border-bottom:1px solid var(--fill)}
-.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 4px;border-radius:var(--radius-pill);background:var(--fill);font-size:14px;font-weight:500;white-space:nowrap}
 .chip .tile{width:18px;height:18px;border-radius:var(--radius-pill);display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;background:var(--success-tint);color:var(--success)}
 .q{flex:1;font-size:16px}.caret{display:inline-block;width:1px;height:18px;background:var(--ink);vertical-align:-3px;margin-left:1px}
 .list{padding:6px 8px 8px}.gh{padding:10px 12px 4px;font-size:12px;color:var(--faint)}
-.pi{display:flex;align-items:center;gap:12px;height:var(--palette-row-h);padding:0 12px;border-radius:var(--radius-md);font-size:14px}
+.pi{display:flex;align-items:center;gap:12px;height:var(--palette-row-h);padding:0 var(--space-3);border-radius:var(--radius-md);font-size:14px}
 .pi .glyph{flex:none;color:var(--subtle)}
 .pi .sp{flex:1}
 .pi.is-active{background:var(--fill)}
@@ -38,7 +37,7 @@ body{padding:16px}
 <div class="pal">
 <div class="in">
 <span style="color:var(--subtle);display:inline-flex"><i class="glyph" style="--glyph:url(../../assets/Icons/search.svg);width:18px;height:18px" aria-hidden="true"></i></span>
-<span class="chip"><span class="tile">С</span>Статья в журнал<span style="display:inline-flex;color:var(--subtle);width:18px;justify-content:center"><i class="glyph" style="--glyph:url(../../assets/Icons/close.svg);width:10px;height:10px" aria-hidden="true"></i></span></span>
+<span class="chip scope"><span class="tile">С</span>Статья в журнал<span style="display:inline-flex;color:var(--subtle);width:18px;justify-content:center"><i class="glyph" style="--glyph:url(../../assets/Icons/close.svg);width:10px;height:10px" aria-hidden="true"></i></span></span>
 <span class="q">обзор<span class="caret"></span></span>
 <button class="ib" aria-label="Очистить"><i class="glyph" style="--glyph:url(../../assets/Icons/close.svg);width:16px;height:16px" aria-hidden="true"></i></button>
 </div>
