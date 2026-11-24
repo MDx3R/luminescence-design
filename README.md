@@ -1,6 +1,6 @@
 # luminescence-design
 
-Макеты и дизайн-система Luminescence. Приложение на Next.js живёт отдельно, в репозитории `luminescence-web`. Здесь исходники экранов и системы, которые открываются в локальных редакторах.
+Макеты и дизайн-система Luminescence. Приложение на Next.js живёт отдельно, в https://github.com/MDx3R/luminescence-web .
 
 ## Состав
 
