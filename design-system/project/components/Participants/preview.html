@@ -9,7 +9,7 @@ body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/
 button{font:inherit;cursor:pointer}
 .pair{display:flex;flex-wrap:wrap;gap:var(--space-6);align-items:flex-start}
 .cap{margin:0 0 var(--space-2);font-size:12px;line-height:1.35;color:var(--subtle)}
-.pop{width:min(100%,var(--sidebar-w));background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-pop);padding:var(--space-1\.5)}
+.pane{width:min(100%,var(--sidebar-w));padding:var(--space-1\.5)}
 .lbl{padding:var(--space-1\.5) var(--space-2) var(--space-1);font-size:12px;line-height:1.35;color:var(--subtle)}
 .sep{height:1px;background:var(--line);margin:var(--space-1) var(--space-0\.5)}
 .row{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-1\.5) var(--space-2);border-radius:var(--radius-sm)}
@@ -31,7 +31,7 @@ kbd span{display:block;transform:translateY(-0.5px)}
 
 <section>
 <p class="cap">Оркестратор и участники</p>
-<div class="pop" role="dialog" aria-label="В этом чате">
+<div class="pop pane" role="dialog" aria-label="В этом чате">
 <div class="lbl">Оркестратор</div>
 <div class="row">
 <span class="tile lead" aria-hidden="true">Н</span>
@@ -57,7 +57,7 @@ kbd span{display:block;transform:translateY(-0.5px)}
 
 <section>
 <p class="cap">Пока только оркестратор</p>
-<div class="pop" role="dialog" aria-label="В этом чате">
+<div class="pop pane" role="dialog" aria-label="В этом чате">
 <div class="lbl">Оркестратор</div>
 <div class="row">
 <span class="tile lead" aria-hidden="true">У</span>
