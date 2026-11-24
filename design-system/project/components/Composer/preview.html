@@ -17,8 +17,7 @@ button{cursor:pointer}
 .field textarea::placeholder{color:var(--faint)}
 .bar{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-1);padding:var(--space-1) var(--space-2) var(--space-2)}
 .grow{flex:1 1 var(--space-4)}
-.ib{width:var(--control-sm);height:var(--control-sm);border-radius:var(--radius-sm);border:0;background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0}
-.ib.on{background:var(--selected);color:var(--ink)}
+.icon-button.yes{color:var(--ink)}
 .chip{display:inline-flex;align-items:center;gap:var(--space-1);height:28px;padding:0 var(--space-2);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--ink);font-size:12px;line-height:1.35}
 .chip.folder{color:var(--muted)}
 .tile,.atile{width:var(--icon-lg);height:var(--icon-lg);flex:0 0 var(--icon-lg);border-radius:var(--radius-sm);display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:600}
@@ -32,7 +31,6 @@ button{cursor:pointer}
 .wv{flex:1 1 auto;min-width:0;height:var(--space-5);color:var(--ink)}
 .wv svg{display:block;width:100%;height:100%}
 .time{font-size:12px;line-height:1.35;color:var(--subtle);font-variant-numeric:tabular-nums}
-.ib.yes{color:var(--ink)}
 .pick{width:min(100%,400px);display:flex;flex-direction:column;overflow:hidden}
 .draft{min-height:calc(16px * 1.5 * 2);font-size:16px;line-height:1.5}
 .tok{display:inline-flex;align-items:center;height:24px;margin:0 var(--space-0\.5);padding:0 var(--space-2);border:0;border-radius:var(--radius-pill);font-size:16px;line-height:1;font-weight:400;vertical-align:top}
@@ -96,14 +94,14 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 <label class="field"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Сообщение агенту</span>
 <textarea rows="2" placeholder="С чего начнём? # — документ или источник"></textarea></label>
 <div class="bar">
-<button class="ib" type="button" aria-label="Прикрепить файл"><i class="glyph" style="--glyph:url(../../assets/Icons/paperclip.svg);width:18px;height:18px" aria-hidden="true"></i></button>
+<button class="icon-button" type="button" aria-label="Прикрепить файл"><i class="glyph" style="--glyph:url(../../assets/Icons/paperclip.svg);width:18px;height:18px" aria-hidden="true"></i></button>
 <button class="chip folder" type="button" aria-label="Где создать чат"><span class="tile">Б</span>Без папки<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
 <button class="chip" type="button"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px;color:var(--cite)" aria-hidden="true"></i>Все источники<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
 <span class="grow"></span>
 <button class="chip" type="button" aria-label="Оркестратор: Универсальный"><span class="atile">У</span>Универсальный<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
 <span class="sep" aria-hidden="true"></span>
 <button class="chip model" type="button"><img src="../../assets/Icons/quick-actions.svg" alt="" width="16" height="16" aria-hidden="true">Auto<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
-<button class="ib" type="button" aria-label="Голосовой ввод"><i class="glyph" style="--glyph:url(../../assets/Icons/mic.svg);width:18px;height:18px" aria-hidden="true"></i></button>
+<button class="icon-button" type="button" aria-label="Голосовой ввод"><i class="glyph" style="--glyph:url(../../assets/Icons/mic.svg);width:18px;height:18px" aria-hidden="true"></i></button>
 <button class="send" type="button" aria-label="Отправить"><i class="glyph" style="--glyph:url(../../assets/Icons/send.svg);width:16px;height:16px" aria-hidden="true"></i></button>
 </div>
 </div>
@@ -113,10 +111,10 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 <p class="cap">Запись</p>
 <div class="box">
 <div class="rec" role="status" aria-label="Запись, 0:07">
-<button class="ib" type="button" aria-label="Отмена"><i class="glyph" style="--glyph:url(../../assets/Icons/close.svg);width:16px;height:16px" aria-hidden="true"></i></button>
+<button class="icon-button" type="button" aria-label="Отмена"><i class="glyph" style="--glyph:url(../../assets/Icons/close.svg);width:16px;height:16px" aria-hidden="true"></i></button>
 <span class="wv" aria-hidden="true"><svg viewBox="0 0 240 20" preserveAspectRatio="none"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M1.67 8.00V12.00 M5.00 7.00V13.00 M8.33 5.50V14.50 M11.67 3.50V16.50 M15.00 6.00V14.00 M18.33 2.00V18.00 M21.67 4.50V15.50 M25.00 7.50V12.50 M28.33 3.00V17.00 M31.67 6.50V13.50 M35.00 8.00V12.00 M38.33 4.00V16.00 M41.67 1.50V18.50 M45.00 5.50V14.50 M48.33 7.00V13.00 M51.67 4.50V15.50 M55.00 2.50V17.50 M58.33 6.00V14.00 M61.67 7.50V12.50 M65.00 3.50V16.50 M68.33 8.00V12.00 M71.67 7.00V13.00 M75.00 5.50V14.50 M78.33 3.50V16.50 M81.67 6.00V14.00 M85.00 2.00V18.00 M88.33 4.50V15.50 M91.67 7.50V12.50 M95.00 3.00V17.00 M98.33 6.50V13.50 M101.67 8.00V12.00 M105.00 4.00V16.00 M108.33 1.50V18.50 M111.67 5.50V14.50 M115.00 7.00V13.00 M118.33 4.50V15.50 M121.67 2.50V17.50 M125.00 6.00V14.00 M128.33 7.50V12.50 M131.67 3.50V16.50 M135.00 8.00V12.00 M138.33 7.00V13.00 M141.67 5.50V14.50 M145.00 3.50V16.50 M148.33 6.00V14.00 M151.67 2.00V18.00 M155.00 4.50V15.50 M158.33 7.50V12.50 M161.67 3.00V17.00 M165.00 6.50V13.50 M168.33 8.00V12.00 M171.67 4.00V16.00 M175.00 1.50V18.50 M178.33 5.50V14.50 M181.67 7.00V13.00 M185.00 4.50V15.50 M188.33 2.50V17.50 M191.67 6.00V14.00 M195.00 7.50V12.50 M198.33 3.50V16.50 M201.67 8.00V12.00 M205.00 7.00V13.00 M208.33 5.50V14.50 M211.67 3.50V16.50 M215.00 6.00V14.00 M218.33 2.00V18.00 M221.67 4.50V15.50 M225.00 7.50V12.50 M228.33 3.00V17.00 M231.67 6.50V13.50 M235.00 8.00V12.00 M238.33 4.00V16.00"/></svg></span>
 <span class="time">0:07</span>
-<button class="ib yes" type="button" aria-label="Готово"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i></button>
+<button class="icon-button yes" type="button" aria-label="Готово"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i></button>
 <button class="send" type="button" aria-label="Отправить"><i class="glyph" style="--glyph:url(../../assets/Icons/send.svg);width:16px;height:16px" aria-hidden="true"></i></button>
 </div>
 </div>
@@ -166,7 +164,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 <label class="field"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Сообщение в чат папки</span>
 <textarea rows="2" placeholder="Сообщение в чат папки"></textarea></label>
 <div class="bar">
-<button class="ib" type="button" aria-label="Прикрепить документ или файл"><i class="glyph" style="--glyph:url(../../assets/Icons/paperclip.svg);width:18px;height:18px" aria-hidden="true"></i></button>
+<button class="icon-button" type="button" aria-label="Прикрепить документ или файл"><i class="glyph" style="--glyph:url(../../assets/Icons/paperclip.svg);width:18px;height:18px" aria-hidden="true"></i></button>
 <span class="grow"></span>
 <button class="send" type="button" aria-label="Отправить"><i class="glyph" style="--glyph:url(../../assets/Icons/send.svg);width:16px;height:16px" aria-hidden="true"></i></button>
 </div>
@@ -252,13 +250,13 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 <label class="field"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Сообщение агенту</span>
 <textarea rows="2"># гост</textarea></label>
 <div class="bar">
-<button class="ib" type="button" aria-label="Прикрепить документ или файл"><i class="glyph" style="--glyph:url(../../assets/Icons/paperclip.svg);width:18px;height:18px" aria-hidden="true"></i></button>
+<button class="icon-button" type="button" aria-label="Прикрепить документ или файл"><i class="glyph" style="--glyph:url(../../assets/Icons/paperclip.svg);width:18px;height:18px" aria-hidden="true"></i></button>
 <button class="chip" type="button"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px;color:var(--cite)" aria-hidden="true"></i>Все источники<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
 <span class="grow"></span>
 <button class="chip" type="button"><span class="atile">У</span>Универсальный<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
 <span class="sep" aria-hidden="true"></span>
 <button class="chip model" type="button"><img src="../../assets/Icons/quick-actions.svg" alt="" width="16" height="16" aria-hidden="true">Auto<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
-<button class="ib" type="button" aria-label="Голосовой ввод"><i class="glyph" style="--glyph:url(../../assets/Icons/mic.svg);width:18px;height:18px" aria-hidden="true"></i></button>
+<button class="icon-button" type="button" aria-label="Голосовой ввод"><i class="glyph" style="--glyph:url(../../assets/Icons/mic.svg);width:18px;height:18px" aria-hidden="true"></i></button>
 <button class="send" type="button" aria-label="Отправить"><i class="glyph" style="--glyph:url(../../assets/Icons/send.svg);width:16px;height:16px" aria-hidden="true"></i></button>
 </div>
 </div>
@@ -269,13 +267,13 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 <div class="box">
 <div class="field"><div class="draft">Сверь оформление с <span class="tok src">#ГОСТ Р 7.0.100</span></div></div>
 <div class="bar">
-<button class="ib" type="button" aria-label="Прикрепить документ или файл"><i class="glyph" style="--glyph:url(../../assets/Icons/paperclip.svg);width:18px;height:18px" aria-hidden="true"></i></button>
+<button class="icon-button" type="button" aria-label="Прикрепить документ или файл"><i class="glyph" style="--glyph:url(../../assets/Icons/paperclip.svg);width:18px;height:18px" aria-hidden="true"></i></button>
 <button class="chip" type="button"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px;color:var(--cite)" aria-hidden="true"></i>Все источники<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
 <span class="grow"></span>
 <button class="chip" type="button"><span class="atile">У</span>Универсальный<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
 <span class="sep" aria-hidden="true"></span>
 <button class="chip model" type="button"><img src="../../assets/Icons/quick-actions.svg" alt="" width="16" height="16" aria-hidden="true">Auto<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
-<button class="ib" type="button" aria-label="Голосовой ввод"><i class="glyph" style="--glyph:url(../../assets/Icons/mic.svg);width:18px;height:18px" aria-hidden="true"></i></button>
+<button class="icon-button" type="button" aria-label="Голосовой ввод"><i class="glyph" style="--glyph:url(../../assets/Icons/mic.svg);width:18px;height:18px" aria-hidden="true"></i></button>
 <button class="send" type="button" aria-label="Отправить"><i class="glyph" style="--glyph:url(../../assets/Icons/send.svg);width:16px;height:16px" aria-hidden="true"></i></button>
 </div>
 </div>
@@ -286,13 +284,13 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 <div class="box">
 <div class="field"><div class="draft"><span class="tok ag">@Аналитик литературы</span> посмотри список литературы</div></div>
 <div class="bar">
-<button class="ib" type="button" aria-label="Прикрепить документ или файл"><i class="glyph" style="--glyph:url(../../assets/Icons/paperclip.svg);width:18px;height:18px" aria-hidden="true"></i></button>
+<button class="icon-button" type="button" aria-label="Прикрепить документ или файл"><i class="glyph" style="--glyph:url(../../assets/Icons/paperclip.svg);width:18px;height:18px" aria-hidden="true"></i></button>
 <button class="chip" type="button"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px;color:var(--cite)" aria-hidden="true"></i>Все источники<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
 <span class="grow"></span>
 <button class="chip" type="button"><span class="atile">У</span>Универсальный<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
 <span class="sep" aria-hidden="true"></span>
 <button class="chip model" type="button"><img src="../../assets/Icons/quick-actions.svg" alt="" width="16" height="16" aria-hidden="true">Auto<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button>
-<button class="ib" type="button" aria-label="Голосовой ввод"><i class="glyph" style="--glyph:url(../../assets/Icons/mic.svg);width:18px;height:18px" aria-hidden="true"></i></button>
+<button class="icon-button" type="button" aria-label="Голосовой ввод"><i class="glyph" style="--glyph:url(../../assets/Icons/mic.svg);width:18px;height:18px" aria-hidden="true"></i></button>
 <button class="send" type="button" aria-label="Отправить"><i class="glyph" style="--glyph:url(../../assets/Icons/send.svg);width:16px;height:16px" aria-hidden="true"></i></button>
 </div>
 </div>
