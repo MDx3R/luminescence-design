@@ -8,15 +8,14 @@ body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/
 .list{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4)}
 .row{display:grid;grid-template-columns:9rem auto;align-items:center;column-gap:var(--space-4)}
 .cap{font-size:12px;line-height:1.35;color:var(--subtle);white-space:nowrap}
-.ico-lg,.ico-md{color:var(--muted)}
-.ico-lg svg,.ico-md svg{width:100%;height:100%;display:block}
+.ico-lg,.ico-md,.ico-sm{color:var(--muted)}
+.ico-lg .glyph,.ico-md .glyph,.ico-sm .glyph{width:100%;height:100%}
 .scale{display:grid;grid-template-columns:8.5rem max-content max-content max-content;column-gap:var(--space-6);row-gap:var(--space-3);align-items:center;margin-top:var(--space-6)}
 .h{font-size:12px;line-height:1.35;font-weight:600}
 .pair{display:inline-flex;align-items:center;color:var(--ink)}
 .g1{gap:var(--space-1)}
 .g15{gap:var(--space-1\.5)}
 .g2{gap:var(--space-2)}
-.g7{gap:7px}
 .g3{gap:var(--space-3)}
 .g4{gap:var(--space-4)}
 .g10{gap:10px}
@@ -52,6 +51,7 @@ body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/
 <div class="row"><span class="cap">18 + ui-title</span><span class="pair g2"><span class="ico-lg"><i class="glyph" style="--glyph:url(../../assets/Icons/folder.svg)" aria-hidden="true"></i></span><span class="ui-title">Папка</span></span></div>
 <div class="row"><span class="cap">18 + ui</span><span class="pair g2"><span class="ico-lg"><i class="glyph" style="--glyph:url(../../assets/Icons/folder.svg)" aria-hidden="true"></i></span><span class="ui">Папка</span></span></div>
 <div class="row"><span class="cap">16 + ui-row</span><span class="pair g2"><span class="ico-md"><i class="glyph" style="--glyph:url(../../assets/Icons/folder.svg)" aria-hidden="true"></i></span><span class="ui-row">Папка</span></span></div>
+<div class="row"><span class="cap">12 + чип</span><span class="pair g1"><span class="ico-sm"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-right.svg)" aria-hidden="true"></i></span><span class="t12">Ещё</span></span></div>
 </div>
 <div class="scale">
 <span></span><span class="h">агент</span><span class="h">папка</span><span class="h">источник</span>
@@ -64,9 +64,9 @@ body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/
 <span class="pair g2"><span class="mark s18" style="background:var(--accent-tint);color:var(--accent-ink)">M</span><span class="t14">ML-курсовая</span></span>
 <span class="pair g2"><span class="mark s18 ext" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="t14">Обзор</span></span>
 <span class="cap">18 · путь · 16</span>
-<span class="pair g7"><span class="mark s18" style="background:var(--accent-tint);color:var(--accent-ink)">А</span><span class="t16m">Аналитик</span></span>
-<span class="pair g7"><span class="mark s18" style="background:var(--accent-tint);color:var(--accent-ink)">M</span><span class="t16m">ML-курсовая</span></span>
-<span class="pair g7"><span class="mark s18 ext" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="t16m">Обзор</span></span>
+<span class="pair g2"><span class="mark s18" style="background:var(--accent-tint);color:var(--accent-ink)">А</span><span class="t16m">Аналитик</span></span>
+<span class="pair g2"><span class="mark s18" style="background:var(--accent-tint);color:var(--accent-ink)">M</span><span class="t16m">ML-курсовая</span></span>
+<span class="pair g2"><span class="mark s18 ext" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="t16m">Обзор</span></span>
 <span class="cap">20 · островок · 14</span>
 <span class="pair g15"><span class="mark s20 isl" style="background:var(--accent-tint);color:var(--accent-ink)">А</span><span class="t14m">Аналитик</span></span>
 <span class="pair g15"><span class="mark s20 isl" style="background:var(--accent-tint);color:var(--accent-ink)">M</span><span class="t14m">ML-курсовая</span></span>

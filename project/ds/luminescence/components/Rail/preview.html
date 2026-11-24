@@ -7,17 +7,13 @@
 body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
 button{font:inherit;cursor:pointer}
 .rail{display:flex;flex-direction:column;align-items:center;gap:var(--space-1);width:var(--rail-w);padding:var(--space-2) 0;background:var(--rail);border-radius:var(--radius-md)}
-.ib{width:var(--control-sm);height:var(--control-sm);border-radius:var(--radius-sm);border:0;background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0}
-.ib.is-hover{background:var(--hover);color:var(--ink)}
-.ib.is-on{background:var(--selected);color:var(--ink)}
-.ib.is-focus{outline:2px solid var(--accent);outline-offset:2px}
 </style></head>
 <body>
 <div class="rail">
-<button class="ib is-on" aria-label="Папки и чаты"><i class="glyph" style="--glyph:url(../../assets/Icons/folder.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="ib is-hover" aria-label="Мои агенты"><i class="glyph" style="--glyph:url(../../assets/Icons/circle-user.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="ib" aria-label="Библиотека"><i class="glyph" style="--glyph:url(../../assets/Icons/book.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="ib is-focus" aria-label="Источники"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:18px;height:18px" aria-hidden="true"></i></button>
+<button class="icon-button on" aria-label="Папки и чаты"><i class="glyph" style="--glyph:url(../../assets/Icons/folder.svg);width:18px;height:18px" aria-hidden="true"></i></button>
+<button class="icon-button hov" aria-label="Мои агенты"><i class="glyph" style="--glyph:url(../../assets/Icons/circle-user.svg);width:18px;height:18px" aria-hidden="true"></i></button>
+<button class="icon-button" aria-label="Библиотека"><i class="glyph" style="--glyph:url(../../assets/Icons/book.svg);width:18px;height:18px" aria-hidden="true"></i></button>
+<button class="icon-button foc" aria-label="Источники"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:18px;height:18px" aria-hidden="true"></i></button>
 </div>
 </body>
 </html>
