@@ -10,7 +10,7 @@ button{font:inherit;cursor:pointer}
 .c::before{content:'['}
 .c::after{content:']'}
 .cards{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4);margin-top:var(--space-4)}
-.card{width:480px;max-width:100%;padding:var(--space-3);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-pop)}
+.card{box-sizing:border-box;width:max-content;max-width:100%;padding:var(--space-3)}
 .top{display:flex;align-items:flex-start;gap:var(--space-2)}
 .top .c{margin:0;flex:0 0 auto}
 .nm{display:flex;align-items:flex-start;gap:var(--space-2);min-width:0;max-width:100%;padding:0;border:0;background:transparent;color:var(--ink);font-size:14px;line-height:1.4;font-weight:500;text-align:left}
@@ -32,7 +32,7 @@ button{font:inherit;cursor:pointer}
 
 <div class="cards">
 
-<div class="card">
+<div class="pop card">
 <div class="top">
 <span class="c">1</span>
 <button class="nm" type="button"><span class="t">Что такое RAG — сохранённая страница</span><span class="logo ours" aria-hidden="true"><i class="glyph mark" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px" aria-hidden="true"></i><i class="glyph go" style="--glyph:url(../../assets/Icons/arrow-up-right.svg);width:16px;height:16px" aria-hidden="true"></i></span></button>
@@ -40,7 +40,7 @@ button{font:inherit;cursor:pointer}
 <p class="q">RAG <mark>заметно снижает</mark> долю выдуманных фактов по сравнению с ответами без поиска.</p>
 </div>
 
-<div class="card">
+<div class="pop card">
 <div class="top">
 <span class="c">4</span>
 <button class="nm out" type="button"><span class="t">Lewis et al. Retrieval-Augmented Generation</span><span class="logo ext" aria-hidden="true"><i class="glyph mark" style="--glyph:url(../../assets/Icons/globe.svg);width:16px;height:16px" aria-hidden="true"></i><i class="glyph go" style="--glyph:url(../../assets/Icons/arrow-up-right.svg);width:16px;height:16px" aria-hidden="true"></i></span></button>
