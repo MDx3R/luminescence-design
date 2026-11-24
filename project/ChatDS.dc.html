@@ -17,20 +17,31 @@ button{font-family:inherit}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #5B5BD6;outline-offset:2px}
 @media (max-width: 900px){.lum-side{display:none !important}}
 .tip{position:relative}
-.tip:hover::after,.tip:focus-visible::after{content:attr(data-tip);position:absolute;z-index:60;white-space:nowrap;padding:4px 8px;border-radius:6px;background:#1F1E1D;color:#FAF9F5;font:500 12px/1.35 Inter,system-ui,sans-serif;pointer-events:none}
+.tip:hover::after,.tip:focus-visible::after{content:attr(data-tip);position:absolute;z-index:60;white-space:nowrap;padding:4px 8px;border-radius:6px;background:#43413E;color:#FAF9F5;font:500 12px/1.35 Inter,system-ui,sans-serif;pointer-events:none}
 .tip-r:hover::after,.tip-r:focus-visible::after{left:calc(100% + 8px);top:50%;transform:translateY(-50%)}
 .tip-b:hover::after,.tip-b:focus-visible::after{top:calc(100% + 6px);left:50%;transform:translateX(-50%)}
 .tip-bl:hover::after,.tip-bl:focus-visible::after{top:calc(100% + 6px);right:0}
 .tip-t:hover::after,.tip-t:focus-visible::after{bottom:calc(100% + 6px);left:50%;transform:translateX(-50%)}
 .ib{width:30px;height:30px;border-radius:6px;border:0;background:transparent;color:#66645E;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
-.ib:hover{background:#EFEDE6;color:#1F1E1D}
-.ib-on,.ib-on:hover{background:#E8E6DC;color:#1F1E1D}
+.ib:hover{background:#EFEDE6;color:#43413E}
+.ib-on,.ib-on:hover{background:#E8E6DC;color:#43413E}
 .row:hover{background:#EFEDE6}.irow:hover>.row:not([aria-current="true"]),.irow:focus-within>.row:not([aria-current="true"]){background:#EFEDE6!important}.irow:has(.more-on)>.row,.irow:has(.is-open)>.row{background:#E8E6DC!important}
-.cite{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin:0 2px;border-radius:4px;border:0;background:#E8F0FE;color:#1D4ED8;font:500 10.5px/1 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;vertical-align:1px;cursor:pointer}
+.cite{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:20px;height:20px;padding:0 6px;margin:0 2px;border-radius:6px;border:0;background:#E8F0FE;color:#1D4ED8;font:500 10.5px/1 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;vertical-align:1px;cursor:pointer}
+.cite::before{content:'['}.cite::after{content:']'}
 .cite:hover{background:#D6E4FD}
+.cite-h{position:relative;display:inline-flex;vertical-align:1px}
+.cite-h>.cite{margin:0 2px}
+.cite-pop{display:none;position:absolute;z-index:70;left:0;bottom:calc(100% + 6px);width:max-content;max-width:480px;box-sizing:border-box;padding:12px;border:1px solid #E3E1D8;border-radius:12px;background:#FFFFFF;box-shadow:0 8px 24px rgba(31,30,29,0.12);text-align:left;white-space:normal}
+.cite-h:hover>.cite-pop,.cite-h:focus-within>.cite-pop{display:flex;flex-direction:column;gap:8px}
+.cite-top{display:flex;align-items:flex-start;gap:8px}
+.cite-nm{display:inline-flex;align-items:flex-start;gap:8px;min-width:0;margin:0;padding:0;border:0;background:transparent;color:#43413E;font:500 14px/1.4 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.cite-nm:hover{color:#1D4ED8}
+.cite-logo{flex:0 0 20px;width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center}
+.cite-q{margin:0;font:400 14px/1.5 Inter,system-ui,sans-serif;color:#43413E}
+.cite-q mark{background:#FDF0C4;color:inherit}
 .spin{animation:lumspin .9s linear infinite}
 @keyframes lumspin{to{transform:rotate(360deg)}}
-.caret{display:inline-block;width:7px;height:14px;margin-left:2px;vertical-align:-2px;background:#1F1E1D;animation:lumblink 1s steps(2) infinite}
+.caret{display:inline-block;width:7px;height:14px;margin-left:2px;vertical-align:-2px;background:#43413E;animation:lumblink 1s steps(2) infinite}
 @keyframes lumblink{50%{opacity:0}}
 .pulse{animation:lumpulse 1.4s ease-in-out infinite}
 @keyframes lumpulse{50%{opacity:.35}}
@@ -40,63 +51,66 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 *::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}
 *::-webkit-scrollbar-thumb{background:#D6D3C9;border-radius:4px}
 .fu{position:relative;isolation:isolate;display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;min-height:36px;padding:4px 10px 4px 24px;border:0;border-radius:6px;background:transparent;text-align:left;font-size:16px;line-height:1.5;color:#66645E;cursor:pointer}
-.fu::before{content:"";position:absolute;left:18px;right:0;top:0;bottom:0;border-radius:6px;z-index:-1}.fu:hover{color:#1F1E1D}.fu:hover::before{background:#EFEDE6}
+.fu::before{content:"";position:absolute;left:18px;right:0;top:0;bottom:0;border-radius:6px;z-index:-1}.fu:hover{color:#43413E}.fu:hover::before{background:#EFEDE6}
 .fu .fu-e{position:absolute;left:8px;top:0;height:50%;width:10px;box-sizing:border-box;border-left:1px solid #DAD8CE;border-bottom:1px solid #DAD8CE;border-bottom-left-radius:8px}
 .fu .fu-c{position:absolute;left:8px;top:50%;bottom:0;width:1px;background:#DAD8CE}
 .fu .fu-go{margin-left:auto;display:inline-flex;color:#5B5BD6;opacity:0;transform:translateX(-4px);transition:opacity .12s,transform .12s}
 .fu:hover .fu-go{opacity:1;transform:none}
-.rz{width:100%;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:#1F1E1D;cursor:pointer;font-size:16px;text-align:left}
+.rz{width:100%;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:#43413E;cursor:pointer;font-size:16px;text-align:left}
 .rz:hover{background:#FAF9F5}
-.st{width:100%;display:flex;align-items:flex-start;gap:12px;padding:6px 8px;margin-left:0;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;color:#1F1E1D}
+.st{width:100%;display:flex;align-items:flex-start;gap:12px;padding:6px 8px;margin-left:0;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;color:#43413E}
 .st:hover{background:#F4F3EE}
-.src{flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;gap:6px;height:28px;box-sizing:border-box;padding:0 10px 0 5px;border-radius:999px;background:#FFFFFF;font-size:12px;color:#1F1E1D;border:1px solid #E8E6DC}
+.src{flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;gap:6px;height:28px;box-sizing:border-box;padding:0 10px 0 5px;border-radius:999px;background:#FFFFFF;font-size:12px;color:#43413E;border:1px solid #E8E6DC}
 .src:hover{background:#F4F3EE}
-.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px;border-radius:999px;border:0;background:transparent;color:#1F1E1D;cursor:pointer;font-size:14px;line-height:1.4}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px;border-radius:999px;border:0;background:transparent;color:#43413E;cursor:pointer;font-size:14px;line-height:1.4}
 .chip:hover{background:#EFEDE6}
 .chip-on,.chip-on:hover{background:#E8E6DC}
 .num{font-variant-numeric:tabular-nums}
 .tabs{display:flex;gap:16px;padding:0 16px;border-bottom:1px solid #E8E6DC}
 .tab{position:relative;height:36px;padding:0;border:0;background:transparent;font-size:14px;line-height:1.4;color:#75726B;cursor:pointer}
-.tab:hover{color:#1F1E1D}
-.tab-on{color:#1F1E1D;font-weight:500}
+.tab:hover{color:#43413E}
+.tab-on{color:#43413E;font-weight:500}
 .tab-on::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:#5B5BD6}
 .fld{display:flex;flex-direction:column;gap:6px}
 .lbl{font-size:12px;line-height:1.35;color:#66645E}
-.inp{height:32px;box-sizing:border-box;padding:0 10px;border-radius:8px;border:1px solid #DAD8CE;background:#FFFFFF;color:#1F1E1D;font:inherit;font-size:16px;min-width:0}
+.inp{height:32px;box-sizing:border-box;padding:0 10px;border-radius:8px;border:1px solid #DAD8CE;background:#FFFFFF;color:#43413E;font:inherit;font-size:16px;min-width:0}
 .inp:focus{outline:2px solid #5B5BD6;outline-offset:-1px;border-color:transparent}
 .seg{display:flex;gap:2px;padding:2px;border-radius:8px;background:#F0EEE7}
 .seg button{flex:1 1 0;height:26px;border:0;border-radius:6px;background:transparent;color:#66645E;font-size:12px;cursor:pointer}
-.seg button:hover{color:#1F1E1D}
-.seg .seg-on{background:#FFFFFF;color:#1F1E1D;font-weight:500;box-shadow:0 1px 2px rgba(31,30,29,0.10)}
-.mrow{width:100%;display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;color:#1F1E1D;font-size:14px;line-height:1.4}
+.seg button:hover{color:#43413E}
+.seg .seg-on{background:#FFFFFF;color:#43413E;font-weight:500;box-shadow:0 1px 2px rgba(31,30,29,0.10)}
+.mrow{width:100%;display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;color:#43413E;font-size:14px;line-height:1.4}
 .mrow:hover{background:#F4F3EE}
 .mrow-on,.mrow-on:hover{background:#F0EEE7}
 .acard{display:flex;flex-direction:column;gap:12px;padding:12px;border:1px solid #E8E6DC;border-radius:12px;background:#FFFFFF;transition:background .12s,border-color .12s}
 .tip-br:hover::after,.tip-br:focus-visible::after{top:calc(100% + 6px);left:0}
 .pick{position:absolute;z-index:40;display:flex;flex-direction:column;border-radius:12px;border:1px solid #E3E1D8;background:#FFFFFF;box-shadow:0 8px 24px rgba(31,30,29,0.12);overflow:hidden}
-.pick-head{display:flex;align-items:center;gap:4px;height:40px;flex:0 0 40px;padding:0 8px 0 4px;border-bottom:1px solid #F0EEE7;font-size:14px;line-height:1.4;font-weight:500;color:#1F1E1D}
-.pick-foot{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border:0;border-radius:6px;background:transparent;color:#1F1E1D;cursor:pointer;text-align:left;font-size:14px;line-height:1.4}
+.pick-head{display:flex;align-items:center;gap:4px;height:40px;flex:0 0 40px;padding:0 8px 0 4px;border-bottom:1px solid #F0EEE7;font-size:14px;line-height:1.4;font-weight:500;color:#43413E}
+.pick-foot{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border:0;border-radius:6px;background:transparent;color:#43413E;cursor:pointer;text-align:left;font-size:14px;line-height:1.4}
 .pick-foot:hover{background:#F4F3EE}
-.mname{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;max-width:100%;height:28px;margin-left:-6px;padding:0 6px;border:0;border-radius:8px;background:transparent;color:#1F1E1D;font:inherit;font-size:14px;line-height:1.4;font-weight:500;cursor:pointer}
+.mname{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;max-width:100%;height:28px;margin-left:-6px;padding:0 6px;border:0;border-radius:8px;background:transparent;color:#43413E;font:inherit;font-size:14px;line-height:1.4;font-weight:500;cursor:pointer}
 .mname:hover{background:#F0EEE7}
 .cb{position:relative;width:16px;height:16px;flex:0 0 16px;border-radius:5px;border:1.5px solid #C9C6BB;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
 .cb-on{background:#5B5BD6;border-color:#5B5BD6}
 .cb-imp{background:#EEEEFB;border-color:#B9B9EE}
 .acard-on{background:#F7F7FE;border-color:#DCDCF7}
-.combo{display:flex;align-items:center;gap:10px;height:44px;box-sizing:border-box;padding:0 10px;border:1px solid #DAD8CE;border-radius:10px;background:#FFFFFF;cursor:pointer;color:#1F1E1D}
+.combo{display:flex;align-items:center;gap:10px;height:44px;box-sizing:border-box;padding:0 10px;border:1px solid #DAD8CE;border-radius:10px;background:#FFFFFF;cursor:pointer;color:#43413E}
 .combo:hover{background:#FAF9F5}
 .ptile{width:24px;height:24px;flex:0 0 24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
 .fchip{flex:0 0 auto;height:24px;padding:0 9px;border:0;border-radius:999px;background:#F0EEE7;color:#66645E;font-size:12px;cursor:pointer}
-.fchip:hover{background:#E8E6DC;color:#1F1E1D}
-.fchip-on,.fchip-on:hover{background:#1F1E1D;color:#FAF9F5}
+.fchip:hover{background:#E8E6DC;color:#43413E}
+.fchip-on,.fchip-on:hover{background:#43413E;color:#FAF9F5}
 .trow{display:flex;align-items:center;gap:10px;padding:8px 2px}
 .sw{position:relative;width:30px;height:18px;flex:0 0 30px;border-radius:999px;border:0;padding:0;cursor:pointer;background:#DAD8CE;transition:background .12s}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(31,30,29,0.2);transition:transform .12s}
 .sw-on{background:#5B5BD6}
 .sw-on::after{transform:translateX(12px)}
+.sw.sw-model{width:36px;height:20px;flex:0 0 36px}
+.sw.sw-model::after{width:16px;height:16px}
+.sw.sw-model.sw-on::after{transform:translateX(16px)}
 .sw:disabled{cursor:default;opacity:.55}
 .disc{display:flex;align-items:center;gap:6px;height:28px;margin-left:-6px;padding:0 6px;border:0;border-radius:6px;background:transparent;color:#66645E;font-size:14px;line-height:1.4;cursor:pointer}
-.disc:hover{background:#F4F3EE;color:#1F1E1D}
+.disc:hover{background:#F4F3EE;color:#43413E}
 .att{position:relative;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 8px;border:1px solid #E8E6DC;border-radius:10px;background:#FFFFFF}
 .att .att-act{display:inline-flex;gap:2px;opacity:0;transition:opacity .12s}
 .att:hover .att-act,.att:focus-within .att-act{opacity:1}
@@ -106,16 +120,16 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;border:0;background:#EFEDE6;color:#66645E;font:500 12px/1.35 Inter,system-ui,sans-serif;white-space:nowrap}
 .cmp-ta::placeholder{color:#A8A59B;opacity:1}</style>
 </helmet>
-<div style="position: relative; font-family: Inter, system-ui, sans-serif; color: #1F1E1D; background: #FAF9F5; font-size: 16px; line-height: 1.5; display: flex; width: 1688px; height: 900px; overflow: hidden">
+<div style="position: relative; font-family: Inter, system-ui, sans-serif; color: #43413E; background: #FAF9F5; font-size: 16px; line-height: 1.5; display: flex; width: 1440px; height: 900px; overflow: hidden">
 <!-- ТУЛБАР -->
 <nav aria-label="Основные разделы" style="flex: 0 0 48px; height: 900px; box-sizing: border-box; padding: 10px 0; background: #F4F3EE; border-right: 1px solid #E8E6DC; display: flex; flex-direction: column; align-items: center; gap: 4px">
 <button class="ib tip tip-r" data-tip="Главная" aria-label="Главная" aria-pressed="false" style="width: 34px; height: 34px; margin-bottom: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #5B5BD6; box-shadow: 0 0 10px rgba(91,91,214,0.55)"></span></button>
-<button class="ib tip tip-r ib-on" data-tip="Папки и чаты" aria-label="Папки и чаты" aria-pressed="true" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></button>
-<button class="ib tip tip-r" data-tip="Мои агенты" aria-label="Мои агенты" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg></button>
-<button class="ib tip tip-r" data-tip="Библиотека агентов" aria-label="Библиотека агентов" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="2"></rect><path d="M17 14v6M14 17h6"></path></svg></button>
-<button class="ib tip tip-r" data-tip="Источники" aria-label="Источники" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"></path><path d="M12 6.5v14"></path></svg></button>
+<button class="ib tip tip-r ib-on" data-tip="Папки и чаты" aria-label="Папки и чаты" aria-pressed="true" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></button>
+<button class="ib tip tip-r" data-tip="Мои агенты" aria-label="Мои агенты" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></button>
+<button class="ib tip tip-r" data-tip="Библиотека агентов" aria-label="Библиотека агентов" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></button>
+<button class="ib tip tip-r" data-tip="Источники" aria-label="Источники" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></button>
 <div style="flex: 1 1 0"></div>
-<button class="ib tip tip-r" data-tip="Настройки" aria-label="Настройки" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button>
+<button class="ib tip tip-r" data-tip="Настройки" aria-label="Настройки" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button>
 <button class="ib tip tip-r" data-tip="Аккаунт" aria-label="Аккаунт" style="width: 34px; height: 34px"><span style="width: 24px; height: 24px; border-radius: 50%; background: #E8E6DC; color: #66645E; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">Д</span></button>
 </nav>
 
@@ -128,7 +142,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 <!-- Шапка чата: название и кнопка настроек -->
 <div style="display: flex; align-items: center; gap: 4px; height: 48px; padding: 0 8px; flex: 0 0 auto; border-bottom: 1px solid #EFEDE6; background: #FAF9F5">
 <button class="ib tip tip-br" data-tip="Показать панель · Ctrl + \" aria-label="Показать панель" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M9 4v16"></path></svg></button>
-<span style="min-width: 0; margin-left: 4px; display: inline-flex; align-items: center; font-size: 16px; line-height: 1.4; white-space: nowrap; overflow: hidden"><span style="color: #75726B">Без папки</span><span style="margin: 0 7px; color: #A8A59B" aria-hidden="true">/</span><span aria-hidden="true" style="display: inline-flex; flex: 0 0 auto; margin-right: 7px; color: #66645E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></span><span style="font-weight: 500; overflow: hidden; text-overflow: ellipsis">Как оформить список литературы</span></span>
+<span style="min-width: 0; margin-left: 4px; display: inline-flex; align-items: center; font-size: 16px; line-height: 1.4; white-space: nowrap; overflow: hidden"><span style="color: #75726B">Без папки</span><span style="margin: 0 8px; color: #A8A59B" aria-hidden="true">/</span><span aria-hidden="true" style="display: inline-flex; flex: 0 0 auto; margin-right: 8px; color: #66645E"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></span><span style="font-weight: 500; overflow: hidden; text-overflow: ellipsis">Как оформить список литературы</span></span>
 <div style="flex: 1 1 0"></div>
 <button onClick="{{toggleSettings}}" aria-pressed="{{settingsOpen}}" class="ib tip tip-bl {{settingsCls}}" data-tip="{{settingsTip}}" aria-label="{{settingsTip}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M15 4v16"></path></svg></button>
 </div>
@@ -143,26 +157,26 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 
 <sc-if value="{{m.isUser}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; justify-content: flex-end">
-<div style="max-width: 80%; padding: 10px 14px; border-radius: 14px; background: #F0EEE7; font-size: 16px; line-height: 1.5">{{m.text}}</div>
+<div style="max-width: 80%; padding: 12px 16px; border-radius: 14px; background: #F0EEE7; font-size: 16px; line-height: 1.5">{{m.text}}</div>
 </div>
 </sc-if>
 
 <sc-if value="{{m.isBot}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 16px">
 
 <!-- Подпись ответа: плитка агента, модель тихим текстом -->
 <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.4; color: #75726B">
-<span aria-hidden="true" style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: #EFEDE6; color: #1F1E1D; font-size: 10.5px; font-weight: 600">У</span>
-<span style="font-weight: 600; color: #1F1E1D">Универсальный</span>
+<span aria-hidden="true" style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: #EFEDE6; color: #43413E; font-size: 10.5px; font-weight: 600">У</span>
+<span style="font-weight: 600; color: #43413E">Универсальный</span>
 <span class="tip tip-b" data-tip="{{m.modelTip}}">{{m.model}}</span>
 <sc-if value="{{m.done}}" hint-placeholder-val="{{ true }}"><span style="color: #A8A59B">· {{m.when}}</span></sc-if>
 </div>
 
 <!-- Рассуждения и действия: одна тихая строка; раскрытие — спокойная лента шагов -->
-<div style="display: flex; flex-direction: column; border: 1px solid #E8E6DC; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(31,30,29,0.04)">
+<div style="display: flex; flex-direction: column; border: 1px solid #E8E6DC; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(31,30,29,0.12)">
 <button onClick="{{m.toggleBlock}}" aria-expanded="{{m.blockOpen}}" class="rz">
 <span style="display: inline-flex; color: #75726B; transform: rotate({{m.blockRot}}deg)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></span>
-<sc-if value="{{m.live}}" hint-placeholder-val="{{ false }}"><svg class="spin" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5B5BD6" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"></path></svg><span style="color: #1F1E1D">{{m.nowLabel}}</span></sc-if>
+<sc-if value="{{m.live}}" hint-placeholder-val="{{ false }}"><svg class="spin" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5B5BD6" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"></path></svg><span style="color: #43413E">{{m.nowLabel}}</span></sc-if>
 <sc-if value="{{m.done}}" hint-placeholder-val="{{ true }}"><span style="font-weight: 500">Рассуждения и действия</span></sc-if>
 <span style="color: #A8A59B">{{m.rzMeta}}</span>
 <span style="flex: 1 1 0"></span>
@@ -194,8 +208,9 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 <!-- Ответ -->
 <div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5">
 <sc-for list="{{m.blocks}}" as="b" hint-placeholder-count="2">
-<sc-if value="{{b.isP}}" hint-placeholder-val="{{ true }}"><p style="margin: 0"><sc-for list="{{b.parts}}" as="pt" hint-placeholder-count="3"><sc-if value="{{pt.isText}}" hint-placeholder-val="{{ true }}"><span>{{pt.t}}</span></sc-if><sc-if value="{{pt.isCite}}" hint-placeholder-val="{{ false }}"><button onClick="{{pt.open}}" class="cite tip tip-t" data-tip="{{pt.tip}}" aria-label="{{pt.tip}}">{{pt.n}}</button></sc-if></sc-for><sc-if value="{{b.caret}}" hint-placeholder-val="{{ false }}"><span class="caret" aria-hidden="true"></span></sc-if></p></sc-if>
-<sc-if value="{{b.isCode}}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 14px; border-radius: 10px; border: 1px solid #E8E6DC; background: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.6; color: #1F1E1D">{{b.text}}</div></sc-if>
+<sc-if value="{{b.isQuote}}" hint-placeholder-val="{{ false }}"><blockquote style="margin: 0; padding: 4px 0 4px 16px; border-left: 2px solid #E3E1D8; color: #43413E">{{b.text}}</blockquote></sc-if>
+<sc-if value="{{b.isP}}" hint-placeholder-val="{{ true }}"><p style="margin: 0"><sc-for list="{{b.parts}}" as="pt" hint-placeholder-count="3"><sc-if value="{{pt.isText}}" hint-placeholder-val="{{ true }}"><span>{{pt.t}}</span></sc-if><sc-if value="{{pt.isCite}}" hint-placeholder-val="{{ false }}"><span class="cite-h"><button onClick="{{pt.open}}" class="cite" aria-label="{{pt.name}}">{{pt.n}}</button><span class="cite-pop"><span class="cite-top"><span class="cite" style="cursor: default; margin: 0">{{pt.n}}</span><button onClick="{{pt.open}}" class="cite-nm">{{pt.name}}<span class="cite-logo" style="background: {{pt.logoBg}}; color: {{pt.logoFg}}"><sc-if value="{{pt.web}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17"></path><path d="M12 3.5c2.3 2.3 3.4 5.2 3.4 8.5s-1.1 6.2-3.4 8.5c-2.3-2.3-3.4-5.2-3.4-8.5s1.1-6.2 3.4-8.5z"></path></svg></sc-if><sc-if value="{{pt.doc}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></sc-if></span></button></span><span class="cite-q">{{pt.qPre}}<mark>{{pt.qHit}}</mark>{{pt.qPost}}</span></span></span></sc-if></sc-for><sc-if value="{{b.caret}}" hint-placeholder-val="{{ false }}"><span class="caret" aria-hidden="true"></span></sc-if></p></sc-if>
+<sc-if value="{{b.isCode}}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 16px; border-radius: 10px; border: 1px solid #E8E6DC; background: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.6; color: #43413E">{{b.text}}</div></sc-if>
 </sc-for>
 </div>
 
@@ -224,7 +239,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 
 <!-- Сведения о генерации: то же наполнение, спокойнее подача -->
 <sc-if value="{{m.infoOpen}}" hint-placeholder-val="{{ false }}">
-<div role="region" aria-label="Сведения о генерации" style="border: 1px solid #E8E6DC; border-radius: 12px; background: #FFFFFF; font-size: 14px; line-height: 1.4; color: #1F1E1D">
+<div role="region" aria-label="Сведения о генерации" style="border: 1px solid #E8E6DC; border-radius: 12px; background: #FFFFFF; font-size: 14px; line-height: 1.4; color: #43413E">
 <div style="display: flex; align-items: center; gap: 8px; padding: 12px 10px 0 16px">
 <span style="font-size: 16px; font-weight: 600; line-height: 1.4">Сведения о генерации</span>
 <span style="flex: 1 1 0; min-width: 0; color: #75726B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.info.headline}}</span>
@@ -241,28 +256,28 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding: 16px; border-top: 1px solid #F0EEE7">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: baseline; gap: 6px"><span style="font-weight: 600; color: #1F1E1D">Вход</span><span class="num" style="color: #75726B">{{m.info.inTotal}}</span></div>
+<div style="display: flex; align-items: baseline; gap: 6px"><span style="font-weight: 600; color: #43413E">Вход</span><span class="num" style="color: #75726B">{{m.info.inTotal}}</span></div>
 <div style="display: flex; gap: 2px; height: 6px" role="img" aria-label="{{m.info.input.aria}}"><sc-for list="{{m.info.input.parts}}" as="bp" hint-placeholder-count="4"><span style="width: {{bp.pct}}%; min-width: 3px; border-radius: 3px; background: {{bp.color}}"></span></sc-for></div>
 <div style="display: flex; flex-direction: column; gap: 5px">
 <sc-for list="{{m.info.input.parts}}" as="bp" hint-placeholder-count="4">
 <div style="display: flex; align-items: baseline; gap: 8px">
 <span style="width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: {{bp.color}}; transform: translateY(-1px)" aria-hidden="true"></span>
 <span style="flex: 1 1 0; min-width: 0">{{bp.label}}<sc-if value="{{bp.hasNote}}" hint-placeholder-val="{{ false }}"><span style="color: #75726B"> · {{bp.note}}</span></sc-if></span>
-<span class="num" style="color: #1F1E1D">{{bp.v}}</span>
+<span class="num" style="color: #43413E">{{bp.v}}</span>
 <span class="num" style="width: 34px; text-align: right; color: #A8A59B">{{bp.pctLabel}}</span>
 </div>
 </sc-for>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: baseline; gap: 6px"><span style="font-weight: 600; color: #1F1E1D">Выход</span><span class="num" style="color: #75726B">{{m.info.outTotal}}</span></div>
+<div style="display: flex; align-items: baseline; gap: 6px"><span style="font-weight: 600; color: #43413E">Выход</span><span class="num" style="color: #75726B">{{m.info.outTotal}}</span></div>
 <div style="display: flex; gap: 2px; height: 6px" role="img" aria-label="{{m.info.output.aria}}"><sc-for list="{{m.info.output.parts}}" as="bp" hint-placeholder-count="4"><span style="width: {{bp.pct}}%; min-width: 3px; border-radius: 3px; background: {{bp.color}}"></span></sc-for></div>
 <div style="display: flex; flex-direction: column; gap: 5px">
 <sc-for list="{{m.info.output.parts}}" as="bp" hint-placeholder-count="4">
 <div style="display: flex; align-items: baseline; gap: 8px">
 <span style="width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: {{bp.color}}; transform: translateY(-1px)" aria-hidden="true"></span>
 <span style="flex: 1 1 0; min-width: 0">{{bp.label}}<sc-if value="{{bp.hasNote}}" hint-placeholder-val="{{ false }}"><span style="color: #75726B"> · {{bp.note}}</span></sc-if></span>
-<span class="num" style="color: #1F1E1D">{{bp.v}}</span>
+<span class="num" style="color: #43413E">{{bp.v}}</span>
 <span class="num" style="width: 34px; text-align: right; color: #A8A59B">{{bp.pctLabel}}</span>
 </div>
 </sc-for>
@@ -294,7 +309,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 <sc-if value="{{fu.isAsk}}" hint-placeholder-val="{{ true }}"><button class="fu"><span class="fu-e"></span><sc-if value="{{fu.notLast}}" hint-placeholder-val="{{ true }}"><span class="fu-c"></span></sc-if><span>{{fu.label}}</span><span class="fu-go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></button></sc-if>
 <sc-if value="{{fu.isSave}}" hint-placeholder-val="{{ false }}"><button onClick="{{fu.save}}" class="fu tip tip-b" data-tip="Агент соберёт ответ в Markdown и добавит его в источники"><span class="fu-e"></span><sc-if value="{{fu.notLast}}" hint-placeholder-val="{{ true }}"><span class="fu-c"></span></sc-if><span style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: #E8F0FE; color: #1D4ED8"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"></path><path d="M12 6.5v14"></path></svg></span><span style="color: #1D4ED8; font-weight: 500">Сохранить как источник</span></button></sc-if>
 <sc-if value="{{fu.isSaving}}" hint-placeholder-val="{{ false }}"><div class="fu" style="cursor: default"><span class="fu-e"></span><sc-if value="{{fu.notLast}}" hint-placeholder-val="{{ true }}"><span class="fu-c"></span></sc-if><svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B5BD6" stroke-width="1.95" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"></path></svg><span>Собираю Markdown…</span></div></sc-if>
-<sc-if value="{{fu.isSaved}}" hint-placeholder-val="{{ false }}"><div class="fu" style="cursor: default"><span class="fu-e"></span><sc-if value="{{fu.notLast}}" hint-placeholder-val="{{ true }}"><span class="fu-c"></span></sc-if><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#256D47" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg><span>Сохранено в источники · <span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #1F1E1D">{{fu.file}}</span></span></div></sc-if>
+<sc-if value="{{fu.isSaved}}" hint-placeholder-val="{{ false }}"><div class="fu" style="cursor: default"><span class="fu-e"></span><sc-if value="{{fu.notLast}}" hint-placeholder-val="{{ true }}"><span class="fu-c"></span></sc-if><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#256D47" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg><span>Сохранено в источники · <span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #43413E">{{fu.file}}</span></span></div></sc-if>
 </div>
 </sc-for>
 </div>
@@ -306,53 +321,66 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 </div>
 </div><div style="flex: 0 0 auto; padding: 0 32px 18px 24px">
 <div style="max-width: 720px; margin: 0 auto; position: relative">
-<!-- «#»: список источников по мере ввода; Enter вставляет, Esc закрывает --><sc-if value="{{hashOpen}}" hint-placeholder-val="{{ false }}"><div class="pick" role="listbox" aria-label="Источники" style="left: 0; bottom: calc(100% + 8px); width: 400px"><div style="display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border-bottom: 1px solid #F0EEE7; font-size: 12px; line-height: 1.35; color: #75726B"><span style="flex: 1 1 0">{{hashHead}}</span><span class="num">{{hashCount}}</span></div><div style="padding: 4px; max-height: 300px; overflow-y: auto"><sc-for list="{{hashRows}}" as="hr" hint-placeholder-count="5"><button onMouseDown="{{hr.pick}}" onMouseEnter="{{hr.hover}}" class="{{hr.cls}}" role="option" aria-selected="{{hr.on}}" style="align-items: center"><span style="width: 24px; height: 24px; flex: 0 0 24px; border-radius: 6px; background: #E8F0FE; color: #1D4ED8; display: inline-flex; align-items: center; justify-content: center"><sc-if value="{{hr.sheet}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="2"></rect><path d="M4.5 10h15M10 10v9.5"></path></svg></sc-if><sc-if value="{{hr.doc}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7.5A2 2 0 0 0 5.5 5.5v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"></path><path d="M14 3.5V8h4.5"></path></svg></sc-if></span><span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{hr.pre}}<b style="font-weight: 600">{{hr.hit}}</b>{{hr.post}}</span><span style="font-size: 12px; line-height: 1.35; color: #75726B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{hr.meta}}</span></span></button></sc-for><sc-if value="{{hashNone}}" hint-placeholder-val="{{ false }}"><div style="padding: 10px; font-size: 14px; color: #75726B">Ничего не нашлось</div></sc-if></div><div style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-top: 1px solid #F0EEE7; font-size: 12px; line-height: 1.35; color: #75726B"><span style="display: inline-flex; align-items: center; height: 18px; padding: 0 7px; border-radius: 999px; background: #EFEDE6; font-size: 12px; font-weight: 500; color: #66645E">Enter</span>вставить<span style="display: inline-flex; align-items: center; height: 18px; padding: 0 7px; border-radius: 999px; background: #EFEDE6; font-size: 12px; font-weight: 500; color: #66645E; margin-left: 8px">Esc</span>закрыть</div></div></sc-if>
+<!-- «#»: список источников по мере ввода; Enter вставляет, Esc закрывает --><sc-if value="{{hashOpen}}" hint-placeholder-val="{{ false }}"><div class="pick" role="listbox" aria-label="Источники" style="left: 0; bottom: calc(100% + 8px); width: 400px"><div style="display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border-bottom: 1px solid #F0EEE7; font-size: 12px; line-height: 1.35; color: #75726B"><span style="flex: 1 1 0">{{hashHead}}</span><span class="num">{{hashCount}}</span></div><div style="padding: 4px; max-height: 300px; overflow-y: auto"><sc-for list="{{hashRows}}" as="hr" hint-placeholder-count="5"><button onMouseDown="{{hr.pick}}" onMouseEnter="{{hr.hover}}" class="{{hr.cls}}" role="option" aria-selected="{{hr.on}}" style="align-items: center"><span style="width: 24px; height: 24px; flex: 0 0 24px; border-radius: 6px; background: #E8F0FE; color: #1D4ED8; display: inline-flex; align-items: center; justify-content: center"><sc-if value="{{hr.sheet}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="2"></rect><path d="M4.5 10h15M10 10v9.5"></path></svg></sc-if><sc-if value="{{hr.doc}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7.5A2 2 0 0 0 5.5 5.5v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"></path><path d="M14 3.5V8h4.5"></path></svg></sc-if></span><span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{hr.pre}}<b style="font-weight: 600">{{hr.hit}}</b>{{hr.post}}</span><span style="font-size: 12px; line-height: 1.35; color: #75726B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{hr.meta}}</span></span></button></sc-for><sc-if value="{{hashNone}}" hint-placeholder-val="{{ false }}"><div style="padding: 10px; font-size: 14px; color: #75726B">Ничего не нашлось</div></sc-if></div><div style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-top: 1px solid #F0EEE7; font-size: 12px; line-height: 1.35; color: #75726B"><span style="display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; background: #EFEDE6; font-size: 12px; font-weight: 500; color: #66645E">Enter</span>вставить<span style="display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; background: #EFEDE6; font-size: 12px; font-weight: 500; color: #66645E; margin-left: 8px">Esc</span>закрыть</div></div></sc-if>
 <div style="border: 1px solid #DAD8CE; border-radius: 14px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(31,30,29,0.12)">
-<label style="position: relative; display: block; padding: 10px 14px 4px"><!-- подсветка упомянутых источников прямо в тексте: зеркало под прозрачным текстом поля --><div aria-hidden="true" style="position: absolute; left: 14px; right: 14px; top: 10px; pointer-events: none; font-size: 16px; line-height: 1.5; color: #1F1E1D; white-space: pre-wrap; overflow-wrap: break-word"><sc-for list="{{draftSegs}}" as="ds" hint-placeholder-count="1"><span style="background: {{ds.bg}}; color: {{ds.fg}}; border-radius: 4px; box-shadow: {{ds.sh}}">{{ds.t}}</span></sc-for></div>
-<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Сообщение агенту</span>
-<textarea rows="2" value="{{draft}}" onChange="{{onDraft}}" onKeyDown="{{onDraftKey}}" placeholder="Спросите что-нибудь… # — документ или источник" class="cmp-ta" style="position: relative; color: transparent; caret-color: #1F1E1D; width: 100%; box-sizing: border-box; resize: none; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; line-height: 1.5"></textarea>
-</label>
-<!-- Голосовой ввод: распознанный текст попадает в поле, отправляет пользователь -->
 <sc-if value="{{voiceOn}}" hint-placeholder-val="{{ false }}">
-<div role="status" aria-live="polite" style="display: flex; align-items: center; gap: 10px; margin: 2px 10px 0; padding: 6px 6px 6px 10px; border-radius: 8px; background: #FDF1F0">
-<span class="pulse" style="width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #D93025" aria-hidden="true"></span>
-<span style="font-size: 12px; line-height: 1.35; color: #A61E1E; white-space: nowrap">Слушаю · 0:07</span>
-<span style="flex: 1 1 0; min-width: 0; height: 20px; display: flex; align-items: center; gap: 2px; overflow: hidden" aria-hidden="true">
-<sc-for list="{{wave}}" as="w" hint-placeholder-count="40"><span class="pulse" style="width: 2px; flex: 0 0 2px; border-radius: 1px; background: #E5A29C; height: {{w.h}}px; animation-delay: {{w.d}}s"></span></sc-for>
-</span>
-<button onClick="{{cancelVoice}}" class="row" style="height: 26px; padding: 0 8px; border-radius: 6px; border: 0; background: transparent; color: #66645E; cursor: pointer; font-size: 12px; line-height: 1.35">Отмена</button>
-<button onClick="{{toggleVoice}}" style="height: 26px; padding: 0 10px; border-radius: 6px; border: 0; background: #1F1E1D; color: #FAF9F5; cursor: pointer; font-size: 12px; font-weight: 500">Готово</button>
+<div role="status" aria-label="Запись, 0:07" style="display: flex; align-items: center; gap: 8px; padding: 12px 8px">
+<button onClick="{{cancelVoice}}" class="ib" aria-label="Отмена" style="color: #66645E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<span aria-hidden="true" style="flex: 1 1 auto; min-width: 0; height: 20px; color: #43413E"><svg viewBox="0 0 240 20" preserveAspectRatio="none" width="100%" height="20"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M2 8V12 M10 4V16 M18 2V18 M26 7V13 M34 3V17 M42 8V12 M50 5V15 M58 2V18 M66 6V14 M74 3V17 M82 8V12 M90 4V16 M98 2V18 M106 7V13 M114 5V15 M122 8V12 M130 3V17 M138 6V14 M146 2V18 M154 7V13 M162 4V16 M170 8V12 M178 3V17 M186 6V14 M194 2V18 M202 7V13 M210 5V15 M218 8V12 M226 3V17 M234 6V14"></path></svg></span>
+<span class="num" style="font-size: 12px; line-height: 1.35; color: #75726B">0:07</span>
+<button onClick="{{toggleVoice}}" class="ib" aria-label="Готово" style="color: #43413E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+<button class="tip tip-t" data-tip="Отправить · Enter" aria-label="Отправить" style="width: 30px; height: 30px; border-radius: 999px; border: 0; background: #43413E; color: #FAF9F5; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
 </div>
 </sc-if>
+<sc-if value="{{voiceOff}}" hint-placeholder-val="{{ true }}">
+<div role="status" aria-label="Сейчас работают" style="border-bottom: 1px solid #E8E6DC; padding-bottom: 12px">
+<div style="display: flex; align-items: center; gap: 8px; min-width: 0; padding: 12px 16px 0">
+<span aria-hidden="true" style="width: 18px; height: 18px; flex: 0 0 18px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 600; background: #FDF0E1; color: #B45309">Н</span>
+<span style="flex: 1 1 0; min-width: 0; display: flex; align-items: baseline; gap: 8px"><span style="font-size: 14px; line-height: 1.4; font-weight: 500; white-space: nowrap">Нормоконтролёр</span><span style="min-width: 0; font-size: 12px; line-height: 1.35; color: #75726B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">проверяет список литературы</span></span>
+<span role="img" aria-label="Работает" style="width: 20px; height: 20px; flex: 0 0 20px; display: inline-flex; align-items: center; justify-content: center"><span class="spin" style="width: 14px; height: 14px; box-sizing: border-box; border-radius: 999px; border: 1.6px solid #DAD8CE; border-top-color: #5B5BD6"></span></span>
+</div>
+</div>
+<div style="border-bottom: 1px solid #E8E6DC; padding-bottom: 12px">
+<div style="display: flex; align-items: flex-start; gap: 8px; min-width: 0; padding: 12px 16px 0">
+<button type="button" aria-expanded="false" aria-label="Правки, 2 файла" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #43413E; font-size: 14px; line-height: 1.4; text-align: left; cursor: pointer"><span style="width: 16px; height: 16px; flex: 0 0 16px; display: inline-flex; align-items: center; justify-content: center; color: #75726B"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></span><span style="width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: #D97706" aria-hidden="true"></span><span>2 файла</span></button>
+<button type="button" style="height: 26px; padding: 0 8px; border: 0; border-radius: 999px; background: transparent; color: #66645E; font-size: 12px; line-height: 1.35; cursor: pointer">Отклонить все</button>
+<button type="button" style="height: 26px; padding: 0 10px; border: 0; border-radius: 999px; background: #43413E; color: #FAF9F5; font-size: 12px; line-height: 1.35; font-weight: 500; cursor: pointer">Принять все</button>
+</div>
+</div>
+<label style="position: relative; display: block; padding: 12px 16px 4px"><!-- подсветка упомянутых источников прямо в тексте: зеркало под прозрачным текстом поля --><div aria-hidden="true" style="position: absolute; left: 16px; right: 16px; top: 12px; pointer-events: none; font-size: 16px; line-height: 1.5; color: #43413E; white-space: pre-wrap; overflow-wrap: break-word"><sc-for list="{{draftSegs}}" as="ds" hint-placeholder-count="1"><span style="display: {{ds.disp}}; align-items: center; height: {{ds.h}}; margin: {{ds.mg}}; padding: {{ds.pad}}; background: {{ds.bg}}; color: {{ds.fg}}; border-radius: {{ds.rad}}; font-size: 16px; font-weight: 400; line-height: 1; vertical-align: {{ds.va}}">{{ds.t}}</span></sc-for></div>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Сообщение агенту</span>
+<textarea rows="2" value="{{draft}}" onChange="{{onDraft}}" onKeyDown="{{onDraftKey}}" placeholder="Спросите что-нибудь… # — документ или источник" class="cmp-ta" style="position: relative; color: transparent; caret-color: #43413E; width: 100%; box-sizing: border-box; resize: none; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; line-height: 1.5"></textarea>
+</label>
 <div style="display: flex; align-items: center; gap: 4px; padding: 4px 8px 8px">
 <button class="ib tip tip-t" data-tip="Прикрепить документ или файл" aria-label="Прикрепить документ или файл"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 11.5-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"></path></svg></button>
-<button onClick="{{togglePick}}" aria-haspopup="dialog" aria-expanded="{{pickOpen}}" class="row tip tip-t {{pickCls}}" data-tip="{{pickTip}}" aria-label="{{pickTip}}" style="display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 8px; border-radius: 999px; border: 0; background: transparent; color: {{pickFg}}; cursor: pointer; font-size: 12px">
+<button onClick="{{togglePick}}" aria-haspopup="dialog" aria-expanded="{{pickOpen}}" class="row tip tip-t {{pickCls}}" data-tip="{{pickTip}}" aria-label="{{pickTip}}" style="display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 8px; border-radius: 999px; border: 0; background: transparent; color: {{pickFg}}; cursor: pointer; font-size: 12px">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"></path><path d="M12 6.5v14"></path></svg><span style="max-width: 150px; overflow: hidden; text-overflow: ellipsis"><sc-if value="{{pickPlainOn}}" hint-placeholder-val="{{ true }}">{{pickLabel}}</sc-if><sc-if value="{{pickHasAreas}}" hint-placeholder-val="{{ false }}"><span style="color: #1D4ED8">{{pickAreas}}</span></sc-if><sc-if value="{{pickHasTags}}" hint-placeholder-val="{{ false }}"><span style="color: #6D28D9">{{pickTags}}</span></sc-if><sc-if value="{{pickHasDocs}}" hint-placeholder-val="{{ false }}"><span>{{pickDocs}}</span></sc-if></span>
 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
 </button>
 <div style="flex: 1 1 0"></div>
-<button onClick="{{togglePresetMenu}}" aria-haspopup="menu" aria-expanded="{{presetMenuC}}" class="row tip tip-t {{presetCls}}" data-tip="Оркестратор" aria-label="Оркестратор: {{cp.name}}" style="display: inline-flex; align-items: center; gap: 6px; max-width: 220px; height: 28px; padding: 0 8px 0 5px; border-radius: 999px; border: 0; background: transparent; color: #1F1E1D; cursor: pointer; font-size: 12px">
+<button onClick="{{togglePresetMenu}}" aria-haspopup="menu" aria-expanded="{{presetMenuC}}" class="row tip tip-t {{presetCls}}" data-tip="Оркестратор" aria-label="Оркестратор: {{cp.name}}" style="display: inline-flex; align-items: center; gap: 4px; max-width: 220px; height: 28px; padding: 0 8px 0 5px; border-radius: 999px; border: 0; background: transparent; color: #43413E; cursor: pointer; font-size: 12px">
 <span style="width: 18px; height: 18px; flex: 0 0 18px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; background: {{cp.tint}}; color: {{cp.hue}}" aria-hidden="true">{{cp.init}}</span>
 <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{cp.name}}</span>
 <sc-if value="{{cpModified}}" hint-placeholder-val="{{ false }}"><span style="width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: #D97706" aria-hidden="true"></span></sc-if>
 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
 </button>
 <span style="width: 1px; height: 16px; background: #E3E1D8" aria-hidden="true"></span>
-<button onClick="{{toggleModel}}" aria-haspopup="menu" aria-expanded="{{modelOpen}}" class="row tip tip-t {{modelCls}}" data-tip="Модель ответа" style="display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 8px; border-radius: 999px; border: 0; background: transparent; color: #1F1E1D; cursor: pointer; font-size: 12px; font-weight: 500">
+<button onClick="{{toggleModel}}" aria-haspopup="menu" aria-expanded="{{modelOpen}}" class="row tip tip-t {{modelCls}}" data-tip="Модель ответа" style="display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 8px; border-radius: 999px; border: 0; background: transparent; color: #43413E; cursor: pointer; font-size: 12px; font-weight: 500">
 <sc-if value="{{isAuto}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="qa-c"><stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop><stop offset="1" stop-color="#5B5BD6" stop-opacity="0"></stop></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#qa-c)"></circle><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z" fill="#5B5BD6" stroke="#5B5BD6" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="12.3" cy="11.8" r="3.2" fill="#5B5BD6"></circle></svg></sc-if>
 <span style="color: {{modelFg}}">{{modelLabel}}</span>
 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
 </button>
 <button onClick="{{toggleVoice}}" aria-pressed="{{voiceOn}}" class="ib tip tip-t {{voiceCls}}" data-tip="{{voiceTip}}" aria-label="{{voiceTip}}" style="color: {{voiceFg}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path><path d="M12 17.5V21"></path></svg></button>
-<button class="tip tip-t" data-tip="Отправить · Enter" aria-label="Отправить" style="width: 30px; height: 30px; border-radius: 999px; border: 0; background: #1F1E1D; color: #FAF9F5; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+<button class="tip tip-t" data-tip="Отправить · Enter" aria-label="Отправить" style="width: 30px; height: 30px; border-radius: 999px; border: 0; background: #43413E; color: #FAF9F5; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
 </div>
+</sc-if>
 </div>
 
 <!-- Выбор источников: режим «Все источники» или «Выбранные» (объединение областей, тегов и документов).
      Переключение режима не сбрасывает выбор. -->
 <sc-if value="{{pickInComposer}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-label="Источники для ответа" class="pick" style="position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 40; width: 384px; max-height: 600px;">
-<div style="display: flex; align-items: center; gap: 8px; height: 40px; flex: 0 0 40px; padding: 0 12px; border-bottom: 1px solid #F0EEE7"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg><input value="{{pq}}" onChange="{{onPq}}" placeholder="Источник, область или тег" aria-label="Поиск источника" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #1F1E1D"></div>
+<div style="display: flex; align-items: center; gap: 8px; height: 40px; flex: 0 0 40px; padding: 0 12px; border-bottom: 1px solid #F0EEE7"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg><input value="{{pq}}" onChange="{{onPq}}" placeholder="Источник, область или тег" aria-label="Поиск источника" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #43413E"></div>
 <div style="flex: 1 1 auto; min-height: 0; max-height: 380px; overflow-y: auto; padding: 5px 5px 6px">
 <sc-if value="{{srcAllShow}}" hint-placeholder-val="{{ true }}"><button role="menuitemradio" aria-checked="{{srcAllOn}}" onClick="{{srcAllPick}}" class="mrow {{srcAllCls}}" style="align-items: center; padding: 6px 8px"><span class="ptile" style="background: #E8F0FE; color: #1D4ED8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"></path><path d="M12 6.5v14"></path></svg></span><span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 500">Все источники</span><span style="font-size: 12px; line-height: 1.35; color: #75726B">{{srcAllMeta}}</span></span><sc-if value="{{srcAllOn}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B5BD6" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg></sc-if></button></sc-if>
 <sc-for list="{{srcSecs}}" as="ss" hint-placeholder-count="3">
@@ -363,14 +391,14 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 </sc-for>
 <sc-if value="{{srcNone}}" hint-placeholder-val="{{ false }}"><div style="padding: 14px 10px; font-size: 14px; color: #75726B">Ничего не нашлось</div></sc-if>
 </div>
-<div style="display: flex; align-items: center; gap: 8px; flex: 0 0 auto; padding: 8px 8px 8px 12px; border-top: 1px solid #F0EEE7"><span style="flex: 1 1 0; min-width: 0; font-size: 12px; line-height: 1.35; color: #75726B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{srcFoot}}</span><sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearPick}}" class="disc" style="height: 28px; font-size: 12px; line-height: 1.35">Сбросить</button></sc-if><button onClick="{{togglePick}}" style="height: 28px; padding: 0 12px; border-radius: 8px; border: 0; background: #1F1E1D; color: #FAF9F5; cursor: pointer; font-size: 12px; font-weight: 500">Готово</button></div>
+<div style="display: flex; align-items: center; gap: 8px; flex: 0 0 auto; padding: 8px 8px 8px 12px; border-top: 1px solid #F0EEE7"><span style="flex: 1 1 0; min-width: 0; font-size: 12px; line-height: 1.35; color: #75726B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{srcFoot}}</span><sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearPick}}" class="disc" style="height: 28px; font-size: 12px; line-height: 1.35">Сбросить</button></sc-if><button onClick="{{togglePick}}" style="height: 28px; padding: 0 12px; border-radius: 8px; border: 0; background: #43413E; color: #FAF9F5; cursor: pointer; font-size: 12px; font-weight: 500">Готово</button></div>
 </div>
 </sc-if>
 
 <!-- Оркестратор: агент, который отвечает в этом чате (имя, роль, промпт, модель по умолчанию, параметры, инструменты) -->
 <sc-if value="{{presetMenuC}}" hint-placeholder-val="{{ false }}">
 <div role="menu" aria-label="Оркестратор" class="pick" style="right: 0; bottom: calc(100% + 8px); width: 320px">
-<div style="display: flex; align-items: center; gap: 8px; height: 40px; flex: 0 0 40px; padding: 0 12px; border-bottom: 1px solid #F0EEE7"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg><input value="{{presetQ}}" onChange="{{onPresetQ}}" placeholder="Найти агента" aria-label="Поиск агента" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #1F1E1D"></div>
+<div style="display: flex; align-items: center; gap: 8px; height: 40px; flex: 0 0 40px; padding: 0 12px; border-bottom: 1px solid #F0EEE7"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg><input value="{{presetQ}}" onChange="{{onPresetQ}}" placeholder="Найти агента" aria-label="Поиск агента" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #43413E"></div>
 <div style="flex: 1 1 auto; min-height: 0; max-height: 320px; overflow-y: auto; padding: 2px 6px 6px">
 <sc-for list="{{presetGroups}}" as="pgr" hint-placeholder-count="3">
 <div style="padding: 10px 8px 4px; font-size: 12px; line-height: 1.35; color: #A8A59B">{{pgr.title}}</div>
@@ -391,22 +419,25 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 <div role="menu" aria-label="Модель ответа" class="pick" style="right: 38px; bottom: calc(100% - 38px); width: {{modelMenuW}}px; max-height: 470px">
 <sc-if value="{{modelQuick}}" hint-placeholder-val="{{ true }}"><div style="padding: 6px 6px 0">
 <sc-for list="{{models}}" as="md" hint-placeholder-count="4">
-<button role="menuitemradio" aria-checked="{{md.on}}" onClick="{{md.pick}}" class="row" style="width: 100%; display: flex; align-items: flex-start; gap: 10px; padding: 7px 8px; border: 0; border-radius: 6px; background: {{md.bg}}; color: #1F1E1D; cursor: pointer; text-align: left">
-<span style="flex: 1 1 0; display: flex; flex-direction: column; gap: 1px">
-<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: {{md.fg}}"><sc-if value="{{md.auto}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="qa-c"><stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop><stop offset="1" stop-color="#5B5BD6" stop-opacity="0"></stop></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#qa-c)"></circle><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z" fill="#5B5BD6" stroke="#5B5BD6" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="12.3" cy="11.8" r="3.2" fill="#5B5BD6"></circle></svg></sc-if>{{md.name}}</span>
+<button role="menuitemradio" aria-checked="{{md.on}}" onClick="{{md.pick}}" class="row" style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 7px 8px; border: 0; border-radius: 6px; background: {{md.bg}}; color: #43413E; cursor: pointer; text-align: left">
+<sc-if value="{{md.auto}}" hint-placeholder-val="{{ false }}"><span class="ptile" style="background: transparent; border-radius: 0" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><defs><radialGradient id="qa-m"><stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop><stop offset="1" stop-color="#5B5BD6" stop-opacity="0"></stop></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#qa-m)"></circle><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z" fill="#5B5BD6" stroke="#5B5BD6" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="12.3" cy="11.8" r="3.2" fill="#5B5BD6"></circle></svg></span></sc-if>
+<sc-if value="{{md.tile}}" hint-placeholder-val="{{ false }}"><span class="ptile" style="background: {{md.tint}}; color: {{md.hue}}">{{md.init}}</span></sc-if>
+<sc-if value="{{md.grid}}" hint-placeholder-val="{{ false }}"><span class="ptile" style="background: #F0EEE7; color: #66645E" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg></span></sc-if>
+<span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+<span style="font-size: 14px; font-weight: 500; line-height: 1.4; color: {{md.fg}}">{{md.name}}</span>
 <span style="font-size: 12px; line-height: 1.35; color: #75726B">{{md.desc}}</span>
 </span>
 <sc-if value="{{md.more}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-self: center; color: #75726B"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></span></sc-if>
-<sc-if value="{{md.on}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; margin-top: 2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B5BD6" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></sc-if>
+<sc-if value="{{md.ck}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B5BD6" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></sc-if>
 </button>
 <sc-if value="{{md.sepAfter}}" hint-placeholder-val="{{ false }}"><div style="height: 1px; background: #EFEDE6; margin: 4px 2px"></div></sc-if>
 </sc-for>
 </div></sc-if>
 <sc-if value="{{modelAll}}" hint-placeholder-val="{{ false }}">
-<div class="pick-head"><button onClick="{{modelBack}}" class="ib tip tip-b" data-tip="Назад" aria-label="Назад" style="width: 28px; height: 28px"><span style="display: inline-flex; transform: rotate(180deg)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></span></button>Все модели</div>
 <div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-bottom: 1px solid #F0EEE7">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg>
-<input value="{{catQ}}" onChange="{{onCatQ}}" placeholder="Модель или провайдер…" aria-label="Поиск модели" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #1F1E1D">
+<sc-if value="{{catQEmpty}}" hint-placeholder-val="{{ true }}"><button onClick="{{modelBack}}" aria-label="Назад" style="width: 16px; height: 16px; padding: 0; border: 0; background: transparent; color: #75726B; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button></sc-if>
+<sc-if value="{{catQOn}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.34-4.34"></path></svg></sc-if>
+<input value="{{catQ}}" onChange="{{onCatQ}}" placeholder="Модель или провайдер…" aria-label="Поиск модели" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #43413E">
 </div>
 <div style="display: flex; gap: 4px; padding: 8px 10px 4px; flex-wrap: nowrap; overflow: hidden">
 <sc-for list="{{catFilters}}" as="cf" hint-placeholder-count="4"><button onClick="{{cf.pick}}" class="fchip {{cf.cls}}">{{cf.l}}</button></sc-for>
@@ -444,7 +475,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 <div style="display: flex; align-items: center; gap: 10px">
 <span style="width: 36px; height: 36px; flex: 0 0 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; background: {{cp.tint}}; color: {{cp.hue}}">{{cp.init}}</span>
 <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 1px">
-<button onClick="{{toggleAsidePresetMenu}}" aria-haspopup="listbox" aria-expanded="{{presetMenuA}}" class="{{presetTipCls}}" data-tip="Сменить оркестратора" style="align-self: flex-start; max-width: 100%; display: inline-flex; align-items: center; gap: 4px; margin-left: -6px; padding: 2px 6px; border: 0; border-radius: 6px; background: transparent; color: #1F1E1D; cursor: pointer; font-size: 14px; font-weight: 600">
+<button onClick="{{toggleAsidePresetMenu}}" aria-haspopup="listbox" aria-expanded="{{presetMenuA}}" class="{{presetTipCls}}" data-tip="Сменить оркестратора" style="align-self: flex-start; max-width: 100%; display: inline-flex; align-items: center; gap: 4px; margin-left: -6px; padding: 2px 6px; border: 0; border-radius: 6px; background: transparent; color: #43413E; cursor: pointer; font-size: 14px; font-weight: 600">
 <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{cp.name}}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
 <span style="font-size: 12px; line-height: 1.35; color: #75726B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{cp.role}}</span>
 </div>
@@ -459,7 +490,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 </sc-if>
 <sc-if value="{{presetMenuA}}" hint-placeholder-val="{{ false }}">
 <div role="listbox" aria-label="Агенты" class="pick" style="top: 48px; left: 12px; right: 12px; z-index: 30">
-<div style="display: flex; align-items: center; gap: 8px; height: 40px; flex: 0 0 40px; padding: 0 12px; border-bottom: 1px solid #F0EEE7"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg><input value="{{presetQ}}" onChange="{{onPresetQ}}" placeholder="Найти агента" aria-label="Поиск агента" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #1F1E1D"></div>
+<div style="display: flex; align-items: center; gap: 8px; height: 40px; flex: 0 0 40px; padding: 0 12px; border-bottom: 1px solid #F0EEE7"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg><input value="{{presetQ}}" onChange="{{onPresetQ}}" placeholder="Найти агента" aria-label="Поиск агента" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #43413E"></div>
 <div style="flex: 1 1 auto; min-height: 0; max-height: 320px; overflow-y: auto; padding: 2px 6px 6px">
 <sc-for list="{{presetGroups}}" as="pgr" hint-placeholder-count="3">
 <div style="padding: 10px 8px 4px; font-size: 12px; line-height: 1.35; color: #A8A59B">{{pgr.title}}</div>
@@ -488,7 +519,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 <label class="fld"><span class="lbl">Роль</span><input class="inp" value="{{cp.role}}"></label>
 <div class="fld">
 <span style="display: flex; align-items: baseline; justify-content: space-between"><span class="lbl">Инструкция</span><span style="font-size: 12px; line-height: 1.35; color: #A8A59B">{{promptLen}}</span></span>
-<textarea rows="6" value="{{cp.prompt}}" aria-label="Инструкция агенту" style="box-sizing: border-box; width: 100%; min-height: 132px; max-height: 320px; padding: 10px 12px; border-radius: 8px; border: 1px solid #DAD8CE; background: #FFFFFF; font: inherit; font-size: 16px; line-height: 1.5; color: #1F1E1D; resize: vertical; field-sizing: content"></textarea>
+<textarea rows="6" value="{{cp.prompt}}" aria-label="Инструкция агенту" style="box-sizing: border-box; width: 100%; min-height: 132px; max-height: 320px; padding: 10px 12px; border-radius: 8px; border: 1px solid #DAD8CE; background: #FFFFFF; font: inherit; font-size: 16px; line-height: 1.5; color: #43413E; resize: vertical; field-sizing: content"></textarea>
 </div>
 </div>
 </sc-if>
@@ -501,8 +532,8 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 <div class="acard {{autoCardCls}}">
 <div style="display: flex; align-items: {{autoRowAlign}}; gap: 12px">
 <span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; min-height: 18px; justify-content: center">
-<sc-if value="{{autoOn}}" hint-placeholder-val="{{ true }}"><span class="tip tip-br" data-tip="Подбирает модель под каждый запрос" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 28px; font-size: 14px; font-weight: 500; color: #4A4ACF; cursor: default"><span style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 6px; background: #EEEEFC; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="qa-c"><stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop><stop offset="1" stop-color="#5B5BD6" stop-opacity="0"></stop></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#qa-c)"></circle><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z" fill="#5B5BD6" stroke="#5B5BD6" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="12.3" cy="11.8" r="3.2" fill="#5B5BD6"></circle></svg></span>Auto</span></sc-if>
-<sc-if value="{{manualOn}}" hint-placeholder-val="{{ false }}"><button onClick="{{toggleCatalog}}" aria-haspopup="listbox" aria-expanded="{{catOpen}}" aria-label="Сменить модель: {{curM.name}}" class="mname"><span class="ptile" style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 6px; font-size: 10.5px; background: {{curM.tint}}; color: {{curM.hue}}">{{curM.init}}</span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{curM.name}}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if>
+<sc-if value="{{autoOn}}" hint-placeholder-val="{{ true }}"><span class="tip tip-br" data-tip="Подбирает модель под каждый запрос" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 28px; font-size: 14px; font-weight: 500; color: #4A4ACF; cursor: default"><span style="width: 24px; height: 24px; flex: 0 0 24px; display: inline-flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="qa-c"><stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop><stop offset="1" stop-color="#5B5BD6" stop-opacity="0"></stop></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#qa-c)"></circle><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z" fill="#5B5BD6" stroke="#5B5BD6" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="12.3" cy="11.8" r="3.2" fill="#5B5BD6"></circle></svg></span>Auto</span></sc-if>
+<sc-if value="{{manualOn}}" hint-placeholder-val="{{ false }}"><button onClick="{{toggleCatalog}}" aria-haspopup="listbox" aria-expanded="{{catOpen}}" aria-label="Сменить модель: {{curM.name}}" class="mname"><span class="ptile" style="background: {{curM.tint}}; color: {{curM.hue}}">{{curM.init}}</span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{curM.name}}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if>
 <span style="font-size: 12px; line-height: 1.35; color: #75726B">{{autoDesc}}</span>
 </span>
 <span class="tip tip-bl" data-tip="{{autoSwTip}}" style="display: inline-flex; align-items: center; height: 28px"><button role="switch" aria-checked="{{autoOn}}" aria-label="Auto: выбирать модель автоматически" onClick="{{toggleAuto}}" class="{{autoSwCls}}"></button></span>
@@ -511,8 +542,9 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 <sc-if value="{{catOpen}}" hint-placeholder-val="{{ false }}">
 <div role="listbox" aria-label="Каталог моделей" class="pick" style="left: -6px; right: -6px; top: calc(100% + 6px); max-height: 460px">
 <div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-bottom: 1px solid #F0EEE7">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg>
-<input value="{{catQ}}" onChange="{{onCatQ}}" placeholder="Модель или провайдер…" aria-label="Поиск модели" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #1F1E1D">
+<sc-if value="{{catQEmpty}}" hint-placeholder-val="{{ true }}"><button onClick="{{toggleCatalog}}" aria-label="Назад" style="width: 16px; height: 16px; padding: 0; border: 0; background: transparent; color: #75726B; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button></sc-if>
+<sc-if value="{{catQOn}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.34-4.34"></path></svg></sc-if>
+<input value="{{catQ}}" onChange="{{onCatQ}}" placeholder="Модель или провайдер…" aria-label="Поиск модели" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #43413E">
 </div>
 <div style="display: flex; gap: 4px; padding: 8px 10px 4px; flex-wrap: nowrap; overflow: hidden">
 <sc-for list="{{catFilters}}" as="cf" hint-placeholder-count="4"><button onClick="{{cf.pick}}" class="fchip {{cf.cls}}">{{cf.l}}</button></sc-for>
@@ -575,11 +607,11 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 <div class="card" style="display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 12px">
 <span style="width: 28px; height: 28px; flex: 0 0 28px; border-radius: 8px; background: #E8F0FE; color: #1D4ED8; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"></path><path d="M12 6.5v14"></path></svg></span>
 <span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 500">{{pickLabel}}</span><span style="font-size: 12px; line-height: 1.35; color: #75726B">{{pickSummary}}</span></span>
-<button onClick="{{togglePickPanel}}" aria-haspopup="dialog" aria-expanded="{{pickInPanel}}" style="height: 28px; padding: 0 10px; border: 1px solid #DAD8CE; border-radius: 8px; background: #FFFFFF; color: #1F1E1D; font-size: 12px; cursor: pointer">Изменить</button>
+<button onClick="{{togglePickPanel}}" aria-haspopup="dialog" aria-expanded="{{pickInPanel}}" style="height: 28px; padding: 0 10px; border: 1px solid #DAD8CE; border-radius: 8px; background: #FFFFFF; color: #43413E; font-size: 12px; cursor: pointer">Изменить</button>
 </div>
 <sc-if value="{{pickInPanel}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-label="Источники для ответа" class="pick" style="position: absolute; left: -6px; right: -6px; top: calc(100% + 6px); z-index: 40; max-height: 560px;">
-<div style="display: flex; align-items: center; gap: 8px; height: 40px; flex: 0 0 40px; padding: 0 12px; border-bottom: 1px solid #F0EEE7"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg><input value="{{pq}}" onChange="{{onPq}}" placeholder="Источник, область или тег" aria-label="Поиск источника" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #1F1E1D"></div>
+<div style="display: flex; align-items: center; gap: 8px; height: 40px; flex: 0 0 40px; padding: 0 12px; border-bottom: 1px solid #F0EEE7"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4-4"></path></svg><input value="{{pq}}" onChange="{{onPq}}" placeholder="Источник, область или тег" aria-label="Поиск источника" style="flex: 1 1 0; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #43413E"></div>
 <div style="flex: 1 1 auto; min-height: 0; max-height: 380px; overflow-y: auto; padding: 5px 5px 6px">
 <sc-if value="{{srcAllShow}}" hint-placeholder-val="{{ true }}"><button role="menuitemradio" aria-checked="{{srcAllOn}}" onClick="{{srcAllPick}}" class="mrow {{srcAllCls}}" style="align-items: center; padding: 6px 8px"><span class="ptile" style="background: #E8F0FE; color: #1D4ED8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"></path><path d="M12 6.5v14"></path></svg></span><span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 500">Все источники</span><span style="font-size: 12px; line-height: 1.35; color: #75726B">{{srcAllMeta}}</span></span><sc-if value="{{srcAllOn}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B5BD6" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg></sc-if></button></sc-if>
 <sc-for list="{{srcSecs}}" as="ss" hint-placeholder-count="3">
@@ -590,7 +622,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 </sc-for>
 <sc-if value="{{srcNone}}" hint-placeholder-val="{{ false }}"><div style="padding: 14px 10px; font-size: 14px; color: #75726B">Ничего не нашлось</div></sc-if>
 </div>
-<div style="display: flex; align-items: center; gap: 8px; flex: 0 0 auto; padding: 8px 8px 8px 12px; border-top: 1px solid #F0EEE7"><span style="flex: 1 1 0; min-width: 0; font-size: 12px; line-height: 1.35; color: #75726B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{srcFoot}}</span><sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearPick}}" class="disc" style="height: 28px; font-size: 12px; line-height: 1.35">Сбросить</button></sc-if><button onClick="{{togglePickPanel}}" style="height: 28px; padding: 0 12px; border-radius: 8px; border: 0; background: #1F1E1D; color: #FAF9F5; cursor: pointer; font-size: 12px; font-weight: 500">Готово</button></div>
+<div style="display: flex; align-items: center; gap: 8px; flex: 0 0 auto; padding: 8px 8px 8px 12px; border-top: 1px solid #F0EEE7"><span style="flex: 1 1 0; min-width: 0; font-size: 12px; line-height: 1.35; color: #75726B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{srcFoot}}</span><sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearPick}}" class="disc" style="height: 28px; font-size: 12px; line-height: 1.35">Сбросить</button></sc-if><button onClick="{{togglePickPanel}}" style="height: 28px; padding: 0 12px; border-radius: 8px; border: 0; background: #43413E; color: #FAF9F5; cursor: pointer; font-size: 12px; font-weight: 500">Готово</button></div>
 </div>
 </sc-if>
 
@@ -610,7 +642,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 </sc-for>
 <button class="drop">
 <span style="width: 28px; height: 28px; border-radius: 50%; background: #F0EEE7; color: #66645E; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 11.5-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"></path></svg></span>
-<span style="display: flex; flex-direction: column; gap: 1px; text-align: left"><span style="font-size: 14px; color: #1F1E1D">Перетащите файл или <span style="color: #4A4ACF; font-weight: 500">выберите</span></span></span>
+<span style="display: flex; flex-direction: column; gap: 1px; text-align: left"><span style="font-size: 14px; color: #43413E">Перетащите файл или <span style="color: #4A4ACF; font-weight: 500">выберите</span></span></span>
 </button>
 </div>
 </div>
@@ -621,20 +653,9 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 </aside>
 </sc-if>
 
-<!-- Обоснование решения (вне интерфейса) -->
-<section aria-label="Обоснование" style="flex: 0 0 340px; height: 900px; box-sizing: border-box; padding: 28px 24px; border-left: 1px dashed #DAD8CE; background: #F4F3EE; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.4; color: #3D3B37">
-<div style="font-size: 12px; line-height: 1.35; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #75726B">Почему так</div>
-<sc-for list="{{notes}}" as="nt" hint-placeholder-count="6">
-<div style="display: flex; gap: 10px">
-<span style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 50%; background: #E8E8FB; color: #4A4ACF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">{{nt.n}}</span>
-<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; color: #1F1E1D">{{nt.t}}</span><span>{{nt.d}}</span><span style="font-size: 12px; line-height: 1.35; color: #75726B">{{nt.ref}}</span></div>
-</div>
-</sc-for>
-<div style="margin-top: 4px; padding-top: 12px; border-top: 1px solid #E3E1D8; font-size: 12px; line-height: 1.35; color: #75726B">Попробуйте: «Рассуждения и действия» и клик по шагу, значок сведений под ответом, «Сохранить как источник», выбор источников, оркестратора и модели в поле ввода, «#» и начало названия источника.</div>
-</section>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1688,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -711,20 +732,20 @@ class Component extends DCLogic {
       .concat(Object.keys(PROV).map((k) => ({ title: PROV[k][0], items: hit.filter((c) => c.prov === k).map(row) })).filter((g) => g.items.length));
     const catalog = {
       autoOn: isAutoM, manualOn: !isAutoM,
-      autoCardCls: isAutoM ? 'acard-on' : '', autoSwCls: isAutoM ? 'sw sw-on' : 'sw', autoSwTip: isAutoM ? 'Выключить Auto и выбрать модель' : 'Включить Auto', toggleAuto: () => this.setState(isAutoM ? { model: lastManual } : { model: 'auto', catOpen: false }),
+      autoCardCls: isAutoM ? 'acard-on' : '', autoSwCls: isAutoM ? 'sw sw-model sw-on' : 'sw sw-model', autoSwTip: isAutoM ? 'Выключить Auto и выбрать модель' : 'Включить Auto', toggleAuto: () => this.setState(isAutoM ? { model: lastManual } : { model: 'auto', catOpen: false }),
       autoDesc: isAutoM ? 'Модель подбирается под каждый запрос' : PROV[curM.prov][0] + ' · ' + curM.meta, autoRowAlign: 'flex-start',
       pickAuto: () => this.setState({ model: 'auto', catOpen: false }), pickManual: () => this.setState({ model: lastManual }),
       curM, catOpen: !!st.catOpen && !isAutoM, toggleCatalog: () => this.setState({ catOpen: !st.catOpen }),
-      catQ: st.catQ || '', onCatQ: (e) => this.setState({ catQ: e.target.value }),
+      catQ: st.catQ || '', catQEmpty: !cq, catQOn: !!cq, onCatQ: (e) => this.setState({ catQ: e.target.value }),
       catFilters: FILT.map(([id, l]) => ({ l, cls: id === cf ? 'fchip-on' : '', pick: () => this.setState({ catF: id }) })),
       catGroups, catNone: catGroups.length === 0, catCount: 'В каталоге ' + CAT.length,
       // Быстрое меню в поле ввода: Auto, недавние, «Все модели…»
-      models: [{ id: 'auto', name: 'Auto', desc: 'Модель подбирается под каждый запрос', auto: true, fg: '#4A4ACF', on: isAutoM, sepAfter: true, bg: isAutoM ? '#F4F3EE' : 'transparent', pick: () => this.setState({ model: 'auto', modelOpen: false }) }]
-        .concat(CAT.filter((c) => recentIds.includes(c.id) || c.id === model).map((c) => ({ id: c.id, name: c.name, desc: PROV[c.prov][0] + ' · ' + c.meta, on: c.id === model, sepAfter: false,
-          bg: c.id === model ? '#F4F3EE' : 'transparent', pick: () => this.setState({ model: c.id, lastManual: c.id, modelOpen: false }) })))
-        .concat([{ id: 'all', name: 'Все модели', desc: 'Каталог: ' + CAT.length + ' моделей', more: true, on: false, sepAfter: false, bg: 'transparent',
+      models: [{ id: 'auto', name: 'Auto', desc: 'Модель подбирается под каждый запрос', auto: true, tile: false, grid: false, fg: '#4A4ACF', on: isAutoM, ck: false, sepAfter: true, bg: isAutoM ? '#F4F3EE' : 'transparent', pick: () => this.setState({ model: 'auto', modelOpen: false }) }]
+        .concat(CAT.filter((c) => recentIds.includes(c.id) || (!isAutoM && c.id === model)).map((c) => ({ id: c.id, name: c.name, desc: PROV[c.prov][0] + ' · ' + c.meta, auto: false, tile: true, grid: false, init: c.init, tint: c.tint, hue: c.hue, fg: '#43413E', on: !isAutoM && c.id === model, ck: !isAutoM && c.id === model, sepAfter: false,
+          bg: !isAutoM && c.id === model ? '#F4F3EE' : 'transparent', pick: () => this.setState({ model: c.id, lastManual: c.id, modelOpen: false }) })))
+        .concat([{ id: 'all', name: 'Все модели', desc: 'Каталог: ' + CAT.length + ' моделей', auto: false, tile: false, grid: true, more: true, fg: '#43413E', on: false, ck: false, sepAfter: false, bg: 'transparent',
           pick: () => this.setState({ modelView: 'all', catQ: '', catF: 'all' }) }]),
-      modelLabel: isAutoM ? 'Auto' : curM.name.replace('Claude ', ''), modelFg: isAutoM ? '#4A4ACF' : '#1F1E1D',
+      modelLabel: isAutoM ? 'Auto' : curM.name.replace('Claude ', ''), modelFg: isAutoM ? '#4A4ACF' : '#43413E',
       // Единый выбор: одно всплывающее окно у той кнопки, которую нажали; в панель ведёт только «Настроить …»
       modelQuick: !st.modelView, modelAll: st.modelView === 'all', modelMenuW: st.modelView === 'all' ? 340 : 300,
       modelBack: () => this.setState({ modelView: null, catQ: '' }),
@@ -740,7 +761,7 @@ class Component extends DCLogic {
             const vias = via.slice(0, 2).map((x, k) => ({ l: x + (k < Math.min(via.length, 2) - 1 ? ',' : ''), fg: x[0] === '#' ? '#6D28D9' : '#1D4ED8', font: 'inherit' }))
               .concat(via.length > 2 ? [{ l: '+' + (via.length - 2), fg: '#75726B', font: 'inherit' }] : []);
             return { vias, cbCls: 'cb' + (on ? ' cb-on' : imp ? ' cb-imp tip tip-bl' : ''),
-              impTip: imp ? 'Уже входит через ' + via.join(', ') + '. Отметьте, чтобы оставить его отдельно' : '' }; })(), cls: on ? 'mrow-on' : '', pick: toC(it.pick), leadSize: x.leadSize || '10px', font: x.font || 'inherit', nameSize: x.font && String(x.font).indexOf('JetBrains') !== -1 ? '10.5px' : '14px', meta: x.meta || '', nameFg: x.nameFg || '#1F1E1D' }; };
+              impTip: imp ? 'Уже входит через ' + via.join(', ') + '. Отметьте, чтобы оставить его отдельно' : '' }; })(), cls: on ? 'mrow-on' : '', pick: toC(it.pick), leadSize: x.leadSize || '10px', font: x.font || 'inherit', nameSize: x.font && String(x.font).indexOf('JetBrains') !== -1 ? '10.5px' : '14px', meta: x.meta || '', nameFg: x.nameFg || '#43413E' }; };
         const secs = [
           { title: 'Области', items: G('sc').map((it) => row(it, { name: it.label, nameFg: '#1D4ED8', meta: String(it.count), lead: it.label[0], tint: '#E8F0FE', hue: '#1D4ED8', leadSize: '11px' })) },
           { title: 'Теги', items: G('tg').map((it) => row(it, { name: it.label, nameFg: '#6D28D9', lead: '#', tint: '#EEEEFB', hue: '#6D28D9', leadSize: '11px' })) },
@@ -829,12 +850,12 @@ class Component extends DCLogic {
       answer: { fg: '#2F855A', bg: '#E6F4EC' }
     };
     const SRC = {
-      gost: { name: 'ГОСТ Р 7.0.100-2018', where: 'п. 5.6 · docs.cntd.ru', web: true },
-      metod: { name: 'Методичка кафедры.pdf', where: 'с. 14 · вуз/методички' },
-      arxiv: { name: 'arXiv · Citing articles', where: 'info.arxiv.org', web: true },
-      kl: { name: 'Электронные ресурсы по ГОСТ Р 7.0.100', where: 'cyberleninka.ru', web: true },
-      lib: { name: 'Руководство библиотеки вуза', where: 'kpfu.ru', web: true },
-      nips: { name: 'Advances in NeurIPS 33 (2020)', where: 'proceedings.neurips.cc', web: true }
+      gost: { name: 'ГОСТ Р 7.0.100-2018', where: 'п. 5.6 · docs.cntd.ru', web: true, qPre: 'вид содержания и средство доступа: «', qHit: 'Текст : электронный', qPost: '».' },
+      metod: { name: 'Методичка кафедры.pdf', where: 'с. 14 · вуз/методички', qPre: 'Методичка просит помечать ', qHit: 'препринты', qPost: ', чтобы было видно, что работа не прошла рецензирование.' },
+      arxiv: { name: 'arXiv · Citing articles', where: 'info.arxiv.org', web: true, qPre: 'Идентификатор указывайте в форме, которую рекомендует сам ', qHit: 'arXiv', qPost: '.' },
+      kl: { name: 'Электронные ресурсы по ГОСТ Р 7.0.100', where: 'cyberleninka.ru', web: true, qPre: 'Ещё примеры по новому ', qHit: 'ГОСТ', qPost: ' есть в обзоре.' },
+      lib: { name: 'Руководство библиотеки вуза', where: 'kpfu.ru', web: true, qPre: 'То же правило есть ', qHit: 'в руководстве библиотеки', qPost: '.' },
+      nips: { name: 'Advances in NeurIPS 33 (2020)', where: 'proceedings.neurips.cc', web: true, qPre: 'Статья Lewis et al. вышла в трудах конференции ', qHit: 'NeurIPS 2020', qPost: '.' }
     };
     const A = {
       a1: {
@@ -876,6 +897,7 @@ class Component extends DCLogic {
         ],
         blocks: [
           { p: ['Да, у вас есть требования кафедры: методичка ссылается на ГОСТ Р 7.0.100-2018 ', ['metod', 2], '. Препринт оформляют как электронный ресурс. Вместо «[Электронный ресурс]» в конце указывают «Текст : электронный», а перед этим — URL и дату обращения ', ['gost', 1], '.'] },
+          { quote: 'п. 5.6 — вид содержания и средство доступа: «Текст : электронный»' },
           { code: 'Lewis, P. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks : preprint / P. Lewis, E. Perez, A. Piktus [et al.]. — 2020. — arXiv:2005.11401. — URL: https://arxiv.org/abs/2005.11401 (дата обращения: 25.10.2026). — Текст : электронный.' },
           { p: ['Методичка просит помечать препринты, чтобы было видно, что работа не прошла рецензирование ', ['metod', 2], '. Для этого и нужно «preprint» после заглавия. Идентификатор указывайте в форме, которую рекомендует сам arXiv ', ['arxiv', 3], '. Ещё примеры по новому ГОСТ есть в обзоре ', ['kl', 4], ' и в руководстве библиотеки ', ['lib', 5], '.'] }
         ]
@@ -908,7 +930,7 @@ class Component extends DCLogic {
       return {
         ...s, ...KIND[s.k], isLive: live, isDone: !live, notLast: i < a.steps.length - 1,
         isRoute: s.k === 'route', isThink: s.k === 'think', isSrc: s.k === 'src', isWeb: s.k === 'web', isAnswer: s.k === 'answer',
-        textFg: '#1F1E1D', titleFont: s.k === 'src' || s.k === 'web' ? "'JetBrains Mono', monospace" : 'Inter, system-ui, sans-serif',
+        textFg: '#43413E', titleFont: s.k === 'src' || s.k === 'web' ? "'JetBrains Mono', monospace" : 'Inter, system-ui, sans-serif',
         ring: live ? '0 0 0 2px #FFFFFF, 0 0 0 3.5px ' + KIND[s.k].fg : 'none',
         open, toggle: () => this.setState({ openStep: open ? null : key })
       };
@@ -970,10 +992,12 @@ class Component extends DCLogic {
         blockOpen: bo, blockRot: bo ? 90 : 0, toggleBlock: () => this.setState({ blocks: { ...blocksOpen, [id]: !bo }, mapFor: id }),
         blockMeta: plural(a.steps.length, 'шаг', 'шага', 'шагов') + ' · ' + plural(tools, 'инструмент', 'инструмента', 'инструментов') + (a.live ? ' · идёт' : ' · ' + a.metrics[1][1]),
         kinds, steps: stepsOf(id, a),
-        blocks: a.blocks.map((b) => b.code ? { isCode: true, isP: false, text: b.code } : {
-          isP: true, isCode: false, caret: !!b.caret,
+        blocks: a.blocks.map((b) => b.quote ? { isQuote: true, isCode: false, isP: false, text: b.quote } : b.code ? { isCode: true, isP: false, isQuote: false, text: b.code } : {
+          isP: true, isCode: false, isQuote: false, caret: !!b.caret,
           parts: b.p.map((x) => typeof x === 'string' ? { isText: true, isCite: false, t: x } : {
-            isText: false, isCite: true, n: x[1], tip: srcOf(x[0]).name + ' · ' + srcOf(x[0]).where,
+            isText: false, isCite: true, n: x[1], name: srcOf(x[0]).name, web: !!srcOf(x[0]).web, doc: !srcOf(x[0]).web,
+            logoBg: srcOf(x[0]).web ? '#E5EEFC' : '#E8F0FE', logoFg: srcOf(x[0]).web ? '#2563EB' : '#1D4ED8',
+            qPre: srcOf(x[0]).qPre, qHit: srcOf(x[0]).qHit, qPost: srcOf(x[0]).qPost,
             open: () => this.setState({ mapFor: id, right: 'map', rightOpen: true })
           })
         }),
@@ -1007,7 +1031,7 @@ class Component extends DCLogic {
     const segs = (() => { const t = st.draft || ''; const names = mentioned.map((n) => '#' + shortN(n)).filter((m) => t.includes(m)); const out = []; let i = 0;
       while (i < t.length) { let best = -1, bm = ''; names.forEach((m) => { const k = t.indexOf(m, i); if (k >= 0 && (best < 0 || k < best)) { best = k; bm = m; } });
         if (best < 0) { out.push([t.slice(i), 0]); break; } if (best > i) out.push([t.slice(i, best), 0]); out.push([bm, 1]); i = best + bm.length; }
-      return out.map(([x, m]) => ({ t: x, bg: m ? '#E8F0FE' : 'transparent', fg: m ? '#1D4ED8' : '#1F1E1D', sh: m ? '0 0 0 1px #E8F0FE' : 'none' })); })();
+      return out.map(([x, m]) => ({ t: x, bg: m ? '#E8F0FE' : 'transparent', fg: m ? '#1D4ED8' : '#43413E', rad: m ? '999px' : '0', pad: m ? '0 8px' : '0', h: m ? '24px' : 'auto', disp: m ? 'inline-flex' : 'inline', va: m ? 'top' : 'baseline', mg: m ? '0 2px' : '0' })); })();
     const SCOPES = [
       { id: 'th', name: 'Теория', any: ['курсовая/теория', 'курсовая/обзоры'], ex: ['черновик'] },
       { id: 'me', name: 'Методы', any: ['курсовая/методы'], ex: ['черновик'] },
@@ -1037,7 +1061,7 @@ class Component extends DCLogic {
     const brief = selNames.slice(0, 2).join(', ') + (nSel > 2 ? ' +' + (nSel - 2) : '');
     const selChips = chosenS.map((sc) => ({ label: sc.name, bg: '#E8F0FE', fg: '#1D4ED8', font: 'Inter, system-ui, sans-serif', removeLabel: 'Убрать ' + sc.name, remove: flip('pScopes', selS, sc.id) }))
       .concat(chosenT.map((t) => ({ label: '#' + t, bg: '#EEEEFB', fg: '#6D28D9', font: 'Inter, system-ui, sans-serif', removeLabel: 'Убрать тег ' + t, remove: flip('pTags', selT, t) })))
-      .concat(chosenD.map((d) => ({ label: short(d.name), bg: '#F0EEE7', fg: '#1F1E1D', font: 'Inter, system-ui, sans-serif', removeLabel: 'Убрать ' + d.name, remove: flip('pDocs', selD, d.name) })));
+      .concat(chosenD.map((d) => ({ label: short(d.name), bg: '#F0EEE7', fg: '#43413E', font: 'Inter, system-ui, sans-serif', removeLabel: 'Убрать ' + d.name, remove: flip('pDocs', selD, d.name) })));
     const go = st.srcGroups || { sc: true, tg: true, dc: true };
     const onlyIn = !!st.onlyIn;
     const cbx = (on, implied) => ({ on, implied: !on && implied, cbBorder: on ? '#5B5BD6' : implied ? '#B9B9EE' : '#C9C6BB', cbBg: on ? '#5B5BD6' : implied ? '#EEEEFB' : '#FFFFFF' });
@@ -1097,7 +1121,7 @@ class Component extends DCLogic {
     const TOOLDESC = { search_sources: 'ваши источники', web_search: 'поиск в интернете', fetch_page: 'чтение страниц', cite: 'ссылки на фрагменты',
       scholar_search: 'научные базы', bibliography: 'оформление по ГОСТ', count_volume: 'объём текста', run_code: 'песочница Python' };
     const PRESETS = [
-      { id: 'p6', name: 'Универсальный', role: 'Отвечает по источникам и вебу', init: 'У', hue: '#1F1E1D', tint: '#EFEDE6', cat: 'Общие', model: 'auto', temp: '0.5', topP: '1.0', topK: '—', maxTok: 'авто', seed: '—', depth: 'средняя', ctx: 'сжатие истории',
+      { id: 'p6', name: 'Универсальный', role: 'Отвечает по источникам и вебу', init: 'У', hue: '#43413E', tint: '#EFEDE6', cat: 'Общие', model: 'auto', temp: '0.5', topP: '1.0', topK: '—', maxTok: 'авто', seed: '—', depth: 'средняя', ctx: 'сжатие истории',
         tools: ['search_sources', 'web_search', 'fetch_page', 'cite'], prompt: 'Ты помогаешь студенту и исследователю. Отвечай по существу, опирайся на источники пользователя и указывай ссылки. Если вопрос неоднозначный, уточни.' },
       { id: 'p1', name: 'Аналитик литературы', role: 'Обзор и библиография', init: 'А', hue: '#5B5BD6', tint: '#EEEEFB', cat: 'Исследование', model: 'auto', temp: '0.4', topP: '0.95', topK: '40', maxTok: '8000', seed: '—', depth: 'средняя', ctx: 'сжатие истории',
         tools: ['search_sources', 'scholar_search', 'web_search', 'cite', 'bibliography'], prompt: 'Ты — аналитик научной литературы. Подкрепляй каждый тезис цитатой через cite. Если тема слишком широкая, уточни её у автора.' },
@@ -1117,7 +1141,7 @@ class Component extends DCLogic {
        ['x5', 'Нормоконтролёр', 'Оформление по ГОСТ 7.32', 'Н', '#B4432C', '#FDE8E4', 'Письмо', 'p4'], ['x6', 'Автор аннотаций', 'Аннотации и ключевые слова', 'А', '#A23FC0', '#F8EDFB', 'Письмо', 'p4'],
        ['x7', 'Корректор', 'Орфография и пунктуация', 'К', '#66645E', '#EFEDE6', 'Письмо', 'p7'], ['x8', 'Репетитор', 'Объясняет тему по шагам', 'Р', '#256D47', '#E3F4EC', 'Учёба', 'p6'],
        ['x9', 'Экзаменатор', 'Вопросы для самопроверки', 'Э', '#7C4DDB', '#F2ECFC', 'Учёба', 'p6'], ['x10', 'Подготовка к защите', 'Речь и ответы комиссии', 'П', '#2563EB', '#E5EEFC', 'Учёба', 'p6'],
-       ['x11', 'Аналитик данных', 'Python, pandas, графики', 'А', '#0F7A70', '#E3F3F1', 'Данные и код', 'p2'], ['x12', 'Помощник по LaTeX', 'Формулы, таблицы, вёрстка', 'L', '#1F1E1D', '#EFEDE6', 'Данные и код', 'p4']
+       ['x11', 'Аналитик данных', 'Python, pandas, графики', 'А', '#0F7A70', '#E3F3F1', 'Данные и код', 'p2'], ['x12', 'Помощник по LaTeX', 'Формулы, таблицы, вёрстка', 'L', '#43413E', '#EFEDE6', 'Данные и код', 'p4']
       ].forEach(([id, name, role, init, hue, tint, cat, b]) => P.push({ ...base(b), id, name, role, init, hue, tint, cat })); })(PRESETS);
     const cp0 = PRESETS.find((p) => p.id === (st.chatPreset || 'p6'));
     const cp = { ...cp0, depthL: cp0.depth, ctxL: cp0.ctx };
@@ -1128,9 +1152,9 @@ class Component extends DCLogic {
       meta: p.role + ' · ' + MODELS.find((m) => m.id === p.model).short,
       pick: () => this.setState({ chatPreset: p.id, model: p.model, toolsOff: {}, presetMenu: null }) }));
     // ask_user в чате доступен всегда
-    const ctxTools = cp.tools.map((t) => ({ name: t, desc: TOOLDESC[t], on: !toolsOff[t], locked: false, fg: toolsOff[t] ? '#75726B' : '#1F1E1D',
+    const ctxTools = cp.tools.map((t) => ({ name: t, desc: TOOLDESC[t], on: !toolsOff[t], locked: false, fg: toolsOff[t] ? '#75726B' : '#43413E',
       toggle: () => this.setState({ toolsOff: { ...toolsOff, [t]: !toolsOff[t] } }) }))
-      .concat([{ name: 'ask_user', desc: 'всегда в чате', on: true, locked: true, fg: '#1F1E1D', toggle: null }]);
+      .concat([{ name: 'ask_user', desc: 'всегда в чате', on: true, locked: true, fg: '#43413E', toggle: null }]);
 
     const msgs = [
       { isUser: true, isBot: false, text: A.a1.query },
@@ -1188,7 +1212,7 @@ class Component extends DCLogic {
       modes: [
         { id: 'lib', name: 'Все источники', meta: plural(DOCS.length, 'источник', 'источника', 'источников') },
         { id: 'custom', name: 'Выбранные', meta: nSel ? plural(nSel, 'пункт', 'пункта', 'пунктов') + ' → ' + union.length : 'области, теги, документы' }
-      ].map((m) => ({ ...m, on: m.id === srcMode, bg: m.id === srcMode ? '#FFFFFF' : 'transparent', fg: '#1F1E1D',
+      ].map((m) => ({ ...m, on: m.id === srcMode, bg: m.id === srcMode ? '#FFFFFF' : 'transparent', fg: '#43413E',
         shadow: m.id === srcMode ? '0 1px 2px rgba(0,0,0,0.08)' : 'none', pick: () => this.setState({ srcMode: m.id }) })),
       modeLib: isLib, modeCustom: !isLib, libTotal: DOCS.length,
       hasSaved: isLib && nSel > 0, savedLabel: brief, toCustom: () => this.setState({ srcMode: 'custom' }),
@@ -1217,13 +1241,13 @@ class Component extends DCLogic {
       draft: st.draft || '', onDraft: (e) => this.setState({ draft: e.target.value, hashClosed: false, hashSel: /#[^\s#]*$/.test(e.target.value) ? (this.state.hashSel || 0) : 0 }),
       onDraftKey: (e) => { if (!hashOn) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = hashList.length || 1; this.setState({ hashSel: (hashSel + (e.key === 'ArrowDown' ? 1 : n - 1)) % n }); }
         else if (e.key === 'Enter' || e.key === 'Tab') { if (hashList[hashSel]) { e.preventDefault(); pickHash(hashList[hashSel]); } } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.setState({ hashClosed: true }); } },
-      hashOpen: hashOn, hashHead: hq ? 'Источники · «' + hq + '»' : 'Источники', hashCount: hashOn ? String(hashList.length) : '', hashNone: hashOn && !hashList.length,
+      hashOpen: hashOn && !st.voice, hashHead: hq ? 'Источники · «' + hq + '»' : 'Источники', hashCount: hashOn ? String(hashList.length) : '', hashNone: hashOn && !hashList.length,
       hashRows: hashList.map((d, i) => { const n = d.name, k = hq ? n.toLowerCase().indexOf(hq) : -1;
         return { pre: k < 0 ? n : n.slice(0, k), hit: k < 0 ? '' : n.slice(k, k + hq.length), post: k < 0 ? '' : n.slice(k + hq.length), meta: d.tags.map((t) => '#' + t.split('/').pop()).join(' · '),
           sheet: /\.(xlsx|csv)$/i.test(n), doc: !/\.(xlsx|csv)$/i.test(n), on: i === hashSel, cls: 'mrow' + (i === hashSel ? ' mrow-on' : ''),
           pick: (e) => { e.preventDefault(); pickHash(d); }, hover: () => this.setState({ hashSel: i }) }; }),
       draftSegs: segs,
-      voiceOn: !!st.voice, voiceCls: st.voice ? 'ib-on' : '', voiceFg: st.voice ? '#D93025' : '#66645E',
+      voiceOn: !!st.voice, voiceOff: !st.voice, voiceCls: st.voice ? 'ib-on' : '', voiceFg: st.voice ? '#66645E' : '#66645E',
       voiceTip: st.voice ? 'Остановить и вставить текст' : 'Голосовой ввод',
       toggleVoice: () => this.setState(st.voice
         ? { voice: false, draft: ((st.draft || '') + ' Нужно ли указывать DOI, если у препринта на arXiv он есть?').trim() }

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Комментарии · Правки агента</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#F4F3EE}
+</style>
+</helmet>
+<!-- Обоснование решения (вне интерфейса) -->
+<section aria-label="Обоснование" style="width: 340px; height: 900px; box-sizing: border-box; padding: 28px 24px; background: #F4F3EE; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.4; color: #3D3B37">
+<div style="font-size: 12px; line-height: 1.35; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #75726B">Почему так</div>
+<sc-for list="{{notes}}" as="nt" hint-placeholder-count="6">
+<div style="display: flex; gap: 10px">
+<span style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 50%; background: #E8E8FB; color: #4A4ACF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">{{nt.n}}</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; color: #43413E">{{nt.t}}</span><span>{{nt.d}}</span></div>
+</div>
+</sc-for>
+<div style="margin-top: 4px; padding-top: 12px; border-top: 1px solid #E3E1D8; font-size: 12px; line-height: 1.35; color: #75726B">Попробуйте: наведите на правку или нажмите на неё; ✓ и ✕ над правкой; ‹ › и глаз в островке; «Принять все»; «Отменить» в уведомлении; строка над полем ввода чата и чип файла в островке.</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":340,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { notes: [
+        { t: 'Тот же редактор, та же папка', d: 'Доска собрана из «Агентов в чате папки»: та же левая панель с агентами, редактор, островок и чат папки. Правки предлагает агент — здесь оркестратор чата.' },
+        { t: 'Правки прямо в тексте', d: 'Удалённое зачёркнуто красным, добавленное подсвечено зелёным — те же цвета, что в списке изменений чата. Читаете там же, где пишете.' },
+        { t: 'Решение рядом с правкой', d: 'Наведение или клик показывает над правкой маленький островок ✓ / ✕ — та же пилюля, что внизу. Выбранная правка обведена мягкой рамкой.' },
+        { t: 'Островок становится пультом', d: 'Пока есть правки, островок папки показывает файл и его место среди изменённых («Глава 1 · 1 из 2 ▾» — список файлов с числом правок), затем ‹ 1 из 3 › по правкам этого файла, глаз «без пометок», «Отклонить все» и «Принять все» в файле. Когда файл проверен — «Следующий файл →». После всех файлов островок возвращается к папке.' },
+        { t: 'Почему счётчик — правки, а файлы — в чипе', d: 'В одном файле может быть десять правок: если ‹ › шагает по файлам, правки внутри теряются. Поэтому две оси: чип файла (1 из 2) и стрелки по правкам.' },
+        { t: 'Над полем ввода — все файлы сразу', d: 'Пока хоть один файл ждёт, сверху в поле ввода чата строка «2 файла ждут решения» с «Отклонить все» и «Принять все» для всех файлов; раскрытие — список файлов, клик открывает файл. Островок решает в одном файле, поле ввода — во всех.' },
+        { t: 'Полоса на полях', d: 'Тонкая сиреневая полоса слева у абзаца, где ещё есть правка.' },
+        { t: 'Список изменений в ленте — тот же', d: 'Карточка «Изменения в папке» остаётся историей ответа: пока правки ждут — янтарная точка и число правок, потом обычные +/−.' },
+        { t: 'Всё отменяемо', d: 'Каждое решение — уведомление над островком с «Отменить». В шапке янтарная точка, пока правки ждут, затем зелёная ✓.' }
+      ].map((n, i) => ({ ...n, n: i + 1 }))
+     };
+  }
+}
+</script>
+</body>
+</html>

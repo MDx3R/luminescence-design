@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Комментарии · Подтверждение действия</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#F4F3EE}
+</style>
+</helmet>
+<!-- Обоснование решения (вне интерфейса) -->
+<section aria-label="Обоснование" style="width: 340px; height: 900px; box-sizing: border-box; padding: 28px 24px; background: #F4F3EE; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.4; color: #3D3B37">
+<div style="font-size: 12px; line-height: 1.35; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #75726B">Почему так</div>
+<sc-for list="{{notes}}" as="nt" hint-placeholder-count="6">
+<div style="display: flex; gap: 10px">
+<span style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 50%; background: #E8E8FB; color: #4A4ACF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">{{nt.n}}</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; color: #43413E">{{nt.t}}</span><span>{{nt.d}}</span></div>
+</div>
+</sc-for>
+<div style="margin-top: 4px; padding-top: 12px; border-top: 1px solid #E3E1D8; font-size: 12px; line-height: 1.35; color: #75726B">Попробуйте: Enter или «Разрешить», Esc; напишите в поле «что сделать иначе» — кнопки уйдут под поле. <button onClick="{{restart}}" class="lnk" style="font-size: 12px; line-height: 1.35">Начать заново</button></div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":340,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { notes: [
+        { t: 'Тот же слот, что и вопрос', d: 'Запрос разрешения встаёт на место поля ввода, как вопрос агента: одно место, где агент ждёт вас. Лента и документ остаются открыты.' },
+        { t: 'Что именно и с чем', d: 'Плитка-значок, вопрос одной строкой и только нужные подробности: запрос поиска или список файлов. Без кода вызова и названий инструментов.' },
+        { t: 'Опасное — отдельным цветом', d: 'Удаление — кнопка залита цветом опасности, текст на ней светлый. Рядом только «Отклонить».' },
+        { t: 'Можно ответить словами', d: 'Поле «Или скажите, что сделать иначе…» в том же подвале: пустое держит кнопки в своей строке, с первой буквы те же кнопки уходят под поле. Enter в поле отправляет этот ответ.' },
+        { t: 'Клавиши', d: 'Enter — главное действие, Esc — отклонить. Подсказки только во всплывающих подсказках кнопок.' },
+        { t: 'Решение остаётся в ленте', d: 'Тихая строка с ✓ или ✕ в ответе агента: «Поиск в интернете · разрешено один раз». У удаления там же «Вернуть» — отмена не прячется в корзину.' },
+        { t: 'По одному запросу', d: 'Если запросов несколько, они идут по очереди с «1 из 2»: следующий появляется, когда агент до него дошёл, а не все сразу.' }
+      ].map((n, i) => ({ ...n, n: i + 1 }))
+     };
+  }
+}
+</script>
+</body>
+</html>

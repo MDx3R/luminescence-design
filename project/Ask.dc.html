@@ -17,20 +17,20 @@ button{font-family:inherit}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #5B5BD6;outline-offset:2px}
 @media (max-width: 900px){.lum-side{display:none !important}}
 .tip{position:relative}
-.tip:hover::after,.tip:focus-visible::after{content:attr(data-tip);position:absolute;z-index:60;white-space:nowrap;padding:4px 8px;border-radius:6px;background:#1F1E1D;color:#FAF9F5;font:500 12px/1.35 Inter,system-ui,sans-serif;pointer-events:none}
+.tip:hover::after,.tip:focus-visible::after{content:attr(data-tip);position:absolute;z-index:60;white-space:nowrap;padding:4px 8px;border-radius:6px;background:#43413E;color:#FAF9F5;font:500 12px/1.35 Inter,system-ui,sans-serif;pointer-events:none}
 .tip-r:hover::after,.tip-r:focus-visible::after{left:calc(100% + 8px);top:50%;transform:translateY(-50%)}
 .tip-b:hover::after,.tip-b:focus-visible::after{top:calc(100% + 6px);left:50%;transform:translateX(-50%)}
 .tip-bl:hover::after,.tip-bl:focus-visible::after{top:calc(100% + 6px);right:0}
 .tip-t:hover::after,.tip-t:focus-visible::after{bottom:calc(100% + 6px);left:50%;transform:translateX(-50%)}
 .ib{width:30px;height:30px;border-radius:6px;border:0;background:transparent;color:#66645E;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
-.ib:hover{background:#EFEDE6;color:#1F1E1D}
-.ib-on,.ib-on:hover{background:#E8E6DC;color:#1F1E1D}
+.ib:hover{background:#EFEDE6;color:#43413E}
+.ib-on,.ib-on:hover{background:#E8E6DC;color:#43413E}
 .row:hover{background:#EFEDE6}.irow:hover>.row:not([aria-current="true"]),.irow:focus-within>.row:not([aria-current="true"]){background:#EFEDE6!important}.irow:has(.more-on)>.row,.irow:has(.is-open)>.row{background:#E8E6DC!important}
 .cite{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin:0 2px;border-radius:4px;border:0;background:#E8F0FE;color:#1D4ED8;font:500 10.5px/1 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;vertical-align:1px;cursor:pointer}
 .cite:hover{background:#D6E4FD}
 .spin{animation:lumspin .9s linear infinite}
 @keyframes lumspin{to{transform:rotate(360deg)}}
-.caret{display:inline-block;width:7px;height:14px;margin-left:2px;vertical-align:-2px;background:#1F1E1D;animation:lumblink 1s steps(2) infinite}
+.caret{display:inline-block;width:7px;height:14px;margin-left:2px;vertical-align:-2px;background:#43413E;animation:lumblink 1s steps(2) infinite}
 @keyframes lumblink{50%{opacity:0}}
 .pulse{animation:lumpulse 1.4s ease-in-out infinite}
 @keyframes lumpulse{50%{opacity:.35}}
@@ -40,55 +40,55 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 *::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}
 *::-webkit-scrollbar-thumb{background:#D6D3C9;border-radius:4px}
 .fu{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:4px 10px 4px 24px;border:0;border-radius:6px;background:transparent;text-align:left;font-size:16px;line-height:1.5;color:#66645E;cursor:pointer}
-.fu:hover{background:#EFEDE6;color:#1F1E1D}
+.fu:hover{background:#EFEDE6;color:#43413E}
 .fu .fu-e{position:absolute;left:8px;top:0;height:50%;width:10px;box-sizing:border-box;border-left:1px solid #DAD8CE;border-bottom:1px solid #DAD8CE;border-bottom-left-radius:8px}
 .fu .fu-c{position:absolute;left:8px;top:50%;bottom:0;width:1px;background:#DAD8CE}
 .fu .fu-go{margin-left:auto;display:inline-flex;color:#5B5BD6;opacity:0;transform:translateX(-4px);transition:opacity .12s,transform .12s}
 .fu:hover .fu-go{opacity:1;transform:none}
-.rz{width:100%;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:#1F1E1D;cursor:pointer;font-size:16px;text-align:left}
+.rz{width:100%;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:#43413E;cursor:pointer;font-size:16px;text-align:left}
 .rz:hover{background:#FAF9F5}
-.st{width:100%;display:flex;align-items:flex-start;gap:12px;padding:6px 8px;margin-left:0;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;color:#1F1E1D}
+.st{width:100%;display:flex;align-items:flex-start;gap:12px;padding:6px 8px;margin-left:0;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;color:#43413E}
 .st:hover{background:#F4F3EE}
-.src{flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;gap:6px;height:28px;box-sizing:border-box;padding:0 10px 0 5px;border-radius:999px;background:#FFFFFF;font-size:12px;color:#1F1E1D;border:1px solid #E8E6DC}
+.src{flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;gap:6px;height:28px;box-sizing:border-box;padding:0 10px 0 5px;border-radius:999px;background:#FFFFFF;font-size:12px;color:#43413E;border:1px solid #E8E6DC}
 .src:hover{background:#F4F3EE}
-.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px;border-radius:999px;border:0;background:transparent;color:#1F1E1D;cursor:pointer;font-size:14px;line-height:1.4}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px;border-radius:999px;border:0;background:transparent;color:#43413E;cursor:pointer;font-size:14px;line-height:1.4}
 .chip:hover{background:#EFEDE6}
 .chip-on,.chip-on:hover{background:#E8E6DC}
 .num{font-variant-numeric:tabular-nums}
 .tabs{display:flex;gap:16px;padding:0 16px;border-bottom:1px solid #E8E6DC}
 .tab{position:relative;height:36px;padding:0;border:0;background:transparent;font-size:14px;line-height:1.4;color:#75726B;cursor:pointer}
-.tab:hover{color:#1F1E1D}
-.tab-on{color:#1F1E1D;font-weight:500}
+.tab:hover{color:#43413E}
+.tab-on{color:#43413E;font-weight:500}
 .tab-on::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:#5B5BD6}
 .fld{display:flex;flex-direction:column;gap:6px}
 .lbl{font-size:12px;line-height:1.35;color:#66645E}
-.inp{height:32px;box-sizing:border-box;padding:0 10px;border-radius:8px;border:1px solid #DAD8CE;background:#FFFFFF;color:#1F1E1D;font:inherit;font-size:16px;min-width:0}
+.inp{height:32px;box-sizing:border-box;padding:0 10px;border-radius:8px;border:1px solid #DAD8CE;background:#FFFFFF;color:#43413E;font:inherit;font-size:16px;min-width:0}
 .inp:focus{outline:2px solid #5B5BD6;outline-offset:-1px;border-color:transparent}
 .seg{display:flex;gap:2px;padding:2px;border-radius:8px;background:#F0EEE7}
 .seg button{flex:1 1 0;height:26px;border:0;border-radius:6px;background:transparent;color:#66645E;font-size:12px;cursor:pointer}
-.seg button:hover{color:#1F1E1D}
-.seg .seg-on{background:#FFFFFF;color:#1F1E1D;font-weight:500;box-shadow:0 1px 2px rgba(31,30,29,0.10)}
-.mrow{width:100%;display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;color:#1F1E1D;font-size:14px;line-height:1.4}
+.seg button:hover{color:#43413E}
+.seg .seg-on{background:#FFFFFF;color:#43413E;font-weight:500;box-shadow:0 1px 2px rgba(31,30,29,0.10)}
+.mrow{width:100%;display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;color:#43413E;font-size:14px;line-height:1.4}
 .mrow:hover{background:#F4F3EE}
 .mrow-on,.mrow-on:hover{background:#F0EEE7}
 .acard{display:flex;flex-direction:column;gap:12px;padding:12px;border:1px solid #E8E6DC;border-radius:12px;background:#FFFFFF;transition:background .12s,border-color .12s}
 .tip-br:hover::after,.tip-br:focus-visible::after{top:calc(100% + 6px);left:0}
 .pick{position:absolute;z-index:40;display:flex;flex-direction:column;border-radius:12px;border:1px solid #E3E1D8;background:#FFFFFF;box-shadow:0 8px 24px rgba(31,30,29,0.12);overflow:hidden}
-.pick-head{display:flex;align-items:center;gap:4px;height:40px;flex:0 0 40px;padding:0 8px 0 4px;border-bottom:1px solid #F0EEE7;font-size:14px;line-height:1.4;font-weight:500;color:#1F1E1D}
-.pick-foot{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border:0;border-radius:6px;background:transparent;color:#1F1E1D;cursor:pointer;text-align:left;font-size:14px;line-height:1.4}
+.pick-head{display:flex;align-items:center;gap:4px;height:40px;flex:0 0 40px;padding:0 8px 0 4px;border-bottom:1px solid #F0EEE7;font-size:14px;line-height:1.4;font-weight:500;color:#43413E}
+.pick-foot{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border:0;border-radius:6px;background:transparent;color:#43413E;cursor:pointer;text-align:left;font-size:14px;line-height:1.4}
 .pick-foot:hover{background:#F4F3EE}
-.mname{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;max-width:100%;height:28px;margin-left:-6px;padding:0 6px;border:0;border-radius:8px;background:transparent;color:#1F1E1D;font:inherit;font-size:14px;line-height:1.4;font-weight:500;cursor:pointer}
+.mname{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;max-width:100%;height:28px;margin-left:-6px;padding:0 6px;border:0;border-radius:8px;background:transparent;color:#43413E;font:inherit;font-size:14px;line-height:1.4;font-weight:500;cursor:pointer}
 .mname:hover{background:#F0EEE7}
 .cb{position:relative;width:16px;height:16px;flex:0 0 16px;border-radius:5px;border:1.5px solid #C9C6BB;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
 .cb-on{background:#5B5BD6;border-color:#5B5BD6}
 .cb-imp{background:#EEEEFB;border-color:#B9B9EE}
 .acard-on{background:#F7F7FE;border-color:#DCDCF7}
-.combo{display:flex;align-items:center;gap:10px;height:44px;box-sizing:border-box;padding:0 10px;border:1px solid #DAD8CE;border-radius:10px;background:#FFFFFF;cursor:pointer;color:#1F1E1D}
+.combo{display:flex;align-items:center;gap:10px;height:44px;box-sizing:border-box;padding:0 10px;border:1px solid #DAD8CE;border-radius:10px;background:#FFFFFF;cursor:pointer;color:#43413E}
 .combo:hover{background:#FAF9F5}
 .ptile{width:24px;height:24px;flex:0 0 24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
 .fchip{flex:0 0 auto;height:24px;padding:0 9px;border:0;border-radius:999px;background:#F0EEE7;color:#66645E;font-size:12px;cursor:pointer}
-.fchip:hover{background:#E8E6DC;color:#1F1E1D}
-.fchip-on,.fchip-on:hover{background:#1F1E1D;color:#FAF9F5}
+.fchip:hover{background:#E8E6DC;color:#43413E}
+.fchip-on,.fchip-on:hover{background:#43413E;color:#FAF9F5}
 .trow{display:flex;align-items:center;gap:10px;padding:8px 2px}
 .sw{position:relative;width:30px;height:18px;flex:0 0 30px;border-radius:999px;border:0;padding:0;cursor:pointer;background:#DAD8CE;transition:background .12s}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(31,30,29,0.2);transition:transform .12s}
@@ -96,7 +96,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .sw-on::after{transform:translateX(12px)}
 .sw:disabled{cursor:default;opacity:.55}
 .disc{display:flex;align-items:center;gap:6px;height:28px;margin-left:-6px;padding:0 6px;border:0;border-radius:6px;background:transparent;color:#66645E;font-size:14px;line-height:1.4;cursor:pointer}
-.disc:hover{background:#F4F3EE;color:#1F1E1D}
+.disc:hover{background:#F4F3EE;color:#43413E}
 .att{position:relative;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 8px;border:1px solid #E8E6DC;border-radius:10px;background:#FFFFFF}
 .att .att-act{display:inline-flex;gap:2px;opacity:0;transition:opacity .12s}
 .att:hover .att-act,.att:focus-within .att-act{opacity:1}
@@ -108,12 +108,12 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 .tip-l:hover::after,.tip-l:focus-visible::after{right:calc(100% + 8px);top:50%;transform:translateY(-50%)}
 .tip-r:hover::after,.tip-r:focus-visible::after{left:calc(100% + 8px);top:50%;transform:translateY(-50%)}
 .tip-t:hover::after,.tip-t:focus-visible::after{bottom:calc(100% + 6px);left:50%;transform:translateX(-50%)}
-.btn-ink{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;border:0;background:#1F1E1D;color:#FAF9F5;cursor:pointer;font-size:14px;line-height:1.4;font-weight:500}
+.btn-ink{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;border:0;background:#43413E;color:#FAF9F5;cursor:pointer;font-size:14px;line-height:1.4;font-weight:500}
 .btn-ink:hover{background:#3D3B37}
 .btn-ink:disabled{background:#DAD8CE;color:#FFFFFF;cursor:default}
-.btn-line{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;border-radius:8px;border:1px solid #E3E1D8;background:#FFFFFF;color:#1F1E1D;cursor:pointer;font-size:14px;line-height:1.4}
+.btn-line{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;border-radius:8px;border:1px solid #E3E1D8;background:#FFFFFF;color:#43413E;cursor:pointer;font-size:14px;line-height:1.4}
 .btn-line:hover{background:#F4F3EE}
-.mi{width:100%;display:flex;align-items:center;gap:9px;height:36px;padding:0 8px;border-radius:6px;border:0;background:transparent;color:#1F1E1D;cursor:pointer;text-align:left;font-size:14px;line-height:1.4}
+.mi{width:100%;display:flex;align-items:center;gap:9px;height:36px;padding:0 8px;border-radius:6px;border:0;background:transparent;color:#43413E;cursor:pointer;text-align:left;font-size:14px;line-height:1.4}
 .mi:hover{background:#EFEDE6}
 .mi svg{color:#66645E;flex:0 0 16px}
 .mi-danger,.mi-danger svg{color:#C2410C}
@@ -121,12 +121,12 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 .sec .sec-add{opacity:0;transition:opacity .12s}
 .sec:hover .sec-add,.sec .sec-add:focus-visible{opacity:1}
 .irow{position:relative}
-.irow>.more{background:transparent!important}.irow:hover>.more,.irow>.more:hover,.irow:focus-within>.more{color:#1F1E1D}.irow .more{position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:5px;opacity:0}
+.irow>.more{background:transparent!important}.irow:hover>.more,.irow>.more:hover,.irow:focus-within>.more{color:#43413E}.irow .more{position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:5px;opacity:0}
 .irow:hover .more,.irow .more:focus-visible{opacity:1}
 .irow:hover .rmeta{visibility:hidden}
 .irow .hst{display:none}
 .irow:hover .hst{display:inline-flex}
-.li{width:100%;display:flex;align-items:center;gap:8px;height:36px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:#1F1E1D;cursor:pointer;text-align:left;font-size:14px;line-height:1.4}
+.li{width:100%;display:flex;align-items:center;gap:8px;height:36px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:#43413E;cursor:pointer;text-align:left;font-size:14px;line-height:1.4}
 .li:hover{background:#EFEDE6}.irow:hover>.li:not(.li-on),.irow:focus-within>.li:not(.li-on),.irow.is-open>.li:not(.li-on){background:#EFEDE6!important}.irow:hover>.li.li-on,.irow:focus-within>.li.li-on,.irow.is-open>.li.li-on{background:#E8E6DC!important}
 .li-on,.li-on:hover{background:#E8E6DC}
 .area{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;border:0;background:#E8F0FE;color:#1D4ED8;font-size:12px;cursor:pointer;white-space:nowrap}
@@ -137,88 +137,100 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radi
 .sug{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 6px;border-radius:999px;border:1px dashed #A5A5EC;background:#FFFFFF;color:#4A4ACF;font-size:12px;cursor:pointer;white-space:nowrap}
 .sug:hover{background:#F4F4FD}
 .addc{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:999px;border:0;background:transparent;color:#75726B;font-size:12px;cursor:pointer}
-.addc:hover{background:#F0EEE7;color:#1F1E1D}
+.addc:hover{background:#F0EEE7;color:#43413E}
 .bar{position:relative;height:4px;border-radius:2px;background:#EFEDE6;overflow:hidden}
 .bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#5B5BD6}
 .qrow{position:relative;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px}
 .qrow:hover{background:#FAF9F5}
 .qrow .qx{opacity:0}
 .qrow:hover .qx,.qrow .qx:focus-visible{opacity:1}
-.lcard{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #E8E6DC;border-radius:12px;background:#FFFFFF;cursor:pointer;text-align:left;font:inherit;color:#1F1E1D;transition:border-color .12s,box-shadow .12s}
+.lcard{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #E8E6DC;border-radius:12px;background:#FFFFFF;cursor:pointer;text-align:left;font:inherit;color:#43413E;transition:border-color .12s,box-shadow .12s}
 .lcard:hover{border-color:#D6D3C9;box-shadow:0 2px 8px rgba(31,30,29,0.06)}
 .lcard .lgo{opacity:0;transition:opacity .12s}
 .lcard:hover .lgo{opacity:1}
-.ttl{font-size:16px;font-weight:600;line-height:1.4;color:#1F1E1D}
-.starter{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:1px solid #E8E6DC;border-radius:10px;background:#FFFFFF;color:#1F1E1D;cursor:pointer;text-align:left;font:inherit;font-size:16px}
+.ttl{font-size:16px;font-weight:600;line-height:1.4;color:#43413E}
+.starter{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:1px solid #E8E6DC;border-radius:10px;background:#FFFFFF;color:#43413E;cursor:pointer;text-align:left;font:inherit;font-size:16px}
 .starter:hover{background:#FAF9F5;border-color:#D6D3C9}
 .starter .sgo{margin-left:auto;color:#5B5BD6;opacity:0}
 .starter:hover .sgo{opacity:1}
 .fade{-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
 .hue{width:20px;height:20px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(31,30,29,0.08)}
-.hue-on{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #1F1E1D}
+.hue-on{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #43413E}
 .lnk{border:0;background:transparent;padding:0;color:#4A4ACF;font:inherit;cursor:pointer}
 .lnk:hover{color:#2F2FA8}
 
-.ask{border:1px solid #DAD8CE;border-radius:14px;background:#FFFFFF;box-shadow:0 1px 3px rgba(31,30,29,0.12)}
-.opt{width:100%;display:flex;align-items:flex-start;gap:10px;padding:7px 8px;border:0;border-radius:8px;background:transparent;color:#1F1E1D;cursor:pointer;text-align:left;font:inherit;font-size:16px;line-height:1.5}
-.opt:hover{background:#F4F3EE}
-.kn{flex:0 0 20px;height:20px;border-radius:999px;background:#EFEDE6;color:#66645E;font-size:12px;font-weight:500;display:inline-flex;align-items:center;justify-content:center}
-.opt:hover .kn{background:#E3E1D8;color:#1F1E1D}
-.opt-on .kn,.opt-on:hover .kn{background:#5B5BD6;color:#FFFFFF}
-.cbx{flex:0 0 16px;width:16px;height:16px;margin:2px;border-radius:4px;box-sizing:border-box;border:1.5px solid #C9C6BB;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;color:#FFFFFF}
-.opt-on .cbx{border-color:#5B5BD6;background:#5B5BD6}
+:root{--duration-base:200ms;--ease-standard:cubic-bezier(0.2,0,0,1)}
+.ask{--mark:20px;border:1px solid #DAD8CE;border-radius:14px;background:#FFFFFF;box-shadow:0 1px 3px rgba(31,30,29,0.12);padding:16px}
+.ask .head{display:flex;align-items:center;gap:6px}
+.ask .lead{display:inline-flex;align-items:center;gap:6px}
+.ask .meta{font-size:12px;line-height:1.35;color:#75726B}
+.ask .pg{width:16px;height:16px;border:0;border-radius:6px;background:transparent;color:#66645E;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.ask .pg:hover:not(:disabled){background:#EFEDE6;color:#43413E}
+.ask .pg.off,.ask .pg:disabled{color:#A8A59B;cursor:default}
+.ask .body{margin-top:12px}
+.ask .q{padding:0 0 8px;font-size:16px;line-height:1.5;font-weight:500}
+.ask .opts{display:flex;flex-direction:column;margin:0 -8px}
+.opt{display:flex;align-items:flex-start;gap:8px;width:100%;padding:7px 8px;border:0;border-radius:8px;background:transparent;color:#43413E;text-align:left;font:inherit;font-size:16px;line-height:1.5;cursor:pointer}
+.opt:hover{background:#EFEDE6}
+.kn{flex:0 0 20px;width:20px;height:20px;margin-top:2px;border-radius:999px;background:#EFEDE6;color:#66645E;font-size:12px;font-weight:500;display:inline-flex;align-items:center;justify-content:center}
+.opt-on .kn,.opt-on:hover .kn{background:#5B5BD6;color:#FAF9F5}
+.cbx{flex:0 0 16px;width:16px;height:16px;margin:4px 2px 0;border-radius:4px;box-sizing:border-box;border:1px solid #DAD8CE;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;color:transparent}
+.opt-on .cbx{background:#5B5BD6;border-color:#5B5BD6;color:#FAF9F5}
+.ot{flex:1 1 0;min-width:0}
 .osub{display:block;font-size:12px;line-height:1.35;color:#75726B}
+.ask .pen{flex:0 0 20px;width:20px;height:20px;margin-top:2px;display:inline-flex;align-items:center;justify-content:center;color:#A8A59B}
+.ask .mine{flex:1 1 auto;min-width:0;display:flex;align-items:flex-start;gap:8px;padding:6px 0}
+.ask .foot{display:flex;align-items:flex-end;gap:6px}
+.ask .acts{display:flex;flex:0 0 auto;align-items:flex-start;gap:6px}
+.ask .foot.filled{flex-wrap:wrap}
+.ask .foot.filled .mine{flex-basis:100%;padding-bottom:0}
+.ask .foot.filled .acts{margin-left:auto}
+.ask .button{height:36px;padding:0 12px;border-radius:8px;border:1px solid transparent;background:transparent;color:#43413E;font-family:inherit;font-size:14px;line-height:1.4;cursor:pointer}
+.ask .button.quiet{color:#66645E}
+.ask .button.quiet:hover{background:#EFEDE6}
+.ask .button.fill{background:#43413E;color:#FAF9F5;font-weight:500}
+.ask .button.fill:hover{background:#43413E}
+.ask .button.fill:disabled{background:#DAD8CE;color:#FFFFFF;cursor:default}
 .btn-ghost{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:#66645E;font:inherit;font-size:14px;line-height:1.4;cursor:pointer}
-.btn-ghost:hover{background:#EFEDE6;color:#1F1E1D}
+.btn-ghost:hover{background:#EFEDE6;color:#43413E}
 .btn-danger{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;border:0;background:#C2410C;color:#FFFFFF;cursor:pointer;font-size:14px;line-height:1.4;font-weight:500}
 .btn-danger:hover{background:#A8380A}
-.ainp{flex:1 1 0;min-width:0;height:24px;padding:0;border:0;outline:none;background:transparent;font:inherit;font-size:16px;line-height:1.5;color:#1F1E1D;caret-color:#5B5BD6}
+.ainp{flex:1 1 auto;width:100%;min-width:0;margin:0;padding:0;border:0;outline:none;resize:none;overflow:hidden;background:transparent;font:inherit;font-size:16px;line-height:1.5;color:#43413E;caret-color:#5B5BD6}
 .ainp::placeholder{color:#A8A59B;opacity:1}
 .ainp:focus-visible{outline:none}
 .qline{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.4;color:#75726B}
-.wait{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#D97706}
-
+.wait{width:6px;height:6px;flex:0 0 6px;border-radius:999px;background:#D97706}
+.ask .wait{margin-left:calc((var(--mark) - 6px) / 2)}
 .arow:hover{background:#E8E6DC}.arow .aedit{opacity:0}.arow:hover .aedit,.arow .aedit:focus-visible{opacity:1}
-.rec{display:inline-flex;align-items:center;height:18px;padding:0 7px;margin-left:6px;border-radius:999px;background:#EEEEFB;color:#4A4ACF;font-size:11px;font-weight:500;vertical-align:1px}
+.rec{display:inline-flex;align-items:center;height:18px;margin-left:6px;padding:0 8px;border-radius:999px;background:#E8E8FB;color:#4A4ACF;font-size:12px;font-weight:500;vertical-align:1px}
 </style>
 </helmet>
-<div onKeyDown="{{onKey}}" tabIndex="-1" style="position: relative; outline: none; font-family: Inter, system-ui, sans-serif; color: #1F1E1D; background: #FAF9F5; font-size: 16px; line-height: 1.5; display: flex; width: 1780px; height: 900px; overflow: hidden">
+<div onKeyDown="{{onKey}}" tabIndex="-1" style="position: relative; outline: none; font-family: Inter, system-ui, sans-serif; color: #43413E; background: #FAF9F5; font-size: 16px; line-height: 1.5; display: flex; width: 1440px; height: 900px; overflow: hidden">
 <!-- ТУЛБАР -->
 <nav aria-label="Основные разделы" style="flex: 0 0 48px; height: 900px; box-sizing: border-box; padding: 10px 0; background: #F4F3EE; border-right: 1px solid #E8E6DC; display: flex; flex-direction: column; align-items: center; gap: 4px">
 <button class="ib tip tip-r" data-tip="Главная" aria-label="Главная" aria-pressed="false" style="width: 34px; height: 34px; margin-bottom: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #5B5BD6; box-shadow: 0 0 10px rgba(91,91,214,0.55)"></span></button>
-<button class="ib tip tip-r ib-on" data-tip="Папки и чаты" aria-label="Папки и чаты" aria-pressed="true" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></button>
-<button class="ib tip tip-r" data-tip="Мои агенты" aria-label="Мои агенты" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg></button>
-<button class="ib tip tip-r" data-tip="Библиотека агентов" aria-label="Библиотека агентов" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="2"></rect><path d="M17 14v6M14 17h6"></path></svg></button>
-<button class="ib tip tip-r" data-tip="Источники" aria-label="Источники" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"></path><path d="M12 6.5v14"></path></svg></button>
+<button class="ib tip tip-r ib-on" data-tip="Папки и чаты" aria-label="Папки и чаты" aria-pressed="true" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></button>
+<button class="ib tip tip-r" data-tip="Мои агенты" aria-label="Мои агенты" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></button>
+<button class="ib tip tip-r" data-tip="Библиотека агентов" aria-label="Библиотека агентов" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg></button>
+<button class="ib tip tip-r" data-tip="Источники" aria-label="Источники" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></button>
 <div style="flex: 1 1 0"></div>
-<button class="ib tip tip-r" data-tip="Настройки" aria-label="Настройки" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button>
+<button class="ib tip tip-r" data-tip="Настройки" aria-label="Настройки" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
 <button class="ib tip tip-r" data-tip="Аккаунт" aria-label="Аккаунт" style="width: 34px; height: 34px"><span style="width: 24px; height: 24px; border-radius: 50%; background: #E8E6DC; color: #66645E; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">Д</span></button>
 </nav>
 
 <main aria-label="Чат" style="position: relative; flex: 1 1 0; min-width: 0; height: 900px; display: flex; flex-direction: column; background: #FAF9F5">
-<div style="flex: 0 0 auto; display: flex; align-items: center; gap: 4px; height: 48px; padding: 0 8px; border-bottom: 1px solid #EFEDE6; background: #FAF9F5"><button onClick="{{toggleSide}}" class="ib tip tip-br" data-tip="{{sideTip}}" aria-label="{{sideTip}}" aria-pressed="{{sideOpen}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M9 4v16"></path></svg></button><span style="min-width: 0; margin-left: 4px; display: inline-flex; align-items: center; font-size: 16px; line-height: 1.4; white-space: nowrap; overflow: hidden"><span style="color: #75726B">ML-курсовая</span><span style="margin: 0 7px; color: #A8A59B" aria-hidden="true">/</span><span aria-hidden="true" style="display: inline-flex; flex: 0 0 auto; margin-right: 7px; color: #66645E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></span><span style="font-weight: 500; overflow: hidden; text-overflow: ellipsis">Обзор литературы по RAG</span></span><sc-if value="{{asking}}" hint-placeholder-val="{{ true }}"><span class="tip tip-b" data-tip="Ждёт вашего ответа" aria-label="Ждёт вашего ответа" style="display: inline-flex; width: 22px; height: 22px; margin-left: 6px; align-items: center; justify-content: center"><span class="wait"></span></span></sc-if><div style="flex: 1 1 0"></div><button class="ib tip tip-bl" data-tip="Показать панель" aria-label="Показать панель" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M15 4v16"></path></svg></button></div>
-<div style="flex: 1 1 0; min-height: 0; overflow-y: auto"><div style="max-width: 720px; margin: 0 auto; padding: 24px 24px 24px; display: flex; flex-direction: column; gap: 28px"><div style="display: flex; justify-content: flex-end"><div style="max-width: 80%; padding: 10px 14px; border-radius: 14px; background: #F0EEE7; font-size: 16px; line-height: 1.5">Собери обзор литературы по RAG для первой главы</div></div><div style="display: flex; flex-direction: column; gap: 14px"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.4; color: #75726B"><span aria-hidden="true" style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: #EEEEFB; color: #5B5BD6"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"></path><path d="M6.5 11.5v4c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4"></path><path d="M21.5 9.5v5"></path></svg></span><span style="font-weight: 600; color: #1F1E1D">Научный руководитель</span><span>Sonnet 5.5</span></div><div style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border: 1px solid #E8E6DC; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(31,30,29,0.04); font-size: 16px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg><span style="font-weight: 500">Рассуждения и действия</span><span style="color: #A8A59B">2 шага · 3,1 с</span></div><p style="margin: 0; font-size: 16px; line-height: 1.5">Прежде чем искать, уточню две вещи — от них зависит, что попадёт в обзор.</p></div><!-- Ответ на вопросы: реплика пользователя, но с вопросом над каждым ответом; карандаш при наведении снова открывает вопрос --><sc-if value="{{answered}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: flex-end"><div role="group" aria-label="Ваши ответы" style="width: 340px; max-width: 80%; padding: 6px; border-radius: 14px; background: #F0EEE7; display: flex; flex-direction: column"><sc-for list="{{ansRows}}" as="a" hint-placeholder-count="2"><div class="arow" style="position: relative; display: flex; flex-direction: column; gap: 1px; padding: 6px 34px 6px 8px; border-radius: 9px"><span style="font-size: 12px; line-height: 1.35; color: #75726B">{{a.q}}</span><sc-if value="{{a.given}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; line-height: 1.4">{{a.v}}</span></sc-if><sc-if value="{{a.skipped}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; line-height: 1.4; color: #75726B">Пропущено · решит агент</span></sc-if><button onClick="{{a.edit}}" class="ib tip tip-l aedit" data-tip="Изменить ответ" aria-label="Изменить ответ" style="position: absolute; right: 4px; top: 50%; margin-top: -13px; width: 26px; height: 26px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"></path></svg></button></div></sc-for></div></div></sc-if><sc-if value="{{working}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 14px"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.4; color: #75726B"><span aria-hidden="true" style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: #EEEEFB; color: #5B5BD6"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"></path><path d="M6.5 11.5v4c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4"></path><path d="M21.5 9.5v5"></path></svg></span><span style="font-weight: 600; color: #1F1E1D">Научный руководитель</span><span>Sonnet 5.5</span></div><div class="qline"><svg class="spin" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5B5BD6" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"></path></svg><span style="color: #1F1E1D">{{workTxt}}</span></div></div></sc-if><sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 14px"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.4; color: #75726B"><span aria-hidden="true" style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: #EEEEFB; color: #5B5BD6"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"></path><path d="M6.5 11.5v4c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4"></path><path d="M21.5 9.5v5"></path></svg></span><span style="font-weight: 600; color: #1F1E1D">Научный руководитель</span><span>Sonnet 5.5</span></div><div style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border: 1px solid #E8E6DC; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(31,30,29,0.04); font-size: 16px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg><span style="font-weight: 500">Рассуждения и действия</span><span style="color: #A8A59B">4 шага · 18,4 с</span></div><p style="margin: 0; font-size: 16px; line-height: 1.5">{{doneTxt}}</p></div></sc-if></div></div>
+<div style="flex: 0 0 auto; display: flex; align-items: center; gap: 4px; height: 48px; padding: 0 8px; border-bottom: 1px solid #EFEDE6; background: #FAF9F5"><button onClick="{{toggleSide}}" class="ib tip tip-br" data-tip="{{sideTip}}" aria-label="{{sideTip}}" aria-pressed="{{sideOpen}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M9 4v16"></path></svg></button><span style="min-width: 0; margin-left: 4px; display: inline-flex; align-items: center; font-size: 16px; line-height: 1.4; white-space: nowrap; overflow: hidden"><span style="color: #75726B">ML-курсовая</span><span style="margin: 0 8px; color: #A8A59B" aria-hidden="true">/</span><span aria-hidden="true" style="display: inline-flex; flex: 0 0 auto; margin-right: 8px; color: #66645E"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></span><span style="font-weight: 500; overflow: hidden; text-overflow: ellipsis">Обзор литературы по RAG</span></span><sc-if value="{{asking}}" hint-placeholder-val="{{ true }}"><span class="tip tip-b" data-tip="Ждёт вашего ответа" aria-label="Ждёт вашего ответа" style="display: inline-flex; width: 22px; height: 22px; margin-left: 6px; align-items: center; justify-content: center"><span class="wait"></span></span></sc-if><div style="flex: 1 1 0"></div><button class="ib tip tip-bl" data-tip="Показать панель" aria-label="Показать панель" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M15 4v16"></path></svg></button></div>
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto"><div style="max-width: 720px; margin: 0 auto; padding: 24px 24px 24px; display: flex; flex-direction: column; gap: 28px"><div style="display: flex; justify-content: flex-end"><div style="max-width: 80%; padding: 10px 14px; border-radius: 14px; background: #F0EEE7; font-size: 16px; line-height: 1.5">Собери обзор литературы по RAG для первой главы</div></div><div style="display: flex; flex-direction: column; gap: 14px"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.4; color: #75726B"><span aria-hidden="true" style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: #EEEEFB; color: #5B5BD6"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"></path><path d="M6.5 11.5v4c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4"></path><path d="M21.5 9.5v5"></path></svg></span><span style="font-weight: 600; color: #43413E">Научный руководитель</span><span>Sonnet 5.5</span></div><div style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border: 1px solid #E8E6DC; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(31,30,29,0.04); font-size: 16px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg><span style="font-weight: 500">Рассуждения и действия</span><span style="color: #A8A59B">2 шага · 3,1 с</span></div><p style="margin: 0; font-size: 16px; line-height: 1.5">Прежде чем искать, уточню две вещи — от них зависит, что попадёт в обзор.</p></div><!-- Ответ на вопросы: реплика пользователя, но с вопросом над каждым ответом; карандаш при наведении снова открывает вопрос --><sc-if value="{{answered}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: flex-end"><div role="group" aria-label="Ваши ответы" style="width: 340px; max-width: 80%; padding: 6px; border-radius: 14px; background: #F0EEE7; display: flex; flex-direction: column"><sc-for list="{{ansRows}}" as="a" hint-placeholder-count="2"><div class="arow" style="position: relative; display: flex; flex-direction: column; gap: 1px; padding: 6px 34px 6px 8px; border-radius: 9px"><span style="font-size: 12px; line-height: 1.35; color: #75726B">{{a.q}}</span><sc-if value="{{a.given}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; line-height: 1.4">{{a.v}}</span></sc-if><sc-if value="{{a.skipped}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; line-height: 1.4; color: #75726B">Пропущено · решит агент</span></sc-if><button onClick="{{a.edit}}" class="ib tip tip-l aedit" data-tip="Изменить ответ" aria-label="Изменить ответ" style="position: absolute; right: 4px; top: 50%; margin-top: -13px; width: 26px; height: 26px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"></path></svg></button></div></sc-for></div></div></sc-if><sc-if value="{{working}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 14px"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.4; color: #75726B"><span aria-hidden="true" style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: #EEEEFB; color: #5B5BD6"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"></path><path d="M6.5 11.5v4c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4"></path><path d="M21.5 9.5v5"></path></svg></span><span style="font-weight: 600; color: #43413E">Научный руководитель</span><span>Sonnet 5.5</span></div><div class="qline"><svg class="spin" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5B5BD6" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"></path></svg><span style="color: #43413E">{{workTxt}}</span></div></div></sc-if><sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 14px"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.4; color: #75726B"><span aria-hidden="true" style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: #EEEEFB; color: #5B5BD6"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"></path><path d="M6.5 11.5v4c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4"></path><path d="M21.5 9.5v5"></path></svg></span><span style="font-weight: 600; color: #43413E">Научный руководитель</span><span>Sonnet 5.5</span></div><div style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border: 1px solid #E8E6DC; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(31,30,29,0.04); font-size: 16px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg><span style="font-weight: 500">Рассуждения и действия</span><span style="color: #A8A59B">4 шага · 18,4 с</span></div><p style="margin: 0; font-size: 16px; line-height: 1.5">{{doneTxt}}</p></div></sc-if></div></div>
 <div style="flex: 0 0 auto; padding: 0 24px 18px"><div style="max-width: 720px; margin: 0 auto"><sc-if value="{{asking}}" hint-placeholder-val="{{ true }}"><!-- ВОПРОС АССИСТЕНТА: занимает место поля ввода — тот же размер и то же место -->
-<div class="ask" role="group" aria-label="Вопрос агента"><div style="display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 6px 0 14px"><span class="wait" aria-hidden="true"></span><span style="font-size: 12px; line-height: 1.35; color: #75726B">Вопрос агента</span><span style="flex: 1 1 0"></span><sc-if value="{{many}}" hint-placeholder-val="{{ true }}"><button onClick="{{prev}}" disabled="{{noPrev}}" class="ib tip tip-t" data-tip="Предыдущий вопрос" aria-label="Предыдущий вопрос" style="width: 26px; height: 26px; opacity: {{prevOp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button><span class="num" style="font-size: 12px; line-height: 1.35; color: #75726B">{{stepTxt}}</span><button onClick="{{next}}" disabled="{{noNext}}" class="ib tip tip-t" data-tip="Следующий вопрос" aria-label="Следующий вопрос" style="width: 26px; height: 26px; opacity: {{nextOp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button></sc-if></div><div style="padding: 0 14px 8px; font-size: 16px; line-height: 1.5; font-weight: 500">{{q}}</div><div role="listbox" aria-label="{{q}}" aria-multiselectable="{{multi}}" style="padding: 0 6px; display: flex; flex-direction: column"><sc-for list="{{opts}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" class="{{o.cls}}" role="option" aria-selected="{{o.on}}"><sc-if value="{{o.single}}" hint-placeholder-val="{{ true }}"><span class="kn">{{o.n}}</span></sc-if><sc-if value="{{o.multi}}" hint-placeholder-val="{{ false }}"><span class="cbx" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></sc-if><span style="flex: 1 1 0; min-width: 0"><span>{{o.l}}</span><sc-if value="{{o.rec}}" hint-placeholder-val="{{ false }}"><span class="rec">рекомендую</span></sc-if><sc-if value="{{o.hasSub}}" hint-placeholder-val="{{ true }}"><span class="osub">{{o.s}}</span></sc-if></span></button></sc-for><label class="opt" style="cursor: text"><span style="flex: 0 0 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; color: #A8A59B"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"></path></svg></span><input value="{{custom}}" onChange="{{onCustom}}" onKeyDown="{{onCustomKey}}" placeholder="Свой вариант…" aria-label="Свой вариант" class="ainp"><sc-if value="{{hasCustom}}" hint-placeholder-val="{{ false }}"><button onClick="{{sendCustom}}" class="tip tip-t" data-tip="Ответить · Enter" aria-label="Ответить" style="width: 24px; height: 24px; margin: -2px 0; border-radius: 999px; border: 0; background: #1F1E1D; color: #FAF9F5; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button></sc-if></label></div><div style="display: flex; align-items: center; gap: 6px; padding: 6px 8px 8px"><span style="flex: 1 1 0"></span><button onClick="{{skip}}" class="btn-ghost">Пропустить</button><sc-if value="{{multi}}" hint-placeholder-val="{{ false }}"><button onClick="{{submit}}" disabled="{{noSel}}" class="btn-ink tip tip-t" data-tip="Enter">Ответить</button></sc-if></div></div>
-</sc-if><sc-if value="{{free}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DAD8CE; border-radius: 14px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(31,30,29,0.12)"><label style="display: block; padding: 10px 14px 4px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Сообщение агенту</span><textarea rows="2" placeholder="Спросите что-нибудь… # — документ или источник" class="ainp" style="width: 100%; height: auto; resize: none; font-size: 16px; line-height: 1.5"></textarea></label><div style="display: flex; align-items: center; gap: 4px; padding: 4px 8px 8px"><button class="ib tip tip-t" data-tip="Прикрепить документ или файл" aria-label="Прикрепить документ или файл"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 11.5-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"></path></svg></button><button class="chip" style="font-size: 12px; color: #3D3B37"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#66645E" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"></path><path d="M12 6.5v14"></path></svg>Все источники<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div style="flex: 1 1 0"></div><button class="chip" style="font-size: 12px; padding-left: 5px"><span style="width: 18px; height: 18px; flex: 0 0 18px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; background: #EEEEFB; color: #5B5BD6" aria-hidden="true">У</span>Универсальный<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><span style="width: 1px; height: 16px; background: #E3E1D8" aria-hidden="true"></span><button class="chip" style="font-size: 12px; font-weight: 500; color: #4A4ACF"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="qa-cmp"><stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop><stop offset="1" stop-color="#5B5BD6" stop-opacity="0"></stop></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#qa-cmp)"></circle><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z" fill="#5B5BD6" stroke="#5B5BD6" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="12.3" cy="11.8" r="3.2" fill="#5B5BD6"></circle></svg>Auto<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><button class="ib tip tip-t" data-tip="Голосовой ввод" aria-label="Голосовой ввод"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path><path d="M12 17.5V21"></path></svg></button><button class="tip tip-t" data-tip="Отправить · Enter" aria-label="Отправить" style="width: 30px; height: 30px; border-radius: 999px; border: 0; background: #1F1E1D; color: #FAF9F5; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button></div></div></sc-if></div></div>
+<div class="ask" role="group" aria-label="Вопрос агента"><div class="head"><span class="lead"><span class="wait" aria-hidden="true"></span><span class="meta">Вопрос агента</span></span><span style="flex: 1 1 0"></span><sc-if value="{{many}}" hint-placeholder-val="{{ true }}"><button onClick="{{prev}}" disabled="{{noPrev}}" class="{{prevCls}}" type="button" data-tip="Предыдущий вопрос" aria-label="Предыдущий вопрос"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><span class="meta">{{stepTxt}}</span><button onClick="{{next}}" disabled="{{noNext}}" class="{{nextCls}}" type="button" data-tip="Следующий вопрос" aria-label="Следующий вопрос"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></sc-if></div><div class="body"><div class="q">{{q}}</div><div class="opts" role="listbox" aria-label="{{q}}" aria-multiselectable="{{multi}}"><sc-for list="{{opts}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" class="{{o.cls}}" type="button" role="option" aria-selected="{{o.on}}"><sc-if value="{{o.single}}" hint-placeholder-val="{{ true }}"><span class="kn">{{o.n}}</span></sc-if><sc-if value="{{o.multi}}" hint-placeholder-val="{{ false }}"><span class="cbx" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span></sc-if><span class="ot"><span>{{o.l}}</span><sc-if value="{{o.rec}}" hint-placeholder-val="{{ false }}"><span class="rec">рекомендую</span></sc-if><sc-if value="{{o.hasSub}}" hint-placeholder-val="{{ true }}"><span class="osub">{{o.s}}</span></sc-if></span></button></sc-for></div></div><div class="{{footCls}}"><div class="mine"><span class="pen" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg></span><textarea rows="1" value="{{custom}}" onChange="{{onCustom}}" onKeyDown="{{onCustomKey}}" placeholder="Свой вариант…" aria-label="Свой вариант" class="ainp"></textarea></div><div class="acts"><button onClick="{{skip}}" class="button quiet" type="button">Пропустить</button><sc-if value="{{multi}}" hint-placeholder-val="{{ false }}"><button onClick="{{submit}}" disabled="{{noSel}}" class="button fill" type="button">Ответить</button></sc-if></div></div></div>
+</sc-if><sc-if value="{{free}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DAD8CE; border-radius: 14px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(31,30,29,0.12)"><label style="display: block; padding: 10px 14px 4px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Сообщение агенту</span><textarea rows="2" placeholder="Спросите что-нибудь… # — документ или источник" class="ainp" style="width: 100%; height: auto; resize: none; font-size: 16px; line-height: 1.5"></textarea></label><div style="display: flex; align-items: center; gap: 4px; padding: 4px 8px 8px"><button class="ib tip tip-t" data-tip="Прикрепить документ или файл" aria-label="Прикрепить документ или файл"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 11.5-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"></path></svg></button><button class="chip" style="font-size: 12px; color: #3D3B37"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#66645E" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"></path><path d="M12 6.5v14"></path></svg>Все источники<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div style="flex: 1 1 0"></div><button class="chip" style="font-size: 12px; padding-left: 5px"><span style="width: 18px; height: 18px; flex: 0 0 18px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; background: #EEEEFB; color: #5B5BD6" aria-hidden="true">У</span>Универсальный<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><span style="width: 1px; height: 16px; background: #E3E1D8" aria-hidden="true"></span><button class="chip" style="font-size: 12px; font-weight: 500; color: #4A4ACF"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="qa-cmp"><stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop><stop offset="1" stop-color="#5B5BD6" stop-opacity="0"></stop></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#qa-cmp)"></circle><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z" fill="#5B5BD6" stroke="#5B5BD6" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="12.3" cy="11.8" r="3.2" fill="#5B5BD6"></circle></svg>Auto<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><button class="ib tip tip-t" data-tip="Голосовой ввод" aria-label="Голосовой ввод"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path><path d="M12 17.5V21"></path></svg></button><button class="tip tip-t" data-tip="Отправить · Enter" aria-label="Отправить" style="width: 30px; height: 30px; border-radius: 999px; border: 0; background: #43413E; color: #FAF9F5; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button></div></div></sc-if></div></div>
 </main>
-<!-- Обоснование решения (вне интерфейса) -->
-<section aria-label="Обоснование" style="flex: 0 0 340px; height: 900px; box-sizing: border-box; padding: 28px 24px; border-left: 1px dashed #DAD8CE; background: #F4F3EE; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.4; color: #3D3B37">
-<div style="font-size: 12px; line-height: 1.35; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #75726B">Почему так</div>
-<sc-for list="{{notes}}" as="nt" hint-placeholder-count="6">
-<div style="display: flex; gap: 10px">
-<span style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 50%; background: #E8E8FB; color: #4A4ACF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">{{nt.n}}</span>
-<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; color: #1F1E1D">{{nt.t}}</span><span>{{nt.d}}</span></div>
-</div>
-</sc-for>
-<div style="margin-top: 4px; padding-top: 12px; border-top: 1px solid #E3E1D8; font-size: 12px; line-height: 1.35; color: #75726B">Попробуйте: цифры 1–3 или клик; «Свой вариант…» и Enter; ‹ › в шапке вопроса; «Пропустить»; после ответа наведите на ответ и нажмите карандаш. <button onClick="{{restart}}" class="lnk" style="font-size: 12px; line-height: 1.35">Начать заново</button></div>
-</section>
 <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
-<div role="status" style="position: absolute; left: {{toastX}}px; bottom: 28px; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 8px 0 14px; border-radius: 10px; background: #1F1E1D; color: #FAF9F5; font-size: 14px; line-height: 1.4; box-shadow: 0 8px 24px rgba(31,30,29,0.2); white-space: nowrap">{{toast}}<sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}"><button onClick="{{undo}}" style="height: 26px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: #A5A5EC; font: inherit; font-weight: 500; cursor: pointer">Отменить</button></sc-if><span style="width: 4px"></span></div>
+<div role="status" style="position: absolute; left: {{toastX}}px; bottom: 28px; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 8px 0 14px; border-radius: 10px; background: #43413E; color: #FAF9F5; font-size: 14px; line-height: 1.4; box-shadow: 0 8px 24px rgba(31,30,29,0.2); white-space: nowrap">{{toast}}<sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}"><button onClick="{{undo}}" style="height: 26px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: #A5A5EC; font: inherit; font-weight: 500; cursor: pointer">Отменить</button></sc-if><span style="width: 4px"></span></div>
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1780,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 
 const QS = [
   { k: 'period', short: 'Период', q: 'За какой период брать публикации?', multi: false, opts: [
@@ -233,8 +245,92 @@ const QS = [
 const SKIP = '—';
 const INIT = () => ({ step: 0, ans: {}, sel: { src: [0, 1] }, custom: { period: '', src: '' }, phase: 'ask', edited: false, toast: null });
 
+function armAskFoot() {
+  var foot = document.querySelector('.ask .foot');
+  if (!foot) return;
+  var field = foot.querySelector('textarea');
+  var acts = foot.querySelector('.acts');
+  var mine = foot.querySelector('.mine');
+  if (!field || !acts || !mine) return;
+  if (foot._armed) {
+    if (!foot._gliding && field._sync) field._sync(false);
+    return;
+  }
+  foot._armed = true;
+  var root = getComputedStyle(document.documentElement);
+  var dur = parseFloat(root.getPropertyValue('--duration-base')) || 200;
+  var bez = (root.getPropertyValue('--ease-standard').match(/[\d.]+/g) || ['0.2', '0', '0', '1']).map(Number);
+  var x1 = bez[0], y1 = bez[1], x2 = bez[2], y2 = bez[3];
+  var job = 0;
+  function grow() {
+    field.style.height = 'auto';
+    field.style.height = field.scrollHeight + 'px';
+  }
+  function ease(t) {
+    var u = t;
+    for (var i = 0; i < 5; i++) {
+      var a = 1 - u, x = 3 * a * a * u * x1 + 3 * a * u * u * x2 + u * u * u, dxdt = 3 * a * a * x1 + 6 * a * u * (x2 - x1) + 3 * u * u * (1 - x2);
+      if (Math.abs(x - t) < 0.001) break;
+      u = Math.min(1, Math.max(0, u - (x - t) / (dxdt || 1)));
+    }
+    var b = 1 - u;
+    return 3 * b * b * u * y1 + 3 * b * u * u * y2 + u * u * u;
+  }
+  function release() {
+    foot._gliding = false;
+    foot.style.height = '';
+    foot.style.overflow = '';
+    foot.style.alignContent = '';
+    foot.style.alignItems = '';
+    mine.style.flexShrink = '';
+    acts.style.flexShrink = '';
+    acts.style.transform = '';
+  }
+  function glide(dx, dy, h0, h1) {
+    cancelAnimationFrame(job);
+    foot._gliding = true;
+    acts.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+    foot.style.overflow = 'hidden';
+    foot.style.height = Math.round(h0) + 'px';
+    var t0 = performance.now();
+    function frame(now) {
+      var t = Math.min(1, (now - t0) / dur);
+      var k = ease(t);
+      if (t < 1) {
+        acts.style.transform = 'translate(' + Math.round(dx * (1 - k)) + 'px,' + Math.round(dy * (1 - k)) + 'px)';
+        foot.style.height = Math.round(h0 + (h1 - h0) * k) + 'px';
+        job = requestAnimationFrame(frame);
+      } else release();
+    }
+    job = requestAnimationFrame(frame);
+  }
+  function sync(animate) {
+    var filled = field.value.trim().length > 0;
+    if (foot.classList.contains('filled') === filled) { grow(); return; }
+    cancelAnimationFrame(job);
+    release();
+    var h0 = foot.getBoundingClientRect().height;
+    var first = animate ? acts.getBoundingClientRect() : null;
+    foot.classList.toggle('filled', filled);
+    grow();
+    foot.style.alignItems = 'flex-start';
+    foot.style.alignContent = 'flex-start';
+    mine.style.flexShrink = '0';
+    acts.style.flexShrink = '0';
+    var h1 = foot.getBoundingClientRect().height;
+    if (!first) return;
+    var last = acts.getBoundingClientRect();
+    glide(Math.round(first.left - last.left), Math.round(first.top - last.top), h0, h1);
+  }
+  field._sync = sync;
+  field.addEventListener('input', function () { sync(true); });
+  sync(false);
+}
+
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { ...INIT(), sideOpen: false }; }
+  componentDidMount() { armAskFoot(); }
+  componentDidUpdate() { armAskFoot(); }
   flash(t, undo) { this.setState({ toast: t }); this.undoFn = undo || null; clearTimeout(this.tt); this.tt = setTimeout(() => { this.undoFn = null; this.setState({ toast: null }); }, undo ? 6000 : 2600); }
 
   renderVals() {
@@ -268,8 +364,9 @@ class Component extends DCLogic {
       workTxt: 'Ищу публикации' + yrs + '…',
       doneTxt: (st.edited ? 'Пересобрал с новыми ответами. ' : '') + 'Нашёл 14 публикаций' + yrs + ' и собрал черновик обзора: три поколения RAG, метрики качества ответов и применение в вузах. Черновик — в документе «Глава 1. Обзор литературы».',
       many: QS.length > 1, stepTxt: (st.step + 1) + ' из ' + QS.length,
-      noPrev: st.step === 0, prevOp: st.step === 0 ? 0.4 : 1,
-      noNext: !(st.step < QS.length - 1 && st.ans[k]), nextOp: st.step < QS.length - 1 && st.ans[k] ? 1 : 0.4,
+      noPrev: st.step === 0, prevCls: 'pg tip tip-t' + (st.step === 0 ? ' off' : ''),
+      noNext: !(st.step < QS.length - 1 && st.ans[k]), nextCls: 'pg tip tip-t' + (st.step < QS.length - 1 && st.ans[k] ? '' : ' off'),
+      footCls: 'foot' + (cust ? ' filled' : ''),
       prev: () => { if (st.step > 0) this.setState({ step: st.step - 1 }); },
       next: () => { if (st.step < QS.length - 1 && st.ans[k]) this.setState({ step: st.step + 1 }); },
       q: q.q, multi: q.multi,
@@ -278,8 +375,14 @@ class Component extends DCLogic {
         return { ...o, n: i + 1, single: !q.multi, multi: q.multi, rec: !!o.rec, hasSub: !!o.s, on, cls: 'opt' + (on ? ' opt-on' : ''), pick: () => pick(i) };
       }),
       custom: st.custom[k] || '', hasCustom: !!cust,
-      onCustom: (e) => this.setState({ custom: { ...st.custom, [k]: e.target.value } }),
-      onCustomKey: (e) => { if (e.key === 'Enter' && cust) { e.preventDefault(); if (q.multi) submitMulti(); else answer(cust); } },
+      onCustom: (e) => this.setState({ custom: { ...this.state.custom, [k]: e.target.value } }),
+      onCustomKey: (e) => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        const v = (e.target.value || '').trim();
+        if (q.multi) { const parts = sel.map((i) => q.opts[i].l); if (v) parts.push(v); if (parts.length) answer(parts.join(', ')); }
+        else if (v) answer(v);
+      },
       sendCustom: () => { if (q.multi) submitMulti(); else if (cust) answer(cust); },
       skip: () => answer(SKIP),
       submit: submitMulti, noSel: !sel.length && !cust,
