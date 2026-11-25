@@ -35,7 +35,7 @@
 .button:focus-visible,.button.is-focus{outline:2px solid var(--accent);outline-offset:2px}
 
 .icon-button{width:var(--control-sm);height:var(--control-sm);border-radius:var(--radius-sm);border:0;background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0}
-.icon-button.toolbar{width:34px;height:34px}
+.icon-button.toolbar{width:var(--control-lg);height:var(--control-lg)}
 .icon-button.hov{background:var(--hover);color:var(--ink)}
 .icon-button.on{background:var(--selected);color:var(--ink)}
 .icon-button.foc{outline:2px solid var(--accent);outline-offset:2px}
@@ -45,14 +45,14 @@
 .field.line::placeholder{color:var(--faint)}
 .field.line.is-focus,.field.line:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-.switch{width:36px;height:20px;border-radius:var(--radius-pill);background:var(--fill);position:relative;flex:0 0 36px}
+.switch{width:var(--row-h);height:var(--status);border-radius:var(--radius-pill);background:var(--fill);position:relative;flex:0 0 var(--row-h)}
 .switch i{position:absolute;top:var(--space-0\.5);left:var(--space-0\.5);width:var(--icon-md);height:var(--icon-md);border-radius:var(--radius-pill);background:var(--surface);box-shadow:var(--shadow-hairline);font-style:normal}
 
 kbd,.kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);border-radius:var(--radius-pill);border:0;background:var(--hover);color:var(--muted);font:500 12px/1 Inter,system-ui,sans-serif;white-space:nowrap}
 
 .tooltip{display:inline-flex;align-items:center;gap:var(--space-1\.5);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);background:var(--ink);color:var(--on-ink);font:500 12px/1.3 Inter,system-ui,sans-serif;white-space:nowrap}
 
-.toast{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) 14px;border-radius:var(--radius-md);background:var(--ink);color:var(--on-ink);font-size:14px;box-shadow:var(--shadow-pop)}
+.toast{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--toast-pad-x);border-radius:var(--radius-md);background:var(--ink);color:var(--on-ink);font-size:14px;box-shadow:var(--shadow-pop)}
 
 .tabs{display:flex;gap:var(--space-0\.5);padding:var(--space-0\.5);border-radius:var(--radius-md);background:var(--fill)}
 .tabs button{flex:1;height:var(--seg-h);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;padding:0}

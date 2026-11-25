@@ -22,7 +22,7 @@ button{font:inherit;cursor:pointer}
 .row.on,.frow:hover .row.on,.frow.is-hover .row.on{background:var(--selected)}
 .tile{width:20px;height:20px;flex:0 0 20px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
 .loose{width:20px;height:20px;flex:0 0 20px;box-sizing:border-box;border-radius:5px;border:1px dashed var(--line-control);display:inline-flex;align-items:center;justify-content:center;color:var(--subtle)}
-.spin{width:14px;height:14px;flex:0 0 14px;box-sizing:border-box;border-radius:var(--radius-pill);border:1.6px solid var(--line-control);border-top-color:var(--accent);animation:spin .9s linear infinite}
+.spin{width:14px;height:14px;flex:0 0 14px;box-sizing:border-box;border-radius:var(--radius-pill);border:var(--spin-border, 1.8px) solid var(--line-control);border-top-color:var(--accent);animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
 .disc{width:20px;height:20px;flex:0 0 20px}

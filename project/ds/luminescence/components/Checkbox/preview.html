@@ -12,11 +12,11 @@ body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/
 .head{font-size:14px;line-height:1.4;font-weight:600;text-align:center}
 .ghost{visibility:hidden}
 .item{display:inline-flex;align-items:center;gap:var(--space-2);height:var(--row-h);font-size:16px;line-height:1}
-.cb{width:16px;height:16px;flex:0 0 16px;box-sizing:border-box;border-radius:5px;border:1.5px solid #C9C6BB;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;color:#FFFFFF}
+.cb{width:var(--icon-md);height:var(--icon-md);flex:0 0 var(--icon-md);box-sizing:border-box;border-radius:var(--radius-check);border:var(--check-border) solid var(--line-check);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;color:var(--surface)}
 .cb svg{display:none}
 .cb.on{background:var(--accent);border-color:var(--accent)}
 .cb.on svg{display:block}
-.cb.via{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
+.cb.via{background:var(--check-via);border-color:var(--check-via-line);color:var(--accent)}
 .cb.via svg{display:block}
 .state{height:var(--row-h);display:flex;align-items:center;font-size:16px;line-height:1}
 </style></head>
