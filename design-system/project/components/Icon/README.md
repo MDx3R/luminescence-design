@@ -4,6 +4,7 @@
 
 ## Правила
 
+- Единый рендер одноцветных иконок (как в превью компонентов, так и на артбордах): inline `<svg class="icon" width="…" height="…" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--stroke-<size>)" stroke-linecap="round" stroke-linejoin="round">` с путями из `assets/Icons/*.svg`. CSS-маска `.glyph` не используется.
 - 18px и 16px: `--icon-lg` со стилями `ui-title` и `ui`. Зазор `--space-2`.
 - 16px и 14px: `--icon-md` со стилем `ui-row`. Зазор `--space-2`, как в строке боковой панели, у участника и в шапке сущности.
 - Шеврон чипа остаётся 12px при тексте 12px, зазор `--space-1`. Иконки 14px нет.
