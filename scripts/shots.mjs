@@ -28,6 +28,59 @@ const PROFILE_MAX = 1200;
 const PROFILE_PAD = 40;
 const PROFILE_SIDE = 272;
 const PROFILE_GAP = 56;
+const FONTS_CSS =
+  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap";
+
+// Выполняется в контексте страницы или фрейма артборда.
+async function ensureDesignFonts() {
+  const hasInter = [...document.querySelectorAll('link[rel="stylesheet"]')].some((link) =>
+    link.href.includes("family=Inter"),
+  );
+  if (!hasInter) {
+    if (!document.querySelector('link[rel="preconnect"][href="https://fonts.googleapis.com"]')) {
+      const pre = document.createElement("link");
+      pre.rel = "preconnect";
+      pre.href = "https://fonts.googleapis.com";
+      document.head.appendChild(pre);
+    }
+    await new Promise((resolve, reject) => {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = FONTS_CSS;
+      link.onload = () => resolve();
+      link.onerror = () => reject(new Error("Не загрузился CSS Google Fonts с Inter"));
+      document.head.appendChild(link);
+    });
+  }
+  await document.fonts.ready;
+  const sample = "Сохранить Аналитик литературы";
+  const loads = [];
+  for (const size of [10.5, 12, 14, 16, 18, 20]) {
+    for (const weight of [400, 500, 600]) {
+      loads.push(document.fonts.load(`${weight} ${size}px Inter`, sample));
+    }
+  }
+  for (const size of [10.5, 12, 14]) {
+    for (const weight of [400, 500]) {
+      loads.push(document.fonts.load(`${weight} ${size}px "JetBrains Mono"`, "[1]"));
+    }
+  }
+  await Promise.all(loads);
+  for (let attempt = 0; attempt < 100; attempt++) {
+    const loaded = [...document.fonts].some(
+      (face) => face.family === "Inter" && face.status === "loaded",
+    );
+    if (loaded && document.fonts.check("400 14px Inter", sample)) break;
+    await document.fonts.load("400 14px Inter", sample);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  if (!document.fonts.check("400 14px Inter", sample)) {
+    throw new Error("Inter не подключён: кириллица рисуется запасным шрифтом");
+  }
+  if (![...document.fonts].some((face) => face.family === "Inter" && face.status === "loaded")) {
+    throw new Error("нет загруженной грани webfont Inter");
+  }
+}
 
 function serverUrl(file) {
   const meta = JSON.parse(readFileSync(file, "utf8"));
@@ -161,13 +214,13 @@ async function shootComponents(browser) {
       const html = readFileSync(path.join(systemRoot, "components", name, "preview.html"), "utf8");
       const ids = shotIds(html, name);
       await page.goto(`http://shots.local/components/${name}/preview.html`, {
-        waitUntil: "domcontentloaded",
+        waitUntil: "load",
       });
       await page.addStyleTag({ content: css });
       await page.evaluate(() => {
         document.documentElement.dataset.theme = "light";
       });
-      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(ensureDesignFonts);
       const found = await page.evaluate((probe) => {
         const declared = (el) => {
           const widths = [];
@@ -250,7 +303,7 @@ async function shootComponents(browser) {
           },
           { markup: shot.html, pad: PAD, width },
         );
-        await page.evaluate(() => document.fonts.ready);
+        await page.evaluate(ensureDesignFonts);
         await page.locator("#stage").screenshot({
           path: path.join(dir, `${shot.id}.png`),
           animations: "disabled",
@@ -329,14 +382,14 @@ async function shootArtboards(browser) {
       viewport: { width: Math.max(1680, board.w + 80), height: Math.max(1100, board.h + 80) },
     });
     try {
-      await page.goto(url, { waitUntil: "domcontentloaded" });
+      await page.goto(url, { waitUntil: "load" });
       const iframe = page.locator(`iframe[title="${file}"]`);
       await iframe.waitFor({ state: "attached", timeout: 20000 });
       await iframe.scrollIntoViewIfNeeded();
       await page.frameLocator(`iframe[title="${file}"]`).locator("body").waitFor();
       await prepareBoard(page, file);
       const frame = page.frameLocator(`iframe[title="${file}"]`);
-      await frame.locator("body").evaluate(() => document.fonts.ready);
+      await frame.locator("body").evaluate(ensureDesignFonts);
       await page.evaluate((title) => {
         const node = document.querySelector(`iframe[title="${title}"]`);
         const keep = new Set();
