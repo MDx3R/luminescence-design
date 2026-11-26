@@ -1,0 +1,345 @@
+// Две независимые съёмки. make shots вызывает их по очереди.
+// shootComponents читает preview.html и пишет shots/components.
+// shootArtboards читает холст и пишет shots/artboards.
+
+import { chromium } from "playwright";
+import { readFileSync, readdirSync, mkdirSync, rmSync, existsSync, statSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const systemRoot = path.join(root, "design-system", "project");
+const shotsRoot = path.join(root, "shots");
+const PAD = 16;
+const SHOT_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const PROBE = 1680;
+// Колонка чата, главной и вопроса на макетах: max-width 720px. Токена у неё нет.
+const COLUMN = 720;
+// Сетка профиля: max-width 1200, поля 40, бок 272, зазор 56. Токенов у этих величин нет.
+const PROFILE_MAX = 1200;
+const PROFILE_PAD = 40;
+const PROFILE_SIDE = 272;
+const PROFILE_GAP = 56;
+
+function serverUrl(file) {
+  const meta = JSON.parse(readFileSync(file, "utf8"));
+  if (typeof meta.url !== "string") throw new Error(`Нет адреса сервера в ${path.basename(file)}.`);
+  return meta.url;
+}
+
+function pngSize(buf) {
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
+
+function componentNames() {
+  return readdirSync(path.join(systemRoot, "components"))
+    .filter((name) => name !== "Cover" && existsSync(path.join(systemRoot, "components", name, "preview.html")))
+    .sort();
+}
+
+function shotIds(html, name) {
+  const ids = [];
+  const seen = new Set();
+  for (const match of html.matchAll(/data-shot="([^"]*)"/g)) {
+    const id = match[1];
+    if (!SHOT_ID.test(id)) throw new Error(`${name}: data-shot="${id}" должно быть из латиницы, цифр и дефиса`);
+    if (seen.has(id)) throw new Error(`${name}: data-shot="${id}" повторяется`);
+    seen.add(id);
+    ids.push(id);
+  }
+  if (ids.length === 0) throw new Error(`${name}: в preview.html нет data-shot`);
+  return ids;
+}
+
+async function systemCss(browser) {
+  const page = await browser.newPage({ deviceScaleFactor: 1, viewport: { width: 1440, height: 900 } });
+  try {
+    await page.goto(serverUrl(path.join(root, "design-system", ".artifact-server.json")), { waitUntil: "domcontentloaded" });
+    await page.getByTestId("ds-jump-components").click();
+    await page.getByTestId("ds-comp-Activity").scrollIntoViewIfNeeded();
+    const frame = page.frameLocator('iframe[title="Activity preview"]');
+    await frame.locator("body").waitFor({ timeout: 20000 });
+    const css = await frame.locator("style").evaluateAll((nodes) =>
+      nodes.map((node) => node.textContent || "").filter((text) => text.includes("--bg:") || text.includes("scrollbar-width")).join("\n")
+    );
+    if (!css.includes("--bg:")) throw new Error("Страница системы не отдала таблицу токенов.");
+    return css;
+  } finally {
+    await page.close();
+  }
+}
+
+function tokenPx(name) {
+  const tokens = readFileSync(path.join(systemRoot, "tokens.json"), "utf8");
+  const match = tokens.match(new RegExp(`"name": "${name}"\\s*,\\s*"value": "(\\d+)px"`));
+  if (!match) throw new Error(`нет токена ${name}`);
+  return Number(match[1]);
+}
+
+function layoutSlots() {
+  const canvas = JSON.parse(readFileSync(path.join(root, "project", "canvas.json"), "utf8"));
+  const widths = [...new Set(
+    Object.values(canvas.boards).filter((board) => board.is_interactive !== false).map((board) => board.w)
+  )];
+  if (widths.length !== 1) throw new Error("у интерактивных артбордов разная ширина");
+  const board = widths[0];
+  const rail = tokenPx("rail-w");
+  const folder = tokenPx("sidebar-w");
+  const sources = tokenPx("sidebar-sources");
+  const agents = tokenPx("sidebar-agents");
+  const profile = Math.min(PROFILE_MAX, board - rail) - PROFILE_PAD * 2 - PROFILE_SIDE - PROFILE_GAP;
+  return {
+    bare: board - rail,
+    folder: board - rail - folder,
+    sources: board - rail - sources,
+    agents: board - rail - agents,
+    column: COLUMN,
+    profile,
+  };
+}
+
+function fitWidth(name, id, shot, slots) {
+  const grows = shot.wide - shot.narrow > 24;
+  const stretches = shot.percent || shot.fr || shot.spacer || shot.child;
+  if (!grows || !stretches) return shot.percent || shot.fr ? shot.wide : 0;
+  if (shot.wide < PROBE - 180) return shot.wide;
+  if (name === "WorkspaceHeader") {
+    if (id === "loose-chat") return slots.bare;
+    if (id === "source") return slots.sources;
+    if (id === "preset") return slots.agents;
+    return slots.folder;
+  }
+  if (name === "Document") return slots.folder;
+  if (name === "Chart" || name === "Activity") return slots.profile;
+  return slots.column;
+}
+
+async function shootComponents(browser) {
+  const slots = layoutSlots();
+  const css = await systemCss(browser);
+  const page = await browser.newPage({
+    deviceScaleFactor: 1,
+    locale: "ru-RU",
+    timezoneId: "Europe/Moscow",
+    viewport: { width: PROBE, height: 1200 },
+  });
+  const written = new Set();
+  try {
+    await page.route("http://shots.local/**", (route) => {
+      const rel = decodeURIComponent(new URL(route.request().url()).pathname).replace(/^\/+/, "");
+      const file = path.resolve(systemRoot, rel);
+      if (file !== systemRoot && !file.startsWith(systemRoot + path.sep)) return route.abort();
+      if (!existsSync(file) || !statSync(file).isFile()) return route.abort();
+      return route.fulfill({ path: file });
+    });
+    for (const name of componentNames()) {
+      const html = readFileSync(path.join(systemRoot, "components", name, "preview.html"), "utf8");
+      const ids = shotIds(html, name);
+      await page.goto(`http://shots.local/components/${name}/preview.html`, { waitUntil: "domcontentloaded" });
+      await page.addStyleTag({ content: css });
+      await page.evaluate(() => {
+        document.documentElement.dataset.theme = "light";
+      });
+      await page.evaluate(() => document.fonts.ready);
+      const found = await page.evaluate((probe) => {
+        const declared = (el) => {
+          const widths = [];
+          const columns = [];
+          const take = (rule) => {
+            const width = rule.style.getPropertyValue("width");
+            const grid = rule.style.getPropertyValue("grid-template-columns");
+            if (width) widths.push(width);
+            if (grid) columns.push(grid);
+          };
+          take(el);
+          for (const sheet of document.styleSheets) {
+            let rules = [];
+            try { rules = [...sheet.cssRules]; } catch { continue; }
+            for (const rule of rules) {
+              if (rule.type !== CSSRule.STYLE_RULE) continue;
+              try { if (!el.matches(rule.selectorText)) continue; } catch { continue; }
+              take(rule);
+            }
+          }
+          return { percent: widths.some((value) => value.includes("%")), fr: columns.some((value) => value.includes("fr")) };
+        };
+        const shots = [...document.querySelectorAll("[data-shot]")];
+        const read = () => shots.map((el) => {
+          const nodes = [...el.querySelectorAll("*")];
+          const spacers = nodes.filter((node) => parseFloat(getComputedStyle(node).flexGrow) > 0);
+          return {
+            id: el.getAttribute("data-shot"),
+            width: Math.round(el.getBoundingClientRect().width),
+            spacer: spacers.reduce((max, node) => Math.max(max, node.getBoundingClientRect().width), 0),
+            kids: nodes.map((node) => Math.round(node.getBoundingClientRect().width)),
+          };
+        });
+        document.body.style.width = "900px";
+        const narrow = read();
+        document.body.style.width = `${probe}px`;
+        const wide = read();
+        document.body.style.width = "";
+        return shots.map((el, index) => ({
+          id: el.getAttribute("data-shot"),
+          html: el.outerHTML,
+          narrow: narrow[index].width,
+          wide: wide[index].width,
+          spacer: wide[index].spacer - narrow[index].spacer > 8,
+          child: wide[index].kids.some((value, kid) => value - narrow[index].kids[kid] > 24),
+          ...declared(el),
+        }));
+      }, PROBE);
+      const got = new Set(found.map((shot) => shot.id));
+      for (const id of ids) if (!got.has(id)) throw new Error(`${name}: data-shot="${id}" не собрался`);
+      const dir = path.join(shotsRoot, "components", name);
+      mkdirSync(dir, { recursive: true });
+      const files = new Set();
+      for (const shot of found) {
+        if (!ids.includes(shot.id)) continue;
+        const width = fitWidth(name, shot.id, shot, slots);
+        await page.evaluate(({ markup, pad, width }) => {
+          const inner = width ? `<div id="fit" style="width:${width}px">${markup}</div>` : markup;
+          document.body.innerHTML = `<div id="stage" style="display:inline-block;width:max-content;padding:${pad}px;background:var(--bg)">${inner}</div>`;
+          document.body.style.margin = "0";
+          document.body.style.padding = "0";
+          document.body.style.background = "var(--bg)";
+        }, { markup: shot.html, pad: PAD, width });
+        await page.evaluate(() => document.fonts.ready);
+        await page.locator("#stage").screenshot({
+          path: path.join(dir, `${shot.id}.png`),
+          animations: "disabled",
+          scale: "css",
+        });
+        files.add(`${shot.id}.png`);
+        console.log(`components/${name}/${shot.id}.png${width ? ` ${width}` : ""}`);
+      }
+      for (const file of readdirSync(dir)) if (!files.has(file)) rmSync(path.join(dir, file), { force: true });
+      written.add(name);
+    }
+  } finally {
+    await page.close();
+  }
+  const dir = path.join(shotsRoot, "components");
+  if (existsSync(dir)) {
+    for (const name of readdirSync(dir)) if (!written.has(name)) rmSync(path.join(dir, name), { recursive: true, force: true });
+  }
+}
+
+async function prepareBoard(page, title) {
+  await page.evaluate((title) => {
+    const node = document.querySelector(`iframe[title="${title}"]`);
+    if (!(node instanceof HTMLElement)) throw new Error(`нет фрейма ${title}`);
+    let layer = node.parentElement;
+    while (layer && getComputedStyle(layer).transform === "none") layer = layer.parentElement;
+    if (!layer) throw new Error(`нет слоя масштаба у ${title}`);
+    let x = 0;
+    let y = 0;
+    let current = node;
+    while (current && current !== layer) {
+      x += current.offsetLeft;
+      y += current.offsetTop;
+      const next = current.offsetParent;
+      if (!(next instanceof HTMLElement)) break;
+      current = next;
+    }
+    layer.style.transform = `translate(${-x}px, ${-y}px)`;
+    let parent = node.parentElement;
+    while (parent) {
+      parent.style.overflow = "visible";
+      parent = parent.parentElement;
+    }
+    const keep = new Set();
+    let ancestor = node;
+    while (ancestor) {
+      keep.add(ancestor);
+      ancestor = ancestor.parentElement;
+    }
+    const hideChrome = (root) => {
+      const nodes = root.querySelectorAll ? [...root.querySelectorAll("*")] : [];
+      for (const el of nodes) {
+        if (el instanceof HTMLElement && !keep.has(el) && !el.contains(node)) el.style.setProperty("visibility", "hidden", "important");
+        if (el.shadowRoot) hideChrome(el.shadowRoot);
+      }
+    };
+    hideChrome(document);
+  }, title);
+}
+
+async function shootArtboards(browser) {
+  const canvas = JSON.parse(readFileSync(path.join(root, "project", "canvas.json"), "utf8"));
+  const url = serverUrl(path.join(root, ".artifact-server.json"));
+  const boards = Object.entries(canvas.boards)
+    .filter(([, board]) => board.is_interactive !== false)
+    .sort(([a], [b]) => a.localeCompare(b));
+  const files = [];
+  for (const [file, board] of boards) {
+    const page = await browser.newPage({
+      deviceScaleFactor: 1,
+      locale: "ru-RU",
+      timezoneId: "Europe/Moscow",
+      viewport: { width: Math.max(1680, board.w + 80), height: Math.max(1100, board.h + 80) },
+    });
+    try {
+      await page.goto(url, { waitUntil: "domcontentloaded" });
+      const iframe = page.locator(`iframe[title="${file}"]`);
+      await iframe.waitFor({ state: "attached", timeout: 20000 });
+      await iframe.scrollIntoViewIfNeeded();
+      await page.frameLocator(`iframe[title="${file}"]`).locator("body").waitFor();
+      await prepareBoard(page, file);
+      const frame = page.frameLocator(`iframe[title="${file}"]`);
+      await frame.locator("body").evaluate(() => document.fonts.ready);
+      await page.evaluate((title) => {
+        const node = document.querySelector(`iframe[title="${title}"]`);
+        const keep = new Set();
+        let ancestor = node;
+        while (ancestor) {
+          keep.add(ancestor);
+          ancestor = ancestor.parentElement;
+        }
+        const hideChrome = (root) => {
+          const nodes = root.querySelectorAll ? [...root.querySelectorAll("*")] : [];
+          for (const el of nodes) {
+            if (el instanceof HTMLElement && !keep.has(el) && !el.contains(node)) el.style.setProperty("visibility", "hidden", "important");
+            if (el.shadowRoot) hideChrome(el.shadowRoot);
+          }
+        };
+        hideChrome(document);
+      }, file);
+      await frame.locator("html").evaluate(() => {
+        for (const el of document.querySelectorAll("*")) {
+          if ([...el.attributes].some((attr) => attr.name.startsWith("data-baoyu"))) el.style.setProperty("display", "none", "important");
+        }
+      });
+      const png = await frame.locator("html").screenshot({
+        animations: "disabled",
+        scale: "css",
+      });
+      const size = pngSize(png);
+      if (size.width !== board.w || size.height !== board.h) {
+        throw new Error(`${file}: кадр ${size.width}×${size.height}, в canvas.json ${board.w}×${board.h}`);
+      }
+      files.push({ name: `${file.replace(/\.dc\.html$/, "")}.png`, png });
+    } finally {
+      await page.close();
+    }
+  }
+  const dir = path.join(shotsRoot, "artboards");
+  mkdirSync(dir, { recursive: true });
+  const keep = new Set();
+  for (const file of files) {
+    writeFileSync(path.join(dir, file.name), file.png);
+    keep.add(file.name);
+    console.log(`artboards/${file.name}`);
+  }
+  for (const name of readdirSync(dir)) {
+    if (!keep.has(name) && statSync(path.join(dir, name)).isFile()) rmSync(path.join(dir, name), { force: true });
+  }
+}
+
+const browser = await chromium.launch();
+try {
+  await shootComponents(browser);
+  await shootArtboards(browser);
+} finally {
+  await browser.close();
+}

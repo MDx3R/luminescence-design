@@ -79,7 +79,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <div class="board">
 <div>
 <p class="cap">Быстрое меню</p>
-<div class="pop pick" role="menu" aria-label="Модель ответа">
+<div class="pop pick" role="menu" aria-label="Модель ответа" data-shot="quick-menu">
 <div class="list">
 <button class="q on" type="button" role="menuitemradio" aria-checked="true">
 <span class="tile qa" aria-hidden="true"><img src="../../assets/Icons/quick-actions.svg" alt="" width="24" height="24"></span><span class="col"><span class="nm auto">Auto</span><span class="d">Модель подбирается под каждый запрос</span></span>
@@ -98,7 +98,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </div>
 <div>
 <p class="cap">Каталог</p>
-<div class="pop pick cat" role="listbox" aria-label="Каталог моделей">
+<div class="pop pick cat" role="listbox" aria-label="Каталог моделей" data-shot="catalog">
 <div class="hd">
 <button class="back" type="button" aria-label="Назад"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-left.svg);width:16px;height:16px" aria-hidden="true"></i></button>
 <input placeholder="Модель или провайдер…" aria-label="Поиск модели">
@@ -126,7 +126,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </div>
 <div>
 <p class="cap">Выбрана Claude Sonnet 5.5</p>
-<div class="pop pick" role="menu" aria-label="Модель ответа, выбрана Claude Sonnet 5.5">
+<div class="pop pick" role="menu" aria-label="Модель ответа, выбрана Claude Sonnet 5.5" data-shot="sonnet-selected">
 <div class="list">
 <button class="q" type="button" role="menuitemradio" aria-checked="false">
 <span class="tile qa" aria-hidden="true"><img src="../../assets/Icons/quick-actions.svg" alt="" width="24" height="24"></span><span class="col"><span class="nm auto">Auto</span><span class="d">Модель подбирается под каждый запрос</span></span>
@@ -144,7 +144,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </div>
 <div>
 <p class="cap">Каталог, введён запрос</p>
-<div class="pop pick cat" role="listbox" aria-label="Каталог моделей, запрос sonnet, выбрана Claude Sonnet 5.5">
+<div class="pop pick cat" role="listbox" aria-label="Каталог моделей, запрос sonnet, выбрана Claude Sonnet 5.5" data-shot="catalog-query">
 <div class="hd">
 <i class="glyph" style="--glyph:url(../../assets/Icons/search.svg);width:16px;height:16px" aria-hidden="true"></i>
 <input value="sonnet" aria-label="Поиск модели">
@@ -172,7 +172,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </div>
 <div class="span">
 <p class="cap">Страница агента</p>
-<div class="form">
+<div class="form" data-shot="agent-page">
 <div class="ttl">Модель</div>
 <div class="acard">
 <span class="atile qa" aria-hidden="true"><img src="../../assets/Icons/quick-actions.svg" alt="" width="24" height="24"></span>
@@ -203,7 +203,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <button class="disc" type="button" aria-expanded="false"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px" aria-hidden="true"></i>Параметры генерации</button>
 </div>
 <p class="cap next">Auto выключен</p>
-<div class="mcard">
+<div class="mcard" data-shot="auto-off">
 <span class="atile" aria-hidden="true">A</span>
 <span class="stack"><span class="nm">Claude Sonnet 5.5<i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></span><span class="sub">Anthropic · 1M · баланс · $$</span></span>
 <button class="sw off" type="button" role="switch" aria-checked="false" aria-label="Auto"><i></i></button>

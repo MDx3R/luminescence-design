@@ -48,7 +48,7 @@ button{font:inherit;cursor:pointer}
 
 <div>
 <p class="cap">Поле, с чипом агента · пустое</p>
-<div class="pop box" role="dialog" aria-label="Комментарий к фрагменту">
+<div class="pop box" role="dialog" aria-label="Комментарий к фрагменту" data-shot="agent-chip-empty">
 <div class="field">
 <p class="txt"><span class="at">@Аналитик литературы</span> <span class="ph">Что сделать с фрагментом?</span></p>
 </div>
@@ -58,7 +58,7 @@ button{font:inherit;cursor:pointer}
 
 <div>
 <p class="cap">Поле, с чипом агента · с текстом</p>
-<div class="pop box" role="dialog" aria-label="Комментарий к фрагменту">
+<div class="pop box" role="dialog" aria-label="Комментарий к фрагменту" data-shot="agent-chip-filled">
 <div class="field">
 <p class="txt">дополни содержание из <span class="with">источника X <span class="at">@Аналитик литературы</span></span></p>
 </div>
@@ -68,7 +68,7 @@ button{font:inherit;cursor:pointer}
 
 <div>
 <p class="cap">Заметка без чипа · пустая</p>
-<p class="frag"><span class="mark">В образовательном контексте это особенно важно, потому что студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст.</span></p>
+<p class="frag" data-shot="note-empty"><span class="mark">В образовательном контексте это особенно важно, потому что студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст.</span></p>
 <div class="pop box" role="dialog" aria-label="Заметка к фрагменту">
 <div class="field"><p class="txt ph">Заметка к фрагменту. @ — позвать агента</p></div>
 <div class="foot"><button class="send note" type="button" aria-label="Сохранить заметку · Enter"><i class="glyph" style="--glyph:url(../../assets/Icons/send.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
@@ -77,7 +77,7 @@ button{font:inherit;cursor:pointer}
 
 <div>
 <p class="cap">Заметка без чипа · с текстом</p>
-<p class="frag"><span class="mark">В образовательном контексте это особенно важно, потому что студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст.</span></p>
+<p class="frag" data-shot="note-filled"><span class="mark">В образовательном контексте это особенно важно, потому что студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст.</span></p>
 <div class="pop box" role="dialog" aria-label="Заметка к фрагменту">
 <div class="field"><p class="txt">проверить, что ссылки ведут на обзор, а не на пересказ</p></div>
 <div class="foot"><button class="send note" type="button" aria-label="Сохранить заметку · Enter"><i class="glyph" style="--glyph:url(../../assets/Icons/send.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
@@ -86,7 +86,7 @@ button{font:inherit;cursor:pointer}
 
 <div>
 <p class="cap">Комментарии к фрагменту</p>
-<div class="box thread" role="dialog" aria-label="Комментарии к фрагменту">
+<div class="pop box thread" role="dialog" aria-label="Комментарии к фрагменту" data-shot="thread">
 <div class="msg">
 <div class="who"><span class="av me" aria-hidden="true">Д</span><b>Вы</b><span class="when"> · сейчас</span></div>
 <p><span class="at2">@Аналитик литературы</span> добавь пример из обзора</p>
@@ -101,7 +101,7 @@ button{font:inherit;cursor:pointer}
 
 <div>
 <p class="cap">Предложенная правка</p>
-<div class="pill" role="toolbar" aria-label="Предложенная правка">
+<div class="pill" role="toolbar" aria-label="Предложенная правка" data-shot="suggested-edit">
 <button class="c t" type="button" aria-label="Тред с Аналитиком литературы"><span class="tile">А</span>Аналитик литературы</button>
 <i></i>
 <button class="r" type="button" aria-label="Другой вариант"><i class="glyph" style="--glyph:url(../../assets/Icons/rotate-cw.svg);width:16px;height:16px" aria-hidden="true"></i></button>

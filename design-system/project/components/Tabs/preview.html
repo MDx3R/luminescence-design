@@ -22,14 +22,14 @@ button{font:inherit;cursor:pointer}
 </style></head>
 <body>
 <div class="col">
-<div class="tabs" role="tablist" aria-label="Тип источника">
+<div class="tabs" role="tablist" aria-label="Тип источника" data-shot="source-type">
 <button type="button" class="is-on" role="tab" aria-selected="true" aria-label="Все"><i class="glyph" style="--glyph:url(../../assets/Icons/layout-grid.svg);width:16px;height:16px" aria-hidden="true"></i></button>
 <button type="button" class="is-hover" role="tab" aria-label="Файлы"><i class="glyph" style="--glyph:url(../../assets/Icons/document.svg);width:16px;height:16px" aria-hidden="true"></i></button>
 <button type="button" role="tab" aria-label="Ссылки"><i class="glyph" style="--glyph:url(../../assets/Icons/globe.svg);width:16px;height:16px" aria-hidden="true"></i></button>
 <button type="button" class="is-focus" role="tab" aria-label="Сохранённые"><i class="glyph" style="--glyph:url(../../assets/Icons/bookmark.svg);width:16px;height:16px" aria-hidden="true"></i></button>
 </div>
 </div>
-<div class="tabs text names" role="tablist" aria-label="Тип источника, подписи">
+<div class="tabs text names" role="tablist" aria-label="Тип источника, подписи" data-shot="source-type-labels">
 <button type="button" class="is-on" role="tab" aria-selected="true">Все</button>
 <button type="button" class="is-hover" role="tab" aria-selected="false">Файлы</button>
 <button type="button" role="tab" aria-selected="false">Ссылки</button>
@@ -38,7 +38,7 @@ button{font:inherit;cursor:pointer}
 <div class="fields">
 <div class="fld">
 <span class="lbl">Глубина рассуждений</span>
-<div class="tabs text" role="radiogroup" aria-label="Глубина рассуждений">
+<div class="tabs text" role="radiogroup" aria-label="Глубина рассуждений" data-shot="reasoning-depth">
 <button type="button" class="is-on" role="radio" aria-checked="true" title="При модели Auto глубину тоже выбирает Auto">Гибкая</button>
 <button type="button" role="radio" aria-checked="false" disabled aria-disabled="true" title="При модели Auto глубину тоже выбирает Auto">Низкая</button>
 <button type="button" role="radio" aria-checked="false" disabled aria-disabled="true" title="При модели Auto глубину тоже выбирает Auto">Средняя</button>
@@ -47,7 +47,7 @@ button{font:inherit;cursor:pointer}
 </div>
 <div class="fld">
 <span class="lbl">Длинная история</span>
-<div class="tabs text" role="radiogroup" aria-label="Длинная история">
+<div class="tabs text" role="radiogroup" aria-label="Длинная история" data-shot="long-history">
 <button type="button" class="is-on" role="radio" aria-checked="true" title="Старые сообщения сжимаются в краткое содержание">Сжимать</button>
 <button type="button" role="radio" aria-checked="false" title="Агент видит только последние сообщения">Окно</button>
 </div>

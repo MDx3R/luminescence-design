@@ -121,12 +121,12 @@ button{font:inherit;cursor:pointer}
 
 <section>
 <p class="cap">Реплика человека</p>
-<div class="right"><div class="bubble">Как оформить в списке литературы препринт с arXiv по ГОСТ?</div></div>
+<div class="right" data-shot="user"><div class="bubble">Как оформить в списке литературы препринт с arXiv по ГОСТ?</div></div>
 </section>
 
 <section>
 <p class="cap">Ответ пишется</p>
-<div class="reply">
+<div class="reply" data-shot="writing">
 <div class="who"><span class="av" aria-hidden="true">У</span><b>Универсальный</b><span>Sonnet 5.5</span></div>
 <div class="trace">
 <div class="rz">
@@ -148,7 +148,7 @@ button{font:inherit;cursor:pointer}
 
 <section>
 <p class="cap">Результат вопроса</p>
-<div class="right">
+<div class="right" data-shot="question-result">
 <div class="qbub" role="group" aria-label="Ваши ответы">
 <div class="ans hover">
 <span class="q">За какой период брать публикации?</span>
@@ -165,7 +165,7 @@ button{font:inherit;cursor:pointer}
 
 <section>
 <p class="cap">Результат разрешения</p>
-<div class="reply">
+<div class="reply" data-shot="permission-result">
 <div class="who"><span class="av wait" aria-hidden="true">А</span><b>Аналитик литературы</b><span>Sonnet 5.5</span></div>
 <div class="dline"><i class="glyph ok" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i><span>Поиск в интернете · разрешено один раз</span></div>
 <div class="dline"><i class="glyph" style="--glyph:url(../../assets/Icons/close.svg);width:16px;height:16px;color:var(--subtle)" aria-hidden="true"></i><span>Удаление черновиков · отклонено</span></div>
@@ -175,22 +175,22 @@ button{font:inherit;cursor:pointer}
 
 <section>
 <p class="cap">Что дальше</p>
-<div class="tree" role="list" aria-label="Что дальше">
+<div class="tree" role="list" aria-label="Что дальше" data-shot="next">
 <div class="fu hover" role="listitem"><span class="elbow"></span><span class="stem"></span><span>Оформить весь список литературы по ГОСТ</span><span class="go" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/arrow-right.svg);width:16px;height:16px" aria-hidden="true"></i></span></div>
 <div class="fu" role="listitem"><span class="elbow"></span><span class="stem"></span><span>Проверить список на ошибки оформления</span></div>
 <button class="fu" type="button" role="listitem"><span class="elbow"></span><span class="book" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:12px;height:12px" aria-hidden="true"></i></span><span class="save">Сохранить как источник</span></button>
 </div>
 <div class="states">
 <p class="cap">В работе</p>
-<div class="tree" role="list" aria-label="Сохранение в работе">
+<div class="tree" role="list" aria-label="Сохранение в работе" data-shot="saving">
 <div class="fu still" role="listitem"><span class="elbow"></span><span class="book work" aria-hidden="true"><i class="glyph spin" style="--glyph:url(../../assets/Icons/loader-circle.svg);width:12px;height:12px" aria-hidden="true"></i></span><span>В работе</span></div>
 </div>
 <p class="cap">Сохранено</p>
-<div class="tree" role="list" aria-label="Источник сохранён">
+<div class="tree" role="list" aria-label="Источник сохранён" data-shot="saved">
 <button class="fu" type="button" role="listitem"><span class="elbow"></span><span class="book done" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span><span>Сохранено как <span class="fname">препринт-arxiv-по-гост.md</span></span></button>
 </div>
 <p class="cap">Ошибка</p>
-<div class="tree" role="list" aria-label="Сохранение не удалось">
+<div class="tree" role="list" aria-label="Сохранение не удалось" data-shot="error">
 <div class="fu still" role="listitem"><span class="elbow"></span><span class="book bad" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/circle-alert.svg);width:12px;height:12px" aria-hidden="true"></i></span><span>Не удалось сохранить</span><button class="retry" type="button">Повторить</button></div>
 </div>
 </div>
@@ -198,7 +198,7 @@ button{font:inherit;cursor:pointer}
 
 <section>
 <p class="cap">Ответ готов</p>
-<div class="reply">
+<div class="reply" data-shot="ready">
 <div class="who"><span class="av" aria-hidden="true">У</span><b>Универсальный</b><span>Sonnet 5.5</span><span class="when">· 14:02</span></div>
 <div class="trace">
 <button class="rz" type="button" aria-expanded="false">
@@ -236,7 +236,7 @@ for Knowledge-Intensive NLP Tasks : preprint.
 
 <section>
 <p class="cap">Иконки шагов</p>
-<div class="lib" role="list" aria-label="Иконки шагов">
+<div class="lib" role="list" aria-label="Иконки шагов" data-shot="step-icons">
 <div class="libi" role="listitem"><span class="dot kdot route"><i class="glyph" style="--glyph:url(../../assets/Icons/route.svg);width:16px;height:16px" aria-hidden="true"></i></span><span>Маршрут</span></div>
 <div class="libi" role="listitem"><span class="dot kdot think"><i class="glyph" style="--glyph:url(../../assets/Icons/lightbulb.svg);width:16px;height:16px" aria-hidden="true"></i></span><span>Мысль</span></div>
 <div class="libi" role="listitem"><span class="dot kdot book"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px" aria-hidden="true"></i></span><span>Источник</span></div>
@@ -249,7 +249,7 @@ for Knowledge-Intensive NLP Tasks : preprint.
 
 <section>
 <p class="cap">Шаги раскрыты</p>
-<div class="trace">
+<div class="trace" data-shot="steps-open">
 <button class="rz" type="button" aria-expanded="true">
 <span class="chev open"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px" aria-hidden="true"></i></span>
 <span style="font-weight:500">Рассуждения и действия</span>
@@ -269,7 +269,7 @@ for Knowledge-Intensive NLP Tasks : preprint.
 
 <section>
 <p class="cap">Сведения о генерации</p>
-<div class="reply">
+<div class="reply" data-shot="generation">
 <div class="prose"><p>Препринт оформляют как электронный ресурс <button class="c" type="button">1</button>.</p></div>
 <div class="acts">
 <button class="act" type="button" aria-label="Копировать"><i class="glyph" style="--glyph:url(../../assets/Icons/copy.svg);width:16px;height:16px" aria-hidden="true"></i></button>

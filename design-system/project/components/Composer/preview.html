@@ -56,7 +56,6 @@ button{cursor:pointer}
 kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);border-radius:var(--radius-pill);background:var(--hover);color:var(--muted);font:500 12px/1 Inter,system-ui,sans-serif}
 .band{border-bottom:1px solid var(--line);padding-bottom:var(--space-3)}
 .wrow,.rsum,.frow{display:flex;align-items:center;gap:var(--space-2);min-width:0;padding:var(--space-3) var(--space-4) 0}
-.rsum{align-items:flex-start}
 .sum{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:var(--space-2);padding:0;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--ink);text-align:left;font-size:14px;line-height:1.4}
 .who{flex:1 1 0;min-width:0;display:flex;align-items:baseline;gap:var(--space-2)}
 .nm{font-size:14px;line-height:1.4;font-weight:500;white-space:nowrap}
@@ -90,7 +89,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 
 <section>
 <p class="cap">Покой · главная</p>
-<div class="box">
+<div class="box" data-shot="idle-home">
 <label class="field"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Сообщение агенту</span>
 <textarea rows="2" placeholder="С чего начнём? # — документ или источник"></textarea></label>
 <div class="bar">
@@ -109,7 +108,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 
 <section>
 <p class="cap">Запись</p>
-<div class="box">
+<div class="box" data-shot="recording">
 <div class="rec" role="status" aria-label="Запись, 0:07">
 <button class="icon-button" type="button" aria-label="Отмена"><i class="glyph" style="--glyph:url(../../assets/Icons/close.svg);width:16px;height:16px" aria-hidden="true"></i></button>
 <span class="wv" aria-hidden="true"><svg viewBox="0 0 240 20" preserveAspectRatio="none"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M1.67 8.00V12.00 M5.00 7.00V13.00 M8.33 5.50V14.50 M11.67 3.50V16.50 M15.00 6.00V14.00 M18.33 2.00V18.00 M21.67 4.50V15.50 M25.00 7.50V12.50 M28.33 3.00V17.00 M31.67 6.50V13.50 M35.00 8.00V12.00 M38.33 4.00V16.00 M41.67 1.50V18.50 M45.00 5.50V14.50 M48.33 7.00V13.00 M51.67 4.50V15.50 M55.00 2.50V17.50 M58.33 6.00V14.00 M61.67 7.50V12.50 M65.00 3.50V16.50 M68.33 8.00V12.00 M71.67 7.00V13.00 M75.00 5.50V14.50 M78.33 3.50V16.50 M81.67 6.00V14.00 M85.00 2.00V18.00 M88.33 4.50V15.50 M91.67 7.50V12.50 M95.00 3.00V17.00 M98.33 6.50V13.50 M101.67 8.00V12.00 M105.00 4.00V16.00 M108.33 1.50V18.50 M111.67 5.50V14.50 M115.00 7.00V13.00 M118.33 4.50V15.50 M121.67 2.50V17.50 M125.00 6.00V14.00 M128.33 7.50V12.50 M131.67 3.50V16.50 M135.00 8.00V12.00 M138.33 7.00V13.00 M141.67 5.50V14.50 M145.00 3.50V16.50 M148.33 6.00V14.00 M151.67 2.00V18.00 M155.00 4.50V15.50 M158.33 7.50V12.50 M161.67 3.00V17.00 M165.00 6.50V13.50 M168.33 8.00V12.00 M171.67 4.00V16.00 M175.00 1.50V18.50 M178.33 5.50V14.50 M181.67 7.00V13.00 M185.00 4.50V15.50 M188.33 2.50V17.50 M191.67 6.00V14.00 M195.00 7.50V12.50 M198.33 3.50V16.50 M201.67 8.00V12.00 M205.00 7.00V13.00 M208.33 5.50V14.50 M211.67 3.50V16.50 M215.00 6.00V14.00 M218.33 2.00V18.00 M221.67 4.50V15.50 M225.00 7.50V12.50 M228.33 3.00V17.00 M231.67 6.50V13.50 M235.00 8.00V12.00 M238.33 4.00V16.00"/></svg></span>
@@ -122,7 +121,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 
 <section>
 <p class="cap">Образец · @ в правой панели</p>
-<div class="pop pick" role="listbox" aria-label="Позвать агента">
+<div class="pop pick" role="listbox" aria-label="Позвать агента" data-shot="mention-panel">
 <div class="body">
 <div class="g">Позвать в чат</div>
 <button class="row on" type="button" role="option" aria-selected="true"><span class="atile2">А</span><span class="t">Аналитик литературы</span><span class="meta">Обзор и библиография</span></button>
@@ -134,7 +133,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 
 <section>
 <p class="cap"># · список источников</p>
-<div class="pop pick" role="listbox" aria-label="Источники">
+<div class="pop pick" role="listbox" aria-label="Источники" data-shot="source-list">
 <div class="body">
 <div class="g">Источники</div>
 <button class="row on" type="button" role="option" aria-selected="true"><span class="lead web">WEB</span><span class="t"><b>ГОСТ</b> Р 7.0.100-2018</span><span class="meta"><span class="area">Требования</span> <span class="dot">·</span> <span class="tag">#вуз/положения</span></span></button>
@@ -146,7 +145,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 
 <section>
 <p class="cap">Над полем · работает и правки ждут</p>
-<div class="box">
+<div class="box" data-shot="working-and-edits">
 <div class="band" role="status" aria-label="Сейчас работают">
 <div class="wrow">
 <span class="atile" style="background:#FDF0E1;color:#B45309" aria-hidden="true">Н</span>
@@ -173,7 +172,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 
 <section>
 <p class="cap">Двое работают · правок ещё нет</p>
-<div class="box">
+<div class="box" data-shot="two-working">
 <div class="band" role="status" aria-label="Сейчас работают">
 <div class="wrow">
 <span class="atile" aria-hidden="true">Н</span>
@@ -193,7 +192,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 
 <section>
 <p class="cap">Много агентов</p>
-<div class="box">
+<div class="box" data-shot="many-agents">
 <div class="band" role="status" aria-label="Сейчас работают">
 <div class="rsum">
 <button class="sum" type="button" aria-expanded="false"><span class="col-ic"><i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px" aria-hidden="true"></i></span><span class="faces" aria-hidden="true"><span class="atile">Н</span><span class="atile" style="background:var(--info-tint);color:var(--info)">М</span><span class="atile" style="background:#FDF0E1;color:#B45309">А</span></span><span>5 агентов</span></button>
@@ -207,7 +206,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 
 <section>
 <p class="cap">Много агентов · список открыт</p>
-<div class="box">
+<div class="box" data-shot="many-agents-open">
 <div class="band" role="status" aria-label="Сейчас работают">
 <div class="rsum">
 <button class="sum" type="button" aria-expanded="true"><span class="col-ic"><i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px;transform:rotate(90deg)" aria-hidden="true"></i></span><span class="faces" aria-hidden="true"><span class="atile">Н</span><span class="atile" style="background:var(--info-tint);color:var(--info)">М</span><span class="atile" style="background:#FDF0E1;color:#B45309">А</span></span><span>5 агентов</span></button>
@@ -227,7 +226,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 
 <section>
 <p class="cap">Правки раскрыты</p>
-<div class="box">
+<div class="box" data-shot="edits-open">
 <div class="band">
 <div class="rsum">
 <button class="sum" type="button" aria-expanded="true"><span class="col-ic doc"><i class="glyph chev" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px;transform:rotate(90deg)" aria-hidden="true"></i></span><span class="waitdot" aria-hidden="true"></span><span>2 файла</span></button>
@@ -246,7 +245,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 
 <section>
 <p class="cap">Поле с решёткой</p>
-<div class="box">
+<div class="box" data-shot="hash-field">
 <label class="field"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Сообщение агенту</span>
 <textarea rows="2"># гост</textarea></label>
 <div class="bar">
@@ -264,7 +263,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 
 <section>
 <p class="cap">Источник выбран · #</p>
-<div class="box">
+<div class="box" data-shot="source-selected">
 <div class="field"><div class="draft">Сверь оформление с <span class="tok src">#ГОСТ Р 7.0.100</span></div></div>
 <div class="bar">
 <button class="icon-button" type="button" aria-label="Прикрепить документ или файл"><i class="glyph" style="--glyph:url(../../assets/Icons/paperclip.svg);width:18px;height:18px" aria-hidden="true"></i></button>
@@ -281,7 +280,7 @@ kbd{display:inline-flex;align-items:center;height:20px;padding:0 var(--space-2);
 
 <section>
 <p class="cap">Упоминание агента · @</p>
-<div class="box">
+<div class="box" data-shot="agent-mention">
 <div class="field"><div class="draft"><span class="tok ag">@Аналитик литературы</span> посмотри список литературы</div></div>
 <div class="bar">
 <button class="icon-button" type="button" aria-label="Прикрепить документ или файл"><i class="glyph" style="--glyph:url(../../assets/Icons/paperclip.svg);width:18px;height:18px" aria-hidden="true"></i></button>
