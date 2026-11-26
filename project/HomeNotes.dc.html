@@ -1,43 +1,107 @@
 <!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8">
-<title>Комментарии · Главная</title>
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
-<style>
-body{margin:0;background:#F4F3EE;font-family:Inter,system-ui,sans-serif}
-</style>
-</helmet>
-<!-- Обоснование решения (вне интерфейса) -->
-<section aria-label="Обоснование" style="width: 340px; height: 900px; box-sizing: border-box; padding: 28px 24px; background: #F4F3EE; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; color: #3D3B37">
-<div style="font-size: 12px; line-height: 1.35; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #75726B">Почему так</div>
-<sc-for list="{{notes}}" as="nt" hint-placeholder-count="6">
-<div style="display: flex; gap: 10px">
-<span style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 50%; background: #E8E8FB; color: #4A4ACF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">{{nt.n}}</span>
-<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; color: #43413E">{{nt.t}}</span><span>{{nt.d}}</span></div>
-</div>
-</sc-for>
-<div style="margin-top: 4px; padding-top: 12px; border-top: 1px solid #E3E1D8; font-size: 12px; line-height: 1.35; color: #75726B">Попробуйте: впишите сообщение и Enter, «Без папки ▾» — выбор папки, строки «Ждёт вас», × у новости.</div>
-</section>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":340,"height":900}}'>
-class Component extends DCLogic {
-  renderVals() {
-    return { notes: [
-        { t: 'Всё вокруг нового сообщения', d: 'Приветствие и поле ввода стоят в оптическом центре экрана: главное действие — написать агенту. «Без папки ▾» решает, куда ляжет чат.' },
-        { t: 'Ждёт вас — одной строкой', d: 'Вопросы агентов и ошибки из всех папок — тихими строками прямо под полем ввода: янтарная точка или «!», что случилось, «Ответить» при наведении. Нечего ждать — строк нет.' },
-        { t: 'Немного недавнего', d: 'Четыре последних чата, запуска или документа с папкой и временем — чтобы продолжить в один клик. Полные списки остаются в боковой панели.' },
-        { t: 'Новость — пилюля над приветствием', d: 'Одна короткая строка о выпуске, скрывается навсегда. Папки, ленту новостей и активность убрал (активность — в профиле): главная — точка входа, а не витрина.' }
-      ].map((n, i) => ({ ...n, n: i + 1 }))
-     };
-  }
-}
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Комментарии · Главная</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+            background: #f4f3ee;
+            font-family: Inter, system-ui, sans-serif;
+          }
+        </style>
+      </helmet>
+      <!-- Обоснование решения (вне интерфейса) -->
+      <section
+        aria-label="Обоснование"
+        style="
+          width: 340px;
+          height: 900px;
+          box-sizing: border-box;
+          padding: 28px 24px;
+          background: #f4f3ee;
+          overflow-y: auto;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          font-family: Inter, system-ui, sans-serif;
+          font-size: 14px;
+          line-height: 1.4;
+          color: #3d3b37;
+        "
+      >
+        <div
+          style="
+            font-size: 12px;
+            line-height: 1.35;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #75726b;
+          "
+        >
+          Почему так
+        </div>
+        <sc-for list="{{notes}}" as="nt" hint-placeholder-count="6">
+          <div style="display: flex; gap: 10px">
+            <span
+              style="
+                width: 20px;
+                height: 20px;
+                flex: 0 0 20px;
+                border-radius: 50%;
+                background: #e8e8fb;
+                color: #4a4acf;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 11px;
+                font-weight: 600;
+              "
+              >{{nt.n}}</span
+            >
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-weight: 600; color: #43413e">{{nt.t}}</span><span>{{nt.d}}</span>
+            </div>
+          </div>
+        </sc-for>
+        <div
+          style="
+            margin-top: 4px;
+            padding-top: 12px;
+            border-top: 1px solid #e3e1d8;
+            font-size: 12px;
+            line-height: 1.35;
+            color: #75726b;
+          "
+        >
+          Попробуйте: впишите сообщение и Enter, «Без папки ▾» — выбор папки, строки «Ждёт вас», × у
+          новости.
+        </div>
+      </section>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":340,"height":900}}'>
+      class Component extends DCLogic {
+        renderVals() {
+          return { notes: [
+              { t: 'Всё вокруг нового сообщения', d: 'Приветствие и поле ввода стоят в оптическом центре экрана: главное действие — написать агенту. «Без папки ▾» решает, куда ляжет чат.' },
+              { t: 'Ждёт вас — одной строкой', d: 'Вопросы агентов и ошибки из всех папок — тихими строками прямо под полем ввода: янтарная точка или «!», что случилось, «Ответить» при наведении. Нечего ждать — строк нет.' },
+              { t: 'Немного недавнего', d: 'Четыре последних чата, запуска или документа с папкой и временем — чтобы продолжить в один клик. Полные списки остаются в боковой панели.' },
+              { t: 'Новость — пилюля над приветствием', d: 'Одна короткая строка о выпуске, скрывается навсегда. Папки, ленту новостей и активность убрал (активность — в профиле): главная — точка входа, а не витрина.' }
+            ].map((n, i) => ({ ...n, n: i + 1 }))
+           };
+        }
+      }
+    </script>
+  </body>
 </html>

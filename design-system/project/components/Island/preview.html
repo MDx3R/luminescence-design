@@ -1,29 +1,265 @@
 <!-- @dsCard group="Редактор" height=440 -->
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><title>Island</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<style>
-body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-button{font:inherit}
-.row{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
-.col{display:flex;flex-direction:column;gap:var(--space-2)}
-.cap{font-size:12px;color:var(--subtle)}
-.il{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);margin-bottom:14px;max-width:100%}
-.il .lbl{font-size:12px;color:var(--subtle)}
-.isl2{display:flex;flex-wrap:wrap;align-items:center;gap:2px;width:max-content;max-width:100%;padding:4px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:var(--surface);box-shadow:var(--shadow-pop);font-size:14px}
-.isl2 .c{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--radius-pill);border:0;background:transparent;color:var(--ink)}
-.isl2 .c.t{padding-left:5px}
-.isl2 .tile{width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;background:var(--accent-tint);color:var(--accent)}
-.isl2 .r{width:30px;height:30px;border-radius:var(--radius-pill);border:0;background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0}
-.isl2 .r.on{background:var(--selected)}
-.isl2 > i{width:1px;height:18px;background:var(--hover);margin:0 2px}
-.isl2 .ink{background:var(--ink);color:var(--on-ink);font-weight:500}
-.isl2 .acc{background:var(--accent-tint);color:var(--accent-ink, var(--accent))}
-.isl2 .n{min-width:44px;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted)}
-.isl2 .m{font-weight:500}
-</style></head>
-<body>
-<div class="il"><span class="lbl">Папка</span><div class="isl2" data-shot="folder"><button class="c t m"><span class="tile">M</span>ML-курсовая</button><i></i><button class="c"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px;color:var(--cite)" aria-hidden="true"></i><span style="color:var(--cite)">Теория</span> <span style="color:#6D28D9">#вуз/методичка</span><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button><button class="c t"><span class="tile" style="background:#FDF0E1;color:#B45309">А</span>Аналитик литературы<i class="glyph" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button><button class="r" aria-label="Ещё"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis-vertical.svg);width:16px;height:16px" aria-hidden="true"></i></button></div></div><div class="il"><span class="lbl">Источник</span><div class="isl2" data-shot="source"><button class="c"><span style="color:var(--cite);display:inline-flex"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px" aria-hidden="true"></i></span><span style="color:var(--cite)">Теория</span> <span style="color:#6D28D9">#rag +1</span><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px" aria-hidden="true"></i></button><i></i><button class="r" type="button" aria-label="История версий"><i class="glyph" style="--glyph:url(../../assets/Icons/clock.svg);width:16px;height:16px" aria-hidden="true"></i></button><button class="r" type="button" aria-label="Сохранить"><i class="glyph" style="--glyph:url(../../assets/Icons/save.svg);width:16px;height:16px" aria-hidden="true"></i></button><button class="r" aria-label="Ещё"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis-vertical.svg);width:16px;height:16px" aria-hidden="true"></i></button></div></div><div class="il"><span class="lbl">Правки ассистента</span><div class="isl2" data-shot="edits"><button class="c t m" type="button"><span class="tile" style="background:#FDF0E1;color:#B45309">А</span>Аналитик литературы</button><i></i><button class="r" aria-label="Предыдущая"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-left.svg);width:16px;height:16px" aria-hidden="true"></i></button><span class="n">1 из 3</span><button class="r" aria-label="Следующая"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:16px;height:16px" aria-hidden="true"></i></button><button class="r" aria-label="Без пометок"><i class="glyph" style="--glyph:url(../../assets/Icons/settings.svg);width:16px;height:16px" aria-hidden="true"></i></button><i></i><button class="c">Отклонить все</button><button class="c ink">Принять все</button></div></div><div class="il"><span class="lbl">Над правкой</span><div class="isl2" data-shot="above-edit"><button class="r" style="color:var(--success)" aria-label="Принять"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i></button><button class="r" style="color:var(--diff-del)" aria-label="Отклонить"><i class="glyph" style="--glyph:url(../../assets/Icons/close.svg);width:16px;height:16px" aria-hidden="true"></i></button></div></div>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Island</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 20px 24px;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        flex-wrap: wrap;
+      }
+      .col {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+      }
+      .cap {
+        font-size: 12px;
+        color: var(--subtle);
+      }
+      .il {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2);
+        margin-bottom: 14px;
+        max-width: 100%;
+      }
+      .il .lbl {
+        font-size: 12px;
+        color: var(--subtle);
+      }
+      .isl2 {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2px;
+        width: max-content;
+        max-width: 100%;
+        padding: 4px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        box-shadow: var(--shadow-pop);
+        font-size: 14px;
+      }
+      .isl2 .c {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 28px;
+        padding: 0 10px;
+        border-radius: var(--radius-pill);
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+      }
+      .isl2 .c.t {
+        padding-left: 5px;
+      }
+      .isl2 .tile {
+        width: 20px;
+        height: 20px;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+        background: var(--accent-tint);
+        color: var(--accent);
+      }
+      .isl2 .r {
+        width: 30px;
+        height: 30px;
+        border-radius: var(--radius-pill);
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+      .isl2 .r.on {
+        background: var(--selected);
+      }
+      .isl2 > i {
+        width: 1px;
+        height: 18px;
+        background: var(--hover);
+        margin: 0 2px;
+      }
+      .isl2 .ink {
+        background: var(--ink);
+        color: var(--on-ink);
+        font-weight: 500;
+      }
+      .isl2 .acc {
+        background: var(--accent-tint);
+        color: var(--accent-ink, var(--accent));
+      }
+      .isl2 .n {
+        min-width: 44px;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+        color: var(--muted);
+      }
+      .isl2 .m {
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="il">
+      <span class="lbl">Папка</span>
+      <div class="isl2" data-shot="folder">
+        <button class="c t m"><span class="tile">M</span>ML-курсовая</button><i></i
+        ><button class="c">
+          <i
+            class="glyph"
+            style="
+              --glyph: url(../../assets/Icons/sources.svg);
+              width: 16px;
+              height: 16px;
+              color: var(--cite);
+            "
+            aria-hidden="true"
+          ></i
+          ><span style="color: var(--cite)">Теория</span>
+          <span style="color: #6d28d9">#вуз/методичка</span
+          ><i
+            class="glyph"
+            style="--glyph: url(../../assets/Icons/chevron-down.svg); width: 12px; height: 12px"
+            aria-hidden="true"
+          ></i></button
+        ><button class="c t">
+          <span class="tile" style="background: #fdf0e1; color: #b45309">А</span>Аналитик
+          литературы<i
+            class="glyph"
+            style="--glyph: url(../../assets/Icons/chevron-down.svg); width: 12px; height: 12px"
+            aria-hidden="true"
+          ></i></button
+        ><button class="r" aria-label="Ещё">
+          <i
+            class="glyph"
+            style="
+              --glyph: url(../../assets/Icons/ellipsis-vertical.svg);
+              width: 16px;
+              height: 16px;
+            "
+            aria-hidden="true"
+          ></i>
+        </button>
+      </div>
+    </div>
+    <div class="il">
+      <span class="lbl">Источник</span>
+      <div class="isl2" data-shot="source">
+        <button class="c">
+          <span style="color: var(--cite); display: inline-flex"
+            ><i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/sources.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i></span
+          ><span style="color: var(--cite)">Теория</span> <span style="color: #6d28d9">#rag +1</span
+          ><i
+            class="glyph"
+            style="--glyph: url(../../assets/Icons/chevron-down.svg); width: 12px; height: 12px"
+            aria-hidden="true"
+          ></i></button
+        ><i></i
+        ><button class="r" type="button" aria-label="История версий">
+          <i
+            class="glyph"
+            style="--glyph: url(../../assets/Icons/clock.svg); width: 16px; height: 16px"
+            aria-hidden="true"
+          ></i></button
+        ><button class="r" type="button" aria-label="Сохранить">
+          <i
+            class="glyph"
+            style="--glyph: url(../../assets/Icons/save.svg); width: 16px; height: 16px"
+            aria-hidden="true"
+          ></i></button
+        ><button class="r" aria-label="Ещё">
+          <i
+            class="glyph"
+            style="
+              --glyph: url(../../assets/Icons/ellipsis-vertical.svg);
+              width: 16px;
+              height: 16px;
+            "
+            aria-hidden="true"
+          ></i>
+        </button>
+      </div>
+    </div>
+    <div class="il">
+      <span class="lbl">Правки ассистента</span>
+      <div class="isl2" data-shot="edits">
+        <button class="c t m" type="button">
+          <span class="tile" style="background: #fdf0e1; color: #b45309">А</span>Аналитик литературы</button
+        ><i></i
+        ><button class="r" aria-label="Предыдущая">
+          <i
+            class="glyph"
+            style="--glyph: url(../../assets/Icons/chevron-left.svg); width: 16px; height: 16px"
+            aria-hidden="true"
+          ></i></button
+        ><span class="n">1 из 3</span
+        ><button class="r" aria-label="Следующая">
+          <i
+            class="glyph"
+            style="--glyph: url(../../assets/Icons/chevron-right.svg); width: 16px; height: 16px"
+            aria-hidden="true"
+          ></i></button
+        ><button class="r" aria-label="Без пометок">
+          <i
+            class="glyph"
+            style="--glyph: url(../../assets/Icons/settings.svg); width: 16px; height: 16px"
+            aria-hidden="true"
+          ></i></button
+        ><i></i><button class="c">Отклонить все</button><button class="c ink">Принять все</button>
+      </div>
+    </div>
+    <div class="il">
+      <span class="lbl">Над правкой</span>
+      <div class="isl2" data-shot="above-edit">
+        <button class="r" style="color: var(--success)" aria-label="Принять">
+          <i
+            class="glyph"
+            style="--glyph: url(../../assets/Icons/check.svg); width: 16px; height: 16px"
+            aria-hidden="true"
+          ></i></button
+        ><button class="r" style="color: var(--diff-del)" aria-label="Отклонить">
+          <i
+            class="glyph"
+            style="--glyph: url(../../assets/Icons/close.svg); width: 16px; height: 16px"
+            aria-hidden="true"
+          ></i>
+        </button>
+      </div>
+    </div>
+  </body>
 </html>

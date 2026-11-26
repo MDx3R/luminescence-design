@@ -1,37 +1,132 @@
 <!-- @dsCard group="Поиск и ввод" height=180 -->
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><title>Checkbox</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<style>
-body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-.layout{display:flex;align-items:flex-start;gap:var(--space-6)}
-.box,.names{display:grid;grid-template-rows:auto var(--row-h);row-gap:var(--space-3);align-items:center}
-.box{grid-template-columns:max-content max-content max-content;column-gap:var(--space-6);padding:var(--space-4) var(--space-5);border:1px dashed var(--line-control);border-radius:var(--radius-lg)}
-.names{padding:var(--space-4) 0}
-.head{font-size:14px;line-height:1.4;font-weight:600;text-align:center}
-.ghost{visibility:hidden}
-.item{display:inline-flex;align-items:center;gap:var(--space-2);height:var(--row-h);font-size:16px;line-height:1}
-.cb{width:var(--icon-md);height:var(--icon-md);flex:0 0 var(--icon-md);box-sizing:border-box;border-radius:var(--radius-check);border:var(--check-border) solid var(--line-check);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;color:var(--surface)}
-.cb svg{display:none}
-.cb.on{background:var(--accent);border-color:var(--accent)}
-.cb.on svg{display:block}
-.cb.via{background:var(--check-via);border-color:var(--check-via-line);color:var(--accent)}
-.cb.via svg{display:block}
-.state{height:var(--row-h);display:flex;align-items:center;font-size:16px;line-height:1}
-</style></head>
-<body>
-<div class="layout">
-<div class="box">
-<span class="head">default</span><span class="head">isChecked</span><span class="head">isInherited</span>
-<span class="item" data-shot="off"><span class="cb"></span><span>Label</span></span>
-<span class="item" data-shot="on"><span class="cb on"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span><span>Label</span></span>
-<span class="item" data-shot="mixed"><span class="cb via"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span><span>Label</span></span>
-</div>
-<div class="names">
-<span class="head ghost">default</span>
-<span class="state">default</span>
-</div>
-</div>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Checkbox</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 20px 24px;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      .layout {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-6);
+      }
+      .box,
+      .names {
+        display: grid;
+        grid-template-rows: auto var(--row-h);
+        row-gap: var(--space-3);
+        align-items: center;
+      }
+      .box {
+        grid-template-columns: max-content max-content max-content;
+        column-gap: var(--space-6);
+        padding: var(--space-4) var(--space-5);
+        border: 1px dashed var(--line-control);
+        border-radius: var(--radius-lg);
+      }
+      .names {
+        padding: var(--space-4) 0;
+      }
+      .head {
+        font-size: 14px;
+        line-height: 1.4;
+        font-weight: 600;
+        text-align: center;
+      }
+      .ghost {
+        visibility: hidden;
+      }
+      .item {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        height: var(--row-h);
+        font-size: 16px;
+        line-height: 1;
+      }
+      .cb {
+        width: var(--icon-md);
+        height: var(--icon-md);
+        flex: 0 0 var(--icon-md);
+        box-sizing: border-box;
+        border-radius: var(--radius-check);
+        border: var(--check-border) solid var(--line-check);
+        background: var(--surface);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--surface);
+      }
+      .cb svg {
+        display: none;
+      }
+      .cb.on {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .cb.on svg {
+        display: block;
+      }
+      .cb.via {
+        background: var(--check-via);
+        border-color: var(--check-via-line);
+        color: var(--accent);
+      }
+      .cb.via svg {
+        display: block;
+      }
+      .state {
+        height: var(--row-h);
+        display: flex;
+        align-items: center;
+        font-size: 16px;
+        line-height: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <div class="box">
+        <span class="head">default</span><span class="head">isChecked</span
+        ><span class="head">isInherited</span>
+        <span class="item" data-shot="off"><span class="cb"></span><span>Label</span></span>
+        <span class="item" data-shot="on"
+          ><span class="cb on"
+            ><i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/check.svg); width: 12px; height: 12px"
+              aria-hidden="true"
+            ></i></span
+          ><span>Label</span></span
+        >
+        <span class="item" data-shot="mixed"
+          ><span class="cb via"
+            ><i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/check.svg); width: 12px; height: 12px"
+              aria-hidden="true"
+            ></i></span
+          ><span>Label</span></span
+        >
+      </div>
+      <div class="names">
+        <span class="head ghost">default</span>
+        <span class="state">default</span>
+      </div>
+    </div>
+  </body>
 </html>

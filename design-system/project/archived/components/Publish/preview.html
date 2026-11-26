@@ -1,156 +1,1114 @@
 <!-- @dsCard group="Сущности" width=900 height=1560 -->
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><title>Publish</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<style>
-body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-button{font:inherit;cursor:pointer}
-.stack{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-6)}
-.cap{margin:0 0 var(--space-2);font-size:12px;line-height:1.35;font-weight:500;color:var(--subtle)}
-.dlg{box-sizing:border-box;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-palette);overflow:hidden}
-.pub{width:820px}
-.upd{width:640px}
-.hd{display:flex;align-items:flex-start;gap:var(--space-2);padding:var(--space-4) var(--space-3) var(--space-2) var(--space-5)}
-.hd h2{flex:1 1 0;margin:0;font-size:16px;line-height:1.4;font-weight:600}
-.sub{display:block;margin-top:var(--space-1);font-size:14px;line-height:1.4;font-weight:400;color:var(--subtle)}
-.x{width:var(--control-sm);height:var(--control-sm);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0}
-.body{display:flex;gap:var(--space-6);padding:var(--space-1) var(--space-5) var(--space-5)}
-.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--space-4)}
-.side{flex:0 0 312px;display:flex;flex-direction:column;gap:var(--space-1\.5)}
-.lbl{font-size:12px;line-height:1.35;color:var(--muted)}
-.access{display:flex;align-items:center;gap:var(--space-2)}
-.seg{display:inline-flex;gap:var(--space-0\.5);padding:var(--space-0\.5);border-radius:var(--radius-md);background:var(--fill)}
-.seg button{height:var(--seg-h);padding:0 var(--space-3);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted);font-size:12px;line-height:1.35}
-.seg button.is-on{background:var(--surface);color:var(--ink);font-weight:500;box-shadow:var(--shadow-hairline)}
-.cat{height:var(--row-h);padding:0 var(--space-3);border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--surface);color:var(--ink);font-size:14px;line-height:1.4;display:inline-flex;align-items:center;gap:var(--space-1\.5)}
-.hint{font-size:12px;line-height:1.35;color:var(--subtle)}
-.list{border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
-.row{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-4);background:var(--surface)}
-.row+.row,.grow+.row{border-top:1px solid var(--hover)}
-.grow{display:flex;flex-direction:column;gap:var(--space-1\.5);padding:var(--space-2) var(--space-4);background:var(--surface)}
-.grow .line{display:flex;align-items:center;gap:var(--space-3)}
-.well{width:28px;height:28px;flex:0 0 28px;border-radius:var(--radius-md);background:var(--rail);color:var(--muted);display:inline-flex;align-items:center;justify-content:center}
-.txt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:1px}
-.txt b{font-size:16px;font-weight:400}
-.ok{color:var(--success);display:inline-flex}
-.sw{position:relative;width:36px;height:20px;flex:0 0 36px;border-radius:var(--radius-pill);background:var(--accent)}
-.sw i{position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:var(--radius-pill);background:var(--surface);box-shadow:var(--shadow-hairline)}
-.src{display:flex;align-items:center;gap:var(--space-2);height:var(--row-h);margin-left:40px;padding:0 var(--space-2);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--ink);font-size:14px;line-height:1.4}
-.cb{width:16px;height:16px;flex:0 0 16px;box-sizing:border-box;border-radius:var(--radius-xs);border:1px solid var(--line-control);background:var(--surface);display:inline-flex;align-items:center;justify-content:center}
-.cb.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
-.n{margin-left:auto;font-size:12px;line-height:1.35;color:var(--faint)}
-.warn{display:flex;gap:var(--space-2);align-items:flex-start;margin-left:40px;padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);background:#FEF3E2;color:#8A4B0B;font-size:12px;line-height:1.35}
-.card{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-4);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface)}
-.top{display:flex;align-items:center;gap:var(--space-3)}
-.tile{width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:var(--accent-tint);color:var(--accent);display:inline-flex;align-items:center;justify-content:center}
-.id{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px}
-.name{font-size:14px;font-weight:600;line-height:1.4}
-.by{font-size:12px;line-height:1.35;color:var(--subtle)}
-.yours{height:20px;padding:0 var(--space-2);border-radius:var(--radius-pill);background:var(--success-tint);color:var(--success);font-size:12px;display:inline-flex;align-items:center}
-.role{margin:0;font-size:16px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.meta{display:flex;align-items:center;gap:var(--space-3);font-size:12px;line-height:1.35;color:var(--subtle)}
-.meta span{display:inline-flex;align-items:center;gap:var(--space-1)}
-.auto{color:var(--accent-ink)}
-.ft{display:flex;align-items:center;justify-content:flex-end;gap:var(--space-2);padding:var(--space-3) var(--space-4);border-top:1px solid var(--hover)}
-.ft .note{margin-right:auto;display:inline-flex;align-items:center;gap:var(--space-1\.5);font-size:12px;line-height:1.35;color:var(--subtle)}
-.btn{height:var(--row-h);padding:0 var(--space-3);border-radius:var(--radius-sm);border:1px solid transparent;font-size:14px;line-height:1.4}
-.btn.ink{background:var(--ink);color:var(--on-ink);font-weight:500}
-.btn.line{border-color:var(--line-strong);background:var(--surface);color:var(--ink)}
-.pad{padding:var(--space-2) var(--space-5) var(--space-4)}
-.banner{display:flex;flex-direction:column;gap:var(--space-1);margin-bottom:var(--space-4);padding:var(--space-3) 14px;border-radius:10px;background:#F6F6FE;border:1px solid #E4E4FA}
-.banner b{font-size:12px;line-height:1.35;font-weight:500;color:var(--accent-ink)}
-.banner span{font-size:16px;line-height:1.6}
-.bar{display:flex;align-items:center;gap:var(--space-2);margin-bottom:var(--space-2)}
-.bar span{flex:1 1 0;font-size:12px;line-height:1.35;font-weight:500;color:var(--subtle)}
-.link{border:0;background:transparent;padding:0;color:var(--accent-ink);font-size:12px;line-height:1.35}
-.um{border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
-.ur{display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-3) var(--space-4);background:var(--surface)}
-.ur+.ur{border-top:1px solid var(--hover)}
-.ur.off{background:var(--bg)}
-.ur .cb{margin-top:2px}
-.main{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px}
-.main .t{display:flex;align-items:center;gap:var(--space-2);font-size:16px;font-weight:500}
-.what{font-size:14px;line-height:1.4;color:var(--ink)}
-.keep{font-size:12px;line-height:1.35;color:var(--subtle)}
-.diff{display:flex;flex-direction:column;gap:var(--space-1\.5);margin-top:var(--space-2);padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);background:var(--bg);font-size:14px;line-height:1.4}
-.del{color:var(--diff-del);background:#FDF1F0;text-decoration:line-through;border-radius:var(--radius-xs);padding:1px var(--space-1)}
-.add{color:#1E5B3B;background:#E7F6EC;border-radius:var(--radius-xs);padding:1px var(--space-1)}
-.pills{flex:0 0 auto;display:inline-flex;align-items:center;gap:var(--space-1\.5);margin-top:1px}
-.pill{display:inline-flex;align-items:center;height:22px;padding:0 var(--space-2);border-radius:var(--radius-pill);background:var(--rail);font-size:12px;line-height:1.35;color:var(--muted);white-space:nowrap}
-.pill.new{background:var(--accent-tint);color:var(--accent-ink)}
-</style></head>
-<body>
-<div class="stack">
+  <head>
+    <meta charset="utf-8" />
+    <title>Publish</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 20px 24px;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-6);
+      }
+      .cap {
+        margin: 0 0 var(--space-2);
+        font-size: 12px;
+        line-height: 1.35;
+        font-weight: 500;
+        color: var(--subtle);
+      }
+      .dlg {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-palette);
+        overflow: hidden;
+      }
+      .pub {
+        width: 820px;
+      }
+      .upd {
+        width: 640px;
+      }
+      .hd {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-2);
+        padding: var(--space-4) var(--space-3) var(--space-2) var(--space-5);
+      }
+      .hd h2 {
+        flex: 1 1 0;
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.4;
+        font-weight: 600;
+      }
+      .sub {
+        display: block;
+        margin-top: var(--space-1);
+        font-size: 14px;
+        line-height: 1.4;
+        font-weight: 400;
+        color: var(--subtle);
+      }
+      .x {
+        width: var(--control-sm);
+        height: var(--control-sm);
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+      .body {
+        display: flex;
+        gap: var(--space-6);
+        padding: var(--space-1) var(--space-5) var(--space-5);
+      }
+      .col {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+      }
+      .side {
+        flex: 0 0 312px;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1\.5);
+      }
+      .lbl {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--muted);
+      }
+      .access {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+      }
+      .seg {
+        display: inline-flex;
+        gap: var(--space-0\.5);
+        padding: var(--space-0\.5);
+        border-radius: var(--radius-md);
+        background: var(--fill);
+      }
+      .seg button {
+        height: var(--seg-h);
+        padding: 0 var(--space-3);
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      .seg button.is-on {
+        background: var(--surface);
+        color: var(--ink);
+        font-weight: 500;
+        box-shadow: var(--shadow-hairline);
+      }
+      .cat {
+        height: var(--row-h);
+        padding: 0 var(--space-3);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 14px;
+        line-height: 1.4;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1\.5);
+      }
+      .hint {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
+      .list {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        padding: var(--space-2) var(--space-4);
+        background: var(--surface);
+      }
+      .row + .row,
+      .grow + .row {
+        border-top: 1px solid var(--hover);
+      }
+      .grow {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1\.5);
+        padding: var(--space-2) var(--space-4);
+        background: var(--surface);
+      }
+      .grow .line {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+      }
+      .well {
+        width: 28px;
+        height: 28px;
+        flex: 0 0 28px;
+        border-radius: var(--radius-md);
+        background: var(--rail);
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .txt {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+      .txt b {
+        font-size: 16px;
+        font-weight: 400;
+      }
+      .ok {
+        color: var(--success);
+        display: inline-flex;
+      }
+      .sw {
+        position: relative;
+        width: 36px;
+        height: 20px;
+        flex: 0 0 36px;
+        border-radius: var(--radius-pill);
+        background: var(--accent);
+      }
+      .sw i {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        width: 16px;
+        height: 16px;
+        border-radius: var(--radius-pill);
+        background: var(--surface);
+        box-shadow: var(--shadow-hairline);
+      }
+      .src {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        height: var(--row-h);
+        margin-left: 40px;
+        padding: 0 var(--space-2);
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--ink);
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .cb {
+        width: 16px;
+        height: 16px;
+        flex: 0 0 16px;
+        box-sizing: border-box;
+        border-radius: var(--radius-xs);
+        border: 1px solid var(--line-control);
+        background: var(--surface);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .cb.on {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--surface);
+      }
+      .n {
+        margin-left: auto;
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--faint);
+      }
+      .warn {
+        display: flex;
+        gap: var(--space-2);
+        align-items: flex-start;
+        margin-left: 40px;
+        padding: var(--space-2) var(--space-3);
+        border-radius: var(--radius-md);
+        background: #fef3e2;
+        color: #8a4b0b;
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        padding: var(--space-4);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+      }
+      .tile {
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+        border-radius: 10px;
+        background: var(--accent-tint);
+        color: var(--accent);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .id {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .name {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .by {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
+      .yours {
+        height: 20px;
+        padding: 0 var(--space-2);
+        border-radius: var(--radius-pill);
+        background: var(--success-tint);
+        color: var(--success);
+        font-size: 12px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .role {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.6;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .meta {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
+      .meta span {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1);
+      }
+      .auto {
+        color: var(--accent-ink);
+      }
+      .ft {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: var(--space-2);
+        padding: var(--space-3) var(--space-4);
+        border-top: 1px solid var(--hover);
+      }
+      .ft .note {
+        margin-right: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1\.5);
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
+      .btn {
+        height: var(--row-h);
+        padding: 0 var(--space-3);
+        border-radius: var(--radius-sm);
+        border: 1px solid transparent;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .btn.ink {
+        background: var(--ink);
+        color: var(--on-ink);
+        font-weight: 500;
+      }
+      .btn.line {
+        border-color: var(--line-strong);
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .pad {
+        padding: var(--space-2) var(--space-5) var(--space-4);
+      }
+      .banner {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        margin-bottom: var(--space-4);
+        padding: var(--space-3) 14px;
+        border-radius: 10px;
+        background: #f6f6fe;
+        border: 1px solid #e4e4fa;
+      }
+      .banner b {
+        font-size: 12px;
+        line-height: 1.35;
+        font-weight: 500;
+        color: var(--accent-ink);
+      }
+      .banner span {
+        font-size: 16px;
+        line-height: 1.6;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        margin-bottom: var(--space-2);
+      }
+      .bar span {
+        flex: 1 1 0;
+        font-size: 12px;
+        line-height: 1.35;
+        font-weight: 500;
+        color: var(--subtle);
+      }
+      .link {
+        border: 0;
+        background: transparent;
+        padding: 0;
+        color: var(--accent-ink);
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      .um {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+      .ur {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-3);
+        padding: var(--space-3) var(--space-4);
+        background: var(--surface);
+      }
+      .ur + .ur {
+        border-top: 1px solid var(--hover);
+      }
+      .ur.off {
+        background: var(--bg);
+      }
+      .ur .cb {
+        margin-top: 2px;
+      }
+      .main {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .main .t {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .what {
+        font-size: 14px;
+        line-height: 1.4;
+        color: var(--ink);
+      }
+      .keep {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
+      .diff {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1\.5);
+        margin-top: var(--space-2);
+        padding: var(--space-2) var(--space-3);
+        border-radius: var(--radius-md);
+        background: var(--bg);
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .del {
+        color: var(--diff-del);
+        background: #fdf1f0;
+        text-decoration: line-through;
+        border-radius: var(--radius-xs);
+        padding: 1px var(--space-1);
+      }
+      .add {
+        color: #1e5b3b;
+        background: #e7f6ec;
+        border-radius: var(--radius-xs);
+        padding: 1px var(--space-1);
+      }
+      .pills {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1\.5);
+        margin-top: 1px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        height: 22px;
+        padding: 0 var(--space-2);
+        border-radius: var(--radius-pill);
+        background: var(--rail);
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .pill.new {
+        background: var(--accent-tint);
+        color: var(--accent-ink);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stack">
+      <div>
+        <p class="cap">Что уходит в библиотеку</p>
+        <div class="dlg pub" role="dialog" aria-label="Публикация агента">
+          <div class="hd">
+            <h2>Публикация агента</h2>
+            <button class="x" type="button" aria-label="Закрыть">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.95"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 7l10 10M17 7 7 17" />
+              </svg>
+            </button>
+          </div>
+          <div class="body">
+            <div class="col">
+              <div>
+                <div class="lbl">Доступ</div>
+                <div class="access" style="margin-top: var(--space-1\.5)">
+                  <div class="seg" role="radiogroup" aria-label="Где доступен агент">
+                    <button type="button">По ссылке</button
+                    ><button class="is-on" type="button" aria-checked="true">В библиотеке</button>
+                  </div>
+                  <button class="cat" type="button">
+                    Исследование<svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="hint" style="margin-top: var(--space-1\.5)">
+                  Агента найдут в библиотеке по названию и категории
+                </div>
+              </div>
+              <div>
+                <div class="lbl">Что получит тот, кто добавит агента</div>
+                <div class="list" style="margin-top: var(--space-1\.5)">
+                  <div class="row">
+                    <span class="well" aria-hidden="true"
+                      ><span
+                        class="tile"
+                        style="
+                          width: 28px;
+                          height: 28px;
+                          flex-basis: 28px;
+                          border-radius: var(--radius-md);
+                          font-size: 12px;
+                          font-weight: 600;
+                        "
+                        >А</span
+                      ></span
+                    ><span class="txt"
+                      ><b>Имя, иконка, описание</b
+                      ><span class="hint">Как на странице агента</span></span
+                    ><span class="ok" aria-hidden="true"
+                      ><svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.95"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="m5 12 4.5 4.5L19 7" /></svg
+                    ></span>
+                  </div>
+                  <div class="row">
+                    <span class="well"
+                      ><svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.95"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M7 3.5h7.5L19 8v12.5H7z" />
+                        <path d="M14 3.5V8h5M10 12h6M10 15.5h6" /></svg></span
+                    ><span class="txt"
+                      ><b>Инструкция</b
+                      ><span class="hint"
+                        >Открыта: видна в библиотеке, в копии её можно поправить</span
+                      ></span
+                    ><span class="ok"
+                      ><svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.95"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m5 12 4.5 4.5L19 7" /></svg
+                    ></span>
+                  </div>
+                  <div class="row">
+                    <span class="well"
+                      ><svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.95"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 7h9M18 7h1M5 17h3M12 17h7" />
+                        <circle cx="16" cy="7" r="2" />
+                        <circle cx="10" cy="17" r="2" /></svg></span
+                    ><span class="txt"
+                      ><b>Модель и права</b
+                      ><span class="hint">Как настройки по умолчанию — у каждого свои</span></span
+                    ><span class="ok"
+                      ><svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.95"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m5 12 4.5 4.5L19 7" /></svg
+                    ></span>
+                  </div>
+                  <div class="grow">
+                    <div class="line">
+                      <span class="well"
+                        ><svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.95"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"
+                          />
+                          <path d="M12 6.5v14" /></svg></span
+                      ><span class="txt"
+                        ><b>Свои знания</b><span class="hint">Приложено 6 документов</span></span
+                      ><span
+                        class="sw"
+                        role="switch"
+                        aria-checked="true"
+                        aria-label="Приложить свои знания"
+                        ><i></i
+                      ></span>
+                    </div>
+                    <button class="src" type="button" role="checkbox" aria-checked="true">
+                      <span class="cb on"
+                        ><svg
+                          width="10"
+                          height="10"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="3.4"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m5 12 4.5 4.5L19 7" /></svg></span
+                      ><span style="flex: 1; color: var(--cite)">Теория</span
+                      ><span class="n">6 док.</span>
+                    </button>
+                    <div class="warn">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.95"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="8.5" />
+                        <path d="M12 8v4.5" />
+                        <path d="M12 16h.01" /></svg
+                      ><span
+                        >Эти файлы смогут открыть все, кто добавит агента. Ссылки и препринты —
+                        безопасно, личные заметки лучше не прикладывать.</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="lbl">Остаётся у вас</div>
+                <div class="list" style="margin-top: var(--space-1\.5)">
+                  <div class="row">
+                    <span class="well"
+                      ><svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.95"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="5" y="11" width="14" height="9" rx="2.5" />
+                        <path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span
+                    ><span class="txt"
+                      ><b>Память</b
+                      ><span class="hint"
+                        >3 записи — у нового владельца память начнётся с нуля</span
+                      ></span
+                    >
+                  </div>
+                  <div class="row">
+                    <span class="well"
+                      ><svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.95"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="5" y="11" width="14" height="9" rx="2.5" />
+                        <path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span
+                    ><span class="txt"
+                      ><b>Документы папки «ML-курсовая»</b
+                      ><span class="hint"
+                        >Агент получит документы той папки, куда его добавят</span
+                      ></span
+                    >
+                  </div>
+                  <div class="row">
+                    <span class="well"
+                      ><svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.95"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="5" y="11" width="14" height="9" rx="2.5" />
+                        <path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span
+                    ><span class="txt"
+                      ><b>Чаты</b
+                      ><span class="hint">Ваши разговоры с агентом не видит никто</span></span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="side">
+              <div class="lbl">Так увидят в библиотеке</div>
+              <article class="card" aria-label="Аналитик литературы">
+                <div class="top">
+                  <span class="tile" aria-hidden="true"
+                    ><svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z" />
+                      <path
+                        d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"
+                      /></svg></span
+                  ><span class="id"
+                    ><span class="name">Аналитик литературы</span
+                    ><span class="by">Дмитрий К.</span></span
+                  ><span class="yours">ваш</span>
+                </div>
+                <p class="role">
+                  Ищет и сравнивает статьи о RAG в образовании, ведёт таблицу обзора литературы.
+                </p>
+                <div class="meta">
+                  <span class="auto"
+                    ><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11 9.6 14.2 2.7Z"
+                        fill="currentColor"
+                      /></svg
+                    >Auto</span
+                  ><span
+                    title="Поиск по источникам, Интернет, Правка документов, Создание документов"
+                    ><svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M14.5 5.5a4.5 4.5 0 0 0 4.9 6l-7.9 7.9a2.1 2.1 0 0 1-3-3l7.9-7.9a4.5 4.5 0 0 0-1.9-3z"
+                      /></svg
+                    >4</span
+                  ><span
+                    ><svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5" />
+                      <path
+                        d="M15.5 8.5V6.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2"
+                      /></svg
+                    >0</span
+                  >
+                </div>
+              </article>
+              <p class="hint">
+                Кто добавит агента, получит свою копию. Новые версии придут к нему предложением
+                обновиться.
+              </p>
+            </div>
+          </div>
+          <div class="ft">
+            <button class="btn line" type="button">Отмена</button
+            ><button class="btn ink" type="button">Опубликовать</button>
+          </div>
+        </div>
+      </div>
 
-<div>
-<p class="cap">Что уходит в библиотеку</p>
-<div class="dlg pub" role="dialog" aria-label="Публикация агента">
-<div class="hd"><h2>Публикация агента</h2><button class="x" type="button" aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
-<div class="body">
-<div class="col">
-<div>
-<div class="lbl">Доступ</div>
-<div class="access" style="margin-top:var(--space-1\.5)">
-<div class="seg" role="radiogroup" aria-label="Где доступен агент"><button type="button">По ссылке</button><button class="is-on" type="button" aria-checked="true">В библиотеке</button></div>
-<button class="cat" type="button">Исследование<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-</div>
-<div class="hint" style="margin-top:var(--space-1\.5)">Агента найдут в библиотеке по названию и категории</div>
-</div>
-<div>
-<div class="lbl">Что получит тот, кто добавит агента</div>
-<div class="list" style="margin-top:var(--space-1\.5)">
-<div class="row"><span class="well" aria-hidden="true"><span class="tile" style="width:28px;height:28px;flex-basis:28px;border-radius:var(--radius-md);font-size:12px;font-weight:600">А</span></span><span class="txt"><b>Имя, иконка, описание</b><span class="hint">Как на странице агента</span></span><span class="ok" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg></span></div>
-<div class="row"><span class="well"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7.5L19 8v12.5H7z"/><path d="M14 3.5V8h5M10 12h6M10 15.5h6"/></svg></span><span class="txt"><b>Инструкция</b><span class="hint">Открыта: видна в библиотеке, в копии её можно поправить</span></span><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></div>
-<div class="row"><span class="well"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="txt"><b>Модель и права</b><span class="hint">Как настройки по умолчанию — у каждого свои</span></span><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></div>
-<div class="grow"><div class="line"><span class="well"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"/><path d="M12 6.5v14"/></svg></span><span class="txt"><b>Свои знания</b><span class="hint">Приложено 6 документов</span></span><span class="sw" role="switch" aria-checked="true" aria-label="Приложить свои знания"><i></i></span></div>
-<button class="src" type="button" role="checkbox" aria-checked="true"><span class="cb on"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span style="flex:1;color:var(--cite)">Теория</span><span class="n">6 док.</span></button>
-<div class="warn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg><span>Эти файлы смогут открыть все, кто добавит агента. Ссылки и препринты — безопасно, личные заметки лучше не прикладывать.</span></div>
-</div>
-</div>
-</div>
-<div>
-<div class="lbl">Остаётся у вас</div>
-<div class="list" style="margin-top:var(--space-1\.5)">
-<div class="row"><span class="well"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="txt"><b>Память</b><span class="hint">3 записи — у нового владельца память начнётся с нуля</span></span></div>
-<div class="row"><span class="well"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="txt"><b>Документы папки «ML-курсовая»</b><span class="hint">Агент получит документы той папки, куда его добавят</span></span></div>
-<div class="row"><span class="well"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="txt"><b>Чаты</b><span class="hint">Ваши разговоры с агентом не видит никто</span></span></div>
-</div>
-</div>
-</div>
-<div class="side">
-<div class="lbl">Так увидят в библиотеке</div>
-<article class="card" aria-label="Аналитик литературы">
-<div class="top"><span class="tile" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg></span><span class="id"><span class="name">Аналитик литературы</span><span class="by">Дмитрий К.</span></span><span class="yours">ваш</span></div>
-<p class="role">Ищет и сравнивает статьи о RAG в образовании, ведёт таблицу обзора литературы.</p>
-<div class="meta"><span class="auto"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11 9.6 14.2 2.7Z" fill="currentColor"/></svg>Auto</span><span title="Поиск по источникам, Интернет, Правка документов, Создание документов"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a4.5 4.5 0 0 0 4.9 6l-7.9 7.9a2.1 2.1 0 0 1-3-3l7.9-7.9a4.5 4.5 0 0 0-1.9-3z"/></svg>4</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2"/></svg>0</span></div>
-</article>
-<p class="hint">Кто добавит агента, получит свою копию. Новые версии придут к нему предложением обновиться.</p>
-</div>
-</div>
-<div class="ft"><button class="btn line" type="button">Отмена</button><button class="btn ink" type="button">Опубликовать</button></div>
-</div>
-</div>
-
-<div>
-<p class="cap">Что нового и какие изменения применить</p>
-<div class="dlg upd" role="dialog" aria-label="Обновить «Научный руководитель»">
-<div class="hd"><h2>Обновить «Научный руководитель»<span class="sub">Отметьте, что взять из новой версии. Остальное останется как у вас.</span></h2><button class="x" type="button" aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
-<div class="pad">
-<div class="banner"><b>Что нового · Luminescence · 3 нояб.</b><span>Выводы теперь сверяются с задачами из введения. Агент может создавать документы, но сначала спросит. Приложены требования к ВКР.</span></div>
-<div class="bar"><span>Изменения · 5</span><button class="link" type="button">Выбрать все</button></div>
-<div class="um">
-<div class="ur off"><span class="cb" role="checkbox" aria-checked="false" aria-label="Инструкция"></span><span class="main"><span class="t">Инструкция<button class="link" type="button">Скрыть</button></span><span class="keep">Останется ваша инструкция</span><span class="diff"><span>Ты — научный руководитель студента. Помогай довести работу до защиты, а не пиши её за студента.</span><span><span class="del">Сначала оцени структуру: тема, цель, задачи и выводы должны совпадать.</span></span><span><span class="add">Сначала сверь выводы с задачами из введения: у каждой задачи — свой вывод. Если вывода нет, назови задачу.</span></span><span>Замечания давай по пунктам и с приоритетом.</span></span></span></div>
-<div class="ur"><span class="cb on" role="checkbox" aria-checked="true" aria-label="Права"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="main"><span class="t">Права</span><span class="what">Новое право «Создание документов»</span></span><span class="pills"><span class="pill">Нельзя</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="pill new">Спросит</span></span></div>
-<div class="ur"><span class="cb on" role="checkbox" aria-checked="true" aria-label="Модель"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="main"><span class="t">Модель</span><span class="what">Глубина рассуждений</span></span><span class="pills"><span class="pill">Средняя</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="pill new">Гибкая</span></span></div>
-<div class="ur"><span class="cb on" role="checkbox" aria-checked="true" aria-label="Знания"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="main"><span class="t">Знания</span><span class="what">Автор приложил область «Требования к ВКР»</span></span><span class="pills"><span class="pill">нет</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="pill new">4 док.</span></span></div>
-<div class="ur"><span class="cb on" role="checkbox" aria-checked="true" aria-label="Описание"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="main"><span class="t">Описание</span><span class="what">«Ведёт курсовую или ВКР целиком и зовёт нужных агентов»</span></span></div>
-</div>
-</div>
-<div class="ft"><span class="note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Память, папки и чаты не меняются</span><button class="btn line" type="button">Отмена</button><button class="btn ink" type="button">Применить 4 из 5</button></div>
-</div>
-</div>
-
-</div>
-</body>
+      <div>
+        <p class="cap">Что нового и какие изменения применить</p>
+        <div class="dlg upd" role="dialog" aria-label="Обновить «Научный руководитель»">
+          <div class="hd">
+            <h2>
+              Обновить «Научный руководитель»<span class="sub"
+                >Отметьте, что взять из новой версии. Остальное останется как у вас.</span
+              >
+            </h2>
+            <button class="x" type="button" aria-label="Закрыть">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.95"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 7l10 10M17 7 7 17" />
+              </svg>
+            </button>
+          </div>
+          <div class="pad">
+            <div class="banner">
+              <b>Что нового · Luminescence · 3 нояб.</b
+              ><span
+                >Выводы теперь сверяются с задачами из введения. Агент может создавать документы, но
+                сначала спросит. Приложены требования к ВКР.</span
+              >
+            </div>
+            <div class="bar">
+              <span>Изменения · 5</span><button class="link" type="button">Выбрать все</button>
+            </div>
+            <div class="um">
+              <div class="ur off">
+                <span class="cb" role="checkbox" aria-checked="false" aria-label="Инструкция"></span
+                ><span class="main"
+                  ><span class="t"
+                    >Инструкция<button class="link" type="button">Скрыть</button></span
+                  ><span class="keep">Останется ваша инструкция</span
+                  ><span class="diff"
+                    ><span
+                      >Ты — научный руководитель студента. Помогай довести работу до защиты, а не
+                      пиши её за студента.</span
+                    ><span
+                      ><span class="del"
+                        >Сначала оцени структуру: тема, цель, задачи и выводы должны
+                        совпадать.</span
+                      ></span
+                    ><span
+                      ><span class="add"
+                        >Сначала сверь выводы с задачами из введения: у каждой задачи — свой вывод.
+                        Если вывода нет, назови задачу.</span
+                      ></span
+                    ><span>Замечания давай по пунктам и с приоритетом.</span></span
+                  ></span
+                >
+              </div>
+              <div class="ur">
+                <span class="cb on" role="checkbox" aria-checked="true" aria-label="Права"
+                  ><svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4.5 4.5L19 7" /></svg></span
+                ><span class="main"
+                  ><span class="t">Права</span
+                  ><span class="what">Новое право «Создание документов»</span></span
+                ><span class="pills"
+                  ><span class="pill">Нельзя</span
+                  ><svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                  ><span class="pill new">Спросит</span></span
+                >
+              </div>
+              <div class="ur">
+                <span class="cb on" role="checkbox" aria-checked="true" aria-label="Модель"
+                  ><svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4.5 4.5L19 7" /></svg></span
+                ><span class="main"
+                  ><span class="t">Модель</span><span class="what">Глубина рассуждений</span></span
+                ><span class="pills"
+                  ><span class="pill">Средняя</span
+                  ><svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                  ><span class="pill new">Гибкая</span></span
+                >
+              </div>
+              <div class="ur">
+                <span class="cb on" role="checkbox" aria-checked="true" aria-label="Знания"
+                  ><svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4.5 4.5L19 7" /></svg></span
+                ><span class="main"
+                  ><span class="t">Знания</span
+                  ><span class="what">Автор приложил область «Требования к ВКР»</span></span
+                ><span class="pills"
+                  ><span class="pill">нет</span
+                  ><svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                  ><span class="pill new">4 док.</span></span
+                >
+              </div>
+              <div class="ur">
+                <span class="cb on" role="checkbox" aria-checked="true" aria-label="Описание"
+                  ><svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4.5 4.5L19 7" /></svg></span
+                ><span class="main"
+                  ><span class="t">Описание</span
+                  ><span class="what"
+                    >«Ведёт курсовую или ВКР целиком и зовёт нужных агентов»</span
+                  ></span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="ft">
+            <span class="note"
+              ><svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="5" y="11" width="14" height="9" rx="2" />
+                <path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg
+              >Память, папки и чаты не меняются</span
+            ><button class="btn line" type="button">Отмена</button
+            ><button class="btn ink" type="button">Применить 4 из 5</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
 </html>

@@ -1,28 +1,111 @@
 <!-- @dsCard group="Навигация" height=260 -->
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><title>Menu</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<style>
-body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-button{font:inherit}
-.menu{width:290px;padding:var(--menu-pad)}
-.mi{display:flex;align-items:center;gap:var(--space-2);height:var(--row-h);border-radius:var(--radius-sm);font-size:14px;color:var(--ink)}
-.mi svg{color:var(--muted)}.mi span{flex:1}.mi.is-hover{background:var(--hover)}
-.mi[style*=danger] svg{color:var(--danger)}
-.sep{height:1px;background:var(--line);margin:4px 2px}
-</style></head>
-<body>
-
-<div class="pop menu" data-shot="menu">
-<div class="mi row"><i class="glyph" style="--glyph:url(../../assets/Icons/pencil.svg);width:16px;height:16px" aria-hidden="true"></i><span>Переименовать</span></div>
-<div class="mi row is-hover"><i class="glyph" style="--glyph:url(../../assets/Icons/pin.svg);width:16px;height:16px" aria-hidden="true"></i><span>Закрепить</span></div>
-<div class="mi row"><i class="glyph" style="--glyph:url(../../assets/Icons/folder.svg);width:16px;height:16px" aria-hidden="true"></i><span>Переместить в папку…</span></div>
-<div class="mi row"><i class="glyph" style="--glyph:url(../../assets/Icons/link.svg);width:16px;height:16px" aria-hidden="true"></i><span>Скопировать ссылку</span></div>
-<div class="sep"></div>
-<div class="mi row"><i class="glyph" style="--glyph:url(../../assets/Icons/panel-left.svg);width:16px;height:16px" aria-hidden="true"></i><span>Свернуть боковую панель</span><kbd>Ctrl + \</kbd></div>
-<div class="sep"></div>
-<div class="mi row" style="color:var(--danger)"><i class="glyph" style="--glyph:url(../../assets/Icons/close.svg);width:16px;height:16px" aria-hidden="true"></i><span>Удалить</span></div>
-</div>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Menu</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 20px 24px;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+      }
+      .menu {
+        width: 290px;
+        padding: var(--menu-pad);
+      }
+      .mi {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        height: var(--row-h);
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        color: var(--ink);
+      }
+      .mi svg {
+        color: var(--muted);
+      }
+      .mi span {
+        flex: 1;
+      }
+      .mi.is-hover {
+        background: var(--hover);
+      }
+      .mi[style*="danger"] svg {
+        color: var(--danger);
+      }
+      .sep {
+        height: 1px;
+        background: var(--line);
+        margin: 4px 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pop menu" data-shot="menu">
+      <div class="mi row">
+        <i
+          class="glyph"
+          style="--glyph: url(../../assets/Icons/pencil.svg); width: 16px; height: 16px"
+          aria-hidden="true"
+        ></i
+        ><span>Переименовать</span>
+      </div>
+      <div class="mi row is-hover">
+        <i
+          class="glyph"
+          style="--glyph: url(../../assets/Icons/pin.svg); width: 16px; height: 16px"
+          aria-hidden="true"
+        ></i
+        ><span>Закрепить</span>
+      </div>
+      <div class="mi row">
+        <i
+          class="glyph"
+          style="--glyph: url(../../assets/Icons/folder.svg); width: 16px; height: 16px"
+          aria-hidden="true"
+        ></i
+        ><span>Переместить в папку…</span>
+      </div>
+      <div class="mi row">
+        <i
+          class="glyph"
+          style="--glyph: url(../../assets/Icons/link.svg); width: 16px; height: 16px"
+          aria-hidden="true"
+        ></i
+        ><span>Скопировать ссылку</span>
+      </div>
+      <div class="sep"></div>
+      <div class="mi row">
+        <i
+          class="glyph"
+          style="--glyph: url(../../assets/Icons/panel-left.svg); width: 16px; height: 16px"
+          aria-hidden="true"
+        ></i
+        ><span>Свернуть боковую панель</span><kbd>Ctrl + \</kbd>
+      </div>
+      <div class="sep"></div>
+      <div class="mi row" style="color: var(--danger)">
+        <i
+          class="glyph"
+          style="--glyph: url(../../assets/Icons/close.svg); width: 16px; height: 16px"
+          aria-hidden="true"
+        ></i
+        ><span>Удалить</span>
+      </div>
+    </div>
+  </body>
 </html>

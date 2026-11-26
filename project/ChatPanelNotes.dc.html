@@ -1,49 +1,114 @@
 <!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8">
-<title>Комментарии · Правая панель чата</title>
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
-<style>
-body{margin:0;background:#F4F3EE;font-family:Inter,system-ui,sans-serif}
-</style>
-</helmet>
-<!-- Обоснование решения (вне интерфейса) -->
-<section aria-label="Обоснование" style="width: 340px; height: 900px; box-sizing: border-box; padding: 28px 24px; background: #F4F3EE; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; color: #3D3B37">
-<div style="font-size: 12px; line-height: 1.35; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #75726B">Почему так</div>
-<sc-for list="{{notes}}" as="nt" hint-placeholder-count="6">
-<div style="display: flex; gap: 10px">
-<span style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 50%; background: #E8E8FB; color: #4A4ACF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">{{nt.n}}</span>
-<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; color: #43413E">{{nt.t}}</span><span>{{nt.d}}</span></div>
-</div>
-</sc-for>
-<div style="margin-top: 4px; padding-top: 12px; border-top: 1px solid #E3E1D8; font-size: 12px; line-height: 1.35; color: #75726B">Попробуйте: аватары в шапке чата, чип оркестратора и «Папка» в поле ввода, @ в сообщении; название чата — список чатов, ⇄ — предыдущий чат, ⤢ — на весь экран и обратно, левый край панели — ширина.</div>
-</section>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":340,"height":900}}'>
-class Component extends DCLogic {
-  renderVals() {
-    return { notes: [
-        { t: 'Левая панель — с доски «Левая панель»', d: 'Одна папка, документ подсвечен в разделе «Документы», поиск Ctrl + K. Кнопка панели — слева в строке пути, как в чате. Чаты этой папки открываются справа, рядом с документом.' },
-        { t: 'Одна линия шапок', d: 'Панель, строка пути и чат папки — 48 px, тёплый фон и тонкий разделитель. Лишние вертикальные разделители в строке пути убраны.' },
-        { t: 'Островок папки — пилюля', d: 'Те же круглые чипы, что в поле ввода чата: источники, оркестратор, ⋮. Название папки открывает её настройки — те же, что кнопка с ползунками в левой панели.' },
-        { t: 'Агентов может быть много', d: 'Выбор агента — с поиском и группами: агенты папки, затем «Мои агенты», список прокручивается. Внизу — переход в библиотеку агентов. Тот же компонент в чате.' },
-        { t: 'Общие всплывающие окна', d: 'Источники, оркестратор, ⋮, оглавление, чаты папки, быстрые действия и «+» — один каркас: радиус 12, строки 24 px с плиткой или иконкой, галочка акцентом.' },
-        { t: 'Источники как в чате', d: 'Поиск, «Все источники», Области / Теги / Документы, три состояния галочки и строка «через …». Документы папки — закреплённая строка с замком: они входят всегда.' },
-        { t: 'Уровень у каждого заголовка', d: 'Уровень везде показан одинаково, меткой H1–H6 слева от заголовка, без markdown-решёток. В строке с курсором метка видна всегда, у остальных заголовков появляется при наведении. Клик по метке меняет уровень.' },
-        { t: 'Меньше текста', d: 'Под пунктами меню нет пояснений: автодополнение — переключатель с подсказкой при наведении, экспорт — плитка формата и название. Под полем комментария подсказки нет, режим понятен по @агенту и тексту в поле.' },
-        { t: 'ИИ — акцентным цветом', d: '@агент в комментарии и в ветке теперь фиолетовый, как всё, что делает ИИ. Быстрые действия получили иконки из единого набора вместо символов.' },
-        { t: 'Чат папки в стиле чата', d: 'Пузырь пользователя, белые карточки «Изменения в папке» и статуса поиска, источники пилюлями, круглая кнопка отправки. Структура и поведение прежние.' }
-      ].map((n, i) => ({ ...n, n: i + 1 }))
-     };
-  }
-}
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Комментарии · Правая панель чата</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+            background: #f4f3ee;
+            font-family: Inter, system-ui, sans-serif;
+          }
+        </style>
+      </helmet>
+      <!-- Обоснование решения (вне интерфейса) -->
+      <section
+        aria-label="Обоснование"
+        style="
+          width: 340px;
+          height: 900px;
+          box-sizing: border-box;
+          padding: 28px 24px;
+          background: #f4f3ee;
+          overflow-y: auto;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          font-family: Inter, system-ui, sans-serif;
+          font-size: 14px;
+          line-height: 1.4;
+          color: #3d3b37;
+        "
+      >
+        <div
+          style="
+            font-size: 12px;
+            line-height: 1.35;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #75726b;
+          "
+        >
+          Почему так
+        </div>
+        <sc-for list="{{notes}}" as="nt" hint-placeholder-count="6">
+          <div style="display: flex; gap: 10px">
+            <span
+              style="
+                width: 20px;
+                height: 20px;
+                flex: 0 0 20px;
+                border-radius: 50%;
+                background: #e8e8fb;
+                color: #4a4acf;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 11px;
+                font-weight: 600;
+              "
+              >{{nt.n}}</span
+            >
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-weight: 600; color: #43413e">{{nt.t}}</span><span>{{nt.d}}</span>
+            </div>
+          </div>
+        </sc-for>
+        <div
+          style="
+            margin-top: 4px;
+            padding-top: 12px;
+            border-top: 1px solid #e3e1d8;
+            font-size: 12px;
+            line-height: 1.35;
+            color: #75726b;
+          "
+        >
+          Попробуйте: аватары в шапке чата, чип оркестратора и «Папка» в поле ввода, @ в сообщении;
+          название чата — список чатов, ⇄ — предыдущий чат, ⤢ — на весь экран и обратно, левый край
+          панели — ширина.
+        </div>
+      </section>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":340,"height":900}}'>
+      class Component extends DCLogic {
+        renderVals() {
+          return { notes: [
+              { t: 'Левая панель — с доски «Левая панель»', d: 'Одна папка, документ подсвечен в разделе «Документы», поиск Ctrl + K. Кнопка панели — слева в строке пути, как в чате. Чаты этой папки открываются справа, рядом с документом.' },
+              { t: 'Одна линия шапок', d: 'Панель, строка пути и чат папки — 48 px, тёплый фон и тонкий разделитель. Лишние вертикальные разделители в строке пути убраны.' },
+              { t: 'Островок папки — пилюля', d: 'Те же круглые чипы, что в поле ввода чата: источники, оркестратор, ⋮. Название папки открывает её настройки — те же, что кнопка с ползунками в левой панели.' },
+              { t: 'Агентов может быть много', d: 'Выбор агента — с поиском и группами: агенты папки, затем «Мои агенты», список прокручивается. Внизу — переход в библиотеку агентов. Тот же компонент в чате.' },
+              { t: 'Общие всплывающие окна', d: 'Источники, оркестратор, ⋮, оглавление, чаты папки, быстрые действия и «+» — один каркас: радиус 12, строки 24 px с плиткой или иконкой, галочка акцентом.' },
+              { t: 'Источники как в чате', d: 'Поиск, «Все источники», Области / Теги / Документы, три состояния галочки и строка «через …». Документы папки — закреплённая строка с замком: они входят всегда.' },
+              { t: 'Уровень у каждого заголовка', d: 'Уровень везде показан одинаково, меткой H1–H6 слева от заголовка, без markdown-решёток. В строке с курсором метка видна всегда, у остальных заголовков появляется при наведении. Клик по метке меняет уровень.' },
+              { t: 'Меньше текста', d: 'Под пунктами меню нет пояснений: автодополнение — переключатель с подсказкой при наведении, экспорт — плитка формата и название. Под полем комментария подсказки нет, режим понятен по @агенту и тексту в поле.' },
+              { t: 'ИИ — акцентным цветом', d: '@агент в комментарии и в ветке теперь фиолетовый, как всё, что делает ИИ. Быстрые действия получили иконки из единого набора вместо символов.' },
+              { t: 'Чат папки в стиле чата', d: 'Пузырь пользователя, белые карточки «Изменения в папке» и статуса поиска, источники пилюлями, круглая кнопка отправки. Структура и поведение прежние.' }
+            ].map((n, i) => ({ ...n, n: i + 1 }))
+           };
+        }
+      }
+    </script>
+  </body>
 </html>

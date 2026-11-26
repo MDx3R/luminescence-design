@@ -1,398 +1,2391 @@
 <!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8">
-<title>Подтверждение действия</title>
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-<style>
-body{margin:0;background:#FAF9F5}
-a{color:#4A4ACF}a:hover{color:#2F2FA8}
-button{font-family:inherit}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #5B5BD6;outline-offset:2px}
-@media (max-width: 900px){.lum-side{display:none !important}}
-.tip{position:relative}
-.tip:hover::after,.tip:focus-visible::after{content:attr(data-tip);position:absolute;z-index:60;white-space:nowrap;padding:4px 8px;border-radius:6px;background:#43413E;color:#FAF9F5;font:500 12px/1.35 Inter,system-ui,sans-serif;pointer-events:none}
-.tip-r:hover::after,.tip-r:focus-visible::after{left:calc(100% + 8px);top:50%;transform:translateY(-50%)}
-.tip-b:hover::after,.tip-b:focus-visible::after{top:calc(100% + 6px);left:50%;transform:translateX(-50%)}
-.tip-bl:hover::after,.tip-bl:focus-visible::after{top:calc(100% + 6px);right:0}
-.tip-t:hover::after,.tip-t:focus-visible::after{bottom:calc(100% + 6px);left:50%;transform:translateX(-50%)}
-.ib{width:30px;height:30px;border-radius:6px;border:0;background:transparent;color:#66645E;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
-.ib:hover{background:#EFEDE6;color:#43413E}
-.ib-on,.ib-on:hover{background:#E8E6DC;color:#43413E}
-.row:hover{background:#EFEDE6}.irow:hover>.row:not([aria-current="true"]),.irow:focus-within>.row:not([aria-current="true"]){background:#EFEDE6!important}.irow:has(.more-on)>.row,.irow:has(.is-open)>.row{background:#E8E6DC!important}
-.cite{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin:0 2px;border-radius:4px;border:0;background:#E8F0FE;color:#1D4ED8;font:500 10.5px/1 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;vertical-align:1px;cursor:pointer}
-.cite:hover{background:#D6E4FD}
-.spin{animation:lumspin .9s linear infinite}
-@keyframes lumspin{to{transform:rotate(360deg)}}
-.caret{display:inline-block;width:7px;height:14px;margin-left:2px;vertical-align:-2px;background:#43413E;animation:lumblink 1s steps(2) infinite}
-@keyframes lumblink{50%{opacity:0}}
-.pulse{animation:lumpulse 1.4s ease-in-out infinite}
-@keyframes lumpulse{50%{opacity:.35}}
-@media (prefers-reduced-motion: reduce){.spin,.caret,.pulse{animation:none}}
-*{scrollbar-width:thin;scrollbar-color:#D6D3C9 transparent}
-*::-webkit-scrollbar{width:8px;height:8px}
-*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}
-*::-webkit-scrollbar-thumb{background:#D6D3C9;border-radius:4px}
-.fu{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:4px 10px 4px 24px;border:0;border-radius:6px;background:transparent;text-align:left;font-size:16px;line-height:1.5;color:#66645E;cursor:pointer}
-.fu:hover{background:#EFEDE6;color:#43413E}
-.fu .fu-e{position:absolute;left:8px;top:0;height:50%;width:10px;box-sizing:border-box;border-left:1px solid #DAD8CE;border-bottom:1px solid #DAD8CE;border-bottom-left-radius:8px}
-.fu .fu-c{position:absolute;left:8px;top:50%;bottom:0;width:1px;background:#DAD8CE}
-.fu .fu-go{margin-left:auto;display:inline-flex;color:#5B5BD6;opacity:0;transform:translateX(-4px);transition:opacity .12s,transform .12s}
-.fu:hover .fu-go{opacity:1;transform:none}
-.rz{width:100%;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:#43413E;cursor:pointer;font-size:16px;text-align:left}
-.rz:hover{background:#FAF9F5}
-.st{width:100%;display:flex;align-items:flex-start;gap:12px;padding:6px 8px;margin-left:0;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;color:#43413E}
-.st:hover{background:#F4F3EE}
-.src{flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;gap:6px;height:28px;box-sizing:border-box;padding:0 10px 0 5px;border-radius:999px;background:#FFFFFF;font-size:12px;color:#43413E;border:1px solid #E8E6DC}
-.src:hover{background:#F4F3EE}
-.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px;border-radius:999px;border:0;background:transparent;color:#43413E;cursor:pointer;font-size:14px;line-height:1.4}
-.chip:hover{background:#EFEDE6}
-.chip-on,.chip-on:hover{background:#E8E6DC}
-.num{font-variant-numeric:tabular-nums}
-.tabs{display:flex;gap:16px;padding:0 16px;border-bottom:1px solid #E8E6DC}
-.tab{position:relative;height:36px;padding:0;border:0;background:transparent;font-size:14px;line-height:1.4;color:#75726B;cursor:pointer}
-.tab:hover{color:#43413E}
-.tab-on{color:#43413E;font-weight:500}
-.tab-on::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:#5B5BD6}
-.fld{display:flex;flex-direction:column;gap:6px}
-.lbl{font-size:12px;line-height:1.35;color:#66645E}
-.inp{height:32px;box-sizing:border-box;padding:0 10px;border-radius:8px;border:1px solid #DAD8CE;background:#FFFFFF;color:#43413E;font:inherit;font-size:16px;min-width:0}
-.inp:focus{outline:2px solid #5B5BD6;outline-offset:-1px;border-color:transparent}
-.seg{display:flex;gap:2px;padding:2px;border-radius:8px;background:#F0EEE7}
-.seg button{flex:1 1 0;height:26px;border:0;border-radius:6px;background:transparent;color:#66645E;font-size:12px;cursor:pointer}
-.seg button:hover{color:#43413E}
-.seg .seg-on{background:#FFFFFF;color:#43413E;font-weight:500;box-shadow:0 1px 2px rgba(31,30,29,0.10)}
-.mrow{width:100%;display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer;color:#43413E;font-size:14px;line-height:1.4}
-.mrow:hover{background:#F4F3EE}
-.mrow-on,.mrow-on:hover{background:#F0EEE7}
-.acard{display:flex;flex-direction:column;gap:12px;padding:12px;border:1px solid #E8E6DC;border-radius:12px;background:#FFFFFF;transition:background .12s,border-color .12s}
-.tip-br:hover::after,.tip-br:focus-visible::after{top:calc(100% + 6px);left:0}
-.pick{position:absolute;z-index:40;display:flex;flex-direction:column;border-radius:12px;border:1px solid #E3E1D8;background:#FFFFFF;box-shadow:0 8px 24px rgba(31,30,29,0.12);overflow:hidden}
-.pick-head{display:flex;align-items:center;gap:4px;height:40px;flex:0 0 40px;padding:0 8px 0 4px;border-bottom:1px solid #F0EEE7;font-size:14px;line-height:1.4;font-weight:500;color:#43413E}
-.pick-foot{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border:0;border-radius:6px;background:transparent;color:#43413E;cursor:pointer;text-align:left;font-size:14px;line-height:1.4}
-.pick-foot:hover{background:#F4F3EE}
-.mname{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;max-width:100%;height:28px;margin-left:-6px;padding:0 6px;border:0;border-radius:8px;background:transparent;color:#43413E;font:inherit;font-size:14px;line-height:1.4;font-weight:500;cursor:pointer}
-.mname:hover{background:#F0EEE7}
-.cb{position:relative;width:16px;height:16px;flex:0 0 16px;border-radius:5px;border:1.5px solid #C9C6BB;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
-.cb-on{background:#5B5BD6;border-color:#5B5BD6}
-.cb-imp{background:#EEEEFB;border-color:#B9B9EE}
-.acard-on{background:#F7F7FE;border-color:#DCDCF7}
-.combo{display:flex;align-items:center;gap:10px;height:44px;box-sizing:border-box;padding:0 10px;border:1px solid #DAD8CE;border-radius:10px;background:#FFFFFF;cursor:pointer;color:#43413E}
-.combo:hover{background:#FAF9F5}
-.ptile{width:24px;height:24px;flex:0 0 24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
-.fchip{flex:0 0 auto;height:24px;padding:0 9px;border:0;border-radius:999px;background:#F0EEE7;color:#66645E;font-size:12px;cursor:pointer}
-.fchip:hover{background:#E8E6DC;color:#43413E}
-.fchip-on,.fchip-on:hover{background:#43413E;color:#FAF9F5}
-.trow{display:flex;align-items:center;gap:10px;padding:8px 2px}
-.sw{position:relative;width:30px;height:18px;flex:0 0 30px;border-radius:999px;border:0;padding:0;cursor:pointer;background:#DAD8CE;transition:background .12s}
-.sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(31,30,29,0.2);transition:transform .12s}
-.sw-on{background:#5B5BD6}
-.sw-on::after{transform:translateX(12px)}
-.sw:disabled{cursor:default;opacity:.55}
-.disc{display:flex;align-items:center;gap:6px;height:28px;margin-left:-6px;padding:0 6px;border:0;border-radius:6px;background:transparent;color:#66645E;font-size:14px;line-height:1.4;cursor:pointer}
-.disc:hover{background:#F4F3EE;color:#43413E}
-.att{position:relative;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 8px;border:1px solid #E8E6DC;border-radius:10px;background:#FFFFFF}
-.att .att-act{display:inline-flex;gap:2px;opacity:0;transition:opacity .12s}
-.att:hover .att-act,.att:focus-within .att-act{opacity:1}
-.drop{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:1.5px dashed #DAD8CE;border-radius:10px;background:#FAF9F5;cursor:pointer}
-.drop:hover{border-color:#5B5BD6;background:#F4F4FD}
-.card{border:1px solid #E8E6DC;border-radius:12px;background:#FFFFFF}
-kbd{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;border:0;background:#EFEDE6;color:#66645E;font:500 12px/1.35 Inter,system-ui,sans-serif;white-space:nowrap}
+  <head>
+    <meta charset="utf-8" />
+    <title>Подтверждение действия</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+            background: #faf9f5;
+          }
+          a {
+            color: #4a4acf;
+          }
+          a:hover {
+            color: #2f2fa8;
+          }
+          button {
+            font-family: inherit;
+          }
+          button:focus-visible,
+          input:focus-visible,
+          textarea:focus-visible {
+            outline: 2px solid #5b5bd6;
+            outline-offset: 2px;
+          }
+          @media (max-width: 900px) {
+            .lum-side {
+              display: none !important;
+            }
+          }
+          .tip {
+            position: relative;
+          }
+          .tip:hover::after,
+          .tip:focus-visible::after {
+            content: attr(data-tip);
+            position: absolute;
+            z-index: 60;
+            white-space: nowrap;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: #43413e;
+            color: #faf9f5;
+            font:
+              500 12px/1.35 Inter,
+              system-ui,
+              sans-serif;
+            pointer-events: none;
+          }
+          .tip-r:hover::after,
+          .tip-r:focus-visible::after {
+            left: calc(100% + 8px);
+            top: 50%;
+            transform: translateY(-50%);
+          }
+          .tip-b:hover::after,
+          .tip-b:focus-visible::after {
+            top: calc(100% + 6px);
+            left: 50%;
+            transform: translateX(-50%);
+          }
+          .tip-bl:hover::after,
+          .tip-bl:focus-visible::after {
+            top: calc(100% + 6px);
+            right: 0;
+          }
+          .tip-t:hover::after,
+          .tip-t:focus-visible::after {
+            bottom: calc(100% + 6px);
+            left: 50%;
+            transform: translateX(-50%);
+          }
+          .ib {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            border: 0;
+            background: transparent;
+            color: #66645e;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+          }
+          .ib:hover {
+            background: #efede6;
+            color: #43413e;
+          }
+          .ib-on,
+          .ib-on:hover {
+            background: #e8e6dc;
+            color: #43413e;
+          }
+          .row:hover {
+            background: #efede6;
+          }
+          .irow:hover > .row:not([aria-current="true"]),
+          .irow:focus-within > .row:not([aria-current="true"]) {
+            background: #efede6 !important;
+          }
+          .irow:has(.more-on) > .row,
+          .irow:has(.is-open) > .row {
+            background: #e8e6dc !important;
+          }
+          .cite {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            margin: 0 2px;
+            border-radius: 4px;
+            border: 0;
+            background: #e8f0fe;
+            color: #1d4ed8;
+            font:
+              500 10.5px/1 "JetBrains Mono",
+              ui-monospace,
+              Menlo,
+              Consolas,
+              monospace;
+            vertical-align: 1px;
+            cursor: pointer;
+          }
+          .cite:hover {
+            background: #d6e4fd;
+          }
+          .spin {
+            animation: lumspin 0.9s linear infinite;
+          }
+          @keyframes lumspin {
+            to {
+              transform: rotate(360deg);
+            }
+          }
+          .caret {
+            display: inline-block;
+            width: 7px;
+            height: 14px;
+            margin-left: 2px;
+            vertical-align: -2px;
+            background: #43413e;
+            animation: lumblink 1s steps(2) infinite;
+          }
+          @keyframes lumblink {
+            50% {
+              opacity: 0;
+            }
+          }
+          .pulse {
+            animation: lumpulse 1.4s ease-in-out infinite;
+          }
+          @keyframes lumpulse {
+            50% {
+              opacity: 0.35;
+            }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .spin,
+            .caret,
+            .pulse {
+              animation: none;
+            }
+          }
+          * {
+            scrollbar-width: thin;
+            scrollbar-color: #d6d3c9 transparent;
+          }
+          *::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+          }
+          *::-webkit-scrollbar-track,
+          *::-webkit-scrollbar-corner {
+            background: transparent;
+          }
+          *::-webkit-scrollbar-thumb {
+            background: #d6d3c9;
+            border-radius: 4px;
+          }
+          .fu {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            min-height: 36px;
+            padding: 4px 10px 4px 24px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            text-align: left;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #66645e;
+            cursor: pointer;
+          }
+          .fu:hover {
+            background: #efede6;
+            color: #43413e;
+          }
+          .fu .fu-e {
+            position: absolute;
+            left: 8px;
+            top: 0;
+            height: 50%;
+            width: 10px;
+            box-sizing: border-box;
+            border-left: 1px solid #dad8ce;
+            border-bottom: 1px solid #dad8ce;
+            border-bottom-left-radius: 8px;
+          }
+          .fu .fu-c {
+            position: absolute;
+            left: 8px;
+            top: 50%;
+            bottom: 0;
+            width: 1px;
+            background: #dad8ce;
+          }
+          .fu .fu-go {
+            margin-left: auto;
+            display: inline-flex;
+            color: #5b5bd6;
+            opacity: 0;
+            transform: translateX(-4px);
+            transition:
+              opacity 0.12s,
+              transform 0.12s;
+          }
+          .fu:hover .fu-go {
+            opacity: 1;
+            transform: none;
+          }
+          .rz {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 40px;
+            padding: 0 12px;
+            border: 0;
+            border-radius: 12px;
+            background: transparent;
+            color: #43413e;
+            cursor: pointer;
+            font-size: 16px;
+            text-align: left;
+          }
+          .rz:hover {
+            background: #faf9f5;
+          }
+          .st {
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 6px 8px;
+            margin-left: 0;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            text-align: left;
+            cursor: pointer;
+            color: #43413e;
+          }
+          .st:hover {
+            background: #f4f3ee;
+          }
+          .src {
+            flex: 0 1 auto;
+            min-width: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 28px;
+            box-sizing: border-box;
+            padding: 0 10px 0 5px;
+            border-radius: 999px;
+            background: #ffffff;
+            font-size: 12px;
+            color: #43413e;
+            border: 1px solid #e8e6dc;
+          }
+          .src:hover {
+            background: #f4f3ee;
+          }
+          .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 28px;
+            padding: 0 8px;
+            border-radius: 999px;
+            border: 0;
+            background: transparent;
+            color: #43413e;
+            cursor: pointer;
+            font-size: 14px;
+            line-height: 1.4;
+          }
+          .chip:hover {
+            background: #efede6;
+          }
+          .chip-on,
+          .chip-on:hover {
+            background: #e8e6dc;
+          }
+          .num {
+            font-variant-numeric: tabular-nums;
+          }
+          .tabs {
+            display: flex;
+            gap: 16px;
+            padding: 0 16px;
+            border-bottom: 1px solid #e8e6dc;
+          }
+          .tab {
+            position: relative;
+            height: 36px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            font-size: 14px;
+            line-height: 1.4;
+            color: #75726b;
+            cursor: pointer;
+          }
+          .tab:hover {
+            color: #43413e;
+          }
+          .tab-on {
+            color: #43413e;
+            font-weight: 500;
+          }
+          .tab-on::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 2px;
+            border-radius: 2px;
+            background: #5b5bd6;
+          }
+          .fld {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+          }
+          .lbl {
+            font-size: 12px;
+            line-height: 1.35;
+            color: #66645e;
+          }
+          .inp {
+            height: 32px;
+            box-sizing: border-box;
+            padding: 0 10px;
+            border-radius: 8px;
+            border: 1px solid #dad8ce;
+            background: #ffffff;
+            color: #43413e;
+            font: inherit;
+            font-size: 16px;
+            min-width: 0;
+          }
+          .inp:focus {
+            outline: 2px solid #5b5bd6;
+            outline-offset: -1px;
+            border-color: transparent;
+          }
+          .seg {
+            display: flex;
+            gap: 2px;
+            padding: 2px;
+            border-radius: 8px;
+            background: #f0eee7;
+          }
+          .seg button {
+            flex: 1 1 0;
+            height: 26px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: #66645e;
+            font-size: 12px;
+            cursor: pointer;
+          }
+          .seg button:hover {
+            color: #43413e;
+          }
+          .seg .seg-on {
+            background: #ffffff;
+            color: #43413e;
+            font-weight: 500;
+            box-shadow: 0 1px 2px rgba(31, 30, 29, 0.1);
+          }
+          .mrow {
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 10px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            text-align: left;
+            cursor: pointer;
+            color: #43413e;
+            font-size: 14px;
+            line-height: 1.4;
+          }
+          .mrow:hover {
+            background: #f4f3ee;
+          }
+          .mrow-on,
+          .mrow-on:hover {
+            background: #f0eee7;
+          }
+          .acard {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid #e8e6dc;
+            border-radius: 12px;
+            background: #ffffff;
+            transition:
+              background 0.12s,
+              border-color 0.12s;
+          }
+          .tip-br:hover::after,
+          .tip-br:focus-visible::after {
+            top: calc(100% + 6px);
+            left: 0;
+          }
+          .pick {
+            position: absolute;
+            z-index: 40;
+            display: flex;
+            flex-direction: column;
+            border-radius: 12px;
+            border: 1px solid #e3e1d8;
+            background: #ffffff;
+            box-shadow: 0 8px 24px rgba(31, 30, 29, 0.12);
+            overflow: hidden;
+          }
+          .pick-head {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            height: 40px;
+            flex: 0 0 40px;
+            padding: 0 8px 0 4px;
+            border-bottom: 1px solid #f0eee7;
+            font-size: 14px;
+            line-height: 1.4;
+            font-weight: 500;
+            color: #43413e;
+          }
+          .pick-foot {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 7px 8px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: #43413e;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.4;
+          }
+          .pick-foot:hover {
+            background: #f4f3ee;
+          }
+          .mname {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            max-width: 100%;
+            height: 28px;
+            margin-left: -6px;
+            padding: 0 6px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: #43413e;
+            font: inherit;
+            font-size: 14px;
+            line-height: 1.4;
+            font-weight: 500;
+            cursor: pointer;
+          }
+          .mname:hover {
+            background: #f0eee7;
+          }
+          .cb {
+            position: relative;
+            width: 16px;
+            height: 16px;
+            flex: 0 0 16px;
+            border-radius: 5px;
+            border: 1.5px solid #c9c6bb;
+            background: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+          }
+          .cb-on {
+            background: #5b5bd6;
+            border-color: #5b5bd6;
+          }
+          .cb-imp {
+            background: #eeeefb;
+            border-color: #b9b9ee;
+          }
+          .acard-on {
+            background: #f7f7fe;
+            border-color: #dcdcf7;
+          }
+          .combo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            height: 44px;
+            box-sizing: border-box;
+            padding: 0 10px;
+            border: 1px solid #dad8ce;
+            border-radius: 10px;
+            background: #ffffff;
+            cursor: pointer;
+            color: #43413e;
+          }
+          .combo:hover {
+            background: #faf9f5;
+          }
+          .ptile {
+            width: 24px;
+            height: 24px;
+            flex: 0 0 24px;
+            border-radius: 7px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+          }
+          .fchip {
+            flex: 0 0 auto;
+            height: 24px;
+            padding: 0 9px;
+            border: 0;
+            border-radius: 999px;
+            background: #f0eee7;
+            color: #66645e;
+            font-size: 12px;
+            cursor: pointer;
+          }
+          .fchip:hover {
+            background: #e8e6dc;
+            color: #43413e;
+          }
+          .fchip-on,
+          .fchip-on:hover {
+            background: #43413e;
+            color: #faf9f5;
+          }
+          .trow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 2px;
+          }
+          .sw {
+            position: relative;
+            width: 30px;
+            height: 18px;
+            flex: 0 0 30px;
+            border-radius: 999px;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+            background: #dad8ce;
+            transition: background 0.12s;
+          }
+          .sw::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 1px 2px rgba(31, 30, 29, 0.2);
+            transition: transform 0.12s;
+          }
+          .sw-on {
+            background: #5b5bd6;
+          }
+          .sw-on::after {
+            transform: translateX(12px);
+          }
+          .sw:disabled {
+            cursor: default;
+            opacity: 0.55;
+          }
+          .disc {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 28px;
+            margin-left: -6px;
+            padding: 0 6px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: #66645e;
+            font-size: 14px;
+            line-height: 1.4;
+            cursor: pointer;
+          }
+          .disc:hover {
+            background: #f4f3ee;
+            color: #43413e;
+          }
+          .att {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 8px 8px 8px;
+            border: 1px solid #e8e6dc;
+            border-radius: 10px;
+            background: #ffffff;
+          }
+          .att .att-act {
+            display: inline-flex;
+            gap: 2px;
+            opacity: 0;
+            transition: opacity 0.12s;
+          }
+          .att:hover .att-act,
+          .att:focus-within .att-act {
+            opacity: 1;
+          }
+          .drop {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 10px;
+            border: 1.5px dashed #dad8ce;
+            border-radius: 10px;
+            background: #faf9f5;
+            cursor: pointer;
+          }
+          .drop:hover {
+            border-color: #5b5bd6;
+            background: #f4f4fd;
+          }
+          .card {
+            border: 1px solid #e8e6dc;
+            border-radius: 12px;
+            background: #ffffff;
+          }
+          kbd {
+            display: inline-flex;
+            align-items: center;
+            height: 20px;
+            padding: 0 8px;
+            border-radius: 999px;
+            border: 0;
+            background: #efede6;
+            color: #66645e;
+            font:
+              500 12px/1.35 Inter,
+              system-ui,
+              sans-serif;
+            white-space: nowrap;
+          }
 
-.tip-l:hover::after,.tip-l:focus-visible::after{right:calc(100% + 8px);top:50%;transform:translateY(-50%)}
-.tip-r:hover::after,.tip-r:focus-visible::after{left:calc(100% + 8px);top:50%;transform:translateY(-50%)}
-.tip-t:hover::after,.tip-t:focus-visible::after{bottom:calc(100% + 6px);left:50%;transform:translateX(-50%)}
-.btn-ink{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;border:0;background:#43413E;color:#FAF9F5;cursor:pointer;font-size:14px;line-height:1.4;font-weight:500}
-.btn-ink:hover{background:#3D3B37}
-.btn-ink:disabled{background:#DAD8CE;color:#FFFFFF;cursor:default}
-.btn-line{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;border-radius:8px;border:1px solid #E3E1D8;background:#FFFFFF;color:#43413E;cursor:pointer;font-size:14px;line-height:1.4}
-.btn-line:hover{background:#F4F3EE}
-.mi{width:100%;display:flex;align-items:center;gap:9px;height:36px;padding:0 8px;border-radius:6px;border:0;background:transparent;color:#43413E;cursor:pointer;text-align:left;font-size:14px;line-height:1.4}
-.mi:hover{background:#EFEDE6}
-.mi svg{color:#66645E;flex:0 0 16px}
-.mi-danger,.mi-danger svg{color:#C2410C}
-.sec{display:flex;align-items:center;gap:4px;height:28px;padding:0 2px 0 8px}
-.sec .sec-add{opacity:0;transition:opacity .12s}
-.sec:hover .sec-add,.sec .sec-add:focus-visible{opacity:1}
-.irow{position:relative}
-.irow>.more{background:transparent!important}.irow:hover>.more,.irow>.more:hover,.irow:focus-within>.more{color:#43413E}.irow .more{position:absolute;right:8px;top:8px;width:20px;height:20px;border-radius:6px;opacity:0}
-.irow:hover .more,.irow .more:focus-visible{opacity:1}
-.irow:hover .rmeta{visibility:hidden}
-.irow .hst{display:none}
-.irow:hover .hst{display:inline-flex}
-.li{width:100%;display:flex;align-items:center;gap:8px;height:36px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:#43413E;cursor:pointer;text-align:left;font-size:14px;line-height:1.4}
-.li:hover{background:#EFEDE6}.irow:hover>.li:not(.li-on),.irow:focus-within>.li:not(.li-on),.irow.is-open>.li:not(.li-on){background:#EFEDE6!important}.irow:hover>.li.li-on,.irow:focus-within>.li.li-on,.irow.is-open>.li.li-on{background:#E8E6DC!important}
-.li-on,.li-on:hover{background:#E8E6DC}
-.area{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;border:0;background:#E8F0FE;color:#1D4ED8;font-size:12px;cursor:pointer;white-space:nowrap}
-.area:hover{background:#D6E4FD}
-.tag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:999px;border:0;background:#F1ECFD;color:#6D28D9;font:10.5px 'JetBrains Mono',monospace;cursor:pointer;white-space:nowrap}
-.tag:hover{background:#E6DDFB}
-.f-on{box-shadow:inset 0 0 0 1.5px currentColor}
-.sug{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 6px;border-radius:999px;border:1px dashed #A5A5EC;background:#FFFFFF;color:#4A4ACF;font-size:12px;cursor:pointer;white-space:nowrap}
-.sug:hover{background:#F4F4FD}
-.addc{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:999px;border:0;background:transparent;color:#75726B;font-size:12px;cursor:pointer}
-.addc:hover{background:#F0EEE7;color:#43413E}
-.bar{position:relative;height:4px;border-radius:2px;background:#EFEDE6;overflow:hidden}
-.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#5B5BD6}
-.qrow{position:relative;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px}
-.qrow:hover{background:#FAF9F5}
-.qrow .qx{opacity:0}
-.qrow:hover .qx,.qrow .qx:focus-visible{opacity:1}
-.lcard{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #E8E6DC;border-radius:12px;background:#FFFFFF;cursor:pointer;text-align:left;font:inherit;color:#43413E;transition:border-color .12s,box-shadow .12s}
-.lcard:hover{border-color:#D6D3C9;box-shadow:0 2px 8px rgba(31,30,29,0.06)}
-.lcard .lgo{opacity:0;transition:opacity .12s}
-.lcard:hover .lgo{opacity:1}
-.ttl{font-size:16px;font-weight:600;line-height:1.4;color:#43413E}
-.starter{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:1px solid #E8E6DC;border-radius:10px;background:#FFFFFF;color:#43413E;cursor:pointer;text-align:left;font:inherit;font-size:16px}
-.starter:hover{background:#FAF9F5;border-color:#D6D3C9}
-.starter .sgo{margin-left:auto;color:#5B5BD6;opacity:0}
-.starter:hover .sgo{opacity:1}
-.fade{-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
-.hue{width:20px;height:20px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(31,30,29,0.08)}
-.hue-on{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #43413E}
-.lnk{border:0;background:transparent;padding:0;color:#4A4ACF;font:inherit;cursor:pointer}
-.lnk:hover{color:#2F2FA8}
+          .tip-l:hover::after,
+          .tip-l:focus-visible::after {
+            right: calc(100% + 8px);
+            top: 50%;
+            transform: translateY(-50%);
+          }
+          .tip-r:hover::after,
+          .tip-r:focus-visible::after {
+            left: calc(100% + 8px);
+            top: 50%;
+            transform: translateY(-50%);
+          }
+          .tip-t:hover::after,
+          .tip-t:focus-visible::after {
+            bottom: calc(100% + 6px);
+            left: 50%;
+            transform: translateX(-50%);
+          }
+          .btn-ink {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 12px;
+            border-radius: 8px;
+            border: 0;
+            background: #43413e;
+            color: #faf9f5;
+            cursor: pointer;
+            font-size: 14px;
+            line-height: 1.4;
+            font-weight: 500;
+          }
+          .btn-ink:hover {
+            background: #3d3b37;
+          }
+          .btn-ink:disabled {
+            background: #dad8ce;
+            color: #ffffff;
+            cursor: default;
+          }
+          .btn-line {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 11px;
+            border-radius: 8px;
+            border: 1px solid #e3e1d8;
+            background: #ffffff;
+            color: #43413e;
+            cursor: pointer;
+            font-size: 14px;
+            line-height: 1.4;
+          }
+          .btn-line:hover {
+            background: #f4f3ee;
+          }
+          .mi {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            height: 36px;
+            padding: 0 8px;
+            border-radius: 6px;
+            border: 0;
+            background: transparent;
+            color: #43413e;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.4;
+          }
+          .mi:hover {
+            background: #efede6;
+          }
+          .mi svg {
+            color: #66645e;
+            flex: 0 0 16px;
+          }
+          .mi-danger,
+          .mi-danger svg {
+            color: #c2410c;
+          }
+          .sec {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            height: 28px;
+            padding: 0 2px 0 8px;
+          }
+          .sec .sec-add {
+            opacity: 0;
+            transition: opacity 0.12s;
+          }
+          .sec:hover .sec-add,
+          .sec .sec-add:focus-visible {
+            opacity: 1;
+          }
+          .irow {
+            position: relative;
+          }
+          .irow > .more {
+            background: transparent !important;
+          }
+          .irow:hover > .more,
+          .irow > .more:hover,
+          .irow:focus-within > .more {
+            color: #43413e;
+          }
+          .irow .more {
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            opacity: 0;
+          }
+          .irow:hover .more,
+          .irow .more:focus-visible {
+            opacity: 1;
+          }
+          .irow:hover .rmeta {
+            visibility: hidden;
+          }
+          .irow .hst {
+            display: none;
+          }
+          .irow:hover .hst {
+            display: inline-flex;
+          }
+          .li {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 36px;
+            padding: 0 8px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: #43413e;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.4;
+          }
+          .li:hover {
+            background: #efede6;
+          }
+          .irow:hover > .li:not(.li-on),
+          .irow:focus-within > .li:not(.li-on),
+          .irow.is-open > .li:not(.li-on) {
+            background: #efede6 !important;
+          }
+          .irow:hover > .li.li-on,
+          .irow:focus-within > .li.li-on,
+          .irow.is-open > .li.li-on {
+            background: #e8e6dc !important;
+          }
+          .li-on,
+          .li-on:hover {
+            background: #e8e6dc;
+          }
+          .area {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 24px;
+            padding: 0 9px;
+            border-radius: 999px;
+            border: 0;
+            background: #e8f0fe;
+            color: #1d4ed8;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+          }
+          .area:hover {
+            background: #d6e4fd;
+          }
+          .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            height: 24px;
+            padding: 0 8px;
+            border-radius: 999px;
+            border: 0;
+            background: #f1ecfd;
+            color: #6d28d9;
+            font:
+              10.5px "JetBrains Mono",
+              monospace;
+            cursor: pointer;
+            white-space: nowrap;
+          }
+          .tag:hover {
+            background: #e6ddfb;
+          }
+          .f-on {
+            box-shadow: inset 0 0 0 1.5px currentColor;
+          }
+          .sug {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 24px;
+            padding: 0 9px 0 6px;
+            border-radius: 999px;
+            border: 1px dashed #a5a5ec;
+            background: #ffffff;
+            color: #4a4acf;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+          }
+          .sug:hover {
+            background: #f4f4fd;
+          }
+          .addc {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            height: 24px;
+            padding: 0 8px;
+            border-radius: 999px;
+            border: 0;
+            background: transparent;
+            color: #75726b;
+            font-size: 12px;
+            cursor: pointer;
+          }
+          .addc:hover {
+            background: #f0eee7;
+            color: #43413e;
+          }
+          .bar {
+            position: relative;
+            height: 4px;
+            border-radius: 2px;
+            background: #efede6;
+            overflow: hidden;
+          }
+          .bar > span {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            border-radius: 2px;
+            background: #5b5bd6;
+          }
+          .qrow {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 10px;
+          }
+          .qrow:hover {
+            background: #faf9f5;
+          }
+          .qrow .qx {
+            opacity: 0;
+          }
+          .qrow:hover .qx,
+          .qrow .qx:focus-visible {
+            opacity: 1;
+          }
+          .lcard {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 16px;
+            border: 1px solid #e8e6dc;
+            border-radius: 12px;
+            background: #ffffff;
+            cursor: pointer;
+            text-align: left;
+            font: inherit;
+            color: #43413e;
+            transition:
+              border-color 0.12s,
+              box-shadow 0.12s;
+          }
+          .lcard:hover {
+            border-color: #d6d3c9;
+            box-shadow: 0 2px 8px rgba(31, 30, 29, 0.06);
+          }
+          .lcard .lgo {
+            opacity: 0;
+            transition: opacity 0.12s;
+          }
+          .lcard:hover .lgo {
+            opacity: 1;
+          }
+          .ttl {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.4;
+            color: #43413e;
+          }
+          .starter {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #e8e6dc;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #43413e;
+            cursor: pointer;
+            text-align: left;
+            font: inherit;
+            font-size: 16px;
+          }
+          .starter:hover {
+            background: #faf9f5;
+            border-color: #d6d3c9;
+          }
+          .starter .sgo {
+            margin-left: auto;
+            color: #5b5bd6;
+            opacity: 0;
+          }
+          .starter:hover .sgo {
+            opacity: 1;
+          }
+          .fade {
+            -webkit-mask-image: linear-gradient(#000 60%, transparent);
+            mask-image: linear-gradient(#000 60%, transparent);
+          }
+          .hue {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+            box-shadow: inset 0 0 0 1px rgba(31, 30, 29, 0.08);
+          }
+          .hue-on {
+            box-shadow:
+              0 0 0 2px #ffffff,
+              0 0 0 4px #43413e;
+          }
+          .lnk {
+            border: 0;
+            background: transparent;
+            padding: 0;
+            color: #4a4acf;
+            font: inherit;
+            cursor: pointer;
+          }
+          .lnk:hover {
+            color: #2f2fa8;
+          }
 
-:root{--duration-base:200ms;--ease-standard:cubic-bezier(0.2,0,0,1)}
-.ask{--mark:28px;border:1px solid #DAD8CE;border-radius:14px;background:#FFFFFF;box-shadow:0 1px 3px rgba(31,30,29,0.12);padding:16px}
-.ask .head{display:flex;align-items:center;gap:6px}
-.ask .lead{display:inline-flex;align-items:center;gap:10px}
-.ask .meta{font-size:12px;line-height:1.35;font-weight:500;color:#75726B}
-.ask .pg{width:16px;height:16px;border:0;border-radius:6px;background:transparent;color:#66645E;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
-.ask .pg:hover:not(:disabled){background:#EFEDE6;color:#43413E}
-.ask .pg.off,.ask .pg:disabled{color:#A8A59B;cursor:default}
-.ask .body{display:flex;align-items:flex-start;gap:8px;margin-top:12px;padding:0 0 8px}
-.ask .tile{width:28px;height:28px;flex:0 0 28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center}
-.ask .tile.web{background:#E8F0FE;color:#1D4ED8}
-.ask .tile.del{background:#FBE4E1;color:#C2410C}
-.ask .copy{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px;padding-top:4px}
-.ask h2{margin:0;font-size:16px;line-height:1.4;font-weight:600}
-.ask .sub{font-size:14px;line-height:1.4;color:#75726B}
-.ask .files{display:flex;flex-direction:column;margin-top:6px;margin-left:calc(-28px - 8px);width:calc(100% + 28px + 8px)}
-.frow{display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 8px 0 6px;border:0;border-radius:6px;background:transparent;color:#43413E;text-align:left;font:inherit;font-size:14px;line-height:1.4;cursor:pointer}
-.frow:hover,.frow.on{background:#EFEDE6}
-.frow span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.frow .when{margin-left:auto;color:#75726B;flex:0 0 auto}
-.ask .pen{flex:0 0 20px;width:20px;height:20px;margin-top:2px;display:inline-flex;align-items:center;justify-content:center;color:#A8A59B}
-.ask .mine{flex:1 1 auto;min-width:0;display:flex;align-items:flex-start;gap:8px;padding:6px 0}
-.ask .foot{display:flex;align-items:flex-end;gap:6px}
-.ask .acts{display:flex;flex:0 0 auto;align-items:center;gap:6px}
-.ask .foot.filled{flex-wrap:wrap}
-.ask .foot.filled .mine{flex-basis:100%;padding-bottom:0}
-.ask .foot.filled .acts{margin-left:auto}
-.ask .button{height:36px;padding:0 12px;border-radius:8px;border:1px solid transparent;background:transparent;color:#43413E;font-family:inherit;font-size:14px;line-height:1.4;cursor:pointer}
-.ask .button.quiet{color:#66645E}
-.ask .button.quiet:hover{background:#EFEDE6}
-.ask .button.fill{background:#43413E;color:#FAF9F5;font-weight:500}
-.ask .button.fill:hover{background:#43413E}
-.ask .button.danger{background:#C2410C;color:#FAF9F5;font-weight:500}
-.ask .button.danger:hover{background:#C2410C}
-.btn-ghost{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:#66645E;font:inherit;font-size:14px;line-height:1.4;cursor:pointer}
-.btn-ghost:hover{background:#EFEDE6;color:#43413E}
-.ainp{flex:1 1 auto;width:100%;min-width:0;margin:0;padding:0;border:0;outline:none;resize:none;overflow:hidden;background:transparent;font:inherit;font-size:16px;line-height:1.5;color:#43413E;caret-color:#5B5BD6}
-.ainp::placeholder{color:#A8A59B;opacity:1}
-.ainp:focus-visible{outline:none}
-.qline{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.4;color:#75726B}
-.wait{width:6px;height:6px;flex:0 0 6px;border-radius:999px;background:#D97706}
-.ask .wait{margin-left:calc((var(--mark) - 6px) / 2)}
-.dline{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.4;color:#66645E}
-</style>
-</helmet>
-<div onKeyDown="{{onKey}}" tabIndex="-1" style="position: relative; outline: none; font-family: Inter, system-ui, sans-serif; color: #43413E; background: #FAF9F5; font-size: 16px; line-height: 1.5; display: flex; width: 1440px; height: 900px; overflow: hidden">
-<!-- ТУЛБАР -->
-<nav aria-label="Основные разделы" style="flex: 0 0 48px; height: 900px; box-sizing: border-box; padding: 10px 0; background: #F4F3EE; border-right: 1px solid #E8E6DC; display: flex; flex-direction: column; align-items: center; gap: 4px">
-<button class="ib tip tip-r" data-tip="Главная" aria-label="Главная" aria-pressed="false" style="width: 34px; height: 34px; margin-bottom: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #5B5BD6; box-shadow: 0 0 10px rgba(91,91,214,0.55)"></span></button>
-<button class="ib tip tip-r ib-on" data-tip="Папки и чаты" aria-label="Папки и чаты" aria-pressed="true" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></button>
-<button class="ib tip tip-r" data-tip="Мои агенты" aria-label="Мои агенты" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></button>
-<button class="ib tip tip-r" data-tip="Библиотека агентов" aria-label="Библиотека агентов" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg></button>
-<button class="ib tip tip-r" data-tip="Источники" aria-label="Источники" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></button>
-<div style="flex: 1 1 0"></div>
-<button class="ib tip tip-r" data-tip="Настройки" aria-label="Настройки" aria-pressed="false" style="width: 34px; height: 34px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
-<button class="ib tip tip-r" data-tip="Аккаунт" aria-label="Аккаунт" style="width: 34px; height: 34px"><span style="width: 24px; height: 24px; border-radius: 50%; background: #E8E6DC; color: #66645E; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">Д</span></button>
-</nav>
+          :root {
+            --duration-base: 200ms;
+            --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+          }
+          .ask {
+            --mark: 28px;
+            border: 1px solid #dad8ce;
+            border-radius: 14px;
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgba(31, 30, 29, 0.12);
+            padding: 16px;
+          }
+          .ask .head {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+          }
+          .ask .lead {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+          }
+          .ask .meta {
+            font-size: 12px;
+            line-height: 1.35;
+            font-weight: 500;
+            color: #75726b;
+          }
+          .ask .pg {
+            width: 16px;
+            height: 16px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: #66645e;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            cursor: pointer;
+          }
+          .ask .pg:hover:not(:disabled) {
+            background: #efede6;
+            color: #43413e;
+          }
+          .ask .pg.off,
+          .ask .pg:disabled {
+            color: #a8a59b;
+            cursor: default;
+          }
+          .ask .body {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 0 0 8px;
+          }
+          .ask .tile {
+            width: 28px;
+            height: 28px;
+            flex: 0 0 28px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+          }
+          .ask .tile.web {
+            background: #e8f0fe;
+            color: #1d4ed8;
+          }
+          .ask .tile.del {
+            background: #fbe4e1;
+            color: #c2410c;
+          }
+          .ask .copy {
+            flex: 1 1 0;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding-top: 4px;
+          }
+          .ask h2 {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.4;
+            font-weight: 600;
+          }
+          .ask .sub {
+            font-size: 14px;
+            line-height: 1.4;
+            color: #75726b;
+          }
+          .ask .files {
+            display: flex;
+            flex-direction: column;
+            margin-top: 6px;
+            margin-left: calc(-28px - 8px);
+            width: calc(100% + 28px + 8px);
+          }
+          .frow {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            height: 36px;
+            padding: 0 8px 0 6px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: #43413e;
+            text-align: left;
+            font: inherit;
+            font-size: 14px;
+            line-height: 1.4;
+            cursor: pointer;
+          }
+          .frow:hover,
+          .frow.on {
+            background: #efede6;
+          }
+          .frow span {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+          .frow .when {
+            margin-left: auto;
+            color: #75726b;
+            flex: 0 0 auto;
+          }
+          .ask .pen {
+            flex: 0 0 20px;
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #a8a59b;
+          }
+          .ask .mine {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 6px 0;
+          }
+          .ask .foot {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+          }
+          .ask .acts {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 6px;
+          }
+          .ask .foot.filled {
+            flex-wrap: wrap;
+          }
+          .ask .foot.filled .mine {
+            flex-basis: 100%;
+            padding-bottom: 0;
+          }
+          .ask .foot.filled .acts {
+            margin-left: auto;
+          }
+          .ask .button {
+            height: 36px;
+            padding: 0 12px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #43413e;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.4;
+            cursor: pointer;
+          }
+          .ask .button.quiet {
+            color: #66645e;
+          }
+          .ask .button.quiet:hover {
+            background: #efede6;
+          }
+          .ask .button.fill {
+            background: #43413e;
+            color: #faf9f5;
+            font-weight: 500;
+          }
+          .ask .button.fill:hover {
+            background: #43413e;
+          }
+          .ask .button.danger {
+            background: #c2410c;
+            color: #faf9f5;
+            font-weight: 500;
+          }
+          .ask .button.danger:hover {
+            background: #c2410c;
+          }
+          .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 10px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: #66645e;
+            font: inherit;
+            font-size: 14px;
+            line-height: 1.4;
+            cursor: pointer;
+          }
+          .btn-ghost:hover {
+            background: #efede6;
+            color: #43413e;
+          }
+          .ainp {
+            flex: 1 1 auto;
+            width: 100%;
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            outline: none;
+            resize: none;
+            overflow: hidden;
+            background: transparent;
+            font: inherit;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #43413e;
+            caret-color: #5b5bd6;
+          }
+          .ainp::placeholder {
+            color: #a8a59b;
+            opacity: 1;
+          }
+          .ainp:focus-visible {
+            outline: none;
+          }
+          .qline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            line-height: 1.4;
+            color: #75726b;
+          }
+          .wait {
+            width: 6px;
+            height: 6px;
+            flex: 0 0 6px;
+            border-radius: 999px;
+            background: #d97706;
+          }
+          .ask .wait {
+            margin-left: calc((var(--mark) - 6px) / 2);
+          }
+          .dline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            line-height: 1.4;
+            color: #66645e;
+          }
+        </style>
+      </helmet>
+      <div
+        onKeyDown="{{onKey}}"
+        tabindex="-1"
+        style="
+          position: relative;
+          outline: none;
+          font-family: Inter, system-ui, sans-serif;
+          color: #43413e;
+          background: #faf9f5;
+          font-size: 16px;
+          line-height: 1.5;
+          display: flex;
+          width: 1440px;
+          height: 900px;
+          overflow: hidden;
+        "
+      >
+        <!-- ТУЛБАР -->
+        <nav
+          aria-label="Основные разделы"
+          style="
+            flex: 0 0 48px;
+            height: 900px;
+            box-sizing: border-box;
+            padding: 10px 0;
+            background: #f4f3ee;
+            border-right: 1px solid #e8e6dc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+          "
+        >
+          <button
+            class="ib tip tip-r"
+            data-tip="Главная"
+            aria-label="Главная"
+            aria-pressed="false"
+            style="width: 34px; height: 34px; margin-bottom: 8px"
+          >
+            <span
+              style="
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                background: #5b5bd6;
+                box-shadow: 0 0 10px rgba(91, 91, 214, 0.55);
+              "
+            ></span>
+          </button>
+          <button
+            class="ib tip tip-r ib-on"
+            data-tip="Папки и чаты"
+            aria-label="Папки и чаты"
+            aria-pressed="true"
+            style="width: 34px; height: 34px"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"
+              />
+            </svg>
+          </button>
+          <button
+            class="ib tip tip-r"
+            data-tip="Мои агенты"
+            aria-label="Мои агенты"
+            aria-pressed="false"
+            style="width: 34px; height: 34px"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <circle cx="9" cy="7" r="4" />
+            </svg>
+          </button>
+          <button
+            class="ib tip tip-r"
+            data-tip="Библиотека агентов"
+            aria-label="Библиотека агентов"
+            aria-pressed="false"
+            style="width: 34px; height: 34px"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+              <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+              <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+              <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+            </svg>
+          </button>
+          <button
+            class="ib tip tip-r"
+            data-tip="Источники"
+            aria-label="Источники"
+            aria-pressed="false"
+            style="width: 34px; height: 34px"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 7v14"></path>
+              <path
+                d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+              ></path>
+            </svg>
+          </button>
+          <div style="flex: 1 1 0"></div>
+          <button
+            class="ib tip tip-r"
+            data-tip="Настройки"
+            aria-label="Настройки"
+            aria-pressed="false"
+            style="width: 34px; height: 34px"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+              ></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+          <button
+            class="ib tip tip-r"
+            data-tip="Аккаунт"
+            aria-label="Аккаунт"
+            style="width: 34px; height: 34px"
+          >
+            <span
+              style="
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                background: #e8e6dc;
+                color: #66645e;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 11px;
+                font-weight: 600;
+              "
+              >Д</span
+            >
+          </button>
+        </nav>
 
-<main aria-label="Чат" style="position: relative; flex: 1 1 0; min-width: 0; height: 900px; display: flex; flex-direction: column; background: #FAF9F5">
-<div style="flex: 0 0 auto; display: flex; align-items: center; gap: 4px; height: 48px; padding: 0 8px; border-bottom: 1px solid #EFEDE6; background: #FAF9F5"><button onClick="{{toggleSide}}" class="ib tip tip-br" data-tip="{{sideTip}}" aria-label="{{sideTip}}" aria-pressed="{{sideOpen}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M9 4v16"></path></svg></button><span style="min-width: 0; margin-left: 4px; display: inline-flex; align-items: center; font-size: 16px; line-height: 1.4; white-space: nowrap; overflow: hidden"><span style="color: #75726B">ML-курсовая</span><span style="margin: 0 8px; color: #A8A59B" aria-hidden="true">/</span><span aria-hidden="true" style="display: inline-flex; flex: 0 0 auto; margin-right: 8px; color: #66645E"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></span><span style="font-weight: 500; overflow: hidden; text-overflow: ellipsis">Свежие работы и уборка</span></span><sc-if value="{{asking}}" hint-placeholder-val="{{ true }}"><span class="tip tip-b" data-tip="Ждёт вашего решения" aria-label="Ждёт вашего решения" style="display: inline-flex; width: 22px; height: 22px; margin-left: 6px; align-items: center; justify-content: center"><span class="wait"></span></span></sc-if><div style="flex: 1 1 0"></div><button class="ib tip tip-bl" data-tip="Показать панель" aria-label="Показать панель" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M15 4v16"></path></svg></button></div>
-<div style="flex: 1 1 0; min-height: 0; overflow-y: auto"><div style="max-width: 720px; margin: 0 auto; padding: 24px 24px 24px; display: flex; flex-direction: column; gap: 28px"><div style="display: flex; justify-content: flex-end"><div style="max-width: 80%; padding: 10px 14px; border-radius: 14px; background: #F0EEE7; font-size: 16px; line-height: 1.5">Найди свежие работы для заметок и убери из папки устаревшие черновики</div></div><div style="display: flex; flex-direction: column; gap: 12px"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.4; color: #75726B"><span aria-hidden="true" style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: #FEF3E2; color: #B45309"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"></path><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"></path></svg></span><span style="font-weight: 600; color: #43413E">Аналитик литературы</span><span>Sonnet 5.5</span></div><div style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border: 1px solid #E8E6DC; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(31,30,29,0.04); font-size: 16px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg><span style="font-weight: 500">Рассуждения и действия</span><span style="color: #A8A59B">{{rzMeta}}</span></div><p style="margin: 0; font-size: 16px; line-height: 1.5">Свежих работ в источниках папки нет — поищу в интернете. Потом проверю черновики.</p><sc-for list="{{dlines}}" as="dl" hint-placeholder-count="1"><div class="dline"><sc-if value="{{dl.ok}}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; color: #2F855A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg></span></sc-if><sc-if value="{{dl.no}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; color: #75726B"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"></path></svg></span></sc-if><span>{{dl.t}}</span><sc-if value="{{dl.undo}}" hint-placeholder-val="{{ false }}"><button onClick="{{restoreFiles}}" class="lnk" style="font-size: 14px">Вернуть</button></sc-if></div></sc-for><sc-if value="{{midTxtOn}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px; line-height: 1.5">{{midTxt}}</p></sc-if><sc-if value="{{working}}" hint-placeholder-val="{{ false }}"><div class="qline"><svg class="spin" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5B5BD6" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"></path></svg><span style="color: #43413E">{{workTxt}}</span></div></sc-if><sc-if value="{{doneOn}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px; line-height: 1.5">{{doneTxt}}</p></sc-if></div></div></div>
-<div style="flex: 0 0 auto; padding: 0 24px 18px"><div style="max-width: 720px; margin: 0 auto"><sc-if value="{{asking}}" hint-placeholder-val="{{ true }}"><sc-for list="{{reqs}}" as="r" hint-placeholder-count="1"><!-- ЗАПРОС РАЗРЕШЕНИЯ: на месте поля ввода; Enter — главное действие, Esc — отклонить -->
-<div class="ask" role="alertdialog" aria-label="{{r.title}}"><div class="head"><span class="lead"><span class="wait" aria-hidden="true"></span><span class="meta">Нужно разрешение</span></span><span style="flex: 1 1 0"></span><sc-if value="{{many}}" hint-placeholder-val="{{ true }}"><button onClick="{{prev}}" disabled="{{noPrev}}" class="{{prevCls}}" type="button" data-tip="Предыдущий запрос" aria-label="Предыдущий запрос"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><span class="meta">{{stepTxt}}</span><button onClick="{{next}}" disabled="{{noNext}}" class="{{nextCls}}" type="button" data-tip="Следующий запрос" aria-label="Следующий запрос"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></sc-if></div><div class="body"><span class="{{r.tileCls}}" aria-hidden="true"><sc-if value="{{r.iWeb}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg></sc-if><sc-if value="{{r.iDel}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></sc-if></span><div class="copy"><h2>{{r.title}}</h2><sc-if value="{{r.hasSub}}" hint-placeholder-val="{{ true }}"><span class="sub">{{r.sub}}</span></sc-if><sc-if value="{{r.hasFiles}}" hint-placeholder-val="{{ false }}"><div class="files"><sc-for list="{{r.files}}" as="f" hint-placeholder-count="2"><button type="button" class="{{f.cls}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 16px; color: #66645E"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg><span>{{f.n}}</span><span class="when">{{f.m}}</span></button></sc-for></div></sc-if></div></div><div class="{{footCls}}"><div class="mine"><span class="pen" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg></span><textarea rows="1" value="{{alt}}" onChange="{{onAlt}}" onKeyDown="{{onAltKey}}" placeholder="Или скажите, что сделать иначе…" aria-label="Свой вариант" class="ainp"></textarea></div><div class="acts"><button onClick="{{reject}}" class="button quiet" type="button" data-tip="Esc">Отклонить</button><sc-if value="{{r.safe}}" hint-placeholder-val="{{ true }}"><button onClick="{{allow}}" class="button fill" type="button" data-tip="Enter">{{r.allow}}</button></sc-if><sc-if value="{{r.danger}}" hint-placeholder-val="{{ false }}"><button onClick="{{allow}}" class="button danger" type="button" data-tip="Enter">{{r.allow}}</button></sc-if></div></div></div>
-</sc-for></sc-if><sc-if value="{{free}}" hint-placeholder-val="{{ false }}"><div style="border: 1px solid #DAD8CE; border-radius: 14px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(31,30,29,0.12)"><label style="display: block; padding: 10px 14px 4px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Сообщение агенту</span><textarea rows="2" placeholder="Сообщение в чат папки…" class="ainp" style="width: 100%; height: auto; resize: none; font-size: 16px; line-height: 1.5"></textarea></label><div style="display: flex; align-items: center; gap: 4px; padding: 4px 8px 8px"><button class="ib tip tip-t" data-tip="Прикрепить документ или файл" aria-label="Прикрепить документ или файл"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 11.5-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"></path></svg></button><button class="chip" style="font-size: 12px; color: #3D3B37"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#66645E" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"></path><path d="M12 6.5v14"></path></svg>Все источники<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div style="flex: 1 1 0"></div><button class="chip" style="font-size: 12px; padding-left: 5px"><span style="width: 18px; height: 18px; flex: 0 0 18px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; background: #EEEEFB; color: #5B5BD6" aria-hidden="true">А</span>Аналитик литературы<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><span style="width: 1px; height: 16px; background: #E3E1D8" aria-hidden="true"></span><button class="chip" style="font-size: 12px; font-weight: 500; color: #4A4ACF"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="qa-cmp"><stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop><stop offset="1" stop-color="#5B5BD6" stop-opacity="0"></stop></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#qa-cmp)"></circle><path d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z" fill="#5B5BD6" stroke="#5B5BD6" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="12.3" cy="11.8" r="3.2" fill="#5B5BD6"></circle></svg>Auto<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#75726B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><button class="ib tip tip-t" data-tip="Голосовой ввод" aria-label="Голосовой ввод"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path><path d="M12 17.5V21"></path></svg></button><button class="tip tip-t" data-tip="Отправить · Enter" aria-label="Отправить" style="width: 30px; height: 30px; border-radius: 999px; border: 0; background: #43413E; color: #FAF9F5; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button></div></div></sc-if></div></div>
-</main>
-<sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
-<div role="status" style="position: absolute; left: {{toastX}}px; bottom: 28px; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 8px 0 14px; border-radius: 10px; background: #43413E; color: #FAF9F5; font-size: 14px; line-height: 1.4; box-shadow: 0 8px 24px rgba(31,30,29,0.2); white-space: nowrap">{{toast}}<sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}"><button onClick="{{undo}}" style="height: 26px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: #A5A5EC; font: inherit; font-weight: 500; cursor: pointer">Отменить</button></sc-if><span style="width: 4px"></span></div>
-</sc-if>
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+        <main
+          aria-label="Чат"
+          style="
+            position: relative;
+            flex: 1 1 0;
+            min-width: 0;
+            height: 900px;
+            display: flex;
+            flex-direction: column;
+            background: #faf9f5;
+          "
+        >
+          <div
+            style="
+              flex: 0 0 auto;
+              display: flex;
+              align-items: center;
+              gap: 4px;
+              height: 48px;
+              padding: 0 8px;
+              border-bottom: 1px solid #efede6;
+              background: #faf9f5;
+            "
+          >
+            <button
+              onClick="{{toggleSide}}"
+              class="ib tip tip-br"
+              data-tip="{{sideTip}}"
+              aria-label="{{sideTip}}"
+              aria-pressed="{{sideOpen}}"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+                <path d="M9 4v16"></path>
+              </svg></button
+            ><span
+              style="
+                min-width: 0;
+                margin-left: 4px;
+                display: inline-flex;
+                align-items: center;
+                font-size: 16px;
+                line-height: 1.4;
+                white-space: nowrap;
+                overflow: hidden;
+              "
+              ><span style="color: #75726b">ML-курсовая</span
+              ><span style="margin: 0 8px; color: #a8a59b" aria-hidden="true">/</span
+              ><span
+                aria-hidden="true"
+                style="display: inline-flex; flex: 0 0 auto; margin-right: 8px; color: #66645e"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+                  /></svg></span
+              ><span style="font-weight: 500; overflow: hidden; text-overflow: ellipsis"
+                >Свежие работы и уборка</span
+              ></span
+            ><sc-if value="{{asking}}" hint-placeholder-val="{{ true }}"
+              ><span
+                class="tip tip-b"
+                data-tip="Ждёт вашего решения"
+                aria-label="Ждёт вашего решения"
+                style="
+                  display: inline-flex;
+                  width: 22px;
+                  height: 22px;
+                  margin-left: 6px;
+                  align-items: center;
+                  justify-content: center;
+                "
+                ><span class="wait"></span></span
+            ></sc-if>
+            <div style="flex: 1 1 0"></div>
+            <button
+              class="ib tip tip-bl"
+              data-tip="Показать панель"
+              aria-label="Показать панель"
+              aria-pressed="false"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+                <path d="M15 4v16"></path>
+              </svg>
+            </button>
+          </div>
+          <div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+            <div
+              style="
+                max-width: 720px;
+                margin: 0 auto;
+                padding: 24px 24px 24px;
+                display: flex;
+                flex-direction: column;
+                gap: 28px;
+              "
+            >
+              <div style="display: flex; justify-content: flex-end">
+                <div
+                  style="
+                    max-width: 80%;
+                    padding: 10px 14px;
+                    border-radius: 14px;
+                    background: #f0eee7;
+                    font-size: 16px;
+                    line-height: 1.5;
+                  "
+                >
+                  Найди свежие работы для заметок и убери из папки устаревшие черновики
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 12px">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    font-size: 14px;
+                    line-height: 1.4;
+                    color: #75726b;
+                  "
+                >
+                  <span
+                    aria-hidden="true"
+                    style="
+                      width: 20px;
+                      height: 20px;
+                      flex: 0 0 20px;
+                      border-radius: 6px;
+                      display: inline-flex;
+                      align-items: center;
+                      justify-content: center;
+                      background: #fef3e2;
+                      color: #b45309;
+                    "
+                    ><svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"
+                      ></path>
+                      <path
+                        d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"
+                      ></path></svg></span
+                  ><span style="font-weight: 600; color: #43413e">Аналитик литературы</span
+                  ><span>Sonnet 5.5</span>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    height: 38px;
+                    padding: 0 12px;
+                    border: 1px solid #e8e6dc;
+                    border-radius: 12px;
+                    background: #ffffff;
+                    box-shadow: 0 1px 2px rgba(31, 30, 29, 0.04);
+                    font-size: 16px;
+                  "
+                >
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#75726B"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 6 6 6-6 6"></path></svg
+                  ><span style="font-weight: 500">Рассуждения и действия</span
+                  ><span style="color: #a8a59b">{{rzMeta}}</span>
+                </div>
+                <p style="margin: 0; font-size: 16px; line-height: 1.5">
+                  Свежих работ в источниках папки нет — поищу в интернете. Потом проверю черновики.
+                </p>
+                <sc-for list="{{dlines}}" as="dl" hint-placeholder-count="1"
+                  ><div class="dline">
+                    <sc-if value="{{dl.ok}}" hint-placeholder-val="{{ true }}"
+                      ><span style="display: inline-flex; color: #2f855a"
+                        ><svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.95"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m5 12 4.5 4.5L19 7"></path></svg></span></sc-if
+                    ><sc-if value="{{dl.no}}" hint-placeholder-val="{{ false }}"
+                      ><span style="display: inline-flex; color: #75726b"
+                        ><svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.95"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M7 7l10 10M17 7 7 17"></path></svg></span></sc-if
+                    ><span>{{dl.t}}</span
+                    ><sc-if value="{{dl.undo}}" hint-placeholder-val="{{ false }}"
+                      ><button onClick="{{restoreFiles}}" class="lnk" style="font-size: 14px">
+                        Вернуть
+                      </button></sc-if
+                    >
+                  </div></sc-for
+                ><sc-if value="{{midTxtOn}}" hint-placeholder-val="{{ false }}"
+                  ><p style="margin: 0; font-size: 16px; line-height: 1.5">{{midTxt}}</p></sc-if
+                ><sc-if value="{{working}}" hint-placeholder-val="{{ false }}"
+                  ><div class="qline">
+                    <svg
+                      class="spin"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#5B5BD6"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 3a9 9 0 1 1-9 9"></path></svg
+                    ><span style="color: #43413e">{{workTxt}}</span>
+                  </div></sc-if
+                ><sc-if value="{{doneOn}}" hint-placeholder-val="{{ false }}"
+                  ><p style="margin: 0; font-size: 16px; line-height: 1.5">{{doneTxt}}</p></sc-if
+                >
+              </div>
+            </div>
+          </div>
+          <div style="flex: 0 0 auto; padding: 0 24px 18px">
+            <div style="max-width: 720px; margin: 0 auto">
+              <sc-if value="{{asking}}" hint-placeholder-val="{{ true }}"
+                ><sc-for list="{{reqs}}" as="r" hint-placeholder-count="1"
+                  ><!-- ЗАПРОС РАЗРЕШЕНИЯ: на месте поля ввода; Enter — главное действие, Esc — отклонить -->
+                  <div class="ask" role="alertdialog" aria-label="{{r.title}}">
+                    <div class="head">
+                      <span class="lead"
+                        ><span class="wait" aria-hidden="true"></span
+                        ><span class="meta">Нужно разрешение</span></span
+                      ><span style="flex: 1 1 0"></span
+                      ><sc-if value="{{many}}" hint-placeholder-val="{{ true }}"
+                        ><button
+                          onClick="{{prev}}"
+                          disabled="{{noPrev}}"
+                          class="{{prevCls}}"
+                          type="button"
+                          data-tip="Предыдущий запрос"
+                          aria-label="Предыдущий запрос"
+                        >
+                          <svg
+                            width="12"
+                            height="12"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m15 18-6-6 6-6"></path>
+                          </svg></button
+                        ><span class="meta">{{stepTxt}}</span
+                        ><button
+                          onClick="{{next}}"
+                          disabled="{{noNext}}"
+                          class="{{nextCls}}"
+                          type="button"
+                          data-tip="Следующий запрос"
+                          aria-label="Следующий запрос"
+                        >
+                          <svg
+                            width="12"
+                            height="12"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg></button
+                      ></sc-if>
+                    </div>
+                    <div class="body">
+                      <span class="{{r.tileCls}}" aria-hidden="true"
+                        ><sc-if value="{{r.iWeb}}" hint-placeholder-val="{{ true }}"
+                          ><svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.95"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                            <path d="M2 12h20"></path></svg></sc-if
+                        ><sc-if value="{{r.iDel}}" hint-placeholder-val="{{ false }}"
+                          ><svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.95"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M10 11v6"></path>
+                            <path d="M14 11v6"></path>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
+                            <path d="M3 6h18"></path>
+                            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></sc-if
+                      ></span>
+                      <div class="copy">
+                        <h2>{{r.title}}</h2>
+                        <sc-if value="{{r.hasSub}}" hint-placeholder-val="{{ true }}"
+                          ><span class="sub">{{r.sub}}</span></sc-if
+                        ><sc-if value="{{r.hasFiles}}" hint-placeholder-val="{{ false }}"
+                          ><div class="files">
+                            <sc-for list="{{r.files}}" as="f" hint-placeholder-count="2"
+                              ><button type="button" class="{{f.cls}}">
+                                <svg
+                                  width="16"
+                                  height="16"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="1.95"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  aria-hidden="true"
+                                  style="flex: 0 0 16px; color: #66645e"
+                                >
+                                  <path
+                                    d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
+                                  ></path>
+                                  <path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg
+                                ><span>{{f.n}}</span><span class="when">{{f.m}}</span>
+                              </button></sc-for
+                            >
+                          </div></sc-if
+                        >
+                      </div>
+                    </div>
+                    <div class="{{footCls}}">
+                      <div class="mine">
+                        <span class="pen" aria-hidden="true"
+                          ><svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.95"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                            ></path>
+                            <path d="m15 5 4 4"></path></svg></span
+                        ><textarea
+                          rows="1"
+                          value="{{alt}}"
+                          onChange="{{onAlt}}"
+                          onKeyDown="{{onAltKey}}"
+                          placeholder="Или скажите, что сделать иначе…"
+                          aria-label="Свой вариант"
+                          class="ainp"
+                        ></textarea>
+                      </div>
+                      <div class="acts">
+                        <button
+                          onClick="{{reject}}"
+                          class="button quiet"
+                          type="button"
+                          data-tip="Esc"
+                        >
+                          Отклонить</button
+                        ><sc-if value="{{r.safe}}" hint-placeholder-val="{{ true }}"
+                          ><button
+                            onClick="{{allow}}"
+                            class="button fill"
+                            type="button"
+                            data-tip="Enter"
+                          >
+                            {{r.allow}}
+                          </button></sc-if
+                        ><sc-if value="{{r.danger}}" hint-placeholder-val="{{ false }}"
+                          ><button
+                            onClick="{{allow}}"
+                            class="button danger"
+                            type="button"
+                            data-tip="Enter"
+                          >
+                            {{r.allow}}
+                          </button></sc-if
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </sc-for></sc-if
+              ><sc-if value="{{free}}" hint-placeholder-val="{{ false }}"
+                ><div
+                  style="
+                    border: 1px solid #dad8ce;
+                    border-radius: 14px;
+                    background: #ffffff;
+                    box-shadow: 0 1px 3px rgba(31, 30, 29, 0.12);
+                  "
+                >
+                  <label style="display: block; padding: 10px 14px 4px"
+                    ><span
+                      style="
+                        position: absolute;
+                        width: 1px;
+                        height: 1px;
+                        overflow: hidden;
+                        clip: rect(0 0 0 0);
+                      "
+                      >Сообщение агенту</span
+                    ><textarea
+                      rows="2"
+                      placeholder="Сообщение в чат папки…"
+                      class="ainp"
+                      style="
+                        width: 100%;
+                        height: auto;
+                        resize: none;
+                        font-size: 16px;
+                        line-height: 1.5;
+                      "
+                    ></textarea>
+                  </label>
+                  <div style="display: flex; align-items: center; gap: 4px; padding: 4px 8px 8px">
+                    <button
+                      class="ib tip tip-t"
+                      data-tip="Прикрепить документ или файл"
+                      aria-label="Прикрепить документ или файл"
+                    >
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="m20 11.5-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"
+                        ></path>
+                      </svg></button
+                    ><button class="chip" style="font-size: 12px; color: #3d3b37">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#66645E"
+                        stroke-width="1.95"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"
+                        ></path>
+                        <path d="M12 6.5v14"></path></svg
+                      >Все источники<svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#75726B"
+                        stroke-width="2.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m6 9 6 6 6-6"></path>
+                      </svg>
+                    </button>
+                    <div style="flex: 1 1 0"></div>
+                    <button class="chip" style="font-size: 12px; padding-left: 5px">
+                      <span
+                        style="
+                          width: 18px;
+                          height: 18px;
+                          flex: 0 0 18px;
+                          border-radius: 5px;
+                          display: inline-flex;
+                          align-items: center;
+                          justify-content: center;
+                          font-size: 10px;
+                          font-weight: 600;
+                          background: #eeeefb;
+                          color: #5b5bd6;
+                        "
+                        aria-hidden="true"
+                        >А</span
+                      >Аналитик литературы<svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#75726B"
+                        stroke-width="2.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m6 9 6 6 6-6"></path>
+                      </svg></button
+                    ><span
+                      style="width: 1px; height: 16px; background: #e3e1d8"
+                      aria-hidden="true"
+                    ></span
+                    ><button class="chip" style="font-size: 12px; font-weight: 500; color: #4a4acf">
+                      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                        <defs>
+                          <radialGradient id="qa-cmp">
+                            <stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop>
+                            <stop offset="1" stop-color="#5B5BD6" stop-opacity="0"></stop>
+                          </radialGradient>
+                        </defs>
+                        <circle cx="12" cy="12" r="11" fill="url(#qa-cmp)"></circle>
+                        <path
+                          d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
+                          fill="#5B5BD6"
+                          stroke="#5B5BD6"
+                          stroke-width="1.6"
+                          stroke-linejoin="round"
+                        ></path>
+                        <circle cx="12.3" cy="11.8" r="3.2" fill="#5B5BD6"></circle></svg
+                      >Auto<svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#75726B"
+                        stroke-width="2.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m6 9 6 6 6-6"></path>
+                      </svg></button
+                    ><button
+                      class="ib tip tip-t"
+                      data-tip="Голосовой ввод"
+                      aria-label="Голосовой ввод"
+                    >
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+                        <path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path>
+                        <path d="M12 17.5V21"></path>
+                      </svg></button
+                    ><button
+                      class="tip tip-t"
+                      data-tip="Отправить · Enter"
+                      aria-label="Отправить"
+                      style="
+                        width: 30px;
+                        height: 30px;
+                        border-radius: 999px;
+                        border: 0;
+                        background: #43413e;
+                        color: #faf9f5;
+                        cursor: pointer;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 0;
+                      "
+                    >
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.95"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 19V5M6 11l6-6 6 6"></path>
+                      </svg>
+                    </button>
+                  </div></div
+              ></sc-if>
+            </div>
+          </div>
+        </main>
+        <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+          <div
+            role="status"
+            style="position: absolute; left: {{toastX}}px; bottom: 28px; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 8px 0 14px; border-radius: 10px; background: #43413E; color: #FAF9F5; font-size: 14px; line-height: 1.4; box-shadow: 0 8px 24px rgba(31,30,29,0.2); white-space: nowrap"
+          >
+            {{toast}}<sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}"
+              ><button
+                onClick="{{undo}}"
+                style="
+                  height: 26px;
+                  padding: 0 8px;
+                  border: 0;
+                  border-radius: 6px;
+                  background: transparent;
+                  color: #a5a5ec;
+                  font: inherit;
+                  font-weight: 500;
+                  cursor: pointer;
+                "
+              >
+                Отменить
+              </button></sc-if
+            ><span style="width: 4px"></span>
+          </div>
+        </sc-if>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 
-const REQS = [
-  { k: 'web', title: 'Искать в интернете?', sub: 'Запрос «RAG evaluation benchmark 2025–2026», откроет до 5 страниц.', allow: 'Разрешить', always: true, danger: false,
-    iWeb: true, label: 'Поиск в интернете' },
-  { k: 'del', title: 'Удалить 2 файла из папки?', allow: 'Удалить', always: false, danger: true, iDel: true, label: 'Удаление черновиков',
-    files: [{ n: 'Черновик введения (старый).md', m: 'изменён 12 сен' }, { n: 'Глава 2 — копия.md', m: 'изменён 3 окт' }],
-    note: 'Файлы можно вернуть из корзины в течение 30 дней.' }
-];
-const INIT = () => ({ step: 0, dec: {}, alt: '', phase: 'ask', restored: false, toast: null });
+      const REQS = [
+        { k: 'web', title: 'Искать в интернете?', sub: 'Запрос «RAG evaluation benchmark 2025–2026», откроет до 5 страниц.', allow: 'Разрешить', always: true, danger: false,
+          iWeb: true, label: 'Поиск в интернете' },
+        { k: 'del', title: 'Удалить 2 файла из папки?', allow: 'Удалить', always: false, danger: true, iDel: true, label: 'Удаление черновиков',
+          files: [{ n: 'Черновик введения (старый).md', m: 'изменён 12 сен' }, { n: 'Глава 2 — копия.md', m: 'изменён 3 окт' }],
+          note: 'Файлы можно вернуть из корзины в течение 30 дней.' }
+      ];
+      const INIT = () => ({ step: 0, dec: {}, alt: '', phase: 'ask', restored: false, toast: null });
 
-function armAskFoot() {
-  var foot = document.querySelector('.ask .foot');
-  if (!foot) return;
-  var field = foot.querySelector('textarea');
-  var acts = foot.querySelector('.acts');
-  var mine = foot.querySelector('.mine');
-  if (!field || !acts || !mine) return;
-  if (foot._armed) {
-    if (!foot._gliding && field._sync) field._sync(false);
-    return;
-  }
-  foot._armed = true;
-  var root = getComputedStyle(document.documentElement);
-  var dur = parseFloat(root.getPropertyValue('--duration-base')) || 200;
-  var bez = (root.getPropertyValue('--ease-standard').match(/[\d.]+/g) || ['0.2', '0', '0', '1']).map(Number);
-  var x1 = bez[0], y1 = bez[1], x2 = bez[2], y2 = bez[3];
-  var job = 0;
-  function grow() {
-    field.style.height = 'auto';
-    field.style.height = field.scrollHeight + 'px';
-  }
-  function ease(t) {
-    var u = t;
-    for (var i = 0; i < 5; i++) {
-      var a = 1 - u, x = 3 * a * a * u * x1 + 3 * a * u * u * x2 + u * u * u, dxdt = 3 * a * a * x1 + 6 * a * u * (x2 - x1) + 3 * u * u * (1 - x2);
-      if (Math.abs(x - t) < 0.001) break;
-      u = Math.min(1, Math.max(0, u - (x - t) / (dxdt || 1)));
-    }
-    var b = 1 - u;
-    return 3 * b * b * u * y1 + 3 * b * u * u * y2 + u * u * u;
-  }
-  function release() {
-    foot._gliding = false;
-    foot.style.height = '';
-    foot.style.overflow = '';
-    foot.style.alignContent = '';
-    foot.style.alignItems = '';
-    mine.style.flexShrink = '';
-    acts.style.flexShrink = '';
-    acts.style.transform = '';
-  }
-  function glide(dx, dy, h0, h1) {
-    cancelAnimationFrame(job);
-    foot._gliding = true;
-    acts.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
-    foot.style.overflow = 'hidden';
-    foot.style.height = Math.round(h0) + 'px';
-    var t0 = performance.now();
-    function frame(now) {
-      var t = Math.min(1, (now - t0) / dur);
-      var k = ease(t);
-      if (t < 1) {
-        acts.style.transform = 'translate(' + Math.round(dx * (1 - k)) + 'px,' + Math.round(dy * (1 - k)) + 'px)';
-        foot.style.height = Math.round(h0 + (h1 - h0) * k) + 'px';
-        job = requestAnimationFrame(frame);
-      } else release();
-    }
-    job = requestAnimationFrame(frame);
-  }
-  function sync(animate) {
-    var filled = field.value.trim().length > 0;
-    if (foot.classList.contains('filled') === filled) { grow(); return; }
-    cancelAnimationFrame(job);
-    release();
-    var h0 = foot.getBoundingClientRect().height;
-    var first = animate ? acts.getBoundingClientRect() : null;
-    foot.classList.toggle('filled', filled);
-    grow();
-    foot.style.alignItems = 'flex-start';
-    foot.style.alignContent = 'flex-start';
-    mine.style.flexShrink = '0';
-    acts.style.flexShrink = '0';
-    var h1 = foot.getBoundingClientRect().height;
-    if (!first) return;
-    var last = acts.getBoundingClientRect();
-    glide(Math.round(first.left - last.left), Math.round(first.top - last.top), h0, h1);
-  }
-  field._sync = sync;
-  field.addEventListener('input', function () { sync(true); });
-  sync(false);
-}
+      function armAskFoot() {
+        var foot = document.querySelector('.ask .foot');
+        if (!foot) return;
+        var field = foot.querySelector('textarea');
+        var acts = foot.querySelector('.acts');
+        var mine = foot.querySelector('.mine');
+        if (!field || !acts || !mine) return;
+        if (foot._armed) {
+          if (!foot._gliding && field._sync) field._sync(false);
+          return;
+        }
+        foot._armed = true;
+        var root = getComputedStyle(document.documentElement);
+        var dur = parseFloat(root.getPropertyValue('--duration-base')) || 200;
+        var bez = (root.getPropertyValue('--ease-standard').match(/[\d.]+/g) || ['0.2', '0', '0', '1']).map(Number);
+        var x1 = bez[0], y1 = bez[1], x2 = bez[2], y2 = bez[3];
+        var job = 0;
+        function grow() {
+          field.style.height = 'auto';
+          field.style.height = field.scrollHeight + 'px';
+        }
+        function ease(t) {
+          var u = t;
+          for (var i = 0; i < 5; i++) {
+            var a = 1 - u, x = 3 * a * a * u * x1 + 3 * a * u * u * x2 + u * u * u, dxdt = 3 * a * a * x1 + 6 * a * u * (x2 - x1) + 3 * u * u * (1 - x2);
+            if (Math.abs(x - t) < 0.001) break;
+            u = Math.min(1, Math.max(0, u - (x - t) / (dxdt || 1)));
+          }
+          var b = 1 - u;
+          return 3 * b * b * u * y1 + 3 * b * u * u * y2 + u * u * u;
+        }
+        function release() {
+          foot._gliding = false;
+          foot.style.height = '';
+          foot.style.overflow = '';
+          foot.style.alignContent = '';
+          foot.style.alignItems = '';
+          mine.style.flexShrink = '';
+          acts.style.flexShrink = '';
+          acts.style.transform = '';
+        }
+        function glide(dx, dy, h0, h1) {
+          cancelAnimationFrame(job);
+          foot._gliding = true;
+          acts.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+          foot.style.overflow = 'hidden';
+          foot.style.height = Math.round(h0) + 'px';
+          var t0 = performance.now();
+          function frame(now) {
+            var t = Math.min(1, (now - t0) / dur);
+            var k = ease(t);
+            if (t < 1) {
+              acts.style.transform = 'translate(' + Math.round(dx * (1 - k)) + 'px,' + Math.round(dy * (1 - k)) + 'px)';
+              foot.style.height = Math.round(h0 + (h1 - h0) * k) + 'px';
+              job = requestAnimationFrame(frame);
+            } else release();
+          }
+          job = requestAnimationFrame(frame);
+        }
+        function sync(animate) {
+          var filled = field.value.trim().length > 0;
+          if (foot.classList.contains('filled') === filled) { grow(); return; }
+          cancelAnimationFrame(job);
+          release();
+          var h0 = foot.getBoundingClientRect().height;
+          var first = animate ? acts.getBoundingClientRect() : null;
+          foot.classList.toggle('filled', filled);
+          grow();
+          foot.style.alignItems = 'flex-start';
+          foot.style.alignContent = 'flex-start';
+          mine.style.flexShrink = '0';
+          acts.style.flexShrink = '0';
+          var h1 = foot.getBoundingClientRect().height;
+          if (!first) return;
+          var last = acts.getBoundingClientRect();
+          glide(Math.round(first.left - last.left), Math.round(first.top - last.top), h0, h1);
+        }
+        field._sync = sync;
+        field.addEventListener('input', function () { sync(true); });
+        sync(false);
+      }
 
-class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { ...INIT(), sideOpen: false }; }
-  componentDidMount() { armAskFoot(); }
-  componentDidUpdate() { armAskFoot(); }
-  flash(t, undo) { this.setState({ toast: t }); this.undoFn = undo || null; clearTimeout(this.tt); this.tt = setTimeout(() => { this.undoFn = null; this.setState({ toast: null }); }, undo ? 6000 : 2600); }
+      class Component extends DCLogic {
+        constructor(p) { super(p); this.state = { ...INIT(), sideOpen: false }; }
+        componentDidMount() { armAskFoot(); }
+        componentDidUpdate() { armAskFoot(); }
+        flash(t, undo) { this.setState({ toast: t }); this.undoFn = undo || null; clearTimeout(this.tt); this.tt = setTimeout(() => { this.undoFn = null; this.setState({ toast: null }); }, undo ? 6000 : 2600); }
 
-  renderVals() {
-    const st = this.state, r = REQS[st.step];
-    const decide = (v, text) => {
-      const dec = { ...st.dec, [r.k]: { v, text: text || '' } };
-      this.setState({ dec, alt: '', phase: 'work' });
-      clearTimeout(this.wt);
-      this.wt = setTimeout(() => {
-        if (st.step < REQS.length - 1) this.setState({ step: st.step + 1, phase: 'ask' });
-        else this.setState({ phase: 'done' });
-      }, 1400);
-    };
-    const alt = st.alt.trim();
-    const d = st.dec;
-    const word = (k) => { const x = d[k]; if (!x) return null; const R = REQS.find((q) => q.k === k);
-      if (x.v === 'ok') return { ok: true, no: false, t: R.label + (k === 'del' ? (st.restored ? ' · файлы возвращены' : ' · разрешено') : ' · разрешено один раз'), undo: k === 'del' && !st.restored };
-      if (x.v === 'always') return { ok: true, no: false, t: R.label + ' · разрешено в этом чате', undo: false };
-      if (x.v === 'alt') return { ok: false, no: true, t: R.label + ' · вы ответили: «' + x.text + '»', undo: false };
-      return { ok: false, no: true, t: R.label + ' · отклонено', undo: false }; };
-    const webOk = d.web && (d.web.v === 'ok' || d.web.v === 'always');
-    const delOk = d.del && d.del.v === 'ok';
-    return {
-      toggleSide: () => this.setState({ sideOpen: !this.state.sideOpen }), sideOpen: this.state.sideOpen, sideTip: this.state.sideOpen ? 'Скрыть панель · Ctrl + \\' : 'Показать панель',
-      asking: st.phase === 'ask', free: st.phase === 'done', working: st.phase === 'work',
-      workTxt: st.step === 0 ? (webOk ? 'Ищу в интернете…' : 'Ищу по источникам папки…') : (delOk ? 'Удаляю черновики…' : 'Заканчиваю…'),
-      rzMeta: st.phase === 'done' ? '6 шагов · 21,7 с' : '2 шага · 2,4 с',
-      dlines: ['web', 'del'].map(word).filter(Boolean),
-      midTxtOn: !!d.web && (st.step > 0 || st.phase === 'done'),
-      midTxt: webOk ? 'Нашёл три свежие работы 2025–2026 годов и добавил их в «Заметки к теме». Устаревших черновиков два — они повторяют текст главы 1.'
-                    : 'Без интернета добавил в «Заметки к теме» две работы из источников папки. Устаревших черновиков два — они повторяют текст главы 1.',
-      doneOn: st.phase === 'done',
-      doneTxt: delOk ? 'Готово: заметки обновлены, черновики в корзине.' : 'Готово: заметки обновлены, черновики оставил на месте.',
-      restoreFiles: () => { this.setState({ restored: true }); this.flash('2 файла возвращены в папку'); },
-      many: REQS.length > 1, stepTxt: (st.step + 1) + ' из ' + REQS.length,
-      noPrev: st.step === 0, prevCls: 'pg tip tip-t' + (st.step === 0 ? ' off' : ''),
-      noNext: !(st.step < REQS.length - 1 && st.dec[r.k]), nextCls: 'pg tip tip-t' + (st.step < REQS.length - 1 && st.dec[r.k] ? '' : ' off'),
-      prev: () => { if (st.step > 0) { clearTimeout(this.wt); this.setState({ step: st.step - 1, phase: 'ask' }); } },
-      next: () => { if (st.step < REQS.length - 1 && st.dec[r.k]) { clearTimeout(this.wt); this.setState({ step: st.step + 1, phase: 'ask' }); } },
-      footCls: 'foot' + (alt ? ' filled' : ''),
-      reqs: [{ ...r, hasSub: !!r.sub, hasFiles: !!r.files, files: (r.files || []).map((f, i) => ({ n: f.n, m: f.m, cls: 'frow' + (i === 0 ? ' on' : '') })), sub: r.sub || '', safe: !r.danger, iWeb: !!r.iWeb, iDel: !!r.iDel, tileCls: r.danger ? 'tile del' : 'tile web' }],
-      alt: st.alt,
-      onAlt: (e) => this.setState({ alt: e.target.value }),
-      onAltKey: (e) => { if (e.key !== 'Enter') return; e.preventDefault(); const v = (e.target.value || '').trim(); if (v) decide('alt', v); },
-      allow: () => decide('ok'), reject: () => decide('no'),
-      restart: () => { clearTimeout(this.wt); this.setState(INIT()); },
-      onKey: (e) => {
-        if (st.phase !== 'ask') return;
-        const tag = (e.target && e.target.tagName) || '';
-        if (e.key === 'Escape') { e.preventDefault(); decide('no'); return; }
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-        if (e.key === 'Enter') { e.preventDefault(); decide('ok'); }
-      },
-      toastOn: !!st.toast, toast: st.toast || '', toastUndo: !!this.undoFn, toastX: 744, undo: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); },
-      notes: [
-        { t: 'Тот же слот, что и вопрос', d: 'Запрос разрешения встаёт на место поля ввода, как вопрос агента: одно место, где агент ждёт вас. Лента и документ остаются открыты.' },
-        { t: 'Что именно и с чем', d: 'Плитка-значок, вопрос одной строкой и только нужные подробности: запрос поиска или список файлов. Без кода вызова и названий инструментов.' },
-        { t: 'Опасное — отдельным цветом', d: 'Удаление — кнопка залита цветом опасности, текст на ней светлый. Рядом только «Отклонить».' },
-        { t: 'Можно ответить словами', d: 'Поле «Или скажите, что сделать иначе…» в том же подвале: пустое держит кнопки в своей строке, с первой буквы те же кнопки уходят под поле. Enter в поле отправляет этот ответ.' },
-        { t: 'Клавиши', d: 'Enter — главное действие, Esc — отклонить. Подсказки только во всплывающих подсказках кнопок.' },
-        { t: 'Решение остаётся в ленте', d: 'Тихая строка с ✓ или ✕ в ответе агента: «Поиск в интернете · разрешено один раз». У удаления там же «Вернуть» — отмена не прячется в корзину.' },
-        { t: 'По одному запросу', d: 'Если запросов несколько, они идут по очереди с «1 из 2»: следующий появляется, когда агент до него дошёл, а не все сразу.' }
-      ].map((n, i) => ({ ...n, n: i + 1 }))
-    };
-  }
-}
-
-</script>
-</body>
+        renderVals() {
+          const st = this.state, r = REQS[st.step];
+          const decide = (v, text) => {
+            const dec = { ...st.dec, [r.k]: { v, text: text || '' } };
+            this.setState({ dec, alt: '', phase: 'work' });
+            clearTimeout(this.wt);
+            this.wt = setTimeout(() => {
+              if (st.step < REQS.length - 1) this.setState({ step: st.step + 1, phase: 'ask' });
+              else this.setState({ phase: 'done' });
+            }, 1400);
+          };
+          const alt = st.alt.trim();
+          const d = st.dec;
+          const word = (k) => { const x = d[k]; if (!x) return null; const R = REQS.find((q) => q.k === k);
+            if (x.v === 'ok') return { ok: true, no: false, t: R.label + (k === 'del' ? (st.restored ? ' · файлы возвращены' : ' · разрешено') : ' · разрешено один раз'), undo: k === 'del' && !st.restored };
+            if (x.v === 'always') return { ok: true, no: false, t: R.label + ' · разрешено в этом чате', undo: false };
+            if (x.v === 'alt') return { ok: false, no: true, t: R.label + ' · вы ответили: «' + x.text + '»', undo: false };
+            return { ok: false, no: true, t: R.label + ' · отклонено', undo: false }; };
+          const webOk = d.web && (d.web.v === 'ok' || d.web.v === 'always');
+          const delOk = d.del && d.del.v === 'ok';
+          return {
+            toggleSide: () => this.setState({ sideOpen: !this.state.sideOpen }), sideOpen: this.state.sideOpen, sideTip: this.state.sideOpen ? 'Скрыть панель · Ctrl + \\' : 'Показать панель',
+            asking: st.phase === 'ask', free: st.phase === 'done', working: st.phase === 'work',
+            workTxt: st.step === 0 ? (webOk ? 'Ищу в интернете…' : 'Ищу по источникам папки…') : (delOk ? 'Удаляю черновики…' : 'Заканчиваю…'),
+            rzMeta: st.phase === 'done' ? '6 шагов · 21,7 с' : '2 шага · 2,4 с',
+            dlines: ['web', 'del'].map(word).filter(Boolean),
+            midTxtOn: !!d.web && (st.step > 0 || st.phase === 'done'),
+            midTxt: webOk ? 'Нашёл три свежие работы 2025–2026 годов и добавил их в «Заметки к теме». Устаревших черновиков два — они повторяют текст главы 1.'
+                          : 'Без интернета добавил в «Заметки к теме» две работы из источников папки. Устаревших черновиков два — они повторяют текст главы 1.',
+            doneOn: st.phase === 'done',
+            doneTxt: delOk ? 'Готово: заметки обновлены, черновики в корзине.' : 'Готово: заметки обновлены, черновики оставил на месте.',
+            restoreFiles: () => { this.setState({ restored: true }); this.flash('2 файла возвращены в папку'); },
+            many: REQS.length > 1, stepTxt: (st.step + 1) + ' из ' + REQS.length,
+            noPrev: st.step === 0, prevCls: 'pg tip tip-t' + (st.step === 0 ? ' off' : ''),
+            noNext: !(st.step < REQS.length - 1 && st.dec[r.k]), nextCls: 'pg tip tip-t' + (st.step < REQS.length - 1 && st.dec[r.k] ? '' : ' off'),
+            prev: () => { if (st.step > 0) { clearTimeout(this.wt); this.setState({ step: st.step - 1, phase: 'ask' }); } },
+            next: () => { if (st.step < REQS.length - 1 && st.dec[r.k]) { clearTimeout(this.wt); this.setState({ step: st.step + 1, phase: 'ask' }); } },
+            footCls: 'foot' + (alt ? ' filled' : ''),
+            reqs: [{ ...r, hasSub: !!r.sub, hasFiles: !!r.files, files: (r.files || []).map((f, i) => ({ n: f.n, m: f.m, cls: 'frow' + (i === 0 ? ' on' : '') })), sub: r.sub || '', safe: !r.danger, iWeb: !!r.iWeb, iDel: !!r.iDel, tileCls: r.danger ? 'tile del' : 'tile web' }],
+            alt: st.alt,
+            onAlt: (e) => this.setState({ alt: e.target.value }),
+            onAltKey: (e) => { if (e.key !== 'Enter') return; e.preventDefault(); const v = (e.target.value || '').trim(); if (v) decide('alt', v); },
+            allow: () => decide('ok'), reject: () => decide('no'),
+            restart: () => { clearTimeout(this.wt); this.setState(INIT()); },
+            onKey: (e) => {
+              if (st.phase !== 'ask') return;
+              const tag = (e.target && e.target.tagName) || '';
+              if (e.key === 'Escape') { e.preventDefault(); decide('no'); return; }
+              if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+              if (e.key === 'Enter') { e.preventDefault(); decide('ok'); }
+            },
+            toastOn: !!st.toast, toast: st.toast || '', toastUndo: !!this.undoFn, toastX: 744, undo: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); },
+            notes: [
+              { t: 'Тот же слот, что и вопрос', d: 'Запрос разрешения встаёт на место поля ввода, как вопрос агента: одно место, где агент ждёт вас. Лента и документ остаются открыты.' },
+              { t: 'Что именно и с чем', d: 'Плитка-значок, вопрос одной строкой и только нужные подробности: запрос поиска или список файлов. Без кода вызова и названий инструментов.' },
+              { t: 'Опасное — отдельным цветом', d: 'Удаление — кнопка залита цветом опасности, текст на ней светлый. Рядом только «Отклонить».' },
+              { t: 'Можно ответить словами', d: 'Поле «Или скажите, что сделать иначе…» в том же подвале: пустое держит кнопки в своей строке, с первой буквы те же кнопки уходят под поле. Enter в поле отправляет этот ответ.' },
+              { t: 'Клавиши', d: 'Enter — главное действие, Esc — отклонить. Подсказки только во всплывающих подсказках кнопок.' },
+              { t: 'Решение остаётся в ленте', d: 'Тихая строка с ✓ или ✕ в ответе агента: «Поиск в интернете · разрешено один раз». У удаления там же «Вернуть» — отмена не прячется в корзину.' },
+              { t: 'По одному запросу', d: 'Если запросов несколько, они идут по очереди с «1 из 2»: следующий появляется, когда агент до него дошёл, а не все сразу.' }
+            ].map((n, i) => ({ ...n, n: i + 1 }))
+          };
+        }
+      }
+    </script>
+  </body>
 </html>

@@ -1,96 +1,373 @@
 <!-- @dsCard group="Навигация" height=330 -->
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><title>WorkspaceHeader</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<style>
-body{margin:0;padding:16px 0 20px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-button,label{font:inherit;cursor:pointer}
-button:focus-visible,label:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.stack{display:flex;flex-direction:column;gap:var(--space-8)}
-.cap{margin:0 0 var(--space-2);padding:0 var(--space-4);font-size:12px;line-height:1.35;color:var(--subtle)}
-.wh,.wh *{box-sizing:border-box}
-.wh{display:flex;align-items:center;gap:4px;width:100%;height:48px;padding:0 10px;background:var(--bg);border-bottom:1px solid var(--hover)}
-.wh.s8{padding:0 8px}
-.ctl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.wh .icon-button{flex:0 0 auto}
-.wh .icon-button:hover{background:var(--hover);color:var(--ink)}
-.path{min-width:0;margin-left:4px;display:inline-flex;align-items:center;font-size:16px;line-height:1.4;white-space:nowrap;overflow:hidden}
-.path .s{color:var(--subtle)}
-.nm{display:inline-flex;align-items:center;gap:var(--space-2);min-width:0}
-.path .ei{display:inline-flex;flex:0 0 auto;color:var(--muted)}
-.path .et{width:18px;height:18px;flex:0 0 18px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:600;background:#FEF3E2;color:#B45309}
-.path > i{font-style:normal;margin:0 var(--space-2);color:var(--faint)}
-.path b{min-width:0;font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
-.st{display:inline-flex;flex:0 0 auto;margin-left:6px;color:var(--success)}
-.st svg{width:16px;height:16px}
-.sp{flex:1 1 0}
-.seg{display:inline-flex;flex:0 0 auto;gap:2px;padding:2px;border-radius:var(--radius-md);background:var(--fill)}
-.seg label{width:var(--control-sm);height:var(--seg-h);border-radius:var(--radius-sm);display:inline-flex;align-items:center;justify-content:center;color:var(--muted)}
-.wh:has(#dv:checked) label[for="dv"],.wh:has(#sv:checked) label[for="sv"],
-.wh:has(#dm:checked) label[for="dm"],.wh:has(#sm:checked) label[for="sm"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-hairline)}
-</style></head>
-<body>
-<div class="stack">
+  <head>
+    <meta charset="utf-8" />
+    <title>WorkspaceHeader</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 16px 0 20px;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      button,
+      label {
+        font: inherit;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      label:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-8);
+      }
+      .cap {
+        margin: 0 0 var(--space-2);
+        padding: 0 var(--space-4);
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
+      .wh,
+      .wh * {
+        box-sizing: border-box;
+      }
+      .wh {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        width: 100%;
+        height: 48px;
+        padding: 0 10px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--hover);
+      }
+      .wh.s8 {
+        padding: 0 8px;
+      }
+      .ctl {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      .wh .icon-button {
+        flex: 0 0 auto;
+      }
+      .wh .icon-button:hover {
+        background: var(--hover);
+        color: var(--ink);
+      }
+      .path {
+        min-width: 0;
+        margin-left: 4px;
+        display: inline-flex;
+        align-items: center;
+        font-size: 16px;
+        line-height: 1.4;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .path .s {
+        color: var(--subtle);
+      }
+      .nm {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        min-width: 0;
+      }
+      .path .ei {
+        display: inline-flex;
+        flex: 0 0 auto;
+        color: var(--muted);
+      }
+      .path .et {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+        border-radius: 5px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10.5px;
+        font-weight: 600;
+        background: #fef3e2;
+        color: #b45309;
+      }
+      .path > i {
+        font-style: normal;
+        margin: 0 var(--space-2);
+        color: var(--faint);
+      }
+      .path b {
+        min-width: 0;
+        font-weight: 500;
+        color: var(--ink);
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .st {
+        display: inline-flex;
+        flex: 0 0 auto;
+        margin-left: 6px;
+        color: var(--success);
+      }
+      .st svg {
+        width: 16px;
+        height: 16px;
+      }
+      .sp {
+        flex: 1 1 0;
+      }
+      .seg {
+        display: inline-flex;
+        flex: 0 0 auto;
+        gap: 2px;
+        padding: 2px;
+        border-radius: var(--radius-md);
+        background: var(--fill);
+      }
+      .seg label {
+        width: var(--control-sm);
+        height: var(--seg-h);
+        border-radius: var(--radius-sm);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+      }
+      .wh:has(#dv:checked) label[for="dv"],
+      .wh:has(#sv:checked) label[for="sv"],
+      .wh:has(#dm:checked) label[for="dm"],
+      .wh:has(#sm:checked) label[for="sm"] {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: var(--shadow-hairline);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stack">
+      <section>
+        <p class="cap">Документ папки</p>
+        <header class="wh" aria-label="Глава 1. Обзор литературы.md" data-shot="folder-document">
+          <button class="icon-button" type="button" aria-label="Скрыть панель">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/panel-left.svg); width: 18px; height: 18px"
+              aria-hidden="true"
+            ></i>
+          </button>
+          <span class="path"
+            ><span class="s">Главы</span><i>/</i
+            ><span class="nm"
+              ><span class="ei"
+                ><i
+                  class="glyph ico-lg"
+                  style="--glyph: url(../../assets/Icons/document.svg)"
+                  aria-hidden="true"
+                ></i></span
+              ><b>Глава 1. Обзор литературы.md</b></span
+            ></span
+          >
+          <span class="st" title="Сохранено"
+            ><i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/check.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i
+          ></span>
+          <span class="sp"></span>
+          <input class="ctl" type="radio" name="dview" id="dv" checked />
+          <input class="ctl" type="radio" name="dview" id="dm" />
+          <span class="seg" role="radiogroup" aria-label="Вид">
+            <label for="dv" aria-label="Визуальный режим"
+              ><i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/align-left.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i
+            ></label>
+            <label for="dm" aria-label="Исходный Markdown"
+              ><i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/markdown.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i
+            ></label>
+          </span>
+          <button class="icon-button" type="button" aria-label="Оглавление">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/list.svg); width: 18px; height: 18px"
+              aria-hidden="true"
+            ></i>
+          </button>
+          <button class="icon-button" type="button" aria-label="Чат папки">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/panel-right.svg); width: 18px; height: 18px"
+              aria-hidden="true"
+            ></i>
+          </button>
+        </header>
+      </section>
 
-<section>
-<p class="cap">Документ папки</p>
-<header class="wh" aria-label="Глава 1. Обзор литературы.md" data-shot="folder-document">
-<button class="icon-button" type="button" aria-label="Скрыть панель"><i class="glyph" style="--glyph:url(../../assets/Icons/panel-left.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<span class="path"><span class="s">Главы</span><i>/</i><span class="nm"><span class="ei"><i class="glyph ico-lg" style="--glyph:url(../../assets/Icons/document.svg)" aria-hidden="true"></i></span><b>Глава 1. Обзор литературы.md</b></span></span>
-<span class="st" title="Сохранено"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i></span>
-<span class="sp"></span>
-<input class="ctl" type="radio" name="dview" id="dv" checked>
-<input class="ctl" type="radio" name="dview" id="dm">
-<span class="seg" role="radiogroup" aria-label="Вид">
-<label for="dv" aria-label="Визуальный режим"><i class="glyph" style="--glyph:url(../../assets/Icons/align-left.svg);width:16px;height:16px" aria-hidden="true"></i></label>
-<label for="dm" aria-label="Исходный Markdown"><i class="glyph" style="--glyph:url(../../assets/Icons/markdown.svg);width:16px;height:16px" aria-hidden="true"></i></label>
-</span>
-<button class="icon-button" type="button" aria-label="Оглавление"><i class="glyph" style="--glyph:url(../../assets/Icons/list.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="icon-button" type="button" aria-label="Чат папки"><i class="glyph" style="--glyph:url(../../assets/Icons/panel-right.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-</header>
-</section>
+      <section>
+        <p class="cap">Чат без папки</p>
+        <header class="wh s8" aria-label="Как оформить список литературы" data-shot="loose-chat">
+          <button class="icon-button" type="button" aria-label="Показать панель">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/panel-left.svg); width: 18px; height: 18px"
+              aria-hidden="true"
+            ></i>
+          </button>
+          <span class="path"
+            ><span class="s">Без папки</span><i>/</i
+            ><span class="nm"
+              ><span class="ei"
+                ><i
+                  class="glyph ico-lg"
+                  style="--glyph: url(../../assets/Icons/comment.svg)"
+                  aria-hidden="true"
+                ></i></span
+              ><b>Как оформить список литературы</b></span
+            ></span
+          >
+          <span class="sp"></span>
+          <button class="icon-button" type="button" aria-label="Настройки чата">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/panel-right.svg); width: 18px; height: 18px"
+              aria-hidden="true"
+            ></i>
+          </button>
+        </header>
+      </section>
 
-<section>
-<p class="cap">Чат без папки</p>
-<header class="wh s8" aria-label="Как оформить список литературы" data-shot="loose-chat">
-<button class="icon-button" type="button" aria-label="Показать панель"><i class="glyph" style="--glyph:url(../../assets/Icons/panel-left.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<span class="path"><span class="s">Без папки</span><i>/</i><span class="nm"><span class="ei"><i class="glyph ico-lg" style="--glyph:url(../../assets/Icons/comment.svg)" aria-hidden="true"></i></span><b>Как оформить список литературы</b></span></span>
-<span class="sp"></span>
-<button class="icon-button" type="button" aria-label="Настройки чата"><i class="glyph" style="--glyph:url(../../assets/Icons/panel-right.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-</header>
-</section>
+      <section>
+        <p class="cap">Источник</p>
+        <header class="wh s8" aria-label="Систематический обзор RAG-систем.pdf" data-shot="source">
+          <button class="icon-button" type="button" aria-label="Скрыть панель">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/panel-left.svg); width: 18px; height: 18px"
+              aria-hidden="true"
+            ></i>
+          </button>
+          <span class="path"
+            ><span class="s">Источники</span><i>/</i
+            ><span class="nm"
+              ><span class="ei"
+                ><i
+                  class="glyph ico-lg"
+                  style="--glyph: url(../../assets/Icons/document.svg)"
+                  aria-hidden="true"
+                ></i></span
+              ><b>Систематический обзор RAG-систем.pdf</b></span
+            ></span
+          >
+          <span class="st" title="Все правки сохранены"
+            ><i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/check.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i
+          ></span>
+          <span class="sp"></span>
+          <input class="ctl" type="radio" name="sview" id="sv" checked />
+          <input class="ctl" type="radio" name="sview" id="sm" />
+          <span class="seg" role="radiogroup" aria-label="Вид">
+            <label for="sv" aria-label="Визуальный режим"
+              ><i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/align-left.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i
+            ></label>
+            <label for="sm" aria-label="Исходный Markdown"
+              ><i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/markdown.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i
+            ></label>
+          </span>
+          <button class="icon-button" type="button" aria-label="Оглавление">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/list.svg); width: 18px; height: 18px"
+              aria-hidden="true"
+            ></i>
+          </button>
+          <button class="icon-button" type="button" aria-label="Настройки источника">
+            <i
+              class="glyph"
+              style="
+                --glyph: url(../../assets/Icons/sliders-horizontal.svg);
+                width: 18px;
+                height: 18px;
+              "
+              aria-hidden="true"
+            ></i>
+          </button>
+        </header>
+      </section>
 
-<section>
-<p class="cap">Источник</p>
-<header class="wh s8" aria-label="Систематический обзор RAG-систем.pdf" data-shot="source">
-<button class="icon-button" type="button" aria-label="Скрыть панель"><i class="glyph" style="--glyph:url(../../assets/Icons/panel-left.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<span class="path"><span class="s">Источники</span><i>/</i><span class="nm"><span class="ei"><i class="glyph ico-lg" style="--glyph:url(../../assets/Icons/document.svg)" aria-hidden="true"></i></span><b>Систематический обзор RAG-систем.pdf</b></span></span>
-<span class="st" title="Все правки сохранены"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i></span>
-<span class="sp"></span>
-<input class="ctl" type="radio" name="sview" id="sv" checked>
-<input class="ctl" type="radio" name="sview" id="sm">
-<span class="seg" role="radiogroup" aria-label="Вид">
-<label for="sv" aria-label="Визуальный режим"><i class="glyph" style="--glyph:url(../../assets/Icons/align-left.svg);width:16px;height:16px" aria-hidden="true"></i></label>
-<label for="sm" aria-label="Исходный Markdown"><i class="glyph" style="--glyph:url(../../assets/Icons/markdown.svg);width:16px;height:16px" aria-hidden="true"></i></label>
-</span>
-<button class="icon-button" type="button" aria-label="Оглавление"><i class="glyph" style="--glyph:url(../../assets/Icons/list.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="icon-button" type="button" aria-label="Настройки источника"><i class="glyph" style="--glyph:url(../../assets/Icons/sliders-horizontal.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-</header>
-</section>
-
-<section>
-<p class="cap">Пресет</p>
-<header class="wh" aria-label="Аналитик литературы" data-shot="preset">
-<button class="icon-button" type="button" aria-label="Скрыть панель"><i class="glyph" style="--glyph:url(../../assets/Icons/panel-left.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<span class="path"><span class="s">Пресеты</span><i>/</i><span class="nm"><span class="et">А</span><b>Аналитик литературы</b></span></span>
-<span class="st" title="Сохранено"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i></span>
-<span class="sp"></span>
-<button class="icon-button" type="button" aria-label="Новый чат с пресетом"><i class="glyph" style="--glyph:url(../../assets/Icons/pencil.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="icon-button" type="button" aria-label="Ещё"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-</header>
-</section>
-
-</div>
-</body>
+      <section>
+        <p class="cap">Пресет</p>
+        <header class="wh" aria-label="Аналитик литературы" data-shot="preset">
+          <button class="icon-button" type="button" aria-label="Скрыть панель">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/panel-left.svg); width: 18px; height: 18px"
+              aria-hidden="true"
+            ></i>
+          </button>
+          <span class="path"
+            ><span class="s">Пресеты</span><i>/</i
+            ><span class="nm"><span class="et">А</span><b>Аналитик литературы</b></span></span
+          >
+          <span class="st" title="Сохранено"
+            ><i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/check.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i
+          ></span>
+          <span class="sp"></span>
+          <button class="icon-button" type="button" aria-label="Новый чат с пресетом">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/pencil.svg); width: 18px; height: 18px"
+              aria-hidden="true"
+            ></i>
+          </button>
+          <button class="icon-button" type="button" aria-label="Ещё">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/ellipsis.svg); width: 18px; height: 18px"
+              aria-hidden="true"
+            ></i>
+          </button>
+        </header>
+      </section>
+    </div>
+  </body>
 </html>

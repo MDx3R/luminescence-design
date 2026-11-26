@@ -1,355 +1,2340 @@
 <!-- @dsCard group="Навигация" height=2920 -->
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><title>Sidebar</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<style>
-body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-.side,.side *{box-sizing:border-box}
-button,label{font:inherit;cursor:pointer}
-button:focus-visible,label:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.stack{display:flex;flex-direction:column;gap:var(--space-8);align-items:flex-start}
-.cap{margin-bottom:var(--space-2);font-size:12px;line-height:1.35;color:var(--subtle)}
-.pair{display:flex;align-items:stretch}
-.tool{box-sizing:border-box;width:var(--rail-w);height:900px;flex:0 0 var(--rail-w);padding:10px 0;background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:var(--space-1)}
-.tool .icon-button{flex:0 0 auto;position:relative}
-.tool .icon-button:hover,.side .icon-button:hover{background:var(--hover);color:var(--ink)}
-.tool .icon-button.on,.tool .icon-button.on:hover{background:var(--selected);color:var(--ink)}
-.home{margin-bottom:var(--space-2)}
-.logo{width:12px;height:12px;border-radius:var(--radius-pill);background:var(--accent);box-shadow:0 0 10px rgba(91,91,214,.55)}
-.grow{flex:1 1 0}
-.ava{width:24px;height:24px;border-radius:var(--radius-pill);background:var(--line);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
-.side{--inset:var(--space-2);box-sizing:border-box;background:var(--bg);border-right:1px solid var(--line);display:flex;flex-direction:column;position:relative;font-size:14px;line-height:1.4}
-.side.folder{width:var(--sidebar-w);height:900px}
-.side.src{width:var(--sidebar-sources);height:900px}
-.side.agents{width:var(--sidebar-agents);height:900px}
-.ctl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.head{display:flex;align-items:center;gap:2px;height:48px;padding:0 var(--space-2);flex:0 0 48px}
-.head.title{padding:0 var(--space-2) 0 var(--space-4)}
-.name{flex:1;min-width:0;font-size:16px;font-weight:600;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sw{flex:1;min-width:0;height:var(--row-h);display:flex;align-items:center;gap:var(--space-2);padding:0 6px;border:0;border-radius:7px;background:transparent;color:var(--ink);text-align:left}
-.sw:hover{background:var(--hover)}
-.tile{width:20px;height:20px;flex:0 0 20px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
-.pane.agents .tile,.side.agents .tile{width:18px;height:18px;flex-basis:18px;font-size:10px}
-.side .icon-button{flex:0 0 auto}
-.run{width:calc(100% - 24px);margin:0 12px var(--space-2);padding:var(--space-2) 10px;border:0;border-radius:var(--radius-md);background:var(--rail);display:flex;align-items:center;gap:var(--space-2);color:var(--ink);text-align:left}
-.run:hover{background:var(--hover)}
-.run span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.spin{width:14px;height:14px;flex:0 0 14px;box-sizing:border-box;border-radius:var(--radius-pill);border:var(--spin-border, 2px) solid var(--line-control);border-top-color:var(--accent);animation:spin .9s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.spin{animation:none}}
-.zlist{display:flex;flex-direction:column;gap:2px;padding:var(--space-1) var(--space-2) var(--space-2);border-bottom:1px solid var(--line)}
-.zone{width:100%;height:var(--zone-h);display:flex;align-items:center;gap:var(--space-2);padding:0 var(--space-2);border-radius:var(--radius-md);color:var(--ink);font-weight:500}
-.zone:hover{background:var(--hover)}
-.zslot{width:18px;height:18px;flex:0 0 18px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted)}
-#za:checked ~ .zlist label[for="za"],#zc:checked ~ .zlist label[for="zc"],#zd:checked ~ .zlist label[for="zd"]{background:var(--selected)}
-#za:checked ~ .zlist label[for="za"] .zslot,#zc:checked ~ .zlist label[for="zc"] .zslot,#zd:checked ~ .zlist label[for="zd"] .zslot{color:var(--ink)}
-.body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:var(--space-2) var(--space-2) 20px;display:flex;flex-direction:column}
-.pane{display:none;flex-direction:column;gap:2px}
-#za:checked ~ .body .agents,#zc:checked ~ .body .chats,#zd:checked ~ .body .docs{display:flex}
-.phd{position:relative;height:var(--row-h);display:flex;align-items:center;justify-content:space-between;padding:0 2px 0 var(--space-2)}
-.phd > span:first-child{font-size:16px;font-weight:600;line-height:1.4}
-.icon-button.add{width:var(--seg-h);height:var(--seg-h);border-radius:var(--radius-sm)}
-.sec{padding:12px var(--space-2) var(--space-1);font-size:12px;font-weight:500;line-height:1.35;color:var(--subtle)}
-.irow{position:relative}
-.li{width:100%;height:var(--row-h);display:flex;align-items:center;gap:var(--space-2);border-radius:var(--radius-sm);color:var(--ink)}
-.li:hover,.irow:hover .li,.irow:focus-within .li,.irow.is-hover .li,.irow:has(.act:checked) .li{background:var(--hover)}
-.irow:has(input[type="radio"]:checked) .li,.irow:has(input[type="radio"]:checked) .li:hover{background:var(--selected)}
-.irow:has(input[type="radio"]:checked) .ic{color:var(--ink)}
-.t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ic{width:16px;height:16px;flex:0 0 16px;color:var(--muted)}
-.flds{position:relative;width:var(--icon-md);height:var(--icon-md);flex:0 0 var(--icon-md)}
-.flds .ic{position:absolute;inset:0;transition:opacity var(--duration-fast) var(--ease-standard)}
-.fld-o{opacity:0}
-#gl:checked + .li .fld,#ch:checked + .li .fld{opacity:0}
-#gl:checked + .li .fld-o,#ch:checked + .li .fld-o{opacity:1}
-.disc{width:20px;height:20px;flex:0 0 20px}
-.pin{display:none;order:1;width:var(--icon-md);height:var(--icon-md);flex:0 0 var(--icon-md);align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:var(--muted);cursor:pointer}
-.irow:hover .pin,.irow.is-hover .pin,.irow:focus-within .pin{display:inline-flex}
-.pane.chats .irow:hover .spin,.pane.chats .irow.is-hover .spin,.pane.chats .irow:focus-within .spin,.pane.chats .irow:hover .disc,.pane.chats .irow.is-hover .disc,.pane.chats .irow:focus-within .disc{display:none}
-.irow:hover .li:has(.pin),.irow.is-hover .li:has(.pin),.irow:focus-within .li:has(.pin){padding-right:var(--space-8)}
-.irow.is-hover .dots{opacity:1}
-.irow.is-hover .li{background:var(--hover)}
-.irow.is-hover:has(input[type="radio"]:checked) .li{background:var(--selected)}
-.bold{font-weight:600}
-.tail{display:none;flex-direction:column;gap:2px}
-.more{height:var(--row-h);padding:0 var(--space-2) 0 32px;border-radius:var(--radius-sm);color:var(--subtle);font-size:12px;line-height:1.35;display:flex;align-items:center}
-.more:hover{background:var(--hover)}
-.more.open{display:none}
-#more:checked ~ .tail{display:flex}
-#more:checked ~ .more.shut{display:none}
-#more:checked ~ .more.open{display:flex}
-.hash{color:#6D28D9}
-.irow:hover .cnt,.irow.is-hover .cnt,.irow:has(.act:checked) .cnt{visibility:hidden}
-.spop{display:none;position:absolute;right:0;top:30px;z-index:3;width:216px;box-sizing:border-box;padding:5px;border:1px solid var(--line-strong);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-pop);flex-direction:column}
-#as:checked ~ .spop,#ts:checked ~ .spop,#bs:checked ~ .spop{display:flex}
-#as:checked ~ label[for="as"],#ts:checked ~ label[for="ts"]{background:var(--selected);color:var(--ink)}
-.menu.wide{width:228px}
-.icon-button.dots{position:absolute;right:2px;top:0;width:26px;height:var(--row-h);opacity:0;color:var(--muted)}
-.irow:hover .dots,.irow:has(.act:checked) .dots{opacity:1}
-.irow .dots:hover,.irow .pin:hover,.irow:hover .dots,.irow:focus-within .dots{background:transparent;color:var(--ink)}
-.menu{display:none;position:absolute;right:4px;top:32px;z-index:2;width:200px;box-sizing:border-box;padding:5px;border-radius:var(--radius-lg);border:1px solid var(--line-strong);background:var(--surface);box-shadow:var(--shadow-pop);flex-direction:column}
-.irow:has(.act:checked) .menu{display:flex}
-.mi{height:var(--row-h);display:flex;align-items:center;gap:var(--space-2);padding:0 var(--space-2);border-radius:var(--radius-sm);color:var(--ink)}
-.mi:hover{background:var(--hover)}
-.mi.danger,.mi.danger svg{color:var(--danger)}
-.kids{display:none;flex-direction:column;gap:2px}
-#gl:checked ~ .kids{display:flex}
-.nest{padding-left:calc(var(--space-2) + var(--icon-md) + var(--space-2))}
-.nest2{padding-left:calc(var(--space-2) + 2 * (var(--icon-md) + var(--space-2)))}
-.deep{display:none;flex-direction:column;gap:2px}
-#ch:checked ~ .deep{display:flex}
-.chev{transition:transform var(--duration-fast) var(--ease-standard)}
-#gl:checked + .li .chev,#ch:checked + .li .chev{transform:rotate(90deg)}
-.seg{display:flex;gap:2px;padding:2px;margin:var(--space-1) var(--space-2) 6px;border-radius:var(--radius-md);background:var(--fill)}
-#xa:checked ~ .zlist label[for="xa"],#xt:checked ~ .zlist label[for="xt"],#xk:checked ~ .zlist label[for="xk"],#xs:checked ~ .zlist label[for="xs"]{background:var(--selected)}
-#xa:checked ~ .zlist label[for="xa"] .zslot,#xt:checked ~ .zlist label[for="xt"] .zslot,#xk:checked ~ .zlist label[for="xk"] .zslot,#xs:checked ~ .zlist label[for="xs"] .zslot{color:var(--ink)}
-#xa:checked ~ .body .pareas,#xt:checked ~ .body .ptags,#xk:checked ~ .body .pbases,#xs:checked ~ .body .psrc{display:flex}
-.acts{position:relative;display:flex;align-items:center;gap:2px}
-.froot,.flyin{box-sizing:border-box;padding:5px;border:1px solid var(--line-strong);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-pop)}
-.froot{display:none;position:absolute;z-index:4;right:8px;top:272px;width:216px;flex-direction:column}
-#xs:checked ~ #xf:checked ~ .froot{display:flex}
-#xf:checked ~ .body label[for="xf"]{background:var(--selected);color:var(--ink)}
-.frow{position:relative}
-.fly{display:none;position:absolute;left:100%;top:0;z-index:2;padding-left:6px}
-.frow:hover > .fly,.froot:not(:hover) .frow.open > .fly{display:block}
-.flyin{display:flex;flex-direction:column;width:240px}
-.frow:hover > .fmi,.froot:not(:hover) .frow.open > .fmi{background:var(--hover)}
-.flab{padding:8px var(--space-2) 2px;font-size:12px;font-weight:500;line-height:1.35;color:var(--subtle)}
-.fsep{height:1px;margin:4px 6px;background:var(--line)}
-.fmi{height:var(--row-h);display:flex;align-items:center;gap:var(--space-2);padding:0 var(--space-2);border-radius:var(--radius-sm);color:var(--ink);font-size:14px;font-weight:400;line-height:1.4}
-.fmi .t{flex:1;min-width:0}
-.fmi .ic{color:var(--muted)}
-.fmi .go{margin-left:auto;color:var(--subtle)}
-.fmi .tick{margin-left:auto;color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:4px;padding:2px var(--space-2) var(--space-2)}
-.chip{height:24px;padding:0 var(--space-2);border-radius:var(--radius-pill);background:#F1ECFD;color:#6D28D9;font-size:12px;line-height:24px}
-.seg label{flex:1;height:var(--seg-h);border-radius:var(--radius-sm);color:var(--muted);display:flex;align-items:center;justify-content:center}
-#sa:checked ~ .seg label[for="sa"],#sf:checked ~ .seg label[for="sf"],#sl:checked ~ .seg label[for="sl"],#ss:checked ~ .seg label[for="ss"],
-#aa:checked ~ .seg label[for="aa"],#ao:checked ~ .seg label[for="ao"],#al:checked ~ .seg label[for="al"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-hairline)}
-.slist{display:none;flex-direction:column;gap:2px;padding:0 var(--space-2) var(--space-4)}
-#sa:checked ~ .slist.all,#sf:checked ~ .slist.files,#sl:checked ~ .slist.links,#ss:checked ~ .slist.saved,
-#aa:checked ~ .slist.all,#ao:checked ~ .slist.own,#al:checked ~ .slist.lib{display:flex}
-.dot{width:8px;height:8px;margin:0 var(--space-1);border-radius:3px;flex:0 0 8px}
-.mark,.lead{width:22px;height:22px;flex:0 0 22px;display:inline-flex;align-items:center;justify-content:center}
-.lead{border-radius:var(--radius-sm);font-size:8.5px;font-weight:600;letter-spacing:0.02em}
-.lead.pdf{background:var(--danger-tint);color:var(--danger)}
-.lead.web{background:var(--cite-tint);color:var(--cite)}
-.lead.web svg{color:currentColor}
-.num{width:22px;text-align:right;font-size:12px;line-height:1.35;color:var(--faint)}
-.foot{margin-top:auto;padding:var(--space-2);border-top:1px solid var(--hover)}
-</style></head>
-<body>
-<div class="stack">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sidebar</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 20px 24px;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      .side,
+      .side * {
+        box-sizing: border-box;
+      }
+      button,
+      label {
+        font: inherit;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      label:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-8);
+        align-items: flex-start;
+      }
+      .cap {
+        margin-bottom: var(--space-2);
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
+      .pair {
+        display: flex;
+        align-items: stretch;
+      }
+      .tool {
+        box-sizing: border-box;
+        width: var(--rail-w);
+        height: 900px;
+        flex: 0 0 var(--rail-w);
+        padding: 10px 0;
+        background: var(--rail);
+        border-right: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-1);
+      }
+      .tool .icon-button {
+        flex: 0 0 auto;
+        position: relative;
+      }
+      .tool .icon-button:hover,
+      .side .icon-button:hover {
+        background: var(--hover);
+        color: var(--ink);
+      }
+      .tool .icon-button.on,
+      .tool .icon-button.on:hover {
+        background: var(--selected);
+        color: var(--ink);
+      }
+      .home {
+        margin-bottom: var(--space-2);
+      }
+      .logo {
+        width: 12px;
+        height: 12px;
+        border-radius: var(--radius-pill);
+        background: var(--accent);
+        box-shadow: 0 0 10px rgba(91, 91, 214, 0.55);
+      }
+      .grow {
+        flex: 1 1 0;
+      }
+      .ava {
+        width: 24px;
+        height: 24px;
+        border-radius: var(--radius-pill);
+        background: var(--line);
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .side {
+        --inset: var(--space-2);
+        box-sizing: border-box;
+        background: var(--bg);
+        border-right: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .side.folder {
+        width: var(--sidebar-w);
+        height: 900px;
+      }
+      .side.src {
+        width: var(--sidebar-sources);
+        height: 900px;
+      }
+      .side.agents {
+        width: var(--sidebar-agents);
+        height: 900px;
+      }
+      .ctl {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      .head {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        height: 48px;
+        padding: 0 var(--space-2);
+        flex: 0 0 48px;
+      }
+      .head.title {
+        padding: 0 var(--space-2) 0 var(--space-4);
+      }
+      .name {
+        flex: 1;
+        min-width: 0;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.4;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .sw {
+        flex: 1;
+        min-width: 0;
+        height: var(--row-h);
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: 0 6px;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--ink);
+        text-align: left;
+      }
+      .sw:hover {
+        background: var(--hover);
+      }
+      .tile {
+        width: 20px;
+        height: 20px;
+        flex: 0 0 20px;
+        border-radius: 5px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .pane.agents .tile,
+      .side.agents .tile {
+        width: 18px;
+        height: 18px;
+        flex-basis: 18px;
+        font-size: 10px;
+      }
+      .side .icon-button {
+        flex: 0 0 auto;
+      }
+      .run {
+        width: calc(100% - 24px);
+        margin: 0 12px var(--space-2);
+        padding: var(--space-2) 10px;
+        border: 0;
+        border-radius: var(--radius-md);
+        background: var(--rail);
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        color: var(--ink);
+        text-align: left;
+      }
+      .run:hover {
+        background: var(--hover);
+      }
+      .run span {
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .spin {
+        width: 14px;
+        height: 14px;
+        flex: 0 0 14px;
+        box-sizing: border-box;
+        border-radius: var(--radius-pill);
+        border: var(--spin-border, 2px) solid var(--line-control);
+        border-top-color: var(--accent);
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .spin {
+          animation: none;
+        }
+      }
+      .zlist {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: var(--space-1) var(--space-2) var(--space-2);
+        border-bottom: 1px solid var(--line);
+      }
+      .zone {
+        width: 100%;
+        height: var(--zone-h);
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: 0 var(--space-2);
+        border-radius: var(--radius-md);
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .zone:hover {
+        background: var(--hover);
+      }
+      .zslot {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+      }
+      #za:checked ~ .zlist label[for="za"],
+      #zc:checked ~ .zlist label[for="zc"],
+      #zd:checked ~ .zlist label[for="zd"] {
+        background: var(--selected);
+      }
+      #za:checked ~ .zlist label[for="za"] .zslot,
+      #zc:checked ~ .zlist label[for="zc"] .zslot,
+      #zd:checked ~ .zlist label[for="zd"] .zslot {
+        color: var(--ink);
+      }
+      .body {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        padding: var(--space-2) var(--space-2) 20px;
+        display: flex;
+        flex-direction: column;
+      }
+      .pane {
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+      }
+      #za:checked ~ .body .agents,
+      #zc:checked ~ .body .chats,
+      #zd:checked ~ .body .docs {
+        display: flex;
+      }
+      .phd {
+        position: relative;
+        height: var(--row-h);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 2px 0 var(--space-2);
+      }
+      .phd > span:first-child {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .icon-button.add {
+        width: var(--seg-h);
+        height: var(--seg-h);
+        border-radius: var(--radius-sm);
+      }
+      .sec {
+        padding: 12px var(--space-2) var(--space-1);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
+      .irow {
+        position: relative;
+      }
+      .li {
+        width: 100%;
+        height: var(--row-h);
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        border-radius: var(--radius-sm);
+        color: var(--ink);
+      }
+      .li:hover,
+      .irow:hover .li,
+      .irow:focus-within .li,
+      .irow.is-hover .li,
+      .irow:has(.act:checked) .li {
+        background: var(--hover);
+      }
+      .irow:has(input[type="radio"]:checked) .li,
+      .irow:has(input[type="radio"]:checked) .li:hover {
+        background: var(--selected);
+      }
+      .irow:has(input[type="radio"]:checked) .ic {
+        color: var(--ink);
+      }
+      .t {
+        flex: 1;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .ic {
+        width: 16px;
+        height: 16px;
+        flex: 0 0 16px;
+        color: var(--muted);
+      }
+      .flds {
+        position: relative;
+        width: var(--icon-md);
+        height: var(--icon-md);
+        flex: 0 0 var(--icon-md);
+      }
+      .flds .ic {
+        position: absolute;
+        inset: 0;
+        transition: opacity var(--duration-fast) var(--ease-standard);
+      }
+      .fld-o {
+        opacity: 0;
+      }
+      #gl:checked + .li .fld,
+      #ch:checked + .li .fld {
+        opacity: 0;
+      }
+      #gl:checked + .li .fld-o,
+      #ch:checked + .li .fld-o {
+        opacity: 1;
+      }
+      .disc {
+        width: 20px;
+        height: 20px;
+        flex: 0 0 20px;
+      }
+      .pin {
+        display: none;
+        order: 1;
+        width: var(--icon-md);
+        height: var(--icon-md);
+        flex: 0 0 var(--icon-md);
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .irow:hover .pin,
+      .irow.is-hover .pin,
+      .irow:focus-within .pin {
+        display: inline-flex;
+      }
+      .pane.chats .irow:hover .spin,
+      .pane.chats .irow.is-hover .spin,
+      .pane.chats .irow:focus-within .spin,
+      .pane.chats .irow:hover .disc,
+      .pane.chats .irow.is-hover .disc,
+      .pane.chats .irow:focus-within .disc {
+        display: none;
+      }
+      .irow:hover .li:has(.pin),
+      .irow.is-hover .li:has(.pin),
+      .irow:focus-within .li:has(.pin) {
+        padding-right: var(--space-8);
+      }
+      .irow.is-hover .dots {
+        opacity: 1;
+      }
+      .irow.is-hover .li {
+        background: var(--hover);
+      }
+      .irow.is-hover:has(input[type="radio"]:checked) .li {
+        background: var(--selected);
+      }
+      .bold {
+        font-weight: 600;
+      }
+      .tail {
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .more {
+        height: var(--row-h);
+        padding: 0 var(--space-2) 0 32px;
+        border-radius: var(--radius-sm);
+        color: var(--subtle);
+        font-size: 12px;
+        line-height: 1.35;
+        display: flex;
+        align-items: center;
+      }
+      .more:hover {
+        background: var(--hover);
+      }
+      .more.open {
+        display: none;
+      }
+      #more:checked ~ .tail {
+        display: flex;
+      }
+      #more:checked ~ .more.shut {
+        display: none;
+      }
+      #more:checked ~ .more.open {
+        display: flex;
+      }
+      .hash {
+        color: #6d28d9;
+      }
+      .irow:hover .cnt,
+      .irow.is-hover .cnt,
+      .irow:has(.act:checked) .cnt {
+        visibility: hidden;
+      }
+      .spop {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: 30px;
+        z-index: 3;
+        width: 216px;
+        box-sizing: border-box;
+        padding: 5px;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        box-shadow: var(--shadow-pop);
+        flex-direction: column;
+      }
+      #as:checked ~ .spop,
+      #ts:checked ~ .spop,
+      #bs:checked ~ .spop {
+        display: flex;
+      }
+      #as:checked ~ label[for="as"],
+      #ts:checked ~ label[for="ts"] {
+        background: var(--selected);
+        color: var(--ink);
+      }
+      .menu.wide {
+        width: 228px;
+      }
+      .icon-button.dots {
+        position: absolute;
+        right: 2px;
+        top: 0;
+        width: 26px;
+        height: var(--row-h);
+        opacity: 0;
+        color: var(--muted);
+      }
+      .irow:hover .dots,
+      .irow:has(.act:checked) .dots {
+        opacity: 1;
+      }
+      .irow .dots:hover,
+      .irow .pin:hover,
+      .irow:hover .dots,
+      .irow:focus-within .dots {
+        background: transparent;
+        color: var(--ink);
+      }
+      .menu {
+        display: none;
+        position: absolute;
+        right: 4px;
+        top: 32px;
+        z-index: 2;
+        width: 200px;
+        box-sizing: border-box;
+        padding: 5px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        box-shadow: var(--shadow-pop);
+        flex-direction: column;
+      }
+      .irow:has(.act:checked) .menu {
+        display: flex;
+      }
+      .mi {
+        height: var(--row-h);
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: 0 var(--space-2);
+        border-radius: var(--radius-sm);
+        color: var(--ink);
+      }
+      .mi:hover {
+        background: var(--hover);
+      }
+      .mi.danger,
+      .mi.danger svg {
+        color: var(--danger);
+      }
+      .kids {
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+      }
+      #gl:checked ~ .kids {
+        display: flex;
+      }
+      .nest {
+        padding-left: calc(var(--space-2) + var(--icon-md) + var(--space-2));
+      }
+      .nest2 {
+        padding-left: calc(var(--space-2) + 2 * (var(--icon-md) + var(--space-2)));
+      }
+      .deep {
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+      }
+      #ch:checked ~ .deep {
+        display: flex;
+      }
+      .chev {
+        transition: transform var(--duration-fast) var(--ease-standard);
+      }
+      #gl:checked + .li .chev,
+      #ch:checked + .li .chev {
+        transform: rotate(90deg);
+      }
+      .seg {
+        display: flex;
+        gap: 2px;
+        padding: 2px;
+        margin: var(--space-1) var(--space-2) 6px;
+        border-radius: var(--radius-md);
+        background: var(--fill);
+      }
+      #xa:checked ~ .zlist label[for="xa"],
+      #xt:checked ~ .zlist label[for="xt"],
+      #xk:checked ~ .zlist label[for="xk"],
+      #xs:checked ~ .zlist label[for="xs"] {
+        background: var(--selected);
+      }
+      #xa:checked ~ .zlist label[for="xa"] .zslot,
+      #xt:checked ~ .zlist label[for="xt"] .zslot,
+      #xk:checked ~ .zlist label[for="xk"] .zslot,
+      #xs:checked ~ .zlist label[for="xs"] .zslot {
+        color: var(--ink);
+      }
+      #xa:checked ~ .body .pareas,
+      #xt:checked ~ .body .ptags,
+      #xk:checked ~ .body .pbases,
+      #xs:checked ~ .body .psrc {
+        display: flex;
+      }
+      .acts {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+      }
+      .froot,
+      .flyin {
+        box-sizing: border-box;
+        padding: 5px;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        box-shadow: var(--shadow-pop);
+      }
+      .froot {
+        display: none;
+        position: absolute;
+        z-index: 4;
+        right: 8px;
+        top: 272px;
+        width: 216px;
+        flex-direction: column;
+      }
+      #xs:checked ~ #xf:checked ~ .froot {
+        display: flex;
+      }
+      #xf:checked ~ .body label[for="xf"] {
+        background: var(--selected);
+        color: var(--ink);
+      }
+      .frow {
+        position: relative;
+      }
+      .fly {
+        display: none;
+        position: absolute;
+        left: 100%;
+        top: 0;
+        z-index: 2;
+        padding-left: 6px;
+      }
+      .frow:hover > .fly,
+      .froot:not(:hover) .frow.open > .fly {
+        display: block;
+      }
+      .flyin {
+        display: flex;
+        flex-direction: column;
+        width: 240px;
+      }
+      .frow:hover > .fmi,
+      .froot:not(:hover) .frow.open > .fmi {
+        background: var(--hover);
+      }
+      .flab {
+        padding: 8px var(--space-2) 2px;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
+      .fsep {
+        height: 1px;
+        margin: 4px 6px;
+        background: var(--line);
+      }
+      .fmi {
+        height: var(--row-h);
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: 0 var(--space-2);
+        border-radius: var(--radius-sm);
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.4;
+      }
+      .fmi .t {
+        flex: 1;
+        min-width: 0;
+      }
+      .fmi .ic {
+        color: var(--muted);
+      }
+      .fmi .go {
+        margin-left: auto;
+        color: var(--subtle);
+      }
+      .fmi .tick {
+        margin-left: auto;
+        color: var(--ink);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 2px var(--space-2) var(--space-2);
+      }
+      .chip {
+        height: 24px;
+        padding: 0 var(--space-2);
+        border-radius: var(--radius-pill);
+        background: #f1ecfd;
+        color: #6d28d9;
+        font-size: 12px;
+        line-height: 24px;
+      }
+      .seg label {
+        flex: 1;
+        height: var(--seg-h);
+        border-radius: var(--radius-sm);
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #sa:checked ~ .seg label[for="sa"],
+      #sf:checked ~ .seg label[for="sf"],
+      #sl:checked ~ .seg label[for="sl"],
+      #ss:checked ~ .seg label[for="ss"],
+      #aa:checked ~ .seg label[for="aa"],
+      #ao:checked ~ .seg label[for="ao"],
+      #al:checked ~ .seg label[for="al"] {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: var(--shadow-hairline);
+      }
+      .slist {
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+        padding: 0 var(--space-2) var(--space-4);
+      }
+      #sa:checked ~ .slist.all,
+      #sf:checked ~ .slist.files,
+      #sl:checked ~ .slist.links,
+      #ss:checked ~ .slist.saved,
+      #aa:checked ~ .slist.all,
+      #ao:checked ~ .slist.own,
+      #al:checked ~ .slist.lib {
+        display: flex;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        margin: 0 var(--space-1);
+        border-radius: 3px;
+        flex: 0 0 8px;
+      }
+      .mark,
+      .lead {
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .lead {
+        border-radius: var(--radius-sm);
+        font-size: 8.5px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      .lead.pdf {
+        background: var(--danger-tint);
+        color: var(--danger);
+      }
+      .lead.web {
+        background: var(--cite-tint);
+        color: var(--cite);
+      }
+      .lead.web svg {
+        color: currentColor;
+      }
+      .num {
+        width: 22px;
+        text-align: right;
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--faint);
+      }
+      .foot {
+        margin-top: auto;
+        padding: var(--space-2);
+        border-top: 1px solid var(--hover);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stack">
+      <section>
+        <div class="cap">Зоны</div>
+        <div class="pair" data-shot="zones">
+          <nav class="tool" aria-label="Основные разделы">
+            <button class="icon-button toolbar home" type="button" aria-label="Главная">
+              <span class="logo"></span>
+            </button>
+            <button
+              class="icon-button toolbar on"
+              type="button"
+              aria-label="Папки и чаты"
+              aria-pressed="true"
+            >
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/folder-open.svg); width: 18px; height: 18px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button class="icon-button toolbar" type="button" aria-label="Мои агенты">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/agents.svg); width: 18px; height: 18px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button class="icon-button toolbar" type="button" aria-label="Библиотека агентов">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/layout-grid.svg); width: 18px; height: 18px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button class="icon-button toolbar" type="button" aria-label="Источники">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/sources.svg); width: 18px; height: 18px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <span class="grow"></span>
+            <button class="icon-button toolbar" type="button" aria-label="Настройки">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/settings.svg); width: 18px; height: 18px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button class="icon-button toolbar" type="button" aria-label="Аккаунт">
+              <span class="ava">Д</span>
+            </button>
+          </nav>
+          <aside class="side folder" aria-label="Папка ML-курсовая">
+            <div class="head">
+              <button class="sw" type="button" aria-label="Папка ML-курсовая, сменить">
+                <span class="tile" style="background: var(--accent-tint); color: var(--accent)"
+                  >M</span
+                ><span class="name">ML-курсовая</span
+                ><i
+                  class="glyph"
+                  style="
+                    --glyph: url(../../assets/Icons/chevron-down.svg);
+                    width: 12px;
+                    height: 12px;
+                    color: var(--subtle);
+                  "
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <button class="icon-button" type="button" aria-label="Настройки папки">
+                <i
+                  class="glyph"
+                  style="
+                    --glyph: url(../../assets/Icons/sliders-horizontal.svg);
+                    width: 18px;
+                    height: 18px;
+                  "
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <button class="icon-button" type="button" aria-label="Поиск">
+                <i
+                  class="glyph"
+                  style="--glyph: url(../../assets/Icons/search.svg); width: 18px; height: 18px"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </div>
+            <button class="run" type="button">
+              <span class="spin" aria-hidden="true"></span
+              ><span>Аналитик работает в «Идеи для методологии»</span>
+            </button>
+            <input class="ctl" type="radio" name="zone" id="za" />
+            <input class="ctl" type="radio" name="zone" id="zc" checked />
+            <input class="ctl" type="radio" name="zone" id="zd" />
+            <div class="zlist">
+              <label class="zone" for="za"
+                ><span class="zslot"
+                  ><i
+                    class="glyph"
+                    style="--glyph: url(../../assets/Icons/agents.svg); width: 16px; height: 16px"
+                    aria-hidden="true"
+                  ></i></span
+                >Агенты</label
+              >
+              <label class="zone" for="zc"
+                ><span class="zslot"
+                  ><i
+                    class="glyph"
+                    style="
+                      --glyph: url(../../assets/Icons/chat-graph.svg);
+                      width: 16px;
+                      height: 16px;
+                    "
+                    aria-hidden="true"
+                  ></i></span
+                >Чаты</label
+              >
+              <label class="zone" for="zd"
+                ><span class="zslot"
+                  ><i
+                    class="glyph"
+                    style="
+                      --glyph: url(../../assets/Icons/file-text.svg);
+                      width: 16px;
+                      height: 16px;
+                    "
+                    aria-hidden="true"
+                  ></i></span
+                >Документы</label
+              >
+            </div>
+            <div class="body">
+              <div class="pane agents">
+                <div class="phd">
+                  <span>Агенты</span
+                  ><button class="icon-button add" type="button" aria-label="Новый агент">
+                    <i
+                      class="glyph"
+                      style="--glyph: url(../../assets/Icons/plus.svg); width: 16px; height: 16px"
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+                <div class="irow">
+                  <label class="li row"
+                    ><span
+                      class="tile"
+                      style="background: var(--accent-tint); color: var(--accent-ink)"
+                      >А</span
+                    ><span class="t">Аналитик</span></label
+                  >
+                </div>
+                <div class="irow">
+                  <label class="li row"
+                    ><span class="tile" style="background: var(--info-tint); color: var(--info)"
+                      >Р</span
+                    ><span class="t">Редактор</span></label
+                  >
+                </div>
+                <div class="irow">
+                  <label class="li row"
+                    ><span
+                      class="tile"
+                      style="background: var(--success-tint); color: var(--success)"
+                      >П</span
+                    ><span class="t">Проверяющий</span></label
+                  >
+                </div>
+              </div>
+              <div class="pane chats">
+                <div class="phd">
+                  <span>Чаты</span
+                  ><button class="icon-button add" type="button" aria-label="Новый чат">
+                    <i
+                      class="glyph"
+                      style="--glyph: url(../../assets/Icons/plus.svg); width: 16px; height: 16px"
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+                <div class="sec">Закреплённые</div>
+                <div class="irow is-hover">
+                  <input class="ctl" type="radio" name="chat" id="c1" checked />
+                  <label class="li row" for="c1"
+                    ><i
+                      class="glyph ic"
+                      style="--glyph: url(../../assets/Icons/comment.svg)"
+                      aria-hidden="true"
+                    ></i
+                    ><span class="t">Идеи для методологии</span
+                    ><button class="pin" type="button" aria-pressed="true" aria-label="Открепить">
+                      <i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/pin-off.svg);
+                          width: 16px;
+                          height: 16px;
+                        "
+                        aria-hidden="true"
+                      ></i></button
+                    ><span class="spin" aria-label="Работает"></span
+                  ></label>
+                  <input class="ctl act" type="checkbox" id="m1" />
+                  <label
+                    class="icon-button dots"
+                    for="m1"
+                    aria-label="Действия: Идеи для методологии"
+                    ><i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/ellipsis.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i
+                  ></label>
+                  <div class="menu" role="menu">
+                    <div class="mi" role="menuitem">
+                      <i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/pencil.svg);
+                          width: 16px;
+                          height: 16px;
+                        "
+                        aria-hidden="true"
+                      ></i
+                      >Переименовать
+                    </div>
+                    <div class="mi" role="menuitem">
+                      <i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/pin-off.svg);
+                          width: 16px;
+                          height: 16px;
+                        "
+                        aria-hidden="true"
+                      ></i
+                      >Открепить
+                    </div>
+                    <div class="mi danger" role="menuitem">
+                      <i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/trash-2.svg);
+                          width: 16px;
+                          height: 16px;
+                        "
+                        aria-hidden="true"
+                      ></i
+                      >Удалить
+                    </div>
+                  </div>
+                </div>
+                <div class="sec">Сегодня</div>
+                <div class="irow is-hover">
+                  <input class="ctl" type="radio" name="chat" id="c2" /><label
+                    class="li row"
+                    for="c2"
+                    ><i
+                      class="glyph ic"
+                      style="--glyph: url(../../assets/Icons/comment.svg)"
+                      aria-hidden="true"
+                    ></i
+                    ><span class="t">Структура введения</span
+                    ><button class="pin" type="button" aria-pressed="false" aria-label="Закрепить">
+                      <i
+                        class="glyph"
+                        style="--glyph: url(../../assets/Icons/pin.svg); width: 16px; height: 16px"
+                        aria-hidden="true"
+                      ></i></button></label
+                  ><button class="icon-button dots" type="button" aria-label="Действия">
+                    <i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/ellipsis.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+                <div class="irow">
+                  <input class="ctl" type="radio" name="chat" id="c3" /><label
+                    class="li row"
+                    for="c3"
+                    ><i
+                      class="glyph ic"
+                      style="--glyph: url(../../assets/Icons/comment.svg)"
+                      aria-hidden="true"
+                    ></i
+                    ><span class="t">Формулировка гипотезы</span
+                    ><button class="pin" type="button" aria-pressed="false" aria-label="Закрепить">
+                      <i
+                        class="glyph"
+                        style="--glyph: url(../../assets/Icons/pin.svg); width: 16px; height: 16px"
+                        aria-hidden="true"
+                      ></i></button></label
+                  ><button class="icon-button dots" type="button" aria-label="Действия">
+                    <i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/ellipsis.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+                <div class="irow">
+                  <input class="ctl" type="radio" name="chat" id="c4" /><label
+                    class="li row"
+                    for="c4"
+                    ><i
+                      class="glyph ic"
+                      style="--glyph: url(../../assets/Icons/comment.svg)"
+                      aria-hidden="true"
+                    ></i
+                    ><span class="t">Выбор метрик</span
+                    ><button class="pin" type="button" aria-pressed="false" aria-label="Закрепить">
+                      <i
+                        class="glyph"
+                        style="--glyph: url(../../assets/Icons/pin.svg); width: 16px; height: 16px"
+                        aria-hidden="true"
+                      ></i></button></label
+                  ><button class="icon-button dots" type="button" aria-label="Действия">
+                    <i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/ellipsis.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+                <div class="irow">
+                  <input class="ctl" type="radio" name="chat" id="c5" /><label
+                    class="li row"
+                    for="c5"
+                    ><i
+                      class="glyph ic"
+                      style="--glyph: url(../../assets/Icons/message-circle-dashed.svg)"
+                      aria-hidden="true"
+                    ></i
+                    ><span class="t">Черновик аннотации</span
+                    ><button class="pin" type="button" aria-pressed="false" aria-label="Закрепить">
+                      <i
+                        class="glyph"
+                        style="--glyph: url(../../assets/Icons/pin.svg); width: 16px; height: 16px"
+                        aria-hidden="true"
+                      ></i></button></label
+                  ><button class="icon-button dots" type="button" aria-label="Действия">
+                    <i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/ellipsis.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+                <input class="ctl" type="checkbox" id="more" />
+                <div class="tail">
+                  <div class="irow">
+                    <input class="ctl" type="radio" name="chat" id="c6" /><label
+                      class="li row"
+                      for="c6"
+                      ><i
+                        class="glyph ic"
+                        style="--glyph: url(../../assets/Icons/comment.svg)"
+                        aria-hidden="true"
+                      ></i
+                      ><span class="t">Уточнение выборки</span
+                      ><button
+                        class="pin"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Закрепить"
+                      >
+                        <i
+                          class="glyph"
+                          style="
+                            --glyph: url(../../assets/Icons/pin.svg);
+                            width: 16px;
+                            height: 16px;
+                          "
+                          aria-hidden="true"
+                        ></i></button></label
+                    ><button class="icon-button dots" type="button" aria-label="Действия">
+                      <i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/ellipsis.svg);
+                          width: 16px;
+                          height: 16px;
+                        "
+                        aria-hidden="true"
+                      ></i>
+                    </button>
+                  </div>
+                  <div class="irow">
+                    <input class="ctl" type="radio" name="chat" id="c7" /><label
+                      class="li row"
+                      for="c7"
+                      ><i
+                        class="glyph ic"
+                        style="--glyph: url(../../assets/Icons/comment.svg)"
+                        aria-hidden="true"
+                      ></i
+                      ><span class="t">Письмо руководителю</span
+                      ><button
+                        class="pin"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Закрепить"
+                      >
+                        <i
+                          class="glyph"
+                          style="
+                            --glyph: url(../../assets/Icons/pin.svg);
+                            width: 16px;
+                            height: 16px;
+                          "
+                          aria-hidden="true"
+                        ></i></button></label
+                    ><button class="icon-button dots" type="button" aria-label="Действия">
+                      <i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/ellipsis.svg);
+                          width: 16px;
+                          height: 16px;
+                        "
+                        aria-hidden="true"
+                      ></i>
+                    </button>
+                  </div>
+                  <div class="sec">Вчера</div>
+                  <div class="irow">
+                    <input class="ctl" type="radio" name="chat" id="c8" /><label
+                      class="li row"
+                      for="c8"
+                      ><i
+                        class="glyph ic"
+                        style="--glyph: url(../../assets/Icons/comment.svg)"
+                        aria-hidden="true"
+                      ></i
+                      ><span class="t bold">Выбор темы</span
+                      ><button
+                        class="pin"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Закрепить"
+                      >
+                        <i
+                          class="glyph"
+                          style="
+                            --glyph: url(../../assets/Icons/pin.svg);
+                            width: 16px;
+                            height: 16px;
+                          "
+                          aria-hidden="true"
+                        ></i></button
+                      ><svg class="disc" viewBox="0 0 30 30" aria-label="Новое">
+                        <circle cx="15" cy="15" r="13" fill="var(--info-tint)"></circle>
+                        <g
+                          transform="translate(3 3)"
+                          fill="none"
+                          stroke="var(--info)"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                        >
+                          <path d="M12 6v2.6M12 15.4v2.6M6 12h2.6M15.4 12h2.6"></path>
+                          <path
+                            d="m7.2 7.2 1.8 1.8M15 15l1.8 1.8M16.8 7.2l-1.8 1.8M9 15l-1.8 1.8"
+                          ></path>
+                        </g></svg></label
+                    ><button class="icon-button dots" type="button" aria-label="Действия">
+                      <i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/ellipsis.svg);
+                          width: 16px;
+                          height: 16px;
+                        "
+                        aria-hidden="true"
+                      ></i>
+                    </button>
+                  </div>
+                  <div class="irow">
+                    <input class="ctl" type="radio" name="chat" id="c9" /><label
+                      class="li row"
+                      for="c9"
+                      ><i
+                        class="glyph ic"
+                        style="--glyph: url(../../assets/Icons/comment.svg)"
+                        aria-hidden="true"
+                      ></i
+                      ><span class="t">Список источников к главе 1</span
+                      ><button
+                        class="pin"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Закрепить"
+                      >
+                        <i
+                          class="glyph"
+                          style="
+                            --glyph: url(../../assets/Icons/pin.svg);
+                            width: 16px;
+                            height: 16px;
+                          "
+                          aria-hidden="true"
+                        ></i></button></label
+                    ><button class="icon-button dots" type="button" aria-label="Действия">
+                      <i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/ellipsis.svg);
+                          width: 16px;
+                          height: 16px;
+                        "
+                        aria-hidden="true"
+                      ></i>
+                    </button>
+                  </div>
+                </div>
+                <label class="more shut" for="more">Ещё 4</label>
+                <label class="more open" for="more">Свернуть</label>
+              </div>
+              <div class="pane docs">
+                <div class="phd">
+                  <span>Документы</span
+                  ><button
+                    class="icon-button add"
+                    type="button"
+                    aria-label="Создать документ или папку"
+                  >
+                    <i
+                      class="glyph"
+                      style="--glyph: url(../../assets/Icons/plus.svg); width: 16px; height: 16px"
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+                <input class="ctl" type="checkbox" id="gl" checked />
+                <label class="li row" for="gl"
+                  ><i
+                    class="glyph ic chev"
+                    style="--glyph: url(../../assets/Icons/chevron-right.svg)"
+                    aria-hidden="true"
+                  ></i
+                  ><span class="flds"
+                    ><i
+                      class="glyph ic fld"
+                      style="--glyph: url(../../assets/Icons/folder.svg)"
+                      aria-hidden="true"
+                    ></i
+                    ><i
+                      class="glyph ic fld-o"
+                      style="--glyph: url(../../assets/Icons/folder-open.svg)"
+                      aria-hidden="true"
+                    ></i></span
+                  ><span class="t">Главы</span></label
+                >
+                <div class="kids">
+                  <div class="irow">
+                    <label class="li row nest"
+                      ><i
+                        class="glyph ic"
+                        style="--glyph: url(../../assets/Icons/document.svg)"
+                        aria-hidden="true"
+                      ></i
+                      ><span class="t">Глава 1. Обзор литературы</span></label
+                    >
+                  </div>
+                  <input class="ctl" type="checkbox" id="ch" checked />
+                  <label class="li row nest" for="ch"
+                    ><i
+                      class="glyph ic chev"
+                      style="--glyph: url(../../assets/Icons/chevron-right.svg)"
+                      aria-hidden="true"
+                    ></i
+                    ><span class="flds"
+                      ><i
+                        class="glyph ic fld"
+                        style="--glyph: url(../../assets/Icons/folder.svg)"
+                        aria-hidden="true"
+                      ></i
+                      ><i
+                        class="glyph ic fld-o"
+                        style="--glyph: url(../../assets/Icons/folder-open.svg)"
+                        aria-hidden="true"
+                      ></i></span
+                    ><span class="t">Черновики</span></label
+                  >
+                  <div class="deep">
+                    <div class="irow">
+                      <label class="li row nest2"
+                        ><i
+                          class="glyph ic"
+                          style="--glyph: url(../../assets/Icons/document.svg)"
+                          aria-hidden="true"
+                        ></i
+                        ><span class="t">Глава 2. Методология</span></label
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="irow">
+                  <label class="li row"
+                    ><i
+                      class="glyph ic"
+                      style="--glyph: url(../../assets/Icons/chevron-right.svg)"
+                      aria-hidden="true"
+                    ></i
+                    ><i
+                      class="glyph ic"
+                      style="--glyph: url(../../assets/Icons/folder.svg)"
+                      aria-hidden="true"
+                    ></i
+                    ><span class="t">Данные</span></label
+                  >
+                </div>
+                <div class="irow">
+                  <label class="li row"
+                    ><i
+                      class="glyph ic"
+                      style="--glyph: url(../../assets/Icons/document.svg)"
+                      aria-hidden="true"
+                    ></i
+                    ><span class="t">Курсовая работа</span></label
+                  >
+                </div>
+                <div class="irow">
+                  <label class="li row"
+                    ><i
+                      class="glyph ic"
+                      style="--glyph: url(../../assets/Icons/document.svg)"
+                      aria-hidden="true"
+                    ></i
+                    ><span class="t">Заметки к теме</span></label
+                  >
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
 
-<section>
-<div class="cap">Зоны</div>
-<div class="pair" data-shot="zones">
-<nav class="tool" aria-label="Основные разделы">
-<button class="icon-button toolbar home" type="button" aria-label="Главная"><span class="logo"></span></button>
-<button class="icon-button toolbar on" type="button" aria-label="Папки и чаты" aria-pressed="true"><i class="glyph" style="--glyph:url(../../assets/Icons/folder-open.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="icon-button toolbar" type="button" aria-label="Мои агенты"><i class="glyph" style="--glyph:url(../../assets/Icons/agents.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="icon-button toolbar" type="button" aria-label="Библиотека агентов"><i class="glyph" style="--glyph:url(../../assets/Icons/layout-grid.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="icon-button toolbar" type="button" aria-label="Источники"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<span class="grow"></span>
-<button class="icon-button toolbar" type="button" aria-label="Настройки"><i class="glyph" style="--glyph:url(../../assets/Icons/settings.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="icon-button toolbar" type="button" aria-label="Аккаунт"><span class="ava">Д</span></button>
-</nav>
-<aside class="side folder" aria-label="Папка ML-курсовая">
-<div class="head">
-<button class="sw" type="button" aria-label="Папка ML-курсовая, сменить"><span class="tile" style="background:var(--accent-tint);color:var(--accent)">M</span><span class="name">ML-курсовая</span><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px;color:var(--subtle)" aria-hidden="true"></i></button>
-<button class="icon-button" type="button" aria-label="Настройки папки"><i class="glyph" style="--glyph:url(../../assets/Icons/sliders-horizontal.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="icon-button" type="button" aria-label="Поиск"><i class="glyph" style="--glyph:url(../../assets/Icons/search.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-</div>
-<button class="run" type="button"><span class="spin" aria-hidden="true"></span><span>Аналитик работает в «Идеи для методологии»</span></button>
-<input class="ctl" type="radio" name="zone" id="za">
-<input class="ctl" type="radio" name="zone" id="zc" checked>
-<input class="ctl" type="radio" name="zone" id="zd">
-<div class="zlist">
-<label class="zone" for="za"><span class="zslot"><i class="glyph" style="--glyph:url(../../assets/Icons/agents.svg);width:16px;height:16px" aria-hidden="true"></i></span>Агенты</label>
-<label class="zone" for="zc"><span class="zslot"><i class="glyph" style="--glyph:url(../../assets/Icons/chat-graph.svg);width:16px;height:16px" aria-hidden="true"></i></span>Чаты</label>
-<label class="zone" for="zd"><span class="zslot"><i class="glyph" style="--glyph:url(../../assets/Icons/file-text.svg);width:16px;height:16px" aria-hidden="true"></i></span>Документы</label>
-</div>
-<div class="body">
-<div class="pane agents">
-<div class="phd"><span>Агенты</span><button class="icon-button add" type="button" aria-label="Новый агент"><i class="glyph" style="--glyph:url(../../assets/Icons/plus.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-<div class="irow"><label class="li row"><span class="tile" style="background:var(--accent-tint);color:var(--accent-ink)">А</span><span class="t">Аналитик</span></label></div>
-<div class="irow"><label class="li row"><span class="tile" style="background:var(--info-tint);color:var(--info)">Р</span><span class="t">Редактор</span></label></div>
-<div class="irow"><label class="li row"><span class="tile" style="background:var(--success-tint);color:var(--success)">П</span><span class="t">Проверяющий</span></label></div>
-</div>
-<div class="pane chats">
-<div class="phd"><span>Чаты</span><button class="icon-button add" type="button" aria-label="Новый чат"><i class="glyph" style="--glyph:url(../../assets/Icons/plus.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-<div class="sec">Закреплённые</div>
-<div class="irow is-hover">
-<input class="ctl" type="radio" name="chat" id="c1" checked>
-<label class="li row" for="c1"><i class="glyph ic" style="--glyph:url(../../assets/Icons/comment.svg)" aria-hidden="true"></i><span class="t">Идеи для методологии</span><button class="pin" type="button" aria-pressed="true" aria-label="Открепить"><i class="glyph" style="--glyph:url(../../assets/Icons/pin-off.svg);width:16px;height:16px" aria-hidden="true"></i></button><span class="spin" aria-label="Работает"></span></label>
-<input class="ctl act" type="checkbox" id="m1">
-<label class="icon-button dots" for="m1" aria-label="Действия: Идеи для методологии"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></label>
-<div class="menu" role="menu">
-<div class="mi" role="menuitem"><i class="glyph" style="--glyph:url(../../assets/Icons/pencil.svg);width:16px;height:16px" aria-hidden="true"></i>Переименовать</div>
-<div class="mi" role="menuitem"><i class="glyph" style="--glyph:url(../../assets/Icons/pin-off.svg);width:16px;height:16px" aria-hidden="true"></i>Открепить</div>
-<div class="mi danger" role="menuitem"><i class="glyph" style="--glyph:url(../../assets/Icons/trash-2.svg);width:16px;height:16px" aria-hidden="true"></i>Удалить</div>
-</div>
-</div>
-<div class="sec">Сегодня</div>
-<div class="irow is-hover"><input class="ctl" type="radio" name="chat" id="c2"><label class="li row" for="c2"><i class="glyph ic" style="--glyph:url(../../assets/Icons/comment.svg)" aria-hidden="true"></i><span class="t">Структура введения</span><button class="pin" type="button" aria-pressed="false" aria-label="Закрепить"><i class="glyph" style="--glyph:url(../../assets/Icons/pin.svg);width:16px;height:16px" aria-hidden="true"></i></button></label><button class="icon-button dots" type="button" aria-label="Действия"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-<div class="irow"><input class="ctl" type="radio" name="chat" id="c3"><label class="li row" for="c3"><i class="glyph ic" style="--glyph:url(../../assets/Icons/comment.svg)" aria-hidden="true"></i><span class="t">Формулировка гипотезы</span><button class="pin" type="button" aria-pressed="false" aria-label="Закрепить"><i class="glyph" style="--glyph:url(../../assets/Icons/pin.svg);width:16px;height:16px" aria-hidden="true"></i></button></label><button class="icon-button dots" type="button" aria-label="Действия"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-<div class="irow"><input class="ctl" type="radio" name="chat" id="c4"><label class="li row" for="c4"><i class="glyph ic" style="--glyph:url(../../assets/Icons/comment.svg)" aria-hidden="true"></i><span class="t">Выбор метрик</span><button class="pin" type="button" aria-pressed="false" aria-label="Закрепить"><i class="glyph" style="--glyph:url(../../assets/Icons/pin.svg);width:16px;height:16px" aria-hidden="true"></i></button></label><button class="icon-button dots" type="button" aria-label="Действия"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-<div class="irow"><input class="ctl" type="radio" name="chat" id="c5"><label class="li row" for="c5"><i class="glyph ic" style="--glyph:url(../../assets/Icons/message-circle-dashed.svg)" aria-hidden="true"></i><span class="t">Черновик аннотации</span><button class="pin" type="button" aria-pressed="false" aria-label="Закрепить"><i class="glyph" style="--glyph:url(../../assets/Icons/pin.svg);width:16px;height:16px" aria-hidden="true"></i></button></label><button class="icon-button dots" type="button" aria-label="Действия"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-<input class="ctl" type="checkbox" id="more">
-<div class="tail">
-<div class="irow"><input class="ctl" type="radio" name="chat" id="c6"><label class="li row" for="c6"><i class="glyph ic" style="--glyph:url(../../assets/Icons/comment.svg)" aria-hidden="true"></i><span class="t">Уточнение выборки</span><button class="pin" type="button" aria-pressed="false" aria-label="Закрепить"><i class="glyph" style="--glyph:url(../../assets/Icons/pin.svg);width:16px;height:16px" aria-hidden="true"></i></button></label><button class="icon-button dots" type="button" aria-label="Действия"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-<div class="irow"><input class="ctl" type="radio" name="chat" id="c7"><label class="li row" for="c7"><i class="glyph ic" style="--glyph:url(../../assets/Icons/comment.svg)" aria-hidden="true"></i><span class="t">Письмо руководителю</span><button class="pin" type="button" aria-pressed="false" aria-label="Закрепить"><i class="glyph" style="--glyph:url(../../assets/Icons/pin.svg);width:16px;height:16px" aria-hidden="true"></i></button></label><button class="icon-button dots" type="button" aria-label="Действия"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-<div class="sec">Вчера</div>
-<div class="irow"><input class="ctl" type="radio" name="chat" id="c8"><label class="li row" for="c8"><i class="glyph ic" style="--glyph:url(../../assets/Icons/comment.svg)" aria-hidden="true"></i><span class="t bold">Выбор темы</span><button class="pin" type="button" aria-pressed="false" aria-label="Закрепить"><i class="glyph" style="--glyph:url(../../assets/Icons/pin.svg);width:16px;height:16px" aria-hidden="true"></i></button><svg class="disc" viewBox="0 0 30 30" aria-label="Новое"><circle cx="15" cy="15" r="13" fill="var(--info-tint)"></circle><g transform="translate(3 3)" fill="none" stroke="var(--info)" stroke-width="var(--stroke-16)" stroke-linecap="round"><path d="M12 6v2.6M12 15.4v2.6M6 12h2.6M15.4 12h2.6"></path><path d="m7.2 7.2 1.8 1.8M15 15l1.8 1.8M16.8 7.2l-1.8 1.8M9 15l-1.8 1.8"></path></g></svg></label><button class="icon-button dots" type="button" aria-label="Действия"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-<div class="irow"><input class="ctl" type="radio" name="chat" id="c9"><label class="li row" for="c9"><i class="glyph ic" style="--glyph:url(../../assets/Icons/comment.svg)" aria-hidden="true"></i><span class="t">Список источников к главе 1</span><button class="pin" type="button" aria-pressed="false" aria-label="Закрепить"><i class="glyph" style="--glyph:url(../../assets/Icons/pin.svg);width:16px;height:16px" aria-hidden="true"></i></button></label><button class="icon-button dots" type="button" aria-label="Действия"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-</div>
-<label class="more shut" for="more">Ещё 4</label>
-<label class="more open" for="more">Свернуть</label>
-</div>
-<div class="pane docs">
-<div class="phd"><span>Документы</span><button class="icon-button add" type="button" aria-label="Создать документ или папку"><i class="glyph" style="--glyph:url(../../assets/Icons/plus.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-<input class="ctl" type="checkbox" id="gl" checked>
-<label class="li row" for="gl"><i class="glyph ic chev" style="--glyph:url(../../assets/Icons/chevron-right.svg)" aria-hidden="true"></i><span class="flds"><i class="glyph ic fld" style="--glyph:url(../../assets/Icons/folder.svg)" aria-hidden="true"></i><i class="glyph ic fld-o" style="--glyph:url(../../assets/Icons/folder-open.svg)" aria-hidden="true"></i></span><span class="t">Главы</span></label>
-<div class="kids">
-<div class="irow"><label class="li row nest"><i class="glyph ic" style="--glyph:url(../../assets/Icons/document.svg)" aria-hidden="true"></i><span class="t">Глава 1. Обзор литературы</span></label></div>
-<input class="ctl" type="checkbox" id="ch" checked>
-<label class="li row nest" for="ch"><i class="glyph ic chev" style="--glyph:url(../../assets/Icons/chevron-right.svg)" aria-hidden="true"></i><span class="flds"><i class="glyph ic fld" style="--glyph:url(../../assets/Icons/folder.svg)" aria-hidden="true"></i><i class="glyph ic fld-o" style="--glyph:url(../../assets/Icons/folder-open.svg)" aria-hidden="true"></i></span><span class="t">Черновики</span></label>
-<div class="deep">
-<div class="irow"><label class="li row nest2"><i class="glyph ic" style="--glyph:url(../../assets/Icons/document.svg)" aria-hidden="true"></i><span class="t">Глава 2. Методология</span></label></div>
-</div>
-</div>
-<div class="irow"><label class="li row"><i class="glyph ic" style="--glyph:url(../../assets/Icons/chevron-right.svg)" aria-hidden="true"></i><i class="glyph ic" style="--glyph:url(../../assets/Icons/folder.svg)" aria-hidden="true"></i><span class="t">Данные</span></label></div>
-<div class="irow"><label class="li row"><i class="glyph ic" style="--glyph:url(../../assets/Icons/document.svg)" aria-hidden="true"></i><span class="t">Курсовая работа</span></label></div>
-<div class="irow"><label class="li row"><i class="glyph ic" style="--glyph:url(../../assets/Icons/document.svg)" aria-hidden="true"></i><span class="t">Заметки к теме</span></label></div>
-</div>
-</div>
-</aside>
-</div>
-</section>
+      <section>
+        <div class="cap">Зоны · Источники</div>
+        <div class="pair" data-shot="sources">
+          <nav class="tool" aria-label="Основные разделы">
+            <button class="icon-button toolbar home" type="button" aria-label="Главная">
+              <span class="logo"></span>
+            </button>
+            <button class="icon-button toolbar" type="button" aria-label="Папки и чаты">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/folder.svg); width: 18px; height: 18px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button class="icon-button toolbar" type="button" aria-label="Мои агенты">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/agents.svg); width: 18px; height: 18px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button class="icon-button toolbar" type="button" aria-label="Библиотека агентов">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/layout-grid.svg); width: 18px; height: 18px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button
+              class="icon-button toolbar on"
+              type="button"
+              aria-label="Источники"
+              aria-pressed="true"
+            >
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/sources.svg); width: 18px; height: 18px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <span class="grow"></span>
+            <button class="icon-button toolbar" type="button" aria-label="Настройки">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/settings.svg); width: 18px; height: 18px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button class="icon-button toolbar" type="button" aria-label="Аккаунт">
+              <span class="ava">Д</span>
+            </button>
+          </nav>
+          <aside class="side src" aria-label="Источники">
+            <div class="head title">
+              <span class="name">Источники</span
+              ><button class="icon-button" type="button" aria-label="Найти в источниках">
+                <i
+                  class="glyph"
+                  style="--glyph: url(../../assets/Icons/search.svg); width: 18px; height: 18px"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </div>
+            <input class="ctl" type="radio" name="srcz" id="xa" />
+            <input class="ctl" type="radio" name="srcz" id="xt" />
+            <input class="ctl" type="radio" name="srcz" id="xk" />
+            <input class="ctl" type="radio" name="srcz" id="xs" checked />
+            <div class="zlist">
+              <label class="zone" for="xa"
+                ><span class="zslot"
+                  ><i
+                    class="glyph"
+                    style="--glyph: url(../../assets/Icons/sources.svg); width: 16px; height: 16px"
+                    aria-hidden="true"
+                  ></i></span
+                >Области</label
+              >
+              <label class="zone" for="xt"
+                ><span class="zslot"
+                  ><i
+                    class="glyph"
+                    style="--glyph: url(../../assets/Icons/hash.svg); width: 16px; height: 16px"
+                    aria-hidden="true"
+                  ></i></span
+                >Теги</label
+              >
+              <label class="zone" for="xk"
+                ><span class="zslot"
+                  ><i
+                    class="glyph"
+                    style="--glyph: url(../../assets/Icons/database.svg); width: 16px; height: 16px"
+                    aria-hidden="true"
+                  ></i></span
+                >Базы знаний</label
+              >
+              <label class="zone" for="xs"
+                ><span class="zslot"
+                  ><i
+                    class="glyph"
+                    style="--glyph: url(../../assets/Icons/list.svg); width: 16px; height: 16px"
+                    aria-hidden="true"
+                  ></i></span
+                >Источники</label
+              >
+            </div>
+            <input class="ctl" type="checkbox" id="xf" checked />
+            <div class="body">
+              <div class="pane pareas">
+                <div class="phd">
+                  <span>Области</span
+                  ><span class="acts"
+                    ><input class="ctl" type="checkbox" id="as" /><label
+                      class="icon-button add"
+                      for="as"
+                      aria-label="Сортировка"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/arrow-up-down.svg);
+                          width: 16px;
+                          height: 16px;
+                        "
+                        aria-hidden="true"
+                      ></i></label
+                    ><button class="icon-button add" type="button" aria-label="Новая область">
+                      <i
+                        class="glyph"
+                        style="--glyph: url(../../assets/Icons/plus.svg); width: 16px; height: 16px"
+                        aria-hidden="true"
+                      ></i>
+                    </button>
+                    <div class="spop" role="menu" aria-label="Сортировка">
+                      <div class="fmi">
+                        <i
+                          class="glyph ic"
+                          style="--glyph: url(../../assets/Icons/arrow-down-up.svg)"
+                          aria-hidden="true"
+                        ></i
+                        ><span class="t">По имени</span
+                        ><i
+                          class="glyph ic tick"
+                          style="--glyph: url(../../assets/Icons/check.svg)"
+                          aria-hidden="true"
+                        ></i>
+                      </div>
+                      <div class="fmi">
+                        <i
+                          class="glyph ic"
+                          style="--glyph: url(../../assets/Icons/arrow-down-up.svg)"
+                          aria-hidden="true"
+                        ></i
+                        ><span class="t">По количеству</span>
+                      </div>
+                    </div></span
+                  >
+                </div>
+                <div class="irow is-hover">
+                  <input class="ctl act" type="checkbox" id="ea1" checked /><label class="li row"
+                    ><span class="dot" style="background: var(--info)"></span
+                    ><span class="t">Теория</span><span class="num cnt">4</span></label
+                  ><label class="icon-button dots" for="ea1" aria-label="Действия с областью"
+                    ><i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/ellipsis.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i
+                  ></label>
+                  <div class="menu wide" role="menu">
+                    <div class="mi" role="menuitem">
+                      <i
+                        class="glyph"
+                        style="--glyph: url(../../assets/Icons/list.svg); width: 16px; height: 16px"
+                        aria-hidden="true"
+                      ></i
+                      >Выбрать источники
+                    </div>
+                    <div class="mi" role="menuitem">
+                      <i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/pencil.svg);
+                          width: 16px;
+                          height: 16px;
+                        "
+                        aria-hidden="true"
+                      ></i
+                      >Переименовать
+                    </div>
+                    <div class="mi danger" role="menuitem">
+                      <i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/trash-2.svg);
+                          width: 16px;
+                          height: 16px;
+                        "
+                        aria-hidden="true"
+                      ></i
+                      >Удалить область
+                    </div>
+                  </div>
+                </div>
+                <div class="irow">
+                  <label class="li row"
+                    ><span class="dot" style="background: var(--success)"></span
+                    ><span class="t">Методы</span><span class="num cnt">2</span></label
+                  ><button class="icon-button dots" type="button" aria-label="Действия с областью">
+                    <i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/ellipsis.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+              </div>
+              <div class="pane ptags">
+                <div class="phd">
+                  <span>Теги</span
+                  ><span class="acts"
+                    ><input class="ctl" type="checkbox" id="ts" checked /><label
+                      class="icon-button add"
+                      for="ts"
+                      aria-label="Сортировка"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/arrow-up-down.svg);
+                          width: 16px;
+                          height: 16px;
+                        "
+                        aria-hidden="true"
+                      ></i></label
+                    ><button class="icon-button add" type="button" aria-label="Новый тег">
+                      <i
+                        class="glyph"
+                        style="--glyph: url(../../assets/Icons/plus.svg); width: 16px; height: 16px"
+                        aria-hidden="true"
+                      ></i>
+                    </button>
+                    <div class="spop" role="menu" aria-label="Сортировка">
+                      <div class="fmi">
+                        <i
+                          class="glyph ic"
+                          style="--glyph: url(../../assets/Icons/arrow-down-up.svg)"
+                          aria-hidden="true"
+                        ></i
+                        ><span class="t">По имени</span
+                        ><i
+                          class="glyph ic tick"
+                          style="--glyph: url(../../assets/Icons/check.svg)"
+                          aria-hidden="true"
+                        ></i>
+                      </div>
+                      <div class="fmi">
+                        <i
+                          class="glyph ic"
+                          style="--glyph: url(../../assets/Icons/arrow-down-up.svg)"
+                          aria-hidden="true"
+                        ></i
+                        ><span class="t">По количеству</span>
+                      </div>
+                    </div></span
+                  >
+                </div>
+                <div class="irow">
+                  <label class="li row"
+                    ><i
+                      class="glyph ic hash"
+                      style="--glyph: url(../../assets/Icons/hash.svg)"
+                      aria-hidden="true"
+                    ></i
+                    ><span class="t">rag</span><span class="num cnt">3</span></label
+                  ><button class="icon-button dots" type="button" aria-label="Действия с тегом">
+                    <i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/ellipsis.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+                <div class="irow">
+                  <label class="li row"
+                    ><i
+                      class="glyph ic hash"
+                      style="--glyph: url(../../assets/Icons/hash.svg)"
+                      aria-hidden="true"
+                    ></i
+                    ><span class="t">обзор</span><span class="num cnt">2</span></label
+                  ><button class="icon-button dots" type="button" aria-label="Действия с тегом">
+                    <i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/ellipsis.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+                <div class="irow">
+                  <label class="li row"
+                    ><i
+                      class="glyph ic hash"
+                      style="--glyph: url(../../assets/Icons/hash.svg)"
+                      aria-hidden="true"
+                    ></i
+                    ><span class="t">препринт</span><span class="num cnt">2</span></label
+                  ><button class="icon-button dots" type="button" aria-label="Действия с тегом">
+                    <i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/ellipsis.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+                <div class="irow">
+                  <label class="li row"
+                    ><i
+                      class="glyph ic hash"
+                      style="--glyph: url(../../assets/Icons/hash.svg)"
+                      aria-hidden="true"
+                    ></i
+                    ><span class="t">эмбеддинги</span><span class="num cnt">2</span></label
+                  ><button class="icon-button dots" type="button" aria-label="Действия с тегом">
+                    <i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/ellipsis.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+              </div>
+              <div class="pane pbases">
+                <div class="phd">
+                  <span>Базы знаний</span
+                  ><span class="acts"
+                    ><input class="ctl" type="checkbox" id="bs" /><label
+                      class="icon-button add"
+                      for="bs"
+                      aria-label="Сортировка"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/arrow-up-down.svg);
+                          width: 16px;
+                          height: 16px;
+                        "
+                        aria-hidden="true"
+                      ></i></label
+                    ><button class="icon-button add" type="button" aria-label="Новая база">
+                      <i
+                        class="glyph"
+                        style="--glyph: url(../../assets/Icons/plus.svg); width: 16px; height: 16px"
+                        aria-hidden="true"
+                      ></i>
+                    </button>
+                    <div class="spop" role="menu" aria-label="Сортировка">
+                      <div class="fmi">
+                        <i
+                          class="glyph ic"
+                          style="--glyph: url(../../assets/Icons/arrow-down-up.svg)"
+                          aria-hidden="true"
+                        ></i
+                        ><span class="t">По имени</span
+                        ><i
+                          class="glyph ic tick"
+                          style="--glyph: url(../../assets/Icons/check.svg)"
+                          aria-hidden="true"
+                        ></i>
+                      </div>
+                      <div class="fmi">
+                        <i
+                          class="glyph ic"
+                          style="--glyph: url(../../assets/Icons/arrow-down-up.svg)"
+                          aria-hidden="true"
+                        ></i
+                        ><span class="t">По количеству</span>
+                      </div>
+                    </div></span
+                  >
+                </div>
+                <div class="irow is-hover">
+                  <input class="ctl act" type="checkbox" id="eb1" checked /><label class="li row"
+                    ><i
+                      class="glyph ic"
+                      style="--glyph: url(../../assets/Icons/book.svg)"
+                      aria-hidden="true"
+                    ></i
+                    ><span class="t">Курсовая по RAG</span><span class="num cnt">6</span></label
+                  ><label class="icon-button dots" for="eb1" aria-label="Действия с базой"
+                    ><i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/ellipsis.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i
+                  ></label>
+                  <div class="menu wide" role="menu">
+                    <div class="mi" role="menuitem">
+                      <i
+                        class="glyph"
+                        style="--glyph: url(../../assets/Icons/list.svg); width: 16px; height: 16px"
+                        aria-hidden="true"
+                      ></i
+                      >Выбрать источники
+                    </div>
+                    <div class="mi" role="menuitem">
+                      <i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/pencil.svg);
+                          width: 16px;
+                          height: 16px;
+                        "
+                        aria-hidden="true"
+                      ></i
+                      >Переименовать
+                    </div>
+                    <div class="mi danger" role="menuitem">
+                      <i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/trash-2.svg);
+                          width: 16px;
+                          height: 16px;
+                        "
+                        aria-hidden="true"
+                      ></i
+                      >Удалить базу
+                    </div>
+                  </div>
+                </div>
+                <div class="irow">
+                  <label class="li row"
+                    ><i
+                      class="glyph ic"
+                      style="--glyph: url(../../assets/Icons/book.svg)"
+                      aria-hidden="true"
+                    ></i
+                    ><span class="t">Оформление по ГОСТ</span><span class="num cnt">2</span></label
+                  ><button class="icon-button dots" type="button" aria-label="Действия с базой">
+                    <i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/ellipsis.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+              </div>
+              <div class="pane psrc">
+                <div class="phd">
+                  <span>Источники</span
+                  ><span class="acts"
+                    ><label class="icon-button add" for="xf" aria-label="Фильтр"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/funnel.svg);
+                          width: 16px;
+                          height: 16px;
+                        "
+                        aria-hidden="true"
+                      ></i></label
+                    ><button class="icon-button add" type="button" aria-label="Добавить источник">
+                      <i
+                        class="glyph"
+                        style="--glyph: url(../../assets/Icons/plus.svg); width: 16px; height: 16px"
+                        aria-hidden="true"
+                      ></i></button
+                  ></span>
+                </div>
+                <div class="irow">
+                  <label class="li row"
+                    ><span class="lead pdf">PDF</span
+                    ><span class="t">Lewis et al., RAG.pdf</span></label
+                  ><button class="icon-button dots" type="button" aria-label="Действия">
+                    <i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/ellipsis.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+                <div class="irow">
+                  <label class="li row"
+                    ><span class="lead web"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/globe.svg);
+                          width: 16px;
+                          height: 16px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                    ><span class="t">arXiv 2409.01234</span></label
+                  ><button class="icon-button dots" type="button" aria-label="Действия">
+                    <i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/ellipsis.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+                <div class="irow">
+                  <label class="li row"
+                    ><span class="lead pdf">PDF</span
+                    ><span class="t">Методичка кафедры.pdf</span></label
+                  ><button class="icon-button dots" type="button" aria-label="Действия">
+                    <i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/ellipsis.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="froot" role="menu" aria-label="Фильтр источников">
+              <div class="frow">
+                <div class="fmi">
+                  <i
+                    class="glyph ic"
+                    style="--glyph: url(../../assets/Icons/arrow-up-down.svg)"
+                    aria-hidden="true"
+                  ></i
+                  ><span class="t">Сортировка</span
+                  ><i
+                    class="glyph go"
+                    style="
+                      --glyph: url(../../assets/Icons/chevron-right.svg);
+                      width: 12px;
+                      height: 12px;
+                    "
+                    aria-hidden="true"
+                  ></i>
+                </div>
+                <div class="fly">
+                  <div class="flyin" role="menu" aria-label="Сортировка">
+                    <div class="fmi">
+                      <i
+                        class="glyph ic"
+                        style="--glyph: url(../../assets/Icons/clock.svg)"
+                        aria-hidden="true"
+                      ></i
+                      ><span class="t">Недавние</span
+                      ><i
+                        class="glyph ic tick"
+                        style="--glyph: url(../../assets/Icons/check.svg)"
+                        aria-hidden="true"
+                      ></i>
+                    </div>
+                    <div class="fmi">
+                      <i
+                        class="glyph ic"
+                        style="--glyph: url(../../assets/Icons/arrow-down-up.svg)"
+                        aria-hidden="true"
+                      ></i
+                      ><span class="t">По названию</span>
+                    </div>
+                    <div class="fmi">
+                      <i
+                        class="glyph ic"
+                        style="--glyph: url(../../assets/Icons/circle-alert.svg)"
+                        aria-hidden="true"
+                      ></i
+                      ><span class="t">С ошибкой сверху</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="frow open">
+                <div class="fmi">
+                  <i
+                    class="glyph ic"
+                    style="--glyph: url(../../assets/Icons/eye.svg)"
+                    aria-hidden="true"
+                  ></i
+                  ><span class="t">Показать</span
+                  ><i
+                    class="glyph go"
+                    style="
+                      --glyph: url(../../assets/Icons/chevron-right.svg);
+                      width: 12px;
+                      height: 12px;
+                    "
+                    aria-hidden="true"
+                  ></i>
+                </div>
+                <div class="fly">
+                  <div class="flyin" role="menu" aria-label="Показать">
+                    <div class="flab">Тип</div>
+                    <div class="fmi">
+                      <i
+                        class="glyph ic"
+                        style="--glyph: url(../../assets/Icons/layers.svg)"
+                        aria-hidden="true"
+                      ></i
+                      ><span class="t">Все</span
+                      ><i
+                        class="glyph ic tick"
+                        style="--glyph: url(../../assets/Icons/check.svg)"
+                        aria-hidden="true"
+                      ></i>
+                    </div>
+                    <div class="fmi">
+                      <i
+                        class="glyph ic"
+                        style="--glyph: url(../../assets/Icons/file-text.svg)"
+                        aria-hidden="true"
+                      ></i
+                      ><span class="t">Файлы</span>
+                    </div>
+                    <div class="fmi">
+                      <i
+                        class="glyph ic"
+                        style="--glyph: url(../../assets/Icons/globe.svg)"
+                        aria-hidden="true"
+                      ></i
+                      ><span class="t">Ссылки</span>
+                    </div>
+                    <div class="fmi">
+                      <i
+                        class="glyph ic"
+                        style="--glyph: url(../../assets/Icons/comment.svg)"
+                        aria-hidden="true"
+                      ></i
+                      ><span class="t">Из чата</span>
+                    </div>
+                    <div class="fmi">
+                      <i
+                        class="glyph ic"
+                        style="--glyph: url(../../assets/Icons/file-text.svg)"
+                        aria-hidden="true"
+                      ></i
+                      ><span class="t">Из документа</span>
+                    </div>
+                    <div class="fsep"></div>
+                    <div class="flab">Статус</div>
+                    <div class="fmi">
+                      <i
+                        class="glyph ic"
+                        style="--glyph: url(../../assets/Icons/circle-x.svg)"
+                        aria-hidden="true"
+                      ></i
+                      ><span class="t">С ошибкой</span>
+                    </div>
+                    <div class="fmi">
+                      <i
+                        class="glyph ic"
+                        style="--glyph: url(../../assets/Icons/sources.svg)"
+                        aria-hidden="true"
+                      ></i
+                      ><span class="t">Читается</span>
+                    </div>
+                    <div class="fmi">
+                      <i
+                        class="glyph ic"
+                        style="--glyph: url(../../assets/Icons/bell.svg)"
+                        aria-hidden="true"
+                      ></i
+                      ><span class="t">Следим за страницей</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
 
-<section>
-<div class="cap">Зоны · Источники</div>
-<div class="pair" data-shot="sources">
-<nav class="tool" aria-label="Основные разделы">
-<button class="icon-button toolbar home" type="button" aria-label="Главная"><span class="logo"></span></button>
-<button class="icon-button toolbar" type="button" aria-label="Папки и чаты"><i class="glyph" style="--glyph:url(../../assets/Icons/folder.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="icon-button toolbar" type="button" aria-label="Мои агенты"><i class="glyph" style="--glyph:url(../../assets/Icons/agents.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="icon-button toolbar" type="button" aria-label="Библиотека агентов"><i class="glyph" style="--glyph:url(../../assets/Icons/layout-grid.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="icon-button toolbar on" type="button" aria-label="Источники" aria-pressed="true"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<span class="grow"></span>
-<button class="icon-button toolbar" type="button" aria-label="Настройки"><i class="glyph" style="--glyph:url(../../assets/Icons/settings.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="icon-button toolbar" type="button" aria-label="Аккаунт"><span class="ava">Д</span></button>
-</nav>
-<aside class="side src" aria-label="Источники">
-<div class="head title"><span class="name">Источники</span><button class="icon-button" type="button" aria-label="Найти в источниках"><i class="glyph" style="--glyph:url(../../assets/Icons/search.svg);width:18px;height:18px" aria-hidden="true"></i></button></div>
-<input class="ctl" type="radio" name="srcz" id="xa">
-<input class="ctl" type="radio" name="srcz" id="xt">
-<input class="ctl" type="radio" name="srcz" id="xk">
-<input class="ctl" type="radio" name="srcz" id="xs" checked>
-<div class="zlist">
-<label class="zone" for="xa"><span class="zslot"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px" aria-hidden="true"></i></span>Области</label>
-<label class="zone" for="xt"><span class="zslot"><i class="glyph" style="--glyph:url(../../assets/Icons/hash.svg);width:16px;height:16px" aria-hidden="true"></i></span>Теги</label>
-<label class="zone" for="xk"><span class="zslot"><i class="glyph" style="--glyph:url(../../assets/Icons/database.svg);width:16px;height:16px" aria-hidden="true"></i></span>Базы знаний</label>
-<label class="zone" for="xs"><span class="zslot"><i class="glyph" style="--glyph:url(../../assets/Icons/list.svg);width:16px;height:16px" aria-hidden="true"></i></span>Источники</label>
-</div>
-<input class="ctl" type="checkbox" id="xf" checked>
-<div class="body">
-<div class="pane pareas">
-<div class="phd"><span>Области</span><span class="acts"><input class="ctl" type="checkbox" id="as"><label class="icon-button add" for="as" aria-label="Сортировка"><i class="glyph" style="--glyph:url(../../assets/Icons/arrow-up-down.svg);width:16px;height:16px" aria-hidden="true"></i></label><button class="icon-button add" type="button" aria-label="Новая область"><i class="glyph" style="--glyph:url(../../assets/Icons/plus.svg);width:16px;height:16px" aria-hidden="true"></i></button><div class="spop" role="menu" aria-label="Сортировка"><div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/arrow-down-up.svg)" aria-hidden="true"></i><span class="t">По имени</span><i class="glyph ic tick" style="--glyph:url(../../assets/Icons/check.svg)" aria-hidden="true"></i></div><div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/arrow-down-up.svg)" aria-hidden="true"></i><span class="t">По количеству</span></div></div></span></div>
-<div class="irow is-hover"><input class="ctl act" type="checkbox" id="ea1" checked><label class="li row"><span class="dot" style="background:var(--info)"></span><span class="t">Теория</span><span class="num cnt">4</span></label><label class="icon-button dots" for="ea1" aria-label="Действия с областью"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></label><div class="menu wide" role="menu"><div class="mi" role="menuitem"><i class="glyph" style="--glyph:url(../../assets/Icons/list.svg);width:16px;height:16px" aria-hidden="true"></i>Выбрать источники</div><div class="mi" role="menuitem"><i class="glyph" style="--glyph:url(../../assets/Icons/pencil.svg);width:16px;height:16px" aria-hidden="true"></i>Переименовать</div><div class="mi danger" role="menuitem"><i class="glyph" style="--glyph:url(../../assets/Icons/trash-2.svg);width:16px;height:16px" aria-hidden="true"></i>Удалить область</div></div></div>
-<div class="irow"><label class="li row"><span class="dot" style="background:var(--success)"></span><span class="t">Методы</span><span class="num cnt">2</span></label><button class="icon-button dots" type="button" aria-label="Действия с областью"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-</div>
-<div class="pane ptags">
-<div class="phd"><span>Теги</span><span class="acts"><input class="ctl" type="checkbox" id="ts" checked><label class="icon-button add" for="ts" aria-label="Сортировка"><i class="glyph" style="--glyph:url(../../assets/Icons/arrow-up-down.svg);width:16px;height:16px" aria-hidden="true"></i></label><button class="icon-button add" type="button" aria-label="Новый тег"><i class="glyph" style="--glyph:url(../../assets/Icons/plus.svg);width:16px;height:16px" aria-hidden="true"></i></button><div class="spop" role="menu" aria-label="Сортировка"><div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/arrow-down-up.svg)" aria-hidden="true"></i><span class="t">По имени</span><i class="glyph ic tick" style="--glyph:url(../../assets/Icons/check.svg)" aria-hidden="true"></i></div><div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/arrow-down-up.svg)" aria-hidden="true"></i><span class="t">По количеству</span></div></div></span></div>
-<div class="irow"><label class="li row"><i class="glyph ic hash" style="--glyph:url(../../assets/Icons/hash.svg)" aria-hidden="true"></i><span class="t">rag</span><span class="num cnt">3</span></label><button class="icon-button dots" type="button" aria-label="Действия с тегом"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-<div class="irow"><label class="li row"><i class="glyph ic hash" style="--glyph:url(../../assets/Icons/hash.svg)" aria-hidden="true"></i><span class="t">обзор</span><span class="num cnt">2</span></label><button class="icon-button dots" type="button" aria-label="Действия с тегом"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-<div class="irow"><label class="li row"><i class="glyph ic hash" style="--glyph:url(../../assets/Icons/hash.svg)" aria-hidden="true"></i><span class="t">препринт</span><span class="num cnt">2</span></label><button class="icon-button dots" type="button" aria-label="Действия с тегом"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-<div class="irow"><label class="li row"><i class="glyph ic hash" style="--glyph:url(../../assets/Icons/hash.svg)" aria-hidden="true"></i><span class="t">эмбеддинги</span><span class="num cnt">2</span></label><button class="icon-button dots" type="button" aria-label="Действия с тегом"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-</div>
-<div class="pane pbases">
-<div class="phd"><span>Базы знаний</span><span class="acts"><input class="ctl" type="checkbox" id="bs"><label class="icon-button add" for="bs" aria-label="Сортировка"><i class="glyph" style="--glyph:url(../../assets/Icons/arrow-up-down.svg);width:16px;height:16px" aria-hidden="true"></i></label><button class="icon-button add" type="button" aria-label="Новая база"><i class="glyph" style="--glyph:url(../../assets/Icons/plus.svg);width:16px;height:16px" aria-hidden="true"></i></button><div class="spop" role="menu" aria-label="Сортировка"><div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/arrow-down-up.svg)" aria-hidden="true"></i><span class="t">По имени</span><i class="glyph ic tick" style="--glyph:url(../../assets/Icons/check.svg)" aria-hidden="true"></i></div><div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/arrow-down-up.svg)" aria-hidden="true"></i><span class="t">По количеству</span></div></div></span></div>
-<div class="irow is-hover"><input class="ctl act" type="checkbox" id="eb1" checked><label class="li row"><i class="glyph ic" style="--glyph:url(../../assets/Icons/book.svg)" aria-hidden="true"></i><span class="t">Курсовая по RAG</span><span class="num cnt">6</span></label><label class="icon-button dots" for="eb1" aria-label="Действия с базой"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></label><div class="menu wide" role="menu"><div class="mi" role="menuitem"><i class="glyph" style="--glyph:url(../../assets/Icons/list.svg);width:16px;height:16px" aria-hidden="true"></i>Выбрать источники</div><div class="mi" role="menuitem"><i class="glyph" style="--glyph:url(../../assets/Icons/pencil.svg);width:16px;height:16px" aria-hidden="true"></i>Переименовать</div><div class="mi danger" role="menuitem"><i class="glyph" style="--glyph:url(../../assets/Icons/trash-2.svg);width:16px;height:16px" aria-hidden="true"></i>Удалить базу</div></div></div>
-<div class="irow"><label class="li row"><i class="glyph ic" style="--glyph:url(../../assets/Icons/book.svg)" aria-hidden="true"></i><span class="t">Оформление по ГОСТ</span><span class="num cnt">2</span></label><button class="icon-button dots" type="button" aria-label="Действия с базой"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-</div>
-<div class="pane psrc">
-<div class="phd"><span>Источники</span><span class="acts"><label class="icon-button add" for="xf" aria-label="Фильтр"><i class="glyph" style="--glyph:url(../../assets/Icons/funnel.svg);width:16px;height:16px" aria-hidden="true"></i></label><button class="icon-button add" type="button" aria-label="Добавить источник"><i class="glyph" style="--glyph:url(../../assets/Icons/plus.svg);width:16px;height:16px" aria-hidden="true"></i></button></span>
-</div>
-<div class="irow"><label class="li row"><span class="lead pdf">PDF</span><span class="t">Lewis et al., RAG.pdf</span></label><button class="icon-button dots" type="button" aria-label="Действия"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-<div class="irow"><label class="li row"><span class="lead web"><i class="glyph" style="--glyph:url(../../assets/Icons/globe.svg);width:16px;height:16px" aria-hidden="true"></i></span><span class="t">arXiv 2409.01234</span></label><button class="icon-button dots" type="button" aria-label="Действия"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-<div class="irow"><label class="li row"><span class="lead pdf">PDF</span><span class="t">Методичка кафедры.pdf</span></label><button class="icon-button dots" type="button" aria-label="Действия"><i class="glyph" style="--glyph:url(../../assets/Icons/ellipsis.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-</div>
-</div>
-<div class="froot" role="menu" aria-label="Фильтр источников">
-<div class="frow"><div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/arrow-up-down.svg)" aria-hidden="true"></i><span class="t">Сортировка</span><i class="glyph go" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px" aria-hidden="true"></i></div>
-<div class="fly"><div class="flyin" role="menu" aria-label="Сортировка">
-<div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/clock.svg)" aria-hidden="true"></i><span class="t">Недавние</span><i class="glyph ic tick" style="--glyph:url(../../assets/Icons/check.svg)" aria-hidden="true"></i></div>
-<div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/arrow-down-up.svg)" aria-hidden="true"></i><span class="t">По названию</span></div>
-<div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/circle-alert.svg)" aria-hidden="true"></i><span class="t">С ошибкой сверху</span></div>
-</div></div></div>
-<div class="frow open"><div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/eye.svg)" aria-hidden="true"></i><span class="t">Показать</span><i class="glyph go" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px" aria-hidden="true"></i></div>
-<div class="fly"><div class="flyin" role="menu" aria-label="Показать">
-<div class="flab">Тип</div>
-<div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/layers.svg)" aria-hidden="true"></i><span class="t">Все</span><i class="glyph ic tick" style="--glyph:url(../../assets/Icons/check.svg)" aria-hidden="true"></i></div>
-<div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/file-text.svg)" aria-hidden="true"></i><span class="t">Файлы</span></div>
-<div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/globe.svg)" aria-hidden="true"></i><span class="t">Ссылки</span></div>
-<div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/comment.svg)" aria-hidden="true"></i><span class="t">Из чата</span></div>
-<div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/file-text.svg)" aria-hidden="true"></i><span class="t">Из документа</span></div>
-<div class="fsep"></div>
-<div class="flab">Статус</div>
-<div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/circle-x.svg)" aria-hidden="true"></i><span class="t">С ошибкой</span></div>
-<div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/sources.svg)" aria-hidden="true"></i><span class="t">Читается</span></div>
-<div class="fmi"><i class="glyph ic" style="--glyph:url(../../assets/Icons/bell.svg)" aria-hidden="true"></i><span class="t">Следим за страницей</span></div>
-</div></div></div>
-</div>
-</aside>
-</div>
-</section>
-
-<section>
-<div class="cap">Вкладки · Мои агенты</div>
-<div class="pair" data-shot="my-agents">
-<nav class="tool" aria-label="Основные разделы">
-<button class="icon-button toolbar home" type="button" aria-label="Главная"><span class="logo"></span></button>
-<button class="icon-button toolbar" type="button" aria-label="Папки и чаты"><i class="glyph" style="--glyph:url(../../assets/Icons/folder.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="icon-button toolbar on" type="button" aria-label="Мои агенты" aria-pressed="true"><i class="glyph" style="--glyph:url(../../assets/Icons/agents.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="icon-button toolbar" type="button" aria-label="Библиотека агентов"><i class="glyph" style="--glyph:url(../../assets/Icons/layout-grid.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="icon-button toolbar" type="button" aria-label="Источники"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<span class="grow"></span>
-<button class="icon-button toolbar" type="button" aria-label="Настройки"><i class="glyph" style="--glyph:url(../../assets/Icons/settings.svg);width:18px;height:18px" aria-hidden="true"></i></button>
-<button class="icon-button toolbar" type="button" aria-label="Аккаунт"><span class="ava">Д</span></button>
-</nav>
-<aside class="side agents" aria-label="Мои агенты">
-<input class="ctl" type="radio" name="ag" id="aa" checked>
-<input class="ctl" type="radio" name="ag" id="ao">
-<input class="ctl" type="radio" name="ag" id="al">
-<div class="head title"><span class="name">Мои агенты</span><button class="icon-button" type="button" aria-label="Добавить агента"><i class="glyph" style="--glyph:url(../../assets/Icons/plus.svg);width:18px;height:18px" aria-hidden="true"></i></button><button class="icon-button" type="button" aria-label="Найти агента"><i class="glyph" style="--glyph:url(../../assets/Icons/search.svg);width:18px;height:18px" aria-hidden="true"></i></button></div>
-<div class="seg" role="tablist" aria-label="Чьи агенты">
-<label for="aa" aria-label="Все"><i class="glyph" style="--glyph:url(../../assets/Icons/layout-grid.svg);width:16px;height:16px" aria-hidden="true"></i></label>
-<label for="ao" aria-label="Свои"><i class="glyph" style="--glyph:url(../../assets/Icons/agents.svg);width:16px;height:16px" aria-hidden="true"></i></label>
-<label for="al" aria-label="Из библиотеки"><i class="glyph" style="--glyph:url(../../assets/Icons/layout-grid.svg);width:16px;height:16px" aria-hidden="true"></i></label>
-</div>
-<div class="slist all">
-<div class="sec" style="padding-top:6px">В папках</div>
-<div class="irow"><label class="li row"><span class="tile" style="background:var(--accent-tint);color:var(--accent-ink)">А</span><span class="t">Аналитик</span></label></div>
-<div class="irow"><label class="li row"><span class="tile" style="background:var(--cite-tint);color:var(--cite)">Н</span><span class="t">Научный руководитель</span></label></div>
-<div class="sec">Библиотека</div>
-<div class="irow"><label class="li row"><span class="tile" style="background:var(--info-tint);color:var(--info)">Р</span><span class="t">Редактор</span></label></div>
-</div>
-<div class="slist own">
-<div class="sec" style="padding-top:6px">Свои</div>
-<div class="irow"><label class="li row"><span class="tile" style="background:var(--accent-tint);color:var(--accent-ink)">А</span><span class="t">Аналитик</span></label></div>
-</div>
-<div class="slist lib">
-<div class="sec" style="padding-top:6px">Из библиотеки</div>
-<div class="irow"><label class="li row"><span class="tile" style="background:var(--cite-tint);color:var(--cite)">Н</span><span class="t">Научный руководитель</span></label></div>
-<div class="irow"><label class="li row"><span class="tile" style="background:var(--info-tint);color:var(--info)">Р</span><span class="t">Редактор</span></label></div>
-</div>
-<div class="foot"><label class="li row"><i class="glyph ic" style="--glyph:url(../../assets/Icons/layout-grid.svg);width:7px;height:7px" aria-hidden="true"></i><span class="t" style="color:var(--muted)">Библиотека агентов</span></label></div>
-</aside>
-</div>
-</section>
-
-</div>
-</body>
+      <section>
+        <div class="cap">Вкладки · Мои агенты</div>
+        <div class="pair" data-shot="my-agents">
+          <nav class="tool" aria-label="Основные разделы">
+            <button class="icon-button toolbar home" type="button" aria-label="Главная">
+              <span class="logo"></span>
+            </button>
+            <button class="icon-button toolbar" type="button" aria-label="Папки и чаты">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/folder.svg); width: 18px; height: 18px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button
+              class="icon-button toolbar on"
+              type="button"
+              aria-label="Мои агенты"
+              aria-pressed="true"
+            >
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/agents.svg); width: 18px; height: 18px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button class="icon-button toolbar" type="button" aria-label="Библиотека агентов">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/layout-grid.svg); width: 18px; height: 18px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button class="icon-button toolbar" type="button" aria-label="Источники">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/sources.svg); width: 18px; height: 18px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <span class="grow"></span>
+            <button class="icon-button toolbar" type="button" aria-label="Настройки">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/settings.svg); width: 18px; height: 18px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button class="icon-button toolbar" type="button" aria-label="Аккаунт">
+              <span class="ava">Д</span>
+            </button>
+          </nav>
+          <aside class="side agents" aria-label="Мои агенты">
+            <input class="ctl" type="radio" name="ag" id="aa" checked />
+            <input class="ctl" type="radio" name="ag" id="ao" />
+            <input class="ctl" type="radio" name="ag" id="al" />
+            <div class="head title">
+              <span class="name">Мои агенты</span
+              ><button class="icon-button" type="button" aria-label="Добавить агента">
+                <i
+                  class="glyph"
+                  style="--glyph: url(../../assets/Icons/plus.svg); width: 18px; height: 18px"
+                  aria-hidden="true"
+                ></i></button
+              ><button class="icon-button" type="button" aria-label="Найти агента">
+                <i
+                  class="glyph"
+                  style="--glyph: url(../../assets/Icons/search.svg); width: 18px; height: 18px"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </div>
+            <div class="seg" role="tablist" aria-label="Чьи агенты">
+              <label for="aa" aria-label="Все"
+                ><i
+                  class="glyph"
+                  style="
+                    --glyph: url(../../assets/Icons/layout-grid.svg);
+                    width: 16px;
+                    height: 16px;
+                  "
+                  aria-hidden="true"
+                ></i
+              ></label>
+              <label for="ao" aria-label="Свои"
+                ><i
+                  class="glyph"
+                  style="--glyph: url(../../assets/Icons/agents.svg); width: 16px; height: 16px"
+                  aria-hidden="true"
+                ></i
+              ></label>
+              <label for="al" aria-label="Из библиотеки"
+                ><i
+                  class="glyph"
+                  style="
+                    --glyph: url(../../assets/Icons/layout-grid.svg);
+                    width: 16px;
+                    height: 16px;
+                  "
+                  aria-hidden="true"
+                ></i
+              ></label>
+            </div>
+            <div class="slist all">
+              <div class="sec" style="padding-top: 6px">В папках</div>
+              <div class="irow">
+                <label class="li row"
+                  ><span
+                    class="tile"
+                    style="background: var(--accent-tint); color: var(--accent-ink)"
+                    >А</span
+                  ><span class="t">Аналитик</span></label
+                >
+              </div>
+              <div class="irow">
+                <label class="li row"
+                  ><span class="tile" style="background: var(--cite-tint); color: var(--cite)"
+                    >Н</span
+                  ><span class="t">Научный руководитель</span></label
+                >
+              </div>
+              <div class="sec">Библиотека</div>
+              <div class="irow">
+                <label class="li row"
+                  ><span class="tile" style="background: var(--info-tint); color: var(--info)"
+                    >Р</span
+                  ><span class="t">Редактор</span></label
+                >
+              </div>
+            </div>
+            <div class="slist own">
+              <div class="sec" style="padding-top: 6px">Свои</div>
+              <div class="irow">
+                <label class="li row"
+                  ><span
+                    class="tile"
+                    style="background: var(--accent-tint); color: var(--accent-ink)"
+                    >А</span
+                  ><span class="t">Аналитик</span></label
+                >
+              </div>
+            </div>
+            <div class="slist lib">
+              <div class="sec" style="padding-top: 6px">Из библиотеки</div>
+              <div class="irow">
+                <label class="li row"
+                  ><span class="tile" style="background: var(--cite-tint); color: var(--cite)"
+                    >Н</span
+                  ><span class="t">Научный руководитель</span></label
+                >
+              </div>
+              <div class="irow">
+                <label class="li row"
+                  ><span class="tile" style="background: var(--info-tint); color: var(--info)"
+                    >Р</span
+                  ><span class="t">Редактор</span></label
+                >
+              </div>
+            </div>
+            <div class="foot">
+              <label class="li row"
+                ><i
+                  class="glyph ic"
+                  style="--glyph: url(../../assets/Icons/layout-grid.svg); width: 7px; height: 7px"
+                  aria-hidden="true"
+                ></i
+                ><span class="t" style="color: var(--muted)">Библиотека агентов</span></label
+              >
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </body>
 </html>

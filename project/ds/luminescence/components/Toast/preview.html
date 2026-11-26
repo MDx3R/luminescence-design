@@ -1,23 +1,77 @@
 <!-- @dsCard group="Статусы" height=100 -->
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><title>Toast</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<style>
-body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-button{font:inherit}
-.row{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
-.col{display:flex;flex-direction:column;gap:var(--space-2)}
-.cap{font-size:12px;color:var(--subtle)}
-.toast u{margin-left:8px;font-weight:500;text-underline-offset:2px}
-.toast .ok{color:var(--success-mark);display:inline-flex}
-.toast .no{color:var(--toast-dismiss);display:inline-flex}
-</style></head>
-<body>
-
-<div class="row" style="gap:16px">
-<div class="toast" role="status" data-shot="chat-created"><span class="ok"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i></span>Чат создан в «Статья в журнал»</div>
-<div class="toast" role="status" data-shot="document-deleted"><span class="no"><i class="glyph" style="--glyph:url(../../assets/Icons/close.svg);width:16px;height:16px" aria-hidden="true"></i></span>Документ удалён<u>Отменить</u></div>
-</div>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Toast</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 20px 24px;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        flex-wrap: wrap;
+      }
+      .col {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+      }
+      .cap {
+        font-size: 12px;
+        color: var(--subtle);
+      }
+      .toast u {
+        margin-left: 8px;
+        font-weight: 500;
+        text-underline-offset: 2px;
+      }
+      .toast .ok {
+        color: var(--success-mark);
+        display: inline-flex;
+      }
+      .toast .no {
+        color: var(--toast-dismiss);
+        display: inline-flex;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="row" style="gap: 16px">
+      <div class="toast" role="status" data-shot="chat-created">
+        <span class="ok"
+          ><i
+            class="glyph"
+            style="--glyph: url(../../assets/Icons/check.svg); width: 16px; height: 16px"
+            aria-hidden="true"
+          ></i></span
+        >Чат создан в «Статья в журнал»
+      </div>
+      <div class="toast" role="status" data-shot="document-deleted">
+        <span class="no"
+          ><i
+            class="glyph"
+            style="--glyph: url(../../assets/Icons/close.svg); width: 16px; height: 16px"
+            aria-hidden="true"
+          ></i></span
+        >Документ удалён<u>Отменить</u>
+      </div>
+    </div>
+  </body>
 </html>

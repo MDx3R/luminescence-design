@@ -3,7 +3,15 @@
 // shootArtboards читает холст и пишет shots/artboards.
 
 import { chromium } from "playwright";
-import { readFileSync, readdirSync, mkdirSync, rmSync, existsSync, statSync, writeFileSync } from "node:fs";
+import {
+  readFileSync,
+  readdirSync,
+  mkdirSync,
+  rmSync,
+  existsSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -33,7 +41,10 @@ function pngSize(buf) {
 
 function componentNames() {
   return readdirSync(path.join(systemRoot, "components"))
-    .filter((name) => name !== "Cover" && existsSync(path.join(systemRoot, "components", name, "preview.html")))
+    .filter(
+      (name) =>
+        name !== "Cover" && existsSync(path.join(systemRoot, "components", name, "preview.html")),
+    )
     .sort();
 }
 
@@ -42,7 +53,8 @@ function shotIds(html, name) {
   const seen = new Set();
   for (const match of html.matchAll(/data-shot="([^"]*)"/g)) {
     const id = match[1];
-    if (!SHOT_ID.test(id)) throw new Error(`${name}: data-shot="${id}" должно быть из латиницы, цифр и дефиса`);
+    if (!SHOT_ID.test(id))
+      throw new Error(`${name}: data-shot="${id}" должно быть из латиницы, цифр и дефиса`);
     if (seen.has(id)) throw new Error(`${name}: data-shot="${id}" повторяется`);
     seen.add(id);
     ids.push(id);
@@ -52,15 +64,23 @@ function shotIds(html, name) {
 }
 
 async function systemCss(browser) {
-  const page = await browser.newPage({ deviceScaleFactor: 1, viewport: { width: 1440, height: 900 } });
+  const page = await browser.newPage({
+    deviceScaleFactor: 1,
+    viewport: { width: 1440, height: 900 },
+  });
   try {
-    await page.goto(serverUrl(path.join(root, "design-system", ".artifact-server.json")), { waitUntil: "domcontentloaded" });
+    await page.goto(serverUrl(path.join(root, "design-system", ".artifact-server.json")), {
+      waitUntil: "domcontentloaded",
+    });
     await page.getByTestId("ds-jump-components").click();
     await page.getByTestId("ds-comp-Activity").scrollIntoViewIfNeeded();
     const frame = page.frameLocator('iframe[title="Activity preview"]');
     await frame.locator("body").waitFor({ timeout: 20000 });
     const css = await frame.locator("style").evaluateAll((nodes) =>
-      nodes.map((node) => node.textContent || "").filter((text) => text.includes("--bg:") || text.includes("scrollbar-width")).join("\n")
+      nodes
+        .map((node) => node.textContent || "")
+        .filter((text) => text.includes("--bg:") || text.includes("scrollbar-width"))
+        .join("\n"),
     );
     if (!css.includes("--bg:")) throw new Error("Страница системы не отдала таблицу токенов.");
     return css;
@@ -78,16 +98,21 @@ function tokenPx(name) {
 
 function layoutSlots() {
   const canvas = JSON.parse(readFileSync(path.join(root, "project", "canvas.json"), "utf8"));
-  const widths = [...new Set(
-    Object.values(canvas.boards).filter((board) => board.is_interactive !== false).map((board) => board.w)
-  )];
+  const widths = [
+    ...new Set(
+      Object.values(canvas.boards)
+        .filter((board) => board.is_interactive !== false)
+        .map((board) => board.w),
+    ),
+  ];
   if (widths.length !== 1) throw new Error("у интерактивных артбордов разная ширина");
   const board = widths[0];
   const rail = tokenPx("rail-w");
   const folder = tokenPx("sidebar-w");
   const sources = tokenPx("sidebar-sources");
   const agents = tokenPx("sidebar-agents");
-  const profile = Math.min(PROFILE_MAX, board - rail) - PROFILE_PAD * 2 - PROFILE_SIDE - PROFILE_GAP;
+  const profile =
+    Math.min(PROFILE_MAX, board - rail) - PROFILE_PAD * 2 - PROFILE_SIDE - PROFILE_GAP;
   return {
     bare: board - rail,
     folder: board - rail - folder,
@@ -135,7 +160,9 @@ async function shootComponents(browser) {
     for (const name of componentNames()) {
       const html = readFileSync(path.join(systemRoot, "components", name, "preview.html"), "utf8");
       const ids = shotIds(html, name);
-      await page.goto(`http://shots.local/components/${name}/preview.html`, { waitUntil: "domcontentloaded" });
+      await page.goto(`http://shots.local/components/${name}/preview.html`, {
+        waitUntil: "domcontentloaded",
+      });
       await page.addStyleTag({ content: css });
       await page.evaluate(() => {
         document.documentElement.dataset.theme = "light";
@@ -154,26 +181,41 @@ async function shootComponents(browser) {
           take(el);
           for (const sheet of document.styleSheets) {
             let rules = [];
-            try { rules = [...sheet.cssRules]; } catch { continue; }
+            try {
+              rules = [...sheet.cssRules];
+            } catch {
+              continue;
+            }
             for (const rule of rules) {
               if (rule.type !== CSSRule.STYLE_RULE) continue;
-              try { if (!el.matches(rule.selectorText)) continue; } catch { continue; }
+              try {
+                if (!el.matches(rule.selectorText)) continue;
+              } catch {
+                continue;
+              }
               take(rule);
             }
           }
-          return { percent: widths.some((value) => value.includes("%")), fr: columns.some((value) => value.includes("fr")) };
+          return {
+            percent: widths.some((value) => value.includes("%")),
+            fr: columns.some((value) => value.includes("fr")),
+          };
         };
         const shots = [...document.querySelectorAll("[data-shot]")];
-        const read = () => shots.map((el) => {
-          const nodes = [...el.querySelectorAll("*")];
-          const spacers = nodes.filter((node) => parseFloat(getComputedStyle(node).flexGrow) > 0);
-          return {
-            id: el.getAttribute("data-shot"),
-            width: Math.round(el.getBoundingClientRect().width),
-            spacer: spacers.reduce((max, node) => Math.max(max, node.getBoundingClientRect().width), 0),
-            kids: nodes.map((node) => Math.round(node.getBoundingClientRect().width)),
-          };
-        });
+        const read = () =>
+          shots.map((el) => {
+            const nodes = [...el.querySelectorAll("*")];
+            const spacers = nodes.filter((node) => parseFloat(getComputedStyle(node).flexGrow) > 0);
+            return {
+              id: el.getAttribute("data-shot"),
+              width: Math.round(el.getBoundingClientRect().width),
+              spacer: spacers.reduce(
+                (max, node) => Math.max(max, node.getBoundingClientRect().width),
+                0,
+              ),
+              kids: nodes.map((node) => Math.round(node.getBoundingClientRect().width)),
+            };
+          });
         document.body.style.width = "900px";
         const narrow = read();
         document.body.style.width = `${probe}px`;
@@ -190,20 +232,24 @@ async function shootComponents(browser) {
         }));
       }, PROBE);
       const got = new Set(found.map((shot) => shot.id));
-      for (const id of ids) if (!got.has(id)) throw new Error(`${name}: data-shot="${id}" не собрался`);
+      for (const id of ids)
+        if (!got.has(id)) throw new Error(`${name}: data-shot="${id}" не собрался`);
       const dir = path.join(shotsRoot, "components", name);
       mkdirSync(dir, { recursive: true });
       const files = new Set();
       for (const shot of found) {
         if (!ids.includes(shot.id)) continue;
         const width = fitWidth(name, shot.id, shot, slots);
-        await page.evaluate(({ markup, pad, width }) => {
-          const inner = width ? `<div id="fit" style="width:${width}px">${markup}</div>` : markup;
-          document.body.innerHTML = `<div id="stage" style="display:inline-block;width:max-content;padding:${pad}px;background:var(--bg)">${inner}</div>`;
-          document.body.style.margin = "0";
-          document.body.style.padding = "0";
-          document.body.style.background = "var(--bg)";
-        }, { markup: shot.html, pad: PAD, width });
+        await page.evaluate(
+          ({ markup, pad, width }) => {
+            const inner = width ? `<div id="fit" style="width:${width}px">${markup}</div>` : markup;
+            document.body.innerHTML = `<div id="stage" style="display:inline-block;width:max-content;padding:${pad}px;background:var(--bg)">${inner}</div>`;
+            document.body.style.margin = "0";
+            document.body.style.padding = "0";
+            document.body.style.background = "var(--bg)";
+          },
+          { markup: shot.html, pad: PAD, width },
+        );
         await page.evaluate(() => document.fonts.ready);
         await page.locator("#stage").screenshot({
           path: path.join(dir, `${shot.id}.png`),
@@ -213,7 +259,8 @@ async function shootComponents(browser) {
         files.add(`${shot.id}.png`);
         console.log(`components/${name}/${shot.id}.png${width ? ` ${width}` : ""}`);
       }
-      for (const file of readdirSync(dir)) if (!files.has(file)) rmSync(path.join(dir, file), { force: true });
+      for (const file of readdirSync(dir))
+        if (!files.has(file)) rmSync(path.join(dir, file), { force: true });
       written.add(name);
     }
   } finally {
@@ -221,7 +268,8 @@ async function shootComponents(browser) {
   }
   const dir = path.join(shotsRoot, "components");
   if (existsSync(dir)) {
-    for (const name of readdirSync(dir)) if (!written.has(name)) rmSync(path.join(dir, name), { recursive: true, force: true });
+    for (const name of readdirSync(dir))
+      if (!written.has(name)) rmSync(path.join(dir, name), { recursive: true, force: true });
   }
 }
 
@@ -257,7 +305,8 @@ async function prepareBoard(page, title) {
     const hideChrome = (root) => {
       const nodes = root.querySelectorAll ? [...root.querySelectorAll("*")] : [];
       for (const el of nodes) {
-        if (el instanceof HTMLElement && !keep.has(el) && !el.contains(node)) el.style.setProperty("visibility", "hidden", "important");
+        if (el instanceof HTMLElement && !keep.has(el) && !el.contains(node))
+          el.style.setProperty("visibility", "hidden", "important");
         if (el.shadowRoot) hideChrome(el.shadowRoot);
       }
     };
@@ -299,7 +348,8 @@ async function shootArtboards(browser) {
         const hideChrome = (root) => {
           const nodes = root.querySelectorAll ? [...root.querySelectorAll("*")] : [];
           for (const el of nodes) {
-            if (el instanceof HTMLElement && !keep.has(el) && !el.contains(node)) el.style.setProperty("visibility", "hidden", "important");
+            if (el instanceof HTMLElement && !keep.has(el) && !el.contains(node))
+              el.style.setProperty("visibility", "hidden", "important");
             if (el.shadowRoot) hideChrome(el.shadowRoot);
           }
         };
@@ -307,7 +357,8 @@ async function shootArtboards(browser) {
       }, file);
       await frame.locator("html").evaluate(() => {
         for (const el of document.querySelectorAll("*")) {
-          if ([...el.attributes].some((attr) => attr.name.startsWith("data-baoyu"))) el.style.setProperty("display", "none", "important");
+          if ([...el.attributes].some((attr) => attr.name.startsWith("data-baoyu")))
+            el.style.setProperty("display", "none", "important");
         }
       });
       const png = await frame.locator("html").screenshot({
@@ -316,7 +367,9 @@ async function shootArtboards(browser) {
       });
       const size = pngSize(png);
       if (size.width !== board.w || size.height !== board.h) {
-        throw new Error(`${file}: кадр ${size.width}×${size.height}, в canvas.json ${board.w}×${board.h}`);
+        throw new Error(
+          `${file}: кадр ${size.width}×${size.height}, в canvas.json ${board.w}×${board.h}`,
+        );
       }
       files.push({ name: `${file.replace(/\.dc\.html$/, "")}.png`, png });
     } finally {
@@ -332,7 +385,8 @@ async function shootArtboards(browser) {
     console.log(`artboards/${file.name}`);
   }
   for (const name of readdirSync(dir)) {
-    if (!keep.has(name) && statSync(path.join(dir, name)).isFile()) rmSync(path.join(dir, name), { force: true });
+    if (!keep.has(name) && statSync(path.join(dir, name)).isFile())
+      rmSync(path.join(dir, name), { force: true });
   }
 }
 

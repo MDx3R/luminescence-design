@@ -1,48 +1,115 @@
 <!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8">
-<title>Комментарии · Вопрос агента</title>
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
-<style>
-body{margin:0;background:#F4F3EE;font-family:Inter,system-ui,sans-serif}
-</style>
-</helmet>
-<!-- Обоснование решения (вне интерфейса) -->
-<section aria-label="Обоснование" style="width: 340px; height: 900px; box-sizing: border-box; padding: 28px 24px; background: #F4F3EE; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; color: #3D3B37">
-<div style="font-size: 12px; line-height: 1.35; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #75726B">Почему так</div>
-<sc-for list="{{notes}}" as="nt" hint-placeholder-count="6">
-<div style="display: flex; gap: 10px">
-<span style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 50%; background: #E8E8FB; color: #4A4ACF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">{{nt.n}}</span>
-<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; color: #43413E">{{nt.t}}</span><span>{{nt.d}}</span></div>
-</div>
-</sc-for>
-<div style="margin-top: 4px; padding-top: 12px; border-top: 1px solid #E3E1D8; font-size: 12px; line-height: 1.35; color: #75726B">Попробуйте: цифры 1–3 или клик; «Свой вариант…» и Enter; ‹ › в шапке вопроса; «Пропустить»; после ответа наведите на ответ и нажмите карандаш. <button onClick="{{restart}}" class="lnk" style="font-size: 12px; line-height: 1.35">Начать заново</button></div>
-</section>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":340,"height":900}}'>
-class Component extends DCLogic {
-  renderVals() {
-    return { notes: [
-        { t: 'Вопрос на месте поля ввода', d: 'Карточка вопроса встаёт туда, где было поле: та же ширина и то же место, глазу не нужно искать. Лента не закрывается, нет модального окна и правой панели. После ответа поле возвращается.' },
-        { t: 'Варианты с цифрами', d: 'Один клик или цифра 1–3 сразу отвечает на вопрос с одним выбором. Если можно выбрать несколько — галочки и одна кнопка «Ответить».' },
-        { t: 'Свой вариант без рамки', d: 'Последняя строка — поле без обводки, как правка имени: Enter отправляет. Не нужно писать отдельное сообщение в чат.' },
-        { t: '«рекомендую» — голос агента', d: 'Если у агента есть мнение, это тихая сиреневая метка у варианта: акцентный цвет значит «это предлагает ИИ». Выбор всё равно за вами.' },
-        { t: 'Несколько вопросов — одна карточка', d: '‹ 1 из 2 › в шапке карточки: вопросы идут по одному, можно вернуться и поменять ответ. Не стена из полей.' },
-        { t: '«Пропустить» не ломает ход', d: 'Агент решит сам. В ленте это видно как «Пропущено · решит агент» серым.' },
-        { t: 'Ответ остаётся в ленте вместе с вопросом', d: 'После ответа карточка уходит, поле ввода возвращается, а в ленте остаётся ваша реплика: над каждым ответом тихой строкой его вопрос — через неделю понятно, на что вы отвечали. Это реплика пользователя (тот же фон и сторона), а не новая карточка.' },
-        { t: 'Ответ можно поменять', d: 'Наведите на строку ответа — карандаш снова открывает этот вопрос на месте поля ввода с прежним выбором. После нового ответа агент пересобирает результат и говорит об этом.' },
-        { t: 'Пока агент ждёт', d: 'В шапке янтарная точка — тот же цвет, что «Ждёт вас» на главной и в левой панели.' }
-      ].map((n, i) => ({ ...n, n: i + 1 }))
-     };
-  }
-}
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Комментарии · Вопрос агента</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+            background: #f4f3ee;
+            font-family: Inter, system-ui, sans-serif;
+          }
+        </style>
+      </helmet>
+      <!-- Обоснование решения (вне интерфейса) -->
+      <section
+        aria-label="Обоснование"
+        style="
+          width: 340px;
+          height: 900px;
+          box-sizing: border-box;
+          padding: 28px 24px;
+          background: #f4f3ee;
+          overflow-y: auto;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          font-family: Inter, system-ui, sans-serif;
+          font-size: 14px;
+          line-height: 1.4;
+          color: #3d3b37;
+        "
+      >
+        <div
+          style="
+            font-size: 12px;
+            line-height: 1.35;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #75726b;
+          "
+        >
+          Почему так
+        </div>
+        <sc-for list="{{notes}}" as="nt" hint-placeholder-count="6">
+          <div style="display: flex; gap: 10px">
+            <span
+              style="
+                width: 20px;
+                height: 20px;
+                flex: 0 0 20px;
+                border-radius: 50%;
+                background: #e8e8fb;
+                color: #4a4acf;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 11px;
+                font-weight: 600;
+              "
+              >{{nt.n}}</span
+            >
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-weight: 600; color: #43413e">{{nt.t}}</span><span>{{nt.d}}</span>
+            </div>
+          </div>
+        </sc-for>
+        <div
+          style="
+            margin-top: 4px;
+            padding-top: 12px;
+            border-top: 1px solid #e3e1d8;
+            font-size: 12px;
+            line-height: 1.35;
+            color: #75726b;
+          "
+        >
+          Попробуйте: цифры 1–3 или клик; «Свой вариант…» и Enter; ‹ › в шапке вопроса;
+          «Пропустить»; после ответа наведите на ответ и нажмите карандаш.
+          <button onClick="{{restart}}" class="lnk" style="font-size: 12px; line-height: 1.35">
+            Начать заново
+          </button>
+        </div>
+      </section>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":340,"height":900}}'>
+      class Component extends DCLogic {
+        renderVals() {
+          return { notes: [
+              { t: 'Вопрос на месте поля ввода', d: 'Карточка вопроса встаёт туда, где было поле: та же ширина и то же место, глазу не нужно искать. Лента не закрывается, нет модального окна и правой панели. После ответа поле возвращается.' },
+              { t: 'Варианты с цифрами', d: 'Один клик или цифра 1–3 сразу отвечает на вопрос с одним выбором. Если можно выбрать несколько — галочки и одна кнопка «Ответить».' },
+              { t: 'Свой вариант без рамки', d: 'Последняя строка — поле без обводки, как правка имени: Enter отправляет. Не нужно писать отдельное сообщение в чат.' },
+              { t: '«рекомендую» — голос агента', d: 'Если у агента есть мнение, это тихая сиреневая метка у варианта: акцентный цвет значит «это предлагает ИИ». Выбор всё равно за вами.' },
+              { t: 'Несколько вопросов — одна карточка', d: '‹ 1 из 2 › в шапке карточки: вопросы идут по одному, можно вернуться и поменять ответ. Не стена из полей.' },
+              { t: '«Пропустить» не ломает ход', d: 'Агент решит сам. В ленте это видно как «Пропущено · решит агент» серым.' },
+              { t: 'Ответ остаётся в ленте вместе с вопросом', d: 'После ответа карточка уходит, поле ввода возвращается, а в ленте остаётся ваша реплика: над каждым ответом тихой строкой его вопрос — через неделю понятно, на что вы отвечали. Это реплика пользователя (тот же фон и сторона), а не новая карточка.' },
+              { t: 'Ответ можно поменять', d: 'Наведите на строку ответа — карандаш снова открывает этот вопрос на месте поля ввода с прежним выбором. После нового ответа агент пересобирает результат и говорит об этом.' },
+              { t: 'Пока агент ждёт', d: 'В шапке янтарная точка — тот же цвет, что «Ждёт вас» на главной и в левой панели.' }
+            ].map((n, i) => ({ ...n, n: i + 1 }))
+           };
+        }
+      }
+    </script>
+  </body>
 </html>

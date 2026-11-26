@@ -1,45 +1,109 @@
 <!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8">
-<title>Комментарии · Библиотека агентов</title>
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
-<style>
-body{margin:0;background:#F4F3EE;font-family:Inter,system-ui,sans-serif}
-</style>
-</helmet>
-<!-- Обоснование решения (вне интерфейса) -->
-<section aria-label="Обоснование" style="width: 340px; height: 900px; box-sizing: border-box; padding: 28px 24px; background: #F4F3EE; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; color: #3D3B37">
-<div style="font-size: 12px; line-height: 1.35; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #75726B">Почему так</div>
-<sc-for list="{{notes}}" as="nt" hint-placeholder-count="6">
-<div style="display: flex; gap: 10px">
-<span style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 50%; background: #E8E8FB; color: #4A4ACF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">{{nt.n}}</span>
-<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; color: #43413E">{{nt.t}}</span><span>{{nt.d}}</span></div>
-</div>
-</sc-for>
-<div style="margin-top: 4px; padding-top: 12px; border-top: 1px solid #E3E1D8; font-size: 12px; line-height: 1.35; color: #75726B">Попробуйте: баннер обновления у «Научного руководителя» (оставить мою инструкцию или взять новую), «← Библиотека», «Добавить ▾» у любого другого агента, затем «Начать чат».</div>
-</section>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":340,"height":900}}'>
-class Component extends DCLogic {
-  renderVals() {
-    return { notes: [
-  { t: 'Библиотека агентов', d: 'Пресеты стали агентами, поэтому и библиотека — агентов. Шаблоны, сообщество и ваши опубликованные, как раньше.' },
-  { t: 'Добавить — главное действие', d: 'Агент добавляется в «Мои агенты» (во всех папках) или в одну папку. Чат начинается уже там, где агент живёт: в папке, с её документами.' },
-  { t: 'Попробовать без папки', d: 'Иконка чата рядом открывает пробный чат «Без папки», где агент — оркестратор. Ничего не добавляется.' },
-  { t: 'Что получит копия', d: 'Тот же список, что видит автор при публикации: инструкция (всегда открыта), модель и права — по умолчанию, знания — приложенные автором, память — с нуля.' },
-  { t: 'Обновления — предложением', d: 'Новая версия автора не ставится сама: у добавивших на странице агента баннер «Вышла новая версия». На карточке две разные метки: «у вас» — агент уже добавлен (как «ваш» у своих), «новая версия» — автор недавно обновил агента, видна всем.' },
-  { t: 'Обновление — по выбору', d: '«Обновить» открывает окно со списком изменений автора: инструкция (с разницей), права, модель, знания, описание. Каждое можно взять или пропустить. Если вы меняли инструкцию, по умолчанию она остаётся вашей. Память, папки и чаты не трогаются никогда.' },
-  { t: 'Общая статистика', d: 'Вкладка «Обзор» ниже — использование по всем пользователям: люди, чаты, сообщения, копии и токены.' }
-].map((n, i) => ({ ...n, n: i + 1 })) };
-  }
-}
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Комментарии · Библиотека агентов</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+            background: #f4f3ee;
+            font-family: Inter, system-ui, sans-serif;
+          }
+        </style>
+      </helmet>
+      <!-- Обоснование решения (вне интерфейса) -->
+      <section
+        aria-label="Обоснование"
+        style="
+          width: 340px;
+          height: 900px;
+          box-sizing: border-box;
+          padding: 28px 24px;
+          background: #f4f3ee;
+          overflow-y: auto;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          font-family: Inter, system-ui, sans-serif;
+          font-size: 14px;
+          line-height: 1.4;
+          color: #3d3b37;
+        "
+      >
+        <div
+          style="
+            font-size: 12px;
+            line-height: 1.35;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #75726b;
+          "
+        >
+          Почему так
+        </div>
+        <sc-for list="{{notes}}" as="nt" hint-placeholder-count="6">
+          <div style="display: flex; gap: 10px">
+            <span
+              style="
+                width: 20px;
+                height: 20px;
+                flex: 0 0 20px;
+                border-radius: 50%;
+                background: #e8e8fb;
+                color: #4a4acf;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 11px;
+                font-weight: 600;
+              "
+              >{{nt.n}}</span
+            >
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-weight: 600; color: #43413e">{{nt.t}}</span><span>{{nt.d}}</span>
+            </div>
+          </div>
+        </sc-for>
+        <div
+          style="
+            margin-top: 4px;
+            padding-top: 12px;
+            border-top: 1px solid #e3e1d8;
+            font-size: 12px;
+            line-height: 1.35;
+            color: #75726b;
+          "
+        >
+          Попробуйте: баннер обновления у «Научного руководителя» (оставить мою инструкцию или взять
+          новую), «← Библиотека», «Добавить ▾» у любого другого агента, затем «Начать чат».
+        </div>
+      </section>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":340,"height":900}}'>
+      class Component extends DCLogic {
+        renderVals() {
+          return { notes: [
+        { t: 'Библиотека агентов', d: 'Пресеты стали агентами, поэтому и библиотека — агентов. Шаблоны, сообщество и ваши опубликованные, как раньше.' },
+        { t: 'Добавить — главное действие', d: 'Агент добавляется в «Мои агенты» (во всех папках) или в одну папку. Чат начинается уже там, где агент живёт: в папке, с её документами.' },
+        { t: 'Попробовать без папки', d: 'Иконка чата рядом открывает пробный чат «Без папки», где агент — оркестратор. Ничего не добавляется.' },
+        { t: 'Что получит копия', d: 'Тот же список, что видит автор при публикации: инструкция (всегда открыта), модель и права — по умолчанию, знания — приложенные автором, память — с нуля.' },
+        { t: 'Обновления — предложением', d: 'Новая версия автора не ставится сама: у добавивших на странице агента баннер «Вышла новая версия». На карточке две разные метки: «у вас» — агент уже добавлен (как «ваш» у своих), «новая версия» — автор недавно обновил агента, видна всем.' },
+        { t: 'Обновление — по выбору', d: '«Обновить» открывает окно со списком изменений автора: инструкция (с разницей), права, модель, знания, описание. Каждое можно взять или пропустить. Если вы меняли инструкцию, по умолчанию она остаётся вашей. Память, папки и чаты не трогаются никогда.' },
+        { t: 'Общая статистика', d: 'Вкладка «Обзор» ниже — использование по всем пользователям: люди, чаты, сообщения, копии и токены.' }
+      ].map((n, i) => ({ ...n, n: i + 1 })) };
+        }
+      }
+    </script>
+  </body>
 </html>

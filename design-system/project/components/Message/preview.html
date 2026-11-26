@@ -1,337 +1,1457 @@
 <!-- @dsCard group="Чат" height=3200 -->
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><title>Message</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<style>
-*{box-sizing:border-box}
-body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-button{font:inherit;cursor:pointer}
-.board{display:flex;flex-direction:column;gap:var(--space-8)}
-.board>section{min-width:0}
-.cap{margin:0 0 var(--space-2);font-size:12px;line-height:1.35;color:var(--subtle)}
-.right{display:flex;justify-content:flex-end}
-.bubble{max-width:80%;padding:var(--space-3) var(--space-4);border-radius:14px;background:var(--fill);font-size:16px;line-height:1.5}
-.qbub{max-width:100%;padding:var(--space-1\.5);border-radius:14px;background:var(--fill);display:flex;flex-direction:column}
-.ans{position:relative;display:flex;flex-direction:column;gap:1px;padding:var(--space-1\.5) var(--space-8) var(--space-1\.5) var(--space-2);border-radius:var(--radius-md)}
-.ans.hover{background:var(--selected)}
-.ans .q{font-size:12px;line-height:1.35;color:var(--subtle)}
-.ans .a{font-size:14px;line-height:1.4}
-.ans .skip{color:var(--subtle)}
-.edit{position:absolute;right:var(--space-1);top:50%;transform:translateY(-50%);width:var(--seg-h);height:var(--seg-h);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0}
-.reply{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
-.who{display:flex;align-items:center;gap:var(--space-2);font-size:14px;line-height:1.4;color:var(--subtle)}
-.av{width:var(--space-5);height:var(--space-5);flex:0 0 var(--space-5);border-radius:var(--radius-sm);display:inline-flex;align-items:center;justify-content:center;background:var(--hover);color:var(--ink);font-size:10.5px;font-weight:600}
-.av.wait{background:var(--wait-tint);color:var(--wait-ink)}
-.who b{font-weight:600;color:var(--ink)}
-.when{color:var(--faint)}
-.trace{border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-hairline)}
-.rz{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2);width:100%;min-height:var(--palette-row-h);padding:0 var(--space-3);border:0;border-radius:var(--radius-lg);background:transparent;color:var(--ink);text-align:left;font-size:16px}
-.rz .meta{color:var(--faint);font-variant-numeric:tabular-nums}
-.rz .grow{flex:1 1 var(--space-4)}
-.dots{display:inline-flex;align-items:center;gap:var(--space-1)}
-.kdot{width:22px;height:22px;flex:0 0 22px;border-radius:var(--radius-pill);display:inline-flex;align-items:center;justify-content:center}
-.kdot.route{background:var(--fill);color:var(--muted)}
-.kdot.think{background:var(--accent-tint);color:var(--accent-ink)}
-.kdot.book{background:var(--cite-tint);color:var(--cite)}
-.kdot.web,.kdot.page{background:var(--info-tint);color:var(--info)}
-.kdot.answer{background:var(--success-tint);color:var(--success)}
-.kdot.live{background:var(--accent-tint);color:var(--accent)}
-.lib{display:flex;flex-wrap:wrap;gap:var(--space-5) var(--space-6)}
-.libi{display:flex;flex-direction:column;align-items:center;gap:var(--space-2);font-size:12px;line-height:1.35;color:var(--subtle);text-align:center}
-.spin{animation:spin .9s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.spin{animation:none}}
-.chev{display:inline-flex;color:var(--subtle)}
-.chev.open{transform:rotate(90deg)}
-.prose{display:flex;flex-direction:column;gap:var(--space-3);font-size:16px;line-height:1.5}
-.prose p{margin:0}
-.c{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-0\.5);height:20px;padding:0 var(--space-1\.5);margin:0 var(--space-0\.5);border:0;border-radius:var(--radius-sm);background:var(--cite-tint);color:var(--cite);font:500 10.5px/1 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;vertical-align:1px}
-.c::before{content:'['}
-.c::after{content:']'}
-.caret{display:inline-block;width:var(--space-1\.5);height:1em;margin-left:var(--space-0\.5);background:var(--ink);vertical-align:-2px}
-.code{margin:0;padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:400 15px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
-.srcs{display:flex;flex-wrap:wrap;gap:var(--space-1\.5);min-width:0}
-.src{display:inline-flex;align-items:center;gap:var(--space-1\.5);height:28px;max-width:100%;padding:0 var(--space-2);border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink);font-size:12px;line-height:1.35}
-.src .c{margin:0}
-.src .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.src .where{color:var(--faint);white-space:nowrap}
-.src.more{padding:0 var(--space-2);color:var(--muted)}
-.acts{display:flex;align-items:center;gap:var(--space-0\.5);margin-left:calc(var(--space-1\.5) * -1)}
-.act{width:28px;height:28px;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0}
-.act.on{background:var(--selected);color:var(--ink)}
-.ol{list-style:none;margin:0;padding:var(--space-1) var(--space-2) var(--space-3);border-top:1px solid var(--fill);display:flex;flex-direction:column;gap:var(--space-0\.5)}
-.step{position:relative}
-.step .line{position:absolute;left:var(--space-5);top:var(--space-8);bottom:calc(var(--space-1) * -1);width:1px;background:var(--line)}
-.st{display:flex;align-items:flex-start;gap:var(--space-3);width:100%;padding:var(--space-1\.5) var(--space-2);border:0;border-radius:var(--radius-md);background:transparent;color:var(--ink);text-align:left}
-.dot{width:var(--space-6);height:var(--space-6);flex:0 0 var(--space-6);border-radius:var(--radius-pill);display:inline-flex;align-items:center;justify-content:center}
-.txt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:1px;padding-top:var(--space-0\.5)}
-.lab{font-size:16px;font-weight:500;line-height:1.4}
-.sub{font-size:14px;line-height:1.4;color:var(--subtle)}
-.dur{flex:0 0 auto;padding-top:var(--space-1);font-size:12px;line-height:1.35;color:var(--faint);font-variant-numeric:tabular-nums}
-.info{border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface)}
-.ih{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-2) 0 var(--space-4)}
-.ih h3{margin:0;font-size:16px;line-height:1.4;font-weight:600}
-.ih .rest{flex:1 1 0;min-width:0;color:var(--subtle);font-size:14px;line-height:1.4}
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);padding:var(--space-3) var(--space-4) var(--space-4)}
-.kpi{display:flex;flex-direction:column;gap:var(--space-0\.5);min-width:0}
-.kpi .k{font-size:12px;line-height:1.35;color:var(--subtle)}
-.kpi b{font-size:16px;line-height:1.4;font-weight:600;font-variant-numeric:tabular-nums}
-.kpi em{font-style:normal;font-size:12px;line-height:1.35;color:var(--faint)}
-.block{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-4);border-top:1px solid var(--fill)}
-.block h4{margin:0;font-size:14px;line-height:1.4;font-weight:600}
-.block h4 span{font-weight:400;color:var(--subtle)}
-.track{display:flex;gap:var(--space-0\.5);height:var(--space-1\.5)}
-.track i{display:block;min-width:var(--space-1);border-radius:var(--radius-pill)}
-.leg{display:flex;flex-direction:column;gap:var(--space-1);font-size:14px;line-height:1.4}
-.leg div{display:flex;align-items:baseline;gap:var(--space-2);min-width:0}
-.sw{width:var(--space-2);height:var(--space-2);flex:0 0 var(--space-2);border-radius:var(--radius-pill)}
-.leg .nm{flex:1 1 0;min-width:0}
-.leg .nm span{color:var(--subtle)}
-.val{margin-left:auto;font-variant-numeric:tabular-nums}
-.pct{width:var(--space-8);flex:0 0 var(--space-8);text-align:right;color:var(--faint);font-variant-numeric:tabular-nums}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6);padding:var(--space-4);border-top:1px solid var(--fill)}
-.pair .block{padding:0;border-top:0}
-.tree{display:flex;flex-direction:column;width:100%;max-width:560px}
-.states{display:flex;flex-direction:column;gap:var(--space-4);margin-top:var(--space-6)}
-.fu{position:relative;isolation:isolate;display:flex;align-items:center;gap:var(--space-2);width:fit-content;max-width:100%;min-height:var(--row-h);padding:var(--space-1) 10px var(--space-1) var(--space-6);border:0;border-radius:var(--radius-sm);background:transparent;text-align:left;font-size:16px;line-height:1.5;color:var(--muted)}
-.fu::before{content:"";position:absolute;left:18px;right:0;top:0;bottom:0;border-radius:var(--radius-sm);z-index:-1}
-.fu .elbow{position:absolute;left:var(--space-2);top:0;height:50%;width:10px;box-sizing:border-box;border-left:1px solid var(--line-control);border-bottom:1px solid var(--line-control);border-bottom-left-radius:var(--radius-md)}
-.fu .stem{position:absolute;left:var(--space-2);top:50%;bottom:0;width:1px;background:var(--line-control)}
-.fu.hover,.fu:hover{color:var(--ink)}
-.fu.hover::before,.fu:hover::before{background:var(--hover)}
-.go{margin-left:auto;display:inline-flex;color:var(--accent)}
-.book{width:var(--space-5);height:var(--space-5);flex:0 0 var(--space-5);border-radius:var(--radius-sm);display:inline-flex;align-items:center;justify-content:center;background:var(--cite-tint);color:var(--cite)}
-.book.work{background:var(--accent-tint);color:var(--accent)}
-.book.done{background:var(--success-tint);color:var(--success)}
-.book.bad{background:var(--danger-tint);color:var(--danger)}
-.kdot.book{width:22px;height:22px;flex:0 0 22px;border-radius:var(--radius-pill)}
-.dot.book{width:var(--space-6);height:var(--space-6);flex:0 0 var(--space-6);border-radius:var(--radius-pill)}
-.save{color:var(--cite);font-weight:500}
-.fname{font:inherit;font-weight:500;color:var(--ink)}
-.fu.still,.fu.still:hover{color:var(--muted);cursor:default}
-.fu.still:hover::before{background:transparent}
-.retry{border:0;background:transparent;padding:0;color:var(--accent-ink);font:inherit;cursor:pointer}
-.ok{color:var(--success)}
-.dline{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2);font-size:14px;line-height:1.4;color:var(--muted)}
-.back{border:0;background:transparent;padding:0;color:var(--accent-ink);font:inherit}
-</style></head>
-<body>
-<div class="board">
+  <head>
+    <meta charset="utf-8" />
+    <title>Message</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 20px 24px;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .board {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-8);
+      }
+      .board > section {
+        min-width: 0;
+      }
+      .cap {
+        margin: 0 0 var(--space-2);
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
+      .right {
+        display: flex;
+        justify-content: flex-end;
+      }
+      .bubble {
+        max-width: 80%;
+        padding: var(--space-3) var(--space-4);
+        border-radius: 14px;
+        background: var(--fill);
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .qbub {
+        max-width: 100%;
+        padding: var(--space-1\.5);
+        border-radius: 14px;
+        background: var(--fill);
+        display: flex;
+        flex-direction: column;
+      }
+      .ans {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        padding: var(--space-1\.5) var(--space-8) var(--space-1\.5) var(--space-2);
+        border-radius: var(--radius-md);
+      }
+      .ans.hover {
+        background: var(--selected);
+      }
+      .ans .q {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
+      .ans .a {
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .ans .skip {
+        color: var(--subtle);
+      }
+      .edit {
+        position: absolute;
+        right: var(--space-1);
+        top: 50%;
+        transform: translateY(-50%);
+        width: var(--seg-h);
+        height: var(--seg-h);
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+      .reply {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+        min-width: 0;
+      }
+      .who {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-size: 14px;
+        line-height: 1.4;
+        color: var(--subtle);
+      }
+      .av {
+        width: var(--space-5);
+        height: var(--space-5);
+        flex: 0 0 var(--space-5);
+        border-radius: var(--radius-sm);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--hover);
+        color: var(--ink);
+        font-size: 10.5px;
+        font-weight: 600;
+      }
+      .av.wait {
+        background: var(--wait-tint);
+        color: var(--wait-ink);
+      }
+      .who b {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .when {
+        color: var(--faint);
+      }
+      .trace {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        box-shadow: var(--shadow-hairline);
+      }
+      .rz {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        width: 100%;
+        min-height: var(--palette-row-h);
+        padding: 0 var(--space-3);
+        border: 0;
+        border-radius: var(--radius-lg);
+        background: transparent;
+        color: var(--ink);
+        text-align: left;
+        font-size: 16px;
+      }
+      .rz .meta {
+        color: var(--faint);
+        font-variant-numeric: tabular-nums;
+      }
+      .rz .grow {
+        flex: 1 1 var(--space-4);
+      }
+      .dots {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1);
+      }
+      .kdot {
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+        border-radius: var(--radius-pill);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .kdot.route {
+        background: var(--fill);
+        color: var(--muted);
+      }
+      .kdot.think {
+        background: var(--accent-tint);
+        color: var(--accent-ink);
+      }
+      .kdot.book {
+        background: var(--cite-tint);
+        color: var(--cite);
+      }
+      .kdot.web,
+      .kdot.page {
+        background: var(--info-tint);
+        color: var(--info);
+      }
+      .kdot.answer {
+        background: var(--success-tint);
+        color: var(--success);
+      }
+      .kdot.live {
+        background: var(--accent-tint);
+        color: var(--accent);
+      }
+      .lib {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-5) var(--space-6);
+      }
+      .libi {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-2);
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+        text-align: center;
+      }
+      .spin {
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .spin {
+          animation: none;
+        }
+      }
+      .chev {
+        display: inline-flex;
+        color: var(--subtle);
+      }
+      .chev.open {
+        transform: rotate(90deg);
+      }
+      .prose {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .prose p {
+        margin: 0;
+      }
+      .c {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-0\.5);
+        height: 20px;
+        padding: 0 var(--space-1\.5);
+        margin: 0 var(--space-0\.5);
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: var(--cite-tint);
+        color: var(--cite);
+        font:
+          500 10.5px/1 "JetBrains Mono",
+          ui-monospace,
+          Menlo,
+          Consolas,
+          monospace;
+        vertical-align: 1px;
+      }
+      .c::before {
+        content: "[";
+      }
+      .c::after {
+        content: "]";
+      }
+      .caret {
+        display: inline-block;
+        width: var(--space-1\.5);
+        height: 1em;
+        margin-left: var(--space-0\.5);
+        background: var(--ink);
+        vertical-align: -2px;
+      }
+      .code {
+        margin: 0;
+        padding: var(--space-3) var(--space-4);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--ink);
+        font:
+          400 15px/1.6 "JetBrains Mono",
+          ui-monospace,
+          Menlo,
+          Consolas,
+          monospace;
+        white-space: pre-wrap;
+      }
+      .srcs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-1\.5);
+        min-width: 0;
+      }
+      .src {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1\.5);
+        height: 28px;
+        max-width: 100%;
+        padding: 0 var(--space-2);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-pill);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      .src .c {
+        margin: 0;
+      }
+      .src .nm {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .src .where {
+        color: var(--faint);
+        white-space: nowrap;
+      }
+      .src.more {
+        padding: 0 var(--space-2);
+        color: var(--muted);
+      }
+      .acts {
+        display: flex;
+        align-items: center;
+        gap: var(--space-0\.5);
+        margin-left: calc(var(--space-1\.5) * -1);
+      }
+      .act {
+        width: 28px;
+        height: 28px;
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+      .act.on {
+        background: var(--selected);
+        color: var(--ink);
+      }
+      .ol {
+        list-style: none;
+        margin: 0;
+        padding: var(--space-1) var(--space-2) var(--space-3);
+        border-top: 1px solid var(--fill);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-0\.5);
+      }
+      .step {
+        position: relative;
+      }
+      .step .line {
+        position: absolute;
+        left: var(--space-5);
+        top: var(--space-8);
+        bottom: calc(var(--space-1) * -1);
+        width: 1px;
+        background: var(--line);
+      }
+      .st {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-3);
+        width: 100%;
+        padding: var(--space-1\.5) var(--space-2);
+        border: 0;
+        border-radius: var(--radius-md);
+        background: transparent;
+        color: var(--ink);
+        text-align: left;
+      }
+      .dot {
+        width: var(--space-6);
+        height: var(--space-6);
+        flex: 0 0 var(--space-6);
+        border-radius: var(--radius-pill);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .txt {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        padding-top: var(--space-0\.5);
+      }
+      .lab {
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+      .sub {
+        font-size: 14px;
+        line-height: 1.4;
+        color: var(--subtle);
+      }
+      .dur {
+        flex: 0 0 auto;
+        padding-top: var(--space-1);
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--faint);
+        font-variant-numeric: tabular-nums;
+      }
+      .info {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+      }
+      .ih {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: var(--space-3) var(--space-2) 0 var(--space-4);
+      }
+      .ih h3 {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.4;
+        font-weight: 600;
+      }
+      .ih .rest {
+        flex: 1 1 0;
+        min-width: 0;
+        color: var(--subtle);
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-4);
+        padding: var(--space-3) var(--space-4) var(--space-4);
+      }
+      .kpi {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-0\.5);
+        min-width: 0;
+      }
+      .kpi .k {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
+      .kpi b {
+        font-size: 16px;
+        line-height: 1.4;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .kpi em {
+        font-style: normal;
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--faint);
+      }
+      .block {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        padding: var(--space-4);
+        border-top: 1px solid var(--fill);
+      }
+      .block h4 {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.4;
+        font-weight: 600;
+      }
+      .block h4 span {
+        font-weight: 400;
+        color: var(--subtle);
+      }
+      .track {
+        display: flex;
+        gap: var(--space-0\.5);
+        height: var(--space-1\.5);
+      }
+      .track i {
+        display: block;
+        min-width: var(--space-1);
+        border-radius: var(--radius-pill);
+      }
+      .leg {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .leg div {
+        display: flex;
+        align-items: baseline;
+        gap: var(--space-2);
+        min-width: 0;
+      }
+      .sw {
+        width: var(--space-2);
+        height: var(--space-2);
+        flex: 0 0 var(--space-2);
+        border-radius: var(--radius-pill);
+      }
+      .leg .nm {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+      .leg .nm span {
+        color: var(--subtle);
+      }
+      .val {
+        margin-left: auto;
+        font-variant-numeric: tabular-nums;
+      }
+      .pct {
+        width: var(--space-8);
+        flex: 0 0 var(--space-8);
+        text-align: right;
+        color: var(--faint);
+        font-variant-numeric: tabular-nums;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-6);
+        padding: var(--space-4);
+        border-top: 1px solid var(--fill);
+      }
+      .pair .block {
+        padding: 0;
+        border-top: 0;
+      }
+      .tree {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 560px;
+      }
+      .states {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+        margin-top: var(--space-6);
+      }
+      .fu {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        width: fit-content;
+        max-width: 100%;
+        min-height: var(--row-h);
+        padding: var(--space-1) 10px var(--space-1) var(--space-6);
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        text-align: left;
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .fu::before {
+        content: "";
+        position: absolute;
+        left: 18px;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        border-radius: var(--radius-sm);
+        z-index: -1;
+      }
+      .fu .elbow {
+        position: absolute;
+        left: var(--space-2);
+        top: 0;
+        height: 50%;
+        width: 10px;
+        box-sizing: border-box;
+        border-left: 1px solid var(--line-control);
+        border-bottom: 1px solid var(--line-control);
+        border-bottom-left-radius: var(--radius-md);
+      }
+      .fu .stem {
+        position: absolute;
+        left: var(--space-2);
+        top: 50%;
+        bottom: 0;
+        width: 1px;
+        background: var(--line-control);
+      }
+      .fu.hover,
+      .fu:hover {
+        color: var(--ink);
+      }
+      .fu.hover::before,
+      .fu:hover::before {
+        background: var(--hover);
+      }
+      .go {
+        margin-left: auto;
+        display: inline-flex;
+        color: var(--accent);
+      }
+      .book {
+        width: var(--space-5);
+        height: var(--space-5);
+        flex: 0 0 var(--space-5);
+        border-radius: var(--radius-sm);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--cite-tint);
+        color: var(--cite);
+      }
+      .book.work {
+        background: var(--accent-tint);
+        color: var(--accent);
+      }
+      .book.done {
+        background: var(--success-tint);
+        color: var(--success);
+      }
+      .book.bad {
+        background: var(--danger-tint);
+        color: var(--danger);
+      }
+      .kdot.book {
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+        border-radius: var(--radius-pill);
+      }
+      .dot.book {
+        width: var(--space-6);
+        height: var(--space-6);
+        flex: 0 0 var(--space-6);
+        border-radius: var(--radius-pill);
+      }
+      .save {
+        color: var(--cite);
+        font-weight: 500;
+      }
+      .fname {
+        font: inherit;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .fu.still,
+      .fu.still:hover {
+        color: var(--muted);
+        cursor: default;
+      }
+      .fu.still:hover::before {
+        background: transparent;
+      }
+      .retry {
+        border: 0;
+        background: transparent;
+        padding: 0;
+        color: var(--accent-ink);
+        font: inherit;
+        cursor: pointer;
+      }
+      .ok {
+        color: var(--success);
+      }
+      .dline {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        font-size: 14px;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+      .back {
+        border: 0;
+        background: transparent;
+        padding: 0;
+        color: var(--accent-ink);
+        font: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="board">
+      <section>
+        <p class="cap">Реплика человека</p>
+        <div class="right" data-shot="user">
+          <div class="bubble">Как оформить в списке литературы препринт с arXiv по ГОСТ?</div>
+        </div>
+      </section>
 
-<section>
-<p class="cap">Реплика человека</p>
-<div class="right" data-shot="user"><div class="bubble">Как оформить в списке литературы препринт с arXiv по ГОСТ?</div></div>
-</section>
+      <section>
+        <p class="cap">Ответ пишется</p>
+        <div class="reply" data-shot="writing">
+          <div class="who">
+            <span class="av" aria-hidden="true">У</span><b>Универсальный</b><span>Sonnet 5.5</span>
+          </div>
+          <div class="trace">
+            <div class="rz">
+              <span class="chev"
+                ><i
+                  class="glyph"
+                  style="
+                    --glyph: url(../../assets/Icons/chevron-right.svg);
+                    width: 12px;
+                    height: 12px;
+                  "
+                  aria-hidden="true"
+                ></i
+              ></span>
+              <i
+                class="glyph spin"
+                style="
+                  --glyph: url(../../assets/Icons/loader-circle.svg);
+                  width: 12px;
+                  height: 12px;
+                  color: var(--accent);
+                "
+                aria-hidden="true"
+              ></i>
+              <span>Пишу ответ…</span>
+              <span class="meta">4 шага</span>
+              <span class="grow"></span>
+              <span class="dots" aria-hidden="true">
+                <span class="kdot think"
+                  ><i
+                    class="glyph"
+                    style="
+                      --glyph: url(../../assets/Icons/lightbulb.svg);
+                      width: 12px;
+                      height: 12px;
+                    "
+                    aria-hidden="true"
+                  ></i
+                ></span>
+                <span class="kdot web"
+                  ><i
+                    class="glyph"
+                    style="--glyph: url(../../assets/Icons/globe.svg); width: 12px; height: 12px"
+                    aria-hidden="true"
+                  ></i
+                ></span>
+                <span class="kdot answer"
+                  ><i
+                    class="glyph"
+                    style="
+                      --glyph: url(../../assets/Icons/align-left.svg);
+                      width: 12px;
+                      height: 12px;
+                    "
+                    aria-hidden="true"
+                  ></i
+                ></span>
+              </span>
+            </div>
+          </div>
+          <div class="prose">
+            <p>
+              Тогда ссылайтесь на опубликованную версию: статья Lewis et al. вышла в трудах NeurIPS
+              2020 <button class="c" type="button">1</button
+              ><span class="caret" aria-hidden="true"></span>
+            </p>
+          </div>
+        </div>
+      </section>
 
-<section>
-<p class="cap">Ответ пишется</p>
-<div class="reply" data-shot="writing">
-<div class="who"><span class="av" aria-hidden="true">У</span><b>Универсальный</b><span>Sonnet 5.5</span></div>
-<div class="trace">
-<div class="rz">
-<span class="chev"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px" aria-hidden="true"></i></span>
-<i class="glyph spin" style="--glyph:url(../../assets/Icons/loader-circle.svg);width:12px;height:12px;color:var(--accent)" aria-hidden="true"></i>
-<span>Пишу ответ…</span>
-<span class="meta">4 шага</span>
-<span class="grow"></span>
-<span class="dots" aria-hidden="true">
-<span class="kdot think"><i class="glyph" style="--glyph:url(../../assets/Icons/lightbulb.svg);width:12px;height:12px" aria-hidden="true"></i></span>
-<span class="kdot web"><i class="glyph" style="--glyph:url(../../assets/Icons/globe.svg);width:12px;height:12px" aria-hidden="true"></i></span>
-<span class="kdot answer"><i class="glyph" style="--glyph:url(../../assets/Icons/align-left.svg);width:12px;height:12px" aria-hidden="true"></i></span>
-</span>
-</div>
-</div>
-<div class="prose"><p>Тогда ссылайтесь на опубликованную версию: статья Lewis et al. вышла в трудах NeurIPS 2020 <button class="c" type="button">1</button><span class="caret" aria-hidden="true"></span></p></div>
-</div>
-</section>
+      <section>
+        <p class="cap">Результат вопроса</p>
+        <div class="right" data-shot="question-result">
+          <div class="qbub" role="group" aria-label="Ваши ответы">
+            <div class="ans hover">
+              <span class="q">За какой период брать публикации?</span>
+              <span class="a">Последние 3 года</span>
+              <button class="edit" type="button" aria-label="Изменить ответ">
+                <i
+                  class="glyph"
+                  style="--glyph: url(../../assets/Icons/pencil.svg); width: 16px; height: 16px"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </div>
+            <div class="ans">
+              <span class="q">Где искать публикации?</span>
+              <span class="a skip">Пропущено · решит агент</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<section>
-<p class="cap">Результат вопроса</p>
-<div class="right" data-shot="question-result">
-<div class="qbub" role="group" aria-label="Ваши ответы">
-<div class="ans hover">
-<span class="q">За какой период брать публикации?</span>
-<span class="a">Последние 3 года</span>
-<button class="edit" type="button" aria-label="Изменить ответ"><i class="glyph" style="--glyph:url(../../assets/Icons/pencil.svg);width:16px;height:16px" aria-hidden="true"></i></button>
-</div>
-<div class="ans">
-<span class="q">Где искать публикации?</span>
-<span class="a skip">Пропущено · решит агент</span>
-</div>
-</div>
-</div>
-</section>
+      <section>
+        <p class="cap">Результат разрешения</p>
+        <div class="reply" data-shot="permission-result">
+          <div class="who">
+            <span class="av wait" aria-hidden="true">А</span><b>Аналитик литературы</b
+            ><span>Sonnet 5.5</span>
+          </div>
+          <div class="dline">
+            <i
+              class="glyph ok"
+              style="--glyph: url(../../assets/Icons/check.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i
+            ><span>Поиск в интернете · разрешено один раз</span>
+          </div>
+          <div class="dline">
+            <i
+              class="glyph"
+              style="
+                --glyph: url(../../assets/Icons/close.svg);
+                width: 16px;
+                height: 16px;
+                color: var(--subtle);
+              "
+              aria-hidden="true"
+            ></i
+            ><span>Удаление черновиков · отклонено</span>
+          </div>
+          <div class="dline">
+            <i
+              class="glyph ok"
+              style="--glyph: url(../../assets/Icons/check.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i
+            ><span>Удаление черновиков · разрешено</span
+            ><button class="back" type="button">Вернуть</button>
+          </div>
+        </div>
+      </section>
 
-<section>
-<p class="cap">Результат разрешения</p>
-<div class="reply" data-shot="permission-result">
-<div class="who"><span class="av wait" aria-hidden="true">А</span><b>Аналитик литературы</b><span>Sonnet 5.5</span></div>
-<div class="dline"><i class="glyph ok" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i><span>Поиск в интернете · разрешено один раз</span></div>
-<div class="dline"><i class="glyph" style="--glyph:url(../../assets/Icons/close.svg);width:16px;height:16px;color:var(--subtle)" aria-hidden="true"></i><span>Удаление черновиков · отклонено</span></div>
-<div class="dline"><i class="glyph ok" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i><span>Удаление черновиков · разрешено</span><button class="back" type="button">Вернуть</button></div>
-</div>
-</section>
+      <section>
+        <p class="cap">Что дальше</p>
+        <div class="tree" role="list" aria-label="Что дальше" data-shot="next">
+          <div class="fu hover" role="listitem">
+            <span class="elbow"></span><span class="stem"></span
+            ><span>Оформить весь список литературы по ГОСТ</span
+            ><span class="go" aria-hidden="true"
+              ><i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/arrow-right.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i
+            ></span>
+          </div>
+          <div class="fu" role="listitem">
+            <span class="elbow"></span><span class="stem"></span
+            ><span>Проверить список на ошибки оформления</span>
+          </div>
+          <button class="fu" type="button" role="listitem">
+            <span class="elbow"></span
+            ><span class="book" aria-hidden="true"
+              ><i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/sources.svg); width: 12px; height: 12px"
+                aria-hidden="true"
+              ></i></span
+            ><span class="save">Сохранить как источник</span>
+          </button>
+        </div>
+        <div class="states">
+          <p class="cap">В работе</p>
+          <div class="tree" role="list" aria-label="Сохранение в работе" data-shot="saving">
+            <div class="fu still" role="listitem">
+              <span class="elbow"></span
+              ><span class="book work" aria-hidden="true"
+                ><i
+                  class="glyph spin"
+                  style="
+                    --glyph: url(../../assets/Icons/loader-circle.svg);
+                    width: 12px;
+                    height: 12px;
+                  "
+                  aria-hidden="true"
+                ></i></span
+              ><span>В работе</span>
+            </div>
+          </div>
+          <p class="cap">Сохранено</p>
+          <div class="tree" role="list" aria-label="Источник сохранён" data-shot="saved">
+            <button class="fu" type="button" role="listitem">
+              <span class="elbow"></span
+              ><span class="book done" aria-hidden="true"
+                ><i
+                  class="glyph"
+                  style="--glyph: url(../../assets/Icons/check.svg); width: 12px; height: 12px"
+                  aria-hidden="true"
+                ></i></span
+              ><span>Сохранено как <span class="fname">препринт-arxiv-по-гост.md</span></span>
+            </button>
+          </div>
+          <p class="cap">Ошибка</p>
+          <div class="tree" role="list" aria-label="Сохранение не удалось" data-shot="error">
+            <div class="fu still" role="listitem">
+              <span class="elbow"></span
+              ><span class="book bad" aria-hidden="true"
+                ><i
+                  class="glyph"
+                  style="
+                    --glyph: url(../../assets/Icons/circle-alert.svg);
+                    width: 12px;
+                    height: 12px;
+                  "
+                  aria-hidden="true"
+                ></i></span
+              ><span>Не удалось сохранить</span
+              ><button class="retry" type="button">Повторить</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<section>
-<p class="cap">Что дальше</p>
-<div class="tree" role="list" aria-label="Что дальше" data-shot="next">
-<div class="fu hover" role="listitem"><span class="elbow"></span><span class="stem"></span><span>Оформить весь список литературы по ГОСТ</span><span class="go" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/arrow-right.svg);width:16px;height:16px" aria-hidden="true"></i></span></div>
-<div class="fu" role="listitem"><span class="elbow"></span><span class="stem"></span><span>Проверить список на ошибки оформления</span></div>
-<button class="fu" type="button" role="listitem"><span class="elbow"></span><span class="book" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:12px;height:12px" aria-hidden="true"></i></span><span class="save">Сохранить как источник</span></button>
-</div>
-<div class="states">
-<p class="cap">В работе</p>
-<div class="tree" role="list" aria-label="Сохранение в работе" data-shot="saving">
-<div class="fu still" role="listitem"><span class="elbow"></span><span class="book work" aria-hidden="true"><i class="glyph spin" style="--glyph:url(../../assets/Icons/loader-circle.svg);width:12px;height:12px" aria-hidden="true"></i></span><span>В работе</span></div>
-</div>
-<p class="cap">Сохранено</p>
-<div class="tree" role="list" aria-label="Источник сохранён" data-shot="saved">
-<button class="fu" type="button" role="listitem"><span class="elbow"></span><span class="book done" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span><span>Сохранено как <span class="fname">препринт-arxiv-по-гост.md</span></span></button>
-</div>
-<p class="cap">Ошибка</p>
-<div class="tree" role="list" aria-label="Сохранение не удалось" data-shot="error">
-<div class="fu still" role="listitem"><span class="elbow"></span><span class="book bad" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/circle-alert.svg);width:12px;height:12px" aria-hidden="true"></i></span><span>Не удалось сохранить</span><button class="retry" type="button">Повторить</button></div>
-</div>
-</div>
-</section>
-
-<section>
-<p class="cap">Ответ готов</p>
-<div class="reply" data-shot="ready">
-<div class="who"><span class="av" aria-hidden="true">У</span><b>Универсальный</b><span>Sonnet 5.5</span><span class="when">· 14:02</span></div>
-<div class="trace">
-<button class="rz" type="button" aria-expanded="false">
-<span class="chev"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px" aria-hidden="true"></i></span>
-<span style="font-weight:500">Рассуждения и действия</span>
-<span class="meta">7 шагов · 14,0 с</span>
-<span class="grow"></span>
-<span class="dots" aria-hidden="true">
-<span class="kdot think"><i class="glyph" style="--glyph:url(../../assets/Icons/lightbulb.svg);width:12px;height:12px" aria-hidden="true"></i></span>
-<span class="kdot book"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:12px;height:12px" aria-hidden="true"></i></span>
-<span class="kdot web"><i class="glyph" style="--glyph:url(../../assets/Icons/globe.svg);width:12px;height:12px" aria-hidden="true"></i></span>
-<span class="kdot page"><i class="glyph" style="--glyph:url(../../assets/Icons/document.svg);width:12px;height:12px" aria-hidden="true"></i></span>
-<span class="kdot answer"><i class="glyph" style="--glyph:url(../../assets/Icons/align-left.svg);width:12px;height:12px" aria-hidden="true"></i></span>
-</span>
-</button>
-</div>
-<div class="prose">
-<p>Методичка ссылается на ГОСТ Р 7.0.100-2018 <button class="c" type="button">2</button>. Препринт оформляют как электронный ресурс: в конце «Текст : электронный», перед этим URL и дата обращения <button class="c" type="button">1</button>.</p>
-<pre class="code">Lewis, P. Retrieval-Augmented Generation
+      <section>
+        <p class="cap">Ответ готов</p>
+        <div class="reply" data-shot="ready">
+          <div class="who">
+            <span class="av" aria-hidden="true">У</span><b>Универсальный</b><span>Sonnet 5.5</span
+            ><span class="when">· 14:02</span>
+          </div>
+          <div class="trace">
+            <button class="rz" type="button" aria-expanded="false">
+              <span class="chev"
+                ><i
+                  class="glyph"
+                  style="
+                    --glyph: url(../../assets/Icons/chevron-right.svg);
+                    width: 12px;
+                    height: 12px;
+                  "
+                  aria-hidden="true"
+                ></i
+              ></span>
+              <span style="font-weight: 500">Рассуждения и действия</span>
+              <span class="meta">7 шагов · 14,0 с</span>
+              <span class="grow"></span>
+              <span class="dots" aria-hidden="true">
+                <span class="kdot think"
+                  ><i
+                    class="glyph"
+                    style="
+                      --glyph: url(../../assets/Icons/lightbulb.svg);
+                      width: 12px;
+                      height: 12px;
+                    "
+                    aria-hidden="true"
+                  ></i
+                ></span>
+                <span class="kdot book"
+                  ><i
+                    class="glyph"
+                    style="--glyph: url(../../assets/Icons/sources.svg); width: 12px; height: 12px"
+                    aria-hidden="true"
+                  ></i
+                ></span>
+                <span class="kdot web"
+                  ><i
+                    class="glyph"
+                    style="--glyph: url(../../assets/Icons/globe.svg); width: 12px; height: 12px"
+                    aria-hidden="true"
+                  ></i
+                ></span>
+                <span class="kdot page"
+                  ><i
+                    class="glyph"
+                    style="--glyph: url(../../assets/Icons/document.svg); width: 12px; height: 12px"
+                    aria-hidden="true"
+                  ></i
+                ></span>
+                <span class="kdot answer"
+                  ><i
+                    class="glyph"
+                    style="
+                      --glyph: url(../../assets/Icons/align-left.svg);
+                      width: 12px;
+                      height: 12px;
+                    "
+                    aria-hidden="true"
+                  ></i
+                ></span>
+              </span>
+            </button>
+          </div>
+          <div class="prose">
+            <p>
+              Методичка ссылается на ГОСТ Р 7.0.100-2018 <button class="c" type="button">2</button>.
+              Препринт оформляют как электронный ресурс: в конце «Текст : электронный», перед этим
+              URL и дата обращения <button class="c" type="button">1</button>.
+            </p>
+            <pre class="code">
+Lewis, P. Retrieval-Augmented Generation
 for Knowledge-Intensive NLP Tasks : preprint.
-— arXiv:2005.11401. — Текст : электронный.</pre>
-</div>
-<div class="srcs">
-<span class="src"><button class="c" type="button">1</button><span class="nm">ГОСТ Р 7.0.100-2018</span><span class="where">п. 5.6</span></span>
-<span class="src"><button class="c" type="button">2</button><span class="nm">Методичка кафедры.pdf</span><span class="where">с. 14</span></span>
-<button class="src more" type="button">+ ещё 3</button>
-</div>
-<div class="acts">
-<button class="act" type="button" aria-label="Копировать"><i class="glyph" style="--glyph:url(../../assets/Icons/copy.svg);width:16px;height:16px" aria-hidden="true"></i></button>
-<button class="act" type="button" aria-label="Ответить заново"><i class="glyph" style="--glyph:url(../../assets/Icons/rotate-cw.svg);width:16px;height:16px" aria-hidden="true"></i></button>
-<button class="act" type="button" aria-label="Сведения о генерации" aria-expanded="false"><i class="glyph" style="--glyph:url(../../assets/Icons/info.svg);width:16px;height:16px" aria-hidden="true"></i></button>
-</div>
-</div>
-</section>
+— arXiv:2005.11401. — Текст : электронный.</pre
+            >
+          </div>
+          <div class="srcs">
+            <span class="src"
+              ><button class="c" type="button">1</button><span class="nm">ГОСТ Р 7.0.100-2018</span
+              ><span class="where">п. 5.6</span></span
+            >
+            <span class="src"
+              ><button class="c" type="button">2</button
+              ><span class="nm">Методичка кафедры.pdf</span><span class="where">с. 14</span></span
+            >
+            <button class="src more" type="button">+ ещё 3</button>
+          </div>
+          <div class="acts">
+            <button class="act" type="button" aria-label="Копировать">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/copy.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button class="act" type="button" aria-label="Ответить заново">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/rotate-cw.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button
+              class="act"
+              type="button"
+              aria-label="Сведения о генерации"
+              aria-expanded="false"
+            >
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/info.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i>
+            </button>
+          </div>
+        </div>
+      </section>
 
-<section>
-<p class="cap">Иконки шагов</p>
-<div class="lib" role="list" aria-label="Иконки шагов" data-shot="step-icons">
-<div class="libi" role="listitem"><span class="dot kdot route"><i class="glyph" style="--glyph:url(../../assets/Icons/route.svg);width:16px;height:16px" aria-hidden="true"></i></span><span>Маршрут</span></div>
-<div class="libi" role="listitem"><span class="dot kdot think"><i class="glyph" style="--glyph:url(../../assets/Icons/lightbulb.svg);width:16px;height:16px" aria-hidden="true"></i></span><span>Мысль</span></div>
-<div class="libi" role="listitem"><span class="dot kdot book"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px" aria-hidden="true"></i></span><span>Источник</span></div>
-<div class="libi" role="listitem"><span class="dot kdot web"><i class="glyph" style="--glyph:url(../../assets/Icons/globe.svg);width:16px;height:16px" aria-hidden="true"></i></span><span>Веб</span></div>
-<div class="libi" role="listitem"><span class="dot kdot page"><i class="glyph" style="--glyph:url(../../assets/Icons/document.svg);width:16px;height:16px" aria-hidden="true"></i></span><span>Страница</span></div>
-<div class="libi" role="listitem"><span class="dot kdot answer"><i class="glyph" style="--glyph:url(../../assets/Icons/align-left.svg);width:16px;height:16px" aria-hidden="true"></i></span><span>Ответ</span></div>
-<div class="libi" role="listitem"><span class="dot kdot live"><i class="glyph spin" style="--glyph:url(../../assets/Icons/loader-circle.svg);width:16px;height:16px" aria-hidden="true"></i></span><span>Идёт</span></div>
-</div>
-</section>
+      <section>
+        <p class="cap">Иконки шагов</p>
+        <div class="lib" role="list" aria-label="Иконки шагов" data-shot="step-icons">
+          <div class="libi" role="listitem">
+            <span class="dot kdot route"
+              ><i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/route.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i></span
+            ><span>Маршрут</span>
+          </div>
+          <div class="libi" role="listitem">
+            <span class="dot kdot think"
+              ><i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/lightbulb.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i></span
+            ><span>Мысль</span>
+          </div>
+          <div class="libi" role="listitem">
+            <span class="dot kdot book"
+              ><i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/sources.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i></span
+            ><span>Источник</span>
+          </div>
+          <div class="libi" role="listitem">
+            <span class="dot kdot web"
+              ><i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/globe.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i></span
+            ><span>Веб</span>
+          </div>
+          <div class="libi" role="listitem">
+            <span class="dot kdot page"
+              ><i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/document.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i></span
+            ><span>Страница</span>
+          </div>
+          <div class="libi" role="listitem">
+            <span class="dot kdot answer"
+              ><i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/align-left.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i></span
+            ><span>Ответ</span>
+          </div>
+          <div class="libi" role="listitem">
+            <span class="dot kdot live"
+              ><i
+                class="glyph spin"
+                style="
+                  --glyph: url(../../assets/Icons/loader-circle.svg);
+                  width: 16px;
+                  height: 16px;
+                "
+                aria-hidden="true"
+              ></i></span
+            ><span>Идёт</span>
+          </div>
+        </div>
+      </section>
 
-<section>
-<p class="cap">Шаги раскрыты</p>
-<div class="trace" data-shot="steps-open">
-<button class="rz" type="button" aria-expanded="true">
-<span class="chev open"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px" aria-hidden="true"></i></span>
-<span style="font-weight:500">Рассуждения и действия</span>
-<span class="meta">7 шагов · 14,0 с</span>
-</button>
-<ol class="ol">
-<li class="step"><span class="line" aria-hidden="true"></span><div class="st"><span class="dot kdot route"><i class="glyph" style="--glyph:url(../../assets/Icons/route.svg);width:16px;height:16px" aria-hidden="true"></i></span><span class="txt"><span class="lab">Выбор модели · Sonnet 5.5</span><span class="sub">Нужны поиск по источникам и оформление по стандарту</span></span><span class="dur">0,3 с</span></div></li>
-<li class="step"><span class="line" aria-hidden="true"></span><div class="st"><span class="dot kdot think"><i class="glyph" style="--glyph:url(../../assets/Icons/lightbulb.svg);width:16px;height:16px" aria-hidden="true"></i></span><span class="txt"><span class="lab">Рассуждение</span><span class="sub">Найти правило ГОСТ и сверить его с методичкой</span></span><span class="dur">1,1 с</span></div></li>
-<li class="step"><span class="line" aria-hidden="true"></span><div class="st"><span class="dot kdot route"><i class="glyph" style="--glyph:url(../../assets/Icons/route.svg);width:16px;height:16px" aria-hidden="true"></i></span><span class="txt"><span class="lab">Оркестратор позвал · Методолог</span><span class="sub">Хватит ли 50 вопросов, чтобы сравнить две системы?</span></span><span class="dur">0,4 с</span></div></li>
-<li class="step"><span class="line" aria-hidden="true"></span><div class="st"><span class="dot kdot book"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px" aria-hidden="true"></i></span><span class="txt"><span class="lab">Поиск по источникам</span><span class="sub">«электронный ресурс» → 3 фрагмента</span></span><span class="dur">1,2 с</span></div></li>
-<li class="step"><span class="line" aria-hidden="true"></span><div class="st"><span class="dot kdot web"><i class="glyph" style="--glyph:url(../../assets/Icons/globe.svg);width:16px;height:16px" aria-hidden="true"></i></span><span class="txt"><span class="lab">Поиск в интернете</span><span class="sub">«ГОСТ Р 7.0.100-2018» → 6 результатов</span></span><span class="dur">2,1 с</span></div></li>
-<li class="step"><span class="line" aria-hidden="true"></span><div class="st"><span class="dot kdot page"><i class="glyph" style="--glyph:url(../../assets/Icons/document.svg);width:16px;height:16px" aria-hidden="true"></i></span><span class="txt"><span class="lab">Чтение страницы</span><span class="sub">docs.cntd.ru · п. 5.6, 9 КБ</span></span><span class="dur">1,4 с</span></div></li>
-<li class="step"><div class="st"><span class="dot kdot answer"><i class="glyph" style="--glyph:url(../../assets/Icons/align-left.svg);width:16px;height:16px" aria-hidden="true"></i></span><span class="txt"><span class="lab">Ответ</span><span class="sub">1 240 токенов текста · 5 ссылок</span></span><span class="dur">7,1 с</span></div></li>
-</ol>
-</div>
-</section>
+      <section>
+        <p class="cap">Шаги раскрыты</p>
+        <div class="trace" data-shot="steps-open">
+          <button class="rz" type="button" aria-expanded="true">
+            <span class="chev open"
+              ><i
+                class="glyph"
+                style="
+                  --glyph: url(../../assets/Icons/chevron-right.svg);
+                  width: 12px;
+                  height: 12px;
+                "
+                aria-hidden="true"
+              ></i
+            ></span>
+            <span style="font-weight: 500">Рассуждения и действия</span>
+            <span class="meta">7 шагов · 14,0 с</span>
+          </button>
+          <ol class="ol">
+            <li class="step">
+              <span class="line" aria-hidden="true"></span>
+              <div class="st">
+                <span class="dot kdot route"
+                  ><i
+                    class="glyph"
+                    style="--glyph: url(../../assets/Icons/route.svg); width: 16px; height: 16px"
+                    aria-hidden="true"
+                  ></i></span
+                ><span class="txt"
+                  ><span class="lab">Выбор модели · Sonnet 5.5</span
+                  ><span class="sub"
+                    >Нужны поиск по источникам и оформление по стандарту</span
+                  ></span
+                ><span class="dur">0,3 с</span>
+              </div>
+            </li>
+            <li class="step">
+              <span class="line" aria-hidden="true"></span>
+              <div class="st">
+                <span class="dot kdot think"
+                  ><i
+                    class="glyph"
+                    style="
+                      --glyph: url(../../assets/Icons/lightbulb.svg);
+                      width: 16px;
+                      height: 16px;
+                    "
+                    aria-hidden="true"
+                  ></i></span
+                ><span class="txt"
+                  ><span class="lab">Рассуждение</span
+                  ><span class="sub">Найти правило ГОСТ и сверить его с методичкой</span></span
+                ><span class="dur">1,1 с</span>
+              </div>
+            </li>
+            <li class="step">
+              <span class="line" aria-hidden="true"></span>
+              <div class="st">
+                <span class="dot kdot route"
+                  ><i
+                    class="glyph"
+                    style="--glyph: url(../../assets/Icons/route.svg); width: 16px; height: 16px"
+                    aria-hidden="true"
+                  ></i></span
+                ><span class="txt"
+                  ><span class="lab">Оркестратор позвал · Методолог</span
+                  ><span class="sub">Хватит ли 50 вопросов, чтобы сравнить две системы?</span></span
+                ><span class="dur">0,4 с</span>
+              </div>
+            </li>
+            <li class="step">
+              <span class="line" aria-hidden="true"></span>
+              <div class="st">
+                <span class="dot kdot book"
+                  ><i
+                    class="glyph"
+                    style="--glyph: url(../../assets/Icons/sources.svg); width: 16px; height: 16px"
+                    aria-hidden="true"
+                  ></i></span
+                ><span class="txt"
+                  ><span class="lab">Поиск по источникам</span
+                  ><span class="sub">«электронный ресурс» → 3 фрагмента</span></span
+                ><span class="dur">1,2 с</span>
+              </div>
+            </li>
+            <li class="step">
+              <span class="line" aria-hidden="true"></span>
+              <div class="st">
+                <span class="dot kdot web"
+                  ><i
+                    class="glyph"
+                    style="--glyph: url(../../assets/Icons/globe.svg); width: 16px; height: 16px"
+                    aria-hidden="true"
+                  ></i></span
+                ><span class="txt"
+                  ><span class="lab">Поиск в интернете</span
+                  ><span class="sub">«ГОСТ Р 7.0.100-2018» → 6 результатов</span></span
+                ><span class="dur">2,1 с</span>
+              </div>
+            </li>
+            <li class="step">
+              <span class="line" aria-hidden="true"></span>
+              <div class="st">
+                <span class="dot kdot page"
+                  ><i
+                    class="glyph"
+                    style="--glyph: url(../../assets/Icons/document.svg); width: 16px; height: 16px"
+                    aria-hidden="true"
+                  ></i></span
+                ><span class="txt"
+                  ><span class="lab">Чтение страницы</span
+                  ><span class="sub">docs.cntd.ru · п. 5.6, 9 КБ</span></span
+                ><span class="dur">1,4 с</span>
+              </div>
+            </li>
+            <li class="step">
+              <div class="st">
+                <span class="dot kdot answer"
+                  ><i
+                    class="glyph"
+                    style="
+                      --glyph: url(../../assets/Icons/align-left.svg);
+                      width: 16px;
+                      height: 16px;
+                    "
+                    aria-hidden="true"
+                  ></i></span
+                ><span class="txt"
+                  ><span class="lab">Ответ</span
+                  ><span class="sub">1 240 токенов текста · 5 ссылок</span></span
+                ><span class="dur">7,1 с</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
 
-<section>
-<p class="cap">Сведения о генерации</p>
-<div class="reply" data-shot="generation">
-<div class="prose"><p>Препринт оформляют как электронный ресурс <button class="c" type="button">1</button>.</p></div>
-<div class="acts">
-<button class="act" type="button" aria-label="Копировать"><i class="glyph" style="--glyph:url(../../assets/Icons/copy.svg);width:16px;height:16px" aria-hidden="true"></i></button>
-<button class="act" type="button" aria-label="Ответить заново"><i class="glyph" style="--glyph:url(../../assets/Icons/rotate-cw.svg);width:16px;height:16px" aria-hidden="true"></i></button>
-<button class="act on" type="button" aria-label="Сведения о генерации" aria-expanded="true"><i class="glyph" style="--glyph:url(../../assets/Icons/info.svg);width:16px;height:16px" aria-hidden="true"></i></button>
-</div>
-<div class="info" role="region" aria-label="Сведения о генерации">
-<div class="ih">
-<h3>Сведения о генерации</h3>
-<span class="rest">Auto → Claude Sonnet 5.5 · 2 итерации</span>
-<button class="act" type="button" aria-label="Закрыть сведения"><i class="glyph" style="--glyph:url(../../assets/Icons/close.svg);width:16px;height:16px" aria-hidden="true"></i></button>
-</div>
-<div class="kpis">
-<div class="kpi"><span class="k">Токены</span><b>20,1 тыс.</b><em>18,4 тыс. вход · 1,7 тыс. выход</em></div>
-<div class="kpi"><span class="k">Инструменты</span><b>3 вызова</b><em>0 ошибок</em></div>
-<div class="kpi"><span class="k">Источники</span><b>5 из 6</b><em>процитировано</em></div>
-<div class="kpi"><span class="k">Стоимость</span><b>2,1 ₽</b><em>0,3 ₽ экономии</em></div>
-</div>
-<div class="block">
-<h4>Вход <span>· 18 400 токенов</span></h4>
-<div class="track" role="img" aria-label="Вход: инструменты 57%, фрагменты 21%, промпт 12%, описание 8%, разметка и сообщение 2%"><i style="width:57%;background:var(--info)"></i><i style="width:21%;background:var(--accent)"></i><i style="width:12%;background:var(--muted)"></i><i style="width:8%;background:var(--faint)"></i><i style="width:1%;background:var(--line-control)"></i><i style="width:1%;background:var(--wait)"></i></div>
-<div class="leg">
-<div><span class="sw" style="background:var(--info)"></span><span class="nm">Результаты инструментов <span>· веб и страница ГОСТ</span></span><span class="val">10 640</span><span class="pct">58%</span></div>
-<div><span class="sw" style="background:var(--accent)"></span><span class="nm">Фрагменты источников <span>· 3 фрагмента</span></span><span class="val">3 900</span><span class="pct">21%</span></div>
-<div><span class="sw" style="background:var(--muted)"></span><span class="nm">Системный промпт <span>· из кэша</span></span><span class="val">2 150</span><span class="pct">12%</span></div>
-<div><span class="sw" style="background:var(--faint)"></span><span class="nm">Описание инструментов <span>· из кэша</span></span><span class="val">1 450</span><span class="pct">8%</span></div>
-<div><span class="sw" style="background:var(--line-control)"></span><span class="nm">Служебная разметка шагов</span><span class="val">200</span><span class="pct">1%</span></div>
-<div><span class="sw" style="background:var(--wait)"></span><span class="nm">Ваше сообщение</span><span class="val">60</span><span class="pct">&lt;1%</span></div>
-</div>
-</div>
-<div class="block">
-<h4>Выход <span>· 1 740 токенов</span></h4>
-<div class="track" role="img" aria-label="Выход: текст 71%, рассуждения 24%, аргументы 5%"><i style="width:71%;background:var(--success)"></i><i style="width:24%;background:var(--accent)"></i><i style="width:5%;background:var(--info)"></i></div>
-<div class="leg">
-<div><span class="sw" style="background:var(--success)"></span><span class="nm">Текст ответа</span><span class="val">1 240</span><span class="pct">71%</span></div>
-<div><span class="sw" style="background:var(--accent)"></span><span class="nm">Рассуждения <span>· 2 шага</span></span><span class="val">410</span><span class="pct">24%</span></div>
-<div><span class="sw" style="background:var(--info)"></span><span class="nm">Аргументы вызовов <span>· 3 вызова</span></span><span class="val">90</span><span class="pct">5%</span></div>
-</div>
-</div>
-<div class="pair">
-<div class="block" style="border-top:0;padding-top:0">
-<h4>Инструменты <span>· 3 вызова</span></h4>
-<div class="leg">
-<div><span class="nm">search_sources</span><span class="val" style="color:var(--subtle)">1 раз · 1,2 с · 3 фрагмента</span></div>
-<div><span class="nm">web_search</span><span class="val" style="color:var(--subtle)">1 раз · 2,1 с · 6 результатов</span></div>
-<div><span class="nm">fetch_page</span><span class="val" style="color:var(--subtle)">1 раз · 1,4 с · 9 КБ</span></div>
-</div>
-</div>
-<div class="block" style="border-top:0;padding-top:0">
-<h4>Время <span>· 14,0 с</span></h4>
-<div class="leg">
-<div><span class="nm">Выбор модели</span><span class="val" style="color:var(--subtle)">0,3 с</span></div>
-<div><span class="nm">Рассуждения</span><span class="val" style="color:var(--subtle)">1,9 с</span></div>
-<div><span class="nm">Инструменты</span><span class="val" style="color:var(--subtle)">4,7 с</span></div>
-<div><span class="nm">Генерация ответа</span><span class="val" style="color:var(--subtle)">7,1 с</span></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-</div>
-</body>
+      <section>
+        <p class="cap">Сведения о генерации</p>
+        <div class="reply" data-shot="generation">
+          <div class="prose">
+            <p>
+              Препринт оформляют как электронный ресурс <button class="c" type="button">1</button>.
+            </p>
+          </div>
+          <div class="acts">
+            <button class="act" type="button" aria-label="Копировать">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/copy.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button class="act" type="button" aria-label="Ответить заново">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/rotate-cw.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button
+              class="act on"
+              type="button"
+              aria-label="Сведения о генерации"
+              aria-expanded="true"
+            >
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/info.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i>
+            </button>
+          </div>
+          <div class="info" role="region" aria-label="Сведения о генерации">
+            <div class="ih">
+              <h3>Сведения о генерации</h3>
+              <span class="rest">Auto → Claude Sonnet 5.5 · 2 итерации</span>
+              <button class="act" type="button" aria-label="Закрыть сведения">
+                <i
+                  class="glyph"
+                  style="--glyph: url(../../assets/Icons/close.svg); width: 16px; height: 16px"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </div>
+            <div class="kpis">
+              <div class="kpi">
+                <span class="k">Токены</span><b>20,1 тыс.</b
+                ><em>18,4 тыс. вход · 1,7 тыс. выход</em>
+              </div>
+              <div class="kpi">
+                <span class="k">Инструменты</span><b>3 вызова</b><em>0 ошибок</em>
+              </div>
+              <div class="kpi">
+                <span class="k">Источники</span><b>5 из 6</b><em>процитировано</em>
+              </div>
+              <div class="kpi">
+                <span class="k">Стоимость</span><b>2,1 ₽</b><em>0,3 ₽ экономии</em>
+              </div>
+            </div>
+            <div class="block">
+              <h4>Вход <span>· 18 400 токенов</span></h4>
+              <div
+                class="track"
+                role="img"
+                aria-label="Вход: инструменты 57%, фрагменты 21%, промпт 12%, описание 8%, разметка и сообщение 2%"
+              >
+                <i style="width: 57%; background: var(--info)"></i
+                ><i style="width: 21%; background: var(--accent)"></i
+                ><i style="width: 12%; background: var(--muted)"></i
+                ><i style="width: 8%; background: var(--faint)"></i
+                ><i style="width: 1%; background: var(--line-control)"></i
+                ><i style="width: 1%; background: var(--wait)"></i>
+              </div>
+              <div class="leg">
+                <div>
+                  <span class="sw" style="background: var(--info)"></span
+                  ><span class="nm">Результаты инструментов <span>· веб и страница ГОСТ</span></span
+                  ><span class="val">10 640</span><span class="pct">58%</span>
+                </div>
+                <div>
+                  <span class="sw" style="background: var(--accent)"></span
+                  ><span class="nm">Фрагменты источников <span>· 3 фрагмента</span></span
+                  ><span class="val">3 900</span><span class="pct">21%</span>
+                </div>
+                <div>
+                  <span class="sw" style="background: var(--muted)"></span
+                  ><span class="nm">Системный промпт <span>· из кэша</span></span
+                  ><span class="val">2 150</span><span class="pct">12%</span>
+                </div>
+                <div>
+                  <span class="sw" style="background: var(--faint)"></span
+                  ><span class="nm">Описание инструментов <span>· из кэша</span></span
+                  ><span class="val">1 450</span><span class="pct">8%</span>
+                </div>
+                <div>
+                  <span class="sw" style="background: var(--line-control)"></span
+                  ><span class="nm">Служебная разметка шагов</span><span class="val">200</span
+                  ><span class="pct">1%</span>
+                </div>
+                <div>
+                  <span class="sw" style="background: var(--wait)"></span
+                  ><span class="nm">Ваше сообщение</span><span class="val">60</span
+                  ><span class="pct">&lt;1%</span>
+                </div>
+              </div>
+            </div>
+            <div class="block">
+              <h4>Выход <span>· 1 740 токенов</span></h4>
+              <div
+                class="track"
+                role="img"
+                aria-label="Выход: текст 71%, рассуждения 24%, аргументы 5%"
+              >
+                <i style="width: 71%; background: var(--success)"></i
+                ><i style="width: 24%; background: var(--accent)"></i
+                ><i style="width: 5%; background: var(--info)"></i>
+              </div>
+              <div class="leg">
+                <div>
+                  <span class="sw" style="background: var(--success)"></span
+                  ><span class="nm">Текст ответа</span><span class="val">1 240</span
+                  ><span class="pct">71%</span>
+                </div>
+                <div>
+                  <span class="sw" style="background: var(--accent)"></span
+                  ><span class="nm">Рассуждения <span>· 2 шага</span></span
+                  ><span class="val">410</span><span class="pct">24%</span>
+                </div>
+                <div>
+                  <span class="sw" style="background: var(--info)"></span
+                  ><span class="nm">Аргументы вызовов <span>· 3 вызова</span></span
+                  ><span class="val">90</span><span class="pct">5%</span>
+                </div>
+              </div>
+            </div>
+            <div class="pair">
+              <div class="block" style="border-top: 0; padding-top: 0">
+                <h4>Инструменты <span>· 3 вызова</span></h4>
+                <div class="leg">
+                  <div>
+                    <span class="nm">search_sources</span
+                    ><span class="val" style="color: var(--subtle)"
+                      >1 раз · 1,2 с · 3 фрагмента</span
+                    >
+                  </div>
+                  <div>
+                    <span class="nm">web_search</span
+                    ><span class="val" style="color: var(--subtle)"
+                      >1 раз · 2,1 с · 6 результатов</span
+                    >
+                  </div>
+                  <div>
+                    <span class="nm">fetch_page</span
+                    ><span class="val" style="color: var(--subtle)">1 раз · 1,4 с · 9 КБ</span>
+                  </div>
+                </div>
+              </div>
+              <div class="block" style="border-top: 0; padding-top: 0">
+                <h4>Время <span>· 14,0 с</span></h4>
+                <div class="leg">
+                  <div>
+                    <span class="nm">Выбор модели</span
+                    ><span class="val" style="color: var(--subtle)">0,3 с</span>
+                  </div>
+                  <div>
+                    <span class="nm">Рассуждения</span
+                    ><span class="val" style="color: var(--subtle)">1,9 с</span>
+                  </div>
+                  <div>
+                    <span class="nm">Инструменты</span
+                    ><span class="val" style="color: var(--subtle)">4,7 с</span>
+                  </div>
+                  <div>
+                    <span class="nm">Генерация ответа</span
+                    ><span class="val" style="color: var(--subtle)">7,1 с</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
 </html>

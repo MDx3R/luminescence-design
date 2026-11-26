@@ -1,74 +1,255 @@
 <!-- @dsCard group="Чат" height=720 -->
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><title>Participants</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<style>
-*{box-sizing:border-box}
-body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-button{font:inherit;cursor:pointer}
-.pair{display:flex;flex-wrap:wrap;gap:var(--space-6);align-items:flex-start}
-.cap{margin:0 0 var(--space-2);font-size:12px;line-height:1.35;color:var(--subtle)}
-.pane{width:min(100%,var(--sidebar-w));padding:var(--space-1\.5)}
-.lbl{padding:var(--space-1\.5) var(--space-2) var(--space-1);font-size:12px;line-height:1.35;color:var(--subtle)}
-.sep{height:1px;background:var(--line);margin:var(--space-1) var(--space-0\.5)}
-.row{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-1\.5) var(--space-2);border-radius:var(--radius-sm)}
-.tile{width:var(--space-6);height:var(--space-6);flex:0 0 var(--space-6);border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;letter-spacing:-0.01em}
-.tile.lead{background:var(--accent-tint);color:var(--accent)}
-.tile.a{background:var(--info-tint);color:var(--info)}
-.tile.b{background:var(--success-tint);color:var(--success)}
-.who{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
-.name{font-size:14px;line-height:1.4;font-weight:500}
-.sub{font-size:12px;line-height:1.35;color:var(--subtle);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ib{width:var(--seg-h);height:var(--seg-h);flex:0 0 var(--seg-h);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0}
-.invite{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--ink);text-align:left;font-size:14px;line-height:1.4}
-.invite svg{color:var(--muted)}
-kbd{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;height:20px;padding:0 var(--space-2);border-radius:var(--radius-pill);background:var(--hover);color:var(--muted);font:500 12px/1 Inter,system-ui,sans-serif}
-kbd span{display:block;transform:translateY(-0.5px)}
-</style></head>
-<body>
-<div class="pair">
+  <head>
+    <meta charset="utf-8" />
+    <title>Participants</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 20px 24px;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .pair {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-6);
+        align-items: flex-start;
+      }
+      .cap {
+        margin: 0 0 var(--space-2);
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
+      .pane {
+        width: min(100%, var(--sidebar-w));
+        padding: var(--space-1\.5);
+      }
+      .lbl {
+        padding: var(--space-1\.5) var(--space-2) var(--space-1);
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
+      .sep {
+        height: 1px;
+        background: var(--line);
+        margin: var(--space-1) var(--space-0\.5);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: var(--space-1\.5) var(--space-2);
+        border-radius: var(--radius-sm);
+      }
+      .tile {
+        width: var(--space-6);
+        height: var(--space-6);
+        flex: 0 0 var(--space-6);
+        border-radius: 7px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .tile.lead {
+        background: var(--accent-tint);
+        color: var(--accent);
+      }
+      .tile.a {
+        background: var(--info-tint);
+        color: var(--info);
+      }
+      .tile.b {
+        background: var(--success-tint);
+        color: var(--success);
+      }
+      .who {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .name {
+        font-size: 14px;
+        line-height: 1.4;
+        font-weight: 500;
+      }
+      .sub {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .ib {
+        width: var(--seg-h);
+        height: var(--seg-h);
+        flex: 0 0 var(--seg-h);
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+      .invite {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        width: 100%;
+        padding: var(--space-2);
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--ink);
+        text-align: left;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .invite svg {
+        color: var(--muted);
+      }
+      kbd {
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 20px;
+        padding: 0 var(--space-2);
+        border-radius: var(--radius-pill);
+        background: var(--hover);
+        color: var(--muted);
+        font:
+          500 12px/1 Inter,
+          system-ui,
+          sans-serif;
+      }
+      kbd span {
+        display: block;
+        transform: translateY(-0.5px);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pair">
+      <section>
+        <p class="cap">Оркестратор и участники</p>
+        <div class="pop pane" role="dialog" aria-label="В этом чате" data-shot="with-members">
+          <div class="lbl">Оркестратор</div>
+          <div class="row">
+            <span class="tile lead" aria-hidden="true">Н</span>
+            <span class="who"
+              ><span class="name">Научный руководитель</span
+              ><span class="sub">Ведёт курсовую · Sonnet 5.5</span></span
+            >
+            <button class="ib" type="button" aria-label="Сменить оркестратора">
+              <i
+                class="glyph"
+                style="
+                  --glyph: url(../../assets/Icons/arrow-down-up.svg);
+                  width: 16px;
+                  height: 16px;
+                "
+                aria-hidden="true"
+              ></i>
+            </button>
+          </div>
+          <div class="sep"></div>
+          <div class="lbl">Участники</div>
+          <div class="row">
+            <span class="tile a" aria-hidden="true">М</span>
+            <span class="who"
+              ><span class="name">Методолог</span
+              ><span class="sub">позвал Научный руководитель</span></span
+            >
+            <button class="ib" type="button" aria-label="Убрать Методолога из чата">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/close.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i>
+            </button>
+          </div>
+          <div class="row">
+            <span class="tile b" aria-hidden="true">К</span>
+            <span class="who"><span class="name">Нормоконтролёр</span></span>
+            <button class="ib" type="button" aria-label="Убрать Нормоконтролёра из чата">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/close.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i>
+            </button>
+          </div>
+          <div class="sep"></div>
+          <button class="invite" type="button">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/plus.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i
+            ><span>Позвать агента</span><kbd><span>@</span></kbd>
+          </button>
+        </div>
+      </section>
 
-<section>
-<p class="cap">Оркестратор и участники</p>
-<div class="pop pane" role="dialog" aria-label="В этом чате" data-shot="with-members">
-<div class="lbl">Оркестратор</div>
-<div class="row">
-<span class="tile lead" aria-hidden="true">Н</span>
-<span class="who"><span class="name">Научный руководитель</span><span class="sub">Ведёт курсовую · Sonnet 5.5</span></span>
-<button class="ib" type="button" aria-label="Сменить оркестратора"><i class="glyph" style="--glyph:url(../../assets/Icons/arrow-down-up.svg);width:16px;height:16px" aria-hidden="true"></i></button>
-</div>
-<div class="sep"></div>
-<div class="lbl">Участники</div>
-<div class="row">
-<span class="tile a" aria-hidden="true">М</span>
-<span class="who"><span class="name">Методолог</span><span class="sub">позвал Научный руководитель</span></span>
-<button class="ib" type="button" aria-label="Убрать Методолога из чата"><i class="glyph" style="--glyph:url(../../assets/Icons/close.svg);width:16px;height:16px" aria-hidden="true"></i></button>
-</div>
-<div class="row">
-<span class="tile b" aria-hidden="true">К</span>
-<span class="who"><span class="name">Нормоконтролёр</span></span>
-<button class="ib" type="button" aria-label="Убрать Нормоконтролёра из чата"><i class="glyph" style="--glyph:url(../../assets/Icons/close.svg);width:16px;height:16px" aria-hidden="true"></i></button>
-</div>
-<div class="sep"></div>
-<button class="invite" type="button"><i class="glyph" style="--glyph:url(../../assets/Icons/plus.svg);width:16px;height:16px" aria-hidden="true"></i><span>Позвать агента</span><kbd><span>@</span></kbd></button>
-</div>
-</section>
-
-<section>
-<p class="cap">Пока только оркестратор</p>
-<div class="pop pane" role="dialog" aria-label="В этом чате" data-shot="orchestrator-only">
-<div class="lbl">Оркестратор</div>
-<div class="row">
-<span class="tile lead" aria-hidden="true">У</span>
-<span class="who"><span class="name">Универсальный</span><span class="sub">Отвечает по источникам · Auto</span></span>
-<button class="ib" type="button" aria-label="Сменить оркестратора"><i class="glyph" style="--glyph:url(../../assets/Icons/arrow-down-up.svg);width:16px;height:16px" aria-hidden="true"></i></button>
-</div>
-<div class="sep"></div>
-<button class="invite" type="button"><i class="glyph" style="--glyph:url(../../assets/Icons/plus.svg);width:16px;height:16px" aria-hidden="true"></i><span>Позвать агента</span><kbd><span>@</span></kbd></button>
-</div>
-</section>
-
-</div>
-</body>
+      <section>
+        <p class="cap">Пока только оркестратор</p>
+        <div class="pop pane" role="dialog" aria-label="В этом чате" data-shot="orchestrator-only">
+          <div class="lbl">Оркестратор</div>
+          <div class="row">
+            <span class="tile lead" aria-hidden="true">У</span>
+            <span class="who"
+              ><span class="name">Универсальный</span
+              ><span class="sub">Отвечает по источникам · Auto</span></span
+            >
+            <button class="ib" type="button" aria-label="Сменить оркестратора">
+              <i
+                class="glyph"
+                style="
+                  --glyph: url(../../assets/Icons/arrow-down-up.svg);
+                  width: 16px;
+                  height: 16px;
+                "
+                aria-hidden="true"
+              ></i>
+            </button>
+          </div>
+          <div class="sep"></div>
+          <button class="invite" type="button">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/plus.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i
+            ><span>Позвать агента</span><kbd><span>@</span></kbd>
+          </button>
+        </div>
+      </section>
+    </div>
+  </body>
 </html>

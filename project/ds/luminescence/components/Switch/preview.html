@@ -1,45 +1,132 @@
 <!-- @dsCard group="Поиск и ввод" height=320 -->
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><title>Switch</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<style>
-body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-button{font:inherit;cursor:pointer}
-.layout{display:flex;align-items:flex-start;gap:var(--space-6)}
-.box,.names{display:grid;grid-template-rows:auto repeat(4,var(--row-h));row-gap:var(--space-3);align-items:center}
-.box{grid-template-columns:max-content max-content;column-gap:var(--space-6);padding:var(--space-4) var(--space-5);border:1px dashed var(--line-control);border-radius:var(--radius-lg)}
-.names{padding:var(--space-4) 0}
-.head{font-size:14px;line-height:1.4;font-weight:600;text-align:center}
-.ghost{visibility:hidden}
-.cell{display:inline-flex;align-items:center;gap:var(--space-2);height:var(--row-h);padding:0;border:0;background:transparent;color:var(--ink);font-size:16px;line-height:1}
-.on .switch{background:var(--accent)}
-.on .switch i{left:auto;right:var(--space-0\.5)}
-.hov:not(.on) .switch{background:var(--line-control)}
-.prs:not(.on) .switch{background:var(--scroll)}
-.ina{opacity:.45}
-.state{height:var(--row-h);display:flex;align-items:center;font-size:16px;line-height:1}
-</style></head>
-<body>
-<div class="layout">
-<div class="box">
-<span class="head">default</span><span class="head">isChecked</span>
-<button class="cell" type="button" aria-pressed="false" data-shot="off"><span class="switch"><i></i></span><span>Label</span></button>
-<button class="cell on" type="button" aria-pressed="true" data-shot="on"><span class="switch"><i></i></span><span>Label</span></button>
-<button class="cell hov" type="button" aria-pressed="false" data-shot="hover"><span class="switch"><i></i></span><span>Label</span></button>
-<button class="cell on hov" type="button" aria-pressed="true" data-shot="on-hover"><span class="switch"><i></i></span><span>Label</span></button>
-<button class="cell prs" type="button" aria-pressed="false" data-shot="pressed"><span class="switch"><i></i></span><span>Label</span></button>
-<button class="cell on prs" type="button" aria-pressed="true" data-shot="on-pressed"><span class="switch"><i></i></span><span>Label</span></button>
-<button class="cell ina" type="button" aria-pressed="false" data-shot="disabled"><span class="switch"><i></i></span><span>Label</span></button>
-<button class="cell on ina" type="button" aria-pressed="true" data-shot="on-disabled"><span class="switch"><i></i></span><span>Label</span></button>
-</div>
-<div class="names">
-<span class="head ghost">default</span>
-<span class="state">default</span>
-<span class="state">isHovered</span>
-<span class="state">isPressed</span>
-<span class="state">isInactive</span>
-</div>
-</div>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Switch</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 20px 24px;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .layout {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-6);
+      }
+      .box,
+      .names {
+        display: grid;
+        grid-template-rows: auto repeat(4, var(--row-h));
+        row-gap: var(--space-3);
+        align-items: center;
+      }
+      .box {
+        grid-template-columns: max-content max-content;
+        column-gap: var(--space-6);
+        padding: var(--space-4) var(--space-5);
+        border: 1px dashed var(--line-control);
+        border-radius: var(--radius-lg);
+      }
+      .names {
+        padding: var(--space-4) 0;
+      }
+      .head {
+        font-size: 14px;
+        line-height: 1.4;
+        font-weight: 600;
+        text-align: center;
+      }
+      .ghost {
+        visibility: hidden;
+      }
+      .cell {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        height: var(--row-h);
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        font-size: 16px;
+        line-height: 1;
+      }
+      .on .switch {
+        background: var(--accent);
+      }
+      .on .switch i {
+        left: auto;
+        right: var(--space-0\.5);
+      }
+      .hov:not(.on) .switch {
+        background: var(--line-control);
+      }
+      .prs:not(.on) .switch {
+        background: var(--scroll);
+      }
+      .ina {
+        opacity: 0.45;
+      }
+      .state {
+        height: var(--row-h);
+        display: flex;
+        align-items: center;
+        font-size: 16px;
+        line-height: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <div class="box">
+        <span class="head">default</span><span class="head">isChecked</span>
+        <button class="cell" type="button" aria-pressed="false" data-shot="off">
+          <span class="switch"><i></i></span><span>Label</span>
+        </button>
+        <button class="cell on" type="button" aria-pressed="true" data-shot="on">
+          <span class="switch"><i></i></span><span>Label</span>
+        </button>
+        <button class="cell hov" type="button" aria-pressed="false" data-shot="hover">
+          <span class="switch"><i></i></span><span>Label</span>
+        </button>
+        <button class="cell on hov" type="button" aria-pressed="true" data-shot="on-hover">
+          <span class="switch"><i></i></span><span>Label</span>
+        </button>
+        <button class="cell prs" type="button" aria-pressed="false" data-shot="pressed">
+          <span class="switch"><i></i></span><span>Label</span>
+        </button>
+        <button class="cell on prs" type="button" aria-pressed="true" data-shot="on-pressed">
+          <span class="switch"><i></i></span><span>Label</span>
+        </button>
+        <button class="cell ina" type="button" aria-pressed="false" data-shot="disabled">
+          <span class="switch"><i></i></span><span>Label</span>
+        </button>
+        <button class="cell on ina" type="button" aria-pressed="true" data-shot="on-disabled">
+          <span class="switch"><i></i></span><span>Label</span>
+        </button>
+      </div>
+      <div class="names">
+        <span class="head ghost">default</span>
+        <span class="state">default</span>
+        <span class="state">isHovered</span>
+        <span class="state">isPressed</span>
+        <span class="state">isInactive</span>
+      </div>
+    </div>
+  </body>
 </html>

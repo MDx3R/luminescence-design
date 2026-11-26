@@ -1,45 +1,109 @@
 <!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8">
-<title>Комментарии · Профиль</title>
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
-<style>
-body{margin:0;background:#F4F3EE;font-family:Inter,system-ui,sans-serif}
-</style>
-</helmet>
-<!-- Обоснование решения (вне интерфейса) -->
-<section aria-label="Обоснование" style="width: 340px; height: 900px; box-sizing: border-box; padding: 28px 24px; background: #F4F3EE; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; color: #3D3B37">
-<div style="font-size: 12px; line-height: 1.35; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #75726B">Почему так</div>
-<sc-for list="{{notes}}" as="nt" hint-placeholder-count="6">
-<div style="display: flex; gap: 10px">
-<span style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 50%; background: #E8E8FB; color: #4A4ACF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">{{nt.n}}</span>
-<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; color: #43413E">{{nt.t}}</span><span>{{nt.d}}</span></div>
-</div>
-</sc-for>
-<div style="margin-top: 4px; padding-top: 12px; border-top: 1px solid #E3E1D8; font-size: 12px; line-height: 1.35; color: #75726B">Попробуйте: карандаш у имени; «Улучшить тариф» → «Перейти на Pro» → «Перейти к оплате»; 30 дней / 12 месяцев; наведение на столбики и клетки.</div>
-</section>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":340,"height":900}}'>
-class Component extends DCLogic {
-  renderVals() {
-    return { notes: [
-        { t: 'Одна страница, меню у аватара', d: 'Слева — кто вы, лимиты и общие настройки; справа сначала спокойная активность, потом статистика. Аватар внизу тулбара открывает меню: Профиль, Улучшить тариф, Выйти — поэтому на странице нет одинокой кнопки «Выйти».' },
-        { t: 'Подписка не навязывается', d: 'На странице только лимиты и одна кнопка «Улучшить тариф». Тарифы — ряд из четырёх карточек во всплывающем окне: Free, Plus, Pro и Enterprise. Выделена Pro, текущий план подписан «Ваш тариф». Год даёт ровно −20 % и показывает зачёркнутую цену месяца. Plus и Pro открывают узкое оформление с чёрной кнопкой «Перейти к оплате»; у Enterprise — «Оставить заявку», без цены и без оплаты.' },
-        { t: 'Статистика — про работу, не про деньги', d: 'Четыре счётчика со спарклайнами (токены, строки, сообщения, запуски) и линии токенов по агентам за дни или месяцы — без заливок и столбиков. Цвет закреплён за агентом и одинаков в легенде, линиях и списке справа; по дням — скользящее среднее за 7 дней, чтобы выходные не превращали линии в пилу; дата и сумма — при наведении. Ниже два спокойных списка: «По моделям» (полоса Auto сама разделена по моделям, которые он выбрал, с подписью; больше трёх — в «другие») и «Запуски агентов» (исход, среднее время, токены на запуск, запусков в день).' },
-        { t: 'Аватар — тот же выбор иконки', d: 'Клик по аватару открывает общий выбор иконки, как у агентов, плюс вкладка «Фото». Без фото — буква, знак или эмодзи на выбранном цвете; тот же аватар внизу тулбара.' },
-        { t: 'Имя правится на месте', d: 'Карандаш рядом с именем превращает его в поле: Enter — сохранить, Esc — отмена. Почта только для чтения.' },
-        { t: 'Общие — только то, что влияет везде', d: 'Язык, тема, модель по умолчанию, куда класть новые чаты и уведомления. Настройки чата и агента остаются в их правых панелях.' }
-      ].map((n, i) => ({ ...n, n: i + 1 }))
-     };
-  }
-}
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Комментарии · Профиль</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+            background: #f4f3ee;
+            font-family: Inter, system-ui, sans-serif;
+          }
+        </style>
+      </helmet>
+      <!-- Обоснование решения (вне интерфейса) -->
+      <section
+        aria-label="Обоснование"
+        style="
+          width: 340px;
+          height: 900px;
+          box-sizing: border-box;
+          padding: 28px 24px;
+          background: #f4f3ee;
+          overflow-y: auto;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          font-family: Inter, system-ui, sans-serif;
+          font-size: 14px;
+          line-height: 1.4;
+          color: #3d3b37;
+        "
+      >
+        <div
+          style="
+            font-size: 12px;
+            line-height: 1.35;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #75726b;
+          "
+        >
+          Почему так
+        </div>
+        <sc-for list="{{notes}}" as="nt" hint-placeholder-count="6">
+          <div style="display: flex; gap: 10px">
+            <span
+              style="
+                width: 20px;
+                height: 20px;
+                flex: 0 0 20px;
+                border-radius: 50%;
+                background: #e8e8fb;
+                color: #4a4acf;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 11px;
+                font-weight: 600;
+              "
+              >{{nt.n}}</span
+            >
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-weight: 600; color: #43413e">{{nt.t}}</span><span>{{nt.d}}</span>
+            </div>
+          </div>
+        </sc-for>
+        <div
+          style="
+            margin-top: 4px;
+            padding-top: 12px;
+            border-top: 1px solid #e3e1d8;
+            font-size: 12px;
+            line-height: 1.35;
+            color: #75726b;
+          "
+        >
+          Попробуйте: карандаш у имени; «Улучшить тариф» → «Перейти на Pro» → «Перейти к оплате»; 30
+          дней / 12 месяцев; наведение на столбики и клетки.
+        </div>
+      </section>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":340,"height":900}}'>
+      class Component extends DCLogic {
+        renderVals() {
+          return { notes: [
+              { t: 'Одна страница, меню у аватара', d: 'Слева — кто вы, лимиты и общие настройки; справа сначала спокойная активность, потом статистика. Аватар внизу тулбара открывает меню: Профиль, Улучшить тариф, Выйти — поэтому на странице нет одинокой кнопки «Выйти».' },
+              { t: 'Подписка не навязывается', d: 'На странице только лимиты и одна кнопка «Улучшить тариф». Тарифы — ряд из четырёх карточек во всплывающем окне: Free, Plus, Pro и Enterprise. Выделена Pro, текущий план подписан «Ваш тариф». Год даёт ровно −20 % и показывает зачёркнутую цену месяца. Plus и Pro открывают узкое оформление с чёрной кнопкой «Перейти к оплате»; у Enterprise — «Оставить заявку», без цены и без оплаты.' },
+              { t: 'Статистика — про работу, не про деньги', d: 'Четыре счётчика со спарклайнами (токены, строки, сообщения, запуски) и линии токенов по агентам за дни или месяцы — без заливок и столбиков. Цвет закреплён за агентом и одинаков в легенде, линиях и списке справа; по дням — скользящее среднее за 7 дней, чтобы выходные не превращали линии в пилу; дата и сумма — при наведении. Ниже два спокойных списка: «По моделям» (полоса Auto сама разделена по моделям, которые он выбрал, с подписью; больше трёх — в «другие») и «Запуски агентов» (исход, среднее время, токены на запуск, запусков в день).' },
+              { t: 'Аватар — тот же выбор иконки', d: 'Клик по аватару открывает общий выбор иконки, как у агентов, плюс вкладка «Фото». Без фото — буква, знак или эмодзи на выбранном цвете; тот же аватар внизу тулбара.' },
+              { t: 'Имя правится на месте', d: 'Карандаш рядом с именем превращает его в поле: Enter — сохранить, Esc — отмена. Почта только для чтения.' },
+              { t: 'Общие — только то, что влияет везде', d: 'Язык, тема, модель по умолчанию, куда класть новые чаты и уведомления. Настройки чата и агента остаются в их правых панелях.' }
+            ].map((n, i) => ({ ...n, n: i + 1 }))
+           };
+        }
+      }
+    </script>
+  </body>
 </html>

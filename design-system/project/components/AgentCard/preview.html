@@ -1,55 +1,260 @@
 <!-- @dsCard group="Сущности" height=380 -->
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><title>AgentCard</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<style>
-body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-.row{display:flex;flex-direction:column;align-items:stretch;gap:var(--space-4);width:320px}
-.card{width:100%;min-width:0;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:var(--space-4);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);text-align:left;color:var(--ink)}
-.top{display:flex;align-items:center;gap:var(--space-3)}
-.tile{width:36px;height:36px;flex:0 0 36px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center}
-.id{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px}
-.name{font-size:14px;font-weight:600;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.by{display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1.35;color:var(--subtle);white-space:nowrap}
-.ok{width:14px;height:14px;border-radius:var(--radius-pill);background:var(--accent);color:var(--on-ink);display:inline-flex;align-items:center;justify-content:center}
-.yours{height:20px;padding:0 7px;border-radius:var(--radius-pill);background:#E7F6EC;color:#15803D;font-size:11px;display:inline-flex;align-items:center;gap:var(--space-1);flex:0 0 auto}
-.role{margin:0;font-size:16px;line-height:1.6;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.meta{display:flex;align-items:center;gap:var(--space-3);min-width:0;font-size:12px;line-height:1.35;color:var(--subtle);white-space:nowrap}
-.meta span{display:inline-flex;align-items:center;gap:var(--space-1);flex:0 0 auto}
-.auto{color:var(--accent-ink)}
-.meta .model{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
-.go{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:var(--space-1);color:var(--accent-ink);font-weight:500}
-</style></head>
-<body>
-<div class="row" data-shot="card">
-<article class="card" aria-label="Научный руководитель">
-<div class="top">
-<span class="tile" style="background:var(--accent-tint);color:var(--accent)" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/graduation-cap.svg);width:18px;height:18px" aria-hidden="true"></i></span>
-<span class="id"><span class="name">Научный руководитель</span><span class="by">Luminescence<span class="ok" aria-label="Шаблон Luminescence"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:10px;height:10px" aria-hidden="true"></i></span></span></span>
-</div>
-<p class="role">Смотрит на работу целиком: структура, логика глав, соответствие темы и выводов. Даёт замечания, как на консультации, — по пунктам и с приоритетом.</p>
-<div class="meta">
-<span class="auto" title="Auto"><img src="../../assets/Icons/quick-actions.svg" alt="" width="16" height="16" aria-hidden="true">Auto</span>
-<span title="Поиск по источникам, Чтение документов папки, Вопрос пользователю"><i class="glyph" style="--glyph:url(../../assets/Icons/pencil.svg);width:12px;height:12px" aria-hidden="true"></i>3</span>
-<span><i class="glyph" style="--glyph:url(../../assets/Icons/copy.svg);width:12px;height:12px" aria-hidden="true"></i>4820</span>
-</div>
-</article>
+  <head>
+    <meta charset="utf-8" />
+    <title>AgentCard</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 20px 24px;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      .row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-4);
+        width: 320px;
+      }
+      .card {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: var(--space-4);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        text-align: left;
+        color: var(--ink);
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+      }
+      .tile {
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .id {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .name {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.4;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .by {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+        white-space: nowrap;
+      }
+      .ok {
+        width: 14px;
+        height: 14px;
+        border-radius: var(--radius-pill);
+        background: var(--accent);
+        color: var(--on-ink);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .yours {
+        height: 20px;
+        padding: 0 7px;
+        border-radius: var(--radius-pill);
+        background: #e7f6ec;
+        color: #15803d;
+        font-size: 11px;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1);
+        flex: 0 0 auto;
+      }
+      .role {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.6;
+        min-height: 40px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .meta {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        min-width: 0;
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+        white-space: nowrap;
+      }
+      .meta span {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1);
+        flex: 0 0 auto;
+      }
+      .auto {
+        color: var(--accent-ink);
+      }
+      .meta .model {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: var(--muted);
+      }
+      .go {
+        margin-left: auto;
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1);
+        color: var(--accent-ink);
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="row" data-shot="card">
+      <article class="card" aria-label="Научный руководитель">
+        <div class="top">
+          <span
+            class="tile"
+            style="background: var(--accent-tint); color: var(--accent)"
+            aria-hidden="true"
+            ><i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/graduation-cap.svg); width: 18px; height: 18px"
+              aria-hidden="true"
+            ></i
+          ></span>
+          <span class="id"
+            ><span class="name">Научный руководитель</span
+            ><span class="by"
+              >Luminescence<span class="ok" aria-label="Шаблон Luminescence"
+                ><i
+                  class="glyph"
+                  style="--glyph: url(../../assets/Icons/check.svg); width: 10px; height: 10px"
+                  aria-hidden="true"
+                ></i></span></span
+          ></span>
+        </div>
+        <p class="role">
+          Смотрит на работу целиком: структура, логика глав, соответствие темы и выводов. Даёт
+          замечания, как на консультации, — по пунктам и с приоритетом.
+        </p>
+        <div class="meta">
+          <span class="auto" title="Auto"
+            ><img
+              src="../../assets/Icons/quick-actions.svg"
+              alt=""
+              width="16"
+              height="16"
+              aria-hidden="true"
+            />Auto</span
+          >
+          <span title="Поиск по источникам, Чтение документов папки, Вопрос пользователю"
+            ><i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/pencil.svg); width: 12px; height: 12px"
+              aria-hidden="true"
+            ></i
+            >3</span
+          >
+          <span
+            ><i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/copy.svg); width: 12px; height: 12px"
+              aria-hidden="true"
+            ></i
+            >4820</span
+          >
+        </div>
+      </article>
 
-<article class="card" aria-label="Статистик">
-<div class="top">
-<span class="tile" style="background:#E0F2F7;color:#0E7490" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/chart-column.svg);width:18px;height:18px" aria-hidden="true"></i></span>
-<span class="id"><span class="name">Статистик</span><span class="by">Дмитрий К.</span></span>
-<span class="yours"><i class="glyph" style="--glyph:url(../../assets/Icons/globe.svg);width:10px;height:10px" aria-hidden="true"></i>ваш</span>
-</div>
-<p class="role">Считает и проверяет гипотезы</p>
-<div class="meta">
-<span class="model">Claude Sonnet 5.5</span>
-<span title="Поиск по источникам, Интернет, Правка документов, Создание документов"><i class="glyph" style="--glyph:url(../../assets/Icons/pencil.svg);width:12px;height:12px" aria-hidden="true"></i>4</span>
-<span><i class="glyph" style="--glyph:url(../../assets/Icons/copy.svg);width:12px;height:12px" aria-hidden="true"></i>0</span>
-<span class="go">Открыть<i class="glyph" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px" aria-hidden="true"></i></span>
-</div>
-</article>
-</div>
-</body>
+      <article class="card" aria-label="Статистик">
+        <div class="top">
+          <span class="tile" style="background: #e0f2f7; color: #0e7490" aria-hidden="true"
+            ><i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/chart-column.svg); width: 18px; height: 18px"
+              aria-hidden="true"
+            ></i
+          ></span>
+          <span class="id"
+            ><span class="name">Статистик</span><span class="by">Дмитрий К.</span></span
+          >
+          <span class="yours"
+            ><i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/globe.svg); width: 10px; height: 10px"
+              aria-hidden="true"
+            ></i
+            >ваш</span
+          >
+        </div>
+        <p class="role">Считает и проверяет гипотезы</p>
+        <div class="meta">
+          <span class="model">Claude Sonnet 5.5</span>
+          <span title="Поиск по источникам, Интернет, Правка документов, Создание документов"
+            ><i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/pencil.svg); width: 12px; height: 12px"
+              aria-hidden="true"
+            ></i
+            >4</span
+          >
+          <span
+            ><i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/copy.svg); width: 12px; height: 12px"
+              aria-hidden="true"
+            ></i
+            >0</span
+          >
+          <span class="go"
+            >Открыть<i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/chevron-right.svg); width: 12px; height: 12px"
+              aria-hidden="true"
+            ></i
+          ></span>
+        </div>
+      </article>
+    </div>
+  </body>
 </html>

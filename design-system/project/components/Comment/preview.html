@@ -1,116 +1,433 @@
 <!-- @dsCard group="Редактор" height=1520 -->
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><title>Comment</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<style>
-*{box-sizing:border-box}
-body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-button{font:inherit;cursor:pointer}
-.stack{display:flex;flex-direction:column;align-items:stretch;gap:var(--space-6);width:min(100%,400px)}
-.cap{margin:0 0 var(--space-2);font-size:12px;line-height:1.35;font-weight:500;color:var(--subtle)}
-.box{width:100%}
-.field{padding:var(--space-3) var(--space-4) var(--space-1)}
-.at{display:inline-flex;align-items:center;max-width:100%;height:24px;padding:0 var(--space-2);border-radius:var(--radius-pill);background:var(--accent-tint);color:var(--accent-ink);font-size:16px;font-weight:500;line-height:1;white-space:nowrap;vertical-align:top;overflow:hidden;text-overflow:ellipsis}
-.with{white-space:nowrap}
-.txt{margin:0;min-height:calc(1.5em * 2);font-size:16px;line-height:1.5;color:var(--ink)}
-.txt.ph,.txt .ph{color:var(--faint)}
-.foot{display:flex;align-items:center;justify-content:flex-end;padding:var(--space-1) var(--space-2) var(--space-2)}
-.send{width:var(--control-sm);height:var(--control-sm);flex:0 0 var(--control-sm);border:0;border-radius:var(--radius-pill);background:var(--ink);color:var(--on-ink);display:inline-flex;align-items:center;justify-content:center;padding:0}
-.send.note{background:var(--muted)}
-.frag{width:100%;margin:0 0 var(--space-2);font-size:16px;line-height:1.6}
-.mark{background:var(--note-tint);border-bottom:var(--space-0\.5) solid var(--note-line)}
-.thread{display:flex;flex-direction:column;padding-top:var(--space-4)}
-.msg{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--space-3) * 0.75);padding:0 var(--space-4) calc(var(--space-6) * 0.75)}
-.av{width:var(--space-5);height:var(--space-5);flex:0 0 var(--space-5);border-radius:var(--radius-sm);display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:600}
-.av.me{background:var(--hover);color:var(--ink)}
-.av.ag{background:#FDF0E1;color:#B45309}
-.who{display:flex;align-items:center;font-size:14px;line-height:1.4}
-.who .av{margin-right:var(--space-2)}
-.who b{color:var(--ink);font-weight:600}
-.when{font-size:12px;line-height:1.35;color:var(--faint);font-weight:400}
-.msg p{margin:0;font-size:16px;line-height:1.5}
-.at2{color:var(--accent-ink);font-weight:500}
-.reply{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4);border-top:1px solid var(--fill)}
-.reply .ph{flex:1 1 auto;min-width:0;color:var(--faint);font-size:16px;line-height:1.5}
-.add{background:var(--success-tint);color:var(--diff-add)}
-.pill{display:flex;flex-wrap:wrap;align-items:center;gap:2px;width:max-content;max-width:100%;margin:0 0 var(--space-2);padding:4px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:var(--surface);box-shadow:var(--shadow-pop);font-size:14px}
-.pill .c{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--radius-pill);border:0;background:transparent;color:var(--ink);font-weight:500}
-.pill .c.t{padding-left:5px}
-.pill .tile{width:var(--space-5);height:var(--space-5);border-radius:var(--radius-sm);display:inline-flex;align-items:center;justify-content:center;background:#FDF0E1;color:#B45309;font-size:11px;font-weight:600}
-.pill .r{width:var(--control-sm);height:var(--control-sm);border-radius:var(--radius-pill);border:0;background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0}
-.pill .ok{color:var(--success)}
-.pill .no{color:var(--diff-del)}
-.pill > i{width:1px;height:18px;background:var(--hover);margin:0 2px}
-</style></head>
-<body>
-<div class="stack">
+  <head>
+    <meta charset="utf-8" />
+    <title>Comment</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 20px 24px;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-6);
+        width: min(100%, 400px);
+      }
+      .cap {
+        margin: 0 0 var(--space-2);
+        font-size: 12px;
+        line-height: 1.35;
+        font-weight: 500;
+        color: var(--subtle);
+      }
+      .box {
+        width: 100%;
+      }
+      .field {
+        padding: var(--space-3) var(--space-4) var(--space-1);
+      }
+      .at {
+        display: inline-flex;
+        align-items: center;
+        max-width: 100%;
+        height: 24px;
+        padding: 0 var(--space-2);
+        border-radius: var(--radius-pill);
+        background: var(--accent-tint);
+        color: var(--accent-ink);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1;
+        white-space: nowrap;
+        vertical-align: top;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .with {
+        white-space: nowrap;
+      }
+      .txt {
+        margin: 0;
+        min-height: calc(1.5em * 2);
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--ink);
+      }
+      .txt.ph,
+      .txt .ph {
+        color: var(--faint);
+      }
+      .foot {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: var(--space-1) var(--space-2) var(--space-2);
+      }
+      .send {
+        width: var(--control-sm);
+        height: var(--control-sm);
+        flex: 0 0 var(--control-sm);
+        border: 0;
+        border-radius: var(--radius-pill);
+        background: var(--ink);
+        color: var(--on-ink);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+      .send.note {
+        background: var(--muted);
+      }
+      .frag {
+        width: 100%;
+        margin: 0 0 var(--space-2);
+        font-size: 16px;
+        line-height: 1.6;
+      }
+      .mark {
+        background: var(--note-tint);
+        border-bottom: var(--space-0\.5) solid var(--note-line);
+      }
+      .thread {
+        display: flex;
+        flex-direction: column;
+        padding-top: var(--space-4);
+      }
+      .msg {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: calc(var(--space-3) * 0.75);
+        padding: 0 var(--space-4) calc(var(--space-6) * 0.75);
+      }
+      .av {
+        width: var(--space-5);
+        height: var(--space-5);
+        flex: 0 0 var(--space-5);
+        border-radius: var(--radius-sm);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10.5px;
+        font-weight: 600;
+      }
+      .av.me {
+        background: var(--hover);
+        color: var(--ink);
+      }
+      .av.ag {
+        background: #fdf0e1;
+        color: #b45309;
+      }
+      .who {
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .who .av {
+        margin-right: var(--space-2);
+      }
+      .who b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .when {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--faint);
+        font-weight: 400;
+      }
+      .msg p {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .at2 {
+        color: var(--accent-ink);
+        font-weight: 500;
+      }
+      .reply {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+        border-top: 1px solid var(--fill);
+      }
+      .reply .ph {
+        flex: 1 1 auto;
+        min-width: 0;
+        color: var(--faint);
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .add {
+        background: var(--success-tint);
+        color: var(--diff-add);
+      }
+      .pill {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2px;
+        width: max-content;
+        max-width: 100%;
+        margin: 0 0 var(--space-2);
+        padding: 4px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        box-shadow: var(--shadow-pop);
+        font-size: 14px;
+      }
+      .pill .c {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 28px;
+        padding: 0 10px;
+        border-radius: var(--radius-pill);
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .pill .c.t {
+        padding-left: 5px;
+      }
+      .pill .tile {
+        width: var(--space-5);
+        height: var(--space-5);
+        border-radius: var(--radius-sm);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #fdf0e1;
+        color: #b45309;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .pill .r {
+        width: var(--control-sm);
+        height: var(--control-sm);
+        border-radius: var(--radius-pill);
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+      .pill .ok {
+        color: var(--success);
+      }
+      .pill .no {
+        color: var(--diff-del);
+      }
+      .pill > i {
+        width: 1px;
+        height: 18px;
+        background: var(--hover);
+        margin: 0 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stack">
+      <div>
+        <p class="cap">Поле, с чипом агента · пустое</p>
+        <div
+          class="pop box"
+          role="dialog"
+          aria-label="Комментарий к фрагменту"
+          data-shot="agent-chip-empty"
+        >
+          <div class="field">
+            <p class="txt">
+              <span class="at">@Аналитик литературы</span>
+              <span class="ph">Что сделать с фрагментом?</span>
+            </p>
+          </div>
+          <div class="foot">
+            <button class="send" type="button" aria-label="Отправить агенту · Enter">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/send.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i>
+            </button>
+          </div>
+        </div>
+      </div>
 
-<div>
-<p class="cap">Поле, с чипом агента · пустое</p>
-<div class="pop box" role="dialog" aria-label="Комментарий к фрагменту" data-shot="agent-chip-empty">
-<div class="field">
-<p class="txt"><span class="at">@Аналитик литературы</span> <span class="ph">Что сделать с фрагментом?</span></p>
-</div>
-<div class="foot"><button class="send" type="button" aria-label="Отправить агенту · Enter"><i class="glyph" style="--glyph:url(../../assets/Icons/send.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-</div>
-</div>
+      <div>
+        <p class="cap">Поле, с чипом агента · с текстом</p>
+        <div
+          class="pop box"
+          role="dialog"
+          aria-label="Комментарий к фрагменту"
+          data-shot="agent-chip-filled"
+        >
+          <div class="field">
+            <p class="txt">
+              дополни содержание из
+              <span class="with">источника X <span class="at">@Аналитик литературы</span></span>
+            </p>
+          </div>
+          <div class="foot">
+            <button class="send" type="button" aria-label="Отправить агенту · Enter">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/send.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i>
+            </button>
+          </div>
+        </div>
+      </div>
 
-<div>
-<p class="cap">Поле, с чипом агента · с текстом</p>
-<div class="pop box" role="dialog" aria-label="Комментарий к фрагменту" data-shot="agent-chip-filled">
-<div class="field">
-<p class="txt">дополни содержание из <span class="with">источника X <span class="at">@Аналитик литературы</span></span></p>
-</div>
-<div class="foot"><button class="send" type="button" aria-label="Отправить агенту · Enter"><i class="glyph" style="--glyph:url(../../assets/Icons/send.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-</div>
-</div>
+      <div>
+        <p class="cap">Заметка без чипа · пустая</p>
+        <p class="frag" data-shot="note-empty">
+          <span class="mark"
+            >В образовательном контексте это особенно важно, потому что студентам нужны проверяемые
+            ответы со ссылками на конкретные источники, а не просто правдоподобный текст.</span
+          >
+        </p>
+        <div class="pop box" role="dialog" aria-label="Заметка к фрагменту">
+          <div class="field"><p class="txt ph">Заметка к фрагменту. @ — позвать агента</p></div>
+          <div class="foot">
+            <button class="send note" type="button" aria-label="Сохранить заметку · Enter">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/send.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i>
+            </button>
+          </div>
+        </div>
+      </div>
 
-<div>
-<p class="cap">Заметка без чипа · пустая</p>
-<p class="frag" data-shot="note-empty"><span class="mark">В образовательном контексте это особенно важно, потому что студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст.</span></p>
-<div class="pop box" role="dialog" aria-label="Заметка к фрагменту">
-<div class="field"><p class="txt ph">Заметка к фрагменту. @ — позвать агента</p></div>
-<div class="foot"><button class="send note" type="button" aria-label="Сохранить заметку · Enter"><i class="glyph" style="--glyph:url(../../assets/Icons/send.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-</div>
-</div>
+      <div>
+        <p class="cap">Заметка без чипа · с текстом</p>
+        <p class="frag" data-shot="note-filled">
+          <span class="mark"
+            >В образовательном контексте это особенно важно, потому что студентам нужны проверяемые
+            ответы со ссылками на конкретные источники, а не просто правдоподобный текст.</span
+          >
+        </p>
+        <div class="pop box" role="dialog" aria-label="Заметка к фрагменту">
+          <div class="field">
+            <p class="txt">проверить, что ссылки ведут на обзор, а не на пересказ</p>
+          </div>
+          <div class="foot">
+            <button class="send note" type="button" aria-label="Сохранить заметку · Enter">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/send.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i>
+            </button>
+          </div>
+        </div>
+      </div>
 
-<div>
-<p class="cap">Заметка без чипа · с текстом</p>
-<p class="frag" data-shot="note-filled"><span class="mark">В образовательном контексте это особенно важно, потому что студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст.</span></p>
-<div class="pop box" role="dialog" aria-label="Заметка к фрагменту">
-<div class="field"><p class="txt">проверить, что ссылки ведут на обзор, а не на пересказ</p></div>
-<div class="foot"><button class="send note" type="button" aria-label="Сохранить заметку · Enter"><i class="glyph" style="--glyph:url(../../assets/Icons/send.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-</div>
-</div>
+      <div>
+        <p class="cap">Комментарии к фрагменту</p>
+        <div
+          class="pop box thread"
+          role="dialog"
+          aria-label="Комментарии к фрагменту"
+          data-shot="thread"
+        >
+          <div class="msg">
+            <div class="who">
+              <span class="av me" aria-hidden="true">Д</span><b>Вы</b
+              ><span class="when"> · сейчас</span>
+            </div>
+            <p><span class="at2">@Аналитик литературы</span> добавь пример из обзора</p>
+          </div>
+          <div class="msg">
+            <div class="who">
+              <span class="av ag" aria-hidden="true">А</span><b>Аналитик литературы</b
+              ><span class="when"> · сейчас</span>
+            </div>
+            <p>Предложил правку прямо в тексте — примите или отклоните.</p>
+          </div>
+          <div class="reply">
+            <span class="ph">Ответить…</span
+            ><button class="send" type="button" aria-label="Ответить · Enter">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/send.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i>
+            </button>
+          </div>
+        </div>
+      </div>
 
-<div>
-<p class="cap">Комментарии к фрагменту</p>
-<div class="pop box thread" role="dialog" aria-label="Комментарии к фрагменту" data-shot="thread">
-<div class="msg">
-<div class="who"><span class="av me" aria-hidden="true">Д</span><b>Вы</b><span class="when"> · сейчас</span></div>
-<p><span class="at2">@Аналитик литературы</span> добавь пример из обзора</p>
-</div>
-<div class="msg">
-<div class="who"><span class="av ag" aria-hidden="true">А</span><b>Аналитик литературы</b><span class="when"> · сейчас</span></div>
-<p>Предложил правку прямо в тексте — примите или отклоните.</p>
-</div>
-<div class="reply"><span class="ph">Ответить…</span><button class="send" type="button" aria-label="Ответить · Enter"><i class="glyph" style="--glyph:url(../../assets/Icons/send.svg);width:16px;height:16px" aria-hidden="true"></i></button></div>
-</div>
-</div>
-
-<div>
-<p class="cap">Предложенная правка</p>
-<div class="pill" role="toolbar" aria-label="Предложенная правка" data-shot="suggested-edit">
-<button class="c t" type="button" aria-label="Тред с Аналитиком литературы"><span class="tile">А</span>Аналитик литературы</button>
-<i></i>
-<button class="r" type="button" aria-label="Другой вариант"><i class="glyph" style="--glyph:url(../../assets/Icons/rotate-cw.svg);width:16px;height:16px" aria-hidden="true"></i></button>
-<button class="r ok" type="button" aria-label="Принять"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i></button>
-<button class="r no" type="button" aria-label="Отклонить"><i class="glyph" style="--glyph:url(../../assets/Icons/close.svg);width:16px;height:16px" aria-hidden="true"></i></button>
-</div>
-<p class="frag">студентам нужны проверяемые ответы, <span class="add">как в обзоре Lewis et al.,</span> со ссылками</p>
-</div>
-
-</div>
-</body>
+      <div>
+        <p class="cap">Предложенная правка</p>
+        <div
+          class="pill"
+          role="toolbar"
+          aria-label="Предложенная правка"
+          data-shot="suggested-edit"
+        >
+          <button class="c t" type="button" aria-label="Тред с Аналитиком литературы">
+            <span class="tile">А</span>Аналитик литературы
+          </button>
+          <i></i>
+          <button class="r" type="button" aria-label="Другой вариант">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/rotate-cw.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i>
+          </button>
+          <button class="r ok" type="button" aria-label="Принять">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/check.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i>
+          </button>
+          <button class="r no" type="button" aria-label="Отклонить">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/close.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i>
+          </button>
+        </div>
+        <p class="frag">
+          студентам нужны проверяемые ответы, <span class="add">как в обзоре Lewis et al.,</span> со
+          ссылками
+        </p>
+      </div>
+    </div>
+  </body>
 </html>

@@ -1,40 +1,172 @@
 <!-- @dsCard group="Действия" height=300 -->
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><title>IconButton</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<style>
-body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-button{font:inherit;cursor:pointer}
-.layout{display:flex;align-items:flex-start;gap:var(--space-6)}
-.box,.names{display:grid;grid-template-rows:auto repeat(4,var(--row-h));row-gap:var(--space-3);align-items:center}
-.box{grid-template-columns:max-content max-content;column-gap:var(--space-8);padding:var(--space-4) var(--space-6);border:1px dashed var(--line-control);border-radius:var(--radius-lg)}
-.names{padding:var(--space-4) 0}
-.head{font-size:14px;line-height:1.4;font-weight:600;text-align:center}
-.ghost{visibility:hidden}
-.cell{display:flex;align-items:center;justify-content:center;height:var(--row-h)}
-.state{height:var(--row-h);display:flex;align-items:center;font-size:16px;line-height:1}
-</style></head>
-<body>
-<div class="layout">
-<div class="box">
-<span class="head">30</span><span class="head">34</span>
-<span class="cell"><button class="icon-button" type="button" aria-label="Поиск" data-shot="search"><i class="glyph ico-lg" style="--glyph:url(../../assets/Icons/search.svg)" aria-hidden="true"></i></button></span>
-<span class="cell"><button class="icon-button toolbar" type="button" aria-label="Поиск" data-shot="toolbar"><i class="glyph ico-lg" style="--glyph:url(../../assets/Icons/search.svg)" aria-hidden="true"></i></button></span>
-<span class="cell"><button class="icon-button hov" type="button" aria-label="Поиск" data-shot="hover"><i class="glyph ico-lg" style="--glyph:url(../../assets/Icons/search.svg)" aria-hidden="true"></i></button></span>
-<span class="cell"><button class="icon-button toolbar hov" type="button" aria-label="Поиск" data-shot="toolbar-hover"><i class="glyph ico-lg" style="--glyph:url(../../assets/Icons/search.svg)" aria-hidden="true"></i></button></span>
-<span class="cell"><button class="icon-button on" type="button" aria-pressed="true" aria-label="Поиск" data-shot="pressed"><i class="glyph ico-lg" style="--glyph:url(../../assets/Icons/search.svg)" aria-hidden="true"></i></button></span>
-<span class="cell"><button class="icon-button toolbar on" type="button" aria-pressed="true" aria-label="Поиск" data-shot="toolbar-pressed"><i class="glyph ico-lg" style="--glyph:url(../../assets/Icons/search.svg)" aria-hidden="true"></i></button></span>
-<span class="cell"><button class="icon-button foc" type="button" aria-label="Поиск" data-shot="focus"><i class="glyph ico-lg" style="--glyph:url(../../assets/Icons/search.svg)" aria-hidden="true"></i></button></span>
-<span class="cell"><button class="icon-button toolbar foc" type="button" aria-label="Поиск" data-shot="toolbar-focus"><i class="glyph ico-lg" style="--glyph:url(../../assets/Icons/search.svg)" aria-hidden="true"></i></button></span>
-</div>
-<div class="names">
-<span class="head ghost">30</span>
-<span class="state">default</span>
-<span class="state">isHovered</span>
-<span class="state">isOn</span>
-<span class="state">isFocused</span>
-</div>
-</div>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>IconButton</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 20px 24px;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .layout {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-6);
+      }
+      .box,
+      .names {
+        display: grid;
+        grid-template-rows: auto repeat(4, var(--row-h));
+        row-gap: var(--space-3);
+        align-items: center;
+      }
+      .box {
+        grid-template-columns: max-content max-content;
+        column-gap: var(--space-8);
+        padding: var(--space-4) var(--space-6);
+        border: 1px dashed var(--line-control);
+        border-radius: var(--radius-lg);
+      }
+      .names {
+        padding: var(--space-4) 0;
+      }
+      .head {
+        font-size: 14px;
+        line-height: 1.4;
+        font-weight: 600;
+        text-align: center;
+      }
+      .ghost {
+        visibility: hidden;
+      }
+      .cell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: var(--row-h);
+      }
+      .state {
+        height: var(--row-h);
+        display: flex;
+        align-items: center;
+        font-size: 16px;
+        line-height: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <div class="box">
+        <span class="head">30</span><span class="head">34</span>
+        <span class="cell"
+          ><button class="icon-button" type="button" aria-label="Поиск" data-shot="search">
+            <i
+              class="glyph ico-lg"
+              style="--glyph: url(../../assets/Icons/search.svg)"
+              aria-hidden="true"
+            ></i></button
+        ></span>
+        <span class="cell"
+          ><button class="icon-button toolbar" type="button" aria-label="Поиск" data-shot="toolbar">
+            <i
+              class="glyph ico-lg"
+              style="--glyph: url(../../assets/Icons/search.svg)"
+              aria-hidden="true"
+            ></i></button
+        ></span>
+        <span class="cell"
+          ><button class="icon-button hov" type="button" aria-label="Поиск" data-shot="hover">
+            <i
+              class="glyph ico-lg"
+              style="--glyph: url(../../assets/Icons/search.svg)"
+              aria-hidden="true"
+            ></i></button
+        ></span>
+        <span class="cell"
+          ><button
+            class="icon-button toolbar hov"
+            type="button"
+            aria-label="Поиск"
+            data-shot="toolbar-hover"
+          >
+            <i
+              class="glyph ico-lg"
+              style="--glyph: url(../../assets/Icons/search.svg)"
+              aria-hidden="true"
+            ></i></button
+        ></span>
+        <span class="cell"
+          ><button
+            class="icon-button on"
+            type="button"
+            aria-pressed="true"
+            aria-label="Поиск"
+            data-shot="pressed"
+          >
+            <i
+              class="glyph ico-lg"
+              style="--glyph: url(../../assets/Icons/search.svg)"
+              aria-hidden="true"
+            ></i></button
+        ></span>
+        <span class="cell"
+          ><button
+            class="icon-button toolbar on"
+            type="button"
+            aria-pressed="true"
+            aria-label="Поиск"
+            data-shot="toolbar-pressed"
+          >
+            <i
+              class="glyph ico-lg"
+              style="--glyph: url(../../assets/Icons/search.svg)"
+              aria-hidden="true"
+            ></i></button
+        ></span>
+        <span class="cell"
+          ><button class="icon-button foc" type="button" aria-label="Поиск" data-shot="focus">
+            <i
+              class="glyph ico-lg"
+              style="--glyph: url(../../assets/Icons/search.svg)"
+              aria-hidden="true"
+            ></i></button
+        ></span>
+        <span class="cell"
+          ><button
+            class="icon-button toolbar foc"
+            type="button"
+            aria-label="Поиск"
+            data-shot="toolbar-focus"
+          >
+            <i
+              class="glyph ico-lg"
+              style="--glyph: url(../../assets/Icons/search.svg)"
+              aria-hidden="true"
+            ></i></button
+        ></span>
+      </div>
+      <div class="names">
+        <span class="head ghost">30</span>
+        <span class="state">default</span>
+        <span class="state">isHovered</span>
+        <span class="state">isOn</span>
+        <span class="state">isFocused</span>
+      </div>
+    </div>
+  </body>
 </html>

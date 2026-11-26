@@ -1,114 +1,341 @@
 <!-- @dsCard group="Поиск и ввод" height=380 -->
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><title>FolderSettings</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<style>
-[hidden]{display:none !important}
-body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-button{font:inherit;cursor:pointer}
-.dlg{width:var(--sidebar-w);box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;padding:0}
-.top{display:flex;align-items:center;gap:10px;padding:var(--space-3) var(--space-3) 10px}
-.tile{width:var(--control-md);height:var(--control-md);flex:0 0 var(--control-md);border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:var(--accent-tint);color:var(--accent-ink)}
-.nm{flex:1 1 0;min-width:0;margin:0;border:0;padding:0;background:transparent;font:inherit;font-size:16px;font-weight:500;line-height:1.4;color:var(--ink)}
-span.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-input.nm{outline:none;caret-color:var(--accent)}
-.top .icon-button{flex:none}
-.top .icon-button.ok{color:var(--accent-ink)}
-.top .icon-button.ok:disabled{color:var(--faint)}
-.confirm{display:inline-flex;align-items:center;gap:var(--space-0\.5)}
-.body{padding:0 var(--space-1\.5) var(--space-1\.5);display:flex;flex-direction:column}
-.g{padding:var(--space-1) var(--space-2);font-size:12px;line-height:1.35;color:var(--faint)}
-.row{display:flex;align-items:center;gap:10px;width:100%;min-height:var(--row-h);padding:var(--space-1\.5) var(--space-2);border:0;border-radius:var(--radius-md);background:transparent;color:var(--ink);font-size:14px;line-height:1.4;text-align:left}
-.lead{width:24px;height:24px;flex:0 0 24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center}
-.lead.letter{font-size:11px;font-weight:600;background:var(--accent-tint);color:var(--accent)}
-.lead.icon{color:var(--muted)}
-.stack{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
-.sub{font-size:12px;line-height:1.35;color:var(--subtle);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chev{display:inline-flex;color:var(--faint)}
-.sw{background:var(--accent)}
-.sw i{left:auto;right:var(--space-0\.5)}
-.sep{height:1px;background:var(--line);margin:var(--space-1) 2px}
-.danger{color:var(--danger)}
-.danger .lead{color:var(--danger)}
-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-</style></head>
-<body>
-<div class="dialog dlg" role="dialog" aria-label="Настройки папки" data-shot="settings">
-<div class="top">
-<span class="tile" aria-hidden="true">M</span>
-<span class="nm" id="nm">ML-курсовая</span>
-<input class="nm" id="draft" hidden value="ML-курсовая" aria-label="Название папки" autocomplete="off">
-<button class="icon-button" id="pen" type="button" aria-label="Переименовать"><i class="glyph" style="--glyph:url(../../assets/Icons/pencil.svg);width:16px;height:16px" aria-hidden="true"></i></button>
-<span class="confirm" id="confirm" hidden>
-<button class="icon-button" id="no" type="button" aria-label="Отменить"><i class="glyph" style="--glyph:url(../../assets/Icons/close.svg);width:16px;height:16px" aria-hidden="true"></i></button>
-<button class="icon-button ok" id="yes" type="button" aria-label="Сохранить"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i></button>
-</span>
-</div>
-<div class="body">
-<div class="g">Для всех чатов папки</div>
-<button class="row" type="button">
-<span class="lead" style="background:var(--cite-tint);color:var(--cite)"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px" aria-hidden="true"></i></span>
-<span class="stack"><span>Источники</span><span class="sub"><span style="color:var(--cite)">Теория</span> <span style="color:#6D28D9">#вуз/методички, #препринт</span></span></span>
-<span class="chev" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px" aria-hidden="true"></i></span>
-</button>
-<button class="row" type="button">
-<span class="lead letter">А</span>
-<span class="stack"><span>Оркестратор</span><span class="sub">Аналитик литературы</span></span>
-<span class="chev" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-right.svg);width:12px;height:12px" aria-hidden="true"></i></span>
-</button>
-<button class="row" type="button" role="switch" aria-checked="true">
-<span class="lead icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11"></path><path d="M4 12h7"></path><path d="M15 12h5" stroke-dasharray="1.5 3"></path><path d="M4 17h5" stroke-dasharray="1.5 3"></path></svg></span>
-<span class="stack">Автодополнение в документах</span>
-<span class="switch sw" aria-hidden="true"><i></i></span>
-</button>
-<div class="sep"></div>
-<button class="row danger" type="button">
-<span class="lead icon"><i class="glyph" style="--glyph:url(../../assets/Icons/trash-2.svg);width:16px;height:16px" aria-hidden="true"></i></span>
-Удалить папку
-</button>
-</div>
-</div>
-<script>
-(function () {
-  var nm = document.getElementById('nm');
-  var draft = document.getElementById('draft');
-  var pen = document.getElementById('pen');
-  var confirm = document.getElementById('confirm');
-  var yes = document.getElementById('yes');
-  var saved = nm.textContent;
-  function caret() {
-    var n = draft.value.length;
-    draft.setSelectionRange(n, n);
-  }
-  function editing(on) {
-    nm.hidden = on;
-    draft.hidden = !on;
-    pen.hidden = on;
-    confirm.hidden = !on;
-    if (!on) return;
-    draft.value = saved;
-    yes.disabled = !draft.value.trim();
-    draft.focus();
-    caret();
-    requestAnimationFrame(caret);
-  }
-  function save() {
-    var v = draft.value.trim();
-    if (!v) return;
-    saved = v;
-    nm.textContent = v;
-    editing(false);
-  }
-  pen.addEventListener('click', function () { editing(true); });
-  document.getElementById('no').addEventListener('click', function () { editing(false); });
-  yes.addEventListener('click', save);
-  draft.addEventListener('input', function () { yes.disabled = !draft.value.trim(); });
-  draft.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') { e.preventDefault(); save(); }
-    if (e.key === 'Escape') { e.preventDefault(); editing(false); }
-  });
-})();
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>FolderSettings</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        padding: 20px 24px;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .dlg {
+        width: var(--sidebar-w);
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding: 0;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: var(--space-3) var(--space-3) 10px;
+      }
+      .tile {
+        width: var(--control-md);
+        height: var(--control-md);
+        flex: 0 0 var(--control-md);
+        border-radius: 9px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        background: var(--accent-tint);
+        color: var(--accent-ink);
+      }
+      .nm {
+        flex: 1 1 0;
+        min-width: 0;
+        margin: 0;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.4;
+        color: var(--ink);
+      }
+      span.nm {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      input.nm {
+        outline: none;
+        caret-color: var(--accent);
+      }
+      .top .icon-button {
+        flex: none;
+      }
+      .top .icon-button.ok {
+        color: var(--accent-ink);
+      }
+      .top .icon-button.ok:disabled {
+        color: var(--faint);
+      }
+      .confirm {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-0\.5);
+      }
+      .body {
+        padding: 0 var(--space-1\.5) var(--space-1\.5);
+        display: flex;
+        flex-direction: column;
+      }
+      .g {
+        padding: var(--space-1) var(--space-2);
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--faint);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        min-height: var(--row-h);
+        padding: var(--space-1\.5) var(--space-2);
+        border: 0;
+        border-radius: var(--radius-md);
+        background: transparent;
+        color: var(--ink);
+        font-size: 14px;
+        line-height: 1.4;
+        text-align: left;
+      }
+      .lead {
+        width: 24px;
+        height: 24px;
+        flex: 0 0 24px;
+        border-radius: 7px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .lead.letter {
+        font-size: 11px;
+        font-weight: 600;
+        background: var(--accent-tint);
+        color: var(--accent);
+      }
+      .lead.icon {
+        color: var(--muted);
+      }
+      .stack {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .sub {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .chev {
+        display: inline-flex;
+        color: var(--faint);
+      }
+      .sw {
+        background: var(--accent);
+      }
+      .sw i {
+        left: auto;
+        right: var(--space-0\.5);
+      }
+      .sep {
+        height: 1px;
+        background: var(--line);
+        margin: var(--space-1) 2px;
+      }
+      .danger {
+        color: var(--danger);
+      }
+      .danger .lead {
+        color: var(--danger);
+      }
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dialog dlg" role="dialog" aria-label="Настройки папки" data-shot="settings">
+      <div class="top">
+        <span class="tile" aria-hidden="true">M</span>
+        <span class="nm" id="nm">ML-курсовая</span>
+        <input
+          class="nm"
+          id="draft"
+          hidden
+          value="ML-курсовая"
+          aria-label="Название папки"
+          autocomplete="off"
+        />
+        <button class="icon-button" id="pen" type="button" aria-label="Переименовать">
+          <i
+            class="glyph"
+            style="--glyph: url(../../assets/Icons/pencil.svg); width: 16px; height: 16px"
+            aria-hidden="true"
+          ></i>
+        </button>
+        <span class="confirm" id="confirm" hidden>
+          <button class="icon-button" id="no" type="button" aria-label="Отменить">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/close.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i>
+          </button>
+          <button class="icon-button ok" id="yes" type="button" aria-label="Сохранить">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/check.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i>
+          </button>
+        </span>
+      </div>
+      <div class="body">
+        <div class="g">Для всех чатов папки</div>
+        <button class="row" type="button">
+          <span class="lead" style="background: var(--cite-tint); color: var(--cite)"
+            ><i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/sources.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i
+          ></span>
+          <span class="stack"
+            ><span>Источники</span
+            ><span class="sub"
+              ><span style="color: var(--cite)">Теория</span>
+              <span style="color: #6d28d9">#вуз/методички, #препринт</span></span
+            ></span
+          >
+          <span class="chev" aria-hidden="true"
+            ><i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/chevron-right.svg); width: 12px; height: 12px"
+              aria-hidden="true"
+            ></i
+          ></span>
+        </button>
+        <button class="row" type="button">
+          <span class="lead letter">А</span>
+          <span class="stack"
+            ><span>Оркестратор</span><span class="sub">Аналитик литературы</span></span
+          >
+          <span class="chev" aria-hidden="true"
+            ><i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/chevron-right.svg); width: 12px; height: 12px"
+              aria-hidden="true"
+            ></i
+          ></span>
+        </button>
+        <button class="row" type="button" role="switch" aria-checked="true">
+          <span class="lead icon"
+            ><svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.95"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h11"></path>
+              <path d="M4 12h7"></path>
+              <path d="M15 12h5" stroke-dasharray="1.5 3"></path>
+              <path d="M4 17h5" stroke-dasharray="1.5 3"></path></svg
+          ></span>
+          <span class="stack">Автодополнение в документах</span>
+          <span class="switch sw" aria-hidden="true"><i></i></span>
+        </button>
+        <div class="sep"></div>
+        <button class="row danger" type="button">
+          <span class="lead icon"
+            ><i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/trash-2.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i
+          ></span>
+          Удалить папку
+        </button>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var nm = document.getElementById("nm");
+        var draft = document.getElementById("draft");
+        var pen = document.getElementById("pen");
+        var confirm = document.getElementById("confirm");
+        var yes = document.getElementById("yes");
+        var saved = nm.textContent;
+        function caret() {
+          var n = draft.value.length;
+          draft.setSelectionRange(n, n);
+        }
+        function editing(on) {
+          nm.hidden = on;
+          draft.hidden = !on;
+          pen.hidden = on;
+          confirm.hidden = !on;
+          if (!on) return;
+          draft.value = saved;
+          yes.disabled = !draft.value.trim();
+          draft.focus();
+          caret();
+          requestAnimationFrame(caret);
+        }
+        function save() {
+          var v = draft.value.trim();
+          if (!v) return;
+          saved = v;
+          nm.textContent = v;
+          editing(false);
+        }
+        pen.addEventListener("click", function () {
+          editing(true);
+        });
+        document.getElementById("no").addEventListener("click", function () {
+          editing(false);
+        });
+        yes.addEventListener("click", save);
+        draft.addEventListener("input", function () {
+          yes.disabled = !draft.value.trim();
+        });
+        draft.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            save();
+          }
+          if (e.key === "Escape") {
+            e.preventDefault();
+            editing(false);
+          }
+        });
+      })();
+    </script>
+  </body>
 </html>

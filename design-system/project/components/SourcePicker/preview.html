@@ -1,358 +1,2539 @@
 <!-- @dsCard group="Поиск и ввод" height=1120 -->
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><title>SourcePicker</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<style>
-body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-button,label{font:inherit;cursor:pointer}
-button:focus-visible,label:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.stack{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-8)}
-.cap{margin:0 0 var(--space-2);font-size:12px;line-height:1.35;color:var(--subtle)}
-.pick{width:384px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
-.hd{display:flex;align-items:center;gap:var(--space-2);height:var(--palette-row-h);padding:0 var(--space-3);border-bottom:1px solid var(--fill)}
-.hd svg{flex:0 0 auto;color:var(--subtle)}
-.hd input{flex:1 1 0;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:16px;color:var(--ink)}
-.hd input::placeholder{color:var(--faint)}
-.body{max-height:400px;overflow-y:auto;padding:5px 5px 6px}
-.ctl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.sep{height:1px;background:var(--hover);margin:4px 6px}
-.g{padding:10px var(--space-2) var(--space-1);font-size:12px;line-height:1.35;color:var(--faint)}
-.row{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:5px var(--space-2);border:0;border-radius:var(--radius-md);background:transparent;color:var(--ink);text-align:left}
-.lock,.all{padding:6px var(--space-2)}
-.row:hover{background:var(--rail)}
-.lock,.lock:hover{background:transparent;cursor:default}
-.opt:checked + .row,.opt:checked + .row:hover{background:var(--fill)}
-.pick:has(.libctl:checked) .opt:checked + .row,.pick:has(.libctl:checked) .opt:checked + .row:hover{background:transparent}
-.pick:has(.libctl:checked) .all,.pick:has(.libctl:checked) .all:hover{background:var(--fill)}
-.tile{width:24px;height:24px;flex:0 0 24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
-.lead{width:22px;height:22px;flex:0 0 22px;border-radius:var(--radius-sm);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
-.lead.doc{font-size:8.5px;letter-spacing:0.02em}
-.stack2{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
-.nm{font-size:14px;font-weight:400;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lock .nm,.all .nm{font-weight:500}
-.sub{font-size:12px;line-height:1.35;color:var(--subtle)}
-.via{display:none;gap:4px;font-size:11px;line-height:1.4;white-space:nowrap;overflow:hidden}
-.via .dim{color:var(--faint)}
-.via .v{display:none}
-.via .area{color:var(--cite)}
-.via .tagv{color:#6D28D9}
-.opt.area + .row .nm{color:var(--cite)}
-.opt.tag + .row .nm{color:#6D28D9}
-.meta{font-size:12px;line-height:1.35;color:var(--faint);white-space:nowrap}
-.lockic{display:inline-flex;color:var(--faint)}
-.ck{display:none;color:var(--accent);flex:0 0 auto}
-.pick:has(.libctl:checked) .all .ck{display:inline-flex}
-.cb{width:16px;height:16px;flex:0 0 16px;box-sizing:border-box;border-radius:5px;border:1.5px solid #C9C6BB;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;color:#FFFFFF}
-.cb svg{display:none}
-.opt:checked + .row .cb{background:var(--accent);border-color:var(--accent)}
-.opt:checked + .row .cb svg{display:block}
-.pick:has(.libctl:checked) .row .cb{background:var(--surface) !important;border-color:#C9C6BB !important;color:transparent !important}
-.pick:has(.libctl:checked) .row .cb svg{display:none !important}
-.pick:has(.libctl:checked) .via{display:none !important}
-.cm{display:none;color:var(--cite);margin-left:-4px}
-.pick:has(#f-th:checked):has(#f-preprint:checked) .imp-th.imp-preprint:not(:checked) + .row .cm-th-preprint,
-.pick:has(#c-th:checked):has(#c-preprint:checked) .imp-th.imp-preprint:not(:checked) + .row .cm-th-preprint{display:inline}
-.foot{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-3);border-top:1px solid var(--fill)}
-.foot p{flex:1 1 0;min-width:0;margin:0;font-size:12px;line-height:1.35;color:var(--subtle);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.foot-lib,.foot-only,.foot-sel{display:none}
-.pick:has(.libctl:checked) .foot-lib{display:block}
-.pick:not(:has(.libctl:checked)):not(:has(.opt:checked)) .foot-only{display:block}
-.pick:not(:has(.libctl:checked)):has(.opt:checked) .foot-sel{display:block}
-.disc{display:none;height:28px;padding:0 var(--space-2);border:0;border-radius:var(--radius-md);background:transparent;color:var(--muted);font-size:12px;line-height:1.35}
-.pick:not(:has(.libctl:checked)):has(.opt:checked) .disc{display:flex;align-items:center}
-.disc:hover{background:var(--rail);color:var(--ink)}
-.btn{height:28px;padding:0 var(--space-3);border:0;border-radius:var(--radius-md);background:var(--ink);color:var(--on-ink);font-size:12px;font-weight:500;line-height:1.35}
-.empty{display:none;padding:14px 10px;font-size:14px;color:var(--subtle)}
-.item[hidden],.sec[hidden],.top[hidden]{display:none}
-.pick:has(#f-th:checked) .imp-th:not(:checked) + .row .via,.pick:has(#c-th:checked) .imp-th:not(:checked) + .row .via{display:flex}
-.pick:has(#f-th:checked) .imp-th:not(:checked) + .row .v-th,.pick:has(#c-th:checked) .imp-th:not(:checked) + .row .v-th{display:inline}
-.pick:has(#f-th:checked) .imp-th:not(:checked) + .row .cb,.pick:has(#c-th:checked) .imp-th:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-th:checked) .imp-th:not(:checked) + .row .cb svg,.pick:has(#c-th:checked) .imp-th:not(:checked) + .row .cb svg{display:block}
-.pick:has(#f-me:checked) .imp-me:not(:checked) + .row .via,.pick:has(#c-me:checked) .imp-me:not(:checked) + .row .via{display:flex}
-.pick:has(#f-me:checked) .imp-me:not(:checked) + .row .v-me,.pick:has(#c-me:checked) .imp-me:not(:checked) + .row .v-me{display:inline}
-.pick:has(#f-me:checked) .imp-me:not(:checked) + .row .cb,.pick:has(#c-me:checked) .imp-me:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-me:checked) .imp-me:not(:checked) + .row .cb svg,.pick:has(#c-me:checked) .imp-me:not(:checked) + .row .cb svg{display:block}
-.pick:has(#f-da:checked) .imp-da:not(:checked) + .row .via,.pick:has(#c-da:checked) .imp-da:not(:checked) + .row .via{display:flex}
-.pick:has(#f-da:checked) .imp-da:not(:checked) + .row .v-da,.pick:has(#c-da:checked) .imp-da:not(:checked) + .row .v-da{display:inline}
-.pick:has(#f-da:checked) .imp-da:not(:checked) + .row .cb,.pick:has(#c-da:checked) .imp-da:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-da:checked) .imp-da:not(:checked) + .row .cb svg,.pick:has(#c-da:checked) .imp-da:not(:checked) + .row .cb svg{display:block}
-.pick:has(#f-re:checked) .imp-re:not(:checked) + .row .via,.pick:has(#c-re:checked) .imp-re:not(:checked) + .row .via{display:flex}
-.pick:has(#f-re:checked) .imp-re:not(:checked) + .row .v-re,.pick:has(#c-re:checked) .imp-re:not(:checked) + .row .v-re{display:inline}
-.pick:has(#f-re:checked) .imp-re:not(:checked) + .row .cb,.pick:has(#c-re:checked) .imp-re:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-re:checked) .imp-re:not(:checked) + .row .cb svg,.pick:has(#c-re:checked) .imp-re:not(:checked) + .row .cb svg{display:block}
-.pick:has(#f-stat:checked) .imp-stat:not(:checked) + .row .via,.pick:has(#c-stat:checked) .imp-stat:not(:checked) + .row .via{display:flex}
-.pick:has(#f-stat:checked) .imp-stat:not(:checked) + .row .v-stat,.pick:has(#c-stat:checked) .imp-stat:not(:checked) + .row .v-stat{display:inline}
-.pick:has(#f-stat:checked) .imp-stat:not(:checked) + .row .cb,.pick:has(#c-stat:checked) .imp-stat:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-stat:checked) .imp-stat:not(:checked) + .row .cb svg,.pick:has(#c-stat:checked) .imp-stat:not(:checked) + .row .cb svg{display:block}
-.pick:has(#f-eth:checked) .imp-eth:not(:checked) + .row .via,.pick:has(#c-eth:checked) .imp-eth:not(:checked) + .row .via{display:flex}
-.pick:has(#f-eth:checked) .imp-eth:not(:checked) + .row .v-eth,.pick:has(#c-eth:checked) .imp-eth:not(:checked) + .row .v-eth{display:inline}
-.pick:has(#f-eth:checked) .imp-eth:not(:checked) + .row .cb,.pick:has(#c-eth:checked) .imp-eth:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-eth:checked) .imp-eth:not(:checked) + .row .cb svg,.pick:has(#c-eth:checked) .imp-eth:not(:checked) + .row .cb svg{display:block}
-.pick:has(#f-ped:checked) .imp-ped:not(:checked) + .row .via,.pick:has(#c-ped:checked) .imp-ped:not(:checked) + .row .via{display:flex}
-.pick:has(#f-ped:checked) .imp-ped:not(:checked) + .row .v-ped,.pick:has(#c-ped:checked) .imp-ped:not(:checked) + .row .v-ped{display:inline}
-.pick:has(#f-ped:checked) .imp-ped:not(:checked) + .row .cb,.pick:has(#c-ped:checked) .imp-ped:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-ped:checked) .imp-ped:not(:checked) + .row .cb svg,.pick:has(#c-ped:checked) .imp-ped:not(:checked) + .row .cb svg{display:block}
-.pick:has(#f-pre:checked) .imp-pre:not(:checked) + .row .via,.pick:has(#c-pre:checked) .imp-pre:not(:checked) + .row .via{display:flex}
-.pick:has(#f-pre:checked) .imp-pre:not(:checked) + .row .v-pre,.pick:has(#c-pre:checked) .imp-pre:not(:checked) + .row .v-pre{display:inline}
-.pick:has(#f-pre:checked) .imp-pre:not(:checked) + .row .cb,.pick:has(#c-pre:checked) .imp-pre:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-pre:checked) .imp-pre:not(:checked) + .row .cb svg,.pick:has(#c-pre:checked) .imp-pre:not(:checked) + .row .cb svg{display:block}
-.pick:has(#f-teoria:checked) .imp-teoria:not(:checked) + .row .via,.pick:has(#c-teoria:checked) .imp-teoria:not(:checked) + .row .via{display:flex}
-.pick:has(#f-teoria:checked) .imp-teoria:not(:checked) + .row .v-teoria,.pick:has(#c-teoria:checked) .imp-teoria:not(:checked) + .row .v-teoria{display:inline}
-.pick:has(#f-teoria:checked) .imp-teoria:not(:checked) + .row .cb,.pick:has(#c-teoria:checked) .imp-teoria:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-teoria:checked) .imp-teoria:not(:checked) + .row .cb svg,.pick:has(#c-teoria:checked) .imp-teoria:not(:checked) + .row .cb svg{display:block}
-.pick:has(#f-obzory:checked) .imp-obzory:not(:checked) + .row .via,.pick:has(#c-obzory:checked) .imp-obzory:not(:checked) + .row .via{display:flex}
-.pick:has(#f-obzory:checked) .imp-obzory:not(:checked) + .row .v-obzory,.pick:has(#c-obzory:checked) .imp-obzory:not(:checked) + .row .v-obzory{display:inline}
-.pick:has(#f-obzory:checked) .imp-obzory:not(:checked) + .row .cb,.pick:has(#c-obzory:checked) .imp-obzory:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-obzory:checked) .imp-obzory:not(:checked) + .row .cb svg,.pick:has(#c-obzory:checked) .imp-obzory:not(:checked) + .row .cb svg{display:block}
-.pick:has(#f-metody:checked) .imp-metody:not(:checked) + .row .via,.pick:has(#c-metody:checked) .imp-metody:not(:checked) + .row .via{display:flex}
-.pick:has(#f-metody:checked) .imp-metody:not(:checked) + .row .v-metody,.pick:has(#c-metody:checked) .imp-metody:not(:checked) + .row .v-metody{display:inline}
-.pick:has(#f-metody:checked) .imp-metody:not(:checked) + .row .cb,.pick:has(#c-metody:checked) .imp-metody:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-metody:checked) .imp-metody:not(:checked) + .row .cb svg,.pick:has(#c-metody:checked) .imp-metody:not(:checked) + .row .cb svg{display:block}
-.pick:has(#f-dannye:checked) .imp-dannye:not(:checked) + .row .via,.pick:has(#c-dannye:checked) .imp-dannye:not(:checked) + .row .via{display:flex}
-.pick:has(#f-dannye:checked) .imp-dannye:not(:checked) + .row .v-dannye,.pick:has(#c-dannye:checked) .imp-dannye:not(:checked) + .row .v-dannye{display:inline}
-.pick:has(#f-dannye:checked) .imp-dannye:not(:checked) + .row .cb,.pick:has(#c-dannye:checked) .imp-dannye:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-dannye:checked) .imp-dannye:not(:checked) + .row .cb svg,.pick:has(#c-dannye:checked) .imp-dannye:not(:checked) + .row .cb svg{display:block}
-.pick:has(#f-sttag:checked) .imp-sttag:not(:checked) + .row .via,.pick:has(#c-sttag:checked) .imp-sttag:not(:checked) + .row .via{display:flex}
-.pick:has(#f-sttag:checked) .imp-sttag:not(:checked) + .row .v-sttag,.pick:has(#c-sttag:checked) .imp-sttag:not(:checked) + .row .v-sttag{display:inline}
-.pick:has(#f-sttag:checked) .imp-sttag:not(:checked) + .row .cb,.pick:has(#c-sttag:checked) .imp-sttag:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-sttag:checked) .imp-sttag:not(:checked) + .row .cb svg,.pick:has(#c-sttag:checked) .imp-sttag:not(:checked) + .row .cb svg{display:block}
-.pick:has(#f-etag:checked) .imp-etag:not(:checked) + .row .via,.pick:has(#c-etag:checked) .imp-etag:not(:checked) + .row .via{display:flex}
-.pick:has(#f-etag:checked) .imp-etag:not(:checked) + .row .v-etag,.pick:has(#c-etag:checked) .imp-etag:not(:checked) + .row .v-etag{display:inline}
-.pick:has(#f-etag:checked) .imp-etag:not(:checked) + .row .cb,.pick:has(#c-etag:checked) .imp-etag:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-etag:checked) .imp-etag:not(:checked) + .row .cb svg,.pick:has(#c-etag:checked) .imp-etag:not(:checked) + .row .cb svg{display:block}
-.pick:has(#f-ptag:checked) .imp-ptag:not(:checked) + .row .via,.pick:has(#c-ptag:checked) .imp-ptag:not(:checked) + .row .via{display:flex}
-.pick:has(#f-ptag:checked) .imp-ptag:not(:checked) + .row .v-ptag,.pick:has(#c-ptag:checked) .imp-ptag:not(:checked) + .row .v-ptag{display:inline}
-.pick:has(#f-ptag:checked) .imp-ptag:not(:checked) + .row .cb,.pick:has(#c-ptag:checked) .imp-ptag:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-ptag:checked) .imp-ptag:not(:checked) + .row .cb svg,.pick:has(#c-ptag:checked) .imp-ptag:not(:checked) + .row .cb svg{display:block}
-.pick:has(#f-vuzmet:checked) .imp-vuzmet:not(:checked) + .row .via,.pick:has(#c-vuzmet:checked) .imp-vuzmet:not(:checked) + .row .via{display:flex}
-.pick:has(#f-vuzmet:checked) .imp-vuzmet:not(:checked) + .row .v-vuzmet,.pick:has(#c-vuzmet:checked) .imp-vuzmet:not(:checked) + .row .v-vuzmet{display:inline}
-.pick:has(#f-vuzmet:checked) .imp-vuzmet:not(:checked) + .row .cb,.pick:has(#c-vuzmet:checked) .imp-vuzmet:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-vuzmet:checked) .imp-vuzmet:not(:checked) + .row .cb svg,.pick:has(#c-vuzmet:checked) .imp-vuzmet:not(:checked) + .row .cb svg{display:block}
-.pick:has(#f-vuzpol:checked) .imp-vuzpol:not(:checked) + .row .via,.pick:has(#c-vuzpol:checked) .imp-vuzpol:not(:checked) + .row .via{display:flex}
-.pick:has(#f-vuzpol:checked) .imp-vuzpol:not(:checked) + .row .v-vuzpol,.pick:has(#c-vuzpol:checked) .imp-vuzpol:not(:checked) + .row .v-vuzpol{display:inline}
-.pick:has(#f-vuzpol:checked) .imp-vuzpol:not(:checked) + .row .cb,.pick:has(#c-vuzpol:checked) .imp-vuzpol:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-vuzpol:checked) .imp-vuzpol:not(:checked) + .row .cb svg,.pick:has(#c-vuzpol:checked) .imp-vuzpol:not(:checked) + .row .cb svg{display:block}
-.pick:has(#f-preprint:checked) .imp-preprint:not(:checked) + .row .via,.pick:has(#c-preprint:checked) .imp-preprint:not(:checked) + .row .via{display:flex}
-.pick:has(#f-preprint:checked) .imp-preprint:not(:checked) + .row .v-preprint,.pick:has(#c-preprint:checked) .imp-preprint:not(:checked) + .row .v-preprint{display:inline}
-.pick:has(#f-preprint:checked) .imp-preprint:not(:checked) + .row .cb,.pick:has(#c-preprint:checked) .imp-preprint:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-preprint:checked) .imp-preprint:not(:checked) + .row .cb svg,.pick:has(#c-preprint:checked) .imp-preprint:not(:checked) + .row .cb svg{display:block}
-.pick:has(#f-chernovik:checked) .imp-chernovik:not(:checked) + .row .via,.pick:has(#c-chernovik:checked) .imp-chernovik:not(:checked) + .row .via{display:flex}
-.pick:has(#f-chernovik:checked) .imp-chernovik:not(:checked) + .row .v-chernovik,.pick:has(#c-chernovik:checked) .imp-chernovik:not(:checked) + .row .v-chernovik{display:inline}
-.pick:has(#f-chernovik:checked) .imp-chernovik:not(:checked) + .row .cb,.pick:has(#c-chernovik:checked) .imp-chernovik:not(:checked) + .row .cb{background:#EEEEFB;border-color:#B9B9EE;color:var(--accent)}
-.pick:has(#f-chernovik:checked) .imp-chernovik:not(:checked) + .row .cb svg,.pick:has(#c-chernovik:checked) .imp-chernovik:not(:checked) + .row .cb svg{display:block}
-</style></head>
-<body>
-<div class="stack">
+  <head>
+    <meta charset="utf-8" />
+    <title>SourcePicker</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 20px 24px;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      button,
+      label {
+        font: inherit;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      label:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-8);
+      }
+      .cap {
+        margin: 0 0 var(--space-2);
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
+      .pick {
+        width: 384px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .hd {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        height: var(--palette-row-h);
+        padding: 0 var(--space-3);
+        border-bottom: 1px solid var(--fill);
+      }
+      .hd svg {
+        flex: 0 0 auto;
+        color: var(--subtle);
+      }
+      .hd input {
+        flex: 1 1 0;
+        min-width: 0;
+        border: 0;
+        outline: none;
+        background: transparent;
+        font: inherit;
+        font-size: 16px;
+        color: var(--ink);
+      }
+      .hd input::placeholder {
+        color: var(--faint);
+      }
+      .body {
+        max-height: 400px;
+        overflow-y: auto;
+        padding: 5px 5px 6px;
+      }
+      .ctl {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      .sep {
+        height: 1px;
+        background: var(--hover);
+        margin: 4px 6px;
+      }
+      .g {
+        padding: 10px var(--space-2) var(--space-1);
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--faint);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 5px var(--space-2);
+        border: 0;
+        border-radius: var(--radius-md);
+        background: transparent;
+        color: var(--ink);
+        text-align: left;
+      }
+      .lock,
+      .all {
+        padding: 6px var(--space-2);
+      }
+      .row:hover {
+        background: var(--rail);
+      }
+      .lock,
+      .lock:hover {
+        background: transparent;
+        cursor: default;
+      }
+      .opt:checked + .row,
+      .opt:checked + .row:hover {
+        background: var(--fill);
+      }
+      .pick:has(.libctl:checked) .opt:checked + .row,
+      .pick:has(.libctl:checked) .opt:checked + .row:hover {
+        background: transparent;
+      }
+      .pick:has(.libctl:checked) .all,
+      .pick:has(.libctl:checked) .all:hover {
+        background: var(--fill);
+      }
+      .tile {
+        width: 24px;
+        height: 24px;
+        flex: 0 0 24px;
+        border-radius: 7px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .lead {
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+        border-radius: var(--radius-sm);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .lead.doc {
+        font-size: 8.5px;
+        letter-spacing: 0.02em;
+      }
+      .stack2 {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .nm {
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.4;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .lock .nm,
+      .all .nm {
+        font-weight: 500;
+      }
+      .sub {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
+      .via {
+        display: none;
+        gap: 4px;
+        font-size: 11px;
+        line-height: 1.4;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .via .dim {
+        color: var(--faint);
+      }
+      .via .v {
+        display: none;
+      }
+      .via .area {
+        color: var(--cite);
+      }
+      .via .tagv {
+        color: #6d28d9;
+      }
+      .opt.area + .row .nm {
+        color: var(--cite);
+      }
+      .opt.tag + .row .nm {
+        color: #6d28d9;
+      }
+      .meta {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--faint);
+        white-space: nowrap;
+      }
+      .lockic {
+        display: inline-flex;
+        color: var(--faint);
+      }
+      .ck {
+        display: none;
+        color: var(--accent);
+        flex: 0 0 auto;
+      }
+      .pick:has(.libctl:checked) .all .ck {
+        display: inline-flex;
+      }
+      .cb {
+        width: 16px;
+        height: 16px;
+        flex: 0 0 16px;
+        box-sizing: border-box;
+        border-radius: 5px;
+        border: 1.5px solid #c9c6bb;
+        background: var(--surface);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+      }
+      .cb svg {
+        display: none;
+      }
+      .opt:checked + .row .cb {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .opt:checked + .row .cb svg {
+        display: block;
+      }
+      .pick:has(.libctl:checked) .row .cb {
+        background: var(--surface) !important;
+        border-color: #c9c6bb !important;
+        color: transparent !important;
+      }
+      .pick:has(.libctl:checked) .row .cb svg {
+        display: none !important;
+      }
+      .pick:has(.libctl:checked) .via {
+        display: none !important;
+      }
+      .cm {
+        display: none;
+        color: var(--cite);
+        margin-left: -4px;
+      }
+      .pick:has(#f-th:checked):has(#f-preprint:checked)
+        .imp-th.imp-preprint:not(:checked)
+        + .row
+        .cm-th-preprint,
+      .pick:has(#c-th:checked):has(#c-preprint:checked)
+        .imp-th.imp-preprint:not(:checked)
+        + .row
+        .cm-th-preprint {
+        display: inline;
+      }
+      .foot {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+        border-top: 1px solid var(--fill);
+      }
+      .foot p {
+        flex: 1 1 0;
+        min-width: 0;
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .foot-lib,
+      .foot-only,
+      .foot-sel {
+        display: none;
+      }
+      .pick:has(.libctl:checked) .foot-lib {
+        display: block;
+      }
+      .pick:not(:has(.libctl:checked)):not(:has(.opt:checked)) .foot-only {
+        display: block;
+      }
+      .pick:not(:has(.libctl:checked)):has(.opt:checked) .foot-sel {
+        display: block;
+      }
+      .disc {
+        display: none;
+        height: 28px;
+        padding: 0 var(--space-2);
+        border: 0;
+        border-radius: var(--radius-md);
+        background: transparent;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      .pick:not(:has(.libctl:checked)):has(.opt:checked) .disc {
+        display: flex;
+        align-items: center;
+      }
+      .disc:hover {
+        background: var(--rail);
+        color: var(--ink);
+      }
+      .btn {
+        height: 28px;
+        padding: 0 var(--space-3);
+        border: 0;
+        border-radius: var(--radius-md);
+        background: var(--ink);
+        color: var(--on-ink);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.35;
+      }
+      .empty {
+        display: none;
+        padding: 14px 10px;
+        font-size: 14px;
+        color: var(--subtle);
+      }
+      .item[hidden],
+      .sec[hidden],
+      .top[hidden] {
+        display: none;
+      }
+      .pick:has(#f-th:checked) .imp-th:not(:checked) + .row .via,
+      .pick:has(#c-th:checked) .imp-th:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-th:checked) .imp-th:not(:checked) + .row .v-th,
+      .pick:has(#c-th:checked) .imp-th:not(:checked) + .row .v-th {
+        display: inline;
+      }
+      .pick:has(#f-th:checked) .imp-th:not(:checked) + .row .cb,
+      .pick:has(#c-th:checked) .imp-th:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-th:checked) .imp-th:not(:checked) + .row .cb svg,
+      .pick:has(#c-th:checked) .imp-th:not(:checked) + .row .cb svg {
+        display: block;
+      }
+      .pick:has(#f-me:checked) .imp-me:not(:checked) + .row .via,
+      .pick:has(#c-me:checked) .imp-me:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-me:checked) .imp-me:not(:checked) + .row .v-me,
+      .pick:has(#c-me:checked) .imp-me:not(:checked) + .row .v-me {
+        display: inline;
+      }
+      .pick:has(#f-me:checked) .imp-me:not(:checked) + .row .cb,
+      .pick:has(#c-me:checked) .imp-me:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-me:checked) .imp-me:not(:checked) + .row .cb svg,
+      .pick:has(#c-me:checked) .imp-me:not(:checked) + .row .cb svg {
+        display: block;
+      }
+      .pick:has(#f-da:checked) .imp-da:not(:checked) + .row .via,
+      .pick:has(#c-da:checked) .imp-da:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-da:checked) .imp-da:not(:checked) + .row .v-da,
+      .pick:has(#c-da:checked) .imp-da:not(:checked) + .row .v-da {
+        display: inline;
+      }
+      .pick:has(#f-da:checked) .imp-da:not(:checked) + .row .cb,
+      .pick:has(#c-da:checked) .imp-da:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-da:checked) .imp-da:not(:checked) + .row .cb svg,
+      .pick:has(#c-da:checked) .imp-da:not(:checked) + .row .cb svg {
+        display: block;
+      }
+      .pick:has(#f-re:checked) .imp-re:not(:checked) + .row .via,
+      .pick:has(#c-re:checked) .imp-re:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-re:checked) .imp-re:not(:checked) + .row .v-re,
+      .pick:has(#c-re:checked) .imp-re:not(:checked) + .row .v-re {
+        display: inline;
+      }
+      .pick:has(#f-re:checked) .imp-re:not(:checked) + .row .cb,
+      .pick:has(#c-re:checked) .imp-re:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-re:checked) .imp-re:not(:checked) + .row .cb svg,
+      .pick:has(#c-re:checked) .imp-re:not(:checked) + .row .cb svg {
+        display: block;
+      }
+      .pick:has(#f-stat:checked) .imp-stat:not(:checked) + .row .via,
+      .pick:has(#c-stat:checked) .imp-stat:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-stat:checked) .imp-stat:not(:checked) + .row .v-stat,
+      .pick:has(#c-stat:checked) .imp-stat:not(:checked) + .row .v-stat {
+        display: inline;
+      }
+      .pick:has(#f-stat:checked) .imp-stat:not(:checked) + .row .cb,
+      .pick:has(#c-stat:checked) .imp-stat:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-stat:checked) .imp-stat:not(:checked) + .row .cb svg,
+      .pick:has(#c-stat:checked) .imp-stat:not(:checked) + .row .cb svg {
+        display: block;
+      }
+      .pick:has(#f-eth:checked) .imp-eth:not(:checked) + .row .via,
+      .pick:has(#c-eth:checked) .imp-eth:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-eth:checked) .imp-eth:not(:checked) + .row .v-eth,
+      .pick:has(#c-eth:checked) .imp-eth:not(:checked) + .row .v-eth {
+        display: inline;
+      }
+      .pick:has(#f-eth:checked) .imp-eth:not(:checked) + .row .cb,
+      .pick:has(#c-eth:checked) .imp-eth:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-eth:checked) .imp-eth:not(:checked) + .row .cb svg,
+      .pick:has(#c-eth:checked) .imp-eth:not(:checked) + .row .cb svg {
+        display: block;
+      }
+      .pick:has(#f-ped:checked) .imp-ped:not(:checked) + .row .via,
+      .pick:has(#c-ped:checked) .imp-ped:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-ped:checked) .imp-ped:not(:checked) + .row .v-ped,
+      .pick:has(#c-ped:checked) .imp-ped:not(:checked) + .row .v-ped {
+        display: inline;
+      }
+      .pick:has(#f-ped:checked) .imp-ped:not(:checked) + .row .cb,
+      .pick:has(#c-ped:checked) .imp-ped:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-ped:checked) .imp-ped:not(:checked) + .row .cb svg,
+      .pick:has(#c-ped:checked) .imp-ped:not(:checked) + .row .cb svg {
+        display: block;
+      }
+      .pick:has(#f-pre:checked) .imp-pre:not(:checked) + .row .via,
+      .pick:has(#c-pre:checked) .imp-pre:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-pre:checked) .imp-pre:not(:checked) + .row .v-pre,
+      .pick:has(#c-pre:checked) .imp-pre:not(:checked) + .row .v-pre {
+        display: inline;
+      }
+      .pick:has(#f-pre:checked) .imp-pre:not(:checked) + .row .cb,
+      .pick:has(#c-pre:checked) .imp-pre:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-pre:checked) .imp-pre:not(:checked) + .row .cb svg,
+      .pick:has(#c-pre:checked) .imp-pre:not(:checked) + .row .cb svg {
+        display: block;
+      }
+      .pick:has(#f-teoria:checked) .imp-teoria:not(:checked) + .row .via,
+      .pick:has(#c-teoria:checked) .imp-teoria:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-teoria:checked) .imp-teoria:not(:checked) + .row .v-teoria,
+      .pick:has(#c-teoria:checked) .imp-teoria:not(:checked) + .row .v-teoria {
+        display: inline;
+      }
+      .pick:has(#f-teoria:checked) .imp-teoria:not(:checked) + .row .cb,
+      .pick:has(#c-teoria:checked) .imp-teoria:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-teoria:checked) .imp-teoria:not(:checked) + .row .cb svg,
+      .pick:has(#c-teoria:checked) .imp-teoria:not(:checked) + .row .cb svg {
+        display: block;
+      }
+      .pick:has(#f-obzory:checked) .imp-obzory:not(:checked) + .row .via,
+      .pick:has(#c-obzory:checked) .imp-obzory:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-obzory:checked) .imp-obzory:not(:checked) + .row .v-obzory,
+      .pick:has(#c-obzory:checked) .imp-obzory:not(:checked) + .row .v-obzory {
+        display: inline;
+      }
+      .pick:has(#f-obzory:checked) .imp-obzory:not(:checked) + .row .cb,
+      .pick:has(#c-obzory:checked) .imp-obzory:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-obzory:checked) .imp-obzory:not(:checked) + .row .cb svg,
+      .pick:has(#c-obzory:checked) .imp-obzory:not(:checked) + .row .cb svg {
+        display: block;
+      }
+      .pick:has(#f-metody:checked) .imp-metody:not(:checked) + .row .via,
+      .pick:has(#c-metody:checked) .imp-metody:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-metody:checked) .imp-metody:not(:checked) + .row .v-metody,
+      .pick:has(#c-metody:checked) .imp-metody:not(:checked) + .row .v-metody {
+        display: inline;
+      }
+      .pick:has(#f-metody:checked) .imp-metody:not(:checked) + .row .cb,
+      .pick:has(#c-metody:checked) .imp-metody:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-metody:checked) .imp-metody:not(:checked) + .row .cb svg,
+      .pick:has(#c-metody:checked) .imp-metody:not(:checked) + .row .cb svg {
+        display: block;
+      }
+      .pick:has(#f-dannye:checked) .imp-dannye:not(:checked) + .row .via,
+      .pick:has(#c-dannye:checked) .imp-dannye:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-dannye:checked) .imp-dannye:not(:checked) + .row .v-dannye,
+      .pick:has(#c-dannye:checked) .imp-dannye:not(:checked) + .row .v-dannye {
+        display: inline;
+      }
+      .pick:has(#f-dannye:checked) .imp-dannye:not(:checked) + .row .cb,
+      .pick:has(#c-dannye:checked) .imp-dannye:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-dannye:checked) .imp-dannye:not(:checked) + .row .cb svg,
+      .pick:has(#c-dannye:checked) .imp-dannye:not(:checked) + .row .cb svg {
+        display: block;
+      }
+      .pick:has(#f-sttag:checked) .imp-sttag:not(:checked) + .row .via,
+      .pick:has(#c-sttag:checked) .imp-sttag:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-sttag:checked) .imp-sttag:not(:checked) + .row .v-sttag,
+      .pick:has(#c-sttag:checked) .imp-sttag:not(:checked) + .row .v-sttag {
+        display: inline;
+      }
+      .pick:has(#f-sttag:checked) .imp-sttag:not(:checked) + .row .cb,
+      .pick:has(#c-sttag:checked) .imp-sttag:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-sttag:checked) .imp-sttag:not(:checked) + .row .cb svg,
+      .pick:has(#c-sttag:checked) .imp-sttag:not(:checked) + .row .cb svg {
+        display: block;
+      }
+      .pick:has(#f-etag:checked) .imp-etag:not(:checked) + .row .via,
+      .pick:has(#c-etag:checked) .imp-etag:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-etag:checked) .imp-etag:not(:checked) + .row .v-etag,
+      .pick:has(#c-etag:checked) .imp-etag:not(:checked) + .row .v-etag {
+        display: inline;
+      }
+      .pick:has(#f-etag:checked) .imp-etag:not(:checked) + .row .cb,
+      .pick:has(#c-etag:checked) .imp-etag:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-etag:checked) .imp-etag:not(:checked) + .row .cb svg,
+      .pick:has(#c-etag:checked) .imp-etag:not(:checked) + .row .cb svg {
+        display: block;
+      }
+      .pick:has(#f-ptag:checked) .imp-ptag:not(:checked) + .row .via,
+      .pick:has(#c-ptag:checked) .imp-ptag:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-ptag:checked) .imp-ptag:not(:checked) + .row .v-ptag,
+      .pick:has(#c-ptag:checked) .imp-ptag:not(:checked) + .row .v-ptag {
+        display: inline;
+      }
+      .pick:has(#f-ptag:checked) .imp-ptag:not(:checked) + .row .cb,
+      .pick:has(#c-ptag:checked) .imp-ptag:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-ptag:checked) .imp-ptag:not(:checked) + .row .cb svg,
+      .pick:has(#c-ptag:checked) .imp-ptag:not(:checked) + .row .cb svg {
+        display: block;
+      }
+      .pick:has(#f-vuzmet:checked) .imp-vuzmet:not(:checked) + .row .via,
+      .pick:has(#c-vuzmet:checked) .imp-vuzmet:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-vuzmet:checked) .imp-vuzmet:not(:checked) + .row .v-vuzmet,
+      .pick:has(#c-vuzmet:checked) .imp-vuzmet:not(:checked) + .row .v-vuzmet {
+        display: inline;
+      }
+      .pick:has(#f-vuzmet:checked) .imp-vuzmet:not(:checked) + .row .cb,
+      .pick:has(#c-vuzmet:checked) .imp-vuzmet:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-vuzmet:checked) .imp-vuzmet:not(:checked) + .row .cb svg,
+      .pick:has(#c-vuzmet:checked) .imp-vuzmet:not(:checked) + .row .cb svg {
+        display: block;
+      }
+      .pick:has(#f-vuzpol:checked) .imp-vuzpol:not(:checked) + .row .via,
+      .pick:has(#c-vuzpol:checked) .imp-vuzpol:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-vuzpol:checked) .imp-vuzpol:not(:checked) + .row .v-vuzpol,
+      .pick:has(#c-vuzpol:checked) .imp-vuzpol:not(:checked) + .row .v-vuzpol {
+        display: inline;
+      }
+      .pick:has(#f-vuzpol:checked) .imp-vuzpol:not(:checked) + .row .cb,
+      .pick:has(#c-vuzpol:checked) .imp-vuzpol:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-vuzpol:checked) .imp-vuzpol:not(:checked) + .row .cb svg,
+      .pick:has(#c-vuzpol:checked) .imp-vuzpol:not(:checked) + .row .cb svg {
+        display: block;
+      }
+      .pick:has(#f-preprint:checked) .imp-preprint:not(:checked) + .row .via,
+      .pick:has(#c-preprint:checked) .imp-preprint:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-preprint:checked) .imp-preprint:not(:checked) + .row .v-preprint,
+      .pick:has(#c-preprint:checked) .imp-preprint:not(:checked) + .row .v-preprint {
+        display: inline;
+      }
+      .pick:has(#f-preprint:checked) .imp-preprint:not(:checked) + .row .cb,
+      .pick:has(#c-preprint:checked) .imp-preprint:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-preprint:checked) .imp-preprint:not(:checked) + .row .cb svg,
+      .pick:has(#c-preprint:checked) .imp-preprint:not(:checked) + .row .cb svg {
+        display: block;
+      }
+      .pick:has(#f-chernovik:checked) .imp-chernovik:not(:checked) + .row .via,
+      .pick:has(#c-chernovik:checked) .imp-chernovik:not(:checked) + .row .via {
+        display: flex;
+      }
+      .pick:has(#f-chernovik:checked) .imp-chernovik:not(:checked) + .row .v-chernovik,
+      .pick:has(#c-chernovik:checked) .imp-chernovik:not(:checked) + .row .v-chernovik {
+        display: inline;
+      }
+      .pick:has(#f-chernovik:checked) .imp-chernovik:not(:checked) + .row .cb,
+      .pick:has(#c-chernovik:checked) .imp-chernovik:not(:checked) + .row .cb {
+        background: #eeeefb;
+        border-color: #b9b9ee;
+        color: var(--accent);
+      }
+      .pick:has(#f-chernovik:checked) .imp-chernovik:not(:checked) + .row .cb svg,
+      .pick:has(#c-chernovik:checked) .imp-chernovik:not(:checked) + .row .cb svg {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stack">
+      <section>
+        <p class="cap">Источники папки</p>
+        <div
+          class="pop pick"
+          id="folder"
+          role="dialog"
+          aria-label="Источники папки"
+          data-shot="folder-sources"
+        >
+          <div class="hd">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/search.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i>
+            <input
+              class="q"
+              placeholder="Источник, область или тег"
+              aria-label="Поиск источника"
+              autocomplete="off"
+            />
+          </div>
+          <form>
+            <input class="ctl libctl" type="checkbox" id="f-lib" />
+            <div class="body">
+              <div class="top">
+                <div class="row lock" title="Документы папки доступны в любом её чате">
+                  <span
+                    class="tile"
+                    style="background: var(--accent-tint); color: var(--accent-ink)"
+                    ><i
+                      class="glyph"
+                      style="--glyph: url(../../assets/Icons/folder.svg); width: 16px; height: 16px"
+                      aria-hidden="true"
+                    ></i
+                  ></span>
+                  <span class="stack2"
+                    ><span class="nm">Документы папки</span
+                    ><span class="sub">6 документов</span></span
+                  >
+                  <span class="lockic" aria-label="Снять нельзя"
+                    ><i
+                      class="glyph"
+                      style="--glyph: url(../../assets/Icons/lock.svg); width: 16px; height: 16px"
+                      aria-hidden="true"
+                    ></i
+                  ></span>
+                </div>
+                <div class="sep"></div>
+                <label class="row all" for="f-lib">
+                  <span class="tile" style="background: var(--cite-tint); color: var(--cite)"
+                    ><i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/sources.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i
+                  ></span>
+                  <span class="stack2"
+                    ><span class="nm">Все источники</span
+                    ><span class="sub">14 источников</span></span
+                  >
+                  <span class="ck" aria-hidden="true"
+                    ><i
+                      class="glyph"
+                      style="--glyph: url(../../assets/Icons/check.svg); width: 16px; height: 16px"
+                      aria-hidden="true"
+                    ></i
+                  ></span>
+                </label>
+              </div>
+              <div class="sec" data-title="области">
+                <div class="g">Области</div>
+                <div class="item" data-k="теория">
+                  <input
+                    class="ctl opt area"
+                    type="checkbox"
+                    id="f-th"
+                    data-id="th"
+                    checked
+                  /><label class="row" for="f-th"
+                    ><span class="lead" style="background: var(--cite-tint); color: var(--cite)"
+                      >Т</span
+                    ><span class="stack2"><span class="nm">Теория</span></span
+                    ><span class="meta">4</span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="методы">
+                  <input class="ctl opt area" type="checkbox" id="f-me" data-id="me" /><label
+                    class="row"
+                    for="f-me"
+                    ><span class="lead" style="background: var(--cite-tint); color: var(--cite)"
+                      >М</span
+                    ><span class="stack2"><span class="nm">Методы</span></span
+                    ><span class="meta">1</span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="данные">
+                  <input class="ctl opt area" type="checkbox" id="f-da" data-id="da" /><label
+                    class="row"
+                    for="f-da"
+                    ><span class="lead" style="background: var(--cite-tint); color: var(--cite)"
+                      >Д</span
+                    ><span class="stack2"><span class="nm">Данные</span></span
+                    ><span class="meta">2</span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="требования">
+                  <input class="ctl opt area" type="checkbox" id="f-re" data-id="re" /><label
+                    class="row"
+                    for="f-re"
+                    ><span class="lead" style="background: var(--cite-tint); color: var(--cite)"
+                      >Т</span
+                    ><span class="stack2"><span class="nm">Требования</span></span
+                    ><span class="meta">3</span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="статистика">
+                  <input class="ctl opt area" type="checkbox" id="f-stat" data-id="stat" /><label
+                    class="row"
+                    for="f-stat"
+                    ><span class="lead" style="background: var(--cite-tint); color: var(--cite)"
+                      >С</span
+                    ><span class="stack2"><span class="nm">Статистика</span></span
+                    ><span class="meta">1</span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="этика ии">
+                  <input class="ctl opt area" type="checkbox" id="f-eth" data-id="eth" /><label
+                    class="row"
+                    for="f-eth"
+                    ><span class="lead" style="background: var(--cite-tint); color: var(--cite)"
+                      >Э</span
+                    ><span class="stack2"><span class="nm">Этика ИИ</span></span
+                    ><span class="meta">1</span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="педагогика">
+                  <input class="ctl opt area" type="checkbox" id="f-ped" data-id="ped" /><label
+                    class="row"
+                    for="f-ped"
+                    ><span class="lead" style="background: var(--cite-tint); color: var(--cite)"
+                      >П</span
+                    ><span class="stack2"><span class="nm">Педагогика</span></span
+                    ><span class="meta">1</span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="препринты">
+                  <input class="ctl opt area" type="checkbox" id="f-pre" data-id="pre" /><label
+                    class="row"
+                    for="f-pre"
+                    ><span class="lead" style="background: var(--cite-tint); color: var(--cite)"
+                      >П</span
+                    ><span class="stack2"><span class="nm">Препринты</span></span
+                    ><span class="meta">1</span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+              </div>
+              <div class="sec">
+                <div class="g">Теги</div>
+                <div class="item" data-k="курсовая/теория">
+                  <input class="ctl opt tag" type="checkbox" id="f-teoria" data-id="teoria" /><label
+                    class="row"
+                    for="f-teoria"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">курсовая/теория</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="курсовая/обзоры">
+                  <input class="ctl opt tag" type="checkbox" id="f-obzory" data-id="obzory" /><label
+                    class="row"
+                    for="f-obzory"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">курсовая/обзоры</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="курсовая/методы">
+                  <input class="ctl opt tag" type="checkbox" id="f-metody" data-id="metody" /><label
+                    class="row"
+                    for="f-metody"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">курсовая/методы</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="курсовая/данные">
+                  <input class="ctl opt tag" type="checkbox" id="f-dannye" data-id="dannye" /><label
+                    class="row"
+                    for="f-dannye"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">курсовая/данные</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="курсовая/статистика">
+                  <input class="ctl opt tag" type="checkbox" id="f-sttag" data-id="sttag" /><label
+                    class="row"
+                    for="f-sttag"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">курсовая/статистика</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="курсовая/этика">
+                  <input class="ctl opt tag" type="checkbox" id="f-etag" data-id="etag" /><label
+                    class="row"
+                    for="f-etag"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">курсовая/этика</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="курсовая/педагогика">
+                  <input class="ctl opt tag" type="checkbox" id="f-ptag" data-id="ptag" /><label
+                    class="row"
+                    for="f-ptag"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">курсовая/педагогика</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="вуз/методички">
+                  <input
+                    class="ctl opt tag"
+                    type="checkbox"
+                    id="f-vuzmet"
+                    data-id="vuzmet"
+                    checked
+                  /><label class="row" for="f-vuzmet"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">вуз/методички</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="вуз/положения">
+                  <input class="ctl opt tag" type="checkbox" id="f-vuzpol" data-id="vuzpol" /><label
+                    class="row"
+                    for="f-vuzpol"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">вуз/положения</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="препринт">
+                  <input
+                    class="ctl opt tag"
+                    type="checkbox"
+                    id="f-preprint"
+                    data-id="preprint"
+                    checked
+                  /><label class="row" for="f-preprint"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">препринт</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="черновик">
+                  <input
+                    class="ctl opt tag"
+                    type="checkbox"
+                    id="f-chernovik"
+                    data-id="chernovik"
+                  /><label class="row" for="f-chernovik"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">черновик</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+              </div>
+              <div class="sec">
+                <div class="g">Документы</div>
+                <div class="item" data-k="обзор методов машинного обучения">
+                  <input
+                    class="ctl opt doc imp-th imp-teoria"
+                    type="checkbox"
+                    id="f-d1"
+                    data-areas="th"
+                    data-tags="teoria"
+                  /><label class="row" for="f-d1"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Обзор методов машинного обучения</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-th">Теория</span
+                        ><span class="v tagv v-teoria">#курсовая/теория</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="глубокое обучение, монография">
+                  <input
+                    class="ctl opt doc imp-th imp-teoria"
+                    type="checkbox"
+                    id="f-d2"
+                    data-areas="th"
+                    data-tags="teoria"
+                  /><label class="row" for="f-d2"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Глубокое обучение, монография</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-th">Теория</span
+                        ><span class="v tagv v-teoria">#курсовая/теория</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="систематический обзор rag-систем">
+                  <input
+                    class="ctl opt doc imp-th imp-obzory"
+                    type="checkbox"
+                    id="f-d3"
+                    data-areas="th"
+                    data-tags="obzory"
+                  /><label class="row" for="f-d3"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Систематический обзор RAG-систем</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-th">Теория</span
+                        ><span class="v tagv v-obzory">#курсовая/обзоры</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="методы оценки моделей">
+                  <input
+                    class="ctl opt doc imp-me imp-metody"
+                    type="checkbox"
+                    id="f-d4"
+                    data-areas="me"
+                    data-tags="metody"
+                  /><label class="row" for="f-d4"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Методы оценки моделей</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-me">Методы</span
+                        ><span class="v tagv v-metody">#курсовая/методы</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="росстат, показатели образования">
+                  <input
+                    class="ctl opt doc imp-da imp-dannye"
+                    type="checkbox"
+                    id="f-d5"
+                    data-areas="da"
+                    data-tags="dannye"
+                  /><label class="row" for="f-d5"
+                    ><span class="lead doc" style="background: #e3f3ea; color: #15803d">XLS</span
+                    ><span class="stack2"
+                      ><span class="nm">Росстат, показатели образования</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-da">Данные</span
+                        ><span class="v tagv v-dannye">#курсовая/данные</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="опрос студентов, результаты">
+                  <input
+                    class="ctl opt doc imp-da imp-dannye"
+                    type="checkbox"
+                    id="f-d6"
+                    data-areas="da"
+                    data-tags="dannye"
+                  /><label class="row" for="f-d6"
+                    ><span class="lead doc" style="background: #e3f3ea; color: #15803d">CSV</span
+                    ><span class="stack2"
+                      ><span class="nm">Опрос студентов, результаты</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-da">Данные</span
+                        ><span class="v tagv v-dannye">#курсовая/данные</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="методичка кафедры">
+                  <input
+                    class="ctl opt doc imp-re imp-vuzmet"
+                    type="checkbox"
+                    id="f-d7"
+                    data-areas="re"
+                    data-tags="vuzmet"
+                  /><label class="row" for="f-d7"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Методичка кафедры</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-re">Требования</span
+                        ><span class="v tagv v-vuzmet">#вуз/методички</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="гост 7.32-2017">
+                  <input
+                    class="ctl opt doc imp-re imp-vuzmet"
+                    type="checkbox"
+                    id="f-d8"
+                    data-areas="re"
+                    data-tags="vuzmet"
+                  /><label class="row" for="f-d8"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">ГОСТ 7.32-2017</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-re">Требования</span
+                        ><span class="v tagv v-vuzmet">#вуз/методички</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="учебник по статистике">
+                  <input
+                    class="ctl opt doc imp-stat imp-sttag"
+                    type="checkbox"
+                    id="f-d9"
+                    data-areas="stat"
+                    data-tags="sttag"
+                  /><label class="row" for="f-d9"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Учебник по статистике</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-stat">Статистика</span
+                        ><span class="v tagv v-sttag">#курсовая/статистика</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="этика ии в образовании">
+                  <input
+                    class="ctl opt doc imp-eth imp-etag"
+                    type="checkbox"
+                    id="f-d10"
+                    data-areas="eth"
+                    data-tags="etag"
+                  /><label class="row" for="f-d10"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Этика ИИ в образовании</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-eth">Этика ИИ</span
+                        ><span class="v tagv v-etag">#курсовая/этика</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="педагогический дизайн курсов">
+                  <input
+                    class="ctl opt doc imp-ped imp-ptag"
+                    type="checkbox"
+                    id="f-d11"
+                    data-areas="ped"
+                    data-tags="ptag"
+                  /><label class="row" for="f-d11"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Педагогический дизайн курсов</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-ped">Педагогика</span
+                        ><span class="v tagv v-ptag">#курсовая/педагогика</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="положение о курсовых работах">
+                  <input
+                    class="ctl opt doc imp-re imp-vuzpol"
+                    type="checkbox"
+                    id="f-d12"
+                    data-areas="re"
+                    data-tags="vuzpol"
+                  /><label class="row" for="f-d12"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Положение о курсовых работах</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-re">Требования</span
+                        ><span class="v tagv v-vuzpol">#вуз/положения</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="препринт arxiv 2409.01234">
+                  <input
+                    class="ctl opt doc imp-th imp-pre imp-obzory imp-preprint"
+                    type="checkbox"
+                    id="f-d13"
+                    data-areas="th pre"
+                    data-tags="obzory preprint"
+                  /><label class="row" for="f-d13"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Препринт arXiv 2409.01234</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-th">Теория</span
+                        ><span class="cm cm-th-preprint">,</span
+                        ><span class="v area v-pre">Препринты</span
+                        ><span class="v tagv v-obzory">#курсовая/обзоры</span
+                        ><span class="v tagv v-preprint">#препринт</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="черновик введения">
+                  <input
+                    class="ctl opt doc imp-teoria imp-chernovik"
+                    type="checkbox"
+                    id="f-d14"
+                    data-areas=""
+                    data-tags="teoria chernovik"
+                  /><label class="row" for="f-d14"
+                    ><span class="lead doc" style="background: var(--info-tint); color: var(--info)"
+                      >DOC</span
+                    ><span class="stack2"
+                      ><span class="nm">Черновик введения</span
+                      ><span class="via"
+                        ><span class="dim">через</span
+                        ><span class="v tagv v-teoria">#курсовая/теория</span
+                        ><span class="v tagv v-chernovik">#черновик</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+              </div>
+              <div class="empty">Ничего не нашлось</div>
+            </div>
+            <div class="foot">
+              <p class="foot-lib">Ищет по всем источникам и документам папки</p>
+              <p class="foot-only">Не выбрано ни одного источника</p>
+              <p class="foot-sel">Выбрано 3 источника</p>
+              <button class="disc" type="reset">Сбросить</button>
+              <button class="btn" type="button">Готово</button>
+            </div>
+          </form>
+        </div>
+      </section>
 
-<section>
-<p class="cap">Источники папки</p>
-<div class="pop pick" id="folder" role="dialog" aria-label="Источники папки" data-shot="folder-sources">
-<div class="hd">
-<i class="glyph" style="--glyph:url(../../assets/Icons/search.svg);width:16px;height:16px" aria-hidden="true"></i>
-<input class="q" placeholder="Источник, область или тег" aria-label="Поиск источника" autocomplete="off">
-</div>
-<form>
-<input class="ctl libctl" type="checkbox" id="f-lib">
-<div class="body">
-<div class="top">
-<div class="row lock" title="Документы папки доступны в любом её чате">
-<span class="tile" style="background:var(--accent-tint);color:var(--accent-ink)"><i class="glyph" style="--glyph:url(../../assets/Icons/folder.svg);width:16px;height:16px" aria-hidden="true"></i></span>
-<span class="stack2"><span class="nm">Документы папки</span><span class="sub">6 документов</span></span>
-<span class="lockic" aria-label="Снять нельзя"><i class="glyph" style="--glyph:url(../../assets/Icons/lock.svg);width:16px;height:16px" aria-hidden="true"></i></span>
-</div>
-<div class="sep"></div>
-<label class="row all" for="f-lib">
-<span class="tile" style="background:var(--cite-tint);color:var(--cite)"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px" aria-hidden="true"></i></span>
-<span class="stack2"><span class="nm">Все источники</span><span class="sub">14 источников</span></span>
-<span class="ck" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i></span>
-</label>
-</div>
-<div class="sec" data-title="области">
-<div class="g">Области</div>
-<div class="item" data-k="теория"><input class="ctl opt area" type="checkbox" id="f-th" data-id="th" checked><label class="row" for="f-th"><span class="lead" style="background:var(--cite-tint);color:var(--cite)">Т</span><span class="stack2"><span class="nm">Теория</span></span><span class="meta">4</span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="методы"><input class="ctl opt area" type="checkbox" id="f-me" data-id="me"><label class="row" for="f-me"><span class="lead" style="background:var(--cite-tint);color:var(--cite)">М</span><span class="stack2"><span class="nm">Методы</span></span><span class="meta">1</span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="данные"><input class="ctl opt area" type="checkbox" id="f-da" data-id="da"><label class="row" for="f-da"><span class="lead" style="background:var(--cite-tint);color:var(--cite)">Д</span><span class="stack2"><span class="nm">Данные</span></span><span class="meta">2</span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="требования"><input class="ctl opt area" type="checkbox" id="f-re" data-id="re"><label class="row" for="f-re"><span class="lead" style="background:var(--cite-tint);color:var(--cite)">Т</span><span class="stack2"><span class="nm">Требования</span></span><span class="meta">3</span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="статистика"><input class="ctl opt area" type="checkbox" id="f-stat" data-id="stat"><label class="row" for="f-stat"><span class="lead" style="background:var(--cite-tint);color:var(--cite)">С</span><span class="stack2"><span class="nm">Статистика</span></span><span class="meta">1</span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="этика ии"><input class="ctl opt area" type="checkbox" id="f-eth" data-id="eth"><label class="row" for="f-eth"><span class="lead" style="background:var(--cite-tint);color:var(--cite)">Э</span><span class="stack2"><span class="nm">Этика ИИ</span></span><span class="meta">1</span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="педагогика"><input class="ctl opt area" type="checkbox" id="f-ped" data-id="ped"><label class="row" for="f-ped"><span class="lead" style="background:var(--cite-tint);color:var(--cite)">П</span><span class="stack2"><span class="nm">Педагогика</span></span><span class="meta">1</span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="препринты"><input class="ctl opt area" type="checkbox" id="f-pre" data-id="pre"><label class="row" for="f-pre"><span class="lead" style="background:var(--cite-tint);color:var(--cite)">П</span><span class="stack2"><span class="nm">Препринты</span></span><span class="meta">1</span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-</div>
-<div class="sec">
-<div class="g">Теги</div>
-<div class="item" data-k="курсовая/теория"><input class="ctl opt tag" type="checkbox" id="f-teoria" data-id="teoria"><label class="row" for="f-teoria"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/теория</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="курсовая/обзоры"><input class="ctl opt tag" type="checkbox" id="f-obzory" data-id="obzory"><label class="row" for="f-obzory"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/обзоры</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="курсовая/методы"><input class="ctl opt tag" type="checkbox" id="f-metody" data-id="metody"><label class="row" for="f-metody"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/методы</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="курсовая/данные"><input class="ctl opt tag" type="checkbox" id="f-dannye" data-id="dannye"><label class="row" for="f-dannye"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/данные</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="курсовая/статистика"><input class="ctl opt tag" type="checkbox" id="f-sttag" data-id="sttag"><label class="row" for="f-sttag"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/статистика</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="курсовая/этика"><input class="ctl opt tag" type="checkbox" id="f-etag" data-id="etag"><label class="row" for="f-etag"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/этика</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="курсовая/педагогика"><input class="ctl opt tag" type="checkbox" id="f-ptag" data-id="ptag"><label class="row" for="f-ptag"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/педагогика</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="вуз/методички"><input class="ctl opt tag" type="checkbox" id="f-vuzmet" data-id="vuzmet" checked><label class="row" for="f-vuzmet"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">вуз/методички</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="вуз/положения"><input class="ctl opt tag" type="checkbox" id="f-vuzpol" data-id="vuzpol"><label class="row" for="f-vuzpol"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">вуз/положения</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="препринт"><input class="ctl opt tag" type="checkbox" id="f-preprint" data-id="preprint" checked><label class="row" for="f-preprint"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">препринт</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="черновик"><input class="ctl opt tag" type="checkbox" id="f-chernovik" data-id="chernovik"><label class="row" for="f-chernovik"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">черновик</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-</div>
-<div class="sec">
-<div class="g">Документы</div>
-<div class="item" data-k="обзор методов машинного обучения"><input class="ctl opt doc imp-th imp-teoria" type="checkbox" id="f-d1" data-areas="th" data-tags="teoria"><label class="row" for="f-d1"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Обзор методов машинного обучения</span><span class="via"><span class="dim">через</span><span class="v area v-th">Теория</span><span class="v tagv v-teoria">#курсовая/теория</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="глубокое обучение, монография"><input class="ctl opt doc imp-th imp-teoria" type="checkbox" id="f-d2" data-areas="th" data-tags="teoria"><label class="row" for="f-d2"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Глубокое обучение, монография</span><span class="via"><span class="dim">через</span><span class="v area v-th">Теория</span><span class="v tagv v-teoria">#курсовая/теория</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="систематический обзор rag-систем"><input class="ctl opt doc imp-th imp-obzory" type="checkbox" id="f-d3" data-areas="th" data-tags="obzory"><label class="row" for="f-d3"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Систематический обзор RAG-систем</span><span class="via"><span class="dim">через</span><span class="v area v-th">Теория</span><span class="v tagv v-obzory">#курсовая/обзоры</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="методы оценки моделей"><input class="ctl opt doc imp-me imp-metody" type="checkbox" id="f-d4" data-areas="me" data-tags="metody"><label class="row" for="f-d4"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Методы оценки моделей</span><span class="via"><span class="dim">через</span><span class="v area v-me">Методы</span><span class="v tagv v-metody">#курсовая/методы</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="росстат, показатели образования"><input class="ctl opt doc imp-da imp-dannye" type="checkbox" id="f-d5" data-areas="da" data-tags="dannye"><label class="row" for="f-d5"><span class="lead doc" style="background:#E3F3EA;color:#15803D">XLS</span><span class="stack2"><span class="nm">Росстат, показатели образования</span><span class="via"><span class="dim">через</span><span class="v area v-da">Данные</span><span class="v tagv v-dannye">#курсовая/данные</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="опрос студентов, результаты"><input class="ctl opt doc imp-da imp-dannye" type="checkbox" id="f-d6" data-areas="da" data-tags="dannye"><label class="row" for="f-d6"><span class="lead doc" style="background:#E3F3EA;color:#15803D">CSV</span><span class="stack2"><span class="nm">Опрос студентов, результаты</span><span class="via"><span class="dim">через</span><span class="v area v-da">Данные</span><span class="v tagv v-dannye">#курсовая/данные</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="методичка кафедры"><input class="ctl opt doc imp-re imp-vuzmet" type="checkbox" id="f-d7" data-areas="re" data-tags="vuzmet"><label class="row" for="f-d7"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Методичка кафедры</span><span class="via"><span class="dim">через</span><span class="v area v-re">Требования</span><span class="v tagv v-vuzmet">#вуз/методички</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="гост 7.32-2017"><input class="ctl opt doc imp-re imp-vuzmet" type="checkbox" id="f-d8" data-areas="re" data-tags="vuzmet"><label class="row" for="f-d8"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">ГОСТ 7.32-2017</span><span class="via"><span class="dim">через</span><span class="v area v-re">Требования</span><span class="v tagv v-vuzmet">#вуз/методички</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="учебник по статистике"><input class="ctl opt doc imp-stat imp-sttag" type="checkbox" id="f-d9" data-areas="stat" data-tags="sttag"><label class="row" for="f-d9"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Учебник по статистике</span><span class="via"><span class="dim">через</span><span class="v area v-stat">Статистика</span><span class="v tagv v-sttag">#курсовая/статистика</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="этика ии в образовании"><input class="ctl opt doc imp-eth imp-etag" type="checkbox" id="f-d10" data-areas="eth" data-tags="etag"><label class="row" for="f-d10"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Этика ИИ в образовании</span><span class="via"><span class="dim">через</span><span class="v area v-eth">Этика ИИ</span><span class="v tagv v-etag">#курсовая/этика</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="педагогический дизайн курсов"><input class="ctl opt doc imp-ped imp-ptag" type="checkbox" id="f-d11" data-areas="ped" data-tags="ptag"><label class="row" for="f-d11"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Педагогический дизайн курсов</span><span class="via"><span class="dim">через</span><span class="v area v-ped">Педагогика</span><span class="v tagv v-ptag">#курсовая/педагогика</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="положение о курсовых работах"><input class="ctl opt doc imp-re imp-vuzpol" type="checkbox" id="f-d12" data-areas="re" data-tags="vuzpol"><label class="row" for="f-d12"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Положение о курсовых работах</span><span class="via"><span class="dim">через</span><span class="v area v-re">Требования</span><span class="v tagv v-vuzpol">#вуз/положения</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="препринт arxiv 2409.01234"><input class="ctl opt doc imp-th imp-pre imp-obzory imp-preprint" type="checkbox" id="f-d13" data-areas="th pre" data-tags="obzory preprint"><label class="row" for="f-d13"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Препринт arXiv 2409.01234</span><span class="via"><span class="dim">через</span><span class="v area v-th">Теория</span><span class="cm cm-th-preprint">,</span><span class="v area v-pre">Препринты</span><span class="v tagv v-obzory">#курсовая/обзоры</span><span class="v tagv v-preprint">#препринт</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="черновик введения"><input class="ctl opt doc imp-teoria imp-chernovik" type="checkbox" id="f-d14" data-areas="" data-tags="teoria chernovik"><label class="row" for="f-d14"><span class="lead doc" style="background:var(--info-tint);color:var(--info)">DOC</span><span class="stack2"><span class="nm">Черновик введения</span><span class="via"><span class="dim">через</span><span class="v tagv v-teoria">#курсовая/теория</span><span class="v tagv v-chernovik">#черновик</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-</div>
-<div class="empty">Ничего не нашлось</div>
-</div>
-<div class="foot">
-<p class="foot-lib">Ищет по всем источникам и документам папки</p>
-<p class="foot-only">Не выбрано ни одного источника</p>
-<p class="foot-sel">Выбрано 3 источника</p>
-<button class="disc" type="reset">Сбросить</button>
-<button class="btn" type="button">Готово</button>
-</div>
-</form>
-</div>
-</section>
-
-<section>
-<p class="cap">Источники чата</p>
-<div class="pop pick" id="chat" role="dialog" aria-label="Источники чата" data-shot="chat-sources">
-<div class="hd">
-<i class="glyph" style="--glyph:url(../../assets/Icons/search.svg);width:16px;height:16px" aria-hidden="true"></i>
-<input class="q" placeholder="Источник, область или тег" aria-label="Поиск источника" autocomplete="off">
-</div>
-<form>
-<input class="ctl libctl" type="checkbox" id="c-lib" checked>
-<div class="body">
-<div class="top">
-<div class="row lock" title="Документы папки доступны в любом её чате">
-<span class="tile" style="background:var(--accent-tint);color:var(--accent-ink)"><i class="glyph" style="--glyph:url(../../assets/Icons/folder.svg);width:16px;height:16px" aria-hidden="true"></i></span>
-<span class="stack2"><span class="nm">Документы папки</span><span class="sub">6 документов</span></span>
-<span class="lockic" aria-label="Снять нельзя"><i class="glyph" style="--glyph:url(../../assets/Icons/lock.svg);width:16px;height:16px" aria-hidden="true"></i></span>
-</div>
-<div class="row lock" title="Знания оркестратора всегда с ним — в любом чате">
-<span class="tile" style="background:#EEEEFB;color:var(--accent)"><i class="glyph" style="--glyph:url(../../assets/Icons/graduation-cap.svg);width:16px;height:16px" aria-hidden="true"></i></span>
-<span class="stack2"><span class="nm">Знания · Научный руководитель</span><span class="sub">Требования, Методы · 4 док.</span></span>
-<span class="lockic" aria-label="Снять нельзя"><i class="glyph" style="--glyph:url(../../assets/Icons/lock.svg);width:16px;height:16px" aria-hidden="true"></i></span>
-</div>
-<div class="sep"></div>
-<label class="row all" for="c-lib">
-<span class="tile" style="background:var(--cite-tint);color:var(--cite)"><i class="glyph" style="--glyph:url(../../assets/Icons/sources.svg);width:16px;height:16px" aria-hidden="true"></i></span>
-<span class="stack2"><span class="nm">Все источники</span><span class="sub">14 источников</span></span>
-<span class="ck" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i></span>
-</label>
-</div>
-<div class="sec" data-title="области">
-<div class="g">Области</div>
-<div class="item" data-k="теория"><input class="ctl opt area" type="checkbox" id="c-th" data-id="th"><label class="row" for="c-th"><span class="lead" style="background:var(--cite-tint);color:var(--cite)">Т</span><span class="stack2"><span class="nm">Теория</span></span><span class="meta">4</span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="методы"><input class="ctl opt area" type="checkbox" id="c-me" data-id="me"><label class="row" for="c-me"><span class="lead" style="background:var(--cite-tint);color:var(--cite)">М</span><span class="stack2"><span class="nm">Методы</span></span><span class="meta">1</span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="данные"><input class="ctl opt area" type="checkbox" id="c-da" data-id="da"><label class="row" for="c-da"><span class="lead" style="background:var(--cite-tint);color:var(--cite)">Д</span><span class="stack2"><span class="nm">Данные</span></span><span class="meta">2</span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="требования"><input class="ctl opt area" type="checkbox" id="c-re" data-id="re"><label class="row" for="c-re"><span class="lead" style="background:var(--cite-tint);color:var(--cite)">Т</span><span class="stack2"><span class="nm">Требования</span></span><span class="meta">3</span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="статистика"><input class="ctl opt area" type="checkbox" id="c-stat" data-id="stat"><label class="row" for="c-stat"><span class="lead" style="background:var(--cite-tint);color:var(--cite)">С</span><span class="stack2"><span class="nm">Статистика</span></span><span class="meta">1</span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="этика ии"><input class="ctl opt area" type="checkbox" id="c-eth" data-id="eth"><label class="row" for="c-eth"><span class="lead" style="background:var(--cite-tint);color:var(--cite)">Э</span><span class="stack2"><span class="nm">Этика ИИ</span></span><span class="meta">1</span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="педагогика"><input class="ctl opt area" type="checkbox" id="c-ped" data-id="ped"><label class="row" for="c-ped"><span class="lead" style="background:var(--cite-tint);color:var(--cite)">П</span><span class="stack2"><span class="nm">Педагогика</span></span><span class="meta">1</span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="препринты"><input class="ctl opt area" type="checkbox" id="c-pre" data-id="pre"><label class="row" for="c-pre"><span class="lead" style="background:var(--cite-tint);color:var(--cite)">П</span><span class="stack2"><span class="nm">Препринты</span></span><span class="meta">1</span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-</div>
-<div class="sec">
-<div class="g">Теги</div>
-<div class="item" data-k="курсовая/теория"><input class="ctl opt tag" type="checkbox" id="c-teoria" data-id="teoria"><label class="row" for="c-teoria"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/теория</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="курсовая/обзоры"><input class="ctl opt tag" type="checkbox" id="c-obzory" data-id="obzory"><label class="row" for="c-obzory"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/обзоры</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="курсовая/методы"><input class="ctl opt tag" type="checkbox" id="c-metody" data-id="metody"><label class="row" for="c-metody"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/методы</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="курсовая/данные"><input class="ctl opt tag" type="checkbox" id="c-dannye" data-id="dannye"><label class="row" for="c-dannye"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/данные</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="курсовая/статистика"><input class="ctl opt tag" type="checkbox" id="c-sttag" data-id="sttag"><label class="row" for="c-sttag"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/статистика</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="курсовая/этика"><input class="ctl opt tag" type="checkbox" id="c-etag" data-id="etag"><label class="row" for="c-etag"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/этика</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="курсовая/педагогика"><input class="ctl opt tag" type="checkbox" id="c-ptag" data-id="ptag"><label class="row" for="c-ptag"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">курсовая/педагогика</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="вуз/методички"><input class="ctl opt tag" type="checkbox" id="c-vuzmet" data-id="vuzmet"><label class="row" for="c-vuzmet"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">вуз/методички</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="вуз/положения"><input class="ctl opt tag" type="checkbox" id="c-vuzpol" data-id="vuzpol"><label class="row" for="c-vuzpol"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">вуз/положения</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="препринт"><input class="ctl opt tag" type="checkbox" id="c-preprint" data-id="preprint"><label class="row" for="c-preprint"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">препринт</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="черновик"><input class="ctl opt tag" type="checkbox" id="c-chernovik" data-id="chernovik"><label class="row" for="c-chernovik"><span class="lead hash" style="background:#EEEEFB;color:#6D28D9">#</span><span class="stack2"><span class="nm">черновик</span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-</div>
-<div class="sec">
-<div class="g">Документы</div>
-<div class="item" data-k="обзор методов машинного обучения"><input class="ctl opt doc imp-th imp-teoria" type="checkbox" id="c-d1" data-areas="th" data-tags="teoria"><label class="row" for="c-d1"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Обзор методов машинного обучения</span><span class="via"><span class="dim">через</span><span class="v area v-th">Теория</span><span class="v tagv v-teoria">#курсовая/теория</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="глубокое обучение, монография"><input class="ctl opt doc imp-th imp-teoria" type="checkbox" id="c-d2" data-areas="th" data-tags="teoria"><label class="row" for="c-d2"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Глубокое обучение, монография</span><span class="via"><span class="dim">через</span><span class="v area v-th">Теория</span><span class="v tagv v-teoria">#курсовая/теория</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="систематический обзор rag-систем"><input class="ctl opt doc imp-th imp-obzory" type="checkbox" id="c-d3" data-areas="th" data-tags="obzory"><label class="row" for="c-d3"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Систематический обзор RAG-систем</span><span class="via"><span class="dim">через</span><span class="v area v-th">Теория</span><span class="v tagv v-obzory">#курсовая/обзоры</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="методы оценки моделей"><input class="ctl opt doc imp-me imp-metody" type="checkbox" id="c-d4" data-areas="me" data-tags="metody"><label class="row" for="c-d4"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Методы оценки моделей</span><span class="via"><span class="dim">через</span><span class="v area v-me">Методы</span><span class="v tagv v-metody">#курсовая/методы</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="росстат, показатели образования"><input class="ctl opt doc imp-da imp-dannye" type="checkbox" id="c-d5" data-areas="da" data-tags="dannye"><label class="row" for="c-d5"><span class="lead doc" style="background:#E3F3EA;color:#15803D">XLS</span><span class="stack2"><span class="nm">Росстат, показатели образования</span><span class="via"><span class="dim">через</span><span class="v area v-da">Данные</span><span class="v tagv v-dannye">#курсовая/данные</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="опрос студентов, результаты"><input class="ctl opt doc imp-da imp-dannye" type="checkbox" id="c-d6" data-areas="da" data-tags="dannye"><label class="row" for="c-d6"><span class="lead doc" style="background:#E3F3EA;color:#15803D">CSV</span><span class="stack2"><span class="nm">Опрос студентов, результаты</span><span class="via"><span class="dim">через</span><span class="v area v-da">Данные</span><span class="v tagv v-dannye">#курсовая/данные</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="методичка кафедры"><input class="ctl opt doc imp-re imp-vuzmet" type="checkbox" id="c-d7" data-areas="re" data-tags="vuzmet"><label class="row" for="c-d7"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Методичка кафедры</span><span class="via"><span class="dim">через</span><span class="v area v-re">Требования</span><span class="v tagv v-vuzmet">#вуз/методички</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="гост 7.32-2017"><input class="ctl opt doc imp-re imp-vuzmet" type="checkbox" id="c-d8" data-areas="re" data-tags="vuzmet"><label class="row" for="c-d8"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">ГОСТ 7.32-2017</span><span class="via"><span class="dim">через</span><span class="v area v-re">Требования</span><span class="v tagv v-vuzmet">#вуз/методички</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="учебник по статистике"><input class="ctl opt doc imp-stat imp-sttag" type="checkbox" id="c-d9" data-areas="stat" data-tags="sttag"><label class="row" for="c-d9"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Учебник по статистике</span><span class="via"><span class="dim">через</span><span class="v area v-stat">Статистика</span><span class="v tagv v-sttag">#курсовая/статистика</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="этика ии в образовании"><input class="ctl opt doc imp-eth imp-etag" type="checkbox" id="c-d10" data-areas="eth" data-tags="etag"><label class="row" for="c-d10"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Этика ИИ в образовании</span><span class="via"><span class="dim">через</span><span class="v area v-eth">Этика ИИ</span><span class="v tagv v-etag">#курсовая/этика</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="педагогический дизайн курсов"><input class="ctl opt doc imp-ped imp-ptag" type="checkbox" id="c-d11" data-areas="ped" data-tags="ptag"><label class="row" for="c-d11"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Педагогический дизайн курсов</span><span class="via"><span class="dim">через</span><span class="v area v-ped">Педагогика</span><span class="v tagv v-ptag">#курсовая/педагогика</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="положение о курсовых работах"><input class="ctl opt doc imp-re imp-vuzpol" type="checkbox" id="c-d12" data-areas="re" data-tags="vuzpol"><label class="row" for="c-d12"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Положение о курсовых работах</span><span class="via"><span class="dim">через</span><span class="v area v-re">Требования</span><span class="v tagv v-vuzpol">#вуз/положения</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="препринт arxiv 2409.01234"><input class="ctl opt doc imp-th imp-pre imp-obzory imp-preprint" type="checkbox" id="c-d13" data-areas="th pre" data-tags="obzory preprint"><label class="row" for="c-d13"><span class="lead doc" style="background:var(--danger-tint);color:var(--danger)">PDF</span><span class="stack2"><span class="nm">Препринт arXiv 2409.01234</span><span class="via"><span class="dim">через</span><span class="v area v-th">Теория</span><span class="cm cm-th-preprint">,</span><span class="v area v-pre">Препринты</span><span class="v tagv v-obzory">#курсовая/обзоры</span><span class="v tagv v-preprint">#препринт</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-<div class="item" data-k="черновик введения"><input class="ctl opt doc imp-teoria imp-chernovik" type="checkbox" id="c-d14" data-areas="" data-tags="teoria chernovik"><label class="row" for="c-d14"><span class="lead doc" style="background:var(--info-tint);color:var(--info)">DOC</span><span class="stack2"><span class="nm">Черновик введения</span><span class="via"><span class="dim">через</span><span class="v tagv v-teoria">#курсовая/теория</span><span class="v tagv v-chernovik">#черновик</span></span></span><span class="cb"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:12px;height:12px" aria-hidden="true"></i></span></label></div>
-</div>
-<div class="empty">Ничего не нашлось</div>
-</div>
-<div class="foot">
-<p class="foot-lib">Ищет по всем источникам и документам папки</p>
-<p class="foot-only">Не выбрано ни одного источника</p>
-<p class="foot-sel">Не выбрано ни одного источника</p>
-<button class="disc" type="reset">Сбросить</button>
-<button class="btn" type="button">Готово</button>
-</div>
-</form>
-</div>
-</section>
-
-</div>
-<script>
-(function () {
-  function chosen(n) {
-    if (n === 0) return 'Не выбрано ни одного источника';
-    var mod10 = n % 10, mod100 = n % 100;
-    var one = mod10 === 1 && mod100 !== 11;
-    var word = one ? 'источник' : mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20) ? 'источника' : 'источников';
-    return (one ? 'Выбран ' : 'Выбрано ') + n + ' ' + word;
-  }
-  function paint(pick) {
-    var n = pick.querySelectorAll('.opt:checked').length;
-    var line = pick.querySelector('.foot-sel');
-    if (line) line.textContent = chosen(n);
-  }
-  [].forEach.call(document.querySelectorAll('.pick'), function (pick) {
-    var form = pick.querySelector('form');
-    var q = pick.querySelector('.q');
-    form.addEventListener('change', function (e) {
-      if (e.target.classList.contains('opt') && e.target.checked) form.querySelector('.libctl').checked = false;
-      paint(pick);
-    });
-    form.querySelector('.disc').addEventListener('click', function (e) {
-      e.preventDefault();
-      [].forEach.call(form.querySelectorAll('.opt,.libctl'), function (el) { el.checked = false; });
-      paint(pick);
-    });
-    q.addEventListener('input', function () {
-      var s = q.value.trim().toLowerCase();
-      var top = pick.querySelector('.top');
-      if (top) top.hidden = !!s;
-      var shown = 0;
-      [].forEach.call(pick.querySelectorAll('.sec'), function (sec) {
-        var n = 0;
-        [].forEach.call(sec.querySelectorAll('.item'), function (item) {
-          var ok = !s || (item.dataset.k || '').indexOf(s) >= 0;
-          item.hidden = !ok;
-          if (ok) n += 1;
+      <section>
+        <p class="cap">Источники чата</p>
+        <div
+          class="pop pick"
+          id="chat"
+          role="dialog"
+          aria-label="Источники чата"
+          data-shot="chat-sources"
+        >
+          <div class="hd">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/search.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i>
+            <input
+              class="q"
+              placeholder="Источник, область или тег"
+              aria-label="Поиск источника"
+              autocomplete="off"
+            />
+          </div>
+          <form>
+            <input class="ctl libctl" type="checkbox" id="c-lib" checked />
+            <div class="body">
+              <div class="top">
+                <div class="row lock" title="Документы папки доступны в любом её чате">
+                  <span
+                    class="tile"
+                    style="background: var(--accent-tint); color: var(--accent-ink)"
+                    ><i
+                      class="glyph"
+                      style="--glyph: url(../../assets/Icons/folder.svg); width: 16px; height: 16px"
+                      aria-hidden="true"
+                    ></i
+                  ></span>
+                  <span class="stack2"
+                    ><span class="nm">Документы папки</span
+                    ><span class="sub">6 документов</span></span
+                  >
+                  <span class="lockic" aria-label="Снять нельзя"
+                    ><i
+                      class="glyph"
+                      style="--glyph: url(../../assets/Icons/lock.svg); width: 16px; height: 16px"
+                      aria-hidden="true"
+                    ></i
+                  ></span>
+                </div>
+                <div class="row lock" title="Знания оркестратора всегда с ним — в любом чате">
+                  <span class="tile" style="background: #eeeefb; color: var(--accent)"
+                    ><i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/graduation-cap.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i
+                  ></span>
+                  <span class="stack2"
+                    ><span class="nm">Знания · Научный руководитель</span
+                    ><span class="sub">Требования, Методы · 4 док.</span></span
+                  >
+                  <span class="lockic" aria-label="Снять нельзя"
+                    ><i
+                      class="glyph"
+                      style="--glyph: url(../../assets/Icons/lock.svg); width: 16px; height: 16px"
+                      aria-hidden="true"
+                    ></i
+                  ></span>
+                </div>
+                <div class="sep"></div>
+                <label class="row all" for="c-lib">
+                  <span class="tile" style="background: var(--cite-tint); color: var(--cite)"
+                    ><i
+                      class="glyph"
+                      style="
+                        --glyph: url(../../assets/Icons/sources.svg);
+                        width: 16px;
+                        height: 16px;
+                      "
+                      aria-hidden="true"
+                    ></i
+                  ></span>
+                  <span class="stack2"
+                    ><span class="nm">Все источники</span
+                    ><span class="sub">14 источников</span></span
+                  >
+                  <span class="ck" aria-hidden="true"
+                    ><i
+                      class="glyph"
+                      style="--glyph: url(../../assets/Icons/check.svg); width: 16px; height: 16px"
+                      aria-hidden="true"
+                    ></i
+                  ></span>
+                </label>
+              </div>
+              <div class="sec" data-title="области">
+                <div class="g">Области</div>
+                <div class="item" data-k="теория">
+                  <input class="ctl opt area" type="checkbox" id="c-th" data-id="th" /><label
+                    class="row"
+                    for="c-th"
+                    ><span class="lead" style="background: var(--cite-tint); color: var(--cite)"
+                      >Т</span
+                    ><span class="stack2"><span class="nm">Теория</span></span
+                    ><span class="meta">4</span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="методы">
+                  <input class="ctl opt area" type="checkbox" id="c-me" data-id="me" /><label
+                    class="row"
+                    for="c-me"
+                    ><span class="lead" style="background: var(--cite-tint); color: var(--cite)"
+                      >М</span
+                    ><span class="stack2"><span class="nm">Методы</span></span
+                    ><span class="meta">1</span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="данные">
+                  <input class="ctl opt area" type="checkbox" id="c-da" data-id="da" /><label
+                    class="row"
+                    for="c-da"
+                    ><span class="lead" style="background: var(--cite-tint); color: var(--cite)"
+                      >Д</span
+                    ><span class="stack2"><span class="nm">Данные</span></span
+                    ><span class="meta">2</span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="требования">
+                  <input class="ctl opt area" type="checkbox" id="c-re" data-id="re" /><label
+                    class="row"
+                    for="c-re"
+                    ><span class="lead" style="background: var(--cite-tint); color: var(--cite)"
+                      >Т</span
+                    ><span class="stack2"><span class="nm">Требования</span></span
+                    ><span class="meta">3</span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="статистика">
+                  <input class="ctl opt area" type="checkbox" id="c-stat" data-id="stat" /><label
+                    class="row"
+                    for="c-stat"
+                    ><span class="lead" style="background: var(--cite-tint); color: var(--cite)"
+                      >С</span
+                    ><span class="stack2"><span class="nm">Статистика</span></span
+                    ><span class="meta">1</span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="этика ии">
+                  <input class="ctl opt area" type="checkbox" id="c-eth" data-id="eth" /><label
+                    class="row"
+                    for="c-eth"
+                    ><span class="lead" style="background: var(--cite-tint); color: var(--cite)"
+                      >Э</span
+                    ><span class="stack2"><span class="nm">Этика ИИ</span></span
+                    ><span class="meta">1</span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="педагогика">
+                  <input class="ctl opt area" type="checkbox" id="c-ped" data-id="ped" /><label
+                    class="row"
+                    for="c-ped"
+                    ><span class="lead" style="background: var(--cite-tint); color: var(--cite)"
+                      >П</span
+                    ><span class="stack2"><span class="nm">Педагогика</span></span
+                    ><span class="meta">1</span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="препринты">
+                  <input class="ctl opt area" type="checkbox" id="c-pre" data-id="pre" /><label
+                    class="row"
+                    for="c-pre"
+                    ><span class="lead" style="background: var(--cite-tint); color: var(--cite)"
+                      >П</span
+                    ><span class="stack2"><span class="nm">Препринты</span></span
+                    ><span class="meta">1</span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+              </div>
+              <div class="sec">
+                <div class="g">Теги</div>
+                <div class="item" data-k="курсовая/теория">
+                  <input class="ctl opt tag" type="checkbox" id="c-teoria" data-id="teoria" /><label
+                    class="row"
+                    for="c-teoria"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">курсовая/теория</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="курсовая/обзоры">
+                  <input class="ctl opt tag" type="checkbox" id="c-obzory" data-id="obzory" /><label
+                    class="row"
+                    for="c-obzory"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">курсовая/обзоры</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="курсовая/методы">
+                  <input class="ctl opt tag" type="checkbox" id="c-metody" data-id="metody" /><label
+                    class="row"
+                    for="c-metody"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">курсовая/методы</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="курсовая/данные">
+                  <input class="ctl opt tag" type="checkbox" id="c-dannye" data-id="dannye" /><label
+                    class="row"
+                    for="c-dannye"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">курсовая/данные</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="курсовая/статистика">
+                  <input class="ctl opt tag" type="checkbox" id="c-sttag" data-id="sttag" /><label
+                    class="row"
+                    for="c-sttag"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">курсовая/статистика</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="курсовая/этика">
+                  <input class="ctl opt tag" type="checkbox" id="c-etag" data-id="etag" /><label
+                    class="row"
+                    for="c-etag"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">курсовая/этика</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="курсовая/педагогика">
+                  <input class="ctl opt tag" type="checkbox" id="c-ptag" data-id="ptag" /><label
+                    class="row"
+                    for="c-ptag"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">курсовая/педагогика</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="вуз/методички">
+                  <input class="ctl opt tag" type="checkbox" id="c-vuzmet" data-id="vuzmet" /><label
+                    class="row"
+                    for="c-vuzmet"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">вуз/методички</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="вуз/положения">
+                  <input class="ctl opt tag" type="checkbox" id="c-vuzpol" data-id="vuzpol" /><label
+                    class="row"
+                    for="c-vuzpol"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">вуз/положения</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="препринт">
+                  <input
+                    class="ctl opt tag"
+                    type="checkbox"
+                    id="c-preprint"
+                    data-id="preprint"
+                  /><label class="row" for="c-preprint"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">препринт</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="черновик">
+                  <input
+                    class="ctl opt tag"
+                    type="checkbox"
+                    id="c-chernovik"
+                    data-id="chernovik"
+                  /><label class="row" for="c-chernovik"
+                    ><span class="lead hash" style="background: #eeeefb; color: #6d28d9">#</span
+                    ><span class="stack2"><span class="nm">черновик</span></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+              </div>
+              <div class="sec">
+                <div class="g">Документы</div>
+                <div class="item" data-k="обзор методов машинного обучения">
+                  <input
+                    class="ctl opt doc imp-th imp-teoria"
+                    type="checkbox"
+                    id="c-d1"
+                    data-areas="th"
+                    data-tags="teoria"
+                  /><label class="row" for="c-d1"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Обзор методов машинного обучения</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-th">Теория</span
+                        ><span class="v tagv v-teoria">#курсовая/теория</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="глубокое обучение, монография">
+                  <input
+                    class="ctl opt doc imp-th imp-teoria"
+                    type="checkbox"
+                    id="c-d2"
+                    data-areas="th"
+                    data-tags="teoria"
+                  /><label class="row" for="c-d2"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Глубокое обучение, монография</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-th">Теория</span
+                        ><span class="v tagv v-teoria">#курсовая/теория</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="систематический обзор rag-систем">
+                  <input
+                    class="ctl opt doc imp-th imp-obzory"
+                    type="checkbox"
+                    id="c-d3"
+                    data-areas="th"
+                    data-tags="obzory"
+                  /><label class="row" for="c-d3"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Систематический обзор RAG-систем</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-th">Теория</span
+                        ><span class="v tagv v-obzory">#курсовая/обзоры</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="методы оценки моделей">
+                  <input
+                    class="ctl opt doc imp-me imp-metody"
+                    type="checkbox"
+                    id="c-d4"
+                    data-areas="me"
+                    data-tags="metody"
+                  /><label class="row" for="c-d4"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Методы оценки моделей</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-me">Методы</span
+                        ><span class="v tagv v-metody">#курсовая/методы</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="росстат, показатели образования">
+                  <input
+                    class="ctl opt doc imp-da imp-dannye"
+                    type="checkbox"
+                    id="c-d5"
+                    data-areas="da"
+                    data-tags="dannye"
+                  /><label class="row" for="c-d5"
+                    ><span class="lead doc" style="background: #e3f3ea; color: #15803d">XLS</span
+                    ><span class="stack2"
+                      ><span class="nm">Росстат, показатели образования</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-da">Данные</span
+                        ><span class="v tagv v-dannye">#курсовая/данные</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="опрос студентов, результаты">
+                  <input
+                    class="ctl opt doc imp-da imp-dannye"
+                    type="checkbox"
+                    id="c-d6"
+                    data-areas="da"
+                    data-tags="dannye"
+                  /><label class="row" for="c-d6"
+                    ><span class="lead doc" style="background: #e3f3ea; color: #15803d">CSV</span
+                    ><span class="stack2"
+                      ><span class="nm">Опрос студентов, результаты</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-da">Данные</span
+                        ><span class="v tagv v-dannye">#курсовая/данные</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="методичка кафедры">
+                  <input
+                    class="ctl opt doc imp-re imp-vuzmet"
+                    type="checkbox"
+                    id="c-d7"
+                    data-areas="re"
+                    data-tags="vuzmet"
+                  /><label class="row" for="c-d7"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Методичка кафедры</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-re">Требования</span
+                        ><span class="v tagv v-vuzmet">#вуз/методички</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="гост 7.32-2017">
+                  <input
+                    class="ctl opt doc imp-re imp-vuzmet"
+                    type="checkbox"
+                    id="c-d8"
+                    data-areas="re"
+                    data-tags="vuzmet"
+                  /><label class="row" for="c-d8"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">ГОСТ 7.32-2017</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-re">Требования</span
+                        ><span class="v tagv v-vuzmet">#вуз/методички</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="учебник по статистике">
+                  <input
+                    class="ctl opt doc imp-stat imp-sttag"
+                    type="checkbox"
+                    id="c-d9"
+                    data-areas="stat"
+                    data-tags="sttag"
+                  /><label class="row" for="c-d9"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Учебник по статистике</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-stat">Статистика</span
+                        ><span class="v tagv v-sttag">#курсовая/статистика</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="этика ии в образовании">
+                  <input
+                    class="ctl opt doc imp-eth imp-etag"
+                    type="checkbox"
+                    id="c-d10"
+                    data-areas="eth"
+                    data-tags="etag"
+                  /><label class="row" for="c-d10"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Этика ИИ в образовании</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-eth">Этика ИИ</span
+                        ><span class="v tagv v-etag">#курсовая/этика</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="педагогический дизайн курсов">
+                  <input
+                    class="ctl opt doc imp-ped imp-ptag"
+                    type="checkbox"
+                    id="c-d11"
+                    data-areas="ped"
+                    data-tags="ptag"
+                  /><label class="row" for="c-d11"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Педагогический дизайн курсов</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-ped">Педагогика</span
+                        ><span class="v tagv v-ptag">#курсовая/педагогика</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="положение о курсовых работах">
+                  <input
+                    class="ctl opt doc imp-re imp-vuzpol"
+                    type="checkbox"
+                    id="c-d12"
+                    data-areas="re"
+                    data-tags="vuzpol"
+                  /><label class="row" for="c-d12"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Положение о курсовых работах</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-re">Требования</span
+                        ><span class="v tagv v-vuzpol">#вуз/положения</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="препринт arxiv 2409.01234">
+                  <input
+                    class="ctl opt doc imp-th imp-pre imp-obzory imp-preprint"
+                    type="checkbox"
+                    id="c-d13"
+                    data-areas="th pre"
+                    data-tags="obzory preprint"
+                  /><label class="row" for="c-d13"
+                    ><span
+                      class="lead doc"
+                      style="background: var(--danger-tint); color: var(--danger)"
+                      >PDF</span
+                    ><span class="stack2"
+                      ><span class="nm">Препринт arXiv 2409.01234</span
+                      ><span class="via"
+                        ><span class="dim">через</span><span class="v area v-th">Теория</span
+                        ><span class="cm cm-th-preprint">,</span
+                        ><span class="v area v-pre">Препринты</span
+                        ><span class="v tagv v-obzory">#курсовая/обзоры</span
+                        ><span class="v tagv v-preprint">#препринт</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+                <div class="item" data-k="черновик введения">
+                  <input
+                    class="ctl opt doc imp-teoria imp-chernovik"
+                    type="checkbox"
+                    id="c-d14"
+                    data-areas=""
+                    data-tags="teoria chernovik"
+                  /><label class="row" for="c-d14"
+                    ><span class="lead doc" style="background: var(--info-tint); color: var(--info)"
+                      >DOC</span
+                    ><span class="stack2"
+                      ><span class="nm">Черновик введения</span
+                      ><span class="via"
+                        ><span class="dim">через</span
+                        ><span class="v tagv v-teoria">#курсовая/теория</span
+                        ><span class="v tagv v-chernovik">#черновик</span></span
+                      ></span
+                    ><span class="cb"
+                      ><i
+                        class="glyph"
+                        style="
+                          --glyph: url(../../assets/Icons/check.svg);
+                          width: 12px;
+                          height: 12px;
+                        "
+                        aria-hidden="true"
+                      ></i></span
+                  ></label>
+                </div>
+              </div>
+              <div class="empty">Ничего не нашлось</div>
+            </div>
+            <div class="foot">
+              <p class="foot-lib">Ищет по всем источникам и документам папки</p>
+              <p class="foot-only">Не выбрано ни одного источника</p>
+              <p class="foot-sel">Не выбрано ни одного источника</p>
+              <button class="disc" type="reset">Сбросить</button>
+              <button class="btn" type="button">Готово</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+    <script>
+      (function () {
+        function chosen(n) {
+          if (n === 0) return "Не выбрано ни одного источника";
+          var mod10 = n % 10,
+            mod100 = n % 100;
+          var one = mod10 === 1 && mod100 !== 11;
+          var word = one
+            ? "источник"
+            : mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)
+              ? "источника"
+              : "источников";
+          return (one ? "Выбран " : "Выбрано ") + n + " " + word;
+        }
+        function paint(pick) {
+          var n = pick.querySelectorAll(".opt:checked").length;
+          var line = pick.querySelector(".foot-sel");
+          if (line) line.textContent = chosen(n);
+        }
+        [].forEach.call(document.querySelectorAll(".pick"), function (pick) {
+          var form = pick.querySelector("form");
+          var q = pick.querySelector(".q");
+          form.addEventListener("change", function (e) {
+            if (e.target.classList.contains("opt") && e.target.checked)
+              form.querySelector(".libctl").checked = false;
+            paint(pick);
+          });
+          form.querySelector(".disc").addEventListener("click", function (e) {
+            e.preventDefault();
+            [].forEach.call(form.querySelectorAll(".opt,.libctl"), function (el) {
+              el.checked = false;
+            });
+            paint(pick);
+          });
+          q.addEventListener("input", function () {
+            var s = q.value.trim().toLowerCase();
+            var top = pick.querySelector(".top");
+            if (top) top.hidden = !!s;
+            var shown = 0;
+            [].forEach.call(pick.querySelectorAll(".sec"), function (sec) {
+              var n = 0;
+              [].forEach.call(sec.querySelectorAll(".item"), function (item) {
+                var ok = !s || (item.dataset.k || "").indexOf(s) >= 0;
+                item.hidden = !ok;
+                if (ok) n += 1;
+              });
+              sec.hidden = n === 0;
+              shown += n;
+            });
+            pick.querySelector(".empty").style.display = s && !shown ? "block" : "none";
+          });
+          paint(pick);
         });
-        sec.hidden = n === 0;
-        shown += n;
-      });
-      pick.querySelector('.empty').style.display = s && !shown ? 'block' : 'none';
-    });
-    paint(pick);
-  });
-})();
-</script>
-</body>
+      })();
+    </script>
+  </body>
 </html>

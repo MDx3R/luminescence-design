@@ -1,73 +1,269 @@
 <!-- @dsCard group="Поиск и ввод" height=560 -->
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><title>Picker</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<style>
-body{margin:0;padding:20px 24px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-button{font:inherit;cursor:pointer}
-.stage{display:flex;align-items:flex-start;gap:var(--space-8);flex-wrap:wrap}
-.use{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2)}
-.cap{margin:0;font-size:12px;line-height:1.35;color:var(--subtle)}
-.sw{height:var(--row-h);display:inline-flex;align-items:center;gap:var(--space-2);padding:0 6px;border:0;border-radius:7px;background:var(--hover);color:var(--ink);text-align:left}
-.tile{width:20px;height:20px;flex:0 0 20px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
-.sw b{font-size:16px;font-weight:600;line-height:1.4}
-.pick{width:var(--sidebar-w);display:flex;flex-direction:column;overflow:hidden}
-.hd{display:flex;align-items:center;gap:var(--space-2);height:var(--palette-row-h);flex:0 0 auto;padding:0 var(--space-3);border-bottom:1px solid var(--line)}
-.hd svg{flex:0 0 auto;color:var(--subtle)}
-.hd input{flex:1 1 0;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:16px;color:var(--ink)}
-.hd input::placeholder{color:var(--faint)}
-.body{padding:2px var(--space-1\.5) var(--space-1\.5)}
-.g{padding:10px var(--space-2) var(--space-1);font-size:12px;line-height:1.35;color:var(--faint)}
-.row{display:flex;align-items:center;gap:10px;width:100%;min-height:var(--row-h);padding:0 var(--space-2);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--ink);font-size:14px;line-height:1.4;text-align:left}
-.row .t{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row.on{background:var(--selected)}
-.row.is-hover{background:var(--hover)}
-.ck{display:inline-flex;color:var(--accent)}
-.empty{padding:14px 10px;font-size:14px;line-height:1.4;color:var(--subtle)}
-.foot{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-1\.5);border-top:1px solid var(--line)}
-.foot.end{justify-content:flex-end}
-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-</style></head>
-<body>
-<div class="stage">
-<div class="use">
-<p class="cap">Переключатель папки</p>
-<button class="sw" type="button" aria-expanded="true" aria-label="Папка ML-курсовая, сменить" data-shot="folder-switcher"><span class="tile" style="background:var(--accent-tint);color:var(--accent-ink)">M</span><b>ML-курсовая</b><i class="glyph" style="--glyph:url(../../assets/Icons/chevron-down.svg);width:12px;height:12px;color:var(--subtle)" aria-hidden="true"></i></button>
-<div class="pop pick" role="listbox" aria-label="Выбор папки">
-<div class="hd">
-<i class="glyph" style="--glyph:url(../../assets/Icons/search.svg);width:16px;height:16px" aria-hidden="true"></i>
-<input placeholder="Найти папку…" aria-label="Поиск папки">
-</div>
-<div class="body">
-<button class="row" type="button" role="option" aria-selected="false"><span class="t">Без папки</span></button>
-<div class="g">Закреплённые</div>
-<button class="row on" type="button" role="option" aria-selected="true"><span class="tile" style="background:var(--accent-tint);color:var(--accent-ink)">M</span><span class="t">ML-курсовая</span><span class="ck" aria-hidden="true"><i class="glyph" style="--glyph:url(../../assets/Icons/check.svg);width:16px;height:16px" aria-hidden="true"></i></span></button>
-<button class="row" type="button" role="option" aria-selected="false"><span class="tile" style="background:var(--wait-tint);color:var(--wait-ink)">В</span><span class="t">ВКР</span></button>
-<div class="g">Недавние</div>
-<button class="row is-hover" type="button" role="option" aria-selected="false"><span class="tile" style="background:var(--success-tint);color:var(--success)">С</span><span class="t">Статья в журнал</span></button>
-</div>
-<div class="foot">
-<button class="row" type="button"><i class="glyph" style="--glyph:url(../../assets/Icons/plus.svg);width:16px;height:16px" aria-hidden="true"></i><span class="t">Новая папка</span></button>
-</div>
-</div>
-</div>
-<div class="use">
-<p class="cap">Пустой поиск</p>
-<div class="pop pick" role="listbox" aria-label="Пустой выбор папки" data-shot="empty-search">
-<div class="hd">
-<i class="glyph" style="--glyph:url(../../assets/Icons/search.svg);width:16px;height:16px" aria-hidden="true"></i>
-<input placeholder="Найти папку…" aria-label="Поиск папки" value="квантовая химия">
-</div>
-<div class="body">
-<div class="empty">Ничего не нашлось</div>
-</div>
-<div class="foot end">
-<button class="button quiet" type="button">Сбросить</button>
-<button class="button fill" type="button">Готово</button>
-</div>
-</div>
-</div>
-</div>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Picker</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 20px 24px;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .stage {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-8);
+        flex-wrap: wrap;
+      }
+      .use {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2);
+      }
+      .cap {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
+      .sw {
+        height: var(--row-h);
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: 0 6px;
+        border: 0;
+        border-radius: 7px;
+        background: var(--hover);
+        color: var(--ink);
+        text-align: left;
+      }
+      .tile {
+        width: 20px;
+        height: 20px;
+        flex: 0 0 20px;
+        border-radius: 5px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .sw b {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .pick {
+        width: var(--sidebar-w);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .hd {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        height: var(--palette-row-h);
+        flex: 0 0 auto;
+        padding: 0 var(--space-3);
+        border-bottom: 1px solid var(--line);
+      }
+      .hd svg {
+        flex: 0 0 auto;
+        color: var(--subtle);
+      }
+      .hd input {
+        flex: 1 1 0;
+        min-width: 0;
+        border: 0;
+        outline: none;
+        background: transparent;
+        font: inherit;
+        font-size: 16px;
+        color: var(--ink);
+      }
+      .hd input::placeholder {
+        color: var(--faint);
+      }
+      .body {
+        padding: 2px var(--space-1\.5) var(--space-1\.5);
+      }
+      .g {
+        padding: 10px var(--space-2) var(--space-1);
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--faint);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        min-height: var(--row-h);
+        padding: 0 var(--space-2);
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--ink);
+        font-size: 14px;
+        line-height: 1.4;
+        text-align: left;
+      }
+      .row .t {
+        flex: 1 1 0;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .row.on {
+        background: var(--selected);
+      }
+      .row.is-hover {
+        background: var(--hover);
+      }
+      .ck {
+        display: inline-flex;
+        color: var(--accent);
+      }
+      .empty {
+        padding: 14px 10px;
+        font-size: 14px;
+        line-height: 1.4;
+        color: var(--subtle);
+      }
+      .foot {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: var(--space-1\.5);
+        border-top: 1px solid var(--line);
+      }
+      .foot.end {
+        justify-content: flex-end;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="use">
+        <p class="cap">Переключатель папки</p>
+        <button
+          class="sw"
+          type="button"
+          aria-expanded="true"
+          aria-label="Папка ML-курсовая, сменить"
+          data-shot="folder-switcher"
+        >
+          <span class="tile" style="background: var(--accent-tint); color: var(--accent-ink)"
+            >M</span
+          ><b>ML-курсовая</b
+          ><i
+            class="glyph"
+            style="
+              --glyph: url(../../assets/Icons/chevron-down.svg);
+              width: 12px;
+              height: 12px;
+              color: var(--subtle);
+            "
+            aria-hidden="true"
+          ></i>
+        </button>
+        <div class="pop pick" role="listbox" aria-label="Выбор папки">
+          <div class="hd">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/search.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i>
+            <input placeholder="Найти папку…" aria-label="Поиск папки" />
+          </div>
+          <div class="body">
+            <button class="row" type="button" role="option" aria-selected="false">
+              <span class="t">Без папки</span>
+            </button>
+            <div class="g">Закреплённые</div>
+            <button class="row on" type="button" role="option" aria-selected="true">
+              <span class="tile" style="background: var(--accent-tint); color: var(--accent-ink)"
+                >M</span
+              ><span class="t">ML-курсовая</span
+              ><span class="ck" aria-hidden="true"
+                ><i
+                  class="glyph"
+                  style="--glyph: url(../../assets/Icons/check.svg); width: 16px; height: 16px"
+                  aria-hidden="true"
+                ></i
+              ></span>
+            </button>
+            <button class="row" type="button" role="option" aria-selected="false">
+              <span class="tile" style="background: var(--wait-tint); color: var(--wait-ink)"
+                >В</span
+              ><span class="t">ВКР</span>
+            </button>
+            <div class="g">Недавние</div>
+            <button class="row is-hover" type="button" role="option" aria-selected="false">
+              <span class="tile" style="background: var(--success-tint); color: var(--success)"
+                >С</span
+              ><span class="t">Статья в журнал</span>
+            </button>
+          </div>
+          <div class="foot">
+            <button class="row" type="button">
+              <i
+                class="glyph"
+                style="--glyph: url(../../assets/Icons/plus.svg); width: 16px; height: 16px"
+                aria-hidden="true"
+              ></i
+              ><span class="t">Новая папка</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="use">
+        <p class="cap">Пустой поиск</p>
+        <div
+          class="pop pick"
+          role="listbox"
+          aria-label="Пустой выбор папки"
+          data-shot="empty-search"
+        >
+          <div class="hd">
+            <i
+              class="glyph"
+              style="--glyph: url(../../assets/Icons/search.svg); width: 16px; height: 16px"
+              aria-hidden="true"
+            ></i>
+            <input placeholder="Найти папку…" aria-label="Поиск папки" value="квантовая химия" />
+          </div>
+          <div class="body">
+            <div class="empty">Ничего не нашлось</div>
+          </div>
+          <div class="foot end">
+            <button class="button quiet" type="button">Сбросить</button>
+            <button class="button fill" type="button">Готово</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
 </html>
