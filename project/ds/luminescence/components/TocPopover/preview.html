@@ -1,0 +1,88 @@
+<!-- @dsCard group="Навигация" height=260 -->
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>TocPopover</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: var(--space-5) var(--space-6);
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .toc {
+        width: var(--sidebar-w);
+        padding: var(--space-1\.5);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-0\.5);
+      }
+      .toc-row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        padding: var(--space-1\.5) var(--space-2);
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.4;
+        text-align: left;
+      }
+      .toc-row.h2 {
+        padding-left: var(--space-5);
+      }
+      .toc-row.h3 {
+        padding-left: var(--space-8);
+      }
+      .toc-row.on {
+        background: var(--selected);
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .toc-txt {
+        flex: 1 1 0;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pop toc" role="menu" aria-label="Оглавление" data-shot="toc">
+      <button type="button" role="menuitem" class="toc-row">
+        <span class="toc-txt">Глава 1. Обзор литературы</span>
+      </button>
+      <button type="button" role="menuitem" class="toc-row h2">
+        <span class="toc-txt">1.1 Постановка задачи</span>
+      </button>
+      <button type="button" role="menuitem" aria-current="true" class="toc-row h2 on">
+        <span class="toc-txt">1.2 Применение в высшем образовании</span>
+      </button>
+      <button type="button" role="menuitem" class="toc-row h3">
+        <span class="toc-txt">Ограничения точности и цитирования</span>
+      </button>
+      <button type="button" role="menuitem" class="toc-row h2">
+        <span class="toc-txt">1.3 Сравнение подходов</span>
+      </button>
+    </div>
+  </body>
+</html>

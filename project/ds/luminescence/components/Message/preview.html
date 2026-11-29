@@ -702,6 +702,121 @@
         color: var(--accent-ink);
         font: inherit;
       }
+      .panel-slot {
+        width: var(--chat-panel-w);
+        max-width: 100%;
+      }
+      .panel-slot .bubble {
+        max-width: 88%;
+        border-radius: var(--radius-xl);
+      }
+      .quote-ref {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-0\.5);
+        padding: var(--space-1\.5) var(--space-3);
+        margin-bottom: var(--space-1\.5);
+        border-left: 2px solid var(--line-strong);
+      }
+      .quote-ref .qp {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        color: var(--muted);
+      }
+      .quote-ref .qt {
+        font-size: 14px;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+      .handoff-card {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        padding: var(--space-1);
+      }
+      .handoff-row {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2\.5);
+        padding: var(--space-1\.5) var(--space-2\.5);
+      }
+      .handoff-av {
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+        border-radius: var(--radius-sm);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10.5px;
+        font-weight: 600;
+      }
+      .handoff-txt {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        line-height: 1.4;
+      }
+      .handoff-name {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .handoff-task {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .handoff-st {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1);
+        font-size: 12px;
+        line-height: 1.35;
+        flex: 0 0 auto;
+      }
+      .handoff-st.done {
+        color: var(--success);
+      }
+      .handoff-st.busy {
+        color: var(--muted);
+      }
+      .reply.delegated {
+        padding-left: var(--space-3);
+        border-left: 2px solid var(--amber);
+      }
+      .chip-at {
+        display: inline-flex;
+        align-items: center;
+        height: 24px;
+        padding: 0 var(--space-2);
+        border-radius: var(--radius-pill);
+        background: var(--info-tint);
+        color: var(--info);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.4;
+        vertical-align: baseline;
+      }
+      .chip-doc {
+        display: inline-flex;
+        align-items: center;
+        height: 24px;
+        padding: 0 var(--space-2);
+        border-radius: var(--radius-pill);
+        background: var(--cite-tint);
+        color: var(--cite);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.4;
+        vertical-align: baseline;
+      }
     </style>
   </head>
   <body>
@@ -1810,6 +1925,166 @@ for Knowledge-Intensive NLP Tasks : preprint.
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="cap">Реплика человека в панели (380px)</p>
+        <div class="right panel-slot" data-shot="panel-user">
+          <div class="bubble">
+            <div class="quote-ref">
+              <span class="qp">Глава 1. Обзор литературы.md</span>
+              <span class="qt">RAG дополняет модель поиском по внешним источникам.</span>
+            </div>
+            <span
+              ><span class="chip-at">@Нормоконтролёр</span> проверь ссылки по ГОСТ в этом
+              абзаце.</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="cap">Ответ агента в панели (380px)</p>
+        <div class="reply panel-slot" data-shot="panel-assistant">
+          <div class="who">
+            <span
+              class="av"
+              style="background: var(--amber-tint); color: var(--amber)"
+              aria-hidden="true"
+              >Н</span
+            >
+            <b>Нормоконтролёр</b>
+            <span class="when">позвал Редактор</span>
+          </div>
+          <div class="prose">
+            <p>
+              Проверил оформление: ссылку на arXiv нужно дополнить датой обращения
+              <button class="c" type="button">1</button>.
+            </p>
+          </div>
+          <div class="acts">
+            <button class="act" type="button" aria-label="Копировать">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="8" y="8" width="12" height="12" rx="2.5" />
+                <path
+                  d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="cap">Делегирование оркестратора (handoff-result)</p>
+        <div class="reply" data-shot="handoff-result">
+          <div class="who">
+            <span
+              class="av"
+              style="background: var(--accent-tint); color: var(--accent)"
+              aria-hidden="true"
+              >Р</span
+            >
+            <b>Редактор папки</b>
+            <span>Sonnet 5.5</span>
+          </div>
+          <div class="handoff-card">
+            <div class="handoff-row">
+              <span
+                class="handoff-av"
+                style="background: var(--amber-tint); color: var(--amber)"
+                aria-hidden="true"
+                >Н</span
+              >
+              <span class="handoff-txt">
+                <span class="handoff-name">Позвал: Нормоконтролёр</span>
+                <span class="handoff-task">Проверить библиографические ссылки по ГОСТ Р 7.0.5</span>
+              </span>
+              <span class="handoff-st done">
+                <svg
+                  class="icon"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-12)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m5 12 4.5 4.5L19 7" />
+                </svg>
+                ответил
+              </span>
+            </div>
+            <div class="handoff-row">
+              <span
+                class="handoff-av"
+                style="background: var(--teal-tint); color: var(--teal)"
+                aria-hidden="true"
+                >А</span
+              >
+              <span class="handoff-txt">
+                <span class="handoff-name">Позвал: Аналитик таблиц</span>
+                <span class="handoff-task">Сверить числа в таблице 1 с исходным CSV</span>
+              </span>
+              <span class="handoff-st busy">
+                <svg
+                  class="icon spin"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--accent)"
+                  stroke-width="var(--stroke-12)"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3a9 9 0 1 1-9 9" />
+                </svg>
+                работает
+              </span>
+            </div>
+          </div>
+          <div class="reply delegated">
+            <div class="who">
+              <span
+                class="av"
+                style="background: var(--amber-tint); color: var(--amber)"
+                aria-hidden="true"
+                >Н</span
+              >
+              <b>Нормоконтролёр</b>
+              <span class="when">позвал Редактор папки</span>
+            </div>
+            <div class="prose">
+              <p>Найдено 2 несоответствия в списке литературы; исправления подготовлены.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="cap">Упоминания @агент и #документ</p>
+        <div class="right" data-shot="mentions">
+          <div class="bubble">
+            <span class="chip-at">@Аналитик</span> сверь выводы в
+            <span class="chip-doc">#Глава 1. Обзор литературы</span> с таблицей из
+            <span class="chip-doc">#experiments.csv</span>.
           </div>
         </div>
       </section>
