@@ -29,9 +29,12 @@ const PROFILE_MAX = 1200;
 const PROFILE_PAD = 40;
 const PROFILE_SIDE = 272;
 const PROFILE_GAP = 56;
-const LOCAL_FONTS_CSS = readFileSync(path.join(root, "scripts", "fonts.css"), "utf8").replace(
+const INLINE_FONTS_CSS = readFileSync(path.join(root, "scripts", "fonts.css"), "utf8").replace(
   /url\(\s*["']?\.\/([^)"']+)["']?\s*\)/g,
-  'url("https://fonts.gstatic.com/local/$1")',
+  (_, filename) => {
+    const b64 = readFileSync(path.join(fontsDir, filename)).toString("base64");
+    return `url("data:font/woff2;base64,${b64}")`;
+  },
 );
 
 async function routeOfflineFonts(page) {
@@ -39,28 +42,21 @@ async function routeOfflineFonts(page) {
     route.fulfill({
       status: 200,
       contentType: "text/css; charset=utf-8",
-      body: LOCAL_FONTS_CSS,
+      body: INLINE_FONTS_CSS,
     }),
   );
-  await page.route("https://fonts.gstatic.com/**", (route) => {
-    const filename = path.basename(new URL(route.request().url()).pathname);
-    const file = path.resolve(fontsDir, filename);
-    if (!file.startsWith(fontsDir + path.sep) || !existsSync(file) || !statSync(file).isFile()) {
-      return route.abort();
-    }
-    return route.fulfill({
-      status: 200,
-      contentType: "font/woff2",
-      path: file,
-    });
-  });
+  await page.route("https://fonts.gstatic.com/**", (route) => route.abort());
 }
 
 // Выполняется в контексте страницы или фрейма артборда.
 async function ensureDesignFonts() {
-  const hasInter = [...document.querySelectorAll('link[rel="stylesheet"]')].some((link) =>
-    link.href.includes("family=Inter"),
-  );
+  const hasInter =
+    Boolean(
+      document.getElementById("__shots_fonts") || document.getElementById("__shots_freeze"),
+    ) ||
+    [...document.querySelectorAll('link[rel="stylesheet"]')].some((link) =>
+      link.href.includes("family=Inter"),
+    );
   if (!hasInter) {
     await new Promise((resolve, reject) => {
       const link = document.createElement("link");
@@ -225,9 +221,20 @@ async function shootComponents(browser) {
         waitUntil: "load",
       });
       await page.addStyleTag({ content: css });
-      await page.evaluate(() => {
+      await page.evaluate((fontsCss) => {
+        for (const el of document.querySelectorAll(
+          'link[href*="fonts.googleapis.com"], link[href*="fonts.gstatic.com"]',
+        )) {
+          el.remove();
+        }
+        if (!document.getElementById("__shots_fonts")) {
+          const st = document.createElement("style");
+          st.id = "__shots_fonts";
+          st.textContent = fontsCss;
+          document.head.appendChild(st);
+        }
         document.documentElement.dataset.theme = "light";
-      });
+      }, INLINE_FONTS_CSS);
       await page.evaluate(ensureDesignFonts);
       const found = await page.evaluate((probe) => {
         const declared = (el) => {
@@ -312,6 +319,15 @@ async function shootComponents(browser) {
           { markup: shot.html, pad: PAD, width },
         );
         await page.evaluate(ensureDesignFonts);
+        await page.evaluate(async () => {
+          const stage = document.getElementById("stage");
+          if (stage) {
+            stage.style.display = "none";
+            stage.offsetHeight;
+            stage.style.display = "inline-block";
+          }
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        });
         await page.locator("#stage").screenshot({
           path: path.join(dir, `${shot.id}.png`),
           animations: "disabled",
@@ -383,7 +399,7 @@ async function shootArtboards(browser) {
             }
           }),
       );
-      const snapshot = await frame.locator("html").evaluate(() => {
+      const snapshot = await frame.locator("html").evaluate((fontsCss) => {
         const scrolls = [];
         for (const el of document.querySelectorAll("*")) {
           if ([...el.attributes].some((attr) => attr.name.startsWith("data-baoyu"))) {
@@ -398,16 +414,20 @@ async function shootArtboards(browser) {
           }
         }
         const clone = document.documentElement.cloneNode(true);
-        for (const s of clone.querySelectorAll("script")) s.remove();
+        for (const s of clone.querySelectorAll(
+          'script, link[href*="fonts.googleapis.com"], link[href*="fonts.gstatic.com"]',
+        )) {
+          s.remove();
+        }
         if (!clone.querySelector("#__shots_freeze")) {
           const st = document.createElement("style");
           st.id = "__shots_freeze";
-          st.textContent =
-            "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }";
-          (clone.querySelector("head") || clone).appendChild(st);
+          st.textContent = `${fontsCss}\n*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }`;
+          const head = clone.querySelector("head") || clone;
+          head.prepend(st);
         }
         return { html: "<!doctype html>\n" + clone.outerHTML, scrolls };
-      });
+      }, INLINE_FONTS_CSS);
       await routeOfflineFonts(shotPage);
       const boardUrl = new URL(`project/${file}`, url).href;
       await shotPage.route(boardUrl, (route) =>
@@ -418,26 +438,20 @@ async function shootArtboards(browser) {
         }),
       );
       await shotPage.goto(boardUrl, { waitUntil: "load" });
-      await shotPage.evaluate((scrolls) => {
-        if (!document.getElementById("__shots_freeze")) {
-          const st = document.createElement("style");
-          st.id = "__shots_freeze";
-          st.textContent =
-            "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }";
-          document.head.appendChild(st);
-        }
+      await shotPage.evaluate(ensureDesignFonts);
+      await shotPage.evaluate(() =>
+        Promise.all([...document.images].map((img) => img.decode().catch(() => {}))),
+      );
+      await shotPage.evaluate(async (scrolls) => {
+        document.documentElement.style.display = "none";
+        document.documentElement.offsetHeight;
+        document.documentElement.style.display = "";
         for (const el of document.querySelectorAll("[data-shots-scroll]")) {
           const idx = Number(el.getAttribute("data-shots-scroll"));
           if (!Number.isNaN(idx) && scrolls[idx] !== undefined) el.scrollTop = scrolls[idx];
         }
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       }, snapshot.scrolls);
-      await shotPage.evaluate(ensureDesignFonts);
-      await shotPage.evaluate(() =>
-        Promise.all([...document.images].map((img) => img.decode().catch(() => {}))).then(
-          () =>
-            new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
-        ),
-      );
       const png = await shotPage.locator("html").screenshot({
         animations: "disabled",
         caret: "hide",
