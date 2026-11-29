@@ -35,7 +35,9 @@ jobs:
         run: npm run shots:ci
 
       - name: Verify deterministic shots
-        run: git status -s shots/ && git diff --exit-code shots/
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git status -s shots/ && git diff --exit-code shots/
 
   dispatch-web:
     needs: verify
