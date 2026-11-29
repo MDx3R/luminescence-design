@@ -2,6 +2,17 @@
 
 Перечень изменений дизайн системы и макетов Luminescence.
 
+## 2026-11-29.2
+
+- **Токены и единая боковая панель:** добавлены семантические токены `sidebar-w` (`280px`), `auto-surface`, `auto-border`, `ai-line`, `table-head`, `ink-body`, `tag`/`tag-tint`, `csv`/`csv-tint`, `amber`/`amber-tint`, `teal`/`teal-tint`, `rose`/`rose-tint`, `slate`/`slate-tint`, `duration-*` и `ease-*`. Ширина левой боковой панели унифицирована к `--sidebar-w: 280px` во всех разделах (`Папки и чаты`, `Мои агенты`, `Источники`).
+- **Полная матрица состояний примитивов:** в `Button`, `IconButton`, `Checkbox`, `Switch`, `Radio`, `Field`, `SegmentedControl`, `Tabs` добавлены и снимаются (`data-shot`) все интерактивные состояния (`idle`, `hover`, `pressed`, `focus`, `disabled`, `on`/`selected`/`mixed`/`active`/`error`).
+- **Новые и расширенные композиты DS:** добавлены компоненты `FileEdits` (`inline-edit`, `pending-edit`, `folder-changes`) и `FolderChatPanel`; расширены варианты `ReviewIsland`, `AccountMenu`, `TocPopover` и `Message` (включая `reasoning`, `tool-call`, `action-log`, `file-edits`).
+- **Унификация артбордов (`project/*.dc.html`):**
+  - `ChatPanel`, `Edits`, `Agents`, `AgentPublish` и `MyAgents` переведены на единую боковую панель `280px` (`var(--sidebar-w)`).
+  - `Home.dc.html` выровнен с `Composer/preview.html` (`idle-home`: добавлены чип «Все источники», разделитель `1px` и кнопка голосового ввода); в панельных композерах `Edits`, `Agents`, `MyAgents`, `AgentPublish` устаревший розовый баннер записи `#FDF1F0` заменён на каноническое состояние `recording` компонента `Composer`.
+  - В `ChatDS`, `Ask` и `Confirm` снято активное состояние `ib-on` с кнопки «Папки и чаты» на рельсе при закрытой левой панели; отступ шапки `.wh` унифицирован до `0 10px` (`--space-2.5`) в `ChatDS`, `Ask`, `Confirm` и `Sources`.
+  - Иконки `arrow-right-left`, `panel-left`, `panel-right` и `mic` синхронизированы с `assets/Icons/*.svg`; подпись `esc` приведена к `Esc` в `CommandPalette` и на артбордах; raw hex-литералы заменены на CSS-переменные токенов.
+
 ## 2026-11-29
 
 В `tokens.json` добавлены токены `ui-tooltip` (`12px/1.3`), `ui-xs` (`10.5px`), `body-sm` (`14px/1.5`), `hero-title` (`26px/1.25`, `letter-spacing: -0.015em`), `radius-xl` (`14px`) и `focus-ring` (`2px`), а в `type.fonts` зарегистрированы встроенные шрифты `Inter` (400/500/600) и `JetBrains Mono` (400/500) в формате `.woff2`.
