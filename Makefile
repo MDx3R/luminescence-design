@@ -2,8 +2,10 @@
 
 CANVAS := node .agents/skills/claude-design/scripts/artifact.mjs
 SYSTEM := node .agents/skills/claude-design-system/scripts/artifact.mjs
+PW_IMAGE := mcr.microsoft.com/playwright:v1.65.1-noble
+DOCKER ?= docker --context default
 
-.PHONY: canvas system sync listen check shots format lint
+.PHONY: canvas system sync listen check shots shots-ci format lint
 
 .DEFAULT_GOAL := canvas
 
@@ -23,10 +25,11 @@ check:
 	$(CANVAS) check .
 	$(SYSTEM) check design-system
 
+shots-ci:
+	npm run shots:ci
+
 shots:
-	$(CANVAS) open .
-	$(SYSTEM) open design-system
-	node scripts/shots.mjs
+	$(DOCKER) run --rm --ipc=host --init -v "$(CURDIR):/work" -v luminescence-design-nm:/work/node_modules -w /work $(PW_IMAGE) sh -lc "npm ci && npm run shots:ci"
 
 format:
 	npx prettier --write .

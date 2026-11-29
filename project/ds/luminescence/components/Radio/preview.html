@@ -34,6 +34,8 @@
         line-height: 16px;
       }
       .dot {
+        display: inline-block;
+        vertical-align: top;
         width: 16px;
         height: 16px;
         box-sizing: border-box;
@@ -42,17 +44,20 @@
         background: var(--surface);
         flex: 0 0 16px;
       }
-      .opt.on .dot {
+      .opt.on .dot,
+      .dot.on {
         border: 5px solid var(--ink);
       }
     </style>
   </head>
   <body>
     <div class="rg">
-      <span class="opt on" data-shot="selected"><span class="dot"></span><span>Label</span></span>
-      <span class="opt" data-shot="idle"><span class="dot"></span><span>Label</span></span>
-      <span class="opt" data-shot="idle-2"><span class="dot"></span><span>Label</span></span>
-      <span class="opt" data-shot="idle-3"><span class="dot"></span><span>Label</span></span>
+      <span class="opt on"
+        ><span class="dot on" data-shot="selected"></span><span>Вариант 1</span></span
+      >
+      <span class="opt"><span class="dot" data-shot="idle"></span><span>Вариант 2</span></span>
+      <span class="opt"><span class="dot"></span><span>Вариант 3</span></span>
+      <span class="opt"><span class="dot"></span><span>Вариант 4</span></span>
     </div>
   </body>
 </html>

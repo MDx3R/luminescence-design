@@ -2,11 +2,21 @@
 
 Перечень изменений дизайн системы и макетов Luminescence.
 
-## Без версии
+## 2026-11-29
 
-В `tokens.json` добавлены токены `ui-tooltip` (`12px/1.3`), `ui-xs` (`10.5px`), `body-sm` (`14px/1.5`), `hero-title` (`26px/1.25`, `letter-spacing: -0.015em`), `radius-xl` (`14px`) и `focus-ring` (`2px`).
+В `tokens.json` добавлены токены `ui-tooltip` (`12px/1.3`), `ui-xs` (`10.5px`), `body-sm` (`14px/1.5`), `hero-title` (`26px/1.25`, `letter-spacing: -0.015em`), `radius-xl` (`14px`) и `focus-ring` (`2px`), а в `type.fonts` зарегистрированы встроенные шрифты `Inter` (400/500/600) и `JetBrains Mono` (400/500) в формате `.woff2`.
 
 Одноцветные иконки во всех `preview.html` переведены с CSS-маски `.glyph` на единую разметку inline `<svg class="icon" ...>` с путями из `assets/Icons/*.svg` и `stroke-width="var(--stroke-<size>)"`. Способ рендера зафиксирован в `README.md` и `Icon/README.md`.
+
+Снимки в `shots/` переведены на детерминированную генерацию в контейнере `mcr.microsoft.com/playwright:v1.65.1-noble` (`make shots` / `make shots-ci` и GitHub Actions CI) с флагами Chromium `--font-render-hinting=none` и `--disable-lcd-text`, `reducedMotion: "reduce"`, `caret: "hide"` и офлайн-маршрутизацией шрифтов из `design-system/project/fonts/`.
+
+Исправлены контракты съёмки компонентов:
+- `Field`: подписи витрины вынесены за пределы `data-shot`, слот поля получил явную ширину `320px`.
+- `Dialog`, `Menu` и `bundle.css`: добавлено `box-sizing: border-box` на корни компонентов.
+- `Tabs` и `SegmentedControl`: сегментный переключатель `.seg` перенесён в `SegmentedControl`, а `Tabs` теперь описывает линейные вкладки `.tabs` / `.tab-on` с подчёркиванием `2px` `--accent`.
+- `EditingIsland`: убрано `position: absolute` у `.isl` для корректного захвата `toolbar.png`.
+- `Checkbox`, `Radio`, `Switch`: убраны английские заглушки `"Label"`, `data-shot` перенесён на чистые контролы.
+- `Cover`: удалена устаревшая папка компонента-обложки.
 
 В `Tile` убрана лишняя высота строки за счёт `display: flex` у `.tile` и `.wrap`, `data-shot="*-unread"` перенесён на `.wrap` (в кадр попадает оранжевая точка `.dot`), а иконка `*-folder` получила размер шага плитки (`32-folder` — 32×32, 64×64 с отступами).
 

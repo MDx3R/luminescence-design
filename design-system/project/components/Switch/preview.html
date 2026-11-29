@@ -66,20 +66,25 @@
         font-size: 16px;
         line-height: 1;
       }
-      .on .switch {
+      .on .switch,
+      .switch.on {
         background: var(--accent);
       }
-      .on .switch i {
+      .on .switch i,
+      .switch.on i {
         left: auto;
         right: var(--space-0\.5);
       }
-      .hov:not(.on) .switch {
+      .hov:not(.on) .switch,
+      .switch.hov:not(.on) {
         background: var(--line-control);
       }
-      .prs:not(.on) .switch {
+      .prs:not(.on) .switch,
+      .switch.prs:not(.on) {
         background: var(--scroll);
       }
-      .ina {
+      .ina,
+      .switch.ina {
         opacity: 0.45;
       }
       .state {
@@ -95,29 +100,29 @@
     <div class="layout">
       <div class="box">
         <span class="head">default</span><span class="head">isChecked</span>
-        <button class="cell" type="button" aria-pressed="false" data-shot="off">
-          <span class="switch"><i></i></span><span>Label</span>
+        <button class="cell" type="button" aria-pressed="false">
+          <span class="switch" data-shot="off"><i></i></span><span>Пункт</span>
         </button>
-        <button class="cell on" type="button" aria-pressed="true" data-shot="on">
-          <span class="switch"><i></i></span><span>Label</span>
+        <button class="cell on" type="button" aria-pressed="true">
+          <span class="switch on" data-shot="on"><i></i></span><span>Пункт</span>
         </button>
-        <button class="cell hov" type="button" aria-pressed="false" data-shot="hover">
-          <span class="switch"><i></i></span><span>Label</span>
+        <button class="cell hov" type="button" aria-pressed="false">
+          <span class="switch hov" data-shot="hover"><i></i></span><span>Пункт</span>
         </button>
-        <button class="cell on hov" type="button" aria-pressed="true" data-shot="on-hover">
-          <span class="switch"><i></i></span><span>Label</span>
+        <button class="cell on hov" type="button" aria-pressed="true">
+          <span class="switch on hov" data-shot="on-hover"><i></i></span><span>Пункт</span>
         </button>
-        <button class="cell prs" type="button" aria-pressed="false" data-shot="pressed">
-          <span class="switch"><i></i></span><span>Label</span>
+        <button class="cell prs" type="button" aria-pressed="false">
+          <span class="switch prs" data-shot="pressed"><i></i></span><span>Пункт</span>
         </button>
-        <button class="cell on prs" type="button" aria-pressed="true" data-shot="on-pressed">
-          <span class="switch"><i></i></span><span>Label</span>
+        <button class="cell on prs" type="button" aria-pressed="true">
+          <span class="switch on prs" data-shot="on-pressed"><i></i></span><span>Пункт</span>
         </button>
-        <button class="cell ina" type="button" aria-pressed="false" data-shot="disabled">
-          <span class="switch"><i></i></span><span>Label</span>
+        <button class="cell ina" type="button" aria-pressed="false">
+          <span class="switch ina" data-shot="disabled"><i></i></span><span>Пункт</span>
         </button>
-        <button class="cell on ina" type="button" aria-pressed="true" data-shot="on-disabled">
-          <span class="switch"><i></i></span><span>Label</span>
+        <button class="cell on ina" type="button" aria-pressed="true">
+          <span class="switch on ina" data-shot="on-disabled"><i></i></span><span>Пункт</span>
         </button>
       </div>
       <div class="names">

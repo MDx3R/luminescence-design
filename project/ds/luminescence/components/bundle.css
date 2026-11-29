@@ -17,6 +17,7 @@
 
 .pop {
   --inset: var(--space-2);
+  box-sizing: border-box;
   background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
@@ -24,6 +25,7 @@
 }
 .dialog {
   --inset: var(--space-4);
+  box-sizing: border-box;
   padding: var(--space-4);
   background: var(--surface);
   border: 1px solid var(--line-strong);
@@ -32,6 +34,7 @@
 }
 .palette {
   --inset: var(--space-3);
+  box-sizing: border-box;
   background: var(--surface);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-palette);
@@ -110,6 +113,7 @@
 }
 
 .button {
+  box-sizing: border-box;
   height: var(--row-h);
   padding: 0 var(--space-3);
   border-radius: var(--radius-sm);
@@ -186,6 +190,7 @@
   background: transparent;
 }
 .field.line {
+  box-sizing: border-box;
   height: var(--row-h);
   padding: 0 var(--space-3);
   border-radius: var(--radius-sm);
@@ -207,6 +212,8 @@
 }
 
 .switch {
+  display: inline-block;
+  vertical-align: top;
   width: var(--row-h);
   height: var(--status);
   border-radius: var(--radius-pill);
@@ -270,14 +277,15 @@ kbd,
   box-shadow: var(--shadow-pop);
 }
 
-.tabs {
+.seg {
+  box-sizing: border-box;
   display: flex;
   gap: var(--space-0\.5);
   padding: var(--space-0\.5);
   border-radius: var(--radius-md);
   background: var(--fill);
 }
-.tabs button {
+.seg button {
   flex: 1;
   height: var(--seg-h);
   border: 0;
