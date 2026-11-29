@@ -1,7 +1,7 @@
 ---
-description: Один кадр каждого интерактивного макета в shots/artboards
+trigger: glob
 globs: project/*.dc.html
-alwaysApply: false
+description: Один кадр каждого интерактивного макета в shots/artboards
 ---
 
 # Снимки макетов

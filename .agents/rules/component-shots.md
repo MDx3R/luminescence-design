@@ -1,7 +1,7 @@
 ---
-description: Независимый снимок каждой вариации из preview.html в shots/components
+trigger: glob
 globs: design-system/project/components/**/preview.html
-alwaysApply: false
+description: Независимый снимок каждой вариации из preview.html в shots/components
 ---
 
 # Снимки компонентов
