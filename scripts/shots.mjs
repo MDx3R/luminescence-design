@@ -322,6 +322,14 @@ async function shootComponents(browser) {
             stage.style.display = "none";
             stage.offsetHeight;
             stage.style.display = "inline-block";
+            const focusable = stage.querySelectorAll("input.is-focus, textarea.is-focus");
+            if (focusable.length === 1) {
+              const target = focusable[0];
+              target.focus();
+              if (typeof target.setSelectionRange === "function") {
+                target.setSelectionRange(0, 0);
+              }
+            }
           }
           await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         });
