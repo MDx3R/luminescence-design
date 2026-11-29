@@ -1,0 +1,183 @@
+<!-- @dsCard group="Навигация" height=260 -->
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>AccountMenu</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: var(--space-5) var(--space-6);
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .am {
+        width: 248px;
+        padding: var(--space-1);
+      }
+      .am-head {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2\.5);
+        padding: var(--space-2) var(--space-2) var(--space-2\.5);
+        border-bottom: 1px solid var(--fill);
+        margin-bottom: var(--space-1);
+      }
+      .am-av {
+        width: var(--control-md);
+        height: var(--control-md);
+        flex: 0 0 var(--control-md);
+        border-radius: var(--radius-pill);
+        background: var(--accent-tint);
+        color: var(--accent);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .am-id {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .am-name {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.4;
+        color: var(--ink);
+      }
+      .am-mail {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .am-plan {
+        height: var(--space-5);
+        padding: 0 var(--space-2);
+        border-radius: var(--radius-pill);
+        background: var(--fill);
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        flex: 0 0 auto;
+      }
+      .am-item {
+        width: 100%;
+        height: var(--row-h);
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: 0 var(--space-2);
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--ink);
+        font-size: 14px;
+        line-height: 1.4;
+        text-align: left;
+      }
+      .am-item:hover,
+      .am-item.is-hover {
+        background: var(--hover);
+      }
+      .am-item svg {
+        color: var(--muted);
+        flex: 0 0 auto;
+      }
+      .am-sep {
+        height: 1px;
+        background: var(--fill);
+        margin: var(--space-1) 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pop am" role="menu" aria-label="Аккаунт" data-shot="menu">
+      <div class="am-head">
+        <span class="am-av" aria-hidden="true">Д</span>
+        <span class="am-id">
+          <span class="am-name">Дмитрий</span>
+          <span class="am-mail">dmitry@example.com</span>
+        </span>
+        <span class="am-plan">Plus</span>
+      </div>
+      <button type="button" class="am-item is-hover" role="menuitem">
+        <svg
+          class="icon"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="var(--stroke-16)"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="8.5" r="3.5" />
+          <path d="M5 19.5a7 7 0 0 1 14 0" />
+        </svg>
+        Профиль
+      </button>
+      <button type="button" class="am-item" role="menuitem">
+        <svg
+          class="icon"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="var(--stroke-16)"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z" />
+        </svg>
+        Тариф
+      </button>
+      <div class="am-sep"></div>
+      <button type="button" class="am-item" role="menuitem">
+        <svg
+          class="icon"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="var(--stroke-16)"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M14 4h3.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14" />
+          <path d="M10 8l-4 4 4 4" />
+          <path d="M6 12h9" />
+        </svg>
+        Выйти
+      </button>
+    </div>
+  </body>
+</html>

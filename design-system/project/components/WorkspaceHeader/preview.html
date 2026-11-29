@@ -48,15 +48,12 @@
       .wh {
         display: flex;
         align-items: center;
-        gap: 4px;
+        gap: var(--space-1);
         width: 100%;
-        height: 48px;
-        padding: 0 10px;
+        height: var(--rail-w);
+        padding: 0 var(--space-2\.5);
         background: var(--bg);
         border-bottom: 1px solid var(--hover);
-      }
-      .wh.s8 {
-        padding: 0 8px;
       }
       .ctl {
         position: absolute;
@@ -302,7 +299,7 @@
 
       <section>
         <p class="cap">Чат без папки</p>
-        <header class="wh s8" aria-label="Как оформить список литературы" data-shot="loose-chat">
+        <header class="wh" aria-label="Как оформить список литературы" data-shot="loose-chat">
           <button class="icon-button" type="button" aria-label="Показать панель">
             <svg
               class="icon"
@@ -365,7 +362,7 @@
 
       <section>
         <p class="cap">Источник</p>
-        <header class="wh s8" aria-label="Систематический обзор RAG-систем.pdf" data-shot="source">
+        <header class="wh" aria-label="Систематический обзор RAG-систем.pdf" data-shot="source">
           <button class="icon-button" type="button" aria-label="Скрыть панель">
             <svg
               class="icon"

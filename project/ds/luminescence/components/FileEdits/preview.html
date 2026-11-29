@@ -1,0 +1,557 @@
+<!-- @dsCard group="Чат" height=920 -->
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>FileEdits</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: var(--space-5) var(--space-6);
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-8);
+        width: var(--column-w);
+        max-width: 100%;
+      }
+      .cap {
+        margin: 0 0 var(--space-2);
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
+      .fe-card {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        overflow: hidden;
+      }
+      .fe-head {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        min-height: var(--row-h);
+        padding: var(--space-1\.5) var(--space-3);
+        border-bottom: 1px solid var(--fill);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.4;
+        color: var(--ink);
+      }
+      .fe-head-title {
+        flex: 1 1 0;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .fe-head-ico {
+        color: var(--muted);
+        display: inline-flex;
+        flex: 0 0 auto;
+      }
+      .fe-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1\.5);
+        flex: 0 0 auto;
+      }
+      .fe-btn-sm {
+        height: var(--seg-h);
+        padding: 0 var(--space-2\.5);
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 12px;
+        line-height: 1.35;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1);
+      }
+      .fe-btn-sm.quiet {
+        border-color: transparent;
+        background: transparent;
+        color: var(--muted);
+      }
+      .fe-btn-sm.fill {
+        border-color: transparent;
+        background: var(--ink);
+        color: var(--on-ink);
+      }
+      .fe-row-wrap {
+        padding: 0 var(--space-0\.5);
+      }
+      .fe-row-wrap + .fe-row-wrap {
+        border-top: 1px solid var(--fill);
+      }
+      .fe-row {
+        display: flex;
+        align-items: center;
+        gap: var(--space-0\.5);
+        padding: var(--space-0\.5) var(--space-1) var(--space-0\.5) 0;
+      }
+      .fe-toggle {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: var(--space-1\.5);
+        padding: var(--space-1\.5) var(--space-1\.5);
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--ink);
+        text-align: left;
+      }
+      .fe-chev {
+        display: inline-flex;
+        color: var(--muted);
+        flex: 0 0 auto;
+      }
+      .fe-chev.open {
+        transform: rotate(90deg);
+      }
+      .fe-file {
+        flex: 1 1 0;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--ink);
+      }
+      .fe-file.reverted {
+        color: var(--subtle);
+        text-decoration: line-through;
+      }
+      .fe-stat {
+        font-size: 12px;
+        line-height: 1.35;
+        font-variant-numeric: tabular-nums;
+        flex: 0 0 auto;
+      }
+      .fe-stat.add {
+        color: var(--success);
+      }
+      .fe-stat.del {
+        color: var(--danger);
+      }
+      .fe-stat.muted {
+        color: var(--subtle);
+      }
+      .fe-wait-dot {
+        width: var(--space-1\.5);
+        height: var(--space-1\.5);
+        border-radius: var(--radius-pill);
+        background: var(--wait);
+        flex: 0 0 auto;
+      }
+      .fe-ib {
+        width: var(--seg-h);
+        height: var(--seg-h);
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        flex: 0 0 auto;
+      }
+      .fe-diff {
+        margin: 0 var(--space-1\.5) var(--space-2);
+        padding: var(--space-1\.5) 0;
+        border-radius: var(--radius-md);
+        background: var(--bg);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        line-height: 1.6;
+        overflow: hidden;
+      }
+      .fe-diff.standalone {
+        margin: var(--space-2) var(--space-3);
+      }
+      .fe-line {
+        display: flex;
+        gap: var(--space-1\.5);
+        padding: 0 var(--space-2\.5) 0 var(--space-2);
+      }
+      .fe-line.del {
+        background: var(--diff-del-tint);
+        color: var(--diff-del);
+      }
+      .fe-line.add {
+        background: var(--success-tint);
+        color: var(--diff-add);
+      }
+      .fe-line.ctx {
+        color: var(--muted);
+      }
+      .fe-sign {
+        flex: 0 0 var(--space-2);
+        user-select: none;
+      }
+      .fe-text {
+        flex: 1 1 0;
+        min-width: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .fe-foot {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: var(--space-1\.5);
+        padding: 0 var(--space-3) var(--space-2\.5);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stack">
+      <section>
+        <p class="cap">Одиночная правка в ответе</p>
+        <div class="fe-card" data-shot="inline-edit">
+          <div class="fe-head">
+            <span class="fe-head-ico" aria-hidden="true">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"
+                />
+                <path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19" />
+              </svg>
+            </span>
+            <span class="fe-head-title">Глава 1. Обзор литературы.md</span>
+            <span class="fe-stat add">+12</span>
+            <span class="fe-stat del">−4</span>
+            <div class="fe-actions">
+              <button type="button" class="fe-btn-sm quiet">Перейти</button>
+              <button type="button" class="fe-btn-sm">
+                <svg
+                  class="icon"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-12)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 14 4 9l5-5" />
+                  <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+                </svg>
+                Вернуть
+              </button>
+            </div>
+          </div>
+          <div class="fe-diff standalone">
+            <div class="fe-line del">
+              <span class="fe-sign" aria-hidden="true">−</span>
+              <span class="fe-text"
+                >Модель генерирует ответ на основе общих знаний без проверки.</span
+              >
+            </div>
+            <div class="fe-line add">
+              <span class="fe-sign" aria-hidden="true">+</span>
+              <span class="fe-text"
+                >Подход RAG дополняет модель поиском по индексированным источникам [1].</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="cap">Правка ждёт решения</p>
+        <div class="fe-card" data-shot="pending-edit">
+          <div class="fe-head">
+            <span class="fe-wait-dot" aria-hidden="true"></span>
+            <span class="fe-head-title">Глава 2. Методика эксперимента.md</span>
+            <span class="fe-stat muted">Ждёт решения</span>
+          </div>
+          <div class="fe-diff standalone">
+            <div class="fe-line del">
+              <span class="fe-sign" aria-hidden="true">−</span>
+              <span class="fe-text">Выборка составила 40 запросов с ручной оценкой.</span>
+            </div>
+            <div class="fe-line add">
+              <span class="fe-sign" aria-hidden="true">+</span>
+              <span class="fe-text"
+                >Контрольная выборка включает 120 запросов по трём предметным областям [2].</span
+              >
+            </div>
+          </div>
+          <div class="fe-foot">
+            <button type="button" class="fe-btn-sm quiet">Отклонить</button>
+            <button type="button" class="fe-btn-sm fill">Принять</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="cap">Изменения в папке</p>
+        <div class="fe-card" data-shot="folder-changes">
+          <div class="fe-head">
+            <span class="fe-head-ico" aria-hidden="true">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"
+                />
+                <path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19" />
+              </svg>
+            </span>
+            <span class="fe-head-title">Изменения в папке · 3 файла</span>
+            <div class="fe-actions">
+              <button type="button" class="fe-btn-sm quiet">Отклонить все</button>
+              <button type="button" class="fe-btn-sm fill">Принять все</button>
+            </div>
+          </div>
+          <div class="fe-row-wrap">
+            <div class="fe-row">
+              <button type="button" class="fe-toggle" aria-expanded="true">
+                <span class="fe-chev open" aria-hidden="true">
+                  <svg
+                    class="icon"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-12)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m9 6 6 6-6 6" />
+                  </svg>
+                </span>
+                <span class="fe-file">Глава 1. Обзор литературы.md</span>
+                <span class="fe-wait-dot" aria-hidden="true"></span>
+                <span class="fe-stat muted">ждёт</span>
+              </button>
+              <button type="button" class="fe-ib" aria-label="Открыть Глава 1. Обзор литературы.md">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M14 4h6v6" />
+                  <path d="M20 4l-8 8" />
+                  <path
+                    d="M18 14v3.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 4 17.5v-9A2.5 2.5 0 0 1 6.5 6H10"
+                  />
+                </svg>
+              </button>
+              <button type="button" class="fe-ib" aria-label="Откатить изменения в файле">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 14 4 9l5-5" />
+                  <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+                </svg>
+              </button>
+            </div>
+            <div class="fe-diff">
+              <div class="fe-line del">
+                <span class="fe-sign" aria-hidden="true">−</span>
+                <span class="fe-text">Статистическая значимость оценивалась визуально.</span>
+              </div>
+              <div class="fe-line add">
+                <span class="fe-sign" aria-hidden="true">+</span>
+                <span class="fe-text"
+                  >Статистическая значимость подтверждена критерием Уилкоксона (p &lt; 0,01).</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="fe-row-wrap">
+            <div class="fe-row">
+              <button type="button" class="fe-toggle" aria-expanded="false">
+                <span class="fe-chev" aria-hidden="true">
+                  <svg
+                    class="icon"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-12)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m9 6 6 6-6 6" />
+                  </svg>
+                </span>
+                <span class="fe-file">Таблица 1. Сравнение систем.md</span>
+                <span class="fe-stat add">+8</span>
+                <span class="fe-stat del">−2</span>
+              </button>
+              <button
+                type="button"
+                class="fe-ib"
+                aria-label="Открыть Таблица 1. Сравнение систем.md"
+              >
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M14 4h6v6" />
+                  <path d="M20 4l-8 8" />
+                  <path
+                    d="M18 14v3.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 4 17.5v-9A2.5 2.5 0 0 1 6.5 6H10"
+                  />
+                </svg>
+              </button>
+              <button type="button" class="fe-ib" aria-label="Откатить изменения в файле">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 14 4 9l5-5" />
+                  <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="fe-row-wrap">
+            <div class="fe-row">
+              <button type="button" class="fe-toggle" aria-expanded="false">
+                <span class="fe-chev" aria-hidden="true">
+                  <svg
+                    class="icon"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-12)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m9 6 6 6-6 6" />
+                  </svg>
+                </span>
+                <span class="fe-file reverted">Приложения.md</span>
+                <span class="fe-stat muted">откачено</span>
+              </button>
+              <button type="button" class="fe-ib" aria-label="Открыть Приложения.md">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M14 4h6v6" />
+                  <path d="M20 4l-8 8" />
+                  <path
+                    d="M18 14v3.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 4 17.5v-9A2.5 2.5 0 0 1 6.5 6H10"
+                  />
+                </svg>
+              </button>
+              <button type="button" class="fe-ib" aria-label="Вернуть изменения">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 14 4 9l5-5" />
+                  <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

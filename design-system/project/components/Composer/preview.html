@@ -49,9 +49,12 @@
       .box {
         width: 100%;
         border: 1px solid var(--line-control);
-        border-radius: 14px;
+        border-radius: var(--radius-xl);
         background: var(--surface);
         box-shadow: var(--shadow-hairline);
+      }
+      .box.panel-w {
+        width: var(--chat-panel-w);
       }
       .field {
         position: relative;
@@ -1571,6 +1574,94 @@
                 <path d="M12 19v3" />
                 <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
                 <rect x="9" y="2" width="6" height="13" rx="3" />
+              </svg>
+            </button>
+            <button class="send" type="button" aria-label="Отправить">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m5 12 7-7 7 7" />
+                <path d="M12 19V5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="cap">В панели чата (380px)</p>
+        <div class="box panel-w" data-shot="panel">
+          <label class="field">
+            <textarea
+              rows="2"
+              placeholder="Спросить или позвать @агента…"
+              aria-label="Сообщение в чат папки"
+            ></textarea>
+          </label>
+          <div class="bar">
+            <button class="icon-button" type="button" aria-label="Прикрепить">
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"
+                />
+              </svg>
+            </button>
+            <button class="chip" type="button">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="var(--cite)"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 7v14" />
+                <path
+                  d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                />
+              </svg>
+              Все источники
+            </button>
+            <span class="grow"></span>
+            <button class="chip" type="button">
+              <span class="model">Sonnet 5.5</span>
+              <svg
+                class="icon chev"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-12)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
               </svg>
             </button>
             <button class="send" type="button" aria-label="Отправить">
