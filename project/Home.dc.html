@@ -537,8 +537,8 @@
             border-color: #b9b9ee;
           }
           .acard-on {
-            background: #f7f7fe;
-            border-color: #dcdcf7;
+            background: var(--auto-surface);
+            border-color: var(--auto-border);
           }
           .combo {
             display: flex;
@@ -736,7 +736,7 @@
             font-weight: 500;
           }
           .btn-ink:hover {
-            background: #3d3b37;
+            background: var(--ink-body);
           }
           .btn-ink:disabled {
             background: #dad8ce;
@@ -893,8 +893,8 @@
             padding: 0 8px;
             border-radius: 999px;
             border: 0;
-            background: #f1ecfd;
-            color: #6d28d9;
+            background: var(--tag-tint);
+            color: var(--tag);
             font:
               10.5px "JetBrains Mono",
               monospace;
@@ -914,7 +914,7 @@
             height: 24px;
             padding: 0 9px 0 6px;
             border-radius: 999px;
-            border: 1px dashed #a5a5ec;
+            border: 1px dashed var(--ai-line);
             background: #ffffff;
             color: #4a4acf;
             font-size: 12px;
@@ -1692,6 +1692,36 @@
                             ></sc-if></button
                         ></sc-for></div></sc-if
                   ></span>
+                  <button class="chip tip tip-t" data-tip="Источники" style="font-size: 12px">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="var(--cite)"
+                      stroke-width="var(--stroke-16)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 7v14"></path>
+                      <path
+                        d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                      ></path></svg
+                    >Все источники<svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#75726B"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+                  </button>
                   <div style="flex: 1 1 0"></div>
                   <button
                     class="chip tip tip-t"
@@ -1725,6 +1755,10 @@
                     >
                       <path d="m6 9 6 6 6-6"></path>
                     </svg></button
+                  ><span
+                    aria-hidden="true"
+                    style="width: 1px; height: 16px; background: var(--line-strong)"
+                  ></span
                   ><button
                     class="chip tip tip-t"
                     data-tip="Модель"
@@ -1758,6 +1792,27 @@
                       aria-hidden="true"
                     >
                       <path d="m6 9 6 6 6-6"></path>
+                    </svg></button
+                  ><button
+                    class="ib tip tip-t"
+                    data-tip="Голосовой ввод"
+                    aria-label="Голосовой ввод"
+                    style="border-radius: 999px; flex: 0 0 30px"
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-18)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 19v3"></path>
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                      <rect x="9" y="2" width="6" height="13" rx="3"></rect>
                     </svg></button
                   ><button
                     onClick="{{send}}"
@@ -1982,7 +2037,7 @@
                   border: 0;
                   border-radius: 6px;
                   background: transparent;
-                  color: #a5a5ec;
+                  color: var(--ai-line);
                   font: inherit;
                   font-weight: 500;
                   cursor: pointer;
@@ -1996,7 +2051,7 @@
       </div>
     </x-dc>
     <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
-      const HUES = [['#5B5BD6', '#EEEEFB'], ['#0E7490', '#E0F2F7'], ['#15803D', '#E7F6EC'], ['#B45309', '#FEF3E2'], ['#C2410C', '#FBEFE7'], ['#BE185D', '#FCE7F3'], ['#7C3AED', '#F3E8FF'], ['#475569', '#EEF0F3']];
+      const HUES = [['#5B5BD6', '#EEEEFB'], ['var(--teal)', 'var(--teal-tint)'], ['var(--csv)', '#E7F6EC'], ['var(--amber)', '#FEF3E2'], ['#C2410C', '#FBEFE7'], ['#BE185D', '#FCE7F3'], ['#7C3AED', '#F3E8FF'], ['#475569', '#EEF0F3']];
       const FOLDERS = [
         { id: 'ml', name: 'ML-курсовая', h: 0, when: '14:20', wait: 'Аналитик ждёт подтверждения плана' },
         { id: 'art', name: 'Статья в журнал', h: 3, when: '13:05' },
@@ -2056,7 +2111,7 @@
           const recent = RECENT.slice(0, 4).map((r) => {
             const f = fOf(r.f);
             return { title: r.title, folder: f.name, fHue: HUES[f.h][0], when: r.when, kChat: r.kind === 'chat', kRun: r.kind === 'run', kDoc: r.kind === 'doc',
-              icColor: r.kind === 'run' ? '#5B5BD6' : r.kind === 'doc' ? '#B45309' : '#66645E', fw: r.s === 'new' ? 600 : 400, sWork: r.s === 'work', sNew: r.s === 'new',
+              icColor: r.kind === 'run' ? '#5B5BD6' : r.kind === 'doc' ? 'var(--amber)' : '#66645E', fw: r.s === 'new' ? 600 : 400, sWork: r.s === 'work', sNew: r.s === 'new',
               open: () => this.flash('Открыт «' + r.title + '»') };
           });
           const msgs = CELLS.reduce((a, c) => a + c.n, 0);

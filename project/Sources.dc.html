@@ -540,8 +540,8 @@
             border-color: #b9b9ee;
           }
           .acard-on {
-            background: #f7f7fe;
-            border-color: #dcdcf7;
+            background: var(--auto-surface);
+            border-color: var(--auto-border);
           }
           .combo {
             display: flex;
@@ -719,7 +719,7 @@
             font-weight: 500;
           }
           .btn-ink:hover {
-            background: #3d3b37;
+            background: var(--ink-body);
           }
           .btn-ink:disabled {
             background: #dad8ce;
@@ -1015,8 +1015,8 @@
             padding: 0 8px;
             border-radius: 999px;
             border: 0;
-            background: #f1ecfd;
-            color: #6d28d9;
+            background: var(--tag-tint);
+            color: var(--tag);
             font:
               400 12px/1 Inter,
               system-ui,
@@ -1037,7 +1037,7 @@
             height: 24px;
             padding: 0 9px 0 6px;
             border-radius: 999px;
-            border: 1px dashed #a5a5ec;
+            border: 1px dashed var(--ai-line);
             background: #ffffff;
             color: #4a4acf;
             font-size: 12px;
@@ -1993,10 +1993,10 @@
                       padding: 0 8px;
                       border-radius: 6px;
                       background: #ffffff;
-                      box-shadow: inset 0 0 0 1.5px #6d28d9;
+                      box-shadow: inset 0 0 0 1.5px var(--tag);
                     "
                   >
-                    <span style="width: 16px; flex: 0 0 16px; text-align: center; color: #6d28d9"
+                    <span style="width: 16px; flex: 0 0 16px; text-align: center; color: var(--tag)"
                       >#</span
                     ><input
                       value="{{newTagName}}"
@@ -2030,10 +2030,11 @@
                         padding: 0 8px;
                         border-radius: 6px;
                         background: #ffffff;
-                        box-shadow: inset 0 0 0 1.5px #6d28d9;
+                        box-shadow: inset 0 0 0 1.5px var(--tag);
                       "
                     >
-                      <span style="width: 16px; flex: 0 0 16px; text-align: center; color: #6d28d9"
+                      <span
+                        style="width: 16px; flex: 0 0 16px; text-align: center; color: var(--tag)"
                         >#</span
                       ><input
                         value="{{renVal}}"
@@ -2069,7 +2070,7 @@
                           height="16"
                           viewBox="0 0 24 24"
                           fill="none"
-                          stroke="#6D28D9"
+                          stroke="var(--tag)"
                           stroke-width="1.95"
                           stroke-linecap="round"
                           stroke-linejoin="round"
@@ -3852,7 +3853,7 @@
               "
             >
               <span><b>↑↓</b> навигация</span><span><b>↵</b> открыть</span
-              ><span><b>esc</b> отмена</span
+              ><span><b>Esc</b> отмена</span
               ><sc-if value="{{findScoped}}" hint-placeholder-val="{{ false }}"
                 ><span><b>Backspace</b> искать везде</span></sc-if
               >
@@ -3879,7 +3880,7 @@
               align-items: center;
               gap: 4px;
               height: 48px;
-              padding: 0 8px;
+              padding: 0 10px;
               border-bottom: 1px solid #efede6;
               background: #faf9f5;
             "
@@ -3988,7 +3989,7 @@
               class="tip tip-b"
               data-tip="Все правки сохранены"
               aria-label="Сохранено"
-              style="display: inline-flex; margin-left: 6px; color: #15803d"
+              style="display: inline-flex; margin-left: 6px; color: var(--csv)"
               ><svg
                 width="16"
                 height="16"
@@ -4231,7 +4232,7 @@
                     margin-bottom: 24px;
                     padding: 12px 14px;
                     border-radius: 12px;
-                    background: #f7f7fe;
+                    background: var(--auto-surface);
                     border: 1px solid #e3e3fa;
                   "
                 >
@@ -4388,7 +4389,7 @@
               ><sc-if value="{{cur.noArea}}" hint-placeholder-val="{{ false }}"
                 >{{cur.areaTxt}}</sc-if
               ><sc-if value="{{cur.tagOn}}" hint-placeholder-val="{{ true }}"
-                ><span style="color: #6d28d9"> {{cur.tagTxt}}</span></sc-if
+                ><span style="color: var(--tag)"> {{cur.tagTxt}}</span></sc-if
               ><svg
                 width="12"
                 height="12"
@@ -4470,7 +4471,7 @@
                           ></sc-if
                         ><span style="flex: 1 1 0; min-width: 12px"></span
                         ><span class="num" style="flex: 0 0 auto; font-size: 14px"
-                          ><span style="color: #15803d">{{w.plus}}</span>
+                          ><span style="color: var(--csv)">{{w.plus}}</span>
                           <span style="color: #b42318">{{w.minus}}</span></span
                         ><span
                           class="num"
@@ -5092,7 +5093,7 @@
                               <path d="M20 4.5v4h-4"></path>
                             </svg></button></sc-if
                         ><sc-if value="{{f.ok}}" hint-placeholder-val="{{ false }}"
-                          ><span style="display: inline-flex; color: #15803d"
+                          ><span style="display: inline-flex; color: var(--csv)"
                             ><svg
                               width="16"
                               height="16"
@@ -5407,7 +5408,7 @@
                                       font:
                                         14px &quot;JetBrains Mono&quot;,
                                         monospace;
-                                      color: #6d28d9;
+                                      color: var(--tag);
                                     "
                                     >#{{o.name}}</span
                                   ></sc-if
@@ -5596,7 +5597,7 @@
                                       font:
                                         14px &quot;JetBrains Mono&quot;,
                                         monospace;
-                                      color: #6d28d9;
+                                      color: var(--tag);
                                     "
                                     >#{{o.name}}</span
                                   ></sc-if
@@ -5950,7 +5951,7 @@
                                     font:
                                       14px &quot;JetBrains Mono&quot;,
                                       monospace;
-                                    color: #6d28d9;
+                                    color: var(--tag);
                                   "
                                   >#{{o.name}}</span
                                 ></sc-if
@@ -6115,7 +6116,7 @@
                                     font:
                                       14px &quot;JetBrains Mono&quot;,
                                       monospace;
-                                    color: #6d28d9;
+                                    color: var(--tag);
                                   "
                                   >#{{o.name}}</span
                                 ></sc-if
@@ -6425,7 +6426,7 @@
                   border: 0;
                   border-radius: 6px;
                   background: transparent;
-                  color: #a5a5ec;
+                  color: var(--ai-line);
                   font: inherit;
                   font-weight: 500;
                   cursor: pointer;
@@ -6547,7 +6548,7 @@
           if (!this._boot) { this._boot = true; setInterval(() => this.tick(), 700); }
           const st = this.state;
           const kf = (k) => ({ kFile: k === 'file', kLink: k === 'link', kChat: k === 'chat', kDoc: k === 'doc' });
-          const KCOL = { file: '#66645E', link: '#0E7490', chat: '#4A4ACF', doc: '#B45309' };
+          const KCOL = { file: '#66645E', link: 'var(--teal)', chat: '#4A4ACF', doc: 'var(--amber)' };
           const areaOf = (k) => st.areas.find((a) => a.k === k);
           const tagOf = (k) => st.tags.find((t) => t.k === k);
           const baseOf = (k) => st.bases.find((b) => b.k === k);
@@ -6573,7 +6574,7 @@
           const list = items.map((s) => {
             const on = s.id === st.open;
             const isIdx = s.status === 'index', isErr = s.status === 'error', isWatch = s.kind === 'link' && (s.freq || 'manual') !== 'manual' && !isIdx && !isErr;
-            const lead = { PDF: ['#FBE4E1', '#C2410C'], DOC: ['#E5EEFC', '#2563EB'], CSV: ['#E3F3EA', '#15803D'], XLS: ['#E3F3EA', '#15803D'], PPT: ['#FCEFD6', '#8A5A0B'] }[s.ext] || ['#F4F3EE', '#66645E'];
+            const lead = { PDF: ['#FBE4E1', '#C2410C'], DOC: ['#E5EEFC', '#2563EB'], CSV: ['var(--csv-tint)', 'var(--csv)'], XLS: ['var(--csv-tint)', 'var(--csv)'], PPT: ['#FCEFD6', '#8A5A0B'] }[s.ext] || ['#F4F3EE', '#66645E'];
             return { name: s.name, cls: on ? 'li-on' : '', ext: s.ext || '', leadBg: lead[0], leadFg: lead[1], ...kf(s.kind), icColor: KCOL[s.kind], nameColor: isIdx ? '#75726B' : '#43413E', h: 36, hasQuote: false, q1: '', qm: '', q2: '',
               isIdx, isErr, isWatch, ver: isIdx || isErr ? '' : s.ver || '',
               stTip: isIdx ? 'Читаем и индексируем · ' + (st.idx[s.id] || 0) + '%' : isErr ? 'Не удалось прочитать · откройте, чтобы исправить' : isWatch ? 'Следим за изменениями · ' + FREQ_TXT[s.freq].replace('проверяется ', '') : '',
@@ -6687,10 +6688,10 @@
               setTarget(AP.key, [...sel, k]); }; }
           const apFns = {}; ['upAreas', 'upTags', 'setAreas', 'setTags'].forEach((k) => { apFns['apOpen_' + k] = () => this.setState({ ap: AP && AP.key === k ? null : { key: k, q: '' } }); apFns['apShow_' + k] = !!AP && AP.key === k; });
           // upload
-          const HUE = { PDF: ['#FDECEC', '#B42318'], DOC: ['#E8F0FE', '#1D4ED8'], PPT: ['#FFF1E6', '#C2410C'], CSV: ['#E7F6EC', '#15803D'] };
+          const HUE = { PDF: ['#FDECEC', '#B42318'], DOC: ['#E8F0FE', '#1D4ED8'], PPT: ['#FFF1E6', '#C2410C'], CSV: ['#E7F6EC', 'var(--csv)'] };
           const queue = st.queue.map((f) => ({ ...f, tint: (HUE[f.ext] || HUE.PDF)[0], hue: (HUE[f.ext] || HUE.PDF)[1], busy: f.st === 'load' || f.st === 'read', idle: f.st === 'ok' || f.st === 'err', ok: f.st === 'ok', err: f.st === 'err',
             status: f.st === 'ok' ? 'Готово' : f.st === 'read' ? 'Читаем текст · ' + f.pct + '%' : f.st === 'load' ? 'Загрузка · ' + f.pct + '%' : 'Не удалось прочитать',
-            stColor: f.st === 'err' ? '#C2410C' : f.st === 'ok' ? '#15803D' : '#75726B', meta: f.st === 'err' ? f.size + ' · скан без текста' : f.meta,
+            stColor: f.st === 'err' ? '#C2410C' : f.st === 'ok' ? 'var(--csv)' : '#75726B', meta: f.st === 'err' ? f.size + ' · скан без текста' : f.meta,
             remove: () => this.setState({ queue: this.state.queue.filter((x) => x.id !== f.id) }),
             retry: () => this.setState({ queue: this.state.queue.map((x) => x.id === f.id ? { ...x, st: 'read', pct: 4 } : x) }) }));
           const nOk = queue.filter((f) => !f.err).length, nErr = queue.filter((f) => f.err).length;
@@ -6765,7 +6766,7 @@
             title: 'v' + vSel.n + (selName ? ' «' + selName + '»' : '') + (isOld ? '' : ' · текущая'),
             sub: vSel.at + (isOld ? '' : ' · только просмотр')
               + (st.diff ? (vPrev ? ' · отличия от v' + vPrev.n : ' · первая версия') : ''),
-            bg: isOld ? '#F3F3FD' : '#F7F6F2', bd: isOld ? '#DCDCF7' : '#E8E6DC', ic: isOld ? '#4A4ACF' : '#75726B' };
+            bg: isOld ? '#F3F3FD' : '#F7F6F2', bd: isOld ? 'var(--auto-border)' : '#E8E6DC', ic: isOld ? '#4A4ACF' : '#75726B' };
           const scopeName = st.tag ? '#' + tagName : st.area ? areaName : ({ file: 'Файлы', link: 'Ссылки', chat: 'Из чата', doc: 'Из документа' }[kind] || '');
           const canScope = !!scopeName, scoped = canScope && st.srcScope !== false;
           const pq = (st.q || '').trim().toLowerCase();

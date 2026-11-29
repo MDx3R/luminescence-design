@@ -533,8 +533,8 @@
             border-color: #b9b9ee;
           }
           .acard-on {
-            background: #f7f7fe;
-            border-color: #dcdcf7;
+            background: var(--auto-surface);
+            border-color: var(--auto-border);
           }
           .combo {
             display: flex;
@@ -732,7 +732,7 @@
             font-weight: 500;
           }
           .btn-ink:hover {
-            background: #3d3b37;
+            background: var(--ink-body);
           }
           .btn-ink:disabled {
             background: #dad8ce;
@@ -889,8 +889,8 @@
             padding: 0 8px;
             border-radius: 999px;
             border: 0;
-            background: #f1ecfd;
-            color: #6d28d9;
+            background: var(--tag-tint);
+            color: var(--tag);
             font:
               10.5px "JetBrains Mono",
               monospace;
@@ -910,7 +910,7 @@
             height: 24px;
             padding: 0 9px 0 6px;
             border-radius: 999px;
-            border: 1px dashed #a5a5ec;
+            border: 1px dashed var(--ai-line);
             background: #ffffff;
             color: #4a4acf;
             font-size: 12px;
@@ -1179,7 +1179,7 @@
             background: #faf9f5;
             font-size: 14px;
             line-height: 1.4;
-            color: #3d3b37;
+            color: var(--ink-body);
           }
           .um-del {
             color: #a61e1e;
@@ -1883,7 +1883,7 @@
                             padding: 0 7px;
                             border-radius: 999px;
                             background: #e7f6ec;
-                            color: #15803d;
+                            color: var(--csv);
                             font-size: 11px;
                             display: inline-flex;
                             align-items: center;
@@ -1916,7 +1916,7 @@
                             padding: 0 7px;
                             border-radius: 999px;
                             background: #e7f6ec;
-                            color: #15803d;
+                            color: var(--csv);
                             font-size: 11px;
                             display: inline-flex;
                             align-items: center;
@@ -2490,8 +2490,8 @@
                     margin-top: 18px;
                     padding: 14px 16px;
                     border-radius: 12px;
-                    border: 1px solid #dcdcf7;
-                    background: #f6f6fe;
+                    border: 1px solid var(--auto-border);
+                    background: var(--auto-surface);
                   "
                 >
                   <div style="display: flex; align-items: center; gap: 8px">
@@ -2519,7 +2519,7 @@
                       >{{upd.title}}</span
                     >
                   </div>
-                  <span style="font-size: 16px; line-height: 1.6; color: #3d3b37"
+                  <span style="font-size: 16px; line-height: 1.6; color: var(--ink-body)"
                     >{{upd.note}}</span
                   >
                   <div style="display: flex; align-items: center; gap: 12px">
@@ -2954,7 +2954,7 @@
                         border: 1px solid #e8e6df;
                         font-size: 16px;
                         line-height: 1.6;
-                        color: #3d3b37;
+                        color: var(--ink-body);
                         white-space: pre-wrap;
                       "
                     >
@@ -3234,7 +3234,7 @@
                   margin-bottom: 16px;
                   padding: 12px 14px;
                   border-radius: 10px;
-                  background: #f6f6fe;
+                  background: var(--auto-surface);
                   border: 1px solid #e4e4fa;
                 "
               >
@@ -3306,7 +3306,7 @@
                           </button></sc-if
                         ></span
                       ><sc-if value="{{r.hasWhat}}" hint-placeholder-val="{{ true }}"
-                        ><span style="font-size: 14px; line-height: 1.4; color: #3d3b37"
+                        ><span style="font-size: 14px; line-height: 1.4; color: var(--ink-body)"
                           >{{r.what}}</span
                         ></sc-if
                       ><sc-if value="{{r.warn}}" hint-placeholder-val="{{ false }}"
@@ -3318,7 +3318,7 @@
                             margin-top: 2px;
                             font-size: 12px;
                             line-height: 1.35;
-                            color: #b45309;
+                            color: var(--amber);
                           "
                           ><svg
                             width="12"
@@ -3442,7 +3442,7 @@
                   border: 0;
                   border-radius: 6px;
                   background: transparent;
-                  color: #a5a5ec;
+                  color: var(--ai-line);
                   font: inherit;
                   font-weight: 500;
                   cursor: pointer;
@@ -3502,7 +3502,7 @@
           tools: o.tools.map(([nm, s]) => { const v = Math.round(tot / 900 * s); return { n: nm, v: asN(v) + ' ' + (v % 10 === 1 && v % 100 !== 11 ? 'вызов' : v % 10 >= 2 && v % 10 <= 4 && (v % 100 < 12 || v % 100 > 14) ? 'вызова' : 'вызовов'), pct: Math.round(s / toolMax * 100) + '%' }; })
         };
       }
-      const HUES = [['#5B5BD6', '#EEEEFB'], ['#0E7490', '#E0F2F7'], ['#15803D', '#E7F6EC'], ['#B45309', '#FEF3E2'], ['#C2410C', '#FBEFE7'], ['#BE185D', '#FCE7F3'], ['#7C3AED', '#F3E8FF'], ['#475569', '#EEF0F3']];
+      const HUES = [['#5B5BD6', '#EEEEFB'], ['var(--teal)', 'var(--teal-tint)'], ['var(--csv)', '#E7F6EC'], ['var(--amber)', '#FEF3E2'], ['#C2410C', '#FBEFE7'], ['#BE185D', '#FCE7F3'], ['#7C3AED', '#F3E8FF'], ['#475569', '#EEF0F3']];
       const SYS_CATS = [['Учёба и наука', ['Исследование', 'Учёба', 'Проверка', 'Математика', 'Иностранные языки']],
         ['Текст', ['Письмо', 'Перевод', 'Презентации', 'Креатив']],
         ['Данные и техника', ['Данные и код', 'Программирование']],
@@ -3587,7 +3587,7 @@
         folder: ['Папка', 'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'],
         sparkle: ['Магия', 'M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z M18.5 16v4 M16.5 18h4']
       };
-      const IC_HUES = [['#5B5BD6', '#EEEEFB', 'Индиго'], ['#0E7490', '#E0F2F7', 'Бирюзовый'], ['#15803D', '#E7F6EC', 'Зелёный'], ['#B45309', '#FEF3E2', 'Янтарный'],
+      const IC_HUES = [['#5B5BD6', '#EEEEFB', 'Индиго'], ['var(--teal)', 'var(--teal-tint)', 'Бирюзовый'], ['var(--csv)', '#E7F6EC', 'Зелёный'], ['var(--amber)', '#FEF3E2', 'Янтарный'],
         ['#C2410C', '#FBEFE7', 'Терракота'], ['#BE185D', '#FCE7F3', 'Малиновый'], ['#7C3AED', '#F3E8FF', 'Фиолетовый'], ['#475569', '#EEF0F3', 'Графит']];
       const IC_EMOJI = ['📚', '🧪', '🧠', '✍️', '📊', '🔍', '🎓', '⚖️', '🧭', '💡', '🛠️', '🌍', '📝', '🗂️', '🎯', '🔬', '🤖', '🦉', '🌱', '⭐', '🚀', '🎨', '🧩', '☕'];
       const IC_PHOTO = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9D6E3"/><stop offset="1" stop-color="#8FA4B8"/></linearGradient></defs><rect width="80" height="80" fill="url(#g)"/><circle cx="40" cy="32" r="14" fill="#F2D6C2"/><path d="M14 80c2-16 13-24 26-24s24 8 26 24z" fill="#3D4F63"/><path d="M26 30c0-10 6-16 14-16s14 6 14 15c-4-5-9-7-14-7s-10 3-14 8z" fill="#5A4636"/></svg>');

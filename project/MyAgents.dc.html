@@ -212,7 +212,7 @@
             min-width: 60px;
           }
           .tbl th {
-            background: #f8f7f3;
+            background: var(--table-head);
             font-weight: 600;
           }
           .cite {
@@ -929,8 +929,8 @@
             background: #ffffff;
           }
           .acard-on {
-            background: #f7f7fe;
-            border-color: #dcdcf7;
+            background: var(--auto-surface);
+            border-color: var(--auto-border);
           }
           .ttl {
             font-size: 16px;
@@ -1174,7 +1174,7 @@
             background: #faf9f5;
             font-size: 14px;
             line-height: 1.4;
-            color: #3d3b37;
+            color: var(--ink-body);
           }
           .um-del {
             color: #a61e1e;
@@ -1492,9 +1492,9 @@
             aria-label="Папки и чаты"
             style="
               position: relative;
-              flex: 0 0 300px;
-              width: 300px;
-              max-width: 300px;
+              flex: 0 0 var(--sidebar-w);
+              width: var(--sidebar-w);
+              max-width: var(--sidebar-w);
               height: 900px;
               box-sizing: border-box;
               border-right: 1px solid #e8e6dc;
@@ -2329,7 +2329,7 @@
                   left: 8px;
                   top: 44px;
                   z-index: 30;
-                  width: 300px;
+                  width: 280px;
                   box-sizing: border-box;
                   border-radius: 12px;
                   border: 1px solid #e3e1d8;
@@ -2410,7 +2410,7 @@
                           text-overflow: ellipsis;
                         "
                         ><span style="color: #1d4ed8">Теория</span>
-                        <span style="color: #6d28d9">#вуз/методички, #препринт</span></span
+                        <span style="color: var(--tag)">#вуз/методички, #препринт</span></span
                       ></span
                     ><svg
                       width="12"
@@ -2538,7 +2538,7 @@
                   left: 8px;
                   top: 44px;
                   z-index: 30;
-                  width: 300px;
+                  width: 280px;
                   border-radius: 12px;
                   border: 1px solid #e3e1d8;
                   background: #ffffff;
@@ -2875,8 +2875,8 @@
             aria-label="Мои агенты"
             style="
               position: relative;
-              flex: 0 0 260px;
-              width: 260px;
+              flex: 0 0 var(--sidebar-w);
+              width: var(--sidebar-w);
               height: 900px;
               box-sizing: border-box;
               border-right: 1px solid #e8e6dc;
@@ -3536,7 +3536,7 @@
               "
             >
               <span><b>↑↓</b> навигация</span><span><b>↵</b> открыть</span
-              ><span><b>esc</b> отмена</span
+              ><span><b>Esc</b> отмена</span
               ><sc-if value="{{mp.findScoped}}" hint-placeholder-val="{{ false }}"
                 ><span><b>Backspace</b> искать везде</span></sc-if
               >
@@ -5046,7 +5046,7 @@
                   ><sc-if value="{{pickHasAreas}}" hint-placeholder-val="{{ false }}"
                     ><span style="color: #1d4ed8">{{pickAreas}}</span></sc-if
                   ><sc-if value="{{pickHasTags}}" hint-placeholder-val="{{ false }}"
-                    ><span style="color: #6d28d9">{{pickTags}}</span></sc-if
+                    ><span style="color: var(--tag)">{{pickTags}}</span></sc-if
                   ><sc-if value="{{pickHasDocs}}" hint-placeholder-val="{{ false }}"
                     ><span>{{pickDocs}}</span></sc-if
                   ></span
@@ -6137,7 +6137,12 @@
                     </div>
                     <sc-if value="{{agp.idView}}" hint-placeholder-val="{{ true }}"
                       ><span
-                        style="padding: 2px 0; font-size: 16px; line-height: 1.5; color: #3d3b37"
+                        style="
+                          padding: 2px 0;
+                          font-size: 16px;
+                          line-height: 1.5;
+                          color: var(--ink-body);
+                        "
                         >{{agp.role}}</span
                       ></sc-if
                     ><sc-if value="{{agp.idEdit}}" hint-placeholder-val="{{ false }}">
@@ -6158,7 +6163,7 @@
                           caret-color: #5b5bd6;
                           font-size: 16px;
                           line-height: 1.5;
-                          color: #3d3b37;
+                          color: var(--ink-body);
                           resize: none;
                           field-sizing: content;
                         "
@@ -6343,8 +6348,8 @@
                     margin: 20px 0 0;
                     padding: 12px 14px;
                     border-radius: 12px;
-                    border: 1px solid #dcdcf7;
-                    background: #f6f6fe;
+                    border: 1px solid var(--auto-border);
+                    background: var(--auto-surface);
                   "
                 >
                   <svg
@@ -6370,7 +6375,7 @@
                     "
                     ><span style="font-size: 16px; font-weight: 600; line-height: 1.4"
                       >{{lu.title}}</span
-                    ><span style="font-size: 14px; line-height: 1.4; color: #3d3b37"
+                    ><span style="font-size: 14px; line-height: 1.4; color: var(--ink-body)"
                       >{{lu.what}}</span
                     ></span
                   ><button
@@ -6728,7 +6733,7 @@
                             class="ptile"
                             style="
                               background: #eeeefb;
-                              color: #6d28d9;
+                              color: var(--tag);
                               font:
                                 600 12px Inter,
                                 system-ui,
@@ -7812,8 +7817,10 @@
                           stroke-linejoin="round"
                           aria-hidden="true"
                         >
-                          <path d="M5 8h13M15 5l3 3-3 3"></path>
-                          <path d="M19 16H6M9 13l-3 3 3 3"></path>
+                          <path d="m16 3 4 4-4 4"></path>
+                          <path d="M20 7H4"></path>
+                          <path d="m8 21-4-4 4-4"></path>
+                          <path d="M4 17h16"></path>
                         </svg>
                       </button>
                     </div>
@@ -9199,72 +9206,33 @@
                   box-shadow: 0 1px 3px rgba(31, 30, 29, 0.12);
                 "
               >
-                <label style="display: block; padding: 11px 14px 2px">
-                  <span
-                    style="
-                      position: absolute;
-                      width: 1px;
-                      height: 1px;
-                      overflow: hidden;
-                      clip: rect(0 0 0 0);
-                    "
-                    >Сообщение в чат папки</span
-                  >
-                  <textarea
-                    rows="2"
-                    value="{{draft}}"
-                    onChange="{{onDraft}}"
-                    onKeyDown="{{onDraftKey}}"
-                    placeholder="{{composerPh}}"
-                    style="
-                      width: 100%;
-                      box-sizing: border-box;
-                      resize: none;
-                      border: 0;
-                      outline: none;
-                      background: transparent;
-                      font: inherit;
-                      font-size: 16px;
-                      line-height: 1.5;
-                      color: #43413e;
-                    "
-                  ></textarea>
-                </label>
-                <!-- Голосовой ввод: распознанный текст попадает в поле, отправляет пользователь -->
                 <sc-if value="{{voiceOn}}" hint-placeholder-val="{{ false }}">
                   <div
                     role="status"
-                    aria-live="polite"
-                    style="
-                      display: flex;
-                      align-items: center;
-                      gap: 10px;
-                      margin: 2px 8px 0;
-                      padding: 6px 6px 6px 10px;
-                      border-radius: 8px;
-                      background: #fdf1f0;
-                    "
+                    aria-label="Запись, 0:07"
+                    style="display: flex; align-items: center; gap: 8px; padding: 12px 8px"
                   >
-                    <span
-                      class="pulse"
-                      style="
-                        width: 8px;
-                        height: 8px;
-                        flex: 0 0 8px;
-                        border-radius: 50%;
-                        background: #d93025;
-                      "
-                      aria-hidden="true"
-                    ></span>
-                    <span
-                      style="
-                        font-size: 12px;
-                        line-height: 1.35;
-                        color: #a61e1e;
-                        white-space: nowrap;
-                      "
-                      >Слушаю · 0:07</span
+                    <button
+                      onClick="{{cancelVoice}}"
+                      class="ib"
+                      aria-label="Отмена"
+                      style="flex: 0 0 30px; color: #66645e"
                     >
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.95"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                      </svg>
+                    </button>
                     <span
                       style="
                         flex: 1 1 0;
@@ -9274,204 +9242,274 @@
                         align-items: center;
                         gap: 2px;
                         overflow: hidden;
+                        color: #43413e;
                       "
                       aria-hidden="true"
-                    >
-                      <sc-for list="{{wave}}" as="w" hint-placeholder-count="40"
+                      ><sc-for list="{{wave}}" as="w" hint-placeholder-count="40"
                         ><span
-                          class="pulse"
-                          style="width: 2px; flex: 0 0 2px; border-radius: 1px; background: #E5A29C; height: {{w.h}}px; animation-delay: {{w.d}}s"
-                        ></span
-                      ></sc-for>
-                    </span>
-                    <button
-                      onClick="{{cancelVoice}}"
-                      class="row"
+                          style="width: 1.75px; flex: 0 0 1.75px; border-radius: 1px; background: currentColor; height: {{w.h}}px"
+                        ></span></sc-for
+                    ></span>
+                    <span
                       style="
-                        height: 26px;
-                        padding: 0 8px;
-                        border-radius: 6px;
-                        border: 0;
-                        background: transparent;
-                        color: #66645e;
-                        cursor: pointer;
                         font-size: 12px;
                         line-height: 1.35;
+                        color: #75726b;
+                        font-variant-numeric: tabular-nums;
                       "
+                      >0:07</span
                     >
-                      Отмена
-                    </button>
                     <button
                       onClick="{{toggleVoice}}"
-                      class="btn-ink"
-                      style="height: 36px; font-size: 14px; line-height: 1.4"
+                      class="ib"
+                      aria-label="Готово"
+                      style="flex: 0 0 30px; color: #43413e"
                     >
-                      Готово
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.95"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M20 6 9 17l-5-5"></path>
+                      </svg>
+                    </button>
+                    <button
+                      onClick="{{send}}"
+                      class="tip tip-tl"
+                      data-tip="Отправить · Enter"
+                      aria-label="Отправить"
+                      style="
+                        width: 30px;
+                        height: 30px;
+                        flex: 0 0 30px;
+                        border-radius: 999px;
+                        border: 0;
+                        background: #43413e;
+                        color: #faf9f5;
+                        cursor: pointer;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 0;
+                      "
+                    >
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.95"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 19V5M6 11l6-6 6 6"></path>
+                      </svg>
                     </button>
                   </div>
                 </sc-if>
-                <div style="display: flex; align-items: center; gap: 2px; padding: 2px 8px 8px">
-                  <button
-                    class="ib tip tip-tl"
-                    data-tip="Прикрепить документ папки или файл"
-                    aria-label="Прикрепить документ папки или файл"
-                    style="border-radius: 999px"
-                  >
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="m20 11.5-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"
-                      ></path>
-                    </svg>
-                  </button>
-                  <button
-                    onClick="{{rs.toggle}}"
-                    aria-haspopup="dialog"
-                    aria-expanded="{{rsOpen}}"
-                    class="chip tip tip-t {{rs.cls}}"
-                    data-tip="{{chatSrcTip}}"
-                    aria-label="{{chatSrcTip}}"
-                    style="padding: 0 8px; color: #66645e"
-                  >
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#66645E"
-                      stroke-width="1.95"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"
-                      ></path>
-                      <path d="M12 6.5v14"></path></svg
-                    >{{chatSrcLabel}}
-                  </button>
-                  <div style="flex: 1 1 0"></div>
-                  <button
-                    onClick="{{lp.toggle}}"
-                    aria-haspopup="menu"
-                    aria-expanded="{{lp.open}}"
-                    class="chip tip tip-t {{lp.cls}}"
-                    data-tip="Оркестратор чата · отвечает на ваши сообщения"
-                    aria-label="Оркестратор чата: {{who.leadName}}"
-                    style="max-width: 200px; min-width: 0; padding: 0 8px 0 5px"
-                  >
+                <sc-if value="{{voiceOff}}" hint-placeholder-val="{{ true }}">
+                  <label style="display: block; padding: 11px 14px 2px">
                     <span
-                      aria-hidden="true"
-                      style="width: 20px; height: 20px; flex: 0 0 20px; box-sizing: border-box; border-radius: 6px; border: 0; padding: 0; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; letter-spacing: -0.01em; background: {{who.lead.tint}}; color: {{who.lead.hue}}; "
-                      ><sc-if value="{{who.lead.isLetter}}" hint-placeholder-val="{{ false }}"
-                        >{{who.lead.init}}</sc-if
-                      ><sc-if value="{{who.lead.isGlyph}}" hint-placeholder-val="{{ true }}"
-                        ><svg
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2.4"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="{{who.lead.gd}}"></path></svg></sc-if
-                      ><sc-if value="{{who.lead.isEmoji}}" hint-placeholder-val="{{ false }}"
-                        ><span style="font-size: 12px; line-height: 1"
-                          >{{who.lead.emo}}</span
-                        ></sc-if
-                      ><sc-if value="{{who.lead.isPhoto}}" hint-placeholder-val="{{ false }}"
-                        ><img
-                          src="{{who.lead.photoSrc}}"
-                          alt=""
-                          style="width: 100%; height: 100%; object-fit: cover" /></sc-if></span
-                    ><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis"
-                      >{{who.leadName}}</span
-                    ><svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#75726B"
-                      stroke-width="2.6"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                      style="flex: 0 0 auto"
+                      style="
+                        position: absolute;
+                        width: 1px;
+                        height: 1px;
+                        overflow: hidden;
+                        clip: rect(0 0 0 0);
+                      "
+                      >Сообщение в чат папки</span
                     >
-                      <path d="m6 9 6 6 6-6"></path>
-                    </svg>
-                  </button>
-                  <button
-                    onClick="{{toggleVoice}}"
-                    aria-pressed="{{voiceOn}}"
-                    class="ib tip tip-t {{voiceCls}}"
-                    data-tip="{{voiceTip}}"
-                    aria-label="{{voiceTip}}"
-                    style="border-radius: 999px; flex: 0 0 30px; color: {{voiceFg}}"
-                  >
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
+                    <textarea
+                      rows="2"
+                      value="{{draft}}"
+                      onChange="{{onDraft}}"
+                      onKeyDown="{{onDraftKey}}"
+                      placeholder="{{composerPh}}"
+                      style="
+                        width: 100%;
+                        box-sizing: border-box;
+                        resize: none;
+                        border: 0;
+                        outline: none;
+                        background: transparent;
+                        font: inherit;
+                        font-size: 16px;
+                        line-height: 1.5;
+                        color: #43413e;
+                      "
+                    ></textarea>
+                  </label>
+                  <div style="display: flex; align-items: center; gap: 2px; padding: 2px 8px 8px">
+                    <button
+                      class="ib tip tip-tl"
+                      data-tip="Прикрепить документ папки или файл"
+                      aria-label="Прикрепить документ папки или файл"
+                      style="border-radius: 999px"
                     >
-                      <rect x="9" y="3" width="6" height="11" rx="3"></rect>
-                      <path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path>
-                      <path d="M12 17.5V21"></path>
-                    </svg>
-                  </button>
-                  <button
-                    onClick="{{send}}"
-                    class="tip tip-tl"
-                    data-tip="Отправить · Enter"
-                    aria-label="Отправить"
-                    style="
-                      width: 30px;
-                      height: 30px;
-                      flex: 0 0 30px;
-                      border-radius: 999px;
-                      border: 0;
-                      background: #43413e;
-                      color: #faf9f5;
-                      cursor: pointer;
-                      display: inline-flex;
-                      align-items: center;
-                      justify-content: center;
-                      padding: 0;
-                    "
-                  >
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.95"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="m20 11.5-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"
+                        ></path>
+                      </svg>
+                    </button>
+                    <button
+                      onClick="{{rs.toggle}}"
+                      aria-haspopup="dialog"
+                      aria-expanded="{{rsOpen}}"
+                      class="chip tip tip-t {{rs.cls}}"
+                      data-tip="{{chatSrcTip}}"
+                      aria-label="{{chatSrcTip}}"
+                      style="padding: 0 8px; color: #66645e"
                     >
-                      <path d="M12 19V5M6 11l6-6 6 6"></path>
-                    </svg>
-                  </button>
-                </div>
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#66645E"
+                        stroke-width="1.95"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"
+                        ></path>
+                        <path d="M12 6.5v14"></path></svg
+                      >{{chatSrcLabel}}
+                    </button>
+                    <div style="flex: 1 1 0"></div>
+                    <button
+                      onClick="{{lp.toggle}}"
+                      aria-haspopup="menu"
+                      aria-expanded="{{lp.open}}"
+                      class="chip tip tip-t {{lp.cls}}"
+                      data-tip="Оркестратор чата · отвечает на ваши сообщения"
+                      aria-label="Оркестратор чата: {{who.leadName}}"
+                      style="max-width: 200px; min-width: 0; padding: 0 8px 0 5px"
+                    >
+                      <span
+                        aria-hidden="true"
+                        style="width: 20px; height: 20px; flex: 0 0 20px; box-sizing: border-box; border-radius: 6px; border: 0; padding: 0; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; letter-spacing: -0.01em; background: {{who.lead.tint}}; color: {{who.lead.hue}}; "
+                        ><sc-if value="{{who.lead.isLetter}}" hint-placeholder-val="{{ false }}"
+                          >{{who.lead.init}}</sc-if
+                        ><sc-if value="{{who.lead.isGlyph}}" hint-placeholder-val="{{ true }}"
+                          ><svg
+                            width="12"
+                            height="12"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.4"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="{{who.lead.gd}}"></path></svg></sc-if
+                        ><sc-if value="{{who.lead.isEmoji}}" hint-placeholder-val="{{ false }}"
+                          ><span style="font-size: 12px; line-height: 1"
+                            >{{who.lead.emo}}</span
+                          ></sc-if
+                        ><sc-if value="{{who.lead.isPhoto}}" hint-placeholder-val="{{ false }}"
+                          ><img
+                            src="{{who.lead.photoSrc}}"
+                            alt=""
+                            style="width: 100%; height: 100%; object-fit: cover" /></sc-if></span
+                      ><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis"
+                        >{{who.leadName}}</span
+                      ><svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#75726B"
+                        stroke-width="2.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        style="flex: 0 0 auto"
+                      >
+                        <path d="m6 9 6 6 6-6"></path>
+                      </svg>
+                    </button>
+                    <button
+                      onClick="{{toggleVoice}}"
+                      aria-pressed="{{voiceOn}}"
+                      class="ib tip tip-t {{voiceCls}}"
+                      data-tip="{{voiceTip}}"
+                      aria-label="{{voiceTip}}"
+                      style="border-radius: 999px; flex: 0 0 30px; color: {{voiceFg}}"
+                    >
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+                        <path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path>
+                        <path d="M12 17.5V21"></path>
+                      </svg>
+                    </button>
+                    <button
+                      onClick="{{send}}"
+                      class="tip tip-tl"
+                      data-tip="Отправить · Enter"
+                      aria-label="Отправить"
+                      style="
+                        width: 30px;
+                        height: 30px;
+                        flex: 0 0 30px;
+                        border-radius: 999px;
+                        border: 0;
+                        background: #43413e;
+                        color: #faf9f5;
+                        cursor: pointer;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 0;
+                      "
+                    >
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.95"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 19V5M6 11l6-6 6 6"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </sc-if>
               </div>
             </div>
           </aside>
@@ -10471,7 +10509,7 @@
                                 height="16"
                                 viewBox="0 0 24 24"
                                 fill="none"
-                                stroke="#B45309"
+                                stroke="var(--amber)"
                                 stroke-width="1.95"
                                 stroke-linecap="round"
                                 stroke-linejoin="round"
@@ -10617,7 +10655,7 @@
                           padding: 0 7px;
                           border-radius: 999px;
                           background: #e7f6ec;
-                          color: #15803d;
+                          color: var(--csv);
                           font-size: 11px;
                           display: inline-flex;
                           align-items: center;
@@ -10961,7 +10999,7 @@
                         border-radius: 999px;
                         background: #f4f3ee;
                         font-size: 12px;
-                        color: #3d3b37;
+                        color: var(--ink-body);
                       "
                       >{{pf.l}}</span
                     ></sc-for
@@ -11074,7 +11112,7 @@
                   margin-bottom: 16px;
                   padding: 12px 14px;
                   border-radius: 10px;
-                  background: #f6f6fe;
+                  background: var(--auto-surface);
                   border: 1px solid #e4e4fa;
                 "
               >
@@ -11146,7 +11184,7 @@
                           </button></sc-if
                         ></span
                       ><sc-if value="{{r.hasWhat}}" hint-placeholder-val="{{ true }}"
-                        ><span style="font-size: 14px; line-height: 1.4; color: #3d3b37"
+                        ><span style="font-size: 14px; line-height: 1.4; color: var(--ink-body)"
                           >{{r.what}}</span
                         ></sc-if
                       ><sc-if value="{{r.warn}}" hint-placeholder-val="{{ false }}"
@@ -11158,7 +11196,7 @@
                             margin-top: 2px;
                             font-size: 12px;
                             line-height: 1.35;
-                            color: #b45309;
+                            color: var(--amber);
                           "
                           ><svg
                             width="12"
@@ -11550,7 +11588,7 @@
               "
             >
               <span><b>↑↓</b> навигация</span><span><b>↵</b> открыть</span
-              ><span><b>esc</b> отмена</span
+              ><span><b>Esc</b> отмена</span
               ><sc-if value="{{sb.scoped}}" hint-placeholder-val="{{ true }}"
                 ><span><b>Backspace</b> искать везде</span></sc-if
               >
@@ -11888,7 +11926,7 @@
         folder: ['Папка', 'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'],
         sparkle: ['Магия', 'M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z M18.5 16v4 M16.5 18h4']
       };
-      const IC_HUES = [['#5B5BD6', '#EEEEFB', 'Индиго'], ['#0E7490', '#E0F2F7', 'Бирюзовый'], ['#15803D', '#E7F6EC', 'Зелёный'], ['#B45309', '#FEF3E2', 'Янтарный'],
+      const IC_HUES = [['#5B5BD6', '#EEEEFB', 'Индиго'], ['var(--teal)', 'var(--teal-tint)', 'Бирюзовый'], ['var(--csv)', '#E7F6EC', 'Зелёный'], ['var(--amber)', '#FEF3E2', 'Янтарный'],
         ['#C2410C', '#FBEFE7', 'Терракота'], ['#BE185D', '#FCE7F3', 'Малиновый'], ['#7C3AED', '#F3E8FF', 'Фиолетовый'], ['#475569', '#EEF0F3', 'Графит']];
       const IC_EMOJI = ['📚', '🧪', '🧠', '✍️', '📊', '🔍', '🎓', '⚖️', '🧭', '💡', '🛠️', '🌍', '📝', '🗂️', '🎯', '🔬', '🤖', '🦉', '🌱', '⭐', '🚀', '🎨', '🧩', '☕'];
       const IC_PHOTO = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9D6E3"/><stop offset="1" stop-color="#8FA4B8"/></linearGradient></defs><rect width="80" height="80" fill="url(#g)"/><circle cx="40" cy="32" r="14" fill="#F2D6C2"/><path d="M14 80c2-16 13-24 26-24s24 8 26 24z" fill="#3D4F63"/><path d="M26 30c0-10 6-16 14-16s14 6 14 15c-4-5-9-7-14-7s-10 3-14 8z" fill="#5A4636"/></svg>');
@@ -11948,10 +11986,10 @@
       const AG_FINE = [['temp', 'Температура', '0,4'], ['topp', 'Top-p', '0,9'], ['topk', 'Top-k', '40'], ['max', 'Макс. токенов', '4 096'], ['seed', 'Seed', '—'], ['rep', 'Штраф повторов', '0']];
       const PERM_OPTS = [['auto', 'Сам'], ['ask', 'Спросит'], ['no', 'Нельзя']];
       const AG_PRESETS = [
-        { id: 'p1', name: 'Аналитик литературы', init: 'А', tint: '#FEF3E2', hue: '#B45309', desc: 'Ищет и сравнивает статьи, ведёт обзор', g: 'book', h: 3 },
-        { id: 'p2', name: 'Нормоконтроль', init: 'Н', tint: '#E7F6EC', hue: '#15803D', desc: 'Проверяет оформление по ГОСТ', g: 'shield', h: 2 },
+        { id: 'p1', name: 'Аналитик литературы', init: 'А', tint: '#FEF3E2', hue: 'var(--amber)', desc: 'Ищет и сравнивает статьи, ведёт обзор', g: 'book', h: 3 },
+        { id: 'p2', name: 'Нормоконтроль', init: 'Н', tint: '#E7F6EC', hue: 'var(--csv)', desc: 'Проверяет оформление по ГОСТ', g: 'shield', h: 2 },
         { id: 'p3', name: 'Научный редактор', init: 'Р', tint: '#EEEEFB', hue: '#5B5BD6', desc: 'Правит стиль и логику текста', g: 'pen', h: 0 },
-        { id: 'p4', name: 'Статистик', init: 'С', tint: '#E0F2F7', hue: '#0E7490', desc: 'Считает, проверяет гипотезы, строит графики', g: 'chart', h: 1 },
+        { id: 'p4', name: 'Статистик', init: 'С', tint: 'var(--teal-tint)', hue: 'var(--teal)', desc: 'Считает, проверяет гипотезы, строит графики', g: 'chart', h: 1 },
         { id: 'p5', name: 'Переводчик', init: 'П', tint: '#F3E8FF', hue: '#7C3AED', desc: 'Аннотации и статьи на английский', g: 'lang', h: 6 }
       ];
       const MEM = (t, from) => ({ t, from });
@@ -12133,14 +12171,14 @@
           const selNames = chosenS.map((sc) => sc.name).concat(chosenT.map((t) => '#' + t), chosenD.map((d) => short(d.name)));
           const brief = selNames.slice(0, 2).join(', ') + (nSel > 2 ? ' +' + (nSel - 2) : '');
           const selChips = chosenS.map((sc) => ({ label: sc.name, bg: '#E8F0FE', fg: '#1D4ED8', font: 'Inter, system-ui, sans-serif', removeLabel: 'Убрать ' + sc.name, remove: flip('pScopes', selS, sc.id) }))
-            .concat(chosenT.map((t) => ({ label: '#' + t, bg: '#EEEEFB', fg: '#6D28D9', font: 'Inter, system-ui, sans-serif', removeLabel: 'Убрать тег ' + t, remove: flip('pTags', selT, t) })))
+            .concat(chosenT.map((t) => ({ label: '#' + t, bg: '#EEEEFB', fg: 'var(--tag)', font: 'Inter, system-ui, sans-serif', removeLabel: 'Убрать тег ' + t, remove: flip('pTags', selT, t) })))
             .concat(chosenD.map((d) => ({ label: short(d.name), bg: '#F0EEE7', fg: '#43413E', font: 'Inter, system-ui, sans-serif', removeLabel: 'Убрать ' + d.name, remove: flip('pDocs', selD, d.name) })));
           const go = st.srcGroups || { sc: true, tg: true, dc: true };
           const onlyIn = !!st.onlyIn;
           const cbx = (on, implied) => ({ on, implied: !on && implied, cbBorder: on ? '#5B5BD6' : implied ? '#B9B9EE' : '#C9C6BB', cbBg: on ? '#5B5BD6' : implied ? '#EEEEFB' : '#FFFFFF' });
           const scItems = SCOPES.filter((sc) => match(sc.name)).map((sc) => ({ label: sc.name, ...cbx(!!selS[sc.id], false), hasSub: false, sub: '',
             count: DOCS.filter((d) => inScope(d, sc)).length, pick: flip('pScopes', selS, sc.id) }));
-          const tgItems = TAGS.filter(match).map((t) => ({ label: t, on: !!selT[t], bg: selT[t] ? '#EEEEFB' : '#FFFFFF', fg: selT[t] ? '#6D28D9' : '#66645E', border: selT[t] ? '#B9B9EE' : '#E3E1D8', pick: flip('pTags', selT, t) }));
+          const tgItems = TAGS.filter(match).map((t) => ({ label: t, on: !!selT[t], bg: selT[t] ? '#EEEEFB' : '#FFFFFF', fg: selT[t] ? 'var(--tag)' : '#66645E', border: selT[t] ? '#B9B9EE' : '#E3E1D8', pick: flip('pTags', selT, t) }));
           const dcItems = DOCS.filter((d) => match(d.name) && (!onlyIn || selD[d.name] || viaOf(d).length)).map((d) => {
             const via = viaOf(d);
             return { label: d.name, ...cbx(!!selD[d.name], via.length > 0), hasSub: true,
@@ -12500,7 +12538,7 @@
             chatSrcLabel: chat && chat.own ? 'Папка + ' + chat.own : 'Папка',
             chatSrcTip: chat && chat.own ? 'Источники: все источники папки и ещё ' + chat.own + ' выбранных в этом чате' : 'Источники: все источники папки · добавить свои для чата',
             draft: st.draft || '', onDraft: (e) => this.setState({ draft: e.target.value }),
-            voiceOn: !!st.voice, voiceCls: st.voice ? 'ib-on' : '', voiceFg: st.voice ? '#D93025' : '#66645E',
+            voiceOn: !!st.voice, voiceOff: !st.voice, voiceCls: st.voice ? 'ib-on' : '', voiceFg: '#66645E',
             voiceTip: st.voice ? 'Остановить и вставить текст' : 'Голосовой ввод',
             toggleVoice: () => this.setState(st.voice
               ? { voice: false, draft: ((st.draft || '') + ' Можно ли взять ответы из опроса студентов как набор вопросов для оценки?').trim() }
@@ -12670,7 +12708,7 @@
             histMode: [['sum', 'Сжимать', 'Старые сообщения сжимаются в краткое содержание'], ['win', 'Окно', 'Агент видит только последние сообщения']].map(([k, l, tip]) => ({ l, tip, on: (a.hist || 'sum') === k, cls: (a.hist || 'sum') === k ? 'seg-on' : '', pick: () => ed({ hist: k }) })),
             fineOpen: !!st.agFine, fineRot: st.agFine ? 90 : 0, toggleFine: () => this.setState({ agFine: !st.agFine }),
             fine: AG_FINE.map(([k, l, d]) => ({ l, v: (a.fine || {})[k] !== undefined ? a.fine[k] : d, on: (e) => ed({ fine: { ...(a.fine || {}), [k]: e.target.value } }) })),
-            srcs: a.srcs.map((x, i) => ({ l: x.l, n: x.n + ' док.', isArea: x.area, isTag: !x.area, fg: x.area ? '#1D4ED8' : '#6D28D9', font: 'Inter, system-ui, sans-serif',
+            srcs: a.srcs.map((x, i) => ({ l: x.l, n: x.n + ' док.', isArea: x.area, isTag: !x.area, fg: x.area ? '#1D4ED8' : 'var(--tag)', font: 'Inter, system-ui, sans-serif',
               remove: () => ed({ srcs: a.srcs.filter((_, j) => j !== i) }) })),
             reach: 'папка + ' + a.srcs.reduce((n, x) => n + x.n, 0) + ' док.',
             memOn, memSw: memOn ? 'sw sw-on' : 'sw', memOp: memOn ? 1 : 0.55, toggleMem: () => ed({ mem: !memOn }, false),
@@ -12746,7 +12784,7 @@
               knowOn: dv.know, knowSw: dv.know ? 'sw sw-on' : 'sw', toggleKnow: () => set({ know: !dv.know }),
               knowSub: dv.know ? (pickedN ? 'Приложено ' + pl(pickedN, 'документ', 'документа', 'документов') : 'Отметьте, что приложить') : 'Не прикладываются · ' + pl(kn, 'документ остаётся', 'документа остаются', 'документов остаются') + ' у вас',
               srcs: a.srcs.map((x, i) => ({ l: x.l, n: pl(x.n, 'док.', 'док.', 'док.'), on: !!dv.picked[i], cls: dv.picked[i] ? 'cb cb-on' : 'cb',
-                fg: x.area ? '#1D4ED8' : '#6D28D9', font: 'Inter, system-ui, sans-serif', fg: x.area ? '#1D4ED8' : '#7C3AED',
+                fg: x.area ? '#1D4ED8' : 'var(--tag)', font: 'Inter, system-ui, sans-serif', fg: x.area ? '#1D4ED8' : '#7C3AED',
                 pick: () => set({ picked: { ...dv.picked, [i]: !dv.picked[i] } }) })),
               knowWarn: dv.know && pickedN > 0, warn: 'Эти файлы смогут открыть все, кто добавит агента. Ссылки и препринты — безопасно, личные заметки лучше не прикладывать.',
               hasKnowPill: dv.know && pickedN > 0, knowPill: '+ ' + pl(pickedN, 'документ', 'документа', 'документов'),
@@ -12883,17 +12921,17 @@
           const G = (id) => ((v.groups || []).find((g) => g.id === id) || { all: [] }).all || [];
           const lib = !!v.modeLib;
           const toC = (fn) => () => { fn(); if (lib) this.setState({ srcMode: 'custom' }); };
-          const EXT = { pdf: ['PDF', '#FBE4E1', '#C2410C'], docx: ['DOC', '#E5EEFC', '#2563EB'], xlsx: ['XLS', '#E3F3EA', '#15803D'], csv: ['CSV', '#E3F3EA', '#15803D'], md: ['MD', '#F0EEE7', '#66645E'] };
+          const EXT = { pdf: ['PDF', '#FBE4E1', '#C2410C'], docx: ['DOC', '#E5EEFC', '#2563EB'], xlsx: ['XLS', 'var(--csv-tint)', 'var(--csv)'], csv: ['CSV', 'var(--csv-tint)', 'var(--csv)'], md: ['MD', '#F0EEE7', '#66645E'] };
           const row = (it, x) => { const on = !lib && !!it.on, imp = !lib && !it.on && !!it.implied;
             const via = (it.sub || '').indexOf('через ') === 0 ? it.sub.slice(6).split(', ').filter(Boolean) : [];
-            const vias = via.slice(0, 2).map((s, k) => ({ l: s + (k < Math.min(via.length, 2) - 1 ? ',' : ''), fg: s[0] === '#' ? '#6D28D9' : '#1D4ED8', font: 'inherit' }))
+            const vias = via.slice(0, 2).map((s, k) => ({ l: s + (k < Math.min(via.length, 2) - 1 ? ',' : ''), fg: s[0] === '#' ? 'var(--tag)' : '#1D4ED8', font: 'inherit' }))
               .concat(via.length > 2 ? [{ l: '+' + (via.length - 2), fg: '#75726B', font: 'inherit' }] : []);
             return { ...x, on, imp, vias, cbCls: 'cb' + (on ? ' cb-on' : imp ? ' cb-imp tip tip-bl' : ''),
               impTip: imp ? 'Уже входит через ' + via.join(', ') + '. Отметьте, чтобы оставить его отдельно' : '',
               cls: on ? 'mrow-on' : '', pick: toC(it.pick), leadSize: x.leadSize || '10px', font: x.font || 'inherit', nameSize: x.font && String(x.font).indexOf('JetBrains') !== -1 ? '10.5px' : '14px', meta: x.meta || '', nameFg: x.nameFg || '#43413E' }; };
           const secs = [
             { title: 'Области', items: G('sc').map((it) => row(it, { name: it.label, nameFg: '#1D4ED8', meta: String(it.count), lead: it.label[0], tint: '#E8F0FE', hue: '#1D4ED8', leadSize: '11px' })) },
-            { title: 'Теги', items: G('tg').map((it) => row(it, { name: it.label, nameFg: '#6D28D9', lead: '#', tint: '#EEEEFB', hue: '#6D28D9', leadSize: '11px' })) },
+            { title: 'Теги', items: G('tg').map((it) => row(it, { name: it.label, nameFg: 'var(--tag)', lead: '#', tint: '#EEEEFB', hue: 'var(--tag)', leadSize: '11px' })) },
             { title: 'Документы', items: G('dc').map((it) => { const e = EXT[(it.label.split('.').pop() || '').toLowerCase()] || ['DOC', '#F0EEE7', '#66645E'];
               return row(it, { name: it.label.replace(/\.[a-z]+$/, ''), lead: e[0], tint: e[1], hue: e[2], leadSize: '8.5px' }); }) }
           ].filter((x) => x.items.length);
