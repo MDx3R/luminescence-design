@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const systemRoot = path.join(root, "design-system", "project");
+const fontsDir = path.join(systemRoot, "fonts");
 const shotsRoot = path.join(root, "shots");
 const PAD = 16;
 const SHOT_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -28,8 +29,32 @@ const PROFILE_MAX = 1200;
 const PROFILE_PAD = 40;
 const PROFILE_SIDE = 272;
 const PROFILE_GAP = 56;
-const FONTS_CSS =
-  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap";
+const LOCAL_FONTS_CSS = readFileSync(path.join(root, "scripts", "fonts.css"), "utf8").replace(
+  /url\(\s*["']?\.\/([^)"']+)["']?\s*\)/g,
+  'url("https://fonts.gstatic.com/local/$1")',
+);
+
+async function routeOfflineFonts(page) {
+  await page.route("https://fonts.googleapis.com/**", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "text/css; charset=utf-8",
+      body: LOCAL_FONTS_CSS,
+    }),
+  );
+  await page.route("https://fonts.gstatic.com/**", (route) => {
+    const filename = path.basename(new URL(route.request().url()).pathname);
+    const file = path.resolve(fontsDir, filename);
+    if (!file.startsWith(fontsDir + path.sep) || !existsSync(file) || !statSync(file).isFile()) {
+      return route.abort();
+    }
+    return route.fulfill({
+      status: 200,
+      contentType: "font/woff2",
+      path: file,
+    });
+  });
+}
 
 // Выполняется в контексте страницы или фрейма артборда.
 async function ensureDesignFonts() {
@@ -37,48 +62,31 @@ async function ensureDesignFonts() {
     link.href.includes("family=Inter"),
   );
   if (!hasInter) {
-    if (!document.querySelector('link[rel="preconnect"][href="https://fonts.googleapis.com"]')) {
-      const pre = document.createElement("link");
-      pre.rel = "preconnect";
-      pre.href = "https://fonts.googleapis.com";
-      document.head.appendChild(pre);
-    }
     await new Promise((resolve, reject) => {
       const link = document.createElement("link");
       link.rel = "stylesheet";
-      link.href = FONTS_CSS;
+      link.href =
+        "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap";
       link.onload = () => resolve();
-      link.onerror = () => reject(new Error("Не загрузился CSS Google Fonts с Inter"));
+      link.onerror = () => reject(new Error("Не загрузился локальный CSS шрифтов Inter"));
       document.head.appendChild(link);
     });
   }
   await document.fonts.ready;
-  const sample = "Сохранить Аналитик литературы";
-  const loads = [];
-  for (const size of [10.5, 12, 14, 16, 18, 20]) {
-    for (const weight of [400, 500, 600]) {
-      loads.push(document.fonts.load(`${weight} ${size}px Inter`, sample));
+  const sample = "Сохранить Ctrl + K [1]";
+  const requiredFaces = [
+    "400 14px Inter",
+    "500 14px Inter",
+    "600 16px Inter",
+    '400 14px "JetBrains Mono"',
+    '500 12px "JetBrains Mono"',
+  ];
+  await Promise.all(requiredFaces.map((face) => document.fonts.load(face, sample)));
+  await document.fonts.ready;
+  for (const face of requiredFaces) {
+    if (!document.fonts.check(face, sample)) {
+      throw new Error(`Шрифт ${face} не загружен для "${sample}"`);
     }
-  }
-  for (const size of [10.5, 12, 14]) {
-    for (const weight of [400, 500]) {
-      loads.push(document.fonts.load(`${weight} ${size}px "JetBrains Mono"`, "[1]"));
-    }
-  }
-  await Promise.all(loads);
-  for (let attempt = 0; attempt < 100; attempt++) {
-    const loaded = [...document.fonts].some(
-      (face) => face.family === "Inter" && face.status === "loaded",
-    );
-    if (loaded && document.fonts.check("400 14px Inter", sample)) break;
-    await document.fonts.load("400 14px Inter", sample);
-    await new Promise((resolve) => setTimeout(resolve, 50));
-  }
-  if (!document.fonts.check("400 14px Inter", sample)) {
-    throw new Error("Inter не подключён: кириллица рисуется запасным шрифтом");
-  }
-  if (![...document.fonts].some((face) => face.family === "Inter" && face.status === "loaded")) {
-    throw new Error("нет загруженной грани webfont Inter");
   }
 }
 
@@ -94,10 +102,7 @@ function pngSize(buf) {
 
 function componentNames() {
   return readdirSync(path.join(systemRoot, "components"))
-    .filter(
-      (name) =>
-        name !== "Cover" && existsSync(path.join(systemRoot, "components", name, "preview.html")),
-    )
+    .filter((name) => existsSync(path.join(systemRoot, "components", name, "preview.html")))
     .sort();
 }
 
@@ -119,6 +124,7 @@ function shotIds(html, name) {
 async function systemCss(browser) {
   const page = await browser.newPage({
     deviceScaleFactor: 1,
+    reducedMotion: "reduce",
     viewport: { width: 1440, height: 900 },
   });
   try {
@@ -198,11 +204,13 @@ async function shootComponents(browser) {
   const page = await browser.newPage({
     deviceScaleFactor: 1,
     locale: "ru-RU",
+    reducedMotion: "reduce",
     timezoneId: "Europe/Moscow",
     viewport: { width: PROBE, height: 1200 },
   });
   const written = new Set();
   try {
+    await routeOfflineFonts(page);
     await page.route("http://shots.local/**", (route) => {
       const rel = decodeURIComponent(new URL(route.request().url()).pathname).replace(/^\/+/, "");
       const file = path.resolve(systemRoot, rel);
@@ -307,6 +315,7 @@ async function shootComponents(browser) {
         await page.locator("#stage").screenshot({
           path: path.join(dir, `${shot.id}.png`),
           animations: "disabled",
+          caret: "hide",
           scale: "css",
         });
         files.add(`${shot.id}.png`);
@@ -343,6 +352,8 @@ async function prepareBoard(page, title) {
       if (!(next instanceof HTMLElement)) break;
       current = next;
     }
+    window.scrollTo(0, 0);
+    layer.style.transition = "none";
     layer.style.transform = `translate(${-x}px, ${-y}px)`;
     let parent = node.parentElement;
     while (parent) {
@@ -378,10 +389,12 @@ async function shootArtboards(browser) {
     const page = await browser.newPage({
       deviceScaleFactor: 1,
       locale: "ru-RU",
+      reducedMotion: "reduce",
       timezoneId: "Europe/Moscow",
       viewport: { width: Math.max(1680, board.w + 80), height: Math.max(1100, board.h + 80) },
     });
     try {
+      await routeOfflineFonts(page);
       await page.goto(url, { waitUntil: "load" });
       const iframe = page.locator(`iframe[title="${file}"]`);
       await iframe.waitFor({ state: "attached", timeout: 20000 });
@@ -414,8 +427,27 @@ async function shootArtboards(browser) {
             el.style.setProperty("display", "none", "important");
         }
       });
+      await frame.locator("body").evaluate(
+        () =>
+          new Promise((resolve) => {
+            const done = () =>
+              Promise.all([...document.images].map((img) => img.decode().catch(() => {}))).then(
+                () =>
+                  setTimeout(
+                    () => requestAnimationFrame(() => requestAnimationFrame(resolve)),
+                    150,
+                  ),
+              );
+            if (document.readyState === "complete") {
+              done();
+            } else {
+              window.addEventListener("load", done, { once: true });
+            }
+          }),
+      );
       const png = await frame.locator("html").screenshot({
         animations: "disabled",
+        caret: "hide",
         scale: "css",
       });
       const size = pngSize(png);
@@ -443,7 +475,14 @@ async function shootArtboards(browser) {
   }
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({
+  args: [
+    "--font-render-hinting=none",
+    "--disable-lcd-text",
+    "--disable-gpu",
+    "--num-raster-threads=1",
+  ],
+});
 try {
   await shootComponents(browser);
   await shootArtboards(browser);
