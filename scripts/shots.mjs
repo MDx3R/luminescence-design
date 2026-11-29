@@ -335,49 +335,6 @@ async function shootComponents(browser) {
   }
 }
 
-async function prepareBoard(page, title) {
-  await page.evaluate((title) => {
-    const node = document.querySelector(`iframe[title="${title}"]`);
-    if (!(node instanceof HTMLElement)) throw new Error(`нет фрейма ${title}`);
-    let layer = node.parentElement;
-    while (layer && getComputedStyle(layer).transform === "none") layer = layer.parentElement;
-    if (!layer) throw new Error(`нет слоя масштаба у ${title}`);
-    let x = 0;
-    let y = 0;
-    let current = node;
-    while (current && current !== layer) {
-      x += current.offsetLeft;
-      y += current.offsetTop;
-      const next = current.offsetParent;
-      if (!(next instanceof HTMLElement)) break;
-      current = next;
-    }
-    window.scrollTo(0, 0);
-    layer.style.transition = "none";
-    layer.style.transform = `translate(${-x}px, ${-y}px)`;
-    let parent = node.parentElement;
-    while (parent) {
-      parent.style.overflow = "visible";
-      parent = parent.parentElement;
-    }
-    const keep = new Set();
-    let ancestor = node;
-    while (ancestor) {
-      keep.add(ancestor);
-      ancestor = ancestor.parentElement;
-    }
-    const hideChrome = (root) => {
-      const nodes = root.querySelectorAll ? [...root.querySelectorAll("*")] : [];
-      for (const el of nodes) {
-        if (el instanceof HTMLElement && !keep.has(el) && !el.contains(node))
-          el.style.setProperty("visibility", "hidden", "important");
-        if (el.shadowRoot) hideChrome(el.shadowRoot);
-      }
-    };
-    hideChrome(document);
-  }, title);
-}
-
 async function shootArtboards(browser) {
   const canvas = JSON.parse(readFileSync(path.join(root, "project", "canvas.json"), "utf8"));
   const url = serverUrl(path.join(root, ".artifact-server.json"));
@@ -393,40 +350,21 @@ async function shootArtboards(browser) {
       timezoneId: "Europe/Moscow",
       viewport: { width: Math.max(1680, board.w + 80), height: Math.max(1100, board.h + 80) },
     });
+    const shotPage = await browser.newPage({
+      deviceScaleFactor: 1,
+      locale: "ru-RU",
+      reducedMotion: "reduce",
+      timezoneId: "Europe/Moscow",
+      viewport: { width: board.w, height: board.h },
+    });
     try {
       await routeOfflineFonts(page);
       await page.goto(url, { waitUntil: "load" });
       const iframe = page.locator(`iframe[title="${file}"]`);
       await iframe.waitFor({ state: "attached", timeout: 20000 });
       await iframe.scrollIntoViewIfNeeded();
-      await page.frameLocator(`iframe[title="${file}"]`).locator("body").waitFor();
-      await prepareBoard(page, file);
       const frame = page.frameLocator(`iframe[title="${file}"]`);
-      await frame.locator("body").evaluate(ensureDesignFonts);
-      await page.evaluate((title) => {
-        const node = document.querySelector(`iframe[title="${title}"]`);
-        const keep = new Set();
-        let ancestor = node;
-        while (ancestor) {
-          keep.add(ancestor);
-          ancestor = ancestor.parentElement;
-        }
-        const hideChrome = (root) => {
-          const nodes = root.querySelectorAll ? [...root.querySelectorAll("*")] : [];
-          for (const el of nodes) {
-            if (el instanceof HTMLElement && !keep.has(el) && !el.contains(node))
-              el.style.setProperty("visibility", "hidden", "important");
-            if (el.shadowRoot) hideChrome(el.shadowRoot);
-          }
-        };
-        hideChrome(document);
-      }, file);
-      await frame.locator("html").evaluate(() => {
-        for (const el of document.querySelectorAll("*")) {
-          if ([...el.attributes].some((attr) => attr.name.startsWith("data-baoyu")))
-            el.style.setProperty("display", "none", "important");
-        }
-      });
+      await frame.locator("body").waitFor();
       await frame.locator("body").evaluate(
         () =>
           new Promise((resolve) => {
@@ -445,7 +383,62 @@ async function shootArtboards(browser) {
             }
           }),
       );
-      const png = await frame.locator("html").screenshot({
+      const snapshot = await frame.locator("html").evaluate(() => {
+        const scrolls = [];
+        for (const el of document.querySelectorAll("*")) {
+          if ([...el.attributes].some((attr) => attr.name.startsWith("data-baoyu"))) {
+            el.style.setProperty("display", "none", "important");
+          }
+          if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
+            el.setAttribute("value", el.value);
+          }
+          if (el.scrollTop > 0) {
+            el.setAttribute("data-shots-scroll", String(scrolls.length));
+            scrolls.push(el.scrollTop);
+          }
+        }
+        const clone = document.documentElement.cloneNode(true);
+        for (const s of clone.querySelectorAll("script")) s.remove();
+        if (!clone.querySelector("#__shots_freeze")) {
+          const st = document.createElement("style");
+          st.id = "__shots_freeze";
+          st.textContent =
+            "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }";
+          (clone.querySelector("head") || clone).appendChild(st);
+        }
+        return { html: "<!doctype html>\n" + clone.outerHTML, scrolls };
+      });
+      await routeOfflineFonts(shotPage);
+      const boardUrl = new URL(`project/${file}`, url).href;
+      await shotPage.route(boardUrl, (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: "text/html; charset=utf-8",
+          body: snapshot.html,
+        }),
+      );
+      await shotPage.goto(boardUrl, { waitUntil: "load" });
+      await shotPage.evaluate((scrolls) => {
+        if (!document.getElementById("__shots_freeze")) {
+          const st = document.createElement("style");
+          st.id = "__shots_freeze";
+          st.textContent =
+            "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }";
+          document.head.appendChild(st);
+        }
+        for (const el of document.querySelectorAll("[data-shots-scroll]")) {
+          const idx = Number(el.getAttribute("data-shots-scroll"));
+          if (!Number.isNaN(idx) && scrolls[idx] !== undefined) el.scrollTop = scrolls[idx];
+        }
+      }, snapshot.scrolls);
+      await shotPage.evaluate(ensureDesignFonts);
+      await shotPage.evaluate(() =>
+        Promise.all([...document.images].map((img) => img.decode().catch(() => {}))).then(
+          () =>
+            new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+        ),
+      );
+      const png = await shotPage.locator("html").screenshot({
         animations: "disabled",
         caret: "hide",
         scale: "css",
@@ -458,6 +451,7 @@ async function shootArtboards(browser) {
       }
       files.push({ name: `${file.replace(/\.dc\.html$/, "")}.png`, png });
     } finally {
+      await shotPage.close();
       await page.close();
     }
   }
@@ -476,12 +470,7 @@ async function shootArtboards(browser) {
 }
 
 const browser = await chromium.launch({
-  args: [
-    "--font-render-hinting=none",
-    "--disable-lcd-text",
-    "--disable-gpu",
-    "--num-raster-threads=1",
-  ],
+  args: ["--font-render-hinting=none", "--disable-lcd-text"],
 });
 try {
   await shootComponents(browser);
