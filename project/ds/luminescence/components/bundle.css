@@ -141,17 +141,42 @@
 }
 .button.quiet:hover,
 .button.line:hover,
-.button.is-hover {
+.button.quiet.is-hover,
+.button.line.is-hover {
   background: var(--hover);
+}
+.button.quiet.is-pressed,
+.button.quiet:active,
+.button.line.is-pressed,
+.button.line:active {
+  background: var(--selected);
 }
 .button.fill:hover,
 .button.fill.is-hover {
   background: var(--ink);
 }
+.button.fill.is-pressed,
+.button.fill:active {
+  background: var(--ink-body);
+}
+.button.danger:hover,
+.button.danger.is-hover {
+  background: var(--danger-tint);
+}
+.button.danger.is-pressed,
+.button.danger:active {
+  background: var(--danger-tint);
+  opacity: 0.85;
+}
 .button:focus-visible,
 .button.is-focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: var(--focus-ring) solid var(--accent);
+  outline-offset: var(--focus-ring);
+}
+.button:disabled,
+.button.is-disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 .icon-button {
@@ -170,19 +195,28 @@
   width: var(--control-lg);
   height: var(--control-lg);
 }
-.icon-button.hov {
+.icon-button.hov,
+.icon-button.is-hover {
   background: var(--hover);
   color: var(--ink);
 }
-.icon-button.on {
+.icon-button.on,
+.icon-button.is-pressed,
+.icon-button.is-active {
   background: var(--selected);
   color: var(--ink);
 }
-.icon-button.foc {
+.icon-button.foc,
+.icon-button.is-focus {
   background: var(--hover);
   color: var(--ink);
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: var(--focus-ring) solid var(--accent);
+  outline-offset: var(--focus-ring);
+}
+.icon-button:disabled,
+.icon-button.is-disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 .field {
@@ -205,10 +239,33 @@
 .field.line::placeholder {
   color: var(--faint);
 }
+.field.line:hover:not(:disabled),
+.field.line.is-hover {
+  border-color: var(--line-check);
+}
 .field.line.is-focus,
 .field.line:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: var(--focus-ring) solid var(--accent);
+  outline-offset: var(--focus-ring);
+}
+.field.line.is-error {
+  border-color: var(--danger);
+}
+.field.line:disabled,
+.field.line.is-disabled {
+  background: var(--fill);
+  color: var(--faint);
+  cursor: default;
+  opacity: 0.7;
+}
+textarea.field.line {
+  height: auto;
+  min-height: 84px;
+  padding: var(--space-2) var(--space-3);
+  resize: vertical;
+}
+select.field.line {
+  padding-right: var(--space-3);
 }
 
 .switch {

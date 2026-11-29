@@ -22,8 +22,6 @@ const shotsRoot = path.join(root, "shots");
 const PAD = 16;
 const SHOT_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PROBE = 1680;
-// Колонка чата, главной и вопроса на макетах: max-width 720px. Токена у неё нет.
-const COLUMN = 720;
 // Сетка профиля: max-width 1200, поля 40, бок 272, зазор 56. Токенов у этих величин нет.
 const PROFILE_MAX = 1200;
 const PROFILE_PAD = 40;
@@ -163,17 +161,16 @@ function layoutSlots() {
   if (widths.length !== 1) throw new Error("у интерактивных артбордов разная ширина");
   const board = widths[0];
   const rail = tokenPx("rail-w");
-  const folder = tokenPx("sidebar-w");
-  const sources = tokenPx("sidebar-sources");
-  const agents = tokenPx("sidebar-agents");
+  const sidebar = tokenPx("sidebar-w");
+  const column = tokenPx("column-w");
   const profile =
     Math.min(PROFILE_MAX, board - rail) - PROFILE_PAD * 2 - PROFILE_SIDE - PROFILE_GAP;
   return {
     bare: board - rail,
-    folder: board - rail - folder,
-    sources: board - rail - sources,
-    agents: board - rail - agents,
-    column: COLUMN,
+    folder: board - rail - sidebar,
+    sources: board - rail - sidebar,
+    agents: board - rail - sidebar,
+    column,
     profile,
   };
 }

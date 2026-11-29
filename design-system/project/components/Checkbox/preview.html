@@ -1,4 +1,4 @@
-<!-- @dsCard group="Поиск и ввод" height=180 -->
+<!-- @dsCard group="Поиск и ввод" height=380 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -27,7 +27,7 @@
       .box,
       .names {
         display: grid;
-        grid-template-rows: auto var(--row-h);
+        grid-template-rows: auto repeat(5, var(--row-h));
         row-gap: var(--space-3);
         align-items: center;
       }
@@ -75,9 +75,25 @@
       .cb svg {
         display: none;
       }
+      .cb.is-hover:not(.on):not(.via) {
+        border-color: var(--muted);
+      }
+      .cb.is-pressed:not(.on):not(.via) {
+        border-color: var(--ink);
+        background: var(--hover);
+      }
       .cb.on {
         background: var(--accent);
         border-color: var(--accent);
+      }
+      .cb.on.is-hover {
+        background: var(--accent-ink);
+        border-color: var(--accent-ink);
+      }
+      .cb.on.is-pressed {
+        background: var(--accent-ink);
+        border-color: var(--accent-ink);
+        opacity: 0.9;
       }
       .cb.on svg {
         display: block;
@@ -89,6 +105,14 @@
       }
       .cb.via svg {
         display: block;
+      }
+      .cb.is-focus {
+        outline: var(--focus-ring) solid var(--accent);
+        outline-offset: var(--focus-ring);
+      }
+      .cb.is-disabled {
+        opacity: 0.45;
+        cursor: default;
       }
       .state {
         height: var(--row-h);
@@ -103,7 +127,8 @@
     <div class="layout">
       <div class="box">
         <span class="head">default</span><span class="head">isChecked</span
-        ><span class="head">isInherited</span>
+        ><span class="head">isMixed</span>
+
         <span class="item"><span class="cb" data-shot="off"></span><span>Пункт</span></span>
         <span class="item"
           ><span class="cb on" data-shot="on"
@@ -139,10 +164,134 @@
               <path d="M20 6 9 17l-5-5" /></svg></span
           ><span>Пункт</span></span
         >
+
+        <span class="item"
+          ><span class="cb is-hover" data-shot="hover"></span><span>Пункт</span></span
+        >
+        <span class="item"
+          ><span class="cb on is-hover" data-shot="on-hover"
+            ><svg
+              class="icon"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-12)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 6 9 17l-5-5" /></svg></span
+          ><span>Пункт</span></span
+        >
+        <span></span>
+
+        <span class="item"
+          ><span class="cb is-pressed" data-shot="pressed"></span><span>Пункт</span></span
+        >
+        <span class="item"
+          ><span class="cb on is-pressed" data-shot="on-pressed"
+            ><svg
+              class="icon"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-12)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 6 9 17l-5-5" /></svg></span
+          ><span>Пункт</span></span
+        >
+        <span></span>
+
+        <span class="item"
+          ><span class="cb is-focus" data-shot="focus"></span><span>Пункт</span></span
+        >
+        <span class="item"
+          ><span class="cb on is-focus" data-shot="on-focus"
+            ><svg
+              class="icon"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-12)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 6 9 17l-5-5" /></svg></span
+          ><span>Пункт</span></span
+        >
+        <span class="item"
+          ><span class="cb via is-focus" data-shot="mixed-focus"
+            ><svg
+              class="icon"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-12)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 6 9 17l-5-5" /></svg></span
+          ><span>Пункт</span></span
+        >
+
+        <span class="item"
+          ><span class="cb is-disabled" data-shot="disabled"></span><span>Пункт</span></span
+        >
+        <span class="item"
+          ><span class="cb on is-disabled" data-shot="on-disabled"
+            ><svg
+              class="icon"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-12)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 6 9 17l-5-5" /></svg></span
+          ><span>Пункт</span></span
+        >
+        <span class="item"
+          ><span class="cb via is-disabled" data-shot="mixed-disabled"
+            ><svg
+              class="icon"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-12)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 6 9 17l-5-5" /></svg></span
+          ><span>Пункт</span></span
+        >
       </div>
       <div class="names">
         <span class="head ghost">default</span>
         <span class="state">default</span>
+        <span class="state">isHovered</span>
+        <span class="state">isPressed</span>
+        <span class="state">isFocused</span>
+        <span class="state">isDisabled</span>
       </div>
     </div>
   </body>

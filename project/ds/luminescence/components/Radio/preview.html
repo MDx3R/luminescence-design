@@ -1,4 +1,4 @@
-<!-- @dsCard group="Поиск и ввод" height=220 -->
+<!-- @dsCard group="Поиск и ввод" height=360 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -19,45 +19,134 @@
           system-ui,
           sans-serif;
       }
-      .rg {
+      .layout {
         display: flex;
-        flex-direction: column;
         align-items: flex-start;
-        gap: var(--space-3);
+        gap: var(--space-6);
+      }
+      .box,
+      .names {
+        display: grid;
+        grid-template-rows: auto repeat(5, var(--row-h));
+        row-gap: var(--space-3);
+        align-items: center;
+      }
+      .box {
+        grid-template-columns: max-content max-content;
+        column-gap: var(--space-6);
+        padding: var(--space-4) var(--space-5);
+        border: 1px dashed var(--line-control);
+        border-radius: var(--radius-lg);
+      }
+      .names {
+        padding: var(--space-4) 0;
+      }
+      .head {
+        font-size: 14px;
+        line-height: 1.4;
+        font-weight: 600;
+        text-align: center;
+      }
+      .ghost {
+        visibility: hidden;
       }
       .opt {
         display: inline-flex;
         align-items: center;
         gap: var(--space-2);
-        height: 16px;
+        height: var(--row-h);
         font-size: 16px;
-        line-height: 16px;
+        line-height: 1;
       }
       .dot {
         display: inline-block;
         vertical-align: top;
-        width: 16px;
-        height: 16px;
+        width: var(--icon-md);
+        height: var(--icon-md);
         box-sizing: border-box;
         border-radius: var(--radius-pill);
-        border: 1.5px solid var(--line-control);
+        border: var(--check-border) solid var(--line-control);
         background: var(--surface);
-        flex: 0 0 16px;
+        flex: 0 0 var(--icon-md);
+      }
+      .dot.is-hover:not(.on) {
+        border-color: var(--muted);
+      }
+      .dot.is-pressed:not(.on) {
+        border-color: var(--ink);
+        background: var(--hover);
       }
       .opt.on .dot,
       .dot.on {
         border: 5px solid var(--ink);
       }
+      .dot.on.is-hover {
+        border-color: var(--ink-body);
+      }
+      .dot.is-focus {
+        outline: var(--focus-ring) solid var(--accent);
+        outline-offset: var(--focus-ring);
+      }
+      .dot.is-disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .state {
+        height: var(--row-h);
+        display: flex;
+        align-items: center;
+        font-size: 16px;
+        line-height: 1;
+      }
     </style>
   </head>
   <body>
-    <div class="rg">
-      <span class="opt on"
-        ><span class="dot on" data-shot="selected"></span><span>Вариант 1</span></span
-      >
-      <span class="opt"><span class="dot" data-shot="idle"></span><span>Вариант 2</span></span>
-      <span class="opt"><span class="dot"></span><span>Вариант 3</span></span>
-      <span class="opt"><span class="dot"></span><span>Вариант 4</span></span>
+    <div class="layout">
+      <div class="box">
+        <span class="head">default</span><span class="head">isSelected</span>
+
+        <span class="opt"><span class="dot" data-shot="idle"></span><span>Вариант</span></span>
+        <span class="opt on"
+          ><span class="dot on" data-shot="selected"></span><span>Вариант</span></span
+        >
+
+        <span class="opt"
+          ><span class="dot is-hover" data-shot="hover"></span><span>Вариант</span></span
+        >
+        <span class="opt on"
+          ><span class="dot on is-hover" data-shot="selected-hover"></span
+          ><span>Вариант</span></span
+        >
+
+        <span class="opt"
+          ><span class="dot is-pressed" data-shot="pressed"></span><span>Вариант</span></span
+        >
+        <span></span>
+
+        <span class="opt"
+          ><span class="dot is-focus" data-shot="focus"></span><span>Вариант</span></span
+        >
+        <span class="opt on"
+          ><span class="dot on is-focus" data-shot="selected-focus"></span
+          ><span>Вариант</span></span
+        >
+
+        <span class="opt"
+          ><span class="dot is-disabled" data-shot="disabled"></span><span>Вариант</span></span
+        >
+        <span class="opt on"
+          ><span class="dot on is-disabled" data-shot="selected-disabled"></span
+          ><span>Вариант</span></span
+        >
+      </div>
+      <div class="names">
+        <span class="head ghost">default</span>
+        <span class="state">default</span>
+        <span class="state">isHovered</span>
+        <span class="state">isPressed</span>
+        <span class="state">isFocused</span>
+        <span class="state">isDisabled</span>
+      </div>
     </div>
   </body>
 </html>
