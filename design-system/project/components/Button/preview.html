@@ -1,4 +1,4 @@
-<!-- @dsCard group="Действия" height=120 -->
+<!-- @dsCard group="Действия" height=280 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -23,30 +23,75 @@
         font: inherit;
         cursor: pointer;
       }
-      .set {
-        display: flex;
-        align-items: center;
+      .grid {
+        display: grid;
+        grid-template-columns: auto repeat(5, max-content);
         gap: var(--space-3);
-        flex-wrap: wrap;
+        align-items: center;
       }
       .cap {
         font-size: 12px;
         line-height: 1.35;
         color: var(--subtle);
       }
+      .head {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+        text-align: center;
+      }
     </style>
   </head>
   <body>
-    <div class="set">
-      <button class="button fill" data-shot="fill">Сохранить</button>
-      <button class="button line" data-shot="line">Не сейчас</button>
-      <button class="button quiet" data-shot="quiet">Отмена</button>
-      <button class="button danger" data-shot="danger">Удалить</button>
-      <button class="button line is-hover" data-shot="line-hover">Наведение</button>
-      <button class="button fill is-focus" data-shot="fill-focus">Фокус</button>
-    </div>
-    <div class="set cap" style="margin-top: 8px">
-      <span>заливка</span><span>контур</span><span>тихая</span><span>опасная</span>
+    <div class="grid">
+      <span></span>
+      <span class="head">idle</span>
+      <span class="head">hover</span>
+      <span class="head">pressed</span>
+      <span class="head">focus</span>
+      <span class="head">disabled</span>
+
+      <span class="cap">заливка</span>
+      <button class="button fill" type="button" data-shot="fill">Сохранить</button>
+      <button class="button fill is-hover" type="button" data-shot="fill-hover">Сохранить</button>
+      <button class="button fill is-pressed" type="button" data-shot="fill-pressed">
+        Сохранить
+      </button>
+      <button class="button fill is-focus" type="button" data-shot="fill-focus">Сохранить</button>
+      <button class="button fill" type="button" disabled data-shot="fill-disabled">
+        Сохранить
+      </button>
+
+      <span class="cap">контур</span>
+      <button class="button line" type="button" data-shot="line">Не сейчас</button>
+      <button class="button line is-hover" type="button" data-shot="line-hover">Не сейчас</button>
+      <button class="button line is-pressed" type="button" data-shot="line-pressed">
+        Не сейчас
+      </button>
+      <button class="button line is-focus" type="button" data-shot="line-focus">Не сейчас</button>
+      <button class="button line" type="button" disabled data-shot="line-disabled">
+        Не сейчас
+      </button>
+
+      <span class="cap">тихая</span>
+      <button class="button quiet" type="button" data-shot="quiet">Отмена</button>
+      <button class="button quiet is-hover" type="button" data-shot="quiet-hover">Отмена</button>
+      <button class="button quiet is-pressed" type="button" data-shot="quiet-pressed">
+        Отмена
+      </button>
+      <button class="button quiet is-focus" type="button" data-shot="quiet-focus">Отмена</button>
+      <button class="button quiet" type="button" disabled data-shot="quiet-disabled">Отмена</button>
+
+      <span class="cap">опасная</span>
+      <button class="button danger" type="button" data-shot="danger">Удалить</button>
+      <button class="button danger is-hover" type="button" data-shot="danger-hover">Удалить</button>
+      <button class="button danger is-pressed" type="button" data-shot="danger-pressed">
+        Удалить
+      </button>
+      <button class="button danger is-focus" type="button" data-shot="danger-focus">Удалить</button>
+      <button class="button danger" type="button" disabled data-shot="danger-disabled">
+        Удалить
+      </button>
     </div>
   </body>
 </html>

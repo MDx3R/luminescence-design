@@ -1,4 +1,4 @@
-<!-- @dsCard group="Поиск и ввод" height=320 -->
+<!-- @dsCard group="Поиск и ввод" height=360 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -31,7 +31,7 @@
       .box,
       .names {
         display: grid;
-        grid-template-rows: auto repeat(4, var(--row-h));
+        grid-template-rows: auto repeat(5, var(--row-h));
         row-gap: var(--space-3);
         align-items: center;
       }
@@ -83,6 +83,11 @@
       .switch.prs:not(.on) {
         background: var(--scroll);
       }
+      .foc .switch,
+      .switch.foc {
+        outline: var(--focus-ring) solid var(--accent);
+        outline-offset: var(--focus-ring);
+      }
       .ina,
       .switch.ina {
         opacity: 0.45;
@@ -118,10 +123,16 @@
         <button class="cell on prs" type="button" aria-pressed="true">
           <span class="switch on prs" data-shot="on-pressed"><i></i></span><span>Пункт</span>
         </button>
-        <button class="cell ina" type="button" aria-pressed="false">
+        <button class="cell foc" type="button" aria-pressed="false">
+          <span class="switch foc" data-shot="focus"><i></i></span><span>Пункт</span>
+        </button>
+        <button class="cell on foc" type="button" aria-pressed="true">
+          <span class="switch on foc" data-shot="on-focus"><i></i></span><span>Пункт</span>
+        </button>
+        <button class="cell ina" type="button" aria-pressed="false" disabled>
           <span class="switch ina" data-shot="disabled"><i></i></span><span>Пункт</span>
         </button>
-        <button class="cell on ina" type="button" aria-pressed="true">
+        <button class="cell on ina" type="button" aria-pressed="true" disabled>
           <span class="switch on ina" data-shot="on-disabled"><i></i></span><span>Пункт</span>
         </button>
       </div>
@@ -130,6 +141,7 @@
         <span class="state">default</span>
         <span class="state">isHovered</span>
         <span class="state">isPressed</span>
+        <span class="state">isFocused</span>
         <span class="state">isInactive</span>
       </div>
     </div>
