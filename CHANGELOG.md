@@ -2,6 +2,10 @@
 
 Перечень изменений дизайн системы и макетов Luminescence.
 
+## 2026-11-29.3
+
+- **Контракт съёмки `Tabs`:** в `design-system/project/components/Tabs/preview.html` на `.tabs` задана явная ширина `width: 420px` (по `.col`), на `.tab` добавлено `display: inline-flex; align-items: center;` для точного вертикального центрирования текста, перегенерированы эталонные снимки `shots/components/Tabs/*.png`.
+
 ## 2026-11-29.2
 
 - **Токены и единая боковая панель:** добавлены семантические токены `sidebar-w` (`280px`), `auto-surface`, `auto-border`, `ai-line`, `table-head`, `ink-body`, `tag`/`tag-tint`, `csv`/`csv-tint`, `amber`/`amber-tint`, `teal`/`teal-tint`, `rose`/`rose-tint`, `slate`/`slate-tint`, `duration-*` и `ease-*`. Ширина левой боковой панели унифицирована к `--sidebar-w: 280px` во всех разделах (`Папки и чаты`, `Мои агенты`, `Источники`).
