@@ -65,6 +65,10 @@
             background: var(--bg);
             gap: 0;
           }
+          .src-side .sidebar-zones {
+            padding: 0 var(--space-2) var(--space-2);
+            border-bottom: 1px solid var(--line);
+          }
           .num {
             font-variant-numeric: tabular-nums;
           }
@@ -3240,19 +3244,12 @@
             >
           </div>
           <div
+            class="island"
             style="
               position: absolute;
               left: 50%;
-              bottom: 18px;
+              bottom: var(--space-4);
               transform: translateX(-50%);
-              display: flex;
-              align-items: center;
-              gap: 2px;
-              padding: 4px;
-              border-radius: 999px;
-              border: 1px solid var(--line-strong);
-              background: var(--surface);
-              box-shadow: 0 8px 24px var(--tooltip-kbd-bg);
               white-space: nowrap;
             "
           >
@@ -3297,20 +3294,16 @@
               >
                 <path d="m6 9 6 6 6-6"></path>
               </svg></button
-            ><span
-              style="width: 1px; height: 18px; background: var(--hover)"
-              aria-hidden="true"
-            ></span
+            ><span class="divider-v" aria-hidden="true"></span
             ><span style="position: relative; display: inline-flex"
               ><button
                 type="button"
                 onClick="{{toggleHPopIsl}}"
-                class="icon-btn tip tip-t"
+                class="icon-btn icon-btn-sm tip tip-t"
                 data-tip="История версий"
                 aria-label="История версий"
                 aria-haspopup="dialog"
                 aria-expanded="{{hpopIsl}}"
-                style="width: 30px; height: 30px; border-radius: 999px"
               >
                 <svg
                   width="16"
@@ -3398,16 +3391,10 @@
               ></span
             ><button
               type="button"
-              class="icon-btn tip tip-t"
+              class="icon-btn icon-btn-sm tip tip-t"
               data-tip="Нет несохранённых правок"
               aria-label="Сохранить"
-              style="
-                width: 30px;
-                height: 30px;
-                border-radius: 999px;
-                color: var(--faint);
-                cursor: default;
-              "
+              style="color: var(--faint); cursor: default"
             >
               <svg
                 width="16"
@@ -3430,12 +3417,11 @@
               ><button
                 type="button"
                 onClick="{{toggleIslMenu}}"
-                class="icon-btn tip tip-t"
+                class="icon-btn icon-btn-sm tip tip-t"
                 data-tip="Ещё"
                 aria-label="Ещё"
                 aria-haspopup="menu"
                 aria-expanded="{{islMenuOn}}"
-                style="width: 30px; height: 30px; border-radius: 999px"
               >
                 <svg
                   width="16"

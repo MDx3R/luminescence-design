@@ -1030,7 +1030,7 @@
                     >
                   </div>
                 </div>
-                <div class="prof-kpi-grid">
+                <div class="chart-kpis">
                   <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"
                     ><div class="chart-card chart-kpi">
                       <div class="chart-kpi-label">{{k.l}}</div>
@@ -1733,7 +1733,7 @@
       // token usage by preset: colour follows the preset (validated categorical order), «Другие» in neutral grey
       const SERIES = [
         { n: 'Универсальный', c: 'var(--chart-1)', w: 0.42 },
-        { n: 'Курсовая работа · граф', c: 'var(--chart-4)', w: 0.27 },
+        { n: 'Курсовая работа', c: 'var(--chart-4)', w: 0.27 },
         { n: 'Научный редактор', c: 'var(--chart-5)', w: 0.17 },
         { n: 'Репетитор английского', c: 'var(--chart-6)', w: 0.09 },
         { n: 'Другие', c: 'var(--line-check)', w: 0.05 }
