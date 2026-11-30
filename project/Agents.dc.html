@@ -133,55 +133,55 @@
           .ag-card-row + .ag-card-row {
             border-top: 1px solid var(--fill);
           }
-          .ag-ag-num {
+          .ag-num {
             font-variant-numeric: tabular-nums;
           }
-          .ag-ag-hint {
+          .ag-hint {
             font-size: 12px;
             line-height: 1.35;
             color: var(--subtle);
           }
-          .ag-ag-hd {
+          .ag-hd {
             cursor: pointer;
           }
-          .ag-ag-hd.is-cur {
+          .ag-hd.is-cur {
             background: var(--accent-tint);
             color: var(--accent-ink);
           }
-          .ag-ag-hl {
+          .ag-hl {
             background: var(--highlight);
           }
-          .ag-ag-irow {
+          .ag-irow {
             position: relative;
           }
-          .ag-ag-mem-x {
+          .ag-mem-x {
             opacity: 0;
           }
-          .ag-ag-mem:hover .ag-ag-mem-x,
-          .ag-ag-mem:focus-within .ag-ag-mem-x {
+          .ag-mem:hover .ag-mem-x,
+          .ag-mem:focus-within .ag-mem-x {
             opacity: 1;
           }
-          .ag-ag-pin {
+          .ag-pin {
             opacity: 0;
           }
-          .row:hover .ag-ag-pin,
-          .ag-ag-pin.is-on {
+          .row:hover .ag-pin,
+          .ag-pin.is-on {
             opacity: 1;
           }
-          .ag-ag-tbl {
+          .ag-tbl {
             display: table;
           }
-          .ag-ag-ag-tbl-row {
+          .ag-tbl-row {
             display: table-row;
           }
-          .ag-ag-ag-tbl-col,
-          .ag-ag-ag-tbl-mid {
+          .ag-tbl-col,
+          .ag-tbl-mid {
             display: table-cell;
           }
-          .ag-ag-ttl {
+          .ag-ttl {
             font-weight: 500;
           }
-          .ag-ag-pulse {
+          .ag-pulse {
             animation: spin 1.6s ease-in-out infinite;
           }
         </style>
@@ -2139,12 +2139,11 @@
                   <p style="margin: 0 0 14px">
                     Большие языковые модели хорошо справляются с генерацией текста, но склонны к
                     фактическим ошибкам, когда отвечают «по памяти»
-                    <button type="button" class="cite-badge-badge" aria-label="Источник 1">1</button
-                    >. Подход retrieval-augmented generation дополняет модель поиском по внешним
+                    <button type="button" class="cite-badge" aria-label="Источник 1">1</button>.
+                    Подход retrieval-augmented generation дополняет модель поиском по внешним
                     источникам: перед ответом система извлекает релевантные фрагменты и передаёт их
                     модели вместе с вопросом
-                    <button type="button" class="cite-badge-badge" aria-label="Источник 2">2</button
-                    >.
+                    <button type="button" class="cite-badge" aria-label="Источник 2">2</button>.
                   </p>
 
                   <div onContextMenu="{{ctxInline}}" style="position: relative">
@@ -2182,9 +2181,7 @@
                       >
                       Исследования последних лет показывают, что RAG заметно снижает долю выдуманных
                       фактов по сравнению с ответами без поиска
-                      <button type="button" class="cite-badge-badge" aria-label="Источник 3">
-                        3</button
-                      >.
+                      <button type="button" class="cite-badge" aria-label="Источник 3">3</button>.
                     </p>
 
                     <!-- Островок инлайн-редактирования: появляется над выделением и по ПКМ. Слева быстрые действия ИИ и комментарий, затем «+» и форматирование -->
@@ -2958,7 +2955,7 @@
                                   {{td.t}}<button
                                     type="button"
                                     onClick="{{td.colBefore}}"
-                                    class="ag-ag-tbl-mid ag-ag-tbl-col tip tip-t"
+                                    class="ag-tbl-mid ag-tbl-col tip tip-t"
                                     data-tip="Вставить столбец"
                                     aria-label="Вставить столбец"
                                     style="left: 0"
@@ -2980,7 +2977,7 @@
                                     ><button
                                       type="button"
                                       onClick="{{td.colAfter}}"
-                                      class="ag-ag-tbl-mid ag-ag-tbl-col tip tip-t"
+                                      class="ag-tbl-mid ag-tbl-col tip tip-t"
                                       data-tip="Вставить столбец"
                                       aria-label="Вставить столбец"
                                       style="left: 100%"
@@ -3002,7 +2999,7 @@
                                     ><button
                                       type="button"
                                       onClick="{{td.rowAfter}}"
-                                      class="ag-ag-tbl-mid ag-ag-tbl-row tip tip-r"
+                                      class="ag-tbl-mid ag-tbl-row tip tip-r"
                                       data-tip="Вставить строку"
                                       aria-label="Вставить строку"
                                     >
@@ -3029,7 +3026,7 @@
                                     ><button
                                       type="button"
                                       onClick="{{td.rowAfter}}"
-                                      class="ag-ag-tbl-mid ag-ag-tbl-row tip tip-r"
+                                      class="ag-tbl-mid ag-tbl-row tip tip-r"
                                       data-tip="Вставить строку"
                                       aria-label="Вставить строку"
                                     >
@@ -3098,9 +3095,7 @@
                     <li>ассистент по учебному курсу, отвечающий по материалам дисциплины;</li>
                     <li>
                       помощь в написании курсовых и выпускных работ
-                      <button type="button" class="cite-badge-badge" aria-label="Источник 4">
-                        4</button
-                      >;
+                      <button type="button" class="cite-badge" aria-label="Источник 4">4</button>;
                     </li>
                     <li>проверка оформления по стандартам вуза и ГОСТ.</li>
                   </ul>
@@ -3128,7 +3123,7 @@
                                 {{td.t}}<button
                                   type="button"
                                   onClick="{{td.colBefore}}"
-                                  class="ag-ag-tbl-mid ag-ag-tbl-col tip tip-t"
+                                  class="ag-tbl-mid ag-tbl-col tip tip-t"
                                   data-tip="Вставить столбец"
                                   aria-label="Вставить столбец"
                                   style="left: 0"
@@ -3150,7 +3145,7 @@
                                   ><button
                                     type="button"
                                     onClick="{{td.colAfter}}"
-                                    class="ag-ag-tbl-mid ag-ag-tbl-col tip tip-t"
+                                    class="ag-tbl-mid ag-tbl-col tip tip-t"
                                     data-tip="Вставить столбец"
                                     aria-label="Вставить столбец"
                                     style="left: 100%"
@@ -3172,7 +3167,7 @@
                                   ><button
                                     type="button"
                                     onClick="{{td.rowAfter}}"
-                                    class="ag-ag-tbl-mid ag-ag-tbl-row tip tip-r"
+                                    class="ag-tbl-mid ag-tbl-row tip tip-r"
                                     data-tip="Вставить строку"
                                     aria-label="Вставить строку"
                                   >
@@ -3199,7 +3194,7 @@
                                   ><button
                                     type="button"
                                     onClick="{{td.rowAfter}}"
-                                    class="ag-ag-tbl-mid ag-ag-tbl-row tip tip-r"
+                                    class="ag-tbl-mid ag-tbl-row tip tip-r"
                                     data-tip="Вставить строку"
                                     aria-label="Вставить строку"
                                   >
@@ -5021,7 +5016,7 @@
                         ><button
                           type="button"
                           onClick="{{sx.remove}}"
-                          class="icon-btn ag-ag-mem-x tip tip-bl"
+                          class="icon-btn ag-mem-x tip tip-bl"
                           data-tip="Убрать"
                           aria-label="Убрать {{sx.l}}"
                           style="width: 26px; height: 26px"
@@ -5112,7 +5107,7 @@
                         ><button
                           type="button"
                           onClick="{{me.remove}}"
-                          class="icon-btn ag-ag-mem-x tip tip-bl"
+                          class="icon-btn ag-mem-x tip tip-bl"
                           data-tip="Забыть"
                           aria-label="Забыть запись"
                           style="width: 26px; height: 26px"
@@ -6092,7 +6087,7 @@
                           <sc-for list="{{m.sources}}" as="sr" hint-placeholder-count="2">
                             <span class="chip msg-source"
                               ><span
-                                class="cite-badge-badge"
+                                class="cite-badge"
                                 style="cursor: default; flex: 0 0 auto; margin: 0"
                                 >{{sr.n}}</span
                               ><span
