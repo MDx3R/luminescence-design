@@ -4,6 +4,12 @@
 
 ## 2026-11-30
 
+- **DS-4 (Full `shootArtboards` + `shootComponents` restoration, metadata sync, and release):**
+  - Removed `--components-only` from `shots:ci` in `package.json` so CI and local `shots:ci` regenerate both all 43 component shot folders (`shots/components/*/*.png`) and all 12 `1440×900` artboard PNGs (`shots/artboards/*.png`).
+  - Tightened `.github/workflows/ci.yml` deterministic shot verification to `[ -z "$(git status -s shots/)" ] && git diff --exit-code shots/`.
+  - Updated `design-system/project/README.md` component catalog to match the 43 canonical components in `design-system/project/components/`.
+  - Ran `ds-sync` (`project/ds/luminescence/`), verified `artifact.mjs check .`, `artifact.mjs check design-system`, and `ds-sync --check`, regenerated all component and 12 artboard PNGs (`Home`, `ChatDS`, `Ask`, `Confirm`, `ChatPanel`, `Edits`, `Sources`, `Agents`, `MyAgents`, `AgentPublish`, `AgentLibrary`, `Profile`), and visually inspected all 12 artboards.
+
 - **DS-3C (Migrate `MyAgents`, `AgentPublish`, `ChatPanel`, and `Edits` onto canonical `bundle.css` components):**
   - Linked `ds/luminescence/components/bundle.css` right after `./support.js` in `project/MyAgents.dc.html`, `project/AgentPublish.dc.html`, `project/ChatPanel.dc.html`, and `project/Edits.dc.html`.
   - Replaced monolithic copy-pasted `<style>` blocks (1,136–1,268 lines per board) with minimal 210-line page-level layout/positioning CSS using `var(--*)` tokens from `design-system/project/tokens.json` only (`0` `#hex`/`rgb(`/`rgba(` literals in `<style>`, `0` undefined tokens, `0` hardcoded numeric `stroke-width` attributes).

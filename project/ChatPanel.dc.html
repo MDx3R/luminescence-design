@@ -169,6 +169,100 @@
           .cp-irow {
             position: relative;
           }
+          .cp-irow .pinx,
+          .cp-irow .more {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: var(--tile-24);
+            height: var(--tile-24);
+            border: 0;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+          }
+          .cp-irow .pinx {
+            right: calc(var(--space-1\.5) + var(--tile-24) + var(--space-0\.5));
+          }
+          .cp-irow .more {
+            right: var(--space-1\.5);
+          }
+          .cp-irow:hover .pinx,
+          .cp-irow:hover .more,
+          .cp-irow:focus-within .pinx,
+          .cp-irow:focus-within .more,
+          .cp-irow .more.is-on {
+            opacity: 1;
+            pointer-events: auto;
+          }
+          .cp-irow:hover .rmeta,
+          .cp-irow:focus-within .rmeta {
+            opacity: 0;
+          }
+          .avs {
+            display: inline-flex;
+            align-items: center;
+            flex: none;
+            border: 0;
+            background: transparent;
+            padding: var(--space-1);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+          }
+          .avs:hover {
+            background: var(--hover);
+          }
+          button.chip {
+            border: 0;
+            background: transparent;
+            padding: 0;
+            font: inherit;
+            color: inherit;
+            cursor: pointer;
+          }
+          .tbl-grid {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: var(--surface);
+          }
+          .tbl-line {
+            display: grid;
+          }
+          .tbl-line + .tbl-line {
+            border-top: 1px solid var(--line);
+          }
+          .tbl-h,
+          .tbl-c {
+            position: relative;
+            padding: var(--space-2) var(--space-3);
+            min-width: 0;
+          }
+          .tbl-h + .tbl-h,
+          .tbl-c + .tbl-c {
+            border-left: 1px solid var(--line);
+          }
+          .tbl-h {
+            background: var(--table-head);
+            font-weight: 500;
+            font-size: 14px;
+          }
+          .cp-tbl-mid {
+            position: absolute;
+            border: 0;
+            background: transparent;
+            padding: 0;
+            opacity: 0;
+            pointer-events: none;
+          }
           .cp-mem-x {
             opacity: 0;
           }

@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
@@ -153,6 +153,42 @@
           }
           .ag-irow {
             position: relative;
+          }
+          .ag-irow .more {
+            position: absolute;
+            top: 50%;
+            right: var(--space-1\.5);
+            transform: translateY(-50%);
+            width: var(--tile-24);
+            height: var(--tile-24);
+            border: 0;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+          }
+          .ag-irow:hover .more,
+          .ag-irow:focus-within .more,
+          .ag-irow .more.is-on {
+            opacity: 1;
+            pointer-events: auto;
+          }
+          .ag-irow:hover .rmeta,
+          .ag-irow:focus-within .rmeta {
+            opacity: 0;
+          }
+          button.chip {
+            border: 0;
+            background: transparent;
+            padding: 0;
+            font: inherit;
+            color: inherit;
+            cursor: pointer;
           }
           .ag-mem-x {
             opacity: 0;
@@ -526,16 +562,7 @@
                 >
               </button>
             </sc-if>
-            <div
-              style="
-                flex: 0 0 auto;
-                display: flex;
-                flex-direction: column;
-                gap: 2px;
-                padding: 4px 8px 8px;
-                border-bottom: 1px solid var(--line);
-              "
-            >
+            <div class="sidebar-zones">
               <sc-for list="{{sb.zones}}" as="z" hint-placeholder-count="3">
                 <button
                   type="button"
@@ -979,7 +1006,7 @@
                         <button
                           type="button"
                           onClick="{{it.openMenu}}"
-                          class="icon-btn {{it.moreCls}} tip tip-bl"
+                          class="icon-btn more {{it.moreCls}} tip tip-bl"
                           data-tip="Действия"
                           aria-label="Действия: {{it.name}}"
                           aria-haspopup="menu"
@@ -7514,7 +7541,7 @@
               onEditKey: (e) => { if (e.key === 'Enter') { if (e.preventDefault) e.preventDefault(); this.commitRename(); } else if (e.key === 'Escape') { if (e.preventDefault) e.preventDefault(); if (kind === 'chat' || kind === 'g') this._drop = true; set({ edit: null }); } },
               onEditBlur: () => { if (kind !== 'chat' && kind !== 'g') return; if (this._drop) { this._drop = false; return; } this.commitRename(); } };
           };
-          const LABEL = { ag-pin: 'Закреплённые', today: 'Сегодня', yday: 'Вчера', week: 'На этой неделе', old: 'Ранее' };
+          const LABEL = { 'ag-pin': 'Закреплённые', today: 'Сегодня', yday: 'Вчера', week: 'На этой неделе', old: 'Ранее' };
           const groups = ['ag-pin', 'today', 'yday', 'week', 'old'].map((w) => ({ w, items: shown.filter((c) => c.when === w) })).filter((g) => g.items.length)
             .map((g) => ({ hasLabel: true, label: LABEL[g.w], items: g.items.map((c) => row(c.key, c.g ? 'g' : 'chat', {
               isRun: c.s === 'run', isUnread: c.s === 'unread', isWait: c.s === 'wait', isErr: c.s === 'err', weight: c.s === 'unread' ? 600 : 400 })) }));
@@ -7550,7 +7577,7 @@
             { id: 'agents', name: 'Агенты', agent: true, chat: false, doc: false },
             { id: 'chats', name: 'Чаты', agent: false, chat: true, doc: false },
             { id: 'docs', name: 'Документы', agent: false, chat: false, doc: true }
-          ].map((z) => ({ ...z, pressed: zone === z.id ? 'true' : 'false', cls: zone === z.id ? 'zone is-on' : 'zone', pick: () => set({ zone: z.id, menu: null, sw: false, fs: false }) }));
+          ].map((z) => ({ ...z, pressed: zone === z.id ? 'true' : 'false', cls: zone === z.id ? 'row is-on' : 'row', pick: () => set({ zone: z.id, menu: null, sw: false, fs: false }) }));
 
           // Переключатель папок
           const q = st.swQ.trim().toLowerCase();
@@ -7647,7 +7674,7 @@
             fsSrc: 'Теория, #вуз/методички, #препринт', fsAsst: 'Аналитик литературы',
             fsSources: () => { set({ fs: false }); this.flash('Откроется общий выбор источников — тот же, что в чате'); },
             fsPreset: () => { set({ fs: false }); this.flash('Откроется общий выбор агента — тот же, что в чате'); },
-            fsAuto: st.fsAuto !== false, fsAutoCls: st.fsAuto !== false ? 'sw is-on' : 'sw', toggleFsAuto: () => set({ fsAuto: st.fsAuto === false }),
+            fsAuto: st.fsAuto !== false, fsAutoCls: st.fsAuto !== false ? 'switch is-on' : 'switch', toggleFsAuto: () => set({ fsAuto: st.fsAuto === false }),
             fsDelete: () => { set({ fs: false }); this.flash('Папка «' + cur.name + '» удалена', () => {}); },
             notes: NOTES,
             hasToast: !!st.toast, toast: st.toast || '', hasUndo: !!st.toast && !!this.undoFn, undo: () => { const u = this.undoFn; this.undoFn = null; set({ toast: null }); if (u) u(); },
@@ -7753,7 +7780,7 @@
           toggle: () => { o.setOpen(!o.open); o.setQ(''); }, close: () => { o.setOpen(false); o.setQ(''); }, onQ: (e) => o.setQ(e.target.value) };
       }
       function hueRow(h, set) {
-        return IC_HUES.map((x, i) => ({ c: x[0], l: x[2], on: (h || 0) === i, cls: 'hue' + ((h || 0) === i ? ' is-on' : ''), pick: () => set({ h: i }) }));
+        return IC_HUES.map((x, i) => ({ c: x[0], l: x[2], on: (h || 0) === i, cls: 'icon-picker-hue' + ((h || 0) === i ? ' is-on' : ''), pick: () => set({ h: i }) }));
       }
 
       // Категории агентов (системные, как у пресетов). Демо: по имени, пока агент не выбрал свою.
@@ -7783,18 +7810,18 @@
       const AGENTS0 = { ml: [
         { id: 'an', name: 'Аналитик литературы', role: 'Ищет и сравнивает статьи о RAG в образовании, ведёт таблицу обзора литературы.', g: 'book', h: 3, from: 'Создан на основе «Аналитик литературы» · 28 окт.', ver: 3,
           instr: 'Ты помогаешь с обзором литературы для курсовой о RAG в высшем образовании.\n\nИщи в первую очередь в источниках папки, затем в препринтах. Для каждой работы указывай авторов, год, метод и главный результат. Сравнивай работы таблицей. Не придумывай ссылки: если источника нет, так и скажи.',
-          auto: true, ag-mem: true, srcs: [{ l: 'Теория', area: true, n: 6 }, { l: 'Препринты', area: true, n: 1 }, { l: '#препринт', area: false, n: 1 }],
+          auto: true, mem: true, srcs: [{ l: 'Теория', area: true, n: 6 }, { l: 'Препринты', area: true, n: 1 }, { l: '#препринт', area: false, n: 1 }],
           mems: [MEM('Таблица обзора ведётся в «Заметки к теме», раздел «Литература»', 'из чата «Идеи для методологии» · 30 окт.'),
             MEM('Ссылки оформлять по ГОСТ Р 7.0.5-2008, в квадратных скобках', 'из чата «Выбор темы» · 28 окт.'),
             MEM('Работы старше 2020 года — только классические, остальное отбрасывать', 'добавлено вручную · 1 нояб.')],
           perms: { search: 'auto', web: 'ask', edit: 'ask', create: 'auto', del: 'no' } },
         { id: 'nk', name: 'Нормоконтролёр', role: 'Проверяет оформление глав по ГОСТ 7.32 и методичке кафедры.', g: 'shield', h: 2, from: 'Создан с нуля · 30 окт.', ver: 1,
           instr: 'Проверяй оформление по ГОСТ 7.32-2017 и методичке кафедры: поля, заголовки, нумерацию рисунков и таблиц, список литературы. Правки предлагай, а не вноси.',
-          auto: false, depth: 'mid', ag-mem: true, srcs: [{ l: 'Требования', area: true, n: 3 }], mems: [MEM('Шрифт Times New Roman 14, интервал 1,5 — требование кафедры', 'из чата «Оформление графиков» · 30 окт.')],
+          auto: false, depth: 'mid', mem: true, srcs: [{ l: 'Требования', area: true, n: 3 }], mems: [MEM('Шрифт Times New Roman 14, интервал 1,5 — требование кафедры', 'из чата «Оформление графиков» · 30 окт.')],
           perms: { search: 'auto', web: 'no', edit: 'ask', create: 'no', del: 'no' } },
         { id: 'mt', name: 'Методолог', role: 'Помогает с планом эксперимента, выборкой и метриками качества ответов.', g: 'compass', h: 1, from: 'Создан на основе «Статистик» · 1 нояб.', ver: 2,
           instr: 'Помогай спланировать эксперимент: гипотезы, выборка, метрики качества ответов RAG, статистические тесты. Объясняй выбор метода в двух-трёх предложениях.',
-          auto: true, ag-mem: false, srcs: [{ l: 'Методы', area: true, n: 1 }, { l: 'Данные', area: true, n: 2 }], mems: [],
+          auto: true, mem: false, srcs: [{ l: 'Методы', area: true, n: 1 }, { l: 'Данные', area: true, n: 2 }], mems: [],
           perms: { search: 'auto', web: 'auto', edit: 'ask', create: 'ask', del: 'no' } }
       ] };
       AGENTS0.ml.forEach((a) => { a.k = 'glyph'; });
@@ -7949,14 +7976,14 @@
           const ORIGINAL = 'В образовательном контексте это особенно важно, потому что студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст.';
           const cur = st.accepted || ORIGINAL;
           const VARS = {
-            rephrase: { l: 'Перефразировать', ico: '↻', ag-hint: '', v: ['Для образования это критично: студенту нужен не просто правдоподобный текст, а ответ, который можно проверить по конкретным источникам.',
+            rephrase: { l: 'Перефразировать', ico: '↻', hint: '', v: ['Для образования это критично: студенту нужен не просто правдоподобный текст, а ответ, который можно проверить по конкретным источникам.',
               'Особенно это важно в обучении: студенты должны получать ответы, которые опираются на конкретные источники и поддаются проверке.'] },
-            shorten: { l: 'Сократить', ico: '−', ag-hint: '', v: ['Для студентов важны проверяемые ответы со ссылками на источники.'] },
-            expand: { l: 'Расширить', ico: '+', ag-hint: '', v: [ORIGINAL + ' Преподаватель, в свою очередь, должен видеть, на какие материалы опирался ответ.'] },
-            academic: { l: 'Академичнее', ico: 'Aa', ag-hint: '', v: ['В образовательной среде данное свойство приобретает особую значимость, поскольку обучающимся требуются верифицируемые ответы, подкреплённые ссылками на конкретные источники.'] },
-            simpler: { l: 'Проще', ico: 'a', ag-hint: '', v: ['Студентам нужны ответы, которые можно проверить по источникам, а не просто гладкий текст.'] },
-            translate: { l: 'Перевести на английский', ico: 'En', ag-hint: '', v: ['In education this matters even more: students need verifiable answers that cite specific sources, not merely plausible text.'] },
-            cite: { l: 'Подобрать источник', ico: '[n]', ag-hint: '', v: [ORIGINAL + ' [4]'] }
+            shorten: { l: 'Сократить', ico: '−', hint: '', v: ['Для студентов важны проверяемые ответы со ссылками на источники.'] },
+            expand: { l: 'Расширить', ico: '+', hint: '', v: [ORIGINAL + ' Преподаватель, в свою очередь, должен видеть, на какие материалы опирался ответ.'] },
+            academic: { l: 'Академичнее', ico: 'Aa', hint: '', v: ['В образовательной среде данное свойство приобретает особую значимость, поскольку обучающимся требуются верифицируемые ответы, подкреплённые ссылками на конкретные источники.'] },
+            simpler: { l: 'Проще', ico: 'a', hint: '', v: ['Студентам нужны ответы, которые можно проверить по источникам, а не просто гладкий текст.'] },
+            translate: { l: 'Перевести на английский', ico: 'En', hint: '', v: ['In education this matters even more: students need verifiable answers that cite specific sources, not merely plausible text.'] },
+            cite: { l: 'Подобрать источник', ico: '[n]', hint: '', v: [ORIGINAL + ' [4]'] }
           };
           const inl = st.inl || 'menu';
           const q = (st.inlQ || '').trim();
@@ -8290,7 +8317,7 @@
               const a = { id, name: c.name.trim(), role: c.role.trim(), k: c.k, g: c.g, e: c.e, t: c.t, photo: false, h: c.h, cat: c.cat || 'Общие', ver: 1,
                 from: c.mode === 'preset' && p ? 'Создан на основе «' + p.name + '» · сегодня' : 'Создан с нуля · сегодня',
                 instr: c.ai === 'done' ? 'Ты — ' + c.name.trim().toLowerCase() + ' в папке «ML-курсовая». ' + c.role.trim() + '\n\nОпирайся на документы папки и выбранные источники. Если чего-то нет в источниках, скажи об этом прямо.' : '',
-                auto: true, ag-mem: true, srcs: [], mems: [], perms: { search: 'auto', web: 'ask', edit: 'ask', create: 'ask', del: 'no' } };
+                auto: true, mem: true, srcs: [], mems: [], perms: { search: 'auto', web: 'ask', edit: 'ask', create: 'ask', del: 'no' } };
               this.setState({ cr: null, agents: { ...this.state.agents, [fid]: (this.state.agents[fid] || []).concat([a]) },
                 sb: { ...this.state.sb, closed: { ...this.state.sb.closed, [fid + 'a']: false } } });
               setTimeout(() => { this.openAgent(id); this.agFlash('Агент «' + a.name + '» создан'); }, 0);
@@ -8300,9 +8327,9 @@
           const st = this.state, list = this.agList();
           const a0 = list.find((x) => x.id === st.ag) || null, a = a0 || list[0] || AGENTS0.ml[0];
           const H = HUES[a.h], dirty = !!st.dirty[a.id], ed = (p, d) => this.agEdit(a.id, p, d);
-          const tabs = [['instr', 'Инструкция и модель'], ['know', 'Знания'], ['ag-mem', 'Память'], ['perm', 'Права']];
+          const tabs = [['instr', 'Инструкция и модель'], ['know', 'Знания'], ['mem', 'Память'], ['perm', 'Права']];
           const tab = st.agTab || 'instr';
-          const memOn = a.ag-mem !== false;
+          const memOn = a.mem !== false;
           const v = {
             name: this.agName(a), role: a.role, origin: a.from, ic: iconVals(a, this.agName(a)), ver: 'v' + a.ver, clean: !dirty, dirty,
             ip: iconPicker(a, (x) => ed(x, false), { name: this.agName(a), open: !!st.gp, setOpen: (v) => this.setState({ gp: v }) }),
@@ -8314,7 +8341,7 @@
             onName: (e) => this.side.setState({ names: { ...st.sb.names, ['ag:' + a.id]: e.target.value } }), onRole: (e) => ed({ role: e.target.value }, false),
             instr: a.instr, len: a.instr.length + ' симв.', instrIdle: !st.agBusy, instrBusy: !!st.agBusy, onInstr: (e) => ed({ instr: e.target.value }),
             aiInstr: () => { this.setState({ agBusy: true }); setTimeout(() => { this.setState({ agBusy: false }); ed({ instr: a.instr.replace('Ты помогаешь', 'Ты — помощник') }); this.agFlash('Инструкция переписана · Ctrl + Z — вернуть'); }, 1300); },
-            auto: a.auto, manual: !a.auto, autoCls: 'acard' + (a.auto ? ' is-on' : ''), swCls: a.auto ? 'sw is-on' : 'sw', autoTip: a.auto ? 'Выключить и выбрать модель' : 'Включить умный выбор',
+            auto: a.auto, manual: !a.auto, autoCls: 'acard' + (a.auto ? ' is-on' : ''), swCls: a.auto ? 'switch is-on' : 'switch', autoTip: a.auto ? 'Выключить и выбрать модель' : 'Включить умный выбор',
             toggleAuto: () => ed({ auto: !a.auto }),
             // «Автоматически»: глубину подбирает сам Auto; при модели Auto выбор заблокирован на нём
             depth: (() => { const cur = a.auto ? 'auto' : (a.depth || 'auto');
@@ -8327,7 +8354,7 @@
             srcs: a.srcs.map((x, i) => ({ l: x.l, n: x.n + ' док.', isArea: x.area, isTag: !x.area, fg: x.area ? 'var(--cite)' : 'var(--tag)', font: 'Inter, system-ui, sans-serif',
               remove: () => ed({ srcs: a.srcs.filter((_, j) => j !== i) }) })),
             reach: 'папка + ' + a.srcs.reduce((n, x) => n + x.n, 0) + ' док.',
-            memOn, memSw: memOn ? 'sw is-on' : 'sw', memOp: memOn ? 1 : 0.55, toggleMem: () => ed({ ag-mem: !memOn }, false),
+            memOn, memSw: memOn ? 'switch is-on' : 'switch', memOp: memOn ? 1 : 0.55, toggleMem: () => ed({ mem: !memOn }, false),
             mems: a.mems.map((m, i) => ({ ...m, remove: () => { ed({ mems: a.mems.filter((_, j) => j !== i) }, false); this.agFlash('Запись забыта'); } })),
             memN: String(a.mems.length), hasMem: a.mems.length > 0,
             clearMem: () => { ed({ mems: [] }, false); this.agFlash('Память агента очищена'); },
@@ -8348,7 +8375,7 @@
           };
           return { agOn: !!a0, docMain: !a0, agp: v,
             agTabs: tabs.map(([k, l]) => ({ l, on: tab === k, cls: 'tab' + (tab === k ? ' is-on' : ''), pick: () => this.setState({ agTab: k }) })),
-            agt_instr: tab === 'instr', agt_know: tab === 'know', agt_mem: tab === 'ag-mem', agt_perm: tab === 'perm',
+            agt_instr: tab === 'instr', agt_know: tab === 'know', agt_mem: tab === 'mem', agt_perm: tab === 'perm',
             agAddSrc: () => this.agFlash('Откроется общий выбор источников — тот же, что в чате'),
             agToastOn: !!st.agToast, agToast: st.agToast || '', ...this.createVals() };
         }
@@ -8407,7 +8434,7 @@
             pickTip: lib ? 'Где искать: все источники' : 'Где искать: ' + pl(reach, 'источник', 'источника', 'источников') + ' и документы папки',
             pickTipCls: anyPop ? '' : 'tip tip-t', presetTipCls: anyPop ? '' : 'tip tip-t', moreTipCls: anyPop ? '' : 'tip tip-t',
             presetOpts: v.presetOpts.map((p) => ({ ...p, cls: p.on ? 'is-on' : '' })), ...presetPick(v.presetOpts),
-            autoSwCls: v.autoOn ? 'sw is-on' : 'sw',
+            autoSwCls: v.autoOn ? 'switch is-on' : 'switch',
             formats: v.formats.map((f) => ({ ...f, tag: FMT[f.ext][0], name: FMT[f.ext][1] + ' · .' + f.ext, tint: FMT[f.ext][2], hue: FMT[f.ext][3], sub: SUB[f.ext] })),
             chatOpts: v.chatOpts.map((c) => ({ ...c, cls: c.on ? 'is-on' : '' })),
             notes: [
