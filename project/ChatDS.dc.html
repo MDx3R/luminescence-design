@@ -1352,7 +1352,7 @@
                             </svg>
                           </sc-if>
                         </span>
-                        <span class="row-body">
+                        <span class="row-stack">
                           <span class="row-title">{{hr.pre}}<b>{{hr.hit}}</b>{{hr.post}}</span>
                           <span class="row-sub">{{hr.meta}}</span>
                         </span>
@@ -1488,7 +1488,7 @@
                         >
                           <path d="m9 6 6 6-6 6" />
                         </svg>
-                        <span class="status-dot is-wait" aria-hidden="true"></span>
+                        <span class="ask-wait" aria-hidden="true"></span>
                         <span>2 файла</span>
                       </button>
                       <button type="button" class="btn btn-sm btn-quiet">Отклонить все</button>
@@ -1663,7 +1663,7 @@
                   aria-label="Источники для ответа"
                   class="pop source-picker chat-composer-pop"
                 >
-                  <div class="picker-search">
+                  <label class="picker-search">
                     <svg
                       class="icon"
                       width="16"
@@ -1686,7 +1686,7 @@
                       aria-label="Поиск источника"
                       class="picker-search-input"
                     />
-                  </div>
+                  </label>
                   <div class="source-picker-body">
                     <sc-if value="{{srcAllShow}}" hint-placeholder-val="{{ true }}">
                       <button
@@ -1714,7 +1714,7 @@
                             <path d="M12 6.5v14" />
                           </svg>
                         </span>
-                        <span class="row-body">
+                        <span class="row-stack">
                           <span class="row-title">Все источники</span>
                           <span class="row-sub">{{srcAllMeta}}</span>
                         </span>
@@ -1761,7 +1761,7 @@
                           >
                             {{si.lead}}
                           </span>
-                          <span class="row-body">
+                          <span class="row-stack">
                             <span class="row-title" style="color: {{si.nameFg}}">{{si.name}}</span>
                             <sc-if value="{{si.imp}}" hint-placeholder-val="{{ false }}">
                               <span class="row-sub">через {{si.viasLabel}}</span>
@@ -1769,7 +1769,7 @@
                           </span>
                           <span class="row-meta">{{si.meta}}</span>
                           <span class="{{si.cbCls}}" data-tip="{{si.impTip}}">
-                            <span class="checkbox-box">
+                            <span class="cb">
                               <sc-if value="{{si.on}}" hint-placeholder-val="{{ false }}">
                                 <svg
                                   class="icon"
@@ -1828,7 +1828,7 @@
               <!-- Выбор оркестратора (в поле ввода) -->
               <sc-if value="{{presetMenuC}}" hint-placeholder-val="{{ false }}">
                 <div role="listbox" aria-label="Агенты" class="pop picker chat-composer-pop">
-                  <div class="picker-search">
+                  <label class="picker-search">
                     <svg
                       class="icon"
                       width="16"
@@ -1851,7 +1851,7 @@
                       aria-label="Поиск агента"
                       class="picker-search-input"
                     />
-                  </div>
+                  </label>
                   <div class="picker-body" style="max-height: 320px; overflow-y: auto">
                     <sc-for list="{{presetGroups}}" as="pgr" hint-placeholder-count="3">
                       <div
@@ -1877,7 +1877,7 @@
                           >
                             {{po.init}}
                           </span>
-                          <span class="row-body">
+                          <span class="row-stack">
                             <span class="row-title">{{po.name}}</span>
                             <span class="row-sub">{{po.meta}}</span>
                           </span>
@@ -1925,7 +1925,7 @@
                         onClick="{{md.pick}}"
                         class="row"
                       >
-                        <span class="row-body">
+                        <span class="row-stack">
                           <span class="row-title">{{md.name}}</span>
                           <span class="row-sub">{{md.desc}}</span>
                         </span>
@@ -2028,7 +2028,7 @@
               </div>
               <sc-if value="{{cpModified}}" hint-placeholder-val="{{ false }}">
                 <div class="chat-panel-mod">
-                  <span class="status-dot is-wait" aria-hidden="true"></span>
+                  <span class="ask-wait" aria-hidden="true"></span>
                   <span style="flex: 1 1 0; min-width: 0">{{cpState}}</span>
                   <button type="button" onClick="{{resetPreset}}" class="btn btn-sm btn-line">
                     Вернуть
@@ -2158,7 +2158,7 @@
                         >
                           {{at.ext}}
                         </span>
-                        <span class="row-body">
+                        <span class="row-stack">
                           <span class="row-title">{{at.name}}</span>
                           <span class="row-sub">{{at.meta}}</span>
                         </span>
@@ -2327,7 +2327,7 @@
                 return {
                   ...x, on, imp,
                   viasLabel: via.join(', '),
-                  cbCls: 'checkbox' + (on ? ' is-checked' : imp ? ' is-inherited tip tip-bl' : ''),
+                  cbCls: 'checkbox' + (on ? ' is-on' : imp ? ' is-mixed tip tip-bl' : ''),
                   impTip: imp ? 'Уже входит через ' + via.join(', ') + '. Отметьте, чтобы оставить его отдельно' : '',
                   cls: on ? 'is-on' : '',
                   pick: toC(it.pick),

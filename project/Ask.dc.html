@@ -592,7 +592,7 @@
                             </sc-if>
                             <sc-if value="{{o.multi}}" hint-placeholder-val="{{ false }}">
                               <span class="checkbox {{o.cbCls}}" aria-hidden="true">
-                                <span class="checkbox-box">
+                                <span class="cb">
                                   <svg
                                     class="icon"
                                     width="10"
@@ -624,7 +624,7 @@
                       </div>
                     </div>
                     <div class="{{footCls}}">
-                      <div class="ask-mine">
+                      <label class="ask-mine">
                         <span class="ask-pen" aria-hidden="true">
                           <svg
                             class="icon"
@@ -652,7 +652,7 @@
                           aria-label="Свой вариант"
                           class="ask-input"
                         ></textarea>
-                      </div>
+                      </label>
                       <div class="ask-acts">
                         <button onClick="{{skip}}" class="btn btn-sm btn-quiet" type="button">
                           Пропустить
@@ -946,7 +946,7 @@
             q: q.q, multi: q.multi,
             opts: q.opts.map((o, i) => {
               const on = q.multi ? sel.includes(i) : st.ans[k] === o.l;
-              return { ...o, n: i + 1, single: !q.multi, multi: q.multi, rec: !!o.rec, hasSub: !!o.s, on, cls: 'ask-opt' + (on ? ' is-on' : ''), cbCls: on ? 'is-checked' : '', pick: () => pick(i) };
+              return { ...o, n: i + 1, single: !q.multi, multi: q.multi, rec: !!o.rec, hasSub: !!o.s, on, cls: 'ask-opt' + (on ? ' is-on' : ''), cbCls: on ? 'is-on' : '', pick: () => pick(i) };
             }),
             custom: st.custom[k] || '', hasCustom: !!cust,
             onCustom: (e) => this.setState({ custom: { ...this.state.custom, [k]: e.target.value } }),

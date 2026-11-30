@@ -94,6 +94,96 @@
             border-color: var(--accent);
             background: var(--accent-tint);
           }
+          .ag-ctx-menu {
+            position: absolute;
+            right: var(--space-1);
+            z-index: 30;
+            width: var(--popover-w);
+          }
+          .ag-palette {
+            position: absolute;
+            left: 400px;
+            top: 96px;
+            z-index: 41;
+          }
+          .ag-toast {
+            position: absolute;
+            left: 684px;
+            bottom: 76px;
+            z-index: 50;
+            transform: translateX(-50%);
+          }
+          .ag-pane {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+          }
+          .ag-card {
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            overflow: hidden;
+          }
+          .ag-card-row {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-3) var(--space-4);
+          }
+          .ag-card-row + .ag-card-row {
+            border-top: 1px solid var(--fill);
+          }
+          .ag-ag-num {
+            font-variant-numeric: tabular-nums;
+          }
+          .ag-ag-hint {
+            font-size: 12px;
+            line-height: 1.35;
+            color: var(--subtle);
+          }
+          .ag-ag-hd {
+            cursor: pointer;
+          }
+          .ag-ag-hd.is-cur {
+            background: var(--accent-tint);
+            color: var(--accent-ink);
+          }
+          .ag-ag-hl {
+            background: var(--highlight);
+          }
+          .ag-ag-irow {
+            position: relative;
+          }
+          .ag-ag-mem-x {
+            opacity: 0;
+          }
+          .ag-ag-mem:hover .ag-ag-mem-x,
+          .ag-ag-mem:focus-within .ag-ag-mem-x {
+            opacity: 1;
+          }
+          .ag-ag-pin {
+            opacity: 0;
+          }
+          .row:hover .ag-ag-pin,
+          .ag-ag-pin.is-on {
+            opacity: 1;
+          }
+          .ag-ag-tbl {
+            display: table;
+          }
+          .ag-ag-ag-tbl-row {
+            display: table-row;
+          }
+          .ag-ag-ag-tbl-col,
+          .ag-ag-ag-tbl-mid {
+            display: table-cell;
+          }
+          .ag-ag-ttl {
+            font-weight: 500;
+          }
+          .ag-ag-pulse {
+            animation: spin 1.6s ease-in-out infinite;
+          }
         </style>
       </helmet>
       <div onKeyDown="{{sb.onKey}}" class="ag-shell">
@@ -268,6 +358,7 @@
               "
             >
               <button
+                type="button"
                 onClick="{{sb.toggleSwitch}}"
                 aria-haspopup="dialog"
                 aria-expanded="{{sb.swOpen}}"
@@ -338,6 +429,7 @@
                 ></sc-if>
               </button>
               <button
+                type="button"
                 onClick="{{sb.toggleFs}}"
                 aria-haspopup="dialog"
                 aria-expanded="{{sb.fsOpen}}"
@@ -363,6 +455,7 @@
                 </svg>
               </button>
               <button
+                type="button"
                 onClick="{{sb.openPalette}}"
                 class="icon-btn tip tip-bl"
                 data-tip="Поиск · Ctrl + K"
@@ -388,6 +481,7 @@
 
             <sc-if value="{{sb.runOn}}" hint-placeholder-val="{{ false }}">
               <button
+                type="button"
                 onClick="{{sb.openRun}}"
                 aria-label="{{sb.runLabel}}"
                 style="
@@ -443,7 +537,12 @@
               "
             >
               <sc-for list="{{sb.zones}}" as="z" hint-placeholder-count="3">
-                <button onClick="{{z.pick}}" aria-pressed="{{z.pressed}}" class="{{z.cls}}">
+                <button
+                  type="button"
+                  onClick="{{z.pick}}"
+                  aria-pressed="{{z.pressed}}"
+                  class="{{z.cls}}"
+                >
                   <span
                     style="
                       width: 18px;
@@ -535,6 +634,7 @@
                   >{{sb.paneTitle}}</span
                 >
                 <button
+                  type="button"
                   onClick="{{sb.paneAdd}}"
                   class="icon-btn"
                   aria-label="{{sb.paneAddLabel}}"
@@ -571,8 +671,9 @@
                       </div></sc-if
                     >
                     <sc-for list="{{gp.items}}" as="it" hint-placeholder-count="3">
-                      <div class="irow" onContextMenu="{{it.ctx}}">
+                      <div class="ag-irow" onContextMenu="{{it.ctx}}">
                         <button
+                          type="button"
                           onClick="{{it.pick}}"
                           aria-current="{{it.current}}"
                           class="row"
@@ -727,28 +828,29 @@
                             ></sc-if
                           >
                           <sc-if value="{{it.editing}}" hint-placeholder-val="{{ false }}"
-                            ><input
-                              value="{{it.draft}}"
-                              onChange="{{it.onDraft}}"
-                              onKeyDown="{{it.onEditKey}}"
-                              onBlur="{{it.onEditBlur}}"
-                              onClick="{{it.stop}}"
-                              aria-label="Новое название"
-                              style="
-                                flex: 1 1 0;
-                                min-width: 0;
-                                height: 22px;
-                                margin: 0 -4px;
-                                padding: 0 4px;
-                                border: 1px solid var(--accent);
-                                border-radius: 5px;
-                                outline: none;
-                                background: var(--surface);
-                                font: inherit;
-                                font-size: 14px;
-                                color: var(--ink);
-                              "
-                          /></sc-if>
+                            ><label style="display: contents"
+                              ><input
+                                value="{{it.draft}}"
+                                onChange="{{it.onDraft}}"
+                                onKeyDown="{{it.onEditKey}}"
+                                onBlur="{{it.onEditBlur}}"
+                                onClick="{{it.stop}}"
+                                aria-label="Новое название"
+                                style="
+                                  flex: 1 1 0;
+                                  min-width: 0;
+                                  height: 22px;
+                                  margin: 0 -4px;
+                                  padding: 0 4px;
+                                  border: 1px solid var(--accent);
+                                  border-radius: 5px;
+                                  outline: none;
+                                  background: var(--surface);
+                                  font: inherit;
+                                  font-size: 14px;
+                                  color: var(--ink);
+                                " /></label
+                          ></sc-if>
                           <sc-if value="{{it.isRun}}" hint-placeholder-val="{{ false }}"
                             ><span
                               class="row-meta"
@@ -875,6 +977,7 @@
                           >
                         </button>
                         <button
+                          type="button"
                           onClick="{{it.openMenu}}"
                           class="icon-btn {{it.moreCls}} tip tip-bl"
                           data-tip="Действия"
@@ -899,7 +1002,8 @@
                           <div
                             role="menu"
                             aria-label="Действия: {{it.name}}"
-                            style="position: absolute; right: 4px; top: {{it.menuTop}}px; z-index: 30; width: 232px; box-sizing: border-box; padding: 5px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface); box-shadow: var(--shadow-pop)"
+                            class="pop menu ag-ctx-menu"
+                            style="top: {{it.menuTop}}px"
                           >
                             <sc-for list="{{it.menu}}" as="mi" hint-placeholder-count="5">
                               <sc-if value="{{mi.sep}}" hint-placeholder-val="{{ false }}"
@@ -909,9 +1013,10 @@
                               ></sc-if>
                               <sc-if value="{{mi.item}}" hint-placeholder-val="{{ true }}"
                                 ><button
+                                  type="button"
                                   role="menuitem"
                                   onClick="{{mi.run}}"
-                                  class="menu-item {{mi.cls}}"
+                                  class="row {{mi.cls}}"
                                 >
                                   <sc-if value="{{mi.i_rename}}" hint-placeholder-val="{{ false }}"
                                     ><svg
@@ -1098,6 +1203,7 @@
                   </sc-for>
                   <sc-if value="{{sc.hasMore}}" hint-placeholder-val="{{ false }}"
                     ><button
+                      type="button"
                       onClick="{{sc.more}}"
                       class="row"
                       style="
@@ -1158,26 +1264,27 @@
                     style="width: 32px; height: 32px; flex: 0 0 32px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: {{sb.cur.tint}}; color: {{sb.cur.hue}}"
                     aria-hidden="true"
                     >{{sb.cur.init}}</span
-                  ><input
-                    value="{{sb.fsName}}"
-                    onChange="{{sb.onFsName}}"
-                    aria-label="Название папки"
-                    style="
-                      flex: 1 1 0;
-                      min-width: 0;
-                      height: 32px;
-                      box-sizing: border-box;
-                      padding: 0 10px;
-                      border-radius: 8px;
-                      border: 1px solid var(--line-control);
-                      background: var(--surface);
-                      font: inherit;
-                      font-size: 16px;
-                      font-weight: 500;
-                      color: var(--ink);
-                      outline: none;
-                    "
-                  />
+                  ><label style="display: contents"
+                    ><input
+                      value="{{sb.fsName}}"
+                      onChange="{{sb.onFsName}}"
+                      aria-label="Название папки"
+                      style="
+                        flex: 1 1 0;
+                        min-width: 0;
+                        height: 32px;
+                        box-sizing: border-box;
+                        padding: 0 10px;
+                        border-radius: 8px;
+                        border: 1px solid var(--line-control);
+                        background: var(--surface);
+                        font: inherit;
+                        font-size: 16px;
+                        font-weight: 500;
+                        color: var(--ink);
+                        outline: none;
+                      "
+                  /></label>
                 </div>
                 <div style="padding: 0 6px 6px; display: flex; flex-direction: column">
                   <div
@@ -1190,7 +1297,7 @@
                   >
                     Для всех чатов папки
                   </div>
-                  <button onClick="{{sb.fsSources}}" class="fs-row">
+                  <button type="button" onClick="{{sb.fsSources}}" class="row">
                     <span
                       style="
                         width: 24px;
@@ -1246,7 +1353,7 @@
                       <path d="m9 6 6 6-6 6"></path>
                     </svg>
                   </button>
-                  <button onClick="{{sb.fsPreset}}" class="fs-row">
+                  <button type="button" onClick="{{sb.fsPreset}}" class="row">
                     <span
                       style="
                         width: 24px;
@@ -1282,10 +1389,11 @@
                     </svg>
                   </button>
                   <button
+                    type="button"
                     onClick="{{sb.toggleFsAuto}}"
                     role="switch"
                     aria-checked="{{sb.fsAuto}}"
-                    class="fs-row"
+                    class="row"
                   >
                     <span
                       style="
@@ -1316,7 +1424,12 @@
                     ><span class="{{sb.fsAutoCls}}" aria-hidden="true"></span>
                   </button>
                   <div style="height: 1px; background: var(--hover); margin: 4px 2px"></div>
-                  <button onClick="{{sb.fsDelete}}" class="fs-row" style="color: var(--danger)">
+                  <button
+                    type="button"
+                    onClick="{{sb.fsDelete}}"
+                    class="row"
+                    style="color: var(--danger)"
+                  >
                     <span
                       style="
                         width: 24px;
@@ -1444,10 +1557,11 @@
                     </div>
                     <sc-for list="{{sg.items}}" as="fo" hint-placeholder-count="3">
                       <div
-                        class="frow"
+                        class="row"
                         style="position: relative; display: flex; align-items: center"
                       >
                         <button
+                          type="button"
                           onClick="{{fo.pick}}"
                           aria-current="{{fo.current}}"
                           class="row"
@@ -1567,8 +1681,9 @@
                         </button>
                         <sc-if value="{{fo.canPin}}" hint-placeholder-val="{{ true }}"
                           ><button
+                            type="button"
                             onClick="{{fo.togglePin}}"
-                            class="icon-btn pin tip tip-bl {{fo.pinCls}}"
+                            class="icon-btn ag-pin tip tip-bl {{fo.pinCls}}"
                             data-tip="{{fo.pinTip}}"
                             aria-label="{{fo.pinTip}}"
                             aria-pressed="{{fo.pinned}}"
@@ -1629,6 +1744,7 @@
                   "
                 >
                   <button
+                    type="button"
                     onClick="{{sb.newFolder}}"
                     class="row"
                     style="
@@ -1673,7 +1789,7 @@
                     >Новая папка
                   </button>
                   <span
-                    class="hint"
+                    class="ag-hint"
                     style="
                       padding-right: 8px;
                       font-size: 12px;
@@ -1705,6 +1821,7 @@
               "
             >
               <button
+                type="button"
                 onClick="{{sb.toggleSide}}"
                 class="icon-btn tip tip-br"
                 data-tip="{{sb.sideTip}}"
@@ -1796,6 +1913,7 @@
                 "
               >
                 <button
+                  type="button"
                   role="radio"
                   aria-checked="{{viewVisual}}"
                   onClick="{{toVisual}}"
@@ -1821,6 +1939,7 @@
                   </svg>
                 </button>
                 <button
+                  type="button"
                   role="radio"
                   aria-checked="{{viewSource}}"
                   onClick="{{toSource}}"
@@ -1848,6 +1967,7 @@
                 </button>
               </div>
               <button
+                type="button"
                 onClick="{{toggleToc}}"
                 aria-haspopup="menu"
                 aria-expanded="{{tocOpen}}"
@@ -1871,6 +1991,7 @@
                 </svg>
               </button>
               <button
+                type="button"
                 onClick="{{toggleRight}}"
                 class="icon-btn tip tip-bl"
                 data-tip="{{rightTip}}"
@@ -1904,6 +2025,7 @@
               >
                 <sc-for list="{{toc}}" as="tc" hint-placeholder-count="3">
                   <button
+                    type="button"
                     role="menuitem"
                     aria-current="{{tc.on}}"
                     onClick="{{tc.go}}"
@@ -1939,7 +2061,7 @@
                 >
                   <h1
                     id="toc-h1"
-                    class="hd"
+                    class="ag-hd"
                     style="
                       position: relative;
                       margin: 0 0 18px;
@@ -1951,7 +2073,8 @@
                     "
                   >
                     <button
-                      class="hl tip tip-t"
+                      type="button"
+                      class="ag-hl tip tip-t"
                       data-tip="Заголовок 1 · сменить уровень"
                       aria-label="Уровень заголовка: 1"
                       style="
@@ -1977,7 +2100,7 @@
                   </h1>
                   <h2
                     id="toc-s1"
-                    class="hd hd-cur"
+                    class="ag-hd is-cur"
                     style="
                       margin: 24px 0 8px;
                       font-size: 18px;
@@ -1988,7 +2111,8 @@
                     "
                   >
                     <button
-                      class="hl tip tip-t"
+                      type="button"
+                      class="ag-hl tip tip-t"
                       data-tip="Заголовок 2 · сменить уровень"
                       aria-label="Уровень заголовка: 2"
                       style="
@@ -2015,10 +2139,12 @@
                   <p style="margin: 0 0 14px">
                     Большие языковые модели хорошо справляются с генерацией текста, но склонны к
                     фактическим ошибкам, когда отвечают «по памяти»
-                    <button class="cite-badge" aria-label="Источник 1">1</button>. Подход
-                    retrieval-augmented generation дополняет модель поиском по внешним источникам:
-                    перед ответом система извлекает релевантные фрагменты и передаёт их модели
-                    вместе с вопросом <button class="cite-badge" aria-label="Источник 2">2</button>.
+                    <button type="button" class="cite-badge-badge" aria-label="Источник 1">1</button
+                    >. Подход retrieval-augmented generation дополняет модель поиском по внешним
+                    источникам: перед ответом система извлекает релевантные фрагменты и передаёт их
+                    модели вместе с вопросом
+                    <button type="button" class="cite-badge-badge" aria-label="Источник 2">2</button
+                    >.
                   </p>
 
                   <div onContextMenu="{{ctxInline}}" style="position: relative">
@@ -2056,7 +2182,9 @@
                       >
                       Исследования последних лет показывают, что RAG заметно снижает долю выдуманных
                       фактов по сравнению с ответами без поиска
-                      <button class="cite-badge" aria-label="Источник 3">3</button>.
+                      <button type="button" class="cite-badge-badge" aria-label="Источник 3">
+                        3</button
+                      >.
                     </p>
 
                     <!-- Островок инлайн-редактирования: появляется над выделением и по ПКМ. Слева быстрые действия ИИ и комментарий, затем «+» и форматирование -->
@@ -2067,6 +2195,7 @@
                         style="position: absolute; left: {{islLeft}}px; top: -50px; z-index: 20; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface); box-shadow: var(--shadow-pop); white-space: nowrap"
                       >
                         <button
+                          type="button"
                           onClick="{{toggleAct}}"
                           aria-haspopup="menu"
                           aria-expanded="{{actOpen}}"
@@ -2098,6 +2227,7 @@
                           </svg>
                         </button>
                         <button
+                          type="button"
                           onClick="{{openComment}}"
                           aria-expanded="{{cmtOpen}}"
                           class="icon-btn tip tip-t {{cmtCls}}"
@@ -2126,6 +2256,7 @@
                           aria-hidden="true"
                         ></span>
                         <button
+                          type="button"
                           onClick="{{togglePlus}}"
                           aria-haspopup="menu"
                           aria-expanded="{{plusOpen}}"
@@ -2149,6 +2280,7 @@
                           </svg>
                         </button>
                         <button
+                          type="button"
                           class="icon-btn tip tip-t"
                           data-tip="Стиль текста: обычный, заголовки"
                           aria-label="Стиль текста"
@@ -2190,6 +2322,7 @@
                         ></span>
                         <sc-for list="{{fmt}}" as="fm" hint-placeholder-count="5">
                           <button
+                            type="button"
                             class="icon-btn tip tip-t"
                             data-tip="{{fm.tip}}"
                             aria-label="{{fm.tip}}"
@@ -2203,6 +2336,7 @@
                           aria-hidden="true"
                         ></span>
                         <button
+                          type="button"
                           class="icon-btn tip tip-t"
                           data-tip="Список: маркированный, нумерованный, чек-лист"
                           aria-label="Список"
@@ -2246,6 +2380,7 @@
                           aria-hidden="true"
                         ></span>
                         <button
+                          type="button"
                           class="icon-btn tip tip-t"
                           data-tip="Ссылка · Ctrl+K"
                           aria-label="Ссылка"
@@ -2271,6 +2406,7 @@
                           </svg>
                         </button>
                         <button
+                          type="button"
                           class="icon-btn tip tip-t"
                           data-tip="Ссылка на источник папки"
                           aria-label="Ссылка на источник"
@@ -2310,8 +2446,13 @@
                               >{{fp.name}}
                             </div>
                             <sc-for list="{{actions}}" as="ac" hint-placeholder-count="7">
-                              <button role="menuitem" onClick="{{ac.pick}}" class="row">
-                                <span class="mi-ic"
+                              <button
+                                type="button"
+                                role="menuitem"
+                                onClick="{{ac.pick}}"
+                                class="row"
+                              >
+                                <span class="icon"
                                   ><sc-if
                                     value="{{ac.i_rephrase}}"
                                     hint-placeholder-val="{{ false }}"
@@ -2448,9 +2589,14 @@
                         >
                           <div class="picker-body">
                             <sc-for list="{{inserts}}" as="ins" hint-placeholder-count="9">
-                              <button role="menuitem" onClick="{{ins.pick}}" class="row">
+                              <button
+                                type="button"
+                                role="menuitem"
+                                onClick="{{ins.pick}}"
+                                class="row"
+                              >
                                 <span
-                                  class="ptile"
+                                  class="tile tile-md"
                                   style="
                                     background: var(--rail);
                                     color: var(--muted);
@@ -2549,6 +2695,7 @@
                           >
                             <span style="flex: 1 1 0"></span>
                             <button
+                              type="button"
                               onClick="{{sendComment}}"
                               class="tip tip-bl"
                               data-tip="{{cmtSendTip}}"
@@ -2621,9 +2768,14 @@
                         <div
                           style="display: flex; align-items: center; gap: 6px; padding: 0 12px 10px"
                         >
-                          <button onClick="{{accept}}" class="btn btn-fill">Принять</button>
-                          <button onClick="{{reject}}" class="btn btn-line">Отклонить</button>
+                          <button type="button" onClick="{{accept}}" class="btn btn-fill">
+                            Принять
+                          </button>
+                          <button type="button" onClick="{{reject}}" class="btn btn-line">
+                            Отклонить
+                          </button>
                           <button
+                            type="button"
                             onClick="{{retry}}"
                             class="icon-btn tip tip-b"
                             data-tip="Другой вариант"
@@ -2647,6 +2799,7 @@
                           </button>
                           <div style="flex: 1 1 0"></div>
                           <button
+                            type="button"
                             onClick="{{backToComment}}"
                             class="btn btn-quiet tip tip-bl"
                             data-tip="Ответить агенту комментарием"
@@ -2660,6 +2813,7 @@
                     <!-- Комментарии к фрагменту: значок на поле, по клику — ветка -->
                     <sc-if value="{{hasNotes}}" hint-placeholder-val="{{ false }}">
                       <button
+                        type="button"
                         onClick="{{toggleThread}}"
                         aria-expanded="{{threadOpen}}"
                         class="icon-btn tip tip-l"
@@ -2749,6 +2903,7 @@
                           </div>
                         </sc-for>
                         <button
+                          type="button"
                           onClick="{{replyThread}}"
                           class="row"
                           style="
@@ -2784,7 +2939,7 @@
                       Название таблицы
                     </p>
                     <div
-                      class="tbl"
+                      class="ag-tbl"
                       style="position: relative; margin: 0 -14px 16px; padding: 12px 14px"
                     >
                       <table
@@ -2801,8 +2956,9 @@
                               <sc-if value="{{td.head}}" hint-placeholder-val="{{ false }}"
                                 ><th>
                                   {{td.t}}<button
+                                    type="button"
                                     onClick="{{td.colBefore}}"
-                                    class="tbl-mid tbl-col tip tip-t"
+                                    class="ag-ag-tbl-mid ag-ag-tbl-col tip tip-t"
                                     data-tip="Вставить столбец"
                                     aria-label="Вставить столбец"
                                     style="left: 0"
@@ -2822,8 +2978,9 @@
                                     </svg></button
                                   ><sc-if value="{{td.last}}" hint-placeholder-val="{{ false }}"
                                     ><button
+                                      type="button"
                                       onClick="{{td.colAfter}}"
-                                      class="tbl-mid tbl-col tip tip-t"
+                                      class="ag-ag-tbl-mid ag-ag-tbl-col tip tip-t"
                                       data-tip="Вставить столбец"
                                       aria-label="Вставить столбец"
                                       style="left: 100%"
@@ -2843,8 +3000,9 @@
                                       </svg></button></sc-if
                                   ><sc-if value="{{td.first}}" hint-placeholder-val="{{ false }}"
                                     ><button
+                                      type="button"
                                       onClick="{{td.rowAfter}}"
-                                      class="tbl-mid tbl-row tip tip-r"
+                                      class="ag-ag-tbl-mid ag-ag-tbl-row tip tip-r"
                                       data-tip="Вставить строку"
                                       aria-label="Вставить строку"
                                     >
@@ -2869,8 +3027,9 @@
                                     value="{{td.first}}"
                                     hint-placeholder-val="{{ false }}"
                                     ><button
+                                      type="button"
                                       onClick="{{td.rowAfter}}"
-                                      class="tbl-mid tbl-row tip tip-r"
+                                      class="ag-ag-tbl-mid ag-ag-tbl-row tip tip-r"
                                       data-tip="Вставить строку"
                                       aria-label="Вставить строку"
                                     >
@@ -2898,7 +3057,7 @@
 
                   <h2
                     id="toc-s2"
-                    class="hd"
+                    class="ag-hd"
                     style="
                       position: relative;
                       margin: 24px 0 8px;
@@ -2909,7 +3068,8 @@
                     "
                   >
                     <button
-                      class="hl tip tip-t"
+                      type="button"
+                      class="ag-hl tip tip-t"
                       data-tip="Заголовок 2 · сменить уровень"
                       aria-label="Уровень заголовка: 2"
                       style="
@@ -2938,7 +3098,9 @@
                     <li>ассистент по учебному курсу, отвечающий по материалам дисциплины;</li>
                     <li>
                       помощь в написании курсовых и выпускных работ
-                      <button class="cite-badge" aria-label="Источник 4">4</button>;
+                      <button type="button" class="cite-badge-badge" aria-label="Источник 4">
+                        4</button
+                      >;
                     </li>
                     <li>проверка оформления по стандартам вуза и ГОСТ.</li>
                   </ul>
@@ -2947,7 +3109,7 @@
                     Таблица 1 — Сценарии и требования к источникам
                   </p>
                   <div
-                    class="tbl"
+                    class="ag-tbl"
                     style="position: relative; margin: 0 -14px 16px; padding: 12px 14px"
                   >
                     <table
@@ -2964,8 +3126,9 @@
                             <sc-if value="{{td.head}}" hint-placeholder-val="{{ false }}"
                               ><th>
                                 {{td.t}}<button
+                                  type="button"
                                   onClick="{{td.colBefore}}"
-                                  class="tbl-mid tbl-col tip tip-t"
+                                  class="ag-ag-tbl-mid ag-ag-tbl-col tip tip-t"
                                   data-tip="Вставить столбец"
                                   aria-label="Вставить столбец"
                                   style="left: 0"
@@ -2985,8 +3148,9 @@
                                   </svg></button
                                 ><sc-if value="{{td.last}}" hint-placeholder-val="{{ false }}"
                                   ><button
+                                    type="button"
                                     onClick="{{td.colAfter}}"
-                                    class="tbl-mid tbl-col tip tip-t"
+                                    class="ag-ag-tbl-mid ag-ag-tbl-col tip tip-t"
                                     data-tip="Вставить столбец"
                                     aria-label="Вставить столбец"
                                     style="left: 100%"
@@ -3006,8 +3170,9 @@
                                     </svg></button></sc-if
                                 ><sc-if value="{{td.first}}" hint-placeholder-val="{{ false }}"
                                   ><button
+                                    type="button"
                                     onClick="{{td.rowAfter}}"
-                                    class="tbl-mid tbl-row tip tip-r"
+                                    class="ag-ag-tbl-mid ag-ag-tbl-row tip tip-r"
                                     data-tip="Вставить строку"
                                     aria-label="Вставить строку"
                                   >
@@ -3032,8 +3197,9 @@
                                   value="{{td.first}}"
                                   hint-placeholder-val="{{ false }}"
                                   ><button
+                                    type="button"
                                     onClick="{{td.rowAfter}}"
-                                    class="tbl-mid tbl-row tip tip-r"
+                                    class="ag-ag-tbl-mid ag-ag-tbl-row tip tip-r"
                                     data-tip="Вставить строку"
                                     aria-label="Вставить строку"
                                   >
@@ -3070,7 +3236,7 @@
                           vertical-align: -3px;
                           background: var(--ink);
                         "
-                        class="caret-thin"
+                        class="msg-caret"
                         aria-hidden="true"
                       ></span
                       ><span style="color: var(--faint)"
@@ -3143,6 +3309,7 @@
               "
             >
               <button
+                type="button"
                 onClick="{{openFolderSettings}}"
                 class="chip {{moreTipCls}}"
                 data-tip="Настройки папки"
@@ -3172,6 +3339,7 @@
                 aria-hidden="true"
               ></span>
               <button
+                type="button"
                 onClick="{{togglePick}}"
                 aria-haspopup="dialog"
                 aria-expanded="{{pickOpen}}"
@@ -3220,6 +3388,7 @@
                 </svg>
               </button>
               <button
+                type="button"
                 onClick="{{togglePreset}}"
                 aria-haspopup="menu"
                 aria-expanded="{{presetOpen}}"
@@ -3249,6 +3418,7 @@
                 </svg>
               </button>
               <button
+                type="button"
                 onClick="{{toggleMore}}"
                 aria-haspopup="menu"
                 aria-expanded="{{moreOpen}}"
@@ -3307,22 +3477,23 @@
                     >
                       <circle cx="11" cy="11" r="6"></circle>
                       <path d="m20 20-4-4"></path></svg
-                    ><input
-                      value="{{presetQ}}"
-                      onChange="{{onPresetQ}}"
-                      placeholder="Найти агента"
-                      aria-label="Поиск агента"
-                      style="
-                        flex: 1 1 0;
-                        min-width: 0;
-                        border: 0;
-                        outline: none;
-                        background: transparent;
-                        font: inherit;
-                        font-size: 16px;
-                        color: var(--ink);
-                      "
-                    />
+                    ><label style="display: contents"
+                      ><input
+                        value="{{presetQ}}"
+                        onChange="{{onPresetQ}}"
+                        placeholder="Найти агента"
+                        aria-label="Поиск агента"
+                        style="
+                          flex: 1 1 0;
+                          min-width: 0;
+                          border: 0;
+                          outline: none;
+                          background: transparent;
+                          font: inherit;
+                          font-size: 16px;
+                          color: var(--ink);
+                        "
+                    /></label>
                   </div>
                   <div
                     style="
@@ -3346,6 +3517,7 @@
                       </div>
                       <sc-for list="{{pgr.items}}" as="po" hint-placeholder-count="3">
                         <button
+                          type="button"
                           role="menuitemradio"
                           aria-checked="{{po.on}}"
                           onClick="{{po.pick}}"
@@ -3394,8 +3566,8 @@
                   </div>
                   <div style="padding: 0 6px 6px">
                     <div class="divider"></div>
-                    <button class="row">
-                      <span class="mi-ic"
+                    <button type="button" class="row">
+                      <span class="icon"
                         ><svg
                           width="16"
                           height="16"
@@ -3430,13 +3602,14 @@
                 >
                   <div class="picker-body">
                     <button
+                      type="button"
                       role="menuitemcheckbox"
                       aria-checked="{{autoOn}}"
                       onClick="{{toggleAuto}}"
                       class="row tip tip-t"
                       data-tip="Серый текст продолжения, Tab принимает"
                     >
-                      <span class="mi-ic"
+                      <span class="icon"
                         ><svg
                           width="16"
                           height="16"
@@ -3457,8 +3630,10 @@
                     </button>
                     <div class="divider"></div>
                     <div class="picker-group">Экспорт</div>
-                    <button role="menuitem" onClick="{{exportSrc}}" class="row">
-                      <span class="ptile" style="background: var(--cite-tint); color: var(--cite)"
+                    <button type="button" role="menuitem" onClick="{{exportSrc}}" class="row">
+                      <span
+                        class="tile tile-md"
+                        style="background: var(--cite-tint); color: var(--cite)"
                         ><svg
                           width="16"
                           height="16"
@@ -3477,9 +3652,9 @@
                       ><span style="flex: 1 1 0">Как источник</span>
                     </button>
                     <sc-for list="{{formats}}" as="fx" hint-placeholder-count="5">
-                      <button role="menuitem" onClick="{{fx.pick}}" class="row">
+                      <button type="button" role="menuitem" onClick="{{fx.pick}}" class="row">
                         <span
-                          class="ptile"
+                          class="tile tile-md"
                           style="font-size: 8.5px; background: {{fx.tint}}; color: {{fx.hue}}"
                           >{{fx.tag}}</span
                         ><span style="flex: 0 0 auto">{{fx.name}}</span
@@ -3572,22 +3747,23 @@
                     >
                       <circle cx="11" cy="11" r="6"></circle>
                       <path d="m20 20-4-4"></path></svg
-                    ><input
-                      value="{{pq}}"
-                      onChange="{{onPq}}"
-                      placeholder="Источник, область или тег"
-                      aria-label="Поиск источника"
-                      style="
-                        flex: 1 1 0;
-                        min-width: 0;
-                        border: 0;
-                        outline: none;
-                        background: transparent;
-                        font: inherit;
-                        font-size: 16px;
-                        color: var(--ink);
-                      "
-                    />
+                    ><label style="display: contents"
+                      ><input
+                        value="{{pq}}"
+                        onChange="{{onPq}}"
+                        placeholder="Источник, область или тег"
+                        aria-label="Поиск источника"
+                        style="
+                          flex: 1 1 0;
+                          min-width: 0;
+                          border: 0;
+                          outline: none;
+                          background: transparent;
+                          font: inherit;
+                          font-size: 16px;
+                          color: var(--ink);
+                        "
+                    /></label>
                   </div>
                   <div
                     style="
@@ -3605,7 +3781,7 @@
                         style="cursor: default; background: transparent"
                       >
                         <span
-                          class="ptile"
+                          class="tile tile-md"
                           style="background: var(--accent-tint); color: var(--accent-ink)"
                           ><svg
                             width="16"
@@ -3645,12 +3821,15 @@
                       </div>
                       <div class="divider" style="margin: 4px 6px"></div>
                       <button
+                        type="button"
                         role="menuitemradio"
                         aria-checked="{{srcAllOn}}"
                         onClick="{{srcAllPick}}"
                         class="row {{srcAllCls}}"
                       >
-                        <span class="ptile" style="background: var(--cite-tint); color: var(--cite)"
+                        <span
+                          class="tile tile-md"
+                          style="background: var(--cite-tint); color: var(--cite)"
                           ><svg
                             width="16"
                             height="16"
@@ -3700,6 +3879,7 @@
                       </div>
                       <sc-for list="{{ss.items}}" as="si" hint-placeholder-count="4">
                         <button
+                          type="button"
                           role="menuitemcheckbox"
                           aria-checked="{{si.on}}"
                           onClick="{{si.pick}}"
@@ -3707,7 +3887,7 @@
                           style="padding: 5px 8px"
                         >
                           <span
-                            class="ptile"
+                            class="tile tile-md"
                             style="width: 22px; height: 22px; flex: 0 0 22px; border-radius: 6px; font-size: {{si.leadSize}}; font-weight: 600; background: {{si.tint}}; color: {{si.hue}}"
                             >{{si.lead}}</span
                           ><span
@@ -3795,10 +3975,15 @@
                       "
                       >{{srcFoot}}</span
                     ><sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"
-                      ><button onClick="{{clearPick}}" class="btn btn-quiet">
+                      ><button type="button" onClick="{{clearPick}}" class="btn btn-quiet">
                         Сбросить
                       </button></sc-if
-                    ><button onClick="{{togglePick}}" class="btn btn-fill" style="font-size: 12px">
+                    ><button
+                      type="button"
+                      onClick="{{togglePick}}"
+                      class="btn btn-fill"
+                      style="font-size: 12px"
+                    >
                       Готово
                     </button>
                   </div>
@@ -3824,6 +4009,7 @@
               "
             >
               <button
+                type="button"
                 onClick="{{sb.toggleSide}}"
                 class="icon-btn tip tip-br"
                 data-tip="{{sb.sideTip}}"
@@ -3932,6 +4118,7 @@
               <div style="display: flex; gap: 16px; align-items: flex-start">
                 <span style="position: relative; display: inline-flex"
                   ><button
+                    type="button"
                     onClick="{{agp.ip.toggle}}"
                     class="tip tip-b"
                     data-tip="Сменить иконку"
@@ -3977,6 +4164,7 @@
                       <div class="seg text" role="tablist">
                         <sc-for list="{{agp.ip.modes}}" as="m" hint-placeholder-count="3"
                           ><button
+                            type="button"
                             onClick="{{m.pick}}"
                             class="{{m.cls}}"
                             role="tab"
@@ -3987,16 +4175,18 @@
                         >
                       </div>
                       <sc-if value="{{agp.ip.mLetter}}" hint-placeholder-val="{{ false }}"
-                        ><input
-                          class="field-control"
-                          value="{{agp.ip.letters}}"
-                          onChange="{{agp.ip.onLetters}}"
-                          maxlength="2"
-                          aria-label="Одна или две буквы" /></sc-if
+                        ><label style="display: contents"
+                          ><input
+                            class="field-control"
+                            value="{{agp.ip.letters}}"
+                            onChange="{{agp.ip.onLetters}}"
+                            maxlength="2"
+                            aria-label="Одна или две буквы" /></label></sc-if
                       ><sc-if value="{{agp.ip.mGlyph}}" hint-placeholder-val="{{ true }}"
                         ><div class="icon-picker-grid" role="radiogroup" aria-label="Знак">
                           <sc-for list="{{agp.ip.glyphs}}" as="gx" hint-placeholder-count="24"
                             ><button
+                              type="button"
                               onClick="{{gx.pick}}"
                               class="{{gx.cls}} tip tip-t"
                               data-tip="{{gx.l}}"
@@ -4022,6 +4212,7 @@
                         ><div class="icon-picker-grid" role="radiogroup" aria-label="Эмодзи">
                           <sc-for list="{{agp.ip.emojis}}" as="ex" hint-placeholder-count="24"
                             ><button
+                              type="button"
                               onClick="{{ex.pick}}"
                               class="{{ex.cls}}"
                               role="radio"
@@ -4034,7 +4225,7 @@
                         </div></sc-if
                       ><sc-if value="{{agp.ip.mPhoto}}" hint-placeholder-val="{{ false }}"
                         ><sc-if value="{{agp.ip.noPhoto}}" hint-placeholder-val="{{ true }}"
-                          ><button onClick="{{agp.ip.upload}}" class="ag-drop">
+                          ><button type="button" onClick="{{agp.ip.upload}}" class="ag-drop">
                             <svg
                               width="18"
                               height="18"
@@ -4072,9 +4263,14 @@
                                 object-fit: cover;
                               "
                             /><span style="flex: 1 1 0"></span
-                            ><button onClick="{{agp.ip.upload}}" class="btn btn-line btn-sm">
+                            ><button
+                              type="button"
+                              onClick="{{agp.ip.upload}}"
+                              class="btn btn-line btn-sm"
+                            >
                               Заменить</button
                             ><button
+                              type="button"
                               onClick="{{agp.ip.removePhoto}}"
                               class="btn btn-line btn-sm"
                               style="color: var(--danger)"
@@ -4088,6 +4284,7 @@
                         <div class="icon-picker-hues" role="radiogroup" aria-label="Цвет">
                           <sc-for list="{{agp.ip.hues}}" as="h" hint-placeholder-count="8"
                             ><button
+                              type="button"
                               onClick="{{h.pick}}"
                               class="{{h.cls}}"
                               role="radio"
@@ -4133,6 +4330,7 @@
                           {{agp.name}}
                         </h1>
                         <button
+                          type="button"
                           onClick="{{agp.editId}}"
                           class="icon-btn tip tip-t"
                           data-tip="Изменить имя и роль"
@@ -4153,31 +4351,34 @@
                             <path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"></path>
                           </svg></button></sc-if
                       ><sc-if value="{{agp.idEdit}}" hint-placeholder-val="{{ false }}"
-                        ><input
-                          value="{{agp.name}}"
-                          onChange="{{agp.onName}}"
-                          onKeyDown="{{agp.onIdKey}}"
-                          autofocus="true"
-                          aria-label="Имя агента"
-                          style="
-                            flex: 0 1 auto;
-                            field-sizing: content;
-                            min-width: 40px;
-                            height: 34px;
-                            margin: 0;
-                            padding: 0;
-                            border: 0;
-                            font: inherit;
-                            outline: none;
-                            box-sizing: border-box;
-                            background: transparent;
-                            caret-color: var(--accent);
-                            font-size: 16px;
-                            line-height: 1.4;
-                            font-weight: 600;
-                            letter-spacing: -0.01em;
-                            color: var(--ink);
-                          " /><button
+                        ><label style="display: contents"
+                          ><input
+                            value="{{agp.name}}"
+                            onChange="{{agp.onName}}"
+                            onKeyDown="{{agp.onIdKey}}"
+                            autofocus="true"
+                            aria-label="Имя агента"
+                            style="
+                              flex: 0 1 auto;
+                              field-sizing: content;
+                              min-width: 40px;
+                              height: 34px;
+                              margin: 0;
+                              padding: 0;
+                              border: 0;
+                              font: inherit;
+                              outline: none;
+                              box-sizing: border-box;
+                              background: transparent;
+                              caret-color: var(--accent);
+                              font-size: 16px;
+                              line-height: 1.4;
+                              font-weight: 600;
+                              letter-spacing: -0.01em;
+                              color: var(--ink);
+                            " /></label
+                        ><button
+                          type="button"
                           onClick="{{agp.doneId}}"
                           class="icon-btn tip tip-t"
                           data-tip="Готово · Enter"
@@ -4210,28 +4411,29 @@
                         >{{agp.role}}</span
                       ></sc-if
                     ><sc-if value="{{agp.idEdit}}" hint-placeholder-val="{{ false }}">
-                      <textarea
-                        value="{{agp.role}}"
-                        onChange="{{agp.onRole}}"
-                        onKeyDown="{{agp.onIdKey}}"
-                        aria-label="Роль"
-                        rows="1"
-                        placeholder="Коротко: что делает агент"
-                        style="
-                          padding: 2px 0;
-                          margin: 0;
-                          border: 0;
-                          font: inherit;
-                          outline: none;
-                          background: transparent;
-                          caret-color: var(--accent);
-                          font-size: 16px;
-                          line-height: 1.5;
-                          color: var(--ink-body);
-                          resize: none;
-                          field-sizing: content;
-                        "
-                      ></textarea></sc-if
+                      <label style="display: contents">
+                        <textarea
+                          value="{{agp.role}}"
+                          onChange="{{agp.onRole}}"
+                          onKeyDown="{{agp.onIdKey}}"
+                          aria-label="Роль"
+                          rows="1"
+                          placeholder="Коротко: что делает агент"
+                          style="
+                            padding: 2px 0;
+                            margin: 0;
+                            border: 0;
+                            font: inherit;
+                            outline: none;
+                            background: transparent;
+                            caret-color: var(--accent);
+                            font-size: 16px;
+                            line-height: 1.5;
+                            color: var(--ink-body);
+                            resize: none;
+                            field-sizing: content;
+                          "
+                        ></textarea></label></sc-if
                     ><span style="font-size: 12px; line-height: 1.35; color: var(--faint)"
                       >{{agp.origin}}</span
                     >
@@ -4250,6 +4452,7 @@
                 <div role="radiogroup" aria-label="Цвет" style="display: flex; gap: 8px">
                   <sc-for list="{{agp.hues}}" as="h" hint-placeholder-count="8"
                     ><button
+                      type="button"
                       onClick="{{h.pick}}"
                       class="{{h.cls}}"
                       role="radio"
@@ -4262,6 +4465,7 @@
                 <span style="width: 1px; height: 18px; background: var(--line)"></span
                 ><span style="position: relative; display: inline-flex"
                   ><button
+                    type="button"
                     onClick="{{agp.cp.toggle}}"
                     aria-haspopup="listbox"
                     aria-expanded="{{agp.cp.open}}"
@@ -4336,22 +4540,23 @@
                         >
                           <circle cx="11" cy="11" r="6"></circle>
                           <path d="m20 20-4-4"></path></svg
-                        ><input
-                          value="{{agp.cp.q}}"
-                          onChange="{{agp.cp.onQ}}"
-                          autofocus="true"
-                          placeholder="Найти категорию"
-                          aria-label="Найти категорию"
-                          style="
-                            flex: 1 1 0;
-                            min-width: 0;
-                            border: 0;
-                            outline: none;
-                            background: transparent;
-                            font: inherit;
-                            font-size: 16px;
-                          "
-                        />
+                        ><label style="display: contents"
+                          ><input
+                            value="{{agp.cp.q}}"
+                            onChange="{{agp.cp.onQ}}"
+                            autofocus="true"
+                            placeholder="Найти категорию"
+                            aria-label="Найти категорию"
+                            style="
+                              flex: 1 1 0;
+                              min-width: 0;
+                              border: 0;
+                              outline: none;
+                              background: transparent;
+                              font: inherit;
+                              font-size: 16px;
+                            "
+                        /></label>
                       </div>
                       <div style="max-height: 280px; overflow-y: auto; padding: 4px">
                         <sc-for list="{{agp.cp.groups}}" as="g" hint-placeholder-count="2"
@@ -4368,14 +4573,15 @@
                           </div>
                           <sc-for list="{{g.items}}" as="o" hint-placeholder-count="5"
                             ><button
+                              type="button"
                               onClick="{{o.pick}}"
-                              class="menu-item"
+                              class="row"
                               role="option"
                               aria-selected="{{o.on}}"
                             >
                               <span style="flex: 1 1 0">{{o.l}}</span
                               ><span
-                                class="num"
+                                class="ag-num"
                                 style="font-size: 12px; line-height: 1.35; color: var(--faint)"
                                 >{{o.n}}</span
                               ><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"
@@ -4406,6 +4612,7 @@
               <div class="seg text" role="tablist">
                 <sc-for list="{{agTabs}}" as="t" hint-placeholder-count="4"
                   ><button
+                    type="button"
                     onClick="{{t.pick}}"
                     class="{{t.cls}}"
                     role="tab"
@@ -4416,14 +4623,15 @@
                 >
               </div>
               <sc-if value="{{agt_instr}}" hint-placeholder-val="{{ true }}"
-                ><div class="apane">
+                ><div class="ag-pane">
                   <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px">
-                    <span class="ttl" style="margin-right: auto">Инструкция</span
+                    <span class="ag-ttl" style="margin-right: auto">Инструкция</span
                     ><span
-                      class="num"
+                      class="ag-num"
                       style="font-size: 12px; line-height: 1.35; color: var(--faint)"
                       >{{agp.len}}</span
                     ><button
+                      type="button"
                       onClick="{{agp.aiInstr}}"
                       class="chip tip tip-bl"
                       data-tip="Переписать яснее, не меняя смысла"
@@ -4458,27 +4666,28 @@
                     </button>
                   </div>
                   <sc-if value="{{agp.instrIdle}}" hint-placeholder-val="{{ true }}">
-                    <textarea
-                      value="{{agp.instr}}"
-                      onChange="{{agp.onInstr}}"
-                      aria-label="Инструкция агенту"
-                      placeholder="Кто он, что делает, как отвечает, на что опирается"
-                      style="
-                        box-sizing: border-box;
-                        width: 100%;
-                        min-height: 168px;
-                        padding: 12px 14px;
-                        border-radius: 10px;
-                        border: 1px solid var(--line-control);
-                        background: var(--surface);
-                        font: inherit;
-                        font-size: 16px;
-                        line-height: 1.5;
-                        color: var(--ink);
-                        resize: vertical;
-                        field-sizing: content;
-                      "
-                    ></textarea></sc-if
+                    <label style="display: contents">
+                      <textarea
+                        value="{{agp.instr}}"
+                        onChange="{{agp.onInstr}}"
+                        aria-label="Инструкция агенту"
+                        placeholder="Кто он, что делает, как отвечает, на что опирается"
+                        style="
+                          box-sizing: border-box;
+                          width: 100%;
+                          min-height: 168px;
+                          padding: 12px 14px;
+                          border-radius: 10px;
+                          border: 1px solid var(--line-control);
+                          background: var(--surface);
+                          font: inherit;
+                          font-size: 16px;
+                          line-height: 1.5;
+                          color: var(--ink);
+                          resize: vertical;
+                          field-sizing: content;
+                        "
+                      ></textarea></label></sc-if
                   ><sc-if value="{{agp.instrBusy}}" hint-placeholder-val="{{ false }}"
                     ><div
                       style="
@@ -4493,10 +4702,10 @@
                         background: var(--auto-surface);
                       "
                     >
-                      <span class="pulse" style="font-size: 16px; color: var(--accent-ink)"
+                      <span class="ag-pulse" style="font-size: 16px; color: var(--accent-ink)"
                         >Переписываем инструкцию…</span
                       ><span
-                        class="pulse"
+                        class="ag-pulse"
                         style="
                           height: 10px;
                           width: 92%;
@@ -4505,7 +4714,7 @@
                         "
                       ></span
                       ><span
-                        class="pulse"
+                        class="ag-pulse"
                         style="
                           height: 10px;
                           width: 78%;
@@ -4514,7 +4723,7 @@
                         "
                       ></span
                       ><span
-                        class="pulse"
+                        class="ag-pulse"
                         style="
                           height: 10px;
                           width: 85%;
@@ -4523,7 +4732,7 @@
                         "
                       ></span></div
                   ></sc-if>
-                  <div class="ttl" style="margin: 24px 0 10px">Модель</div>
+                  <div class="ag-ttl" style="margin: 24px 0 10px">Модель</div>
                   <div
                     class="{{agp.autoCls}}"
                     style="flex-direction: row; align-items: center; gap: 12px"
@@ -4588,7 +4797,7 @@
                     ><sc-if value="{{agp.manual}}" hint-placeholder-val="{{ false }}"
                       ><span style="flex: 1 1 0; display: flex; align-items: center; gap: 10px"
                         ><span
-                          class="ptile"
+                          class="tile tile-md"
                           style="background: var(--amber-tint); color: var(--danger)"
                           >A</span
                         ><span style="display: flex; flex-direction: column"
@@ -4622,6 +4831,7 @@
                       data-tip="{{agp.autoTip}}"
                       style="display: inline-flex"
                       ><button
+                        type="button"
                         onClick="{{agp.toggleAuto}}"
                         role="switch"
                         aria-checked="{{agp.auto}}"
@@ -4643,6 +4853,7 @@
                       <div class="seg" role="radiogroup" aria-label="Глубина рассуждений">
                         <sc-for list="{{agp.depth}}" as="d" hint-placeholder-count="4"
                           ><button
+                            type="button"
                             onClick="{{d.pick}}"
                             class="{{d.cls}}"
                             role="radio"
@@ -4661,6 +4872,7 @@
                       <div class="seg" role="radiogroup" aria-label="Длинная история">
                         <sc-for list="{{agp.histMode}}" as="d" hint-placeholder-count="2"
                           ><button
+                            type="button"
                             onClick="{{d.pick}}"
                             class="{{d.cls}}"
                             title="{{d.tip}}"
@@ -4674,6 +4886,7 @@
                     </div>
                   </div>
                   <button
+                    type="button"
                     onClick="{{agp.toggleFine}}"
                     aria-expanded="{{agp.fineOpen}}"
                     class="btn btn-quiet"
@@ -4707,7 +4920,7 @@
                         ><label class="field"
                           ><span class="field-label">{{f.l}}</span
                           ><input
-                            class="field-control num"
+                            class="field-control ag-num"
                             value="{{f.v}}"
                             onChange="{{f.on}}"
                             aria-label="{{f.l}}" /></label
@@ -4715,19 +4928,19 @@
                   ></sc-if></div
               ></sc-if>
               <sc-if value="{{agt_know}}" hint-placeholder-val="{{ false }}"
-                ><div class="apane">
+                ><div class="ag-pane">
                   <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px">
-                    <span class="ttl" style="flex: 1 1 0">Где агент ищет</span
+                    <span class="ag-ttl" style="flex: 1 1 0">Где агент ищет</span
                     ><span
-                      class="num"
+                      class="ag-num"
                       style="font-size: 12px; line-height: 1.35; color: var(--faint)"
                       >{{agp.reach}}</span
                     >
                   </div>
-                  <div class="apcard">
-                    <div class="aprow">
+                  <div class="ag-card">
+                    <div class="ag-card-row">
                       <span
-                        class="ptile"
+                        class="tile tile-md"
                         style="background: var(--accent-tint); color: var(--accent-ink)"
                         ><svg
                           width="16"
@@ -4765,10 +4978,10 @@
                       ></span>
                     </div>
                     <sc-for list="{{agp.srcs}}" as="sx" hint-placeholder-count="2"
-                      ><div class="aprow mem">
+                      ><div class="ag-card-row ag-mem">
                         <sc-if value="{{sx.isArea}}" hint-placeholder-val="{{ true }}"
                           ><span
-                            class="ptile"
+                            class="tile tile-md"
                             style="background: var(--cite-tint); color: var(--cite)"
                             ><svg
                               width="16"
@@ -4787,7 +5000,7 @@
                               <path d="M12 6.5v14"></path></svg></span></sc-if
                         ><sc-if value="{{sx.isTag}}" hint-placeholder-val="{{ false }}"
                           ><span
-                            class="ptile"
+                            class="tile tile-md"
                             style="
                               background: var(--check-via);
                               color: var(--tag);
@@ -4802,12 +5015,13 @@
                           style="flex: 1 1 0; min-width: 0; font-size: 16px; color: {{sx.fg}}; font-family: {{sx.font}}"
                           >{{sx.l}}</span
                         ><span
-                          class="num"
+                          class="ag-num"
                           style="font-size: 12px; line-height: 1.35; color: var(--faint)"
                           >{{sx.n}}</span
                         ><button
+                          type="button"
                           onClick="{{sx.remove}}"
-                          class="icon-btn memx tip tip-bl"
+                          class="icon-btn ag-ag-mem-x tip tip-bl"
                           data-tip="Убрать"
                           aria-label="Убрать {{sx.l}}"
                           style="width: 26px; height: 26px"
@@ -4828,7 +5042,12 @@
                         </button></div
                     ></sc-for>
                   </div>
-                  <button onClick="{{agAddSrc}}" class="btn btn-quiet" style="margin-top: 8px">
+                  <button
+                    type="button"
+                    onClick="{{agAddSrc}}"
+                    class="btn btn-quiet"
+                    style="margin-top: 8px"
+                  >
                     <svg
                       width="16"
                       height="16"
@@ -4846,15 +5065,16 @@
                 </div></sc-if
               >
               <sc-if value="{{agt_mem}}" hint-placeholder-val="{{ false }}"
-                ><div class="apane">
-                  <div class="apcard">
-                    <div class="aprow" style="min-height: 56px">
+                ><div class="ag-pane">
+                  <div class="ag-card">
+                    <div class="ag-card-row" style="min-height: 56px">
                       <span style="flex: 1 1 0; display: flex; flex-direction: column; gap: 1px"
                         ><span style="font-size: 16px">Помнить между чатами</span
                         ><span style="font-size: 12px; line-height: 1.35; color: var(--subtle)"
                           >Решения, договорённости и ваши предпочтения в этой папке</span
                         ></span
                       ><button
+                        type="button"
                         onClick="{{agp.toggleMem}}"
                         role="switch"
                         aria-checked="{{agp.memOn}}"
@@ -4864,17 +5084,17 @@
                     </div>
                   </div>
                   <div style="display: flex; align-items: baseline; gap: 8px; margin: 24px 0 10px">
-                    <span class="ttl" style="flex: 1 1 0">Что агент помнит</span
+                    <span class="ag-ttl" style="flex: 1 1 0">Что агент помнит</span
                     ><span
-                      class="num"
+                      class="ag-num"
                       style="font-size: 12px; line-height: 1.35; color: var(--faint)"
                       >{{agp.memN}}</span
                     >
                   </div>
-                  <div class="apcard" style="opacity: {{agp.memOp}}">
+                  <div class="ag-card" style="opacity: {{agp.memOp}}">
                     <sc-for list="{{agp.mems}}" as="me" hint-placeholder-count="3"
                       ><div
-                        class="aprow mem"
+                        class="ag-card-row ag-mem"
                         style="align-items: flex-start; padding: 10px 8px 10px 14px"
                       >
                         <span
@@ -4890,8 +5110,9 @@
                             >{{me.from}}</span
                           ></span
                         ><button
+                          type="button"
                           onClick="{{me.remove}}"
-                          class="icon-btn memx tip tip-bl"
+                          class="icon-btn ag-ag-mem-x tip tip-bl"
                           data-tip="Забыть"
                           aria-label="Забыть запись"
                           style="width: 26px; height: 26px"
@@ -4911,7 +5132,7 @@
                           </svg>
                         </button></div
                     ></sc-for>
-                    <div class="aprow" style="padding: 0 14px">
+                    <div class="ag-card-row" style="padding: 0 14px">
                       <svg
                         width="16"
                         height="16"
@@ -4946,8 +5167,9 @@
                   </div>
                   <sc-if value="{{agp.hasMem}}" hint-placeholder-val="{{ true }}"
                     ><button
+                      type="button"
                       onClick="{{agp.clearMem}}"
-                      class="lnk"
+                      class="btn btn-sm btn-quiet"
                       style="margin-top: 12px; font-size: 14px; color: var(--danger)"
                     >
                       Очистить память
@@ -4956,10 +5178,10 @@
                 </div></sc-if
               >
               <sc-if value="{{agt_perm}}" hint-placeholder-val="{{ false }}"
-                ><div class="apane">
-                  <div class="apcard">
+                ><div class="ag-pane">
+                  <div class="ag-card">
                     <sc-for list="{{agp.perms}}" as="pr" hint-placeholder-count="5"
-                      ><div class="aprow" style="padding: 6px 8px 6px 14px">
+                      ><div class="ag-card-row" style="padding: 6px 8px 6px 14px">
                         <span
                           style="
                             width: 28px;
@@ -4993,6 +5215,7 @@
                         >
                           <sc-for list="{{pr.opts}}" as="o" hint-placeholder-count="3"
                             ><button
+                              type="button"
                               onClick="{{o.pick}}"
                               class="{{o.cls}}"
                               role="radio"
@@ -5063,6 +5286,7 @@
                   >{{agToast}}
                 </div></sc-if
               ><button
+                type="button"
                 onClick="{{agp.hist}}"
                 class="icon-btn tip tip-t"
                 data-tip="История версий"
@@ -5085,6 +5309,7 @@
                 </svg></button
               ><sc-if value="{{agp.clean}}" hint-placeholder-val="{{ true }}"
                 ><button
+                  type="button"
                   class="icon-btn tip tip-t"
                   data-tip="Нет несохранённых правок"
                   aria-label="Сохранить"
@@ -5116,6 +5341,7 @@
                   </svg></button></sc-if
               ><sc-if value="{{agp.dirty}}" hint-placeholder-val="{{ false }}"
                 ><button
+                  type="button"
                   onClick="{{agp.save}}"
                   class="icon-btn tip tip-t"
                   data-tip="Сохранить · Ctrl + S"
@@ -5147,6 +5373,7 @@
                   </svg></button></sc-if
               ><span style="position: relative; display: inline-flex"
                 ><button
+                  type="button"
                   onClick="{{agp.menuToggle}}"
                   class="icon-btn tip tip-t"
                   data-tip="Ещё"
@@ -5192,10 +5419,15 @@
                           style="height: 1px; margin: 4px 6px; background: var(--fill)"
                         ></div></sc-if
                       ><sc-if value="{{mi.item}}" hint-placeholder-val="{{ true }}"
-                        ><button onClick="{{mi.run}}" class="menu-item {{mi.cls}}" role="menuitem">
+                        ><button
+                          type="button"
+                          onClick="{{mi.run}}"
+                          class="row {{mi.cls}}"
+                          role="menuitem"
+                        >
                           <sc-if value="{{mi.i_chat}}" hint-placeholder-val="{{ false }}"
                             ><span
-                              class="mi-ic"
+                              class="icon"
                               style="
                                 width: 16px;
                                 height: 16px;
@@ -5219,7 +5451,7 @@
                                 <path d="M12 7.8v6.4M8.8 11h6.4"></path></svg></span></sc-if
                           ><sc-if value="{{mi.i_dup}}" hint-placeholder-val="{{ false }}"
                             ><span
-                              class="mi-ic"
+                              class="icon"
                               style="
                                 width: 16px;
                                 height: 16px;
@@ -5243,7 +5475,7 @@
                                 ></path></svg></span></sc-if
                           ><sc-if value="{{mi.i_preset}}" hint-placeholder-val="{{ false }}"
                             ><span
-                              class="mi-ic"
+                              class="icon"
                               style="
                                 width: 16px;
                                 height: 16px;
@@ -5266,7 +5498,7 @@
                                 <path d="M7.5 17.5a5 5 0 0 1 9 0"></path></svg></span></sc-if
                           ><sc-if value="{{mi.i_trash}}" hint-placeholder-val="{{ false }}"
                             ><span
-                              class="mi-ic"
+                              class="icon"
                               style="
                                 width: 16px;
                                 height: 16px;
@@ -5318,6 +5550,7 @@
               "
             >
               <button
+                type="button"
                 onClick="{{toggleChatMenu}}"
                 aria-haspopup="listbox"
                 aria-expanded="{{chatMenu}}"
@@ -5374,6 +5607,7 @@
               </button>
               <div style="flex: 1 1 0"></div>
               <button
+                type="button"
                 class="icon-btn tip tip-b"
                 data-tip="Открыть чат на весь экран"
                 aria-label="Открыть чат на весь экран"
@@ -5404,12 +5638,13 @@
                 >
                   <div class="picker-body">
                     <button
+                      type="button"
                       role="option"
                       aria-selected="{{chatEmpty}}"
                       onClick="{{newChat}}"
                       class="row"
                     >
-                      <span class="mi-ic"
+                      <span class="icon"
                         ><svg
                           width="16"
                           height="16"
@@ -5429,12 +5664,13 @@
                     <div class="picker-group">Чаты папки</div>
                     <sc-for list="{{chatOpts}}" as="co" hint-placeholder-count="3">
                       <button
+                        type="button"
                         role="option"
                         aria-selected="{{co.on}}"
                         onClick="{{co.pick}}"
                         class="row {{co.cls}}"
                       >
-                        <span class="mi-ic"
+                        <span class="icon"
                           ><svg
                             width="16"
                             height="16"
@@ -5620,7 +5856,8 @@
                               ><span>{{pt.t}}</span></sc-if
                             ><sc-if value="{{pt.isCite}}" hint-placeholder-val="{{ false }}"
                               ><button
-                                class="cite tip tip-t"
+                                type="button"
+                                class="cite-badge tip tip-t"
                                 data-tip="{{pt.tip}}"
                                 aria-label="{{pt.tip}}"
                               >
@@ -5682,6 +5919,7 @@
                                 "
                               >
                                 <button
+                                  type="button"
                                   onClick="{{ed.toggle}}"
                                   aria-expanded="{{ed.open}}"
                                   class="row"
@@ -5753,6 +5991,7 @@
                                   >
                                 </button>
                                 <button
+                                  type="button"
                                   class="icon-btn tip tip-bl"
                                   data-tip="Открыть файл"
                                   aria-label="Открыть {{ed.path}}"
@@ -5774,6 +6013,7 @@
                                   </svg>
                                 </button>
                                 <button
+                                  type="button"
                                   onClick="{{ed.revert}}"
                                   class="icon-btn tip tip-bl"
                                   data-tip="{{ed.revertTip}}"
@@ -5852,7 +6092,7 @@
                           <sc-for list="{{m.sources}}" as="sr" hint-placeholder-count="2">
                             <span class="chip msg-source"
                               ><span
-                                class="cite-badge"
+                                class="cite-badge-badge"
                                 style="cursor: default; flex: 0 0 auto; margin: 0"
                                 >{{sr.n}}</span
                               ><span
@@ -5869,6 +6109,7 @@
                           </sc-for>
                           <sc-if value="{{m.srcMore}}" hint-placeholder-val="{{ false }}"
                             ><button
+                              type="button"
                               onClick="{{m.srcMore.toggle}}"
                               aria-expanded="{{m.srcMore.open}}"
                               class="chip msg-source"
@@ -5894,6 +6135,7 @@
                           "
                         >
                           <button
+                            type="button"
                             class="icon-btn tip tip-b"
                             data-tip="Копировать"
                             aria-label="Копировать"
@@ -5940,6 +6182,7 @@
                     style="display: flex; align-items: center; gap: 8px; padding: 12px 8px"
                   >
                     <button
+                      type="button"
                       onClick="{{cancelVoice}}"
                       class="icon-btn"
                       aria-label="Отмена"
@@ -5987,6 +6230,7 @@
                       >0:07</span
                     >
                     <button
+                      type="button"
                       onClick="{{toggleVoice}}"
                       class="icon-btn"
                       aria-label="Готово"
@@ -6007,6 +6251,7 @@
                       </svg>
                     </button>
                     <button
+                      type="button"
                       onClick="{{send}}"
                       class="tip tip-tl"
                       data-tip="Отправить · Enter"
@@ -6075,6 +6320,7 @@
                   </label>
                   <div style="display: flex; align-items: center; gap: 2px; padding: 2px 8px 8px">
                     <button
+                      type="button"
                       class="icon-btn tip tip-tl"
                       data-tip="Прикрепить документ папки или файл"
                       aria-label="Прикрепить документ папки или файл"
@@ -6097,6 +6343,7 @@
                       </svg>
                     </button>
                     <button
+                      type="button"
                       class="chip tip tip-t"
                       data-tip="{{chatSrcTip}}"
                       aria-label="{{chatSrcTip}}"
@@ -6121,6 +6368,7 @@
                     </button>
                     <div style="flex: 1 1 0"></div>
                     <button
+                      type="button"
                       class="chip tip tip-t"
                       data-tip="{{chatAsstTip}}"
                       aria-label="{{chatAsstTip}}"
@@ -6136,6 +6384,7 @@
                       >
                     </button>
                     <button
+                      type="button"
                       onClick="{{toggleVoice}}"
                       aria-pressed="{{voiceOn}}"
                       class="icon-btn tip tip-t {{voiceCls}}"
@@ -6160,6 +6409,7 @@
                       </svg>
                     </button>
                     <button
+                      type="button"
                       class="tip tip-tl"
                       data-tip="Отправить · Enter"
                       aria-label="Отправить"
@@ -6247,6 +6497,7 @@
               <span style="flex: 1 1 0; font-size: 16px; line-height: 1.4; font-weight: 600"
                 >Новый агент</span
               ><button
+                type="button"
                 onClick="{{cr.close}}"
                 class="icon-btn tip tip-bl"
                 data-tip="Закрыть · Esc"
@@ -6281,6 +6532,7 @@
               <div style="display: flex; gap: 12px; align-items: flex-end">
                 <span style="position: relative; display: inline-flex"
                   ><button
+                    type="button"
                     onClick="{{cr.ip.toggle}}"
                     class="tip tip-t"
                     data-tip="Иконка"
@@ -6326,6 +6578,7 @@
                       <div class="seg text" role="tablist">
                         <sc-for list="{{cr.ip.modes}}" as="m" hint-placeholder-count="3"
                           ><button
+                            type="button"
                             onClick="{{m.pick}}"
                             class="{{m.cls}}"
                             role="tab"
@@ -6336,16 +6589,18 @@
                         >
                       </div>
                       <sc-if value="{{cr.ip.mLetter}}" hint-placeholder-val="{{ false }}"
-                        ><input
-                          class="field-control"
-                          value="{{cr.ip.letters}}"
-                          onChange="{{cr.ip.onLetters}}"
-                          maxlength="2"
-                          aria-label="Одна или две буквы" /></sc-if
+                        ><label style="display: contents"
+                          ><input
+                            class="field-control"
+                            value="{{cr.ip.letters}}"
+                            onChange="{{cr.ip.onLetters}}"
+                            maxlength="2"
+                            aria-label="Одна или две буквы" /></label></sc-if
                       ><sc-if value="{{cr.ip.mGlyph}}" hint-placeholder-val="{{ true }}"
                         ><div class="icon-picker-grid" role="radiogroup" aria-label="Знак">
                           <sc-for list="{{cr.ip.glyphs}}" as="gx" hint-placeholder-count="24"
                             ><button
+                              type="button"
                               onClick="{{gx.pick}}"
                               class="{{gx.cls}} tip tip-t"
                               data-tip="{{gx.l}}"
@@ -6371,6 +6626,7 @@
                         ><div class="icon-picker-grid" role="radiogroup" aria-label="Эмодзи">
                           <sc-for list="{{cr.ip.emojis}}" as="ex" hint-placeholder-count="24"
                             ><button
+                              type="button"
                               onClick="{{ex.pick}}"
                               class="{{ex.cls}}"
                               role="radio"
@@ -6383,7 +6639,7 @@
                         </div></sc-if
                       ><sc-if value="{{cr.ip.mPhoto}}" hint-placeholder-val="{{ false }}"
                         ><sc-if value="{{cr.ip.noPhoto}}" hint-placeholder-val="{{ true }}"
-                          ><button onClick="{{cr.ip.upload}}" class="ag-drop">
+                          ><button type="button" onClick="{{cr.ip.upload}}" class="ag-drop">
                             <svg
                               width="18"
                               height="18"
@@ -6421,9 +6677,14 @@
                                 object-fit: cover;
                               "
                             /><span style="flex: 1 1 0"></span
-                            ><button onClick="{{cr.ip.upload}}" class="btn btn-line btn-sm">
+                            ><button
+                              type="button"
+                              onClick="{{cr.ip.upload}}"
+                              class="btn btn-line btn-sm"
+                            >
                               Заменить</button
                             ><button
+                              type="button"
                               onClick="{{cr.ip.removePhoto}}"
                               class="btn btn-line btn-sm"
                               style="color: var(--danger)"
@@ -6437,6 +6698,7 @@
                         <div class="icon-picker-hues" role="radiogroup" aria-label="Цвет">
                           <sc-for list="{{cr.ip.hues}}" as="h" hint-placeholder-count="8"
                             ><button
+                              type="button"
                               onClick="{{h.pick}}"
                               class="{{h.cls}}"
                               role="radio"
@@ -6459,28 +6721,31 @@
               </div>
               <div class="field">
                 <span class="field-label">Что он делает</span
-                ><textarea
-                  value="{{cr.role}}"
-                  onChange="{{cr.onRole}}"
-                  rows="3"
-                  placeholder="Например: проверяет оформление глав по ГОСТ и методичке кафедры"
-                  style="
-                    box-sizing: border-box;
-                    width: 100%;
-                    padding: 10px 12px;
-                    border-radius: 10px;
-                    border: 1px solid var(--line-control);
-                    background: var(--surface);
-                    font: inherit;
-                    font-size: 16px;
-                    line-height: 1.5;
-                    color: var(--ink);
-                    resize: vertical;
-                  "
-                ></textarea>
+                ><label style="display: contents">
+                  <textarea
+                    value="{{cr.role}}"
+                    onChange="{{cr.onRole}}"
+                    rows="3"
+                    placeholder="Например: проверяет оформление глав по ГОСТ и методичке кафедры"
+                    style="
+                      box-sizing: border-box;
+                      width: 100%;
+                      padding: 10px 12px;
+                      border-radius: 10px;
+                      border: 1px solid var(--line-control);
+                      background: var(--surface);
+                      font: inherit;
+                      font-size: 16px;
+                      line-height: 1.5;
+                      color: var(--ink);
+                      resize: vertical;
+                    "
+                  ></textarea>
+                </label>
                 <div style="display: flex; align-items: center; gap: 8px; min-height: 26px">
                   <sc-if value="{{cr.aiIdle}}" hint-placeholder-val="{{ true }}"
                     ><button
+                      type="button"
                       onClick="{{cr.ai}}"
                       class="chip tip tip-br"
                       data-tip="{{cr.aiTip}}"
@@ -6511,7 +6776,7 @@
                     </button></sc-if
                   ><sc-if value="{{cr.aiBusy}}" hint-placeholder-val="{{ false }}"
                     ><span
-                      class="pulse"
+                      class="ag-pulse"
                       style="
                         display: inline-flex;
                         align-items: center;
@@ -6572,6 +6837,7 @@
                 <div>
                   <span style="position: relative; display: inline-flex"
                     ><button
+                      type="button"
                       onClick="{{cr.cp.toggle}}"
                       aria-haspopup="listbox"
                       aria-expanded="{{cr.cp.open}}"
@@ -6646,22 +6912,23 @@
                           >
                             <circle cx="11" cy="11" r="6"></circle>
                             <path d="m20 20-4-4"></path></svg
-                          ><input
-                            value="{{cr.cp.q}}"
-                            onChange="{{cr.cp.onQ}}"
-                            autofocus="true"
-                            placeholder="Найти категорию"
-                            aria-label="Найти категорию"
-                            style="
-                              flex: 1 1 0;
-                              min-width: 0;
-                              border: 0;
-                              outline: none;
-                              background: transparent;
-                              font: inherit;
-                              font-size: 16px;
-                            "
-                          />
+                          ><label style="display: contents"
+                            ><input
+                              value="{{cr.cp.q}}"
+                              onChange="{{cr.cp.onQ}}"
+                              autofocus="true"
+                              placeholder="Найти категорию"
+                              aria-label="Найти категорию"
+                              style="
+                                flex: 1 1 0;
+                                min-width: 0;
+                                border: 0;
+                                outline: none;
+                                background: transparent;
+                                font: inherit;
+                                font-size: 16px;
+                              "
+                          /></label>
                         </div>
                         <div style="max-height: 196px; overflow-y: auto; padding: 4px">
                           <sc-for list="{{cr.cp.groups}}" as="g" hint-placeholder-count="2"
@@ -6678,14 +6945,15 @@
                             </div>
                             <sc-for list="{{g.items}}" as="o" hint-placeholder-count="5"
                               ><button
+                                type="button"
                                 onClick="{{o.pick}}"
-                                class="menu-item"
+                                class="row"
                                 role="option"
                                 aria-selected="{{o.on}}"
                               >
                                 <span style="flex: 1 1 0">{{o.l}}</span
                                 ><span
-                                  class="num"
+                                  class="ag-num"
                                   style="font-size: 12px; line-height: 1.35; color: var(--faint)"
                                   >{{o.n}}</span
                                 ><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"
@@ -6719,6 +6987,7 @@
                 <div class="seg" role="tablist">
                   <sc-for list="{{cr.modes}}" as="m" hint-placeholder-count="2"
                     ><button
+                      type="button"
                       onClick="{{m.pick}}"
                       class="{{m.cls}}"
                       role="tab"
@@ -6761,32 +7030,34 @@
                     >
                       <circle cx="11" cy="11" r="6"></circle>
                       <path d="m20 20-4-4"></path></svg
-                    ><input
-                      value="{{cr.q}}"
-                      onChange="{{cr.onQ}}"
-                      placeholder="Найти агента"
-                      aria-label="Поиск агента"
-                      style="
-                        flex: 1 1 0;
-                        min-width: 0;
-                        border: 0;
-                        outline: none;
-                        background: transparent;
-                        font: inherit;
-                        font-size: 16px;
-                      "
-                    />
+                    ><label style="display: contents"
+                      ><input
+                        value="{{cr.q}}"
+                        onChange="{{cr.onQ}}"
+                        placeholder="Найти агента"
+                        aria-label="Поиск агента"
+                        style="
+                          flex: 1 1 0;
+                          min-width: 0;
+                          border: 0;
+                          outline: none;
+                          background: transparent;
+                          font: inherit;
+                          font-size: 16px;
+                        "
+                    /></label>
                   </div>
                   <div style="max-height: 214px; overflow-y: auto; padding: 4px">
                     <sc-for list="{{cr.presets}}" as="o" hint-placeholder-count="4"
                       ><button
+                        type="button"
                         onClick="{{o.pick}}"
                         class="row {{o.cls}}"
                         role="option"
                         aria-selected="{{o.on}}"
                         style="align-items: center"
                       >
-                        <span class="ptile" style="background: {{o.tint}}; color: {{o.hue}}"
+                        <span class="tile tile-md" style="background: {{o.tint}}; color: {{o.hue}}"
                           >{{o.init}}</span
                         ><span
                           style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column"
@@ -6837,8 +7108,13 @@
                 border-top: 1px solid var(--fill);
               "
             >
-              <button onClick="{{cr.close}}" class="btn btn-line">Отмена</button
-              ><button onClick="{{cr.create}}" class="btn btn-fill" disabled="{{cr.cant}}">
+              <button type="button" onClick="{{cr.close}}" class="btn btn-line">Отмена</button
+              ><button
+                type="button"
+                onClick="{{cr.create}}"
+                class="btn btn-fill"
+                disabled="{{cr.cant}}"
+              >
                 Создать агента
               </button>
             </div>
@@ -6851,23 +7127,7 @@
             onClick="{{sb.closePalette}}"
             style="position: absolute; inset: 0; z-index: 40; background: var(--line-strong)"
           ></div>
-          <div
-            role="dialog"
-            aria-label="Поиск"
-            style="
-              position: absolute;
-              left: 400px;
-              top: 96px;
-              z-index: 41;
-              width: 640px;
-              border-radius: 12px;
-              background: var(--surface);
-              box-shadow:
-                0 0 0 1px var(--line),
-                var(--shadow-palette);
-              overflow: hidden;
-            "
-          >
+          <div role="dialog" aria-label="Поиск" class="palette ag-palette">
             <div
               style="
                 display: flex;
@@ -6912,6 +7172,7 @@
                     aria-hidden="true"
                     >{{sb.cur.init}}</span
                   >{{sb.cur.name}}<button
+                    type="button"
                     onClick="{{sb.unscope}}"
                     aria-label="Искать во всех папках"
                     class="tip tip-b"
@@ -6971,6 +7232,7 @@
                   "
               /></label>
               <button
+                type="button"
                 onClick="{{sb.clearPal}}"
                 aria-label="Очистить и закрыть"
                 class="icon-btn tip tip-bl"
@@ -7006,6 +7268,7 @@
                 </div>
                 <sc-for list="{{pg.items}}" as="pi" hint-placeholder-count="3">
                   <button
+                    type="button"
                     onClick="{{pi.pick}}"
                     onMouseEnter="{{pi.hover}}"
                     aria-selected="{{pi.active}}"
@@ -7119,7 +7382,7 @@
               >
             </div>
             <div
-              class="hint"
+              class="ag-hint"
               style="
                 display: flex;
                 align-items: center;
@@ -7149,26 +7412,7 @@
         ></sc-if>
 
         <sc-if value="{{sb.hasToast}}" hint-placeholder-val="{{ false }}">
-          <div
-            role="status"
-            style="
-              position: absolute;
-              left: 684px;
-              bottom: 76px;
-              z-index: 50;
-              transform: translateX(-50%);
-              display: flex;
-              align-items: center;
-              gap: 8px;
-              padding: 8px 14px;
-              border-radius: 8px;
-              background: var(--ink);
-              color: var(--bg);
-              font-size: 14px;
-              line-height: 1.4;
-              box-shadow: 0 8px 24px var(--ink);
-            "
-          >
+          <div role="status" class="toast ag-toast">
             <svg
               width="16"
               height="16"
@@ -7183,6 +7427,7 @@
               <path d="m5 12 4.5 4.5L19 7"></path></svg
             >{{sb.toast}}<sc-if value="{{sb.hasUndo}}" hint-placeholder-val="{{ false }}"
               ><button
+                type="button"
                 onClick="{{sb.undo}}"
                 style="
                   margin-left: 6px;
@@ -7253,8 +7498,8 @@
           const extra = st.extra[cur.id] || [];
           const nm = (n) => st.names[n] || n;
           const chats = extra.map((n) => C(n, 'today')).concat(d.chats).filter((c) => !st.gone[c.name])
-            .map((c) => ({ ...c, key: c.name, s: c.s === 'unread' && st.read[c.name] ? '' : c.s, when: st.chatPins[c.name] ? 'pin' : c.when }))
-            .sort((a, b) => (a.when === 'pin' ? 0 : 1) - (b.when === 'pin' ? 0 : 1));
+            .map((c) => ({ ...c, key: c.name, s: c.s === 'unread' && st.read[c.name] ? '' : c.s, when: st.chatPins[c.name] ? 'ag-pin' : c.when }))
+            .sort((a, b) => (a.when === 'ag-pin' ? 0 : 1) - (b.when === 'ag-pin' ? 0 : 1));
           const LIM = 5, showAll = !!st.more[cur.id];
           const shown = showAll ? chats : chats.slice(0, LIM);
           const row = (key, kind, extraP) => {
@@ -7271,8 +7516,8 @@
               onEditKey: (e) => { if (e.key === 'Enter') { if (e.preventDefault) e.preventDefault(); this.commitRename(); } else if (e.key === 'Escape') { if (e.preventDefault) e.preventDefault(); if (kind === 'chat' || kind === 'g') this._drop = true; set({ edit: null }); } },
               onEditBlur: () => { if (kind !== 'chat' && kind !== 'g') return; if (this._drop) { this._drop = false; return; } this.commitRename(); } };
           };
-          const LABEL = { pin: 'Закреплённые', today: 'Сегодня', yday: 'Вчера', week: 'На этой неделе', old: 'Ранее' };
-          const groups = ['pin', 'today', 'yday', 'week', 'old'].map((w) => ({ w, items: shown.filter((c) => c.when === w) })).filter((g) => g.items.length)
+          const LABEL = { ag-pin: 'Закреплённые', today: 'Сегодня', yday: 'Вчера', week: 'На этой неделе', old: 'Ранее' };
+          const groups = ['ag-pin', 'today', 'yday', 'week', 'old'].map((w) => ({ w, items: shown.filter((c) => c.when === w) })).filter((g) => g.items.length)
             .map((g) => ({ hasLabel: true, label: LABEL[g.w], items: g.items.map((c) => row(c.key, c.g ? 'g' : 'chat', {
               isRun: c.s === 'run', isUnread: c.s === 'unread', isWait: c.s === 'wait', isErr: c.s === 'err', weight: c.s === 'unread' ? 600 : 400 })) }));
           const docItems = [];
@@ -7426,7 +7671,7 @@
             I('Сохранить как источник', 'source', () => this.flash('«' + name + '» сохранён в источники')), I('Экспорт .md', 'export', () => this.flash('Файл «' + name + '.md» скачан')), SEP, del];
           const pinned = !!st.chatPins[key];
           return [
-            rename, I(pinned ? 'Открепить' : 'Закрепить', pinned ? 'pinoff' : 'pin', () => set({ chatPins: { ...this.state.chatPins, [key]: !pinned } })),
+            rename, I(pinned ? 'Открепить' : 'Закрепить', pinned ? 'pinoff' : 'ag-pin', () => set({ chatPins: { ...this.state.chatPins, [key]: !pinned } })),
             I('Переместить в папку…', 'move', () => set({ sw: true, swQ: '' })),
             ...(r.isUnread ? [I('Отметить прочитанным', 'read', () => set({ read: { ...this.state.read, [key]: true } }))] : []),
             I('Сохранить как источник', 'source', () => this.flash('Чат сохранён в источники')), I('Экспорт .md', 'export', () => this.flash('Файл «' + name + '.md» скачан')), SEP, del];
@@ -7540,18 +7785,18 @@
       const AGENTS0 = { ml: [
         { id: 'an', name: 'Аналитик литературы', role: 'Ищет и сравнивает статьи о RAG в образовании, ведёт таблицу обзора литературы.', g: 'book', h: 3, from: 'Создан на основе «Аналитик литературы» · 28 окт.', ver: 3,
           instr: 'Ты помогаешь с обзором литературы для курсовой о RAG в высшем образовании.\n\nИщи в первую очередь в источниках папки, затем в препринтах. Для каждой работы указывай авторов, год, метод и главный результат. Сравнивай работы таблицей. Не придумывай ссылки: если источника нет, так и скажи.',
-          auto: true, mem: true, srcs: [{ l: 'Теория', area: true, n: 6 }, { l: 'Препринты', area: true, n: 1 }, { l: '#препринт', area: false, n: 1 }],
+          auto: true, ag-mem: true, srcs: [{ l: 'Теория', area: true, n: 6 }, { l: 'Препринты', area: true, n: 1 }, { l: '#препринт', area: false, n: 1 }],
           mems: [MEM('Таблица обзора ведётся в «Заметки к теме», раздел «Литература»', 'из чата «Идеи для методологии» · 30 окт.'),
             MEM('Ссылки оформлять по ГОСТ Р 7.0.5-2008, в квадратных скобках', 'из чата «Выбор темы» · 28 окт.'),
             MEM('Работы старше 2020 года — только классические, остальное отбрасывать', 'добавлено вручную · 1 нояб.')],
           perms: { search: 'auto', web: 'ask', edit: 'ask', create: 'auto', del: 'no' } },
         { id: 'nk', name: 'Нормоконтролёр', role: 'Проверяет оформление глав по ГОСТ 7.32 и методичке кафедры.', g: 'shield', h: 2, from: 'Создан с нуля · 30 окт.', ver: 1,
           instr: 'Проверяй оформление по ГОСТ 7.32-2017 и методичке кафедры: поля, заголовки, нумерацию рисунков и таблиц, список литературы. Правки предлагай, а не вноси.',
-          auto: false, depth: 'mid', mem: true, srcs: [{ l: 'Требования', area: true, n: 3 }], mems: [MEM('Шрифт Times New Roman 14, интервал 1,5 — требование кафедры', 'из чата «Оформление графиков» · 30 окт.')],
+          auto: false, depth: 'mid', ag-mem: true, srcs: [{ l: 'Требования', area: true, n: 3 }], mems: [MEM('Шрифт Times New Roman 14, интервал 1,5 — требование кафедры', 'из чата «Оформление графиков» · 30 окт.')],
           perms: { search: 'auto', web: 'no', edit: 'ask', create: 'no', del: 'no' } },
         { id: 'mt', name: 'Методолог', role: 'Помогает с планом эксперимента, выборкой и метриками качества ответов.', g: 'compass', h: 1, from: 'Создан на основе «Статистик» · 1 нояб.', ver: 2,
           instr: 'Помогай спланировать эксперимент: гипотезы, выборка, метрики качества ответов RAG, статистические тесты. Объясняй выбор метода в двух-трёх предложениях.',
-          auto: true, mem: false, srcs: [{ l: 'Методы', area: true, n: 1 }, { l: 'Данные', area: true, n: 2 }], mems: [],
+          auto: true, ag-mem: false, srcs: [{ l: 'Методы', area: true, n: 1 }, { l: 'Данные', area: true, n: 2 }], mems: [],
           perms: { search: 'auto', web: 'auto', edit: 'ask', create: 'ask', del: 'no' } }
       ] };
       AGENTS0.ml.forEach((a) => { a.k = 'glyph'; });
@@ -7706,14 +7951,14 @@
           const ORIGINAL = 'В образовательном контексте это особенно важно, потому что студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст.';
           const cur = st.accepted || ORIGINAL;
           const VARS = {
-            rephrase: { l: 'Перефразировать', ico: '↻', hint: '', v: ['Для образования это критично: студенту нужен не просто правдоподобный текст, а ответ, который можно проверить по конкретным источникам.',
+            rephrase: { l: 'Перефразировать', ico: '↻', ag-hint: '', v: ['Для образования это критично: студенту нужен не просто правдоподобный текст, а ответ, который можно проверить по конкретным источникам.',
               'Особенно это важно в обучении: студенты должны получать ответы, которые опираются на конкретные источники и поддаются проверке.'] },
-            shorten: { l: 'Сократить', ico: '−', hint: '', v: ['Для студентов важны проверяемые ответы со ссылками на источники.'] },
-            expand: { l: 'Расширить', ico: '+', hint: '', v: [ORIGINAL + ' Преподаватель, в свою очередь, должен видеть, на какие материалы опирался ответ.'] },
-            academic: { l: 'Академичнее', ico: 'Aa', hint: '', v: ['В образовательной среде данное свойство приобретает особую значимость, поскольку обучающимся требуются верифицируемые ответы, подкреплённые ссылками на конкретные источники.'] },
-            simpler: { l: 'Проще', ico: 'a', hint: '', v: ['Студентам нужны ответы, которые можно проверить по источникам, а не просто гладкий текст.'] },
-            translate: { l: 'Перевести на английский', ico: 'En', hint: '', v: ['In education this matters even more: students need verifiable answers that cite specific sources, not merely plausible text.'] },
-            cite: { l: 'Подобрать источник', ico: '[n]', hint: '', v: [ORIGINAL + ' [4]'] }
+            shorten: { l: 'Сократить', ico: '−', ag-hint: '', v: ['Для студентов важны проверяемые ответы со ссылками на источники.'] },
+            expand: { l: 'Расширить', ico: '+', ag-hint: '', v: [ORIGINAL + ' Преподаватель, в свою очередь, должен видеть, на какие материалы опирался ответ.'] },
+            academic: { l: 'Академичнее', ico: 'Aa', ag-hint: '', v: ['В образовательной среде данное свойство приобретает особую значимость, поскольку обучающимся требуются верифицируемые ответы, подкреплённые ссылками на конкретные источники.'] },
+            simpler: { l: 'Проще', ico: 'a', ag-hint: '', v: ['Студентам нужны ответы, которые можно проверить по источникам, а не просто гладкий текст.'] },
+            translate: { l: 'Перевести на английский', ico: 'En', ag-hint: '', v: ['In education this matters even more: students need verifiable answers that cite specific sources, not merely plausible text.'] },
+            cite: { l: 'Подобрать источник', ico: '[n]', ag-hint: '', v: [ORIGINAL + ' [4]'] }
           };
           const inl = st.inl || 'menu';
           const q = (st.inlQ || '').trim();
@@ -8047,7 +8292,7 @@
               const a = { id, name: c.name.trim(), role: c.role.trim(), k: c.k, g: c.g, e: c.e, t: c.t, photo: false, h: c.h, cat: c.cat || 'Общие', ver: 1,
                 from: c.mode === 'preset' && p ? 'Создан на основе «' + p.name + '» · сегодня' : 'Создан с нуля · сегодня',
                 instr: c.ai === 'done' ? 'Ты — ' + c.name.trim().toLowerCase() + ' в папке «ML-курсовая». ' + c.role.trim() + '\n\nОпирайся на документы папки и выбранные источники. Если чего-то нет в источниках, скажи об этом прямо.' : '',
-                auto: true, mem: true, srcs: [], mems: [], perms: { search: 'auto', web: 'ask', edit: 'ask', create: 'ask', del: 'no' } };
+                auto: true, ag-mem: true, srcs: [], mems: [], perms: { search: 'auto', web: 'ask', edit: 'ask', create: 'ask', del: 'no' } };
               this.setState({ cr: null, agents: { ...this.state.agents, [fid]: (this.state.agents[fid] || []).concat([a]) },
                 sb: { ...this.state.sb, closed: { ...this.state.sb.closed, [fid + 'a']: false } } });
               setTimeout(() => { this.openAgent(id); this.agFlash('Агент «' + a.name + '» создан'); }, 0);
@@ -8057,9 +8302,9 @@
           const st = this.state, list = this.agList();
           const a0 = list.find((x) => x.id === st.ag) || null, a = a0 || list[0] || AGENTS0.ml[0];
           const H = HUES[a.h], dirty = !!st.dirty[a.id], ed = (p, d) => this.agEdit(a.id, p, d);
-          const tabs = [['instr', 'Инструкция и модель'], ['know', 'Знания'], ['mem', 'Память'], ['perm', 'Права']];
+          const tabs = [['instr', 'Инструкция и модель'], ['know', 'Знания'], ['ag-mem', 'Память'], ['perm', 'Права']];
           const tab = st.agTab || 'instr';
-          const memOn = a.mem !== false;
+          const memOn = a.ag-mem !== false;
           const v = {
             name: this.agName(a), role: a.role, origin: a.from, ic: iconVals(a, this.agName(a)), ver: 'v' + a.ver, clean: !dirty, dirty,
             ip: iconPicker(a, (x) => ed(x, false), { name: this.agName(a), open: !!st.gp, setOpen: (v) => this.setState({ gp: v }) }),
@@ -8084,7 +8329,7 @@
             srcs: a.srcs.map((x, i) => ({ l: x.l, n: x.n + ' док.', isArea: x.area, isTag: !x.area, fg: x.area ? 'var(--cite)' : 'var(--tag)', font: 'Inter, system-ui, sans-serif',
               remove: () => ed({ srcs: a.srcs.filter((_, j) => j !== i) }) })),
             reach: 'папка + ' + a.srcs.reduce((n, x) => n + x.n, 0) + ' док.',
-            memOn, memSw: memOn ? 'sw is-on' : 'sw', memOp: memOn ? 1 : 0.55, toggleMem: () => ed({ mem: !memOn }, false),
+            memOn, memSw: memOn ? 'sw is-on' : 'sw', memOp: memOn ? 1 : 0.55, toggleMem: () => ed({ ag-mem: !memOn }, false),
             mems: a.mems.map((m, i) => ({ ...m, remove: () => { ed({ mems: a.mems.filter((_, j) => j !== i) }, false); this.agFlash('Запись забыта'); } })),
             memN: String(a.mems.length), hasMem: a.mems.length > 0,
             clearMem: () => { ed({ mems: [] }, false); this.agFlash('Память агента очищена'); },
@@ -8105,7 +8350,7 @@
           };
           return { agOn: !!a0, docMain: !a0, agp: v,
             agTabs: tabs.map(([k, l]) => ({ l, on: tab === k, cls: 'tab' + (tab === k ? ' is-on' : ''), pick: () => this.setState({ agTab: k }) })),
-            agt_instr: tab === 'instr', agt_know: tab === 'know', agt_mem: tab === 'mem', agt_perm: tab === 'perm',
+            agt_instr: tab === 'instr', agt_know: tab === 'know', agt_mem: tab === 'ag-mem', agt_perm: tab === 'perm',
             agAddSrc: () => this.agFlash('Откроется общий выбор источников — тот же, что в чате'),
             agToastOn: !!st.agToast, agToast: st.agToast || '', ...this.createVals() };
         }
