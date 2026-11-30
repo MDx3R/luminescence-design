@@ -1,20 +1,43 @@
 ---
 trigger: glob
 globs: design-system/project/components/**/preview.html
-description: Независимый снимок каждой вариации из preview.html в shots/components
+description: Strict [data-shot] DOM contract and minimal non-cartesian shot matrix for shots/components/
 ---
 
-# Снимки компонентов
+# Component Shots
 
-`preview.html` остаётся витриной карточки. `shootComponents` берёт каждый `data-shot` отдельно в `shots/components/<Имя>/<id>.png`. Обложка в этот набор не входит. Карточка без метки останавливает прогон.
+`preview.html` is the component showcase. `shootComponents` extracts each `[data-shot]` node into `shots/components/<Name>/<id>.png`.
 
-Атрибут стоит на узле, который на макете и есть этот вариант. Имя — английское слово варианта, из латиницы, цифр и дефиса. Транслит русской подписи именем не служит. Подпись витрины в кадр не входит. Заголовок секции или комментарий витрины с классами `.cap`, `.hcap`, `.src`, `.lbl`, `.sec` и `.head`, которыми карточка только называет образец и которых на макете нет, остаётся снаружи `data-shot`, даже если тот же элемент ещё показывается на карточке. Слово, которым карточка называет образец и которого на макете нет, остаётся снаружи атрибута: у статуса в списке чатов на макете виден значок, поэтому `data-shot` стоит на значке, а «новое» и «работает» остаются только на витрине.
+## Strict `[data-shot]` DOM Contract
+
+Every shot in `design-system/project/components/<Name>/preview.html` MUST obey all of the following rules:
+
+1. **Bare `<div>` wrapper only:** `tagName === "DIV"` with **ONLY** the `data-shot="<id>"` attribute. Zero `class`, `style`, `role`, or other attributes on the `[data-shot]` element itself.
+   - `<id>` MUST match `/^[a-z0-9]+(?:-[a-z0-9]+)*$/` (lowercase ASCII, digits, hyphens; no Russian transliteration, no duplicates).
+2. **Single root component element:** `el.children.length === 1`. Sibling top-level components inside a single `[data-shot]` are forbidden.
+3. **Zero showcase captions or legends:** No direct non-whitespace text nodes inside `[data-shot]`, and no showcase labels/headers (`.cap`, `.hcap`, `.src`, `.lbl`, `.sec`, `.head`, or explanatory text) inside `[data-shot]`.
+4. **Russian UI copy only:** No English placeholder copy such as `"Label"` inside `[data-shot]`. Keyboard shortcuts use `+` (e.g., `Ctrl + K`, `Esc`), never `⌘ ⌥ ⇧ ⌫`.
 
 ```html
-<button class="button fill" data-shot="fill">Сохранить</button>
-<button class="button line is-hover" data-shot="line-hover">Наведение</button>
+<div data-shot="fill">
+  <button class="button fill">Сохранить</button>
+</div>
+<div data-shot="line-hover">
+  <button class="button line is-hover">Наведение</button>
+</div>
 ```
 
-Кадр собирается отдельно от окошка карточки: те же токены и `bundle.css`, один узел, поле `--space-4` на фоне `--bg`. Так кольцо фокуса и тень не обрезаются. Пиксель кадра равен CSS-пикселю. Анимации выключены. Состояние наведения записано классом на образце и получает свой `data-shot`.
+## Minimal Non-Cartesian Shot Matrix
 
-Ширина кадра — ширина образца на макете. Если образец тянется за родителем (доля ширины, колонка `fr` или растягивающийся промежуток), кадр даёт ему колонку артборда, а не окно редактора и не ширину содержимого. Шапка документа, источника и пресета занимает рабочую область рядом с рельсом и открытой панелью этого раздела, шапка чата без папки — область рядом с одним рельсом. Документ занимает ту же рабочую область, графики — колонку статистики профиля, чат, поле ввода и вопрос — колонку 720px макетов. Образец, который на витрине уже ограничен своим родителем, сохраняет эту ширину. Кнопка, знак и островок остаются по содержимому.
+Shots MUST cover all meaningful interactive states and visual variants without cartesian explosion:
+
+- **Interactive primitives** (`Button`, `IconButton`, `Checkbox`, `Switch`, `Radio`, `Field`, `SegmentedControl`, `Tabs`) cover `idle`, `hover`, `pressed`, `focus`, `disabled`, and applicable state variants (`on`, `selected`, `mixed`, `active`, `error`).
+- **Sized/toned primitives** use a minimal non-cartesian matrix:
+  - `Icon`: 3 sizes (`sm`, `md`, `lg`).
+  - `Tile`: 7 sizes + 8 tones = 15 shots (not `7 × 8`).
+  - `Kbd`: 2 variants.
+- **No non-existent legend shots:** Never add legend/gallery grids (e.g. `Message/step-icons`) as `[data-shot]`.
+
+## Snapshot Framing
+
+`shootComponents` renders each `[data-shot]` independently on `--bg` with `--space-4` (`16px`) padding, `animations: "disabled"`, `caret: "hide"`, `scale: "css"`, and `reducedMotion: "reduce"`. Stretching components receive their artboard layout slot width (`column-w`, `profile`, `bare`, `folder`, `sources`, `agents`).

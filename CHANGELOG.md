@@ -2,6 +2,11 @@
 
 Перечень изменений дизайн системы и макетов Luminescence.
 
+## 2026-11-30
+
+- **English governance & DS-1 rules:** Translated `AGENTS.md` to English and replaced `.agents/rules/*.md` with 5 strict English rule files (`architecture-and-taxonomy.md`, `component-shots.md`, `styles-and-tokens.md`, `artboards.md`, `ci-and-shots.md`), enforced by Author + Independent Reviewer subagents.
+- **Snapshot pipeline (`scripts/shots.mjs`):** Preserved `shootArtboards(browser)` for clean artboards (`DS-3`/`DS-4` and Artboard VRT in `luminescence-web`) while adding `--components-only` (temporarily enabled in `shots:ci` during `DS-1`–`DS-2`, with legacy `shots/artboards/` removed until `DS-4`). Updated `shootComponents` to inject `design-system/project/components/bundle.css` if present alongside `systemCss` tokens.
+
 ## 2026-11-29.3
 
 - **Контракт съёмки `Tabs`:** в `design-system/project/components/Tabs/preview.html` на `.tabs` задана явная ширина `width: 420px` (по `.col`), на `.tab` добавлено `display: inline-flex; align-items: center;` для точного вертикального центрирования текста, перегенерированы эталонные снимки `shots/components/Tabs/*.png`.
