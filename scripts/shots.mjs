@@ -170,6 +170,7 @@ function layoutSlots() {
     Math.min(PROFILE_MAX, board - rail) - PROFILE_PAD * 2 - PROFILE_SIDE - PROFILE_GAP;
   return {
     bare: board - rail,
+    sidebar,
     folder: board - rail - sidebar,
     sources: board - rail - sidebar,
     agents: board - rail - sidebar,
@@ -183,6 +184,7 @@ function fitWidth(name, id, shot, slots) {
   const stretches = shot.percent || shot.fr || shot.spacer || shot.child;
   if (!grows || !stretches) return shot.percent || shot.fr ? shot.wide : 0;
   if (shot.wide < PROBE - 180) return shot.wide;
+  if (name === "Sidebar") return slots.sidebar;
   if (name === "WorkspaceHeader") {
     if (id === "loose-chat") return slots.bare;
     if (id === "source") return slots.sources;
@@ -278,6 +280,16 @@ async function shootComponents(browser) {
             ? el.firstElementChild
             : el;
         const shots = [...document.querySelectorAll("[data-shot]")];
+        for (const el of shots) {
+          const valid =
+            el.tagName === "DIV" &&
+            el.attributes.length === 1 &&
+            el.children.length === 1 &&
+            ![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim() !== "");
+          if (!valid) {
+            throw new Error(`Invalid [data-shot="${el.getAttribute("data-shot")}"] wrapper DOM`);
+          }
+        }
         const read = () =>
           shots.map((el) => {
             const target = rootOf(el);

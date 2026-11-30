@@ -8,13 +8,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
     />
+    <link rel="stylesheet" href="../bundle.css" />
     <style>
-      * {
-        box-sizing: border-box;
-      }
       body {
         margin: 0;
-        padding: 20px 24px;
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -22,352 +20,167 @@
           system-ui,
           sans-serif;
       }
-      button {
-        font: inherit;
-        cursor: pointer;
-      }
-      .panel {
-        width: 340px;
-        height: 100%;
-        min-height: 560px;
-        background: var(--surface);
-        border-left: 1px solid var(--line);
+      .showcase-row {
         display: flex;
-        flex-direction: column;
-      }
-      .head {
-        display: flex;
-        align-items: center;
-        gap: var(--space-2);
-        height: 48px;
-        padding: 0 var(--space-2) 0 var(--space-4);
-        flex: 0 0 auto;
-      }
-      .head .name {
-        flex: 1 1 0;
-        font-size: 16px;
-        font-weight: 600;
-        line-height: 1.4;
-      }
-      .who {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: var(--space-1) var(--space-4) 14px;
-      }
-      .tile {
-        width: 36px;
-        height: 36px;
-        flex: 0 0 36px;
-        border-radius: 9px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--check-via);
-        color: var(--accent);
-      }
-      .id {
-        flex: 1 1 0;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 1px;
-      }
-      .lead {
-        align-self: flex-start;
-        max-width: 100%;
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-1);
-        margin-left: -6px;
-        padding: 2px var(--space-1\.5);
-        border: 0;
-        border-radius: var(--radius-sm);
-        background: transparent;
-        color: var(--ink);
-        font-size: 14px;
-        font-weight: 600;
-      }
-      .lead span {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .lead svg {
-        flex: 0 0 auto;
-        color: var(--subtle);
-      }
-      .role {
-        font-size: 12px;
-        line-height: 1.35;
-        color: var(--subtle);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .sec {
-        padding: var(--space-1) var(--space-4) 0;
-        font-size: 12px;
-        line-height: 1.35;
-        font-weight: 500;
-        color: var(--subtle);
-      }
-      .body {
-        flex: 1 1 0;
-        min-height: 0;
-        padding: var(--space-4);
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-      }
-      .acard {
-        display: flex;
-        align-items: center;
-        gap: var(--space-3);
-        padding: var(--space-3);
-        border: 1px solid var(--auto-border);
-        border-radius: var(--radius-lg);
-        background: var(--auto-surface);
-      }
-      .grow {
-        flex: 1 1 0;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-      }
-      .blob {
-        width: 24px;
-        height: 24px;
-        flex: 0 0 24px;
-      }
-      .nm {
-        font-size: 14px;
-        font-weight: 500;
-        line-height: 1.4;
-        color: var(--accent-ink);
-      }
-      .sub {
-        font-size: 12px;
-        line-height: 1.35;
-        color: var(--subtle);
-      }
-      .sw {
-        position: relative;
-        width: 30px;
-        height: 18px;
-        flex: 0 0 30px;
-        border: 0;
-        border-radius: var(--radius-pill);
-        background: var(--accent);
-        padding: 0;
-      }
-      .sw i {
-        position: absolute;
-        top: 2px;
-        left: 2px;
-        width: 14px;
-        height: 14px;
-        border-radius: var(--radius-pill);
-        background: var(--surface);
-        box-shadow: 0 1px 2px rgba(31, 30, 29, 0.2);
-        transform: translateX(12px);
-        font-style: normal;
-      }
-      .fld {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-1\.5);
-      }
-      .lbl {
-        font-size: 12px;
-        line-height: 1.35;
-        color: var(--muted);
-      }
-      .seg {
-        display: flex;
-        gap: var(--space-0\.5);
-        padding: var(--space-0\.5);
-        border-radius: var(--radius-md);
-        background: var(--fill);
-      }
-      .seg button {
-        flex: 1 1 0;
-        height: var(--seg-h);
-        border: 0;
-        border-radius: var(--radius-sm);
-        background: transparent;
-        color: var(--muted);
-        font-size: 12px;
-      }
-      .seg button.on {
-        background: var(--surface);
-        color: var(--ink);
-        font-weight: 500;
-        box-shadow: var(--shadow-seg);
-      }
-      .seg button:disabled {
-        opacity: 0.45;
-        cursor: default;
-      }
-      .gen {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        padding-top: 14px;
-        border-top: 1px solid var(--hover);
-      }
-      .disc {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-1\.5);
-        height: 28px;
-        margin-left: -6px;
-        padding: 0 var(--space-1\.5);
-        border: 0;
-        border-radius: var(--radius-sm);
-        background: transparent;
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.4;
-      }
-      button:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--space-6);
       }
     </style>
   </head>
   <body>
-    <aside class="panel" aria-label="Настройки чата" data-shot="chat-settings">
-      <div class="head">
-        <span class="name">Настройки чата</span
-        ><button class="icon-button" type="button" aria-label="Скрыть панель">
-          <svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M18 6 6 18" />
-            <path d="m6 6 12 12" />
-          </svg>
-        </button>
-      </div>
-      <div class="who">
-        <span class="tile" aria-hidden="true"
-          ><svg
-            class="icon"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-18)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path
-              d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"
-            />
-            <path d="M22 10v6" />
-            <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg
-        ></span>
-        <span class="id">
-          <button
-            class="lead"
-            type="button"
-            aria-haspopup="listbox"
-            aria-label="Сменить оркестратора"
-          >
-            <span>Научный руководитель</span
-            ><svg
-              class="icon"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-12)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </button>
-          <span class="role">Оркестратор этого чата</span>
-        </span>
-      </div>
-      <div class="sec">Модель в этом чате</div>
-      <div class="body">
-        <div class="acard">
-          <svg class="blob" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-            <defs>
-              <radialGradient id="qa-g-1" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="var(--accent-glow)" stop-opacity="0.55" />
-                <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <circle cx="12" cy="12" r="11" fill="url(#qa-g-1)" />
-            <path
-              d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-              fill="var(--accent)"
-              stroke="var(--accent)"
-              stroke-width="1.6"
-              stroke-linejoin="round"
-            />
-            <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)" />
-          </svg>
-          <span class="grow">
-            <span class="nm">Auto</span>
-            <span class="sub">Модель подбирается под каждый запрос</span>
-          </span>
-          <button class="sw" type="button" role="switch" aria-checked="true" aria-label="Auto">
-            <i></i>
-          </button>
-        </div>
-        <div class="fld">
-          <span class="lbl">Глубина рассуждений</span>
-          <div class="seg" role="radiogroup" aria-label="Глубина рассуждений">
-            <button class="on" type="button" role="radio" aria-checked="true">Гибкая</button>
-            <button type="button" role="radio" aria-checked="false" disabled>Низкая</button>
-            <button type="button" role="radio" aria-checked="false" disabled>Средняя</button>
-            <button type="button" role="radio" aria-checked="false" disabled>Высокая</button>
+    <div class="showcase-row">
+      <div data-shot="settings">
+        <aside class="panel" aria-label="Настройки чата">
+          <div class="panel-head">
+            <span class="panel-title">Настройки чата</span>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Скрыть панель">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
           </div>
-        </div>
-        <div class="fld">
-          <span class="lbl">Длинная история</span>
-          <div class="seg" role="radiogroup" aria-label="Длинная история">
-            <button class="on" type="button" role="radio" aria-checked="true">Сжимать</button>
-            <button type="button" role="radio" aria-checked="false">Окно</button>
+          <div class="panel-body">
+            <div class="panel-who">
+              <span class="tile tile-lg tone-accent" aria-hidden="true">У</span>
+              <span class="row-stack">
+                <span class="row-title">Универсальный</span>
+                <span class="row-sub">Отвечает по источникам · Auto</span>
+              </span>
+            </div>
+            <div class="panel-auto-card">
+              <div class="switch-row is-on" role="switch" aria-checked="true">
+                <span class="switch-label">Автоподбор модели</span>
+                <span class="switch" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label">Стиль ответа</span>
+              <div class="seg" role="tablist" aria-label="Стиль ответа">
+                <button type="button" role="tab" aria-selected="false">Краткий</button>
+                <button type="button" class="is-on" role="tab" aria-selected="true">Обычный</button>
+                <button type="button" role="tab" aria-selected="false">Подробный</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label">Формат цитат</span>
+              <div class="seg" role="tablist" aria-label="Формат цитат">
+                <button type="button" class="is-on" role="tab" aria-selected="true">ГОСТ</button>
+                <button type="button" role="tab" aria-selected="false">APA</button>
+                <button type="button" role="tab" aria-selected="false">IEEE</button>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="gen">
-          <button class="disc" type="button" aria-expanded="false">
-            <svg
-              class="icon"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-12)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m9 18 6-6-6-6" /></svg
-            >Параметры генерации
-          </button>
-        </div>
+        </aside>
       </div>
-    </aside>
+
+      <div data-shot="chat">
+        <aside class="panel panel-chat" aria-label="Чат по папке">
+          <div class="panel-head">
+            <span class="tile tile-xs tone-accent" aria-hidden="true">M</span>
+            <span class="panel-title">ML-курсовая</span>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Скрыть панель">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="panel-messages">
+            <article class="msg msg-user msg-compact">
+              <div class="msg-bubble">Проверь, хватает ли источников в разделе про RAG.</div>
+            </article>
+            <article class="msg msg-assistant msg-compact">
+              <div class="msg-head">
+                <span class="tile tile-xs tone-accent" aria-hidden="true">А</span>
+                <strong>Аналитик литературы</strong>
+                <span class="msg-when">14:22</span>
+              </div>
+              <div class="msg-body">
+                <p>
+                  В разделе 1.2 есть три ссылки, но нет сравнения с гибридным поиском
+                  <button class="cite-badge" type="button">[1]</button>.
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="panel-composer">
+            <form class="composer composer-compact">
+              <div class="composer-field">
+                <textarea
+                  placeholder="Спросить по папке…"
+                  rows="2"
+                  aria-label="Сообщение"
+                ></textarea>
+              </div>
+              <div class="composer-bar">
+                <button class="composer-chip" type="button">
+                  <svg
+                    class="icon"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-14)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 7v14" />
+                    <path
+                      d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                    />
+                  </svg>
+                  <span>Папка</span>
+                </button>
+                <div class="composer-right">
+                  <button class="composer-send" type="submit" aria-label="Отправить">
+                    <svg
+                      class="icon"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-14)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m5 12 7-7 7 7" />
+                      <path d="M12 19V5" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </div>
   </body>
 </html>

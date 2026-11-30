@@ -1,4 +1,4 @@
-<!-- @dsCard group="Поиск и ввод" height=220 -->
+<!-- @dsCard group="Поиск и ввод" height=480 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -8,10 +8,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
     />
+    <link rel="stylesheet" href="../bundle.css" />
     <style>
       body {
         margin: 0;
-        padding: 20px 24px;
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -19,38 +20,93 @@
           system-ui,
           sans-serif;
       }
-      button {
-        font: inherit;
-        cursor: pointer;
-      }
-      .dlg {
-        width: var(--dialog-w);
-      }
-      h2 {
-        margin: 0 0 var(--space-3);
-        font-size: 16px;
-        font-weight: 600;
-        line-height: 1.4;
-      }
-      p {
-        margin: 0 0 var(--space-4);
-        font-size: 16px;
-        line-height: 1.5;
-      }
-      .acts {
+      .showcase-stack {
         display: flex;
-        justify-content: flex-end;
-        gap: var(--space-2);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-6);
       }
     </style>
   </head>
   <body>
-    <div class="dialog dlg" data-shot="delete-folder">
-      <h2>Удалить папку</h2>
-      <p>Папка «ML-курсовая» и чаты в ней исчезнут из списка.</p>
-      <div class="acts">
-        <button class="button quiet" type="button">Отмена</button
-        ><button class="button danger" type="button">Удалить</button>
+    <div class="showcase-stack">
+      <div data-shot="confirm">
+        <div class="dialog" role="dialog" aria-label="Удалить папку">
+          <h2 class="dialog-title">Удалить папку</h2>
+          <p class="dialog-body">Папка «ML-курсовая» и чаты в ней исчезнут из списка.</p>
+          <div class="dialog-actions">
+            <button class="btn btn-quiet" type="button">Отмена</button>
+            <button class="btn btn-danger" type="button">Удалить</button>
+          </div>
+        </div>
+      </div>
+
+      <div data-shot="form-tabs">
+        <div class="dialog" role="dialog" aria-label="Настройки папки">
+          <h2 class="dialog-title">Настройки папки</h2>
+          <div class="tabs" role="tablist" aria-label="Разделы настроек">
+            <button class="tab is-on" type="button" role="tab" aria-selected="true">Общее</button>
+            <button class="tab" type="button" role="tab" aria-selected="false">Инструкции</button>
+            <button class="tab" type="button" role="tab" aria-selected="false">Доступ</button>
+          </div>
+          <div class="dialog-form">
+            <label class="field">
+              <span class="field-label">Название</span>
+              <input class="field-control" type="text" value="ML-курсовая" />
+            </label>
+            <div class="field">
+              <span class="field-label">Цитирование по умолчанию</span>
+              <div class="seg" role="tablist" aria-label="Формат цитирования">
+                <button type="button" class="is-on" role="tab" aria-selected="true">ГОСТ</button>
+                <button type="button" role="tab" aria-selected="false">APA</button>
+                <button type="button" role="tab" aria-selected="false">IEEE</button>
+              </div>
+            </div>
+          </div>
+          <div class="dialog-actions">
+            <button class="btn btn-quiet" type="button">Отмена</button>
+            <button class="btn btn-fill" type="button">Сохранить</button>
+          </div>
+        </div>
+      </div>
+
+      <div data-shot="two-column">
+        <div class="dialog dialog-wide" role="dialog" aria-label="Параметры агента">
+          <h2 class="dialog-title">Параметры агента</h2>
+          <div class="dialog-split">
+            <nav class="dialog-nav" aria-label="Категории">
+              <button class="row is-on" type="button">
+                <span class="row-title">Профиль</span>
+              </button>
+              <button class="row" type="button">
+                <span class="row-title">Источники</span>
+              </button>
+              <button class="row" type="button">
+                <span class="row-title">Инструменты</span>
+              </button>
+            </nav>
+            <div class="dialog-pane">
+              <article class="agent-card">
+                <div class="agent-top">
+                  <span class="tile tile-lg tone-accent" aria-hidden="true">А</span>
+                  <div class="agent-id">
+                    <span class="agent-name">Аналитик литературы</span>
+                    <span class="agent-by">Систематический обзор · Sonnet 5.5</span>
+                  </div>
+                </div>
+                <p class="agent-role">Ищет противоречия и сопоставляет методики в источниках.</p>
+              </article>
+              <label class="field">
+                <span class="field-label">Роль в папке</span>
+                <input class="field-control" type="text" value="Проверка источников" />
+              </label>
+              <div class="dialog-actions">
+                <button class="btn btn-quiet" type="button">Отмена</button>
+                <button class="btn btn-fill" type="button">Применить</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </body>

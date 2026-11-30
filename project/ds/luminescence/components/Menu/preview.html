@@ -1,4 +1,4 @@
-<!-- @dsCard group="Навигация" height=260 -->
+<!-- @dsCard group="Навигация" height=360 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -8,10 +8,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
     />
+    <link rel="stylesheet" href="../bundle.css" />
     <style>
       body {
         margin: 0;
-        padding: 20px 24px;
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -19,153 +20,229 @@
           system-ui,
           sans-serif;
       }
-      button {
-        font: inherit;
-      }
-      .menu {
-        box-sizing: border-box;
-        width: 290px;
-        padding: var(--menu-pad);
-      }
-      .mi {
+      .showcase-row {
         display: flex;
-        align-items: center;
-        gap: var(--space-2);
-        height: var(--row-h);
-        border-radius: var(--radius-sm);
-        font-size: 14px;
-        line-height: 1.4;
-        color: var(--ink);
-      }
-      .mi svg {
-        color: var(--muted);
-      }
-      .mi span {
-        flex: 1;
-      }
-      .mi.is-hover {
-        background: var(--hover);
-      }
-      .mi[style*="danger"] svg {
-        color: var(--danger);
-      }
-      .sep {
-        height: 1px;
-        background: var(--line);
-        margin: 4px 2px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--space-6);
       }
     </style>
   </head>
   <body>
-    <div class="pop menu" data-shot="menu">
-      <div class="mi row">
-        <svg
-          class="icon"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="var(--stroke-16)"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path
-            d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
-          />
-          <path d="m15 5 4 4" /></svg
-        ><span>Переименовать</span>
+    <div class="showcase-row">
+      <div data-shot="commands">
+        <div class="pop menu" role="menu" aria-label="Действия">
+          <button class="row" type="button" role="menuitem">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+              />
+              <path d="m15 5 4 4" />
+            </svg>
+            <span class="row-title">Переименовать</span>
+          </button>
+          <button class="row is-hover" type="button" role="menuitem">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 17v5" />
+              <path
+                d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
+              />
+            </svg>
+            <span class="row-title">Закрепить</span>
+          </button>
+          <button class="row" type="button" role="menuitem">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+              />
+            </svg>
+            <span class="row-title">Переместить в папку…</span>
+          </button>
+          <button class="row" type="button" role="menuitem">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            <span class="row-title">Скопировать ссылку</span>
+          </button>
+          <hr class="divider" />
+          <button class="row" type="button" role="menuitem">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M9 3v18" />
+            </svg>
+            <span class="row-title">Свернуть боковую панель</span>
+            <kbd class="kbd">Ctrl + \</kbd>
+          </button>
+          <hr class="divider" />
+          <button class="row is-danger" type="button" role="menuitem">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+            <span class="row-title">Удалить</span>
+          </button>
+        </div>
       </div>
-      <div class="mi row is-hover">
-        <svg
-          class="icon"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="var(--stroke-16)"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 17v5" />
-          <path
-            d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
-          /></svg
-        ><span>Закрепить</span>
+
+      <div data-shot="account">
+        <div class="pop menu" role="menu" aria-label="Аккаунт">
+          <div class="menu-account-head">
+            <span class="tile tile-lg tone-accent" aria-hidden="true">Д</span>
+            <span class="row-stack">
+              <span class="row-title">Дмитрий</span>
+              <span class="row-sub">dmitry@example.com</span>
+            </span>
+            <span class="chip chip-tag">Plus</span>
+          </div>
+          <button type="button" class="row is-hover" role="menuitem">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <circle cx="12" cy="10" r="3" />
+              <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662" />
+            </svg>
+            <span class="row-title">Профиль</span>
+          </button>
+          <button type="button" class="row" role="menuitem">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"
+              />
+              <path d="M20 2v4" />
+              <path d="M22 4h-4" />
+              <circle cx="4" cy="20" r="2" />
+            </svg>
+            <span class="row-title">Тариф</span>
+          </button>
+          <hr class="divider" />
+          <button type="button" class="row" role="menuitem">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m16 17 5-5-5-5" />
+              <path d="M21 12H9" />
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            </svg>
+            <span class="row-title">Выйти</span>
+          </button>
+        </div>
       </div>
-      <div class="mi row">
-        <svg
-          class="icon"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="var(--stroke-16)"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path
-            d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-          /></svg
-        ><span>Переместить в папку…</span>
-      </div>
-      <div class="mi row">
-        <svg
-          class="icon"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="var(--stroke-16)"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg
-        ><span>Скопировать ссылку</span>
-      </div>
-      <div class="sep"></div>
-      <div class="mi row">
-        <svg
-          class="icon"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="var(--stroke-16)"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <rect width="18" height="18" x="3" y="3" rx="2" />
-          <path d="M9 3v18" /></svg
-        ><span>Свернуть боковую панель</span><kbd>Ctrl + \</kbd>
-      </div>
-      <div class="sep"></div>
-      <div class="mi row" style="color: var(--danger)">
-        <svg
-          class="icon"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="var(--stroke-16)"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M18 6 6 18" />
-          <path d="m6 6 12 12" /></svg
-        ><span>Удалить</span>
+
+      <div data-shot="toc">
+        <div class="pop menu" role="menu" aria-label="Оглавление">
+          <button type="button" role="menuitem" class="row">
+            <span class="row-title">Глава 1. Обзор литературы</span>
+          </button>
+          <button type="button" role="menuitem" class="row menu-toc-h2">
+            <span class="row-title">1.1 Постановка задачи</span>
+          </button>
+          <button type="button" role="menuitem" aria-current="true" class="row menu-toc-h2 is-on">
+            <span class="row-title">1.2 Применение в высшем образовании</span>
+          </button>
+          <button type="button" role="menuitem" class="row menu-toc-h3">
+            <span class="row-title">Ограничения точности и цитирования</span>
+          </button>
+          <button type="button" role="menuitem" class="row menu-toc-h2">
+            <span class="row-title">1.3 Сравнение подходов</span>
+          </button>
+        </div>
       </div>
     </div>
   </body>

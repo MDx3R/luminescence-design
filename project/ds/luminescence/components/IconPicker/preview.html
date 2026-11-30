@@ -8,10 +8,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
     />
+    <link rel="stylesheet" href="../bundle.css" />
     <style>
       body {
         margin: 0;
-        padding: 20px 24px;
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -19,1115 +20,220 @@
           system-ui,
           sans-serif;
       }
-      button {
-        font: inherit;
-      }
-      .row {
+      .showcase-row {
         display: flex;
-        align-items: center;
-        gap: var(--space-3);
         flex-wrap: wrap;
-      }
-      .col {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-2);
-      }
-      .cap {
-        font-size: 12px;
-        color: var(--subtle);
-      }
-      .ib {
-        width: var(--control-sm);
-        height: var(--control-sm);
-        border-radius: var(--radius-sm);
-        border: 0;
-        background: transparent;
-        color: var(--muted);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        cursor: pointer;
-      }
-      .ib:hover,
-      .ib.is-hover {
-        background: var(--hover);
-        color: var(--ink);
-      }
-      .ib.is-on {
-        background: var(--selected);
-        color: var(--ink);
-      }
-      .ib:focus-visible,
-      .ib.is-focus {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-      }
-      kbd {
-        display: inline-flex;
-        align-items: center;
-        height: 20px;
-        padding: 0 8px;
-        border-radius: var(--radius-pill);
-        border: 0;
-        background: var(--hover);
-        color: var(--muted);
-        font:
-          500 12px/1 Inter,
-          system-ui,
-          sans-serif;
-        white-space: nowrap;
-      }
-      .tipbox {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 4px 8px;
-        border-radius: var(--radius-sm);
-        background: var(--ink);
-        color: var(--on-ink);
-        font:
-          500 12px/1.3 Inter,
-          system-ui,
-          sans-serif;
-        white-space: nowrap;
-      }
-      .tipbox kbd {
-        height: 16px;
-        padding: 0 6px;
-        font-size: 10.5px;
-        background: rgba(250, 249, 245, 0.14);
-        color: var(--on-ink);
-      }
-      .dot {
-        width: 7px;
-        height: 7px;
-        border-radius: var(--radius-pill);
-        display: inline-block;
-      }
-
-      .ipk {
-        position: absolute;
-        z-index: 45;
-        width: 296px;
-        box-sizing: border-box;
-        padding: 8px;
-        border-radius: 12px;
-        border: 1px solid var(--line-strong);
-        background: var(--surface);
-        box-shadow: 0 8px 24px rgba(31, 30, 29, 0.12);
-        white-space: normal;
-        text-align: left;
-        cursor: default;
-      }
-      .ipk-seg {
-        display: flex;
-        gap: 2px;
-        padding: 2px;
-        border-radius: 8px;
-        background: var(--fill);
-      }
-      .ipk-seg button {
-        flex: 1 1 0;
-        height: 26px;
-        border: 0;
-        border-radius: 6px;
-        background: transparent;
-        color: var(--muted);
-        font: inherit;
-        font-size: 12px;
-        cursor: pointer;
-      }
-      .ipk-seg button:hover {
-        color: var(--ink);
-      }
-      .ipk-seg .seg-on {
-        background: var(--surface);
-        color: var(--ink);
-        font-weight: 500;
-        box-shadow: var(--shadow-seg);
-      }
-      .ipk-grid {
-        display: grid;
-        grid-template-columns: repeat(8, 30px);
-        justify-content: space-between;
-        row-gap: 4px;
-        margin-top: 8px;
-      }
-      .ipk-gl {
-        width: 30px;
-        height: 30px;
-        border-radius: 8px;
-        border: 0;
-        padding: 0;
-        background: transparent;
-        color: var(--muted);
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 17px;
-        line-height: 1;
-      }
-      .ipk-gl:hover {
-        background: var(--fill);
-        color: var(--ink);
-      }
-      .ipk-gl.gl-on,
-      .ipk-gl.gl-on:hover {
-        background: var(--selected);
-        color: var(--ink);
-      }
-      .ipk-sep {
-        height: 1px;
-        background: var(--hover);
-        margin: 8px 0;
-      }
-      .ipk-hues {
-        display: flex;
-        justify-content: space-between;
-        padding: 2px 4px;
-      }
-      .ipk-hue {
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        border: 0;
-        padding: 0;
-        cursor: pointer;
-        box-shadow: inset 0 0 0 1px rgba(31, 30, 29, 0.08);
-      }
-      .ipk-hue.hue-on {
-        box-shadow:
-          0 0 0 2px var(--surface),
-          0 0 0 4px var(--ink);
-      }
-      .ipk-inp {
-        width: 100%;
-        box-sizing: border-box;
-        height: 32px;
-        margin-top: 8px;
-        padding: 0 10px;
-        border-radius: 8px;
-        border: 1px solid var(--line-control);
-        background: var(--surface);
-        font: inherit;
-        font-size: 16px;
-        color: var(--ink);
-        text-transform: uppercase;
-      }
-      .ipk-inp:focus {
-        outline: 2px solid var(--accent);
-        outline-offset: -1px;
-        border-color: transparent;
-      }
-      .ipk-drop {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        width: 100%;
-        margin-top: 8px;
-        padding: 12px;
-        box-sizing: border-box;
-        border: 1.5px dashed var(--line-control);
-        border-radius: 10px;
-        background: var(--bg);
-        color: var(--ink);
-        font: inherit;
-        font-size: 14px;
-        cursor: pointer;
-        text-align: left;
-      }
-      .ipk-drop:hover {
-        border-color: var(--accent);
-        background: var(--auto-surface);
-      }
-      .ipk-act {
-        height: 28px;
-        padding: 0 10px;
-        border-radius: 8px;
-        border: 1px solid var(--line-strong);
-        background: var(--surface);
-        color: var(--ink);
-        font: inherit;
-        font-size: 14px;
-        cursor: pointer;
-      }
-      .ipk-act:hover {
-        background: var(--rail);
-      }
-      .ipk {
-        font-size: 14px;
+        align-items: flex-start;
+        gap: var(--space-8);
       }
     </style>
   </head>
   <body>
-    <div style="display: flex; gap: 32px; align-items: flex-start" data-shot="letter-and-glyph">
-      <div style="display: flex; flex-direction: column; gap: 12px">
-        <div style="display: flex; align-items: center; gap: 14px">
-          <span
-            style="
-              width: 18px;
-              height: 18px;
-              flex: 0 0 18px;
-              border-radius: 5px;
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 10.5px;
-              font-weight: 600;
-              background: var(--amber-tint);
-              color: var(--amber);
-            "
-            >А</span
-          ><span
-            style="
-              width: 24px;
-              height: 24px;
-              flex: 0 0 24px;
-              border-radius: 7px;
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 11px;
-              font-weight: 600;
-              background: var(--amber-tint);
-              color: var(--amber);
-            "
-            >А</span
-          ><span
-            style="
-              width: 36px;
-              height: 36px;
-              flex: 0 0 36px;
-              border-radius: 10px;
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 15px;
-              font-weight: 600;
-              background: var(--amber-tint);
-              color: var(--amber);
-            "
-            >А</span
-          ><span
-            style="
-              width: 52px;
-              height: 52px;
-              flex: 0 0 52px;
-              border-radius: 14px;
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 22px;
-              font-weight: 600;
-              background: var(--amber-tint);
-              color: var(--amber);
-            "
-            >А</span
-          >
-        </div>
-        <div style="display: flex; align-items: center; gap: 14px">
-          <span
-            style="
-              width: 18px;
-              height: 18px;
-              flex: 0 0 18px;
-              border-radius: 5px;
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 10.5px;
-              font-weight: 600;
-              background: var(--csv-tint);
-              color: var(--csv);
-            "
-            ><svg
-              class="icon"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-12)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
-              />
-              <path d="m9 12 2 2 4-4" /></svg></span
-          ><span
-            style="
-              width: 24px;
-              height: 24px;
-              flex: 0 0 24px;
-              border-radius: 7px;
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 11px;
-              font-weight: 600;
-              background: var(--csv-tint);
-              color: var(--csv);
-            "
-            ><svg
-              class="icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
-              />
-              <path d="m9 12 2 2 4-4" /></svg></span
-          ><span
-            style="
-              width: 36px;
-              height: 36px;
-              flex: 0 0 36px;
-              border-radius: 10px;
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 15px;
-              font-weight: 600;
-              background: var(--csv-tint);
-              color: var(--csv);
-            "
-            ><svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
-              />
-              <path d="m9 12 2 2 4-4" /></svg></span
-          ><span
-            style="
-              width: 52px;
-              height: 52px;
-              flex: 0 0 52px;
-              border-radius: 14px;
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 22px;
-              font-weight: 600;
-              background: var(--csv-tint);
-              color: var(--csv);
-            "
-            ><svg
-              class="icon"
-              width="26"
-              height="26"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
-              />
-              <path d="m9 12 2 2 4-4" /></svg
-          ></span>
-        </div>
-        <div style="display: flex; align-items: center; gap: 14px">
-          <span
-            style="
-              width: 18px;
-              height: 18px;
-              flex: 0 0 18px;
-              border-radius: 5px;
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 10.5px;
-              font-weight: 600;
-              background: var(--amber-tint);
-              color: var(--amber);
-            "
-            ><span style="font-size: 12px; line-height: 1">🦉</span></span
-          ><span
-            style="
-              width: 24px;
-              height: 24px;
-              flex: 0 0 24px;
-              border-radius: 7px;
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 11px;
-              font-weight: 600;
-              background: var(--amber-tint);
-              color: var(--amber);
-            "
-            ><span style="font-size: 15px; line-height: 1">🦉</span></span
-          ><span
-            style="
-              width: 36px;
-              height: 36px;
-              flex: 0 0 36px;
-              border-radius: 10px;
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 15px;
-              font-weight: 600;
-              background: var(--amber-tint);
-              color: var(--amber);
-            "
-            ><span style="font-size: 20px; line-height: 1">🦉</span></span
-          ><span
-            style="
-              width: 52px;
-              height: 52px;
-              flex: 0 0 52px;
-              border-radius: 14px;
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 22px;
-              font-weight: 600;
-              background: var(--amber-tint);
-              color: var(--amber);
-            "
-            ><span style="font-size: 28px; line-height: 1">🦉</span></span
-          >
-        </div>
-        <div style="display: flex; align-items: center; gap: 14px">
-          <span
-            style="
-              width: 18px;
-              height: 18px;
-              flex: 0 0 18px;
-              border-radius: 5px;
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 10.5px;
-              font-weight: 600;
-              background: var(--teal-tint);
-              color: var(--teal);
-            "
-            ><svg
-              class="icon"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-12)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"
-              />
-              <circle cx="12" cy="12" r="10" /></svg></span
-          ><span
-            style="
-              width: 24px;
-              height: 24px;
-              flex: 0 0 24px;
-              border-radius: 7px;
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 11px;
-              font-weight: 600;
-              background: var(--teal-tint);
-              color: var(--teal);
-            "
-            ><svg
-              class="icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"
-              />
-              <circle cx="12" cy="12" r="10" /></svg></span
-          ><span
-            style="
-              width: 36px;
-              height: 36px;
-              flex: 0 0 36px;
-              border-radius: 10px;
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 15px;
-              font-weight: 600;
-              background: var(--teal-tint);
-              color: var(--teal);
-            "
-            ><svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"
-              />
-              <circle cx="12" cy="12" r="10" /></svg></span
-          ><span
-            style="
-              width: 52px;
-              height: 52px;
-              flex: 0 0 52px;
-              border-radius: 14px;
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 22px;
-              font-weight: 600;
-              background: var(--teal-tint);
-              color: var(--teal);
-            "
-            ><svg
-              class="icon"
-              width="26"
-              height="26"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"
-              />
-              <circle cx="12" cy="12" r="10" /></svg
-          ></span>
+    <div class="showcase-row">
+      <div data-shot="letter">
+        <div class="pop icon-picker" role="dialog" aria-label="Выбор буквы и цвета">
+          <div class="seg" role="tablist" aria-label="Тип иконки">
+            <button type="button" class="is-on" role="tab" aria-selected="true">Буква</button>
+            <button type="button" role="tab" aria-selected="false">Знак</button>
+            <button type="button" role="tab" aria-selected="false">Эмодзи</button>
+          </div>
+          <input class="field-control" type="text" value="А" maxlength="2" aria-label="Буква" />
+          <hr class="divider" />
+          <div class="icon-picker-hues" role="radiogroup" aria-label="Цвет">
+            <button
+              class="icon-picker-hue tone-accent"
+              type="button"
+              aria-label="Фиолетовый"
+            ></button>
+            <button class="icon-picker-hue tone-teal" type="button" aria-label="Бирюзовый"></button>
+            <button class="icon-picker-hue tone-csv" type="button" aria-label="Зелёный"></button>
+            <button
+              class="icon-picker-hue tone-amber is-on"
+              type="button"
+              aria-label="Янтарный"
+              aria-checked="true"
+            ></button>
+            <button class="icon-picker-hue tone-danger" type="button" aria-label="Красный"></button>
+            <button class="icon-picker-hue tone-rose" type="button" aria-label="Розовый"></button>
+            <button class="icon-picker-hue tone-tag" type="button" aria-label="Пурпурный"></button>
+            <button class="icon-picker-hue tone-slate" type="button" aria-label="Серый"></button>
+          </div>
         </div>
       </div>
-      <div class="ipk" style="position: relative">
-        <div class="ipk-seg">
-          <button class="">Буква</button><button class="seg-on">Знак</button
-          ><button class="">Эмодзи</button>
-        </div>
-        <div class="ipk-grid">
-          <button class="ipk-gl gl-on" aria-label="Литература">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"
-              />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Проверка">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
-              />
-              <path d="m9 12 2 2 4-4" />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Метод">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"
-              />
-              <circle cx="12" cy="12" r="10" />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Эксперимент">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"
-              />
-              <path d="M6.453 15h11.094" />
-              <path d="M8.5 2h7" />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Текст">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
-              />
-              <path d="m15 5 4 4" />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Данные">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M3 3v16a2 2 0 0 0 2 2h16" />
-              <path d="M18 17V9" />
-              <path d="M13 17V5" />
-              <path d="M8 17v-3" />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Интернет">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-              <path d="M2 12h20" />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Код">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m16 18 6-6-6-6" />
-              <path d="m8 6-6 6 6 6" />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Перевод">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m5 8 6 6" />
-              <path d="m4 14 6-6 2-3" />
-              <path d="M2 5h12" />
-              <path d="M7 2h1" />
-              <path d="m22 22-5-10-5 10" />
-              <path d="M14 18h6" />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Цель">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <circle cx="12" cy="12" r="6" />
-              <circle cx="12" cy="12" r="2" />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Идеи">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"
-              />
-              <path d="M9 18h6" />
-              <path d="M10 22h4" />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Защита">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-              />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Математика">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"
-              />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Избранное">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"
-              />
-            </svg></button
-          ><button class="ipk-gl" aria-label="План">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M8 2v4" />
-              <path d="M16 2v4" />
-              <rect width="18" height="18" x="3" y="4" rx="2" />
-              <path d="M3 10h18" />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Команда">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-              <path d="M16 3.128a4 4 0 0 1 0 7.744" />
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-              <circle cx="9" cy="7" r="4" />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Природа">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"
-              />
-              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Музыка">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M9 18V5l12-2v13" />
-              <circle cx="6" cy="18" r="3" />
-              <circle cx="18" cy="16" r="3" />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Право">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
-              <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
-              <path d="M7 21h10" />
-              <path d="M12 3v18" />
-              <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Медицина">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
-              />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Учёба">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"
-              />
-              <path d="M22 10v6" />
-              <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Запуск">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"
-              />
-              <path
-                d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"
-              />
-              <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
-              <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Папка">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-              />
-            </svg></button
-          ><button class="ipk-gl" aria-label="Магия">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"
-              />
-              <path d="M20 2v4" />
-              <path d="M22 4h-4" />
-              <circle cx="4" cy="20" r="2" />
-            </svg>
-          </button>
-        </div>
-        <div class="ipk-sep"></div>
-        <div class="ipk-hues">
-          <button class="ipk-hue" style="background: var(--accent)" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: var(--teal)" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: var(--csv)" aria-label="Цвет"></button
-          ><button
-            class="ipk-hue hue-on"
-            style="background: var(--amber)"
-            aria-label="Цвет"
-          ></button
-          ><button class="ipk-hue" style="background: var(--danger)" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: var(--rose)" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: var(--tag)" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: var(--slate)" aria-label="Цвет"></button>
-        </div>
-      </div>
-      <div class="ipk" style="position: relative">
-        <div class="ipk-seg">
-          <button class="">Буква</button><button class="">Знак</button
-          ><button class="seg-on">Эмодзи</button>
-        </div>
-        <div class="ipk-grid">
-          <button class="ipk-gl">📚</button><button class="ipk-gl">🧪</button
-          ><button class="ipk-gl">🧠</button><button class="ipk-gl">✍️</button
-          ><button class="ipk-gl">📊</button><button class="ipk-gl">🔍</button
-          ><button class="ipk-gl">🎓</button><button class="ipk-gl">⚖️</button
-          ><button class="ipk-gl">🧭</button><button class="ipk-gl">💡</button
-          ><button class="ipk-gl">🛠️</button><button class="ipk-gl">🌍</button
-          ><button class="ipk-gl">📝</button><button class="ipk-gl">🗂️</button
-          ><button class="ipk-gl">🎯</button><button class="ipk-gl">🔬</button
-          ><button class="ipk-gl">🤖</button><button class="ipk-gl gl-on">🦉</button
-          ><button class="ipk-gl">🌱</button><button class="ipk-gl">⭐</button
-          ><button class="ipk-gl">🚀</button><button class="ipk-gl">🎨</button
-          ><button class="ipk-gl">🧩</button><button class="ipk-gl">☕</button>
-        </div>
-        <div class="ipk-sep"></div>
-        <div class="ipk-hues">
-          <button class="ipk-hue" style="background: var(--accent)" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: var(--teal)" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: var(--csv)" aria-label="Цвет"></button
-          ><button
-            class="ipk-hue hue-on"
-            style="background: var(--amber)"
-            aria-label="Цвет"
-          ></button
-          ><button class="ipk-hue" style="background: var(--danger)" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: var(--rose)" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: var(--tag)" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: var(--slate)" aria-label="Цвет"></button>
+
+      <div data-shot="glyph">
+        <div class="pop icon-picker" role="dialog" aria-label="Выбор знака и цвета">
+          <div class="seg" role="tablist" aria-label="Тип иконки">
+            <button type="button" role="tab" aria-selected="false">Буква</button>
+            <button type="button" class="is-on" role="tab" aria-selected="true">Знак</button>
+            <button type="button" role="tab" aria-selected="false">Эмодзи</button>
+          </div>
+          <div class="icon-picker-grid">
+            <button class="icon-btn icon-btn-sm is-on" type="button" aria-label="Литература">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"
+                />
+              </svg>
+            </button>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Проверка">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+                />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </button>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Метод">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"
+                />
+                <circle cx="12" cy="12" r="10" />
+              </svg>
+            </button>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Эксперимент">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"
+                />
+                <path d="M6.453 15h11.094" />
+                <path d="M8.5 2h7" />
+              </svg>
+            </button>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Документ">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+              </svg>
+            </button>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Поиск">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m21 21-4.34-4.34" />
+                <circle cx="11" cy="11" r="8" />
+              </svg>
+            </button>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Папка">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+                />
+              </svg>
+            </button>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Идеи">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"
+                />
+                <path d="M9 18h6" />
+                <path d="M10 22h4" />
+              </svg>
+            </button>
+          </div>
+          <hr class="divider" />
+          <div class="icon-picker-hues" role="radiogroup" aria-label="Цвет">
+            <button
+              class="icon-picker-hue tone-accent is-on"
+              type="button"
+              aria-label="Фиолетовый"
+              aria-checked="true"
+            ></button>
+            <button class="icon-picker-hue tone-teal" type="button" aria-label="Бирюзовый"></button>
+            <button class="icon-picker-hue tone-csv" type="button" aria-label="Зелёный"></button>
+            <button class="icon-picker-hue tone-amber" type="button" aria-label="Янтарный"></button>
+            <button class="icon-picker-hue tone-danger" type="button" aria-label="Красный"></button>
+            <button class="icon-picker-hue tone-rose" type="button" aria-label="Розовый"></button>
+            <button class="icon-picker-hue tone-tag" type="button" aria-label="Пурпурный"></button>
+            <button class="icon-picker-hue tone-slate" type="button" aria-label="Серый"></button>
+          </div>
         </div>
       </div>
     </div>
