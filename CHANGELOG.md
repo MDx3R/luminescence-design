@@ -4,6 +4,11 @@
 
 ## 2026-11-30
 
+- **DS-3A (Migrate first 4 interactive `.dc.html` artboards onto `bundle.css`):**
+  - Linked `ds/luminescence/components/bundle.css` right after `./support.js` in `project/Home.dc.html`, `project/AgentLibrary.dc.html`, `project/Profile.dc.html`, and `project/Sources.dc.html`.
+  - Replaced monolithic copy-pasted `<style>` blocks (1,150–1,500 lines per board) with `bundle.css` primitives/shell classes (`.rail`, `.sidebar`, `.pop`, `.menu`, `.row`, `.btn`, `.icon-btn`, `.chip`, `.tile`, `.seg`, `.checkbox`, `.switch`, `.spin`, `.toast`, `.truncate`) and minimal token-only board layout CSS (`0` `#hex` or `rgb(` literals in `<style>`), unifying `--sidebar-w: 280px` on `Sources`.
+  - Migrated all interactive state classes to the unified convention (`.is-on`, `.is-checked`, `.is-danger`).
+
 - **DS-2R-3 (Clean Layer 3 & 4 overlays/shell + strict `[data-shot]` invariant):**
   - Archived 10 retired duplicate folders (`AccountMenu`, `TocPopover`, `Popover`, `FolderPicker`, `AgentPicker`, `Participants`, `FolderSettings`, `FolderChatPanel`, `EditingIsland`, `ReviewIsland`) into `design-system/project/archived/components/` and removed their `project/ds/luminescence/components/` and `shots/components/` copies.
   - Centralized all 12 Layer 3 & Layer 4 components (`Menu`, `Picker`, `SourcePicker`, `ModelPicker`, `IconPicker`, `Dialog`, `CommandPalette`, `Rail`, `Sidebar`, `WorkspaceHeader`, `Panel`, `Island`) into `design-system/project/components/bundle.css` and refactored their `preview.html` files onto minimal flat HTML strictly reusing primitives and content composites (`.row`, `.btn`, `.icon-btn`, `.chip`, `.tile`, `.field`, `.seg`, `.tabs`, `.divider`, `.divider-v`, `.status`/`.spin`, `.msg`, `.composer`, `.agent-card`).

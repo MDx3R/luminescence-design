@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <title>Главная</title>
     <script src="./support.js"></script>
+    <link rel="stylesheet" href="ds/luminescence/components/bundle.css" />
   </head>
   <body>
     <x-dc>
@@ -16,13 +17,14 @@
         <style>
           body {
             margin: 0;
-            background: #faf9f5;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Inter, system-ui, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
           }
           a {
-            color: #4a4acf;
-          }
-          a:hover {
-            color: #2f2fa8;
+            color: var(--accent-ink);
           }
           button {
             font-family: inherit;
@@ -30,13 +32,8 @@
           button:focus-visible,
           input:focus-visible,
           textarea:focus-visible {
-            outline: 2px solid #5b5bd6;
-            outline-offset: 2px;
-          }
-          @media (max-width: 900px) {
-            .lum-side {
-              display: none !important;
-            }
+            outline: var(--focus-ring) solid var(--accent);
+            outline-offset: var(--focus-ring);
           }
           .tip {
             position: relative;
@@ -47,10 +44,10 @@
             position: absolute;
             z-index: 60;
             white-space: nowrap;
-            padding: 4px 8px;
-            border-radius: 6px;
-            background: #43413e;
-            color: #faf9f5;
+            padding: var(--space-1) var(--space-2);
+            border-radius: var(--radius-sm);
+            background: var(--ink);
+            color: var(--on-ink);
             font:
               500 12px/1.3 Inter,
               system-ui,
@@ -59,1027 +56,217 @@
           }
           .tip-r:hover::after,
           .tip-r:focus-visible::after {
-            left: calc(100% + 6px);
+            left: calc(100% + var(--space-1\.5));
             top: 50%;
             transform: translateY(-50%);
           }
           .tip-b:hover::after,
           .tip-b:focus-visible::after {
-            top: calc(100% + 6px);
+            top: calc(100% + var(--space-1\.5));
             left: 50%;
             transform: translateX(-50%);
-          }
-          .tip-bl:hover::after,
-          .tip-bl:focus-visible::after {
-            top: calc(100% + 6px);
-            right: 0;
           }
           .tip-t:hover::after,
           .tip-t:focus-visible::after {
-            bottom: calc(100% + 6px);
+            bottom: calc(100% + var(--space-1\.5));
             left: 50%;
             transform: translateX(-50%);
           }
-          .ib {
-            width: 30px;
-            height: 30px;
-            border-radius: 6px;
-            border: 0;
-            background: transparent;
-            color: #66645e;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-          }
-          .ib.toolbar {
-            width: 34px;
-            height: 34px;
-          }
-          .ib:hover {
-            background: #efede6;
-            color: #43413e;
-          }
-          .ib-on,
-          .ib-on:hover {
-            background: #e8e6dc;
-            color: #43413e;
-          }
-          .row:hover {
-            background: #efede6;
-          }
-          .irow:hover > .row:not([aria-current="true"]),
-          .irow:focus-within > .row:not([aria-current="true"]) {
-            background: #efede6 !important;
-          }
-          .irow:has(.more-on) > .row,
-          .irow:has(.is-open) > .row {
-            background: #e8e6dc !important;
-          }
-          .cite {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 20px;
-            height: 20px;
-            padding: 0 6px;
-            margin: 0 2px;
-            border-radius: 4px;
-            border: 0;
-            background: #e8f0fe;
-            color: #1d4ed8;
-            font:
-              500 10.5px/1 "JetBrains Mono",
-              ui-monospace,
-              Menlo,
-              Consolas,
-              monospace;
-            vertical-align: 1px;
-            cursor: pointer;
-          }
-          .cite:hover {
-            background: #d6e4fd;
-          }
-          .spin {
-            animation: lumspin 0.9s linear infinite;
-          }
-          @keyframes lumspin {
-            to {
-              transform: rotate(360deg);
-            }
-          }
-          .caret {
-            display: inline-block;
-            width: 7px;
-            height: 14px;
-            margin-left: 2px;
-            vertical-align: -2px;
-            background: #43413e;
-            animation: lumblink 1s steps(2) infinite;
-          }
-          @keyframes lumblink {
-            50% {
-              opacity: 0;
-            }
-          }
-          .pulse {
-            animation: lumpulse 1.4s ease-in-out infinite;
-          }
-          @keyframes lumpulse {
-            50% {
-              opacity: 0.35;
-            }
-          }
-          @media (prefers-reduced-motion: reduce) {
-            .spin,
-            .caret,
-            .pulse {
-              animation: none;
-            }
-          }
-          * {
-            scrollbar-width: thin;
-            scrollbar-color: #d6d3c9 transparent;
-          }
-          *::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-          }
-          *::-webkit-scrollbar-track,
-          *::-webkit-scrollbar-corner {
-            background: transparent;
-          }
-          *::-webkit-scrollbar-thumb {
-            background: #d6d3c9;
-            border-radius: 4px;
-          }
-          .fu {
+          .home-shell {
             position: relative;
+            outline: none;
             display: flex;
-            align-items: center;
-            gap: 8px;
-            width: 100%;
-            min-height: 36px;
-            padding: 4px 10px 4px 24px;
-            border: 0;
-            border-radius: 6px;
-            background: transparent;
-            text-align: left;
-            font-size: 16px;
-            line-height: 1.5;
-            color: #66645e;
-            cursor: pointer;
-          }
-          .fu:hover {
-            background: #efede6;
-            color: #43413e;
-          }
-          .fu .fu-e {
-            position: absolute;
-            left: 8px;
-            top: 0;
-            height: 50%;
-            width: 10px;
-            box-sizing: border-box;
-            border-left: 1px solid #dad8ce;
-            border-bottom: 1px solid #dad8ce;
-            border-bottom-left-radius: 8px;
-          }
-          .fu .fu-c {
-            position: absolute;
-            left: 8px;
-            top: 50%;
-            bottom: 0;
-            width: 1px;
-            background: #dad8ce;
-          }
-          .fu .fu-go {
-            margin-left: auto;
-            display: inline-flex;
-            color: #5b5bd6;
-            opacity: 0;
-            transform: translateX(-4px);
-            transition:
-              opacity 0.12s,
-              transform 0.12s;
-          }
-          .fu:hover .fu-go {
-            opacity: 1;
-            transform: none;
-          }
-          .rz {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            height: 40px;
-            padding: 0 12px;
-            border: 0;
-            border-radius: 12px;
-            background: transparent;
-            color: #43413e;
-            cursor: pointer;
-            font-size: 16px;
-            text-align: left;
-          }
-          .rz:hover {
-            background: #faf9f5;
-          }
-          .st {
-            width: 100%;
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 6px 8px;
-            margin-left: 0;
-            border: 0;
-            border-radius: 8px;
-            background: transparent;
-            text-align: left;
-            cursor: pointer;
-            color: #43413e;
-          }
-          .st:hover {
-            background: #f4f3ee;
-          }
-          .src {
-            flex: 0 1 auto;
-            min-width: 0;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            height: 28px;
-            box-sizing: border-box;
-            padding: 0 10px 0 5px;
-            border-radius: 999px;
-            background: #ffffff;
-            font-size: 12px;
-            color: #43413e;
-            border: 1px solid #e8e6dc;
-          }
-          .src:hover {
-            background: #f4f3ee;
-          }
-          .chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            height: 28px;
-            padding: 0 8px;
-            border-radius: 999px;
-            border: 0;
-            background: transparent;
-            color: #43413e;
-            cursor: pointer;
-            font-size: 14px;
-            line-height: 1.4;
-          }
-          .chip:hover {
-            background: #efede6;
-          }
-          .chip-on,
-          .chip-on:hover {
-            background: #e8e6dc;
-          }
-          .num {
-            font-variant-numeric: tabular-nums;
-          }
-          .tabs {
-            display: flex;
-            gap: 16px;
-            padding: 0 16px;
-            border-bottom: 1px solid #e8e6dc;
-          }
-          .tab {
-            position: relative;
-            height: 36px;
-            padding: 0;
-            border: 0;
-            background: transparent;
-            font-size: 14px;
-            line-height: 1.4;
-            color: #75726b;
-            cursor: pointer;
-          }
-          .tab:hover {
-            color: #43413e;
-          }
-          .tab-on {
-            color: #43413e;
-            font-weight: 500;
-          }
-          .tab-on::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: -1px;
-            height: 2px;
-            border-radius: 2px;
-            background: #5b5bd6;
-          }
-          .fld {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-          }
-          .lbl {
-            font-size: 12px;
-            line-height: 1.35;
-            color: #66645e;
-          }
-          .inp {
-            height: 32px;
-            box-sizing: border-box;
-            padding: 0 10px;
-            border-radius: 8px;
-            border: 1px solid #dad8ce;
-            background: #ffffff;
-            color: #43413e;
-            font: inherit;
-            font-size: 16px;
-            min-width: 0;
-          }
-          .inp:focus {
-            outline: 2px solid #5b5bd6;
-            outline-offset: -1px;
-            border-color: transparent;
-          }
-          .seg {
-            display: flex;
-            gap: 2px;
-            padding: 2px;
-            border-radius: 8px;
-            background: #f0eee7;
-          }
-          .seg button {
-            flex: 1 1 0;
-            height: 26px;
-            border: 0;
-            border-radius: 6px;
-            background: transparent;
-            color: #66645e;
-            font-size: 12px;
-            cursor: pointer;
-          }
-          .seg button:hover {
-            color: #43413e;
-          }
-          .seg .seg-on {
-            background: #ffffff;
-            color: #43413e;
-            font-weight: 500;
-            box-shadow: 0 1px 2px rgba(31, 30, 29, 0.1);
-          }
-          .mrow {
-            width: 100%;
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            padding: 8px 10px;
-            border: 0;
-            border-radius: 8px;
-            background: transparent;
-            text-align: left;
-            cursor: pointer;
-            color: #43413e;
-            font-size: 14px;
-            line-height: 1.4;
-          }
-          .mrow:hover {
-            background: #f4f3ee;
-          }
-          .mrow-on,
-          .mrow-on:hover {
-            background: #f0eee7;
-          }
-          .acard {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            padding: 12px;
-            border: 1px solid #e8e6dc;
-            border-radius: 12px;
-            background: #ffffff;
-            transition:
-              background 0.12s,
-              border-color 0.12s;
-          }
-          .tip-br:hover::after,
-          .tip-br:focus-visible::after {
-            top: calc(100% + 6px);
-            left: 0;
-          }
-          .pick {
-            position: absolute;
-            z-index: 40;
-            display: flex;
-            flex-direction: column;
-            border-radius: 12px;
-            border: 1px solid #e3e1d8;
-            background: #ffffff;
-            box-shadow: 0 8px 24px rgba(31, 30, 29, 0.12);
+            width: 1440px;
+            height: 900px;
             overflow: hidden;
+            background: var(--bg);
+            color: var(--ink);
           }
-          .pick-head {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            height: 40px;
-            flex: 0 0 40px;
-            padding: 0 8px 0 4px;
-            border-bottom: 1px solid #f0eee7;
-            font-size: 14px;
-            line-height: 1.4;
-            font-weight: 500;
-            color: #43413e;
-          }
-          .pick-foot {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-            padding: 7px 8px;
-            border: 0;
-            border-radius: 6px;
-            background: transparent;
-            color: #43413e;
-            cursor: pointer;
-            text-align: left;
-            font-size: 14px;
-            line-height: 1.4;
-          }
-          .pick-foot:hover {
-            background: #f4f3ee;
-          }
-          .mname {
-            align-self: flex-start;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            max-width: 100%;
-            height: 28px;
-            margin-left: -6px;
-            padding: 0 6px;
-            border: 0;
-            border-radius: 8px;
-            background: transparent;
-            color: #43413e;
-            font: inherit;
-            font-size: 14px;
-            line-height: 1.4;
-            font-weight: 500;
-            cursor: pointer;
-          }
-          .mname:hover {
-            background: #f0eee7;
-          }
-          .cb {
-            position: relative;
-            width: 16px;
-            height: 16px;
-            flex: 0 0 16px;
-            border-radius: 5px;
-            border: 1.5px solid #c9c6bb;
-            background: #ffffff;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+          .home-rail {
+            flex: 0 0 var(--rail-w);
+            height: 900px;
             box-sizing: border-box;
+            padding: var(--space-2\.5) 0;
+            border-right: 1px solid var(--line);
+            border-radius: 0;
           }
-          .cb-on {
-            background: #5b5bd6;
-            border-color: #5b5bd6;
+          .home-logo {
+            width: var(--icon-xs);
+            height: var(--icon-xs);
+            border-radius: var(--radius-pill);
+            background: var(--accent);
+            box-shadow: var(--shadow-logo);
           }
-          .cb-imp {
-            background: #eeeefb;
-            border-color: #b9b9ee;
-          }
-          .acard-on {
-            background: var(--auto-surface);
-            border-color: var(--auto-border);
-          }
-          .combo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            height: 44px;
-            box-sizing: border-box;
-            padding: 0 10px;
-            border: 1px solid #dad8ce;
-            border-radius: 10px;
-            background: #ffffff;
-            cursor: pointer;
-            color: #43413e;
-          }
-          .combo:hover {
-            background: #faf9f5;
-          }
-          .ptile {
-            width: 24px;
-            height: 24px;
-            flex: 0 0 24px;
-            border-radius: 7px;
+          .home-avatar {
+            width: var(--tile-24);
+            height: var(--tile-24);
+            border-radius: var(--radius-pill);
+            background: var(--selected);
+            color: var(--muted);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 11px;
             font-weight: 600;
           }
-          .fchip {
-            flex: 0 0 auto;
-            height: 24px;
-            padding: 0 9px;
-            border: 0;
-            border-radius: 999px;
-            background: #f0eee7;
-            color: #66645e;
-            font-size: 12px;
-            cursor: pointer;
-          }
-          .fchip:hover {
-            background: #e8e6dc;
-            color: #43413e;
-          }
-          .fchip-on,
-          .fchip-on:hover {
-            background: #43413e;
-            color: #faf9f5;
-          }
-          .trow {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 2px;
-          }
-          .sw {
-            position: relative;
-            width: 30px;
-            height: 18px;
-            flex: 0 0 30px;
-            border-radius: 999px;
-            border: 0;
-            padding: 0;
-            cursor: pointer;
-            background: #dad8ce;
-            transition: background 0.12s;
-          }
-          .sw::after {
-            content: "";
+          .home-acct-pop {
             position: absolute;
-            top: 2px;
-            left: 2px;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: #ffffff;
-            box-shadow: 0 1px 2px rgba(31, 30, 29, 0.2);
-            transition: transform 0.12s;
-          }
-          .sw-on {
-            background: #5b5bd6;
-          }
-          .sw-on::after {
-            transform: translateX(12px);
-          }
-          .sw:disabled {
-            cursor: default;
-            opacity: 0.55;
-          }
-          .disc {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            height: 28px;
-            margin-left: -6px;
-            padding: 0 6px;
-            border: 0;
-            border-radius: 6px;
-            background: transparent;
-            color: #66645e;
-            font-size: 14px;
-            line-height: 1.4;
-            cursor: pointer;
-          }
-          .disc:hover {
-            background: #f4f3ee;
-            color: #43413e;
-          }
-          .att {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 8px 8px 8px;
-            border: 1px solid #e8e6dc;
-            border-radius: 10px;
-            background: #ffffff;
-          }
-          .att .att-act {
-            display: inline-flex;
-            gap: 2px;
-            opacity: 0;
-            transition: opacity 0.12s;
-          }
-          .att:hover .att-act,
-          .att:focus-within .att-act {
-            opacity: 1;
-          }
-          .drop {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-            padding: 10px;
-            border: 1.5px dashed #dad8ce;
-            border-radius: 10px;
-            background: #faf9f5;
-            cursor: pointer;
-          }
-          .drop:hover {
-            border-color: #5b5bd6;
-            background: #f4f4fd;
-          }
-          .card {
-            border: 1px solid #e8e6dc;
-            border-radius: 12px;
-            background: #ffffff;
-          }
-          kbd {
-            display: inline-flex;
-            align-items: center;
-            height: 20px;
-            padding: 0 8px;
-            border-radius: 999px;
-            border: 0;
-            background: #efede6;
-            color: #66645e;
-            font:
-              500 12px/1.35 Inter,
-              system-ui,
-              sans-serif;
-            white-space: nowrap;
-          }
-
-          .tip-l:hover::after,
-          .tip-l:focus-visible::after {
-            right: calc(100% + 6px);
-            top: 50%;
-            transform: translateY(-50%);
-          }
-          .tip-r:hover::after,
-          .tip-r:focus-visible::after {
-            left: calc(100% + 6px);
-            top: 50%;
-            transform: translateY(-50%);
-          }
-          .tip-t:hover::after,
-          .tip-t:focus-visible::after {
-            bottom: calc(100% + 6px);
-            left: 50%;
-            transform: translateX(-50%);
-          }
-          .btn-ink {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            height: 36px;
-            padding: 0 12px;
-            border-radius: 8px;
-            border: 0;
-            background: #43413e;
-            color: #faf9f5;
-            cursor: pointer;
-            font-size: 14px;
-            line-height: 1.4;
-            font-weight: 500;
-          }
-          .btn-ink:hover {
-            background: var(--ink-body);
-          }
-          .btn-ink:disabled {
-            background: #dad8ce;
-            color: #ffffff;
-            cursor: default;
-          }
-          .btn-line {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            height: 36px;
-            padding: 0 11px;
-            border-radius: 8px;
-            border: 1px solid #e3e1d8;
-            background: #ffffff;
-            color: #43413e;
-            cursor: pointer;
-            font-size: 14px;
-            line-height: 1.4;
-          }
-          .btn-line:hover {
-            background: #f4f3ee;
-          }
-          .mi {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            height: 36px;
-            padding: 0 8px;
-            border-radius: 6px;
-            border: 0;
-            background: transparent;
-            color: #43413e;
-            cursor: pointer;
-            text-align: left;
-            font-size: 14px;
-            line-height: 1.4;
-          }
-          .mi:hover {
-            background: #efede6;
-          }
-          .mi svg {
-            color: #66645e;
-            flex: 0 0 16px;
-          }
-          .mi-danger,
-          .mi-danger svg {
-            color: #c2410c;
-          }
-          .sec {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            height: 28px;
-            padding: 0 2px 0 8px;
-          }
-          .sec .sec-add {
-            opacity: 0;
-            transition: opacity 0.12s;
-          }
-          .sec:hover .sec-add,
-          .sec .sec-add:focus-visible {
-            opacity: 1;
-          }
-          .irow {
-            position: relative;
-          }
-          .irow > .more {
-            background: transparent !important;
-          }
-          .irow:hover > .more,
-          .irow > .more:hover,
-          .irow:focus-within > .more {
-            color: #43413e;
-          }
-          .irow .more {
-            position: absolute;
-            right: 8px;
-            top: 8px;
-            width: 20px;
-            height: 20px;
-            border-radius: 6px;
-            opacity: 0;
-          }
-          .irow:hover .more,
-          .irow .more:focus-visible {
-            opacity: 1;
-          }
-          .irow:hover .rmeta {
-            visibility: hidden;
-          }
-          .irow .hst {
-            display: none;
-          }
-          .irow:hover .hst {
-            display: inline-flex;
-          }
-          .li {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            height: 36px;
-            padding: 0 8px;
-            border: 0;
-            border-radius: 6px;
-            background: transparent;
-            color: #43413e;
-            cursor: pointer;
-            text-align: left;
-            font-size: 14px;
-            line-height: 1.4;
-          }
-          .li:hover {
-            background: #efede6;
-          }
-          .irow:hover > .li:not(.li-on),
-          .irow:focus-within > .li:not(.li-on),
-          .irow.is-open > .li:not(.li-on) {
-            background: #efede6 !important;
-          }
-          .irow:hover > .li.li-on,
-          .irow:focus-within > .li.li-on,
-          .irow.is-open > .li.li-on {
-            background: #e8e6dc !important;
-          }
-          .li-on,
-          .li-on:hover {
-            background: #e8e6dc;
-          }
-          .area {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            height: 24px;
-            padding: 0 9px;
-            border-radius: 999px;
-            border: 0;
-            background: #e8f0fe;
-            color: #1d4ed8;
-            font-size: 12px;
-            cursor: pointer;
-            white-space: nowrap;
-          }
-          .area:hover {
-            background: #d6e4fd;
-          }
-          .tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            height: 24px;
-            padding: 0 8px;
-            border-radius: 999px;
-            border: 0;
-            background: var(--tag-tint);
-            color: var(--tag);
-            font:
-              10.5px "JetBrains Mono",
-              monospace;
-            cursor: pointer;
-            white-space: nowrap;
-          }
-          .tag:hover {
-            background: #e6ddfb;
-          }
-          .f-on {
-            box-shadow: inset 0 0 0 1.5px currentColor;
-          }
-          .sug {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            height: 24px;
-            padding: 0 9px 0 6px;
-            border-radius: 999px;
-            border: 1px dashed var(--ai-line);
-            background: #ffffff;
-            color: #4a4acf;
-            font-size: 12px;
-            cursor: pointer;
-            white-space: nowrap;
-          }
-          .sug:hover {
-            background: #f4f4fd;
-          }
-          .addc {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            height: 24px;
-            padding: 0 8px;
-            border-radius: 999px;
-            border: 0;
-            background: transparent;
-            color: #75726b;
-            font-size: 12px;
-            cursor: pointer;
-          }
-          .addc:hover {
-            background: #f0eee7;
-            color: #43413e;
-          }
-          .bar {
-            position: relative;
-            height: 4px;
-            border-radius: 2px;
-            background: #efede6;
-            overflow: hidden;
-          }
-          .bar > span {
-            position: absolute;
-            left: 0;
-            top: 0;
+            z-index: 80;
+            left: 42px;
             bottom: 0;
-            border-radius: 2px;
-            background: #5b5bd6;
+            width: var(--popover-w);
           }
-          .qrow {
-            position: relative;
-            display: flex;
+          .home-acct-avatar {
+            width: var(--tile-32);
+            height: var(--tile-32);
+            flex: 0 0 var(--tile-32);
+            border-radius: var(--radius-pill);
+            background: var(--accent-tint);
+            color: var(--accent);
+            display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 8px 10px;
-            border-radius: 10px;
-          }
-          .qrow:hover {
-            background: #faf9f5;
-          }
-          .qrow .qx {
-            opacity: 0;
-          }
-          .qrow:hover .qx,
-          .qrow .qx:focus-visible {
-            opacity: 1;
-          }
-          .lcard {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            padding: 16px;
-            border: 1px solid #e8e6dc;
-            border-radius: 12px;
-            background: #ffffff;
-            cursor: pointer;
-            text-align: left;
-            font: inherit;
-            color: #43413e;
-            transition:
-              border-color 0.12s,
-              box-shadow 0.12s;
-          }
-          .lcard:hover {
-            border-color: #d6d3c9;
-            box-shadow: 0 2px 8px rgba(31, 30, 29, 0.06);
-          }
-          .lcard .lgo {
-            opacity: 0;
-            transition: opacity 0.12s;
-          }
-          .lcard:hover .lgo {
-            opacity: 1;
-          }
-          .ttl {
+            justify-content: center;
             font-size: 16px;
             font-weight: 600;
-            line-height: 1.4;
-            color: #43413e;
           }
-          .starter {
-            display: flex;
+          .home-acct-plan {
+            height: var(--status);
+            padding: 0 var(--space-2);
+            border-radius: var(--radius-pill);
+            background: var(--fill);
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 500;
+            display: inline-flex;
             align-items: center;
-            gap: 10px;
-            width: 100%;
-            padding: 9px 12px;
-            border: 1px solid #e8e6dc;
-            border-radius: 10px;
-            background: #ffffff;
-            color: #43413e;
-            cursor: pointer;
-            text-align: left;
-            font: inherit;
-            font-size: 16px;
           }
-          .starter:hover {
-            background: #faf9f5;
-            border-color: #d6d3c9;
+          .home-main {
+            position: relative;
+            flex: 1 1 0;
+            min-width: 0;
+            height: 900px;
+            overflow-y: auto;
+            background: var(--bg);
           }
-          .starter .sgo {
-            margin-left: auto;
-            color: #5b5bd6;
-            opacity: 0;
+          .home-col {
+            width: var(--column-w);
+            margin: 0 auto;
+            padding: 196px 0 var(--space-12);
           }
-          .starter:hover .sgo {
-            opacity: 1;
+          .home-news {
+            display: flex;
+            justify-content: center;
+            margin-bottom: var(--space-4\.5);
           }
-          .fade {
-            -webkit-mask-image: linear-gradient(#000 60%, transparent);
-            mask-image: linear-gradient(#000 60%, transparent);
+          .home-news-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1\.5);
+            height: 26px;
+            padding: 0 var(--space-1) 0 var(--space-2\.5);
+            border-radius: var(--radius-pill);
+            background: var(--fill);
+            font-size: 12px;
+            color: var(--muted);
           }
-          .hue {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            border: 0;
-            padding: 0;
-            cursor: pointer;
-            box-shadow: inset 0 0 0 1px rgba(31, 30, 29, 0.08);
-          }
-          .hue-on {
-            box-shadow:
-              0 0 0 2px #ffffff,
-              0 0 0 4px #43413e;
-          }
-          .lnk {
+          .home-news-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1\.5);
             border: 0;
             background: transparent;
             padding: 0;
-            color: #4a4acf;
             font: inherit;
+            color: inherit;
             cursor: pointer;
           }
-          .lnk:hover {
-            color: #2f2fa8;
+          .home-hero {
+            margin: 0 0 var(--space-5);
+            text-align: center;
+            font-size: 26px;
+            font-weight: 600;
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+          }
+          .home-composer {
+            border: 1px solid var(--line-control);
+            border-radius: var(--radius-xl);
+            background: var(--surface);
+            box-shadow: var(--shadow-card);
+          }
+          .home-composer-field {
+            display: block;
+            padding: var(--space-3) var(--space-3\.5) var(--space-1);
+          }
+          .home-composer-field textarea {
+            width: 100%;
+            box-sizing: border-box;
+            resize: none;
+            border: 0;
+            outline: none;
+            background: transparent;
+            font: inherit;
+            font-size: 16px;
+            line-height: 1.5;
+            color: var(--ink);
+          }
+          .home-composer-bar {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+            padding: var(--space-1) var(--space-2) var(--space-2);
+          }
+          .home-chip {
+            height: var(--seg-h);
+            padding: 0 var(--space-2);
+            gap: var(--space-1\.5);
+            border: 0;
+            background: var(--fill);
+            color: var(--ink);
+            font-size: 12px;
+            cursor: pointer;
+          }
+          .home-chip:hover {
+            background: var(--hover);
+          }
+          .home-where-pop {
+            position: absolute;
+            z-index: 40;
+            left: 0;
+            top: var(--control-lg);
+            width: var(--popover-w);
+          }
+          .home-send {
+            width: var(--control-sm);
+            height: var(--control-sm);
+            margin-left: var(--space-1);
+            border: 0;
+            border-radius: var(--radius-pill);
+            color: var(--on-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+          }
+          .home-send:disabled {
+            cursor: default;
           }
           .hcap {
             font-size: 12px;
             line-height: 1.35;
             font-weight: 500;
-            color: #75726b;
-            margin-bottom: 6px;
+            color: var(--subtle);
+            margin-bottom: var(--space-1\.5);
           }
           .wrow {
             width: 100%;
             display: flex;
             align-items: center;
-            gap: 8px;
-            height: 36px;
-            padding: 0 10px;
+            gap: var(--space-2);
+            height: var(--row-h);
+            padding: 0 var(--space-2\.5);
             border: 0;
-            border-radius: 8px;
+            border-radius: var(--radius-md);
             background: transparent;
             text-align: left;
             cursor: pointer;
@@ -1088,10 +275,12 @@
             line-height: 1.4;
           }
           .wrow:hover {
-            background: #efede6;
+            background: var(--hover);
           }
           .wrow .go {
             opacity: 0;
+            flex: 0 0 auto;
+            color: var(--muted);
           }
           .wrow:hover .go {
             opacity: 1;
@@ -1100,137 +289,64 @@
             width: 100%;
             display: flex;
             align-items: center;
-            gap: 8px;
-            height: 36px;
-            padding: 0 8px;
+            gap: var(--space-2);
+            height: var(--row-h);
+            padding: 0 var(--space-2);
             border: 0;
-            border-radius: 6px;
+            border-radius: var(--radius-sm);
             background: transparent;
             text-align: left;
             cursor: pointer;
             font: inherit;
             font-size: 14px;
             line-height: 1.4;
-            color: #43413e;
+            color: var(--ink);
           }
           .rrow:hover {
-            background: #efede6;
+            background: var(--hover);
           }
-          .hm {
-            display: grid;
-            grid-template-rows: repeat(7, 10px);
-            grid-auto-flow: column;
-            grid-auto-columns: 10px;
-            gap: 3px;
-          }
-          .hm span,
-          .lg span {
-            width: 10px;
-            height: 10px;
-            border-radius: 2px;
-          }
-          .l0 {
-            background: #edebe4;
-          }
-          .l1 {
-            background: #d6d6f4;
-          }
-          .l2 {
-            background: #adadeb;
-          }
-          .l3 {
-            background: #8282de;
-          }
-          .l4 {
-            background: #5b5bd6;
-          }
-          .hm span:hover {
-            outline: 1.5px solid #4a4acf;
-            outline-offset: 1px;
-          }
-          .hmo {
-            display: grid;
-            grid-auto-flow: column;
-            grid-auto-columns: 10px;
-            gap: 3px;
-            height: 16px;
-            font-size: 11px;
-            color: #75726b;
+          .home-toast {
+            position: absolute;
+            bottom: var(--space-7);
+            transform: translateX(-50%);
+            z-index: 90;
             white-space: nowrap;
           }
-          .hmd {
-            display: grid;
-            grid-template-rows: repeat(7, 10px);
-            gap: 3px;
-            font-size: 10.5px;
-            line-height: 10px;
-            color: #75726b;
+          .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
           }
         </style>
       </helmet>
-      <div
-        onKeyDown="{{onKey}}"
-        tabindex="-1"
-        style="
-          position: relative;
-          outline: none;
-          font-family: Inter, system-ui, sans-serif;
-          color: #43413e;
-          background: #faf9f5;
-          font-size: 16px;
-          line-height: 1.5;
-          display: flex;
-          width: 1440px;
-          height: 900px;
-          overflow: hidden;
-        "
-      >
+      <div class="home-shell" onKeyDown="{{onKey}}" tabindex="-1">
         <!-- ТУЛБАР -->
-        <nav
-          aria-label="Основные разделы"
-          style="
-            flex: 0 0 48px;
-            height: 900px;
-            box-sizing: border-box;
-            padding: 10px 0;
-            background: #f4f3ee;
-            border-right: 1px solid #e8e6dc;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-          "
-        >
+        <nav class="rail home-rail" aria-label="Основные разделы">
           <button
-            class="ib toolbar ib-on tip tip-r"
+            class="icon-btn icon-btn-toolbar is-on tip tip-r"
             data-tip="Главная"
             aria-label="Главная"
             aria-pressed="true"
-            style="margin-bottom: 8px"
+            style="margin-bottom: var(--space-2)"
           >
-            <span
-              style="
-                width: 12px;
-                height: 12px;
-                border-radius: 50%;
-                background: #5b5bd6;
-                box-shadow: 0 0 10px rgba(91, 91, 214, 0.55);
-              "
-            ></span>
+            <span class="home-logo"></span>
           </button>
           <button
-            class="ib toolbar tip tip-r"
+            class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Папки и чаты"
             aria-label="Папки и чаты"
             aria-pressed="false"
           >
             <svg
+              class="icon"
               width="18"
               height="18"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.75"
+              stroke-width="var(--stroke-18)"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
@@ -1241,18 +357,19 @@
             </svg>
           </button>
           <button
-            class="ib toolbar tip tip-r"
+            class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Мои агенты"
             aria-label="Мои агенты"
             aria-pressed="false"
           >
             <svg
+              class="icon"
               width="18"
               height="18"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.75"
+              stroke-width="var(--stroke-18)"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
@@ -1264,18 +381,19 @@
             </svg>
           </button>
           <button
-            class="ib toolbar tip tip-r"
+            class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Библиотека агентов"
             aria-label="Библиотека агентов"
             aria-pressed="false"
           >
             <svg
+              class="icon"
               width="18"
               height="18"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.75"
+              stroke-width="var(--stroke-18)"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
@@ -1287,18 +405,19 @@
             </svg>
           </button>
           <button
-            class="ib toolbar tip tip-r"
+            class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Источники"
             aria-label="Источники"
             aria-pressed="false"
           >
             <svg
+              class="icon"
               width="18"
               height="18"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.75"
+              stroke-width="var(--stroke-18)"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
@@ -1311,18 +430,19 @@
           </button>
           <div style="flex: 1 1 0"></div>
           <button
-            class="ib toolbar tip tip-r"
+            class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Настройки"
             aria-label="Настройки"
             aria-pressed="false"
           >
             <svg
+              class="icon"
               width="18"
               height="18"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.75"
+              stroke-width="var(--stroke-18)"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
@@ -1333,293 +453,183 @@
               <circle cx="12" cy="12" r="3"></circle>
             </svg>
           </button>
-          <span style="position: relative; display: inline-flex"
-            ><button
+          <span style="position: relative; display: inline-flex">
+            <button
               onClick="{{toggleAcct}}"
-              class="ib toolbar tip tip-r"
+              class="icon-btn icon-btn-toolbar tip tip-r"
               data-tip="Аккаунт"
               aria-label="Аккаунт"
               aria-haspopup="menu"
               aria-expanded="{{acctOpen}}"
             >
-              <span
-                style="
-                  width: 24px;
-                  height: 24px;
-                  border-radius: 50%;
-                  background: #e8e6dc;
-                  color: #66645e;
-                  display: inline-flex;
-                  align-items: center;
-                  justify-content: center;
-                  font-size: 11px;
-                  font-weight: 600;
-                "
-                >{{acctInit}}</span
-              ></button
-            ><sc-if value="{{acctOpen}}" hint-placeholder-val="{{ false }}"
-              ><div onClick="{{toggleAcct}}" style="position: fixed; inset: 0; z-index: 79"></div>
-              <div
-                class="pick"
-                role="menu"
-                aria-label="Аккаунт"
-                style="z-index: 80; left: 42px; bottom: 0; width: 248px; padding: 4px"
-              >
-                <div
-                  style="
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
-                    padding: 8px 8px 10px;
-                    border-bottom: 1px solid #f0eee7;
-                    margin-bottom: 4px;
-                  "
-                >
-                  <span
-                    style="
-                      width: 32px;
-                      height: 32px;
-                      flex: 0 0 32px;
-                      border-radius: 50%;
-                      background: #eeeefb;
-                      color: #5b5bd6;
-                      display: inline-flex;
-                      align-items: center;
-                      justify-content: center;
-                      font-size: 16px;
-                      font-weight: 600;
-                    "
-                    >{{acctInit}}</span
-                  ><span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column"
-                    ><span style="font-size: 16px; font-weight: 500">{{acctName}}</span
-                    ><span
-                      style="
-                        font-size: 12px;
-                        line-height: 1.35;
-                        color: #75726b;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                      "
+              <span class="home-avatar">{{acctInit}}</span>
+            </button>
+            <sc-if value="{{acctOpen}}" hint-placeholder-val="{{ false }}">
+              <div onClick="{{toggleAcct}}" style="position: fixed; inset: 0; z-index: 79"></div>
+              <div class="pop menu home-acct-pop" role="menu" aria-label="Аккаунт">
+                <div class="menu-account-head">
+                  <span class="home-acct-avatar">{{acctInit}}</span>
+                  <span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+                    <span style="font-size: 16px; font-weight: 500">{{acctName}}</span>
+                    <span
+                      class="truncate"
+                      style="font-size: 12px; line-height: 1.35; color: var(--subtle)"
                       >dmitry@example.com</span
-                    ></span
-                  ><span
-                    style="
-                      height: 20px;
-                      padding: 0 7px;
-                      border-radius: 999px;
-                      background: #f0eee7;
-                      color: #66645e;
-                      font-size: 11px;
-                      font-weight: 500;
-                      display: inline-flex;
-                      align-items: center;
-                    "
-                    >{{acctPlan}}</span
-                  >
+                    >
+                  </span>
+                  <span class="home-acct-plan">{{acctPlan}}</span>
                 </div>
-                <button onClick="{{acctProfile}}" class="mi" role="menuitem">
+                <button onClick="{{acctProfile}}" class="row" role="menuitem">
                   <svg
+                    class="icon"
                     width="16"
                     height="16"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="1.95"
+                    stroke-width="var(--stroke-16)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
                   >
                     <circle cx="12" cy="8.5" r="3.5"></circle>
-                    <path d="M5 19.5a7 7 0 0 1 14 0"></path></svg
-                  >Профиль</button
-                ><sc-if value="{{acctCanUp}}" hint-placeholder-val="{{ true }}"
-                  ><button onClick="{{acctUpgrade}}" class="mi" role="menuitem">
+                    <path d="M5 19.5a7 7 0 0 1 14 0"></path>
+                  </svg>
+                  <span class="row-title">Профиль</span>
+                </button>
+                <sc-if value="{{acctCanUp}}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{acctUpgrade}}" class="row" role="menuitem">
                     <svg
+                      class="icon"
                       width="16"
                       height="16"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="1.95"
+                      stroke-width="var(--stroke-16)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
                     >
                       <path
                         d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"
-                      ></path></svg
-                    >Улучшить тариф
-                  </button></sc-if
-                >
-                <div style="height: 1px; background: #f0eee7; margin: 4px 0"></div>
-                <button onClick="{{acctLogout}}" class="mi" role="menuitem">
+                      ></path>
+                    </svg>
+                    <span class="row-title">Улучшить тариф</span>
+                  </button>
+                </sc-if>
+                <hr class="divider" />
+                <button onClick="{{acctLogout}}" class="row" role="menuitem">
                   <svg
+                    class="icon"
                     width="16"
                     height="16"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="1.95"
+                    stroke-width="var(--stroke-16)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
                   >
                     <path d="M14 4h3.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14"></path>
                     <path d="M10 8l-4 4 4 4"></path>
-                    <path d="M6 12h9"></path></svg
-                  >Выйти
+                    <path d="M6 12h9"></path>
+                  </svg>
+                  <span class="row-title">Выйти</span>
                 </button>
-              </div></sc-if
-            ></span
-          >
+              </div>
+            </sc-if>
+          </span>
         </nav>
 
         <!-- ГЛАВНАЯ: всё вокруг нового сообщения; рядом только то, что ждёт вас, и немного недавнего -->
-        <main
-          aria-label="Главная"
-          style="
-            position: relative;
-            flex: 1 1 0;
-            min-width: 0;
-            height: 900px;
-            overflow-y: auto;
-            background: #faf9f5;
-          "
-        >
-          <div style="width: 720px; margin: 0 auto; padding: 196px 0 48px">
-            <sc-if value="{{newsOn}}" hint-placeholder-val="{{ true }}"
-              ><div style="display: flex; justify-content: center; margin-bottom: 18px">
-                <span
-                  style="
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 6px;
-                    height: 26px;
-                    padding: 0 4px 0 10px;
-                    border-radius: 999px;
-                    background: #f0eee7;
-                    font-size: 12px;
-                    color: #66645e;
-                  "
-                  ><button
-                    onClick="{{readNews}}"
-                    style="
-                      display: inline-flex;
-                      align-items: center;
-                      gap: 6px;
-                      border: 0;
-                      background: transparent;
-                      padding: 0;
-                      font: inherit;
-                      color: inherit;
-                      cursor: pointer;
-                    "
-                  >
+        <main class="home-main" aria-label="Главная">
+          <div class="home-col">
+            <sc-if value="{{newsOn}}" hint-placeholder-val="{{ true }}">
+              <div class="home-news">
+                <span class="home-news-pill">
+                  <button onClick="{{readNews}}" class="home-news-btn">
                     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                       <defs>
                         <radialGradient id="qa-n">
-                          <stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop>
-                          <stop offset="1" stop-color="#5B5BD6" stop-opacity="0"></stop>
+                          <stop
+                            offset="0"
+                            stop-color="var(--accent-glow)"
+                            stop-opacity=".55"
+                          ></stop>
+                          <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
                         </radialGradient>
                       </defs>
                       <circle cx="12" cy="12" r="11" fill="url(#qa-n)"></circle>
                       <path
                         d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                        fill="#5B5BD6"
-                        stroke="#5B5BD6"
+                        fill="var(--accent)"
+                        stroke="var(--accent)"
                         stroke-width="1.6"
                         stroke-linejoin="round"
                       ></path>
-                      <circle cx="12.3" cy="11.8" r="3.2" fill="#5B5BD6"></circle></svg
-                    >Новое в 0.9: параллельные агенты в запуске графа</button
-                  ><button
+                      <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle>
+                    </svg>
+                    Новое в 0.9: параллельные агенты в запуске графа
+                  </button>
+                  <button
                     onClick="{{hideNews}}"
-                    class="ib tip tip-b"
+                    class="icon-btn tip tip-b"
                     data-tip="Скрыть"
                     aria-label="Скрыть"
-                    style="width: 20px; height: 20px; border-radius: 50%"
+                    style="
+                      width: var(--status);
+                      height: var(--status);
+                      border-radius: var(--radius-pill);
+                    "
                   >
                     <svg
+                      class="icon"
                       width="12"
                       height="12"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="2.6"
+                      stroke-width="var(--stroke-12)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
                     >
                       <path d="M7 7l10 10M17 7 7 17"></path>
-                    </svg></button
-                ></span></div
-            ></sc-if>
-            <h1
-              style="
-                margin: 0 0 20px;
-                text-align: center;
-                font-size: 26px;
-                font-weight: 600;
-                line-height: 1.25;
-                letter-spacing: -0.015em;
-              "
-            >
-              {{greet}}
-            </h1>
-            <div style="position: relative; width: 720px; margin: 0 auto">
-              <div
-                style="
-                  border: 1px solid #dad8ce;
-                  border-radius: 14px;
-                  background: #ffffff;
-                  box-shadow: 0 1px 3px rgba(31, 30, 29, 0.12);
-                "
-              >
-                <label style="display: block; padding: 12px 14px 4px"
-                  ><span
-                    style="
-                      position: absolute;
-                      width: 1px;
-                      height: 1px;
-                      overflow: hidden;
-                      clip: rect(0 0 0 0);
-                    "
-                    >Сообщение агенту</span
-                  ><textarea
+                    </svg>
+                  </button>
+                </span>
+              </div>
+            </sc-if>
+            <h1 class="home-hero">{{greet}}</h1>
+            <div style="position: relative; width: var(--column-w); margin: 0 auto">
+              <div class="home-composer">
+                <label class="home-composer-field">
+                  <span class="sr-only">Сообщение агенту</span>
+                  <textarea
                     rows="2"
                     value="{{draft}}"
                     onChange="{{onDraft}}"
                     onKeyDown="{{onDraftKey}}"
                     autofocus="true"
                     placeholder="С чего начнём? # — документ или источник"
-                    style="
-                      width: 100%;
-                      box-sizing: border-box;
-                      resize: none;
-                      border: 0;
-                      outline: none;
-                      background: transparent;
-                      font: inherit;
-                      font-size: 16px;
-                      line-height: 1.5;
-                      color: #43413e;
-                    "
                   ></textarea>
                 </label>
-                <div style="display: flex; align-items: center; gap: 4px; padding: 4px 8px 8px">
+                <div class="home-composer-bar">
                   <button
-                    class="ib tip tip-t"
+                    class="icon-btn tip tip-t"
                     data-tip="Прикрепить файл"
                     aria-label="Прикрепить файл"
                   >
                     <svg
+                      class="icon"
                       width="16"
                       height="16"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="1.95"
+                      stroke-width="var(--stroke-16)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
@@ -1627,73 +637,84 @@
                       <path
                         d="m20 11.5-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"
                       ></path>
-                    </svg></button
-                  ><span style="position: relative; display: inline-flex"
-                    ><button
+                    </svg>
+                  </button>
+                  <span style="position: relative; display: inline-flex">
+                    <button
                       onClick="{{toggleWhere}}"
                       aria-haspopup="listbox"
                       aria-expanded="{{whereOpen}}"
-                      class="chip tip tip-t"
+                      class="chip home-chip tip tip-t"
                       data-tip="Где создать чат"
-                      style="font-size: 12px"
                     >
                       <span
-                        style="width: 16px; height: 16px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 600; background: {{where.tint}}; color: {{where.hue}}"
+                        class="tile"
+                        style="width: var(--icon-md); height: var(--icon-md); border-radius: var(--radius-xs); font-size: 9.5px; background: {{where.tint}}; color: {{where.hue}}"
                         >{{where.init}}</span
                       >{{where.name}}<svg
+                        class="icon"
                         width="12"
                         height="12"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="#75726B"
-                        stroke-width="2.6"
+                        stroke="var(--subtle)"
+                        stroke-width="var(--stroke-12)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
                       >
                         <path d="m6 9 6 6 6-6"></path>
-                      </svg></button
-                    ><sc-if value="{{whereOpen}}" hint-placeholder-val="{{ false }}"
-                      ><div
+                      </svg>
+                    </button>
+                    <sc-if value="{{whereOpen}}" hint-placeholder-val="{{ false }}">
+                      <div
                         onClick="{{toggleWhere}}"
                         style="position: fixed; inset: 0; z-index: 39"
                       ></div>
                       <div
-                        class="pick"
+                        class="pop menu home-where-pop"
                         role="listbox"
                         aria-label="Где создать чат"
-                        style="left: 0; top: 34px; width: 240px; padding: 4px"
                       >
-                        <sc-for list="{{whereList}}" as="o" hint-placeholder-count="4"
-                          ><button
+                        <sc-for list="{{whereList}}" as="o" hint-placeholder-count="4">
+                          <button
                             onClick="{{o.pick}}"
-                            class="mi"
+                            class="row"
                             role="option"
                             aria-selected="{{o.on}}"
                           >
                             <span
-                              style="width: 18px; height: 18px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; background: {{o.tint}}; color: {{o.hue}}"
+                              class="tile tile-xs"
+                              style="background: {{o.tint}}; color: {{o.hue}}"
                               >{{o.init}}</span
-                            ><span style="flex: 1 1 0">{{o.name}}</span
-                            ><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"
-                              ><span style="display: inline-flex; color: #4a4acf"
-                                ><svg
+                            >
+                            <span class="row-title">{{o.name}}</span>
+                            <sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}">
+                              <span style="display: inline-flex; color: var(--accent-ink)">
+                                <svg
+                                  class="icon"
                                   width="16"
                                   height="16"
                                   viewBox="0 0 24 24"
                                   fill="none"
                                   stroke="currentColor"
-                                  stroke-width="1.95"
+                                  stroke-width="var(--stroke-16)"
                                   stroke-linecap="round"
                                   stroke-linejoin="round"
                                   aria-hidden="true"
                                 >
-                                  <path d="m5 12 4.5 4.5L19 7"></path></svg></span
-                            ></sc-if></button
-                        ></sc-for></div></sc-if
-                  ></span>
-                  <button class="chip tip tip-t" data-tip="Источники" style="font-size: 12px">
+                                  <path d="m5 12 4.5 4.5L19 7"></path>
+                                </svg>
+                              </span>
+                            </sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                  </span>
+                  <button class="chip home-chip tip tip-t" data-tip="Источники">
                     <svg
+                      class="icon"
                       width="16"
                       height="16"
                       viewBox="0 0 24 24"
@@ -1707,14 +728,17 @@
                       <path d="M12 7v14"></path>
                       <path
                         d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-                      ></path></svg
-                    >Все источники<svg
+                      ></path>
+                    </svg>
+                    Все источники
+                    <svg
+                      class="icon"
                       width="12"
                       height="12"
                       viewBox="0 0 24 24"
                       fill="none"
-                      stroke="#75726B"
-                      stroke-width="2.6"
+                      stroke="var(--subtle)"
+                      stroke-width="var(--stroke-12)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
@@ -1724,82 +748,83 @@
                   </button>
                   <div style="flex: 1 1 0"></div>
                   <button
-                    class="chip tip tip-t"
+                    class="chip home-chip tip tip-t"
                     data-tip="Оркестратор"
-                    style="font-size: 12px; padding-left: 5px"
+                    style="padding-left: 5px"
                   >
                     <span
-                      style="
-                        width: 18px;
-                        height: 18px;
-                        border-radius: 5px;
-                        display: inline-flex;
-                        align-items: center;
-                        justify-content: center;
-                        font-size: 10px;
-                        font-weight: 600;
-                        background: #eeeefb;
-                        color: #5b5bd6;
-                      "
+                      class="tile tile-xs"
+                      style="background: var(--accent-tint); color: var(--accent)"
                       >У</span
                     >Универсальный<svg
+                      class="icon"
                       width="12"
                       height="12"
                       viewBox="0 0 24 24"
                       fill="none"
-                      stroke="#75726B"
-                      stroke-width="2.6"
+                      stroke="var(--subtle)"
+                      stroke-width="var(--stroke-12)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
                     >
                       <path d="m6 9 6 6 6-6"></path>
-                    </svg></button
-                  ><span
+                    </svg>
+                  </button>
+                  <span
                     aria-hidden="true"
-                    style="width: 1px; height: 16px; background: var(--line-strong)"
-                  ></span
-                  ><button
-                    class="chip tip tip-t"
+                    style="width: 1px; height: var(--icon-md); background: var(--line-strong)"
+                  ></span>
+                  <button
+                    class="chip home-chip tip tip-t"
                     data-tip="Модель"
-                    style="font-size: 12px; color: #4a4acf"
+                    style="color: var(--accent-ink)"
                   >
                     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                       <defs>
                         <radialGradient id="qa-h">
-                          <stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop>
-                          <stop offset="1" stop-color="#5B5BD6" stop-opacity="0"></stop>
+                          <stop
+                            offset="0"
+                            stop-color="var(--accent-glow)"
+                            stop-opacity=".55"
+                          ></stop>
+                          <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
                         </radialGradient>
                       </defs>
                       <circle cx="12" cy="12" r="11" fill="url(#qa-h)"></circle>
                       <path
                         d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                        fill="#5B5BD6"
-                        stroke="#5B5BD6"
+                        fill="var(--accent)"
+                        stroke="var(--accent)"
                         stroke-width="1.6"
                         stroke-linejoin="round"
                       ></path>
-                      <circle cx="12.3" cy="11.8" r="3.2" fill="#5B5BD6"></circle></svg
-                    >Auto<svg
+                      <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle>
+                    </svg>
+                    Auto
+                    <svg
+                      class="icon"
                       width="12"
                       height="12"
                       viewBox="0 0 24 24"
                       fill="none"
-                      stroke="#75726B"
-                      stroke-width="2.6"
+                      stroke="var(--subtle)"
+                      stroke-width="var(--stroke-12)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
                     >
                       <path d="m6 9 6 6 6-6"></path>
-                    </svg></button
-                  ><button
-                    class="ib tip tip-t"
+                    </svg>
+                  </button>
+                  <button
+                    class="icon-btn tip tip-t"
                     data-tip="Голосовой ввод"
                     aria-label="Голосовой ввод"
-                    style="border-radius: 999px; flex: 0 0 30px"
+                    style="border-radius: var(--radius-pill)"
                   >
                     <svg
+                      class="icon"
                       width="18"
                       height="18"
                       viewBox="0 0 24 24"
@@ -1813,22 +838,24 @@
                       <path d="M12 19v3"></path>
                       <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
                       <rect x="9" y="2" width="6" height="13" rx="3"></rect>
-                    </svg></button
-                  ><button
+                    </svg>
+                  </button>
+                  <button
                     onClick="{{send}}"
-                    class="tip tip-t"
+                    class="home-send tip tip-t"
                     data-tip="Отправить · Enter"
                     aria-label="Отправить"
                     disabled="{{cantSend}}"
-                    style="width: 30px; height: 30px; margin-left: 4px; border: 0; border-radius: 50%; background: {{sendBg}}; color: #FAF9F5; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"
+                    style="background: {{sendBg}}"
                   >
                     <svg
+                      class="icon"
                       width="16"
                       height="16"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="1.95"
+                      stroke-width="var(--stroke-16)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
@@ -1840,118 +867,124 @@
                 </div>
               </div>
             </div>
-            <sc-if value="{{hasWait}}" hint-placeholder-val="{{ true }}"
-              ><div
+            <sc-if value="{{hasWait}}" hint-placeholder-val="{{ true }}">
+              <div
                 aria-label="Ждёт вас"
-                style="display: flex; flex-direction: column; gap: 2px; margin-top: 12px"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: var(--space-0\.5);
+                  margin-top: var(--space-3);
+                "
               >
-                <sc-for list="{{waits}}" as="w" hint-placeholder-count="2"
-                  ><button onClick="{{w.open}}" class="wrow">
-                    <sc-if value="{{w.isWait}}" hint-placeholder-val="{{ true }}"
-                      ><svg
-                        class="tip tip-t"
+                <sc-for list="{{waits}}" as="w" hint-placeholder-count="2">
+                  <button onClick="{{w.open}}" class="wrow">
+                    <sc-if value="{{w.isWait}}" hint-placeholder-val="{{ true }}">
+                      <svg
+                        class="status tip tip-t"
                         viewBox="0 0 30 30"
                         data-tip="Ждёт вас"
                         aria-label="Ждёт вас"
-                        style="width: 20px; height: 20px; flex: 0 0 20px; display: block"
                       >
-                        <circle cx="15" cy="15" r="13" fill="#FCEFD6"></circle>
+                        <circle cx="15" cy="15" r="13" fill="var(--wait-tint)"></circle>
                         <path
                           d="M9 9.2a3 3 0 1 1 4.4 2.6c-.8.5-1.4 1-1.4 2M12 17.4v.5"
                           transform="translate(3 3)"
                           fill="none"
-                          stroke="#8A5A0B"
-                          stroke-width="1.95"
+                          stroke="var(--wait-ink)"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
-                        ></path></svg></sc-if
-                    ><sc-if value="{{w.isErr}}" hint-placeholder-val="{{ false }}"
-                      ><svg
-                        class="tip tip-t"
+                        ></path>
+                      </svg>
+                    </sc-if>
+                    <sc-if value="{{w.isErr}}" hint-placeholder-val="{{ false }}">
+                      <svg
+                        class="status tip tip-t"
                         viewBox="0 0 30 30"
                         data-tip="Ошибка"
                         aria-label="Ошибка"
-                        style="width: 20px; height: 20px; flex: 0 0 20px; display: block"
                       >
-                        <circle cx="15" cy="15" r="13" fill="#FBE4E1"></circle>
+                        <circle cx="15" cy="15" r="13" fill="var(--danger-tint)"></circle>
                         <path
                           d="M12 7.5v6.2M12 17.2v.6"
                           transform="translate(3 3)"
                           fill="none"
-                          stroke="#C2410C"
-                          stroke-width="1.95"
+                          stroke="var(--danger)"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
-                        ></path></svg></sc-if
-                    ><span
-                      style="
-                        flex: 0 1 auto;
-                        min-width: 0;
-                        color: #43413e;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                      "
+                        ></path>
+                      </svg>
+                    </sc-if>
+                    <span class="truncate" style="flex: 0 1 auto; color: var(--ink)"
                       >{{w.title}}</span
-                    ><span
-                      style="
-                        flex: 1 1 0;
-                        min-width: 0;
-                        color: #75726b;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                      "
+                    >
+                    <span class="truncate" style="flex: 1 1 0; color: var(--subtle)"
                       >{{w.what}}</span
-                    ><span class="go" style="flex: 0 0 auto; color: #66645e">{{w.cta}}</span>
-                  </button></sc-for
-                >
-              </div></sc-if
-            >
-            <div style="margin-top: 32px">
+                    >
+                    <span class="go">{{w.cta}}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+            <div style="margin-top: var(--space-8)">
               <section aria-label="Недавнее">
                 <div class="hcap">Недавнее</div>
-                <div style="display: flex; flex-direction: column; gap: 1px; margin: 0 -8px">
-                  <sc-for list="{{recent}}" as="r" hint-placeholder-count="4"
-                    ><button onClick="{{r.open}}" class="rrow">
-                      <span style="display: inline-flex; color: #75726b"
-                        ><sc-if value="{{r.kChat}}" hint-placeholder-val="{{ true }}"
-                          ><svg
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    gap: 1px;
+                    margin: 0 calc(var(--space-2) * -1);
+                  "
+                >
+                  <sc-for list="{{recent}}" as="r" hint-placeholder-count="4">
+                    <button onClick="{{r.open}}" class="rrow">
+                      <span style="display: inline-flex; color: var(--subtle)">
+                        <sc-if value="{{r.kChat}}" hint-placeholder-val="{{ true }}">
+                          <svg
+                            class="icon"
                             width="16"
                             height="16"
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
                           >
                             <path
                               d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-                            /></svg></sc-if
-                        ><sc-if value="{{r.kRun}}" hint-placeholder-val="{{ false }}"
-                          ><svg
+                            />
+                          </svg>
+                        </sc-if>
+                        <sc-if value="{{r.kRun}}" hint-placeholder-val="{{ false }}">
+                          <svg
+                            class="icon"
                             width="16"
                             height="16"
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
-                            style="display: block"
                           >
                             <path
                               d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-                            /></svg></sc-if
-                        ><sc-if value="{{r.kDoc}}" hint-placeholder-val="{{ false }}"
-                          ><svg
+                            />
+                          </svg>
+                        </sc-if>
+                        <sc-if value="{{r.kDoc}}" hint-placeholder-val="{{ false }}">
+                          <svg
+                            class="icon"
                             width="16"
                             height="16"
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -1959,83 +992,69 @@
                             <path
                               d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"
                             ></path>
-                            <path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"></path></svg></sc-if></span
-                      ><span
-                        style="
-                          flex: 0 1 auto;
-                          min-width: 0;
-                          white-space: nowrap;
-                          overflow: hidden;
-                          text-overflow: ellipsis;
-                        "
-                        >{{r.title}}</span
-                      ><sc-if value="{{r.sWork}}" hint-placeholder-val="{{ false }}"
-                        ><span
-                          class="tip tip-t spin"
+                            <path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"></path>
+                          </svg>
+                        </sc-if>
+                      </span>
+                      <span class="truncate" style="flex: 0 1 auto">{{r.title}}</span>
+                      <sc-if value="{{r.sWork}}" hint-placeholder-val="{{ false }}">
+                        <span
+                          class="spin tip tip-t"
                           data-tip="Работает · шаг 3 из 5"
                           aria-label="Работает"
-                          style="
-                            width: 14px;
-                            height: 14px;
-                            flex: 0 0 14px;
-                            box-sizing: border-box;
-                            border-radius: 50%;
-                            border: 2px solid #dad8ce;
-                            border-top-color: #5b5bd6;
-                          "
-                        ></span></sc-if
-                      ><sc-if value="{{r.sNew}}" hint-placeholder-val="{{ false }}"
-                        ><svg
-                          class="tip tip-t"
+                        ></span>
+                      </sc-if>
+                      <sc-if value="{{r.sNew}}" hint-placeholder-val="{{ false }}">
+                        <svg
+                          class="status tip tip-t"
                           viewBox="0 0 30 30"
                           data-tip="Новый ответ"
                           aria-label="Новое"
-                          style="width: 20px; height: 20px; flex: 0 0 20px; display: block"
                         >
-                          <circle cx="15" cy="15" r="13" fill="#E5EEFC"></circle>
+                          <circle cx="15" cy="15" r="13" fill="var(--info-tint)"></circle>
                           <g
                             transform="translate(3 3)"
                             fill="none"
-                            stroke="#2563EB"
-                            stroke-width="1.95"
+                            stroke="var(--info)"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                           >
                             <path d="M12 6v2.6M12 15.4v2.6M6 12h2.6M15.4 12h2.6"></path>
                             <path
                               d="m7.2 7.2 1.8 1.8M15 15l1.8 1.8M16.8 7.2l-1.8 1.8M9 15l-1.8 1.8"
                             ></path>
-                          </g></svg></sc-if
-                      ><span style="flex: 1 1 0; min-width: 8px"></span
-                      ><span
+                          </g>
+                        </svg>
+                      </sc-if>
+                      <span style="flex: 1 1 0; min-width: var(--space-2)"></span>
+                      <span
                         style="
                           flex: 0 0 auto;
-                          color: #75726b;
+                          color: var(--subtle);
                           font-size: 12px;
                           line-height: 1.35;
                           white-space: nowrap;
                         "
                         >{{r.folder}} · {{r.when}}</span
                       >
-                    </button></sc-for
-                  >
+                    </button>
+                  </sc-for>
                 </div>
               </section>
             </div>
           </div>
         </main>
         <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
-          <div
-            role="status"
-            style="position: absolute; left: {{toastX}}px; bottom: 28px; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 8px 0 14px; border-radius: 10px; background: #43413E; color: #FAF9F5; font-size: 14px; line-height: 1.4; box-shadow: 0 8px 24px rgba(31,30,29,0.2); white-space: nowrap"
-          >
-            {{toast}}<sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}"
-              ><button
+          <div class="toast home-toast" role="status" style="left: {{toastX}}px">
+            {{toast}}
+            <sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}">
+              <button
                 onClick="{{undo}}"
                 style="
                   height: 26px;
-                  padding: 0 8px;
+                  padding: 0 var(--space-2);
                   border: 0;
-                  border-radius: 6px;
+                  border-radius: var(--radius-sm);
                   background: transparent;
                   color: var(--ai-line);
                   font: inherit;
@@ -2044,14 +1063,14 @@
                 "
               >
                 Отменить
-              </button></sc-if
-            ><span style="width: 4px"></span>
+              </button>
+            </sc-if>
           </div>
         </sc-if>
       </div>
     </x-dc>
     <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
-      const HUES = [['#5B5BD6', '#EEEEFB'], ['var(--teal)', 'var(--teal-tint)'], ['var(--csv)', '#E7F6EC'], ['var(--amber)', '#FEF3E2'], ['#C2410C', '#FBEFE7'], ['#BE185D', '#FCE7F3'], ['#7C3AED', '#F3E8FF'], ['#475569', '#EEF0F3']];
+      const HUES = [['var(--accent)', 'var(--accent-tint)'], ['var(--teal)', 'var(--teal-tint)'], ['var(--csv)', 'var(--csv-tint)'], ['var(--amber)', 'var(--amber-tint)'], ['#C2410C', '#FBEFE7'], ['var(--rose)', 'var(--rose-tint)'], ['var(--tag)', 'var(--tag-tint)'], ['var(--slate)', 'var(--slate-tint)']];
       const FOLDERS = [
         { id: 'ml', name: 'ML-курсовая', h: 0, when: '14:20', wait: 'Аналитик ждёт подтверждения плана' },
         { id: 'art', name: 'Статья в журнал', h: 3, when: '13:05' },
@@ -2106,12 +1125,12 @@
           const W = fOf(st.where);
           const send = () => { const t = st.draft.trim(); if (!t) return; this.setState({ draft: '' }); this.flash('Чат создан в «' + W.name + '»'); };
           const waits = WAITS.filter((w) => !st.done[w.id]).map((w) => ({ ...w, cls: 'wcard' + (w.isErr ? ' err' : ''), run: w.kind === 'run', chat: w.kind === 'chat', isWait: !w.isErr,
-            icColor: w.kind === 'run' ? '#5B5BD6' : '#66645E', textColor: w.isErr ? '#9F2D1F' : '#8A5A0B',
+            icColor: w.kind === 'run' ? 'var(--accent)' : 'var(--muted)', textColor: w.isErr ? 'var(--danger)' : 'var(--wait-ink)',
             open: () => { this.setState({ done: { ...st.done, [w.id]: true } }); this.flash('Открыт «' + w.title.split(' · ')[0] + '»'); } }));
           const recent = RECENT.slice(0, 4).map((r) => {
             const f = fOf(r.f);
             return { title: r.title, folder: f.name, fHue: HUES[f.h][0], when: r.when, kChat: r.kind === 'chat', kRun: r.kind === 'run', kDoc: r.kind === 'doc',
-              icColor: r.kind === 'run' ? '#5B5BD6' : r.kind === 'doc' ? 'var(--amber)' : '#66645E', fw: r.s === 'new' ? 600 : 400, sWork: r.s === 'work', sNew: r.s === 'new',
+              icColor: r.kind === 'run' ? 'var(--accent)' : r.kind === 'doc' ? 'var(--amber)' : 'var(--muted)', fw: r.s === 'new' ? 600 : 400, sWork: r.s === 'work', sNew: r.s === 'new',
               open: () => this.flash('Открыт «' + r.title + '»') };
           });
           const msgs = CELLS.reduce((a, c) => a + c.n, 0);
@@ -2124,11 +1143,11 @@
             greet: h < 6 ? 'Доброй ночи, Дмитрий' : h < 12 ? 'Доброе утро, Дмитрий' : h < 18 ? 'Добрый день, Дмитрий' : 'Добрый вечер, Дмитрий',
             draft: st.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
             onDraftKey: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } },
-            send, cantSend: !st.draft.trim(), sendBg: st.draft.trim() ? '#43413E' : '#C9C6BB',
+            send, cantSend: !st.draft.trim(), sendBg: st.draft.trim() ? 'var(--ink)' : 'var(--line-check)',
             where: { name: W.name, init: W.name[0], hue: HUES[W.h][0], tint: HUES[W.h][1] }, whereOpen: st.whereOpen, toggleWhere: () => this.setState({ whereOpen: !st.whereOpen }),
             whereList: [NONE, ...FOLDERS].map((f) => ({ name: f.name, init: f.name[0], hue: HUES[f.h][0], tint: HUES[f.h][1], on: f.id === st.where, pick: () => this.setState({ where: f.id, whereOpen: false }) })),
             hasWait: waits.length > 0, waits, waitN: String(waits.length),
-            rtabs: [['all', 'Всё'], ['chats', 'Чаты'], ['docs', 'Документы']].map(([k, l]) => ({ l, on: st.tab === k, cls: st.tab === k ? 'seg-on' : '', pick: () => this.setState({ tab: k }) })),
+            rtabs: [['all', 'Всё'], ['chats', 'Чаты'], ['docs', 'Документы']].map(([k, l]) => ({ l, on: st.tab === k, cls: 'seg-btn' + (st.tab === k ? ' is-on' : ''), pick: () => this.setState({ tab: k }) })),
             recent,
             folders: FOLDERS.map((f) => ({ name: f.name, init: f.name[0], hue: HUES[f.h][0], tint: HUES[f.h][1], when: f.when, wait: !!f.wait && !st.done.w1, waitTip: f.wait || '',
               open: () => this.flash('Открыта папка «' + f.name + '»') })),

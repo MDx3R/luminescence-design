@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <title>Источники</title>
     <script src="./support.js"></script>
+    <link rel="stylesheet" href="ds/luminescence/components/bundle.css" />
   </head>
   <body>
     <x-dc>
@@ -16,13 +17,14 @@
         <style>
           body {
             margin: 0;
-            background: #faf9f5;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Inter, system-ui, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
           }
           a {
-            color: #4a4acf;
-          }
-          a:hover {
-            color: #2f2fa8;
+            color: var(--accent-ink);
           }
           button {
             font-family: inherit;
@@ -30,13 +32,8 @@
           button:focus-visible,
           input:focus-visible,
           textarea:focus-visible {
-            outline: 2px solid #5b5bd6;
-            outline-offset: 2px;
-          }
-          @media (max-width: 900px) {
-            .lum-side {
-              display: none !important;
-            }
+            outline: var(--focus-ring) solid var(--accent);
+            outline-offset: var(--focus-ring);
           }
           .tip {
             position: relative;
@@ -47,771 +44,138 @@
             position: absolute;
             z-index: 60;
             white-space: nowrap;
-            padding: 4px 8px;
-            border-radius: 6px;
-            background: #43413e;
-            color: #faf9f5;
+            padding: var(--space-1) var(--space-2);
+            border-radius: var(--radius-sm);
+            background: var(--ink);
+            color: var(--on-ink);
             font:
-              500 12px/1.35 Inter,
+              500 12px/1.3 Inter,
               system-ui,
               sans-serif;
             pointer-events: none;
           }
           .tip-r:hover::after,
           .tip-r:focus-visible::after {
-            left: calc(100% + 8px);
+            left: calc(100% + var(--space-1\.5));
             top: 50%;
             transform: translateY(-50%);
           }
           .tip-b:hover::after,
           .tip-b:focus-visible::after {
-            top: calc(100% + 6px);
+            top: calc(100% + var(--space-1\.5));
             left: 50%;
             transform: translateX(-50%);
           }
           .tip-bl:hover::after,
-          .tip-bl:focus-visible::after {
-            top: calc(100% + 6px);
+          .tip-bl:focus-visible::after,
+          .tip-br:hover::after,
+          .tip-br:focus-visible::after {
+            top: calc(100% + var(--space-1\.5));
             right: 0;
           }
           .tip-t:hover::after,
           .tip-t:focus-visible::after {
-            bottom: calc(100% + 6px);
+            bottom: calc(100% + var(--space-1\.5));
             left: 50%;
             transform: translateX(-50%);
           }
-          .ib {
-            width: 30px;
-            height: 30px;
-            border-radius: 6px;
-            border: 0;
-            background: transparent;
-            color: #66645e;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
+          .src-rail {
+            flex: 0 0 var(--rail-w);
+            height: 900px;
+            box-sizing: border-box;
+            padding: var(--space-2\.5) 0;
+            border-right: 1px solid var(--line);
+            border-radius: 0;
           }
-          .ib:hover {
-            background: #efede6;
-            color: #43413e;
-          }
-          .ib-on,
-          .ib-on:hover {
-            background: #e8e6dc;
-            color: #43413e;
-          }
-          .row:hover {
-            background: #efede6;
-          }
-          .irow:hover > .row:not([aria-current="true"]),
-          .irow:focus-within > .row:not([aria-current="true"]) {
-            background: #efede6 !important;
-          }
-          .irow:has(.more-on) > .row,
-          .irow:has(.is-open) > .row {
-            background: #e8e6dc !important;
-          }
-          .cite {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 20px;
-            height: 20px;
-            padding: 0 6px;
-            margin: 0 2px;
-            border-radius: 4px;
-            border: 0;
-            background: #e8f0fe;
-            color: #1d4ed8;
-            font:
-              500 10.5px/1 "JetBrains Mono",
-              ui-monospace,
-              Menlo,
-              Consolas,
-              monospace;
-            vertical-align: 1px;
-            cursor: pointer;
-          }
-          .cite:hover {
-            background: #d6e4fd;
-          }
-          .spin {
-            animation: lumspin 0.9s linear infinite;
-          }
-          @keyframes lumspin {
-            to {
-              transform: rotate(360deg);
-            }
-          }
-          .caret {
-            display: inline-block;
-            width: 7px;
-            height: 14px;
-            margin-left: 2px;
-            vertical-align: -2px;
-            background: #43413e;
-            animation: lumblink 1s steps(2) infinite;
-          }
-          @keyframes lumblink {
-            50% {
-              opacity: 0;
-            }
-          }
-          .pulse {
-            animation: lumpulse 1.4s ease-in-out infinite;
-          }
-          @keyframes lumpulse {
-            50% {
-              opacity: 0.35;
-            }
-          }
-          @media (prefers-reduced-motion: reduce) {
-            .spin,
-            .caret,
-            .pulse {
-              animation: none;
-            }
-          }
-          * {
-            scrollbar-width: thin;
-            scrollbar-color: #d6d3c9 transparent;
-          }
-          *::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-          }
-          *::-webkit-scrollbar-track,
-          *::-webkit-scrollbar-corner {
-            background: transparent;
-          }
-          *::-webkit-scrollbar-thumb {
-            background: #d6d3c9;
-            border-radius: 4px;
-          }
-          .fu {
+          .src-side {
             position: relative;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            width: 100%;
-            min-height: 36px;
-            padding: 4px 10px 4px 24px;
-            border: 0;
-            border-radius: 6px;
-            background: transparent;
-            text-align: left;
-            font-size: 16px;
-            line-height: 1.5;
-            color: #66645e;
-            cursor: pointer;
-          }
-          .fu:hover {
-            background: #efede6;
-            color: #43413e;
-          }
-          .fu .fu-e {
-            position: absolute;
-            left: 8px;
-            top: 0;
-            height: 50%;
-            width: 10px;
-            box-sizing: border-box;
-            border-left: 1px solid #dad8ce;
-            border-bottom: 1px solid #dad8ce;
-            border-bottom-left-radius: 8px;
-          }
-          .fu .fu-c {
-            position: absolute;
-            left: 8px;
-            top: 50%;
-            bottom: 0;
-            width: 1px;
-            background: #dad8ce;
-          }
-          .fu .fu-go {
-            margin-left: auto;
-            display: inline-flex;
-            color: #5b5bd6;
-            opacity: 0;
-            transform: translateX(-4px);
-            transition:
-              opacity 0.12s,
-              transform 0.12s;
-          }
-          .fu:hover .fu-go {
-            opacity: 1;
-            transform: none;
-          }
-          .rz {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            height: 40px;
-            padding: 0 12px;
-            border: 0;
-            border-radius: 12px;
-            background: transparent;
-            color: #43413e;
-            cursor: pointer;
-            font-size: 16px;
-            text-align: left;
-          }
-          .rz:hover {
-            background: #faf9f5;
-          }
-          .st {
-            width: 100%;
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 6px 8px;
-            margin-left: 0;
-            border: 0;
-            border-radius: 8px;
-            background: transparent;
-            text-align: left;
-            cursor: pointer;
-            color: #43413e;
-          }
-          .st:hover {
-            background: #f4f3ee;
-          }
-          .src {
-            flex: 0 1 auto;
-            min-width: 0;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            height: 28px;
-            box-sizing: border-box;
-            padding: 0 10px 0 5px;
-            border-radius: 999px;
-            background: #ffffff;
-            font-size: 12px;
-            color: #43413e;
-            border: 1px solid #e8e6dc;
-          }
-          .src:hover {
-            background: #f4f3ee;
-          }
-          .chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            height: 28px;
-            padding: 0 8px;
-            border-radius: 999px;
-            border: 0;
-            background: transparent;
-            color: #43413e;
-            cursor: pointer;
-            font-size: 14px;
-            line-height: 1.4;
-          }
-          .chip:hover {
-            background: #efede6;
-          }
-          .chip-on,
-          .chip-on:hover {
-            background: #e8e6dc;
+            flex: 0 0 var(--sidebar-w);
+            width: var(--sidebar-w);
+            height: 900px;
+            padding: 0;
+            border-right: 1px solid var(--line);
+            border-radius: 0;
+            background: var(--bg);
+            gap: 0;
           }
           .num {
             font-variant-numeric: tabular-nums;
           }
-          .tabs {
-            display: flex;
-            gap: 16px;
-            padding: 0 16px;
-            border-bottom: 1px solid #e8e6dc;
-          }
-          .tab {
-            position: relative;
-            height: 36px;
-            padding: 0;
-            border: 0;
-            background: transparent;
-            font-size: 14px;
-            line-height: 1.4;
-            color: #75726b;
-            cursor: pointer;
-          }
-          .tab:hover {
-            color: #43413e;
-          }
-          .tab-on {
-            color: #43413e;
-            font-weight: 500;
-          }
-          .tab-on::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: -1px;
-            height: 2px;
-            border-radius: 2px;
-            background: #5b5bd6;
-          }
           .fld {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: var(--space-1\.5);
           }
           .lbl {
             font-size: 12px;
             line-height: 1.35;
-            color: #66645e;
+            font-weight: 500;
+            color: var(--subtle);
           }
           .inp {
-            height: 32px;
+            width: 100%;
             box-sizing: border-box;
-            padding: 0 10px;
-            border-radius: 8px;
-            border: 1px solid #dad8ce;
-            background: #ffffff;
-            color: #43413e;
+            height: var(--row-h);
+            padding: 0 var(--space-2\.5);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--line-control);
+            background: var(--surface);
             font: inherit;
             font-size: 16px;
-            min-width: 0;
+            color: var(--ink);
           }
           .inp:focus {
-            outline: 2px solid #5b5bd6;
+            outline: var(--focus-ring) solid var(--accent);
             outline-offset: -1px;
             border-color: transparent;
-          }
-          .seg {
-            display: flex;
-            gap: 2px;
-            padding: 2px;
-            border-radius: 8px;
-            background: #f0eee7;
-          }
-          .seg button {
-            flex: 1 1 0;
-            height: 26px;
-            border: 0;
-            border-radius: 6px;
-            background: transparent;
-            color: #66645e;
-            font-size: 12px;
-            cursor: pointer;
-          }
-          .seg button:hover {
-            color: #43413e;
-          }
-          .seg .seg-on {
-            background: #ffffff;
-            color: #43413e;
-            font-weight: 500;
-            box-shadow: 0 1px 2px rgba(31, 30, 29, 0.1);
-          }
-          .mseg button {
-            flex: 1 1 0;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
           }
           .mrow {
             width: 100%;
             display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            padding: 8px 10px;
+            align-items: center;
+            gap: var(--space-2\.5);
+            min-height: var(--row-h);
+            padding: var(--space-1\.5) var(--space-2\.5);
+            border-radius: var(--radius-md);
             border: 0;
-            border-radius: 8px;
             background: transparent;
-            text-align: left;
+            color: var(--ink);
             cursor: pointer;
-            color: #43413e;
-            font-size: 14px;
-            line-height: 1.4;
+            text-align: left;
+            font: inherit;
           }
           .mrow:hover {
-            background: #f4f3ee;
+            background: var(--hover);
           }
-          .mrow-on,
-          .mrow-on:hover {
-            background: #f0eee7;
-          }
-          .acard {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            padding: 12px;
-            border: 1px solid #e8e6dc;
-            border-radius: 12px;
-            background: #ffffff;
-            transition:
-              background 0.12s,
-              border-color 0.12s;
-          }
-          .tip-br:hover::after,
-          .tip-br:focus-visible::after {
-            top: calc(100% + 6px);
-            left: 0;
-          }
-          .pick {
-            position: absolute;
-            z-index: 40;
-            display: flex;
-            flex-direction: column;
-            border-radius: 12px;
-            border: 1px solid #e3e1d8;
-            background: #ffffff;
-            box-shadow: 0 8px 24px rgba(31, 30, 29, 0.12);
-            overflow: hidden;
-          }
-          .pick-head {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            height: 40px;
-            flex: 0 0 40px;
-            padding: 0 8px 0 4px;
-            border-bottom: 1px solid #f0eee7;
-            font-size: 14px;
-            line-height: 1.4;
-            font-weight: 500;
-            color: #43413e;
-          }
-          .pick-foot {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-            padding: 7px 8px;
-            border: 0;
-            border-radius: 6px;
-            background: transparent;
-            color: #43413e;
-            cursor: pointer;
-            text-align: left;
-            font-size: 14px;
-            line-height: 1.4;
-          }
-          .pick-foot:hover {
-            background: #f4f3ee;
-          }
-          .mname {
-            align-self: flex-start;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            max-width: 100%;
-            height: 28px;
-            margin-left: -6px;
-            padding: 0 6px;
-            border: 0;
-            border-radius: 8px;
-            background: transparent;
-            color: #43413e;
-            font: inherit;
-            font-size: 14px;
-            line-height: 1.4;
-            font-weight: 500;
-            cursor: pointer;
-          }
-          .mname:hover {
-            background: #f0eee7;
-          }
-          .cb {
-            position: relative;
-            width: 16px;
-            height: 16px;
-            flex: 0 0 16px;
-            border-radius: 5px;
-            border: 1.5px solid #c9c6bb;
-            background: #ffffff;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            box-sizing: border-box;
-          }
-          .cb-on {
-            background: #5b5bd6;
-            border-color: #5b5bd6;
-          }
-          .cb-imp {
-            background: #eeeefb;
-            border-color: #b9b9ee;
-          }
-          .acard-on {
-            background: var(--auto-surface);
-            border-color: var(--auto-border);
-          }
-          .combo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            height: 44px;
-            box-sizing: border-box;
-            padding: 0 10px;
-            border: 1px solid #dad8ce;
-            border-radius: 10px;
-            background: #ffffff;
-            cursor: pointer;
-            color: #43413e;
-          }
-          .combo:hover {
-            background: #faf9f5;
-          }
-          .ptile {
-            width: 24px;
-            height: 24px;
-            flex: 0 0 24px;
-            border-radius: 7px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: 600;
-          }
-          .trow {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 2px;
-          }
-          .sw {
-            position: relative;
-            width: 30px;
-            height: 18px;
-            flex: 0 0 30px;
-            border-radius: 999px;
-            border: 0;
-            padding: 0;
-            cursor: pointer;
-            background: #dad8ce;
-            transition: background 0.12s;
-          }
-          .sw::after {
-            content: "";
-            position: absolute;
-            top: 2px;
-            left: 2px;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: #ffffff;
-            box-shadow: 0 1px 2px rgba(31, 30, 29, 0.2);
-            transition: transform 0.12s;
-          }
-          .sw-on {
-            background: #5b5bd6;
-          }
-          .sw-on::after {
-            transform: translateX(12px);
-          }
-          .sw:disabled {
-            cursor: default;
-            opacity: 0.55;
-          }
-          .disc {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            height: 28px;
-            margin-left: -6px;
-            padding: 0 6px;
-            border: 0;
-            border-radius: 6px;
-            background: transparent;
-            color: #66645e;
-            font-size: 14px;
-            line-height: 1.4;
-            cursor: pointer;
-          }
-          .disc:hover {
-            background: #f4f3ee;
-            color: #43413e;
-          }
-          .att {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 8px 8px 8px;
-            border: 1px solid #e8e6dc;
-            border-radius: 10px;
-            background: #ffffff;
-          }
-          .att .att-act {
-            display: inline-flex;
-            gap: 2px;
-            opacity: 0;
-            transition: opacity 0.12s;
-          }
-          .att:hover .att-act,
-          .att:focus-within .att-act {
-            opacity: 1;
+          .mrow.is-on,
+          .mrow.is-on:hover {
+            background: var(--selected);
           }
           .drop {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: var(--space-2\.5);
             width: 100%;
-            padding: 10px;
-            border: 1.5px dashed #dad8ce;
-            border-radius: 10px;
-            background: #faf9f5;
+            padding: var(--space-2\.5);
+            border: 1.5px dashed var(--line-control);
+            border-radius: var(--radius-lg);
+            background: var(--bg);
             cursor: pointer;
           }
           .drop:hover {
-            border-color: #5b5bd6;
-            background: #f4f4fd;
-          }
-          .card {
-            border: 1px solid #e8e6dc;
-            border-radius: 12px;
-            background: #ffffff;
-          }
-          kbd {
-            display: inline-flex;
-            align-items: center;
-            height: 20px;
-            padding: 0 8px;
-            border-radius: 999px;
-            border: 0;
-            background: #efede6;
-            color: #66645e;
-            font:
-              500 12px/1.35 Inter,
-              system-ui,
-              sans-serif;
-            white-space: nowrap;
-          }
-
-          .tip-l:hover::after,
-          .tip-l:focus-visible::after {
-            right: calc(100% + 8px);
-            top: 50%;
-            transform: translateY(-50%);
-          }
-          .tip-r:hover::after,
-          .tip-r:focus-visible::after {
-            left: calc(100% + 8px);
-            top: 50%;
-            transform: translateY(-50%);
-          }
-          .tip-t:hover::after,
-          .tip-t:focus-visible::after {
-            bottom: calc(100% + 6px);
-            left: 50%;
-            transform: translateX(-50%);
-          }
-          .btn-ink {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            height: 36px;
-            padding: 0 12px;
-            border-radius: 8px;
-            border: 0;
-            background: #43413e;
-            color: #faf9f5;
-            cursor: pointer;
-            font-size: 14px;
-            line-height: 1.4;
-            font-weight: 500;
-          }
-          .btn-ink:hover {
-            background: var(--ink-body);
-          }
-          .btn-ink:disabled {
-            background: #dad8ce;
-            color: #ffffff;
-            cursor: default;
-          }
-          .btn-line {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            height: 36px;
-            padding: 0 11px;
-            border-radius: 8px;
-            border: 1px solid #e3e1d8;
-            background: #ffffff;
-            color: #43413e;
-            cursor: pointer;
-            font-size: 14px;
-            line-height: 1.4;
-          }
-          .btn-line:hover {
-            background: #f4f3ee;
-          }
-          .mi {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            height: 36px;
-            padding: 0 8px;
-            border-radius: 6px;
-            border: 0;
-            background: transparent;
-            color: #43413e;
-            cursor: pointer;
-            text-align: left;
-            font-size: 14px;
-            line-height: 1.4;
-          }
-          .mi:hover {
-            background: #efede6;
-          }
-          .mi svg {
-            color: #66645e;
-            flex: 0 0 16px;
-          }
-          .mi-danger,
-          .mi-danger svg {
-            color: #c2410c;
-          }
-          .sec {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            height: 28px;
-            padding: 0 2px 0 8px;
-          }
-          .zone {
-            width: 100%;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 0 8px;
-            border: 0;
-            border-radius: 8px;
-            background: transparent;
-            color: #43413e;
-            cursor: pointer;
-            text-align: left;
-            font: inherit;
-            font-size: 14px;
-            line-height: 1.4;
-            font-weight: 500;
-          }
-          .zone:hover {
-            background: #efede6;
-          }
-          .zone-on,
-          .zone-on:hover {
-            background: #e8e6dc;
+            border-color: var(--accent);
+            background: var(--accent-tint);
           }
           .froot {
             position: absolute;
             z-index: 41;
             width: 216px;
             box-sizing: border-box;
-            padding: 5px;
-            border-radius: 12px;
-            border: 1px solid #e3e1d8;
-            background: #ffffff;
-            box-shadow: 0 8px 24px rgba(31, 30, 29, 0.12);
+            padding: var(--menu-pad);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--line-strong);
+            background: var(--surface);
+            box-shadow: var(--shadow-pop);
             display: flex;
             flex-direction: column;
           }
@@ -819,7 +183,7 @@
             position: relative;
           }
           .frow:hover > .fmi {
-            background: #efede6;
+            background: var(--hover);
           }
           .frow > .fmi {
             cursor: default;
@@ -830,45 +194,45 @@
             left: 100%;
             top: 0;
             z-index: 2;
-            padding-left: 6px;
+            padding-left: var(--space-1\.5);
           }
           .frow:hover > .fly {
             display: block;
           }
           .flyin {
-            width: 240px;
+            width: var(--popover-w);
             box-sizing: border-box;
-            padding: 5px;
-            border-radius: 12px;
-            border: 1px solid #e3e1d8;
-            background: #ffffff;
-            box-shadow: 0 8px 24px rgba(31, 30, 29, 0.12);
+            padding: var(--menu-pad);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--line-strong);
+            background: var(--surface);
+            box-shadow: var(--shadow-pop);
             display: flex;
             flex-direction: column;
           }
           .fsep {
             height: 1px;
-            margin: 4px 6px;
-            background: #e8e6dc;
+            margin: var(--space-1) var(--space-1\.5);
+            background: var(--line);
           }
           .flab {
-            padding: 8px 8px 2px;
+            padding: var(--space-2) var(--space-2) var(--space-0\.5);
             font-size: 12px;
             font-weight: 500;
             line-height: 1.35;
-            color: #75726b;
+            color: var(--subtle);
           }
           .fmi {
             width: 100%;
             display: flex;
             align-items: center;
-            gap: 8px;
-            height: 36px;
-            padding: 0 8px;
+            gap: var(--space-2);
+            height: var(--row-h);
+            padding: 0 var(--space-2);
             border: 0;
-            border-radius: 6px;
+            border-radius: var(--radius-sm);
             background: transparent;
-            color: #43413e;
+            color: var(--ink);
             cursor: pointer;
             text-align: left;
             font-size: 14px;
@@ -876,32 +240,24 @@
             font-weight: 400;
           }
           .fmi:hover {
-            background: #efede6;
+            background: var(--hover);
           }
-          .fmi-on,
-          .fmi-on:hover {
-            background: #e8e6dc;
+          .fmi.is-on,
+          .fmi.is-on:hover {
+            background: var(--selected);
           }
           .fmi svg {
-            flex: 0 0 16px;
-            color: #66645e;
+            flex: 0 0 var(--icon-md);
+            color: var(--muted);
           }
           .fdot {
             position: absolute;
-            top: 4px;
-            right: 4px;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #5b5bd6;
-          }
-          .sec .sec-add {
-            opacity: 0;
-            transition: opacity 0.12s;
-          }
-          .sec:hover .sec-add,
-          .sec .sec-add:focus-visible {
-            opacity: 1;
+            top: var(--space-1);
+            right: var(--space-1);
+            width: var(--space-1\.5);
+            height: var(--space-1\.5);
+            border-radius: var(--radius-pill);
+            background: var(--accent);
           }
           .irow {
             position: relative;
@@ -912,15 +268,15 @@
           .irow:hover > .more,
           .irow > .more:hover,
           .irow:focus-within > .more {
-            color: #43413e;
+            color: var(--ink);
           }
           .irow .more {
             position: absolute;
-            right: 8px;
-            top: 8px;
-            width: 20px;
-            height: 20px;
-            border-radius: 6px;
+            right: var(--space-2);
+            top: var(--space-2);
+            width: var(--status);
+            height: var(--status);
+            border-radius: var(--radius-sm);
             opacity: 0;
             pointer-events: none;
           }
@@ -936,24 +292,18 @@
           .irow.is-open .rmeta {
             visibility: hidden;
           }
-          .irow .hst {
-            display: none;
-          }
-          .irow:hover .hst {
-            display: inline-flex;
-          }
           .spop {
             position: absolute;
             z-index: 6;
             right: 0;
-            top: 32px;
+            top: var(--tile-32);
             width: 216px;
             box-sizing: border-box;
-            padding: 5px;
-            border-radius: 12px;
-            border: 1px solid #e3e1d8;
-            background: #ffffff;
-            box-shadow: 0 8px 24px rgba(31, 30, 29, 0.12);
+            padding: var(--menu-pad);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--line-strong);
+            background: var(--surface);
+            box-shadow: var(--shadow-pop);
             display: flex;
             flex-direction: column;
           }
@@ -961,114 +311,109 @@
             width: 100%;
             display: flex;
             align-items: center;
-            gap: 8px;
-            height: 36px;
-            padding: 0 8px;
+            gap: var(--space-2);
+            height: var(--row-h);
+            padding: 0 var(--space-2);
             border: 0;
-            border-radius: 6px;
+            border-radius: var(--radius-sm);
             background: transparent;
-            color: #43413e;
+            color: var(--ink);
             cursor: pointer;
             text-align: left;
             font-size: 14px;
             line-height: 1.4;
           }
           .li:hover {
-            background: #efede6;
+            background: var(--hover);
           }
-          .irow:hover > .li:not(.li-on),
-          .irow:focus-within > .li:not(.li-on),
-          .irow.is-open > .li:not(.li-on) {
-            background: #efede6 !important;
+          .irow:hover > .li:not(.is-on),
+          .irow:focus-within > .li:not(.is-on),
+          .irow.is-open > .li:not(.is-on) {
+            background: var(--hover) !important;
           }
-          .irow:hover > .li.li-on,
-          .irow:focus-within > .li.li-on,
-          .irow.is-open > .li.li-on {
-            background: #e8e6dc !important;
+          .irow:hover > .li.is-on,
+          .irow:focus-within > .li.is-on,
+          .irow.is-open > .li.is-on {
+            background: var(--selected) !important;
           }
-          .li-on,
-          .li-on:hover {
-            background: #e8e6dc;
+          .li.is-on,
+          .li.is-on:hover {
+            background: var(--selected);
           }
           .area {
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            height: 24px;
-            padding: 0 9px;
-            border-radius: 999px;
+            height: var(--tile-24);
+            padding: 0 var(--space-2);
+            border-radius: var(--radius-pill);
             border: 0;
-            background: #e8f0fe;
-            color: #1d4ed8;
+            background: var(--info-tint);
+            color: var(--info);
             font-size: 12px;
             cursor: pointer;
             white-space: nowrap;
           }
-          .area:hover {
-            background: #d6e4fd;
-          }
           .tag {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            height: 24px;
-            padding: 0 8px;
-            border-radius: 999px;
+            gap: var(--space-1);
+            height: var(--tile-24);
+            padding: 0 var(--space-2);
+            border-radius: var(--radius-pill);
             border: 0;
             background: var(--tag-tint);
             color: var(--tag);
             font:
-              400 12px/1 Inter,
-              system-ui,
-              sans-serif;
+              10.5px "JetBrains Mono",
+              monospace;
             cursor: pointer;
             white-space: nowrap;
           }
-          .tag:hover {
-            background: #e6ddfb;
-          }
-          .f-on {
+          .is-on.area,
+          .is-on.tag,
+          .is-on.sug {
             box-shadow: inset 0 0 0 1.5px currentColor;
           }
           .sug {
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            height: 24px;
-            padding: 0 9px 0 6px;
-            border-radius: 999px;
+            height: var(--tile-24);
+            padding: 0 var(--space-2) 0 var(--space-1\.5);
+            border-radius: var(--radius-pill);
             border: 1px dashed var(--ai-line);
-            background: #ffffff;
-            color: #4a4acf;
+            background: var(--surface);
+            color: var(--accent-ink);
             font-size: 12px;
             cursor: pointer;
             white-space: nowrap;
           }
           .sug:hover {
-            background: #f4f4fd;
+            background: var(--accent-tint);
           }
           .addc {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            height: 24px;
-            padding: 0 8px;
-            border-radius: 999px;
+            gap: var(--space-1);
+            height: var(--tile-24);
+            padding: 0 var(--space-2);
+            border-radius: var(--radius-pill);
             border: 0;
             background: transparent;
-            color: #75726b;
+            color: var(--subtle);
             font-size: 12px;
             cursor: pointer;
           }
           .addc:hover {
-            background: #f0eee7;
-            color: #43413e;
+            background: var(--fill);
+            color: var(--ink);
           }
           .bar {
             position: relative;
-            height: 4px;
-            border-radius: 2px;
-            background: #efede6;
+            height: var(--space-1);
+            border-radius: var(--radius-xs);
+            background: var(--hover);
             overflow: hidden;
           }
           .bar > span {
@@ -1076,19 +421,19 @@
             left: 0;
             top: 0;
             bottom: 0;
-            border-radius: 2px;
-            background: #5b5bd6;
+            border-radius: var(--radius-xs);
+            background: var(--accent);
           }
           .qrow {
             position: relative;
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 8px 10px;
-            border-radius: 10px;
+            gap: var(--space-2\.5);
+            padding: var(--space-2) var(--space-2\.5);
+            border-radius: var(--radius-lg);
           }
           .qrow:hover {
-            background: #faf9f5;
+            background: var(--bg);
           }
           .qrow .qx {
             opacity: 0;
@@ -1097,149 +442,12 @@
           .qrow .qx:focus-visible {
             opacity: 1;
           }
-          .lcard {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            padding: 16px;
-            border: 1px solid #e8e6dc;
-            border-radius: 12px;
-            background: #ffffff;
-            cursor: pointer;
-            text-align: left;
-            font: inherit;
-            color: #43413e;
-            transition:
-              border-color 0.12s,
-              box-shadow 0.12s;
-          }
-          .lcard:hover {
-            border-color: #d6d3c9;
-            box-shadow: 0 2px 8px rgba(31, 30, 29, 0.06);
-          }
-          .lcard .lgo {
-            opacity: 0;
-            transition: opacity 0.12s;
-          }
-          .lcard:hover .lgo {
-            opacity: 1;
-          }
-          .ttl {
-            font-size: 16px;
-            font-weight: 600;
-            line-height: 1.4;
-            color: #43413e;
-          }
-          .starter {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-            padding: 9px 12px;
-            border: 1px solid #e8e6dc;
-            border-radius: 10px;
-            background: #ffffff;
-            color: #43413e;
-            cursor: pointer;
-            text-align: left;
-            font: inherit;
-            font-size: 16px;
-          }
-          .starter:hover {
-            background: #faf9f5;
-            border-color: #d6d3c9;
-          }
-          .starter .sgo {
-            margin-left: auto;
-            color: #5b5bd6;
-            opacity: 0;
-          }
-          .starter:hover .sgo {
-            opacity: 1;
-          }
-          .fade {
-            -webkit-mask-image: linear-gradient(#000 60%, transparent);
-            mask-image: linear-gradient(#000 60%, transparent);
-          }
-          .hue {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            border: 0;
-            padding: 0;
-            cursor: pointer;
-            box-shadow: inset 0 0 0 1px rgba(31, 30, 29, 0.08);
-          }
-          .hue-on {
-            box-shadow:
-              0 0 0 2px #ffffff,
-              0 0 0 4px #43413e;
-          }
-          .lnk {
-            border: 0;
-            background: transparent;
-            padding: 0;
-            color: #4a4acf;
-            font: inherit;
-            cursor: pointer;
-          }
-          .lnk:hover {
-            color: #2f2fa8;
-          }
-          .d-a {
-            background: #e3f4e8;
-            color: #14532d;
-            border-radius: 2px;
-            box-shadow: 0 0 0 1px #e3f4e8;
-          }
-          .d-d {
-            background: #fde8e4;
-            color: #9f2d1f;
-            text-decoration: line-through;
-            text-decoration-color: rgba(159, 45, 31, 0.55);
-            border-radius: 2px;
-          }
-          .vrow {
-            position: relative;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            height: 36px;
-            padding: 0 10px;
-            border: 0;
-            border-radius: 6px;
-            background: transparent;
-            text-align: left;
-            cursor: pointer;
-            color: #43413e;
-            font: inherit;
-            font-size: 14px;
-            line-height: 1.4;
-          }
-          .vrow:hover {
-            background: #efede6;
-          }
-          .vrow-on,
-          .vrow-on:hover {
-            background: #e8e6dc;
-          }
-          .vwrap {
-            position: relative;
-          }
-          .vwrap .more {
+          .src-toast {
             position: absolute;
-            right: 4px;
-            top: 6px;
-            width: 22px;
-            height: 22px;
-            border-radius: 5px;
-            opacity: 0;
-          }
-          .vwrap:hover .more,
-          .vwrap .more:focus-visible {
-            opacity: 1;
+            bottom: var(--space-7);
+            transform: translateX(-50%);
+            z-index: 90;
+            white-space: nowrap;
           }
         </style>
       </helmet>
@@ -1261,23 +469,9 @@
         "
       >
         <!-- ТУЛБАР -->
-        <nav
-          aria-label="Основные разделы"
-          style="
-            flex: 0 0 48px;
-            height: 900px;
-            box-sizing: border-box;
-            padding: 10px 0;
-            background: #f4f3ee;
-            border-right: 1px solid #e8e6dc;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-          "
-        >
+        <nav class="rail src-rail" aria-label="Основные разделы">
           <button
-            class="ib tip tip-r"
+            class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Главная"
             aria-label="Главная"
             aria-pressed="false"
@@ -1294,7 +488,7 @@
             ></span>
           </button>
           <button
-            class="ib tip tip-r"
+            class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Папки и чаты"
             aria-label="Папки и чаты"
             aria-pressed="false"
@@ -1317,7 +511,7 @@
             </svg>
           </button>
           <button
-            class="ib tip tip-r"
+            class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Мои агенты"
             aria-label="Мои агенты"
             aria-pressed="false"
@@ -1341,7 +535,7 @@
             </svg>
           </button>
           <button
-            class="ib tip tip-r"
+            class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Библиотека агентов"
             aria-label="Библиотека агентов"
             aria-pressed="false"
@@ -1365,7 +559,7 @@
             </svg>
           </button>
           <button
-            class="ib tip tip-r ib-on"
+            class="icon-btn icon-btn-toolbar is-on tip tip-r"
             data-tip="Источники"
             aria-label="Источники"
             aria-pressed="true"
@@ -1390,7 +584,7 @@
           </button>
           <div style="flex: 1 1 0"></div>
           <button
-            class="ib tip tip-r"
+            class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Настройки"
             aria-label="Настройки"
             aria-pressed="false"
@@ -1414,7 +608,7 @@
             </svg>
           </button>
           <button
-            class="ib tip tip-r"
+            class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Аккаунт"
             aria-label="Аккаунт"
             style="width: 34px; height: 34px"
@@ -1439,20 +633,7 @@
 
         <sc-if value="{{sideOpen}}" hint-placeholder-val="{{ true }}"
           ><!-- ПАНЕЛЬ ИСТОЧНИКОВ: зоны как у папки, фильтр слева от «+» -->
-          <aside
-            aria-label="Источники"
-            style="
-              position: relative;
-              flex: 0 0 280px;
-              width: 280px;
-              height: 900px;
-              box-sizing: border-box;
-              border-right: 1px solid #e8e6dc;
-              display: flex;
-              flex-direction: column;
-              background: #faf9f5;
-            "
-          >
+          <aside class="sidebar src-side" aria-label="Источники">
             <div
               style="
                 display: flex;
@@ -1467,7 +648,7 @@
                 >Источники</span
               ><button
                 onClick="{{openSearch}}"
-                class="ib tip tip-bl"
+                class="icon-btn tip tip-bl"
                 data-tip="Найти в источниках · Ctrl + K"
                 aria-label="Найти в источниках"
               >
@@ -1594,7 +775,7 @@
                   ><span style="position: relative; display: flex; align-items: center; gap: 2px"
                     ><button
                       onClick="{{toggleAreaSort}}"
-                      class="ib tip tip-b"
+                      class="icon-btn tip tip-b"
                       data-tip="Сортировка"
                       aria-label="Сортировка"
                       aria-expanded="{{areaSortOpen}}"
@@ -1620,7 +801,7 @@
                       ></sc-if></button
                     ><button
                       onClick="{{newArea}}"
-                      class="ib tip tip-bl"
+                      class="icon-btn tip tip-bl"
                       data-tip="Новая область"
                       aria-label="Новая область"
                       style="width: 26px; height: 26px"
@@ -1828,7 +1009,7 @@
                         ></button
                       ><button
                         onClick="{{ar.ctx}}"
-                        class="ib more tip tip-bl"
+                        class="icon-btn more tip tip-bl"
                         data-tip="Действия"
                         aria-label="Действия с областью"
                       >
@@ -1861,7 +1042,7 @@
                   ><span style="position: relative; display: flex; align-items: center; gap: 2px"
                     ><button
                       onClick="{{toggleTagSort}}"
-                      class="ib tip tip-b"
+                      class="icon-btn tip tip-b"
                       data-tip="Сортировка"
                       aria-label="Сортировка"
                       aria-expanded="{{tagSortOpen}}"
@@ -1887,7 +1068,7 @@
                       ></sc-if></button
                     ><button
                       onClick="{{newTag}}"
-                      class="ib tip tip-bl"
+                      class="icon-btn tip tip-bl"
                       data-tip="Новый тег"
                       aria-label="Новый тег"
                       style="width: 26px; height: 26px"
@@ -2099,7 +1280,7 @@
                         ></button
                       ><button
                         onClick="{{tg.ctx}}"
-                        class="ib more tip tip-bl"
+                        class="icon-btn more tip tip-bl"
                         data-tip="Действия"
                         aria-label="Действия с тегом"
                       >
@@ -2133,7 +1314,7 @@
                   ><span style="position: relative; display: flex; align-items: center; gap: 2px"
                     ><button
                       onClick="{{toggleBaseSort}}"
-                      class="ib tip tip-b"
+                      class="icon-btn tip tip-b"
                       data-tip="Сортировка"
                       aria-label="Сортировка"
                       aria-expanded="{{baseSortOpen}}"
@@ -2159,7 +1340,7 @@
                       ></sc-if></button
                     ><button
                       onClick="{{newBase}}"
-                      class="ib tip tip-bl"
+                      class="icon-btn tip tip-bl"
                       data-tip="Новая база"
                       aria-label="Новая база"
                       style="width: 26px; height: 26px"
@@ -2400,7 +1581,7 @@
                         ></button
                       ><button
                         onClick="{{kb.ctx}}"
-                        class="ib more tip tip-bl"
+                        class="icon-btn more tip tip-bl"
                         data-tip="Действия"
                         aria-label="Действия с базой"
                       >
@@ -2462,7 +1643,7 @@
                         ></sc-if></button
                       ><button
                         onClick="{{openUpload}}"
-                        class="ib tip tip-bl"
+                        class="icon-btn tip tip-bl"
                         data-tip="Добавить источник · Ctrl + U"
                         aria-label="Добавить источник"
                         style="width: 26px; height: 26px"
@@ -2626,7 +1807,7 @@
                       ></button
                     ><button
                       onClick="{{it.ctx}}"
-                      class="ib more tip tip-bl"
+                      class="icon-btn more tip tip-bl"
                       data-tip="Действия"
                       aria-label="Действия"
                     >
@@ -2654,7 +1835,7 @@
             <sc-if value="{{menuOn}}" hint-placeholder-val="{{ false }}">
               <div onClick="{{closeMenu}}" style="position: fixed; inset: 0; z-index: 39"></div>
               <div
-                class="pick"
+                class="pop menu"
                 role="menu"
                 style="left: 200px; top: {{menuY}}px; width: 236px; padding: 4px"
               >
@@ -3681,7 +2862,7 @@
               <button
                 onClick="{{clearFind}}"
                 aria-label="Очистить и закрыть"
-                class="ib tip tip-bl"
+                class="icon-btn tip tip-bl"
                 data-tip="Очистить · Esc"
                 style="flex: 0 0 auto"
               >
@@ -3887,7 +3068,7 @@
           >
             <button
               onClick="{{toggleSide}}"
-              class="ib tip tip-br"
+              class="icon-btn tip tip-br"
               data-tip="{{sideTip}}"
               aria-label="{{sideTip}}"
               aria-pressed="{{sideOpen}}"
@@ -4092,7 +3273,7 @@
                 </svg></button></span
             ><button
               onClick="{{openSettingsCur}}"
-              class="ib tip tip-bl"
+              class="icon-btn tip tip-bl"
               data-tip="Настройки источника"
               aria-label="Настройки источника"
             >
@@ -4117,7 +3298,7 @@
             <div
               role="menu"
               aria-label="Оглавление"
-              class="pick"
+              class="pop menu"
               style="top: 44px; right: 8px; z-index: 40; width: 280px; padding: 6px"
             >
               <sc-for list="{{toc}}" as="tc" hint-placeholder-count="3">
@@ -4219,8 +3400,8 @@
                     ><span style="font-size: 14px; color: #75726b"
                       >Скан без текстового слоя: в нём только изображения страниц</span
                     ></span
-                  ><button onClick="{{ocr}}" class="btn-ink">Распознать текст</button
-                  ><button class="btn-line">Заменить файл</button>
+                  ><button onClick="{{ocr}}" class="btn btn-primary">Распознать текст</button
+                  ><button class="btn btn-secondary">Заменить файл</button>
                 </div></sc-if
               >
               <sc-if value="{{cur.idx}}" hint-placeholder-val="{{ false }}"
@@ -4313,12 +3494,12 @@
                   ></button></span
                 ><span style="width: 1px; height: 20px; background: #e3e1d8"></span
                 ><sc-if value="{{hv.old}}" hint-placeholder-val="{{ true }}"
-                  ><button onClick="{{hv.restore}}" class="btn-ink" style="height: 36px">
+                  ><button onClick="{{hv.restore}}" class="btn btn-primary" style="height: 36px">
                     Восстановить
                   </button></sc-if
                 ><button
                   onClick="{{backToCur}}"
-                  class="ib tip tip-bl"
+                  class="icon-btn tip tip-bl"
                   data-tip="{{hv.backTip}}"
                   aria-label="{{hv.backTip}}"
                 >
@@ -4407,7 +3588,7 @@
             ><span style="position: relative; display: inline-flex"
               ><button
                 onClick="{{toggleHPopIsl}}"
-                class="ib tip tip-t"
+                class="icon-btn tip tip-t"
                 data-tip="История версий"
                 aria-label="История версий"
                 aria-haspopup="dialog"
@@ -4431,7 +3612,7 @@
               ><sc-if value="{{hpopIsl}}" hint-placeholder-val="{{ false }}"
                 ><div onClick="{{closeHPop}}" style="position: fixed; inset: 0; z-index: 39"></div>
                 <div
-                  class="pick"
+                  class="pop menu"
                   role="dialog"
                   aria-label="Версии"
                   style="
@@ -4484,7 +3665,7 @@
                 </div></sc-if
               ></span
             ><button
-              class="ib tip tip-t"
+              class="icon-btn tip tip-t"
               data-tip="Нет несохранённых правок"
               aria-label="Сохранить"
               style="
@@ -4515,7 +3696,7 @@
             ><span style="position: relative; display: inline-flex"
               ><button
                 onClick="{{toggleIslMenu}}"
-                class="ib tip tip-t"
+                class="icon-btn tip tip-t"
                 data-tip="Ещё"
                 aria-label="Ещё"
                 aria-haspopup="menu"
@@ -4539,7 +3720,7 @@
                   style="position: fixed; inset: 0; z-index: 39"
                 ></div>
                 <div
-                  class="pick"
+                  class="pop menu"
                   role="menu"
                   style="right: -4px; bottom: 40px; width: 236px; padding: 4px; white-space: normal"
                 >
@@ -4742,7 +3923,7 @@
                 ></span
               ><button
                 onClick="{{closePick}}"
-                class="ib tip tip-bl"
+                class="icon-btn tip tip-bl"
                 data-tip="Закрыть · Esc"
                 aria-label="Закрыть"
               >
@@ -4765,7 +3946,7 @@
               <sc-for list="{{pickRows}}" as="pr" hint-placeholder-count="6"
                 ><button
                   onClick="{{pr.toggle}}"
-                  class="mi"
+                  class="row"
                   role="checkbox"
                   aria-checked="{{pr.on}}"
                   style="gap: 10px"
@@ -4929,7 +4110,7 @@
                 >Добавить источники</span
               ><button
                 onClick="{{closeUpload}}"
-                class="ib tip tip-bl"
+                class="icon-btn tip tip-bl"
                 data-tip="Закрыть · Esc"
                 aria-label="Закрыть"
               >
@@ -5073,7 +4254,7 @@
                         <sc-if value="{{f.err}}" hint-placeholder-val="{{ false }}"
                           ><button
                             onClick="{{f.retry}}"
-                            class="ib tip tip-bl"
+                            class="icon-btn tip tip-bl"
                             data-tip="Распознать текст на скане"
                             aria-label="Распознать текст на скане"
                             style="width: 26px; height: 26px"
@@ -5108,7 +4289,7 @@
                               <path d="m5 12 4.5 4.5L19 7"></path></svg></span></sc-if
                         ><button
                           onClick="{{f.remove}}"
-                          class="ib qx tip tip-bl"
+                          class="icon-btn qx tip tip-bl"
                           data-tip="Убрать из списка"
                           aria-label="Убрать из списка"
                           style="width: 26px; height: 26px"
@@ -5322,7 +4503,7 @@
                           onClick="{{apClose}}"
                           style="position: fixed; inset: 0; z-index: 79"
                         ></div>
-                        <div class="pick" style="z-index: 80; left: 0; top: 30px; width: 260px">
+                        <div class="pop menu" style="z-index: 80; left: 0; top: 30px; width: 260px">
                           <div
                             style="
                               display: flex;
@@ -5368,7 +4549,7 @@
                             <sc-for list="{{ap.items}}" as="o" hint-placeholder-count="4"
                               ><button
                                 onClick="{{o.toggle}}"
-                                class="mi"
+                                class="row"
                                 role="menuitemcheckbox"
                                 aria-checked="{{o.on}}"
                                 style="gap: 10px"
@@ -5511,7 +4692,7 @@
                           onClick="{{apClose}}"
                           style="position: fixed; inset: 0; z-index: 79"
                         ></div>
-                        <div class="pick" style="z-index: 80; left: 0; top: 30px; width: 260px">
+                        <div class="pop menu" style="z-index: 80; left: 0; top: 30px; width: 260px">
                           <div
                             style="
                               display: flex;
@@ -5557,7 +4738,7 @@
                             <sc-for list="{{ap.items}}" as="o" hint-placeholder-count="4"
                               ><button
                                 onClick="{{o.toggle}}"
-                                class="mi"
+                                class="row"
                                 role="menuitemcheckbox"
                                 aria-checked="{{o.on}}"
                                 style="gap: 10px"
@@ -5649,8 +4830,8 @@
                 class="num"
                 style="flex: 1 1 0; font-size: 12px; line-height: 1.35; color: {{up.footColor}}"
                 >{{up.foot}}</span
-              ><button onClick="{{closeUpload}}" class="btn-line">Отмена</button
-              ><button onClick="{{submit}}" class="btn-ink" disabled="{{up.cantSubmit}}">
+              ><button onClick="{{closeUpload}}" class="btn btn-secondary">Отмена</button
+              ><button onClick="{{submit}}" class="btn btn-primary" disabled="{{up.cantSubmit}}">
                 {{up.submit}}
               </button>
             </div>
@@ -5784,7 +4965,7 @@
                 ></span
               ><button
                 onClick="{{closeSet}}"
-                class="ib tip tip-bl"
+                class="icon-btn tip tip-bl"
                 data-tip="Закрыть · Esc"
                 aria-label="Закрыть"
               >
@@ -5865,7 +5046,7 @@
                         onClick="{{apClose}}"
                         style="position: fixed; inset: 0; z-index: 79"
                       ></div>
-                      <div class="pick" style="z-index: 80; left: 0; top: 30px; width: 260px">
+                      <div class="pop menu" style="z-index: 80; left: 0; top: 30px; width: 260px">
                         <div
                           style="
                             display: flex;
@@ -5911,7 +5092,7 @@
                           <sc-for list="{{ap.items}}" as="o" hint-placeholder-count="4"
                             ><button
                               onClick="{{o.toggle}}"
-                              class="mi"
+                              class="row"
                               role="menuitemcheckbox"
                               aria-checked="{{o.on}}"
                               style="gap: 10px"
@@ -6030,7 +5211,7 @@
                         onClick="{{apClose}}"
                         style="position: fixed; inset: 0; z-index: 79"
                       ></div>
-                      <div class="pick" style="z-index: 80; left: 0; top: 30px; width: 260px">
+                      <div class="pop menu" style="z-index: 80; left: 0; top: 30px; width: 260px">
                         <div
                           style="
                             display: flex;
@@ -6076,7 +5257,7 @@
                           <sc-for list="{{ap.items}}" as="o" hint-placeholder-count="4"
                             ><button
                               onClick="{{o.toggle}}"
-                              class="mi"
+                              class="row"
                               role="menuitemcheckbox"
                               aria-checked="{{o.on}}"
                               style="gap: 10px"
@@ -6170,7 +5351,7 @@
                   <div style="display: flex; align-items: center; gap: 10px; margin-top: 6px">
                     <span class="num" style="flex: 1 1 0; font-size: 14px; color: #75726b"
                       >{{set.checked}}</span
-                    ><button onClick="{{checkNow}}" class="btn-line">
+                    ><button onClick="{{checkNow}}" class="btn btn-secondary">
                       <svg
                         width="16"
                         height="16"
@@ -6230,7 +5411,7 @@
                         >{{set.size}}</span
                       ></span
                     ><button
-                      class="ib tip tip-b"
+                      class="icon-btn tip tip-b"
                       data-tip="Скачать оригинал"
                       aria-label="Скачать оригинал"
                     >
@@ -6250,7 +5431,7 @@
                         <path d="M4.5 16v1.5A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5V16"></path>
                       </svg></button
                     ><button
-                      class="ib tip tip-bl"
+                      class="icon-btn tip tip-bl"
                       data-tip="Заменить файл"
                       aria-label="Заменить файл"
                     >
@@ -6371,7 +5552,7 @@
                         text-overflow: ellipsis;
                       "
                       >{{set.origin}}</span
-                    ><button class="btn-line" style="height: 28px">Открыть</button>
+                    ><button class="btn btn-secondary" style="height: 28px">Открыть</button>
                   </div>
                 </div></sc-if
               >
@@ -6388,7 +5569,7 @@
             >
               <button
                 onClick="{{deleteSet}}"
-                class="mi mi-danger"
+                class="row is-danger"
                 style="width: auto; height: 36px"
               >
                 <svg
@@ -6408,7 +5589,7 @@
                 >Удалить источник
               </button>
               <div style="flex: 1 1 0"></div>
-              <button onClick="{{closeSet}}" class="btn-ink">Готово</button>
+              <button onClick="{{closeSet}}" class="btn btn-primary">Готово</button>
             </div>
           </div>
         </sc-if>
@@ -6575,7 +5756,7 @@
             const on = s.id === st.open;
             const isIdx = s.status === 'index', isErr = s.status === 'error', isWatch = s.kind === 'link' && (s.freq || 'manual') !== 'manual' && !isIdx && !isErr;
             const lead = { PDF: ['#FBE4E1', '#C2410C'], DOC: ['#E5EEFC', '#2563EB'], CSV: ['var(--csv-tint)', 'var(--csv)'], XLS: ['var(--csv-tint)', 'var(--csv)'], PPT: ['#FCEFD6', '#8A5A0B'] }[s.ext] || ['#F4F3EE', '#66645E'];
-            return { name: s.name, cls: on ? 'li-on' : '', ext: s.ext || '', leadBg: lead[0], leadFg: lead[1], ...kf(s.kind), icColor: KCOL[s.kind], nameColor: isIdx ? '#75726B' : '#43413E', h: 36, hasQuote: false, q1: '', qm: '', q2: '',
+            return { name: s.name, cls: on ? 'is-on' : '', ext: s.ext || '', leadBg: lead[0], leadFg: lead[1], ...kf(s.kind), icColor: KCOL[s.kind], nameColor: isIdx ? '#75726B' : '#43413E', h: 36, hasQuote: false, q1: '', qm: '', q2: '',
               isIdx, isErr, isWatch, ver: isIdx || isErr ? '' : s.ver || '',
               stTip: isIdx ? 'Читаем и индексируем · ' + (st.idx[s.id] || 0) + '%' : isErr ? 'Не удалось прочитать · откройте, чтобы исправить' : isWatch ? 'Следим за изменениями · ' + FREQ_TXT[s.freq].replace('проверяется ', '') : '',
               open: () => this.setState({ open: s.id, menu: null, hvSel: null, vMenu: null }),
@@ -6584,17 +5765,17 @@
           const ren = st.ren;
           const startRen = (kind, id, name) => this.setState({ ren: { kind, id }, renVal: name, menu: null });
           const areas = st.areas.map((a) => { const editing = !!ren && ren.kind === 'area' && ren.id === a.k;
-            return { name: a.name, dot: a.color, n: live.filter((s) => s.areas.includes(a.k)).length, on: st.area === a.k, cls: st.area === a.k ? 'li-on' : '', editing, idle: !editing,
+            return { name: a.name, dot: a.color, n: live.filter((s) => s.areas.includes(a.k)).length, on: st.area === a.k, cls: st.area === a.k ? 'is-on' : '', editing, idle: !editing,
               pick: () => { const on = st.area === a.k; this.setState({ area: on ? null : a.k, zone: on ? 'areas' : 'src', filt: false, zsort: null }); }, rename: () => startRen('area', a.k, a.name), ctx: (e) => menuAt(e, { kind: 'area', id: a.k }), open: st.menu && st.menu.kind === 'area' && st.menu.id === a.k ? 'is-open' : '' }; });
           const areaSort = st.areaSort === 'count' ? 'count' : 'name';
           areas.sort(areaSort === 'count' ? (a, b) => b.n - a.n || a.name.localeCompare(b.name, 'ru') : (a, b) => a.name.localeCompare(b.name, 'ru'));
           const tags = st.tags.map((t) => { const editing = !!ren && ren.kind === 'tag' && ren.id === t.k;
-            return { name: t.name, n: live.filter((s) => s.tags.includes(t.k)).length, on: st.tag === t.k, cls: st.tag === t.k ? 'li-on' : '', editing, idle: !editing,
+            return { name: t.name, n: live.filter((s) => s.tags.includes(t.k)).length, on: st.tag === t.k, cls: st.tag === t.k ? 'is-on' : '', editing, idle: !editing,
               pick: () => { const on = st.tag === t.k; this.setState({ tag: on ? null : t.k, zone: on ? 'tags' : 'src', filt: false, zsort: null }); }, rename: () => startRen('tag', t.k, t.name), ctx: (e) => menuAt(e, { kind: 'tag', id: t.k }), open: st.menu && st.menu.kind === 'tag' && st.menu.id === t.k ? 'is-open' : '' }; });
           const tagSort = st.tagSort === 'count' ? 'count' : 'name';
           tags.sort(tagSort === 'count' ? (a, b) => b.n - a.n || a.name.localeCompare(b.name, 'ru') : (a, b) => a.name.localeCompare(b.name, 'ru'));
           const bases = st.bases.map((b) => { const editing = !!ren && ren.kind === 'base' && ren.id === b.k;
-            return { name: b.name, n: live.filter((s) => s.bases.includes(b.k)).length, on: st.base === b.k, cls: st.base === b.k ? 'li-on' : '', editing, idle: !editing,
+            return { name: b.name, n: live.filter((s) => s.bases.includes(b.k)).length, on: st.base === b.k, cls: st.base === b.k ? 'is-on' : '', editing, idle: !editing,
               pick: () => { const on = st.base === b.k; this.setState({ base: on ? null : b.k, zone: on ? 'bases' : 'src', filt: false, zsort: null }); }, rename: () => startRen('base', b.k, b.name), ctx: (e) => menuAt(e, { kind: 'base', id: b.k }), open: st.menu && st.menu.kind === 'base' && st.menu.id === b.k ? 'is-open' : '' }; });
           const baseSort = st.baseSort === 'count' ? 'count' : 'name';
           bases.sort(baseSort === 'count' ? (a, b) => b.n - a.n || a.name.localeCompare(b.name, 'ru') : (a, b) => a.name.localeCompare(b.name, 'ru'));
@@ -6680,7 +5861,7 @@
           if (AP) { const isArea = AP.key.endsWith('Areas'); const pool = isArea ? st.areas : st.tags; const sel = target(AP.key); const qq = AP.q.trim().toLowerCase().replace(/^#/, '');
             const its = pool.filter((o) => !qq || o.name.toLowerCase().includes(qq));
             ap = { q: AP.q, ph: isArea ? 'Найти или создать область' : 'Найти или создать тег', none: its.length === 0 && !qq,
-              items: its.map((o) => { const on = sel.includes(o.k); return { name: o.name, dot: o.color, isArea, isTag: !isArea, on, cb: 'cb' + (on ? ' cb-on' : ''), toggle: () => setTarget(AP.key, on ? sel.filter((x) => x !== o.k) : [...sel, o.k]) }; }),
+              items: its.map((o) => { const on = sel.includes(o.k); return { name: o.name, dot: o.color, isArea, isTag: !isArea, on, cb: 'checkbox' + (on ? ' is-checked' : ''), toggle: () => setTarget(AP.key, on ? sel.filter((x) => x !== o.k) : [...sel, o.k]) }; }),
               canCreate: !!qq && !pool.some((o) => o.name.toLowerCase() === qq), createLabel: isArea ? 'Создать область «' + AP.q.trim() + '»' : 'Создать тег #' + qq.replace(/\s+/g, '-') };
             apCreate = () => { if (!ap.canCreate) return; const k = (isArea ? 'a' : 't') + Date.now();
               if (isArea) this.setState({ areas: [...st.areas, { k, name: AP.q.trim(), color: COLORS[st.areas.length % COLORS.length] }], ap: { ...AP, q: '' } });
@@ -6700,9 +5881,9 @@
             sel: st[selKey].filter(isArea ? areaOf : tagOf).map((k) => { const o = isArea ? areaOf(k) : tagOf(k); return { name: o.name, label: isArea ? o.name : '#' + o.name, cls: isArea ? 'area' : 'tag', remove: () => this.setState({ [selKey]: this.state[selKey].filter((x) => x !== k) }) }; }),
             sug: st[sugKey].filter(isArea ? areaOf : tagOf).map((k) => { const o = isArea ? areaOf(k) : tagOf(k); return { label: isArea ? o.name : '#' + o.name, add: () => this.setState({ [selKey]: [...this.state[selKey], k], [sugKey]: this.state[sugKey].filter((x) => x !== k) }) }; }) });
           const ca = chipsOf('upAreas', 'upAreasSug', true), ct = chipsOf('upTags', 'upTagsSug', false);
-          const up = { isFiles: files, isLink: !files, filesCls: files ? 'seg-on' : '', linkCls: files ? '' : 'seg-on', queue, hasQueue: queue.length > 0,
-            url: st.url, hasUrl: /^https?:\/\/\S+\.\S+/.test(st.url), watch: st.watch, watchCls: 'sw' + (st.watch ? ' sw-on' : ''),
-            freq: FREQ.map(([k, l]) => ({ l, on: st.freq === k, cls: st.freq === k ? 'seg-on' : '', pick: () => this.setState({ freq: k }) })),
+          const up = { isFiles: files, isLink: !files, filesCls: files ? 'seg-btn is-on' : '', linkCls: files ? '' : 'seg-btn is-on', queue, hasQueue: queue.length > 0,
+            url: st.url, hasUrl: /^https?:\/\/\S+\.\S+/.test(st.url), watch: st.watch, watchCls: 'switch' + (st.watch ? ' is-on' : ''),
+            freq: FREQ.map(([k, l]) => ({ l, on: st.freq === k, cls: st.freq === k ? 'seg-btn is-on' : '', pick: () => this.setState({ freq: k }) })),
             areas: ca.sel, areasSug: ca.sug, tags: ct.sel, tagsSug: ct.sug,
             foot: files && nErr ? nErr + ' не прочитан' : '', footColor: '#C2410C',
             submit: files ? (nOk ? 'Добавить ' + plural(nOk, 'источник', 'источника', 'источников') : 'Добавить') : 'Добавить ссылку',
@@ -6712,10 +5893,10 @@
             areas: setSrc.areas.map((k) => ({ name: areaOf(k).name, label: areaOf(k).name, cls: 'area', remove: () => editSrc(setSrc.id, { areas: setSrc.areas.filter((x) => x !== k) }) })),
             tags: setSrc.tags.map((k) => ({ name: tagOf(k).name, label: '#' + tagOf(k).name, cls: 'tag', remove: () => editSrc(setSrc.id, { tags: setSrc.tags.filter((x) => x !== k) }) })),
             isLink: setSrc.kind === 'link', isFile: setSrc.kind === 'file', isSaved: setSrc.kind === 'chat' || setSrc.kind === 'doc',
-            freq: FREQ_SET.map(([k, l]) => ({ l, on: (setSrc.freq || 'manual') === k, cls: (setSrc.freq || 'manual') === k ? 'seg-on' : '', pick: () => editSrc(setSrc.id, { freq: k }) })),
+            freq: FREQ_SET.map(([k, l]) => ({ l, on: (setSrc.freq || 'manual') === k, cls: (setSrc.freq || 'manual') === k ? 'seg-btn is-on' : '', pick: () => editSrc(setSrc.id, { freq: k }) })),
             checked: (setSrc.freq || 'manual') === 'manual' ? 'Последняя проверка 21 окт.' : 'Проверено сегодня в 09:12 · изменений нет',
             ext: setSrc.ext, file: setSrc.name, size: (setSrc.size || '') + (setSrc.meta.split(' · ')[1] ? ' · ' + setSrc.meta.split(' · ')[1] : ''),
-            ocr: setSrc.ocr !== false, ocrCls: 'sw' + (setSrc.ocr !== false ? ' sw-on' : ''), origin: setSrc.origin || '' } : {};
+            ocr: setSrc.ocr !== false, ocrCls: 'switch' + (setSrc.ocr !== false ? ' is-on' : ''), origin: setSrc.origin || '' } : {};
           // island «…»: actions for the open source
           const islRun = (fn) => () => { this.setState({ islMenu: false }); fn(); };
           const islByType = cs.kind === 'file' ? [mi('Скачать оригинал', 'export', islRun(() => this.flash('Скачивание началось')))]
@@ -6802,10 +5983,10 @@
           ].map((z) => ({ ...z, pressed: zone === z.id ? 'true' : 'false', cls: zone === z.id ? 'zone zone-on' : 'zone', pick: () => this.setState({ zone: z.id, filt: false, menu: null, zsort: null }) }));
           const P = st.pick;
           const pickRows = P ? live.map((s) => { const key = P.kind === 'area' ? 'areas' : P.kind === 'tag' ? 'tags' : 'bases'; const on = (s[key] || []).includes(P.id);
-            return { name: s.name, ...kf(s.kind), icColor: KCOL[s.kind], on, cb: 'cb' + (on ? ' cb-on' : ''), toggle: () => { const next = on ? s[key].filter((k) => k !== P.id) : s[key].concat(P.id); editSrc(s.id, { [key]: next }); } }; }) : [];
+            return { name: s.name, ...kf(s.kind), icColor: KCOL[s.kind], on, cb: 'checkbox' + (on ? ' is-checked' : ''), toggle: () => { const next = on ? s[key].filter((k) => k !== P.id) : s[key].concat(P.id); editSrc(s.id, { [key]: next }); } }; }) : [];
           const pickN = 'Выбрано ' + pickRows.filter((r) => r.on).length;
           const pickSub = !P ? '' : P.kind === 'area' ? 'Область «' + ((areaOf(P.id) || {}).name || '') + '»' : P.kind === 'tag' ? 'Тег #' + ((tagOf(P.id) || {}).name || '') : 'База «' + ((baseOf(P.id) || {}).name || '') + '»';
-          const onRow = (on) => ({ on, cls: on ? 'fmi-on' : '', pressed: on ? 'true' : 'false' });
+          const onRow = (on) => ({ on, cls: on ? 'is-on' : '', pressed: on ? 'true' : 'false' });
           const icon = (name) => ({ clock: name === 'clock', alpha: name === 'alpha', alert: name === 'alert', layers: name === 'layers', file: name === 'file', globe: name === 'globe', chat: name === 'chat', doc: name === 'doc', bad: name === 'bad', book: name === 'book', bell: name === 'bell' });
           const filtSort = [['recent', 'Недавние', 'clock'], ['name', 'По названию', 'alpha'], ['err', 'С ошибкой сверху', 'alert']].map(([k, l, ic]) => ({ l, ...onRow(sort === k), ...icon(ic), pick: () => this.setState({ sort: k }) }));
           const filtKind = [['all', 'Все', 'layers'], ['file', 'Файлы', 'file'], ['link', 'Ссылки', 'globe'], ['chat', 'Из чата', 'chat'], ['doc', 'Из документа', 'doc']].map(([k, l, ic]) => ({ l, ...onRow(kind === k), ...icon(ic), pick: () => this.setState({ kind: k }) }));
@@ -6815,20 +5996,20 @@
             viewVisual: (st.view || 'visual') === 'visual', viewSource: st.view === 'source', toVisual: () => this.setState({ view: 'visual', tocOpen: false }), toSource: () => this.setState({ view: 'source', tocOpen: false }),
             ...(() => { const sg = (on) => ({ bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#43413E' : '#66645E', sh: on ? '0 1px 2px rgba(0,0,0,0.08)' : 'none' }); const a = sg(st.view !== 'source'), b = sg(st.view === 'source');
               return { visBg: a.bg, visFg: a.fg, visShadow: a.sh, srcBg: b.bg, srcFg: b.fg, srcShadow: b.sh }; })(),
-            tocOpen: !!st.tocOpen, tocCls: st.tocOpen ? 'ib-on' : '', toggleToc: () => this.setState({ tocOpen: !st.tocOpen, hpop: null, islMenu: false }),
+            tocOpen: !!st.tocOpen, tocCls: st.tocOpen ? 'is-on' : '', toggleToc: () => this.setState({ tocOpen: !st.tocOpen, hpop: null, islMenu: false }),
             toc: (() => { const hs = cur.blocks.filter((b) => b.h); const list = [{ id: 'stoc-title', l: cur.title, lv: 1 }].concat(hs.map((b) => ({ id: b.id, l: b.t, lv: 2 })));
               return list.map(({ id, l, lv }) => { const on = id === (st.tocAt || (hs[0] ? hs[0].id : 'stoc-title'));
                 return { l, on, pad: lv === 1 ? 10 : 24, weight: lv === 1 ? 600 : on ? 500 : 400, bg: on ? '#F4F3EE' : 'transparent', fg: '#43413E',
                   go: () => { if (st.view === 'source') this.setState({ view: 'visual' }); setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); this.setState({ tocAt: id, tocOpen: false }); } }; }); })(),
             islVer: st.hvSel !== null ? 'v' + vSel.n : cur.ver, islVerFg: st.hvSel !== null && vSel !== vCur ? '#4A4ACF' : '#43413E', islVerBg: st.hvSel !== null && vSel !== vCur ? '#EEEEFB' : 'transparent',
-            hist: st.hist, viewing: st.hvSel !== null, noView: st.hvSel === null, histBtnCls: 'ib tip tip-b' + (st.hpop === 'head' ? ' ib-on' : ''),
+            hist: st.hist, viewing: st.hvSel !== null, noView: st.hvSel === null, histBtnCls: 'ib tip tip-b' + (st.hpop === 'head' ? ' is-on' : ''),
             islMenu, islMenuOn: st.islMenu, toggleIslMenu: () => this.setState({ islMenu: !st.islMenu, hpop: null }), closeIslMenu: () => this.setState({ islMenu: false }),
             hpopHead: st.hpop === 'head', hpopIsl: st.hpop === 'isl', closeHPop: () => this.setState({ hpop: null }),
             toggleHPopHead: () => this.setState({ hpop: st.hpop === 'head' ? null : 'head' }), toggleHPopIsl: () => this.setState({ hpop: st.hpop === 'isl' ? null : 'isl' }),
             openHist: () => this.setState({ hist: true, hpop: null }), versTop: vers, versN: String(vers.length),
             backToCur: () => this.setState({ hvSel: null, hist: false, vMenu: null }),
             closeHist: () => this.setState({ hist: false, hvSel: null, vMenu: null }),
-            diffOn: st.diff, diffCls: 'sw' + (st.diff ? ' sw-on' : ''), toggleDiff: () => this.setState({ diff: !st.diff }),
+            diffOn: st.diff, diffCls: 'switch' + (st.diff ? ' is-on' : ''), toggleDiff: () => this.setState({ diff: !st.diff }),
             vers, hv, closeVMenu: () => this.setState({ vMenu: null }), vName: st.vName, onVName: (e) => this.setState({ vName: e.target.value }),
             onVNameKey: (e) => { if (e.type === 'keydown' && e.key === 'Escape') return this.setState({ vNaming: null });
               if (e.type === 'keydown' && e.key !== 'Enter') return; if (this.state.vNaming === null) return;
@@ -6851,7 +6032,7 @@
             areas, tags, bases, pickOn: !!st.pick, pickSub, pickRows, pickN, closePick: () => this.setState({ pick: null }),
             areaSortOpen: st.zsort === 'areas', tagSortOpen: st.zsort === 'tags', baseSortOpen: st.zsort === 'bases',
             areaByName: areaSort !== 'count', areaByCount: areaSort === 'count', tagByName: tagSort !== 'count', tagByCount: tagSort === 'count', baseByName: baseSort !== 'count', baseByCount: baseSort === 'count',
-            areaSortDot: areaSort === 'count', tagSortDot: tagSort === 'count', baseSortDot: baseSort === 'count', areaNameCls: areaSort !== 'count' ? 'fmi-on' : '', areaCountCls: areaSort === 'count' ? 'fmi-on' : '', tagNameCls: tagSort !== 'count' ? 'fmi-on' : '', tagCountCls: tagSort === 'count' ? 'fmi-on' : '', baseNameCls: baseSort !== 'count' ? 'fmi-on' : '', baseCountCls: baseSort === 'count' ? 'fmi-on' : '',
+            areaSortDot: areaSort === 'count', tagSortDot: tagSort === 'count', baseSortDot: baseSort === 'count', areaNameCls: areaSort !== 'count' ? 'is-on' : '', areaCountCls: areaSort === 'count' ? 'is-on' : '', tagNameCls: tagSort !== 'count' ? 'is-on' : '', tagCountCls: tagSort === 'count' ? 'is-on' : '', baseNameCls: baseSort !== 'count' ? 'is-on' : '', baseCountCls: baseSort === 'count' ? 'is-on' : '',
             toggleAreaSort: () => this.setState({ zsort: st.zsort === 'areas' ? null : 'areas', menu: null, filt: false }),
             toggleTagSort: () => this.setState({ zsort: st.zsort === 'tags' ? null : 'tags', menu: null, filt: false }),
             toggleBaseSort: () => this.setState({ zsort: st.zsort === 'bases' ? null : 'bases', menu: null, filt: false }),
@@ -6860,7 +6041,7 @@
             sortBasesName: () => this.setState({ baseSort: 'name' }), sortBasesCount: () => this.setState({ baseSort: 'count' }),
             closeZSort: () => this.setState({ zsort: null }),
             zones, zoneAreas: zone === 'areas', zoneTags: zone === 'tags', zoneBases: zone === 'bases', zoneSrc: zone === 'src',
-            filtOpen: !!st.filt, filtDot: kind !== 'all' || statOn || sort !== 'recent', filtCls: st.filt ? 'ib-on' : '',
+            filtOpen: !!st.filt, filtDot: kind !== 'all' || statOn || sort !== 'recent', filtCls: st.filt ? 'is-on' : '',
             filtTop: st.filtTop || 0, filtLeft: st.filtLeft || 0,
             toggleFilt: (e) => { if (st.filt) return this.setState({ filt: false }); const b = e.currentTarget.getBoundingClientRect(); const host = e.currentTarget.closest('aside').getBoundingClientRect(); this.setState({ filt: true, menu: null, filtTop: b.bottom - host.top + 6, filtLeft: b.right - host.left - 216 }); }, closeFilt: () => this.setState({ filt: false }),
             filtSort, filtKind, filtStat, paneTitle: st.tag ? '#' + tagName : st.area ? areaName : st.base ? baseName : 'Источники',
