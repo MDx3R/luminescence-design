@@ -1519,6 +1519,7 @@
                     value="{{sb.swQ}}"
                     onChange="{{sb.onSwQ}}"
                     placeholder="Найти папку…"
+                    aria-label="Найти папку"
                     style="
                       flex: 1 1 0;
                       min-width: 0;
@@ -2667,6 +2668,7 @@
                                 onChange="{{onCmt}}"
                                 onKeyDown="{{cmtKey}}"
                                 placeholder="{{cmtPh}}"
+                                aria-label="{{cmtPh}}"
                                 style="
                                   width: 100%;
                                   box-sizing: border-box;
@@ -3278,8 +3280,7 @@
                     white-space: pre-wrap;
                   "
                 >
-{{mdSource}}</pre
-                >
+{{mdSource}}</pre>
               </sc-if>
             </div>
 
@@ -5981,7 +5982,7 @@
                                         line-height: 1.35;
                                         color: var(--subtle);
                                       "
-                                      >откачено</span
+                                      >отменено</span
                                     ></sc-if
                                   >
                                 </button>
@@ -6299,6 +6300,7 @@
                       value="{{draft}}"
                       onChange="{{onDraft}}"
                       placeholder="{{composerPh}}"
+                      aria-label="Сообщение агенту"
                       style="
                         width: 100%;
                         box-sizing: border-box;
@@ -7216,6 +7218,7 @@
                   onChange="{{sb.onPalQ}}"
                   onKeyDown="{{sb.palKey}}"
                   placeholder="{{sb.palPh}}"
+                  aria-label="{{sb.palPh}}"
                   style="
                     width: 100%;
                     border: 0;

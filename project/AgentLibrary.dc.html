@@ -728,7 +728,7 @@
                               d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
                               fill="var(--accent)"
                               stroke="var(--accent)"
-                              stroke-width="1.6"
+                              stroke-width="var(--stroke-16)"
                               stroke-linejoin="round"
                             ></path>
                             <circle
@@ -1592,7 +1592,7 @@
                                       d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
                                       fill="var(--accent)"
                                       stroke="var(--accent)"
-                                      stroke-width="1.6"
+                                      stroke-width="var(--stroke-16)"
                                       stroke-linejoin="round"
                                     ></path>
                                     <circle
@@ -1755,7 +1755,7 @@
                                 d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
                                 fill="var(--accent)"
                                 stroke="var(--accent)"
-                                stroke-width="1.6"
+                                stroke-width="var(--stroke-16)"
                                 stroke-linejoin="round"
                               ></path>
                               <circle
@@ -2287,7 +2287,7 @@
         const toolMax = Math.max(...o.tools.map((t) => t[1]));
         const per = o.period === 'd' ? ' за 30 дней' : ' за 12 месяцев';
         return {
-          periods: [['d', '30 дней'], ['m', '12 месяцев']].map(([k, l]) => ({ l, on: o.period === k, cls: 'seg-btn' + (o.period === k ? ' is-on' : ''), pick: () => o.setPeriod(k) })),
+          periods: [['d', '30 дней'], ['m', '12 месяцев']].map(([k, l]) => ({ l, on: o.period === k, cls: o.period === k ? 'is-on' : '', pick: () => o.setPeriod(k) })),
           kpis: o.kpis.map(([l, v, d]) => ({ l, v: typeof v === 'number' ? asN(Math.round(v * (o.period === 'd' ? 1 : 9.5))) : v, d })),
           tokTotal: asT(tot) + per + (o.scope ? ' · ' + o.scope : ''),
           hue: o.hue, tint: o.tint, line, area: line + ' L' + P[n - 1][0].toFixed(1) + ' 120 L' + P[0][0].toFixed(1) + ' 120 Z',
@@ -2399,7 +2399,7 @@
         const k = ic.k || 'letter';
         const MODES = [['letter', 'Буква'], ['glyph', 'Знак'], ['emoji', 'Эмодзи']].concat(o.photo ? [['photo', 'Фото']] : []);
         return { open: !!o.open, toggle: () => o.setOpen(!o.open), close: () => o.setOpen(false),
-          modes: MODES.map(([m, l]) => ({ l, on: k === m, cls: 'seg-btn' + (k === m ? ' is-on' : ''), pick: () => apply({ k: m }) })),
+          modes: MODES.map(([m, l]) => ({ l, on: k === m, cls: k === m ? 'is-on' : '', pick: () => apply({ k: m }) })),
           mLetter: k === 'letter', mGlyph: k === 'glyph', mEmoji: k === 'emoji', mPhoto: k === 'photo', showHues: k !== 'photo',
           letters: ic.t || icInit(o.name), onLetters: (e) => apply({ t: e.target.value.slice(0, 2) }),
           glyphs: Object.keys(IC_GLYPHS).map((g) => ({ l: IC_GLYPHS[g][0], gd: IC_GLYPHS[g][1], on: ic.g === g, cls: 'ipk-gl' + (ic.g === g ? ' gl-on' : ''), pick: () => apply({ k: 'glyph', g }) })),
@@ -2507,7 +2507,7 @@
           return {
             onKey: (e) => { if (e.key === 'Escape') this.setState({ pv: null, sortOpen: false, moreOpen: false }); },
             q: st.q, onQ: (e) => this.setState({ q: e.target.value }), hasQ: !!st.q, clearQ: () => this.setState({ q: '' }),
-            tabs: TABS.map(([k, l]) => ({ l, n: String(LIB.filter((x) => x.tab === k).length), on: st.tab === k, cls: 'seg-btn' + (st.tab === k ? ' is-on' : ''), pick: () => this.setState({ tab: k, cat: 'Все' }) })),
+            tabs: TABS.map(([k, l]) => ({ l, n: String(LIB.filter((x) => x.tab === k).length), on: st.tab === k, cls: st.tab === k ? 'is-on' : '', pick: () => this.setState({ tab: k, cat: 'Все' }) })),
             cats, hasMore, moreOpen: st.moreOpen, toggleMore: () => this.setState({ moreOpen: !st.moreOpen, mq: '' }),
             moreLabel: hiddenOn ? st.cat : 'Ещё ' + (used.length - top.length), moreCls: 'chip' + (hiddenOn ? ' is-on' : ''), moreBg: hiddenOn ? 'var(--ink)' : 'var(--fill)', moreFg: hiddenOn ? 'var(--on-ink)' : 'var(--muted)',
             mq: st.mq, onMq: (e) => this.setState({ mq: e.target.value }), mgroups, mnone: mgroups.length === 0,

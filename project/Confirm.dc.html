@@ -481,7 +481,7 @@
               <!-- ЗАПРОС РАЗРЕШЕНИЯ -->
               <sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
                 <sc-for list="{{reqs}}" as="r" hint-placeholder-count="1">
-                  <div class="composer ask-card" role="alertdialog" aria-label="{{r.title}}">
+                  <div class="dialog ask-card" role="alertdialog" aria-label="{{r.title}}">
                     <div class="composer-band">
                       <div class="ask-head">
                         <span class="ask-lead">
@@ -584,35 +584,35 @@
                           <sc-if value="{{r.hasSub}}" hint-placeholder-val="{{ true }}">
                             <span class="perm-sub">{{r.sub}}</span>
                           </sc-if>
-                          <sc-if value="{{r.hasFiles}}" hint-placeholder-val="{{ false }}">
-                            <div class="perm-files">
-                              <sc-for list="{{r.files}}" as="f" hint-placeholder-count="2">
-                                <button type="button" class="row {{f.cls}}">
-                                  <svg
-                                    class="icon"
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="var(--stroke-16)"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                  >
-                                    <path
-                                      d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
-                                    />
-                                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-                                  </svg>
-                                  <span class="row-title">{{f.n}}</span>
-                                  <span class="row-meta">{{f.m}}</span>
-                                </button>
-                              </sc-for>
-                            </div>
-                          </sc-if>
                         </div>
                       </div>
+                      <sc-if value="{{r.hasFiles}}" hint-placeholder-val="{{ false }}">
+                        <div class="perm-files">
+                          <sc-for list="{{r.files}}" as="f" hint-placeholder-count="2">
+                            <button type="button" class="row {{f.cls}}">
+                              <svg
+                                class="icon"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="var(--stroke-16)"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <path
+                                  d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
+                                />
+                                <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                              </svg>
+                              <span class="row-title">{{f.n}}</span>
+                              <span class="row-meta">{{f.m}}</span>
+                            </button>
+                          </sc-for>
+                        </div>
+                      </sc-if>
                       <div class="{{footCls}}">
                         <label class="ask-mine">
                           <span class="ask-pen" aria-hidden="true">
@@ -946,7 +946,7 @@
             noNext: !(st.step < REQS.length - 1 && st.dec[r.k]), nextCls: 'icon-btn tip tip-t',
             prev: () => { if (st.step > 0) { clearTimeout(this.wt); this.setState({ step: st.step - 1, phase: 'ask' }); } },
             next: () => { if (st.step < REQS.length - 1 && st.dec[r.k]) { clearTimeout(this.wt); this.setState({ step: st.step + 1, phase: 'ask' }); } },
-            footCls: 'ask-foot' + (alt ? ' is-filled' : ''),
+            footCls: 'ask-foot is-note' + (alt ? ' is-filled' : ''),
             reqs: [{ ...r, hasSub: !!r.sub, hasFiles: !!r.files, files: (r.files || []).map((f, i) => ({ n: f.n, m: f.m, cls: i === 0 ? 'is-on' : '' })), sub: r.sub || '', safe: !r.danger, iWeb: !!r.iWeb, iDel: !!r.iDel, tileCls: r.danger ? 'tone-pdf' : 'tone-info' }],
             alt: st.alt,
             onAlt: (e) => this.setState({ alt: e.target.value }),

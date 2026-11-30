@@ -512,7 +512,7 @@
             <div class="ask-dock-inner">
               <!-- ВОПРОС АССИСТЕНТА -->
               <sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
-                <div class="composer ask-card" role="group" aria-label="Вопрос агента">
+                <div class="dialog ask-card" role="group" aria-label="Вопрос агента">
                   <div class="composer-band">
                     <div class="ask-head">
                       <span class="ask-lead">
@@ -613,7 +613,7 @@
                             <span class="ask-opt-body">
                               <span>{{o.l}}</span>
                               <sc-if value="{{o.rec}}" hint-placeholder-val="{{ false }}">
-                                <span class="chip tone-accent ask-rec">рекомендую</span>
+                                <span class="chip chip-mention ask-rec">рекомендую</span>
                               </sc-if>
                               <sc-if value="{{o.hasSub}}" hint-placeholder-val="{{ true }}">
                                 <span class="ask-opt-sub">{{o.s}}</span>
