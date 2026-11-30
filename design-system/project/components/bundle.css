@@ -1761,6 +1761,36 @@ select.field-control {
   justify-content: space-between;
   row-gap: var(--space-1);
 }
+.ipk-gl {
+  width: var(--control-sm);
+  height: var(--control-sm);
+  border-radius: var(--radius-md);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  line-height: 1;
+}
+.ipk-gl:hover,
+.ipk-gl.is-hover {
+  background: var(--fill);
+  color: var(--ink);
+}
+.ipk-gl.is-on,
+.ipk-gl.is-on:hover {
+  background: var(--selected);
+  color: var(--ink);
+}
+.ipk-gl:focus-visible,
+.ipk-gl.is-focus {
+  outline: var(--focus-ring) solid var(--accent);
+  outline-offset: var(--focus-ring);
+}
 .icon-picker-hues {
   display: flex;
   justify-content: space-between;
