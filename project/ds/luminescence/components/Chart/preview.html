@@ -309,14 +309,14 @@
                       />
                       <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)" />
                     </svg>
-                    <span class="chart-bar-name" style="color: var(--accent-ink)">Auto</span>
+                    <span class="chart-bar-name is-auto">Auto</span>
                     <span class="chart-bar-val">1,49 млн</span>
                   </div>
                   <div class="chart-split">
-                    <span style="flex: 62 1 0; background: var(--chart-1)"></span>
-                    <span style="flex: 22 1 0; background: var(--chart-3)"></span>
-                    <span style="flex: 6 1 0; background: var(--chart-deep)"></span>
-                    <span style="flex: 10 1 0; background: var(--line-check)"></span>
+                    <span style="--f: 62; --c: var(--chart-1)"></span>
+                    <span style="--f: 22; --c: var(--chart-3)"></span>
+                    <span style="--f: 6; --c: var(--chart-deep)"></span>
+                    <span style="--f: 10; --c: var(--line-check)"></span>
                   </div>
                   <div class="chart-capline">Sonnet 62% · Haiku 22% · Opus 6% · другие 10%</div>
                 </div>
@@ -345,14 +345,14 @@
                 <strong>Запуски агентов</strong><span>69 за 30 дней</span>
               </div>
               <div class="chart-run">
-                <span style="width: calc(84.1% - 2px); background: var(--chart-7)"></span>
-                <span style="width: calc(7.2% - 2px); background: var(--chart-8)"></span>
-                <span style="width: calc(8.7% - 2px); background: var(--line-check)"></span>
+                <span style="--w: 84.1%; --c: var(--chart-7)"></span>
+                <span style="--w: 7.2%; --c: var(--chart-8)"></span>
+                <span style="--w: 8.7%; --c: var(--line-check)"></span>
               </div>
               <div class="chart-run-lg">
                 <span>
                   <svg
-                    class="icon"
+                    class="icon is-ok"
                     width="12"
                     height="12"
                     viewBox="0 0 24 24"
@@ -361,7 +361,6 @@
                     stroke-width="var(--stroke-12)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    style="color: var(--csv)"
                     aria-hidden="true"
                   >
                     <path d="M20 6 9 17l-5-5" />
@@ -370,7 +369,7 @@
                 </span>
                 <span>
                   <svg
-                    class="icon"
+                    class="icon is-err"
                     width="12"
                     height="12"
                     viewBox="0 0 24 24"
@@ -379,7 +378,6 @@
                     stroke-width="var(--stroke-12)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    style="color: var(--danger)"
                     aria-hidden="true"
                   >
                     <circle cx="12" cy="12" r="10" />
@@ -388,7 +386,7 @@
                   </svg>
                   С ошибкой <em>5</em>
                 </span>
-                <span><i class="chart-stop"></i>Остановлено <em>6</em></span>
+                <span class="chart-stop-item">Остановлено <em>6</em></span>
               </div>
               <div class="chart-rule"></div>
               <div class="chart-fact"><span>Среднее время</span><b>4 мин 20 с</b></div>
@@ -405,7 +403,7 @@
           <div class="chart-stack">
             <div class="chart-hcap">
               <span>Использование</span>
-              <div class="seg" role="tablist" style="width: 184px">
+              <div class="seg chart-seg" role="tablist">
                 <button class="seg-btn is-on" type="button">30 дней</button>
                 <button class="seg-btn" type="button">12 месяцев</button>
               </div>
@@ -440,14 +438,14 @@
               <div class="chart-head">
                 <strong>Токены</strong><span>29,9 млн за 30 дней · все пользователи</span>
               </div>
-              <div class="chart-fig">
-                <div class="chart-axis" style="height: 120px">
+              <div class="chart-fig is-compact">
+                <div class="chart-axis">
                   <span>1,20 млн</span>
                   <span>600 тыс.</span>
                   <span>0</span>
                 </div>
                 <div class="chart-plot">
-                  <div class="chart-grid" style="height: 120px">
+                  <div class="chart-grid">
                     <div class="chart-grid-mid" aria-hidden="true"></div>
                     <svg viewBox="0 0 700 120" preserveAspectRatio="none" aria-hidden="true">
                       <path
@@ -497,14 +495,14 @@
                         />
                         <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)" />
                       </svg>
-                      <span class="chart-bar-name" style="color: var(--accent-ink)">Auto</span>
+                      <span class="chart-bar-name is-auto">Auto</span>
                       <span class="chart-bar-val">25,7 млн</span>
                     </div>
                     <div class="chart-split">
-                      <span style="flex: 62 1 0; background: var(--chart-1)"></span>
-                      <span style="flex: 24 1 0; background: var(--chart-3)"></span>
-                      <span style="flex: 8 1 0; background: var(--chart-deep)"></span>
-                      <span style="flex: 6 1 0; background: var(--line-check)"></span>
+                      <span style="--f: 62; --c: var(--chart-1)"></span>
+                      <span style="--f: 24; --c: var(--chart-3)"></span>
+                      <span style="--f: 8; --c: var(--chart-deep)"></span>
+                      <span style="--f: 6; --c: var(--line-check)"></span>
                     </div>
                     <div class="chart-capline">Sonnet 62% · Haiku 24% · Opus 8% · другие 6%</div>
                   </div>
