@@ -26,70 +26,100 @@
         gap: var(--space-3);
         width: 320px;
       }
+      .showcase-cap {
+        margin: 0 0 var(--space-1\.5);
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
+      }
     </style>
   </head>
   <body>
     <div class="showcase-w-320">
-      <div data-shot="idle">
-        <div class="field">
-          <label class="field-label" for="field-idle">Покой</label>
-          <input id="field-idle" class="field-control" placeholder="Введите название" />
+      <section>
+        <p class="showcase-cap">Покой</p>
+        <div data-shot="idle">
+          <div class="field">
+            <label class="field-label" for="field-idle">Название папки</label>
+            <input id="field-idle" class="field-control" placeholder="Введите название" />
+          </div>
         </div>
-      </div>
-      <div data-shot="hover">
-        <div class="field">
-          <label class="field-label" for="field-hover">Наведение</label>
-          <input id="field-hover" class="field-control is-hover" placeholder="Введите название" />
+      </section>
+      <section>
+        <p class="showcase-cap">Наведение</p>
+        <div data-shot="hover">
+          <div class="field">
+            <label class="field-label" for="field-hover">Название папки</label>
+            <input id="field-hover" class="field-control is-hover" placeholder="Введите название" />
+          </div>
         </div>
-      </div>
-      <div data-shot="focus">
-        <div class="field">
-          <label class="field-label" for="field-focus">Фокус</label>
-          <input id="field-focus" class="field-control is-focus" value="Обзор литературы" />
+      </section>
+      <section>
+        <p class="showcase-cap">Фокус</p>
+        <div data-shot="focus">
+          <div class="field">
+            <label class="field-label" for="field-focus">Тема исследования</label>
+            <input id="field-focus" class="field-control is-focus" value="Обзор литературы" />
+          </div>
         </div>
-      </div>
-      <div data-shot="search-focus">
-        <div class="field">
-          <label class="field-label" for="field-search-focus">Поиск</label>
-          <input
-            id="field-search-focus"
-            class="field-control is-focus"
-            placeholder="Найти в папке"
-          />
+      </section>
+      <section>
+        <p class="showcase-cap">Поиск в фокусе</p>
+        <div data-shot="search-focus">
+          <div class="field">
+            <label class="field-label" for="field-search-focus">Поиск</label>
+            <input
+              id="field-search-focus"
+              class="field-control is-focus"
+              placeholder="Найти в папке"
+            />
+          </div>
         </div>
-      </div>
-      <div data-shot="disabled">
-        <div class="field">
-          <label class="field-label" for="field-disabled">Отключено</label>
-          <input id="field-disabled" class="field-control" value="Только чтение" disabled />
+      </section>
+      <section>
+        <p class="showcase-cap">Отключено</p>
+        <div data-shot="disabled">
+          <div class="field">
+            <label class="field-label" for="field-disabled">Доступ</label>
+            <input id="field-disabled" class="field-control" value="Только чтение" disabled />
+          </div>
         </div>
-      </div>
-      <div data-shot="error">
-        <div class="field">
-          <label class="field-label" for="field-error">Ошибка</label>
-          <input id="field-error" class="field-control is-error" value="Неверный адрес" />
+      </section>
+      <section>
+        <p class="showcase-cap">Ошибка</p>
+        <div data-shot="error">
+          <div class="field">
+            <label class="field-label" for="field-error">Ссылка на источник</label>
+            <input id="field-error" class="field-control is-error" value="Неверный адрес" />
+          </div>
         </div>
-      </div>
-      <div data-shot="textarea">
-        <div class="field">
-          <label class="field-label" for="field-textarea">Инструкции</label>
-          <textarea
-            id="field-textarea"
-            class="field-control"
-            placeholder="Опишите роль агента"
-          ></textarea>
+      </section>
+      <section>
+        <p class="showcase-cap">Многострочное поле</p>
+        <div data-shot="textarea">
+          <div class="field">
+            <label class="field-label" for="field-textarea">Инструкции</label>
+            <textarea
+              id="field-textarea"
+              class="field-control"
+              placeholder="Опишите роль агента"
+            ></textarea>
+          </div>
         </div>
-      </div>
-      <div data-shot="select">
-        <div class="field">
-          <label class="field-label" for="field-select">Роль</label>
-          <select id="field-select" class="field-control">
-            <option selected>Аналитик литературы</option>
-            <option>Редактор</option>
-            <option>Переводчик</option>
-          </select>
+      </section>
+      <section>
+        <p class="showcase-cap">Выбор</p>
+        <div data-shot="select">
+          <div class="field">
+            <label class="field-label" for="field-select">Роль</label>
+            <select id="field-select" class="field-control">
+              <option selected>Аналитик литературы</option>
+              <option>Редактор</option>
+              <option>Переводчик</option>
+            </select>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   </body>
 </html>

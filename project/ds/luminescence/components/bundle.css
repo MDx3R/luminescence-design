@@ -85,7 +85,7 @@
 .ico-lg,
 .ico-md,
 .ico-sm {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   flex: none;
@@ -116,7 +116,7 @@
 
 /* === Tile === */
 .tile {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 600;
@@ -126,14 +126,22 @@
 .tile-xs {
   width: var(--tile-18);
   height: var(--tile-18);
+  box-sizing: border-box;
+  padding-top: 1px;
   border-radius: var(--radius-check);
-  font-size: 10.5px;
+  font-size: 11px;
 }
 .tile-sm {
   width: var(--status);
   height: var(--status);
+  box-sizing: border-box;
+  padding-top: 1px;
   border-radius: var(--radius-sm);
   font-size: 11px;
+}
+.tile-xs:has(svg),
+.tile-sm:has(svg) {
+  padding-top: 0;
 }
 .tile-md {
   width: var(--tile-24);
@@ -280,10 +288,11 @@
 /* === Kbd === */
 kbd,
 .kbd {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  box-sizing: border-box;
   height: var(--status);
-  padding: 0 var(--space-2);
+  padding: 1px var(--space-2) 0;
   border-radius: var(--radius-pill);
   border: 0;
   background: var(--hover);
@@ -346,22 +355,40 @@ kbd,
   background: var(--ink);
   color: var(--on-ink);
   font-size: 14px;
+  line-height: 1.4;
   box-shadow: var(--shadow-pop);
 }
+.toast-action,
 .toast .btn-quiet {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
   margin-left: var(--space-1);
   color: var(--on-ink);
+  font: inherit;
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 2px;
+  cursor: pointer;
 }
 .toast .ok {
-  color: var(--success-mark);
+  width: var(--icon-md);
+  height: var(--icon-md);
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--success-mark);
 }
 .toast .no {
-  color: var(--toast-dismiss);
+  width: var(--icon-md);
+  height: var(--icon-md);
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--toast-dismiss);
 }
 
 /* === Tooltip === */
@@ -907,7 +934,7 @@ select.field-control {
   box-sizing: border-box;
   display: flex;
   width: 100%;
-  gap: var(--space-4);
+  gap: var(--space-2);
   padding: 0 var(--space-4);
   border-bottom: 1px solid var(--line);
 }
@@ -916,7 +943,7 @@ select.field-control {
   display: inline-flex;
   align-items: center;
   height: var(--row-h);
-  padding: 0;
+  padding: 0 var(--space-2\.5);
   border: 0;
   background: transparent;
   color: var(--muted);
@@ -1898,7 +1925,7 @@ select.field-control {
   gap: var(--space-1);
 }
 .ask-body {
-  margin-top: var(--space-3);
+  margin-top: 0;
 }
 .ask-q {
   padding: 0 0 var(--space-2);
@@ -1932,7 +1959,7 @@ select.field-control {
 .ask-opt .radio,
 .ask-opt .checkbox {
   height: auto;
-  margin-top: var(--space-0\.5);
+  margin-top: var(--space-1);
 }
 .ask-opt-body {
   flex: 1 1 0;
@@ -2013,12 +2040,39 @@ select.field-control {
 .ask-card .btn-fill {
   font-weight: 500;
 }
+.ask-foot.is-note {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2\.5);
+  margin-top: var(--space-1);
+}
+.ask-foot.is-note .ask-mine {
+  flex: none;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: flex-start;
+  gap: var(--space-2);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+}
+.ask-foot.is-note .ask-pen {
+  margin-top: 2px;
+}
+.ask-foot.is-note .ask-input {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.ask-foot.is-note .ask-acts {
+  justify-content: flex-end;
+}
 .perm-body {
   display: flex;
   align-items: flex-start;
   gap: var(--space-2);
-  margin-top: var(--space-3);
-  padding: 0 0 var(--space-2);
+  margin-top: 0;
+  padding: 0;
 }
 .perm-copy {
   flex: 1 1 0;
@@ -2026,6 +2080,7 @@ select.field-control {
   display: flex;
   flex-direction: column;
   gap: var(--space-0\.5);
+  padding-top: var(--space-0\.5);
 }
 .perm-title {
   margin: 0;
@@ -2041,7 +2096,6 @@ select.field-control {
 .perm-files {
   display: flex;
   flex-direction: column;
-  margin-top: var(--space-1\.5);
 }
 
 /* === Message === */
@@ -2633,22 +2687,29 @@ select.field-control {
   box-sizing: border-box;
   width: 100%;
   margin: 0 0 var(--space-4);
-  border-collapse: collapse;
-  table-layout: fixed;
-  font-size: 16px;
-  line-height: 1.6;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.5;
 }
 .doc-tbl th,
 .doc-tbl td {
   box-sizing: border-box;
-  min-height: var(--control-lg);
-  padding: var(--space-1\.5) var(--space-2\.5);
+  padding: var(--space-2) var(--space-3);
   text-align: left;
-  border: 1px solid var(--line-strong);
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.doc-tbl tr:last-child td {
+  border-bottom: 0;
 }
 .doc-tbl th {
   background: var(--table-head);
   font-weight: 600;
+  border-bottom: 1px solid var(--line-strong);
 }
 .doc blockquote {
   margin: 0 0 var(--space-4);
@@ -3129,6 +3190,149 @@ select.field-control {
   width: var(--w, 0%);
   border-radius: var(--space-0\.5);
   background: var(--c, var(--chart-1));
+}
+.chart-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2\.5);
+}
+.chart-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2\.5);
+}
+.chart-kpis .chart-kpi {
+  max-width: none;
+}
+.chart-kpi-val-sm strong {
+  font-size: 16px;
+  line-height: 1.4;
+}
+.chart-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--popover-w) + var(--space-3));
+  gap: var(--space-2\.5);
+}
+.chart-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2\.5);
+}
+.chart-bar-name.is-auto {
+  color: var(--accent-ink);
+}
+.chart-split {
+  display: flex;
+  gap: var(--space-0\.5);
+  height: var(--space-1);
+  margin-top: var(--space-1);
+}
+.chart-split span {
+  display: block;
+  flex: var(--f, 1) 1 0;
+  height: var(--space-1);
+  min-width: 2px;
+  border-radius: var(--space-0\.5);
+  background: var(--c, var(--chart-1));
+}
+.chart-capline {
+  margin-top: var(--space-1);
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--subtle);
+}
+.chart-run {
+  display: flex;
+  height: var(--space-1\.5);
+  gap: var(--space-0\.5);
+  margin-top: var(--space-3);
+}
+.chart-run span {
+  display: block;
+  height: 100%;
+  width: calc(var(--w, 0%) - var(--space-0\.5));
+  border-radius: var(--space-0\.5);
+  background: var(--c, var(--chart-1));
+}
+.chart-run-lg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-body);
+}
+.chart-run-lg span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  white-space: nowrap;
+}
+.chart-run-lg .is-ok {
+  color: var(--csv);
+}
+.chart-run-lg .is-err {
+  color: var(--danger);
+}
+.chart-run-lg em {
+  font-style: normal;
+  color: var(--subtle);
+  font-variant-numeric: tabular-nums;
+}
+.chart-stop-item::before {
+  content: "";
+  width: var(--space-2);
+  height: var(--space-2);
+  margin: 0 var(--space-0\.5);
+  border-radius: var(--space-0\.5);
+  background: var(--faint);
+  display: inline-block;
+}
+.chart-rule {
+  height: 1px;
+  background: var(--fill);
+  margin: var(--space-3) 0 var(--space-1\.5);
+}
+.chart-fact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--seg-h);
+  font-size: 14px;
+}
+.chart-fact span {
+  color: var(--subtle);
+}
+.chart-fact b {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: right;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chart-hcap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.chart-seg {
+  width: max-content;
+}
+.chart-seg .seg-btn {
+  flex: none;
+  white-space: nowrap;
+  padding: 0 var(--space-2\.5);
+}
+.chart-fig.is-compact .chart-axis,
+.chart-fig.is-compact .chart-grid {
+  height: calc(var(--space-10) * 3);
 }
 
 /* === Activity === */
