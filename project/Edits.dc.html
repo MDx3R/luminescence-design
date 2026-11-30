@@ -251,6 +251,76 @@
             opacity: 0;
             pointer-events: none;
           }
+          .gut {
+            position: absolute;
+            left: calc(-1 * var(--space-5));
+            top: var(--space-1);
+            bottom: var(--space-1);
+            width: 3px;
+            border-radius: var(--radius-pill);
+            background: var(--accent);
+          }
+          .chg {
+            position: relative;
+            border-radius: var(--radius-xs);
+            cursor: pointer;
+          }
+          .chg del {
+            text-decoration: line-through;
+            text-decoration-color: var(--diff-del);
+            color: var(--diff-del);
+            background: var(--diff-del-tint);
+            border-radius: var(--radius-xs);
+            padding: 1px var(--space-0\.5);
+          }
+          .chg ins {
+            text-decoration: none;
+            color: var(--diff-add);
+            background: var(--success-tint);
+            border-radius: var(--radius-xs);
+            padding: 1px var(--space-0\.5);
+          }
+          .chg-cur {
+            box-shadow: 0 0 0 var(--focus-ring) var(--ai-line);
+          }
+          .chg-clean {
+            box-shadow: none;
+          }
+          .chg-clean del {
+            display: none;
+          }
+          .chg-clean ins {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+          }
+          .cbar {
+            position: absolute;
+            left: calc(-1 * var(--space-1));
+            bottom: 100%;
+            padding-bottom: var(--space-1\.5);
+            display: none;
+            z-index: 20;
+          }
+          .cbar > span {
+            display: flex;
+            gap: var(--space-0\.5);
+            padding: var(--space-1);
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--line-strong);
+            background: var(--surface);
+            box-shadow: var(--shadow-pop);
+          }
+          .chg:hover .cbar,
+          .chg-cur .cbar {
+            display: block;
+          }
+          .chg-clean.chg-cur .cbar {
+            display: none;
+          }
+          .chg-clean:hover .cbar {
+            display: block;
+          }
           .ed-mem-x {
             opacity: 0;
           }
@@ -8301,7 +8371,7 @@
                       onClick="{{rs.toggle}}"
                       aria-haspopup="dialog"
                       aria-expanded="{{rsOpen}}"
-                      class="chip tip tip-t {{rs.cls}}"
+                      class="chip composer-chip tip tip-t {{rs.cls}}"
                       data-tip="{{chatSrcTip}}"
                       aria-label="{{chatSrcTip}}"
                       style="padding: 0 8px; color: var(--muted)"
@@ -8328,7 +8398,7 @@
                       onClick="{{lp.toggle}}"
                       aria-haspopup="menu"
                       aria-expanded="{{lp.open}}"
-                      class="chip tip tip-t {{lp.cls}}"
+                      class="chip composer-chip tip tip-t {{lp.cls}}"
                       data-tip="Оркестратор чата · отвечает на ваши сообщения"
                       aria-label="Оркестратор чата: {{who.leadName}}"
                       style="max-width: 200px; min-width: 0; padding: 0 8px 0 5px"

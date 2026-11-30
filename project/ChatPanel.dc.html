@@ -5329,7 +5329,7 @@
                           style="display: flex; flex-wrap: {{m.srcWrap}}; gap: 6px; min-width: 0"
                         >
                           <sc-for list="{{m.sources}}" as="sr" hint-placeholder-count="2">
-                            <span class="src"
+                            <span class="chip msg-source"
                               ><span class="cite-badge" style="cursor: default; flex: 0 0 auto; margin: 0"
                                 >{{sr.n}}</span
                               ><span
@@ -5350,7 +5350,7 @@
                             ><button type="button"
                               onClick="{{m.srcMore.toggle}}"
                               aria-expanded="{{m.srcMore.open}}"
-                              class="src"
+                              class="chip msg-source"
                               style="
                                 flex: 0 0 auto;
                                 padding: 0 10px;
@@ -6281,7 +6281,7 @@
                       onClick="{{rs.toggle}}"
                       aria-haspopup="dialog"
                       aria-expanded="{{rsOpen}}"
-                      class="chip tip tip-t {{rs.cls}}"
+                      class="chip composer-chip tip tip-t {{rs.cls}}"
                       data-tip="{{chatSrcTip}}"
                       aria-label="{{chatSrcTip}}"
                       style="height: 28px; padding: 0 8px; font-size: 12px; color: var(--muted)"
@@ -6308,7 +6308,7 @@
                       onClick="{{lp.toggle}}"
                       aria-haspopup="menu"
                       aria-expanded="{{lp.open}}"
-                      class="chip tip tip-t {{lp.cls}}"
+                      class="chip composer-chip tip tip-t {{lp.cls}}"
                       data-tip="Оркестратор чата · отвечает на ваши сообщения"
                       aria-label="Оркестратор чата: {{who.leadName}}"
                       style="
@@ -9081,7 +9081,7 @@
                           style="display: flex; flex-wrap: {{m.srcWrap}}; gap: 6px; min-width: 0"
                         >
                           <sc-for list="{{m.sources}}" as="sr" hint-placeholder-count="2">
-                            <span class="src"
+                            <span class="chip msg-source"
                               ><span class="cite-badge" style="cursor: default; flex: 0 0 auto; margin: 0"
                                 >{{sr.n}}</span
                               ><span
@@ -9102,7 +9102,7 @@
                             ><button type="button"
                               onClick="{{m.srcMore.toggle}}"
                               aria-expanded="{{m.srcMore.open}}"
-                              class="src"
+                              class="chip msg-source"
                               style="
                                 flex: 0 0 auto;
                                 padding: 0 10px;
@@ -10026,7 +10026,7 @@
                       onClick="{{rs.toggle}}"
                       aria-haspopup="dialog"
                       aria-expanded="{{rsOpen}}"
-                      class="chip tip tip-t {{rs.cls}}"
+                      class="chip composer-chip tip tip-t {{rs.cls}}"
                       data-tip="{{chatSrcTip}}"
                       aria-label="{{chatSrcTip}}"
                       style="height: 28px; padding: 0 8px; font-size: 12px; color: var(--muted)"
@@ -10053,7 +10053,7 @@
                       onClick="{{lp.toggle}}"
                       aria-haspopup="menu"
                       aria-expanded="{{lp.open}}"
-                      class="chip tip tip-t {{lp.cls}}"
+                      class="chip composer-chip tip tip-t {{lp.cls}}"
                       data-tip="Оркестратор чата · отвечает на ваши сообщения"
                       aria-label="Оркестратор чата: {{who.leadName}}"
                       style="

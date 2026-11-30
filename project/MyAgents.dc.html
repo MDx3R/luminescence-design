@@ -5244,7 +5244,7 @@
                     ></span
                   ><button type="button"
                     onClick="{{lu.later}}"
-                    class="lnk"
+                    class="btn btn-quiet"
                     style="font-size: 14px; line-height: 1.4; color: var(--muted)"
                   >
                     Не сейчас</button
@@ -5489,7 +5489,7 @@
                   <button type="button"
                     onClick="{{agp.toggleFine}}"
                     aria-expanded="{{agp.fineOpen}}"
-                    class="disc"
+                    class="model-gen-toggle"
                     style="margin-top: 12px"
                   >
                     <span style="display: inline-flex; transform: rotate({{agp.fineRot}}deg)"
@@ -11514,7 +11514,7 @@
             onName: (e) => this.side.setState({ names: { ...st.sb.names, ['ag:' + a.id]: e.target.value } }), onRole: (e) => ed({ role: e.target.value }, false),
             instr: a.instr, len: a.instr.length + ' симв.', instrIdle: !st.agBusy, instrBusy: !!st.agBusy, onInstr: (e) => ed({ instr: e.target.value }),
             aiInstr: () => { this.setState({ agBusy: true }); setTimeout(() => { this.setState({ agBusy: false }); ed({ instr: a.instr.replace('Ты помогаешь', 'Ты — помощник') }); this.agFlash('Инструкция переписана · Ctrl + Z — вернуть'); }, 1300); },
-            auto: a.auto, manual: !a.auto, autoCls: 'acard' + (a.auto ? ' is-on' : ''), swCls: a.auto ? 'switch is-on' : 'switch', autoTip: a.auto ? 'Выключить и выбрать модель' : 'Включить умный выбор',
+            auto: a.auto, manual: !a.auto, autoCls: 'model-auto-card' + (a.auto ? ' is-on' : ''), swCls: a.auto ? 'switch is-on' : 'switch', autoTip: a.auto ? 'Выключить и выбрать модель' : 'Включить умный выбор',
             toggleAuto: () => ed({ auto: !a.auto }),
             // «Автоматически»: глубину подбирает сам Auto; при модели Auto выбор заблокирован на нём
             depth: (() => { const cur = a.auto ? 'auto' : (a.depth || 'auto');

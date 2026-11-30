@@ -102,7 +102,7 @@ Inter для всего интерфейса и документа, JetBrains Mo
 Канонические компоненты в `design-system/project/components/` (43):
 
 - **Примитивы:** `Icon`, `Tile`, `Chip`, `Kbd`, `StatusIndicator`, `Toast`, `Tooltip`, `Button`, `IconButton`, `Checkbox`, `Radio`, `Switch`, `Field`, `SegmentedControl`, `Tabs`, `ListRow`.
-- **Поповеры и модальные окна:** `Menu`, `Picker`, `FolderPicker`, `AgentPicker`, `SourcePicker`, `ModelPicker`, `IconPicker`, `Dialog`, `CommandPalette`, `Participants`.
+- **Поповеры и модальные окна:** `Menu`, `FolderPicker`, `AgentPicker`, `SourcePicker`, `ModelPicker`, `IconPicker`, `Dialog`, `CommandPalette`, `Participants`.
 - **Каркас и островки:** `Rail`, `Sidebar`, `WorkspaceHeader`, `Panel`, `Island`, `EditingIsland`, `ReviewIsland`.
 - **Контентные композиты:** `Composer`, `Message`, `Citation`, `FileEdits`, `Ask`, `Permission`, `Document`, `Comment`, `AgentCard`, `Chart`, `Activity`.
 
