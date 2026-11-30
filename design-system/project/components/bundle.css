@@ -116,7 +116,7 @@
 
 /* === Tile === */
 .tile {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   font-weight: 600;
@@ -126,22 +126,14 @@
 .tile-xs {
   width: var(--tile-18);
   height: var(--tile-18);
-  box-sizing: border-box;
-  padding-top: 1px;
   border-radius: var(--radius-check);
   font-size: 11px;
 }
 .tile-sm {
   width: var(--status);
   height: var(--status);
-  box-sizing: border-box;
-  padding-top: 1px;
   border-radius: var(--radius-sm);
   font-size: 11px;
-}
-.tile-xs:has(svg),
-.tile-sm:has(svg) {
-  padding-top: 0;
 }
 .tile-md {
   width: var(--tile-24);
@@ -564,7 +556,8 @@ kbd,
   opacity: 0.4;
   cursor: default;
 }
-.btn-sm {
+.btn-sm,
+.btn-pill {
   height: var(--seg-h);
   padding: 0 var(--space-2\.5);
   border-radius: var(--radius-pill);
@@ -616,11 +609,6 @@ kbd,
 .icon-btn.is-pressed,
 .icon-btn.is-on {
   background: var(--selected);
-  color: var(--ink);
-}
-.icon-btn:focus-visible,
-.icon-btn.is-focus {
-  background: var(--hover);
   color: var(--ink);
 }
 .icon-btn:disabled {
