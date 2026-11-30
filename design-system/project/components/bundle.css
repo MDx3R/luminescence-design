@@ -386,6 +386,61 @@ kbd,
   background: var(--tooltip-kbd-bg);
   color: var(--on-ink);
 }
+.tip {
+  position: relative;
+}
+.tip:hover::after,
+.tip:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  z-index: 60;
+  white-space: nowrap;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--on-ink);
+  font:
+    500 12px/1.3 Inter,
+    system-ui,
+    sans-serif;
+  pointer-events: none;
+}
+.tip-r:hover::after,
+.tip-r:focus-visible::after {
+  left: calc(100% + var(--space-1\.5));
+  top: 50%;
+  transform: translateY(-50%);
+}
+.tip-b:hover::after,
+.tip-b:focus-visible::after {
+  top: calc(100% + var(--space-1\.5));
+  left: 50%;
+  transform: translateX(-50%);
+}
+.tip-bl:hover::after,
+.tip-bl:focus-visible::after,
+.tip-br:hover::after,
+.tip-br:focus-visible::after {
+  top: calc(100% + var(--space-1\.5));
+  right: 0;
+}
+.tip-t:hover::after,
+.tip-t:focus-visible::after {
+  bottom: calc(100% + var(--space-1\.5));
+  left: 50%;
+  transform: translateX(-50%);
+}
+.tip-tl:hover::after,
+.tip-tl:focus-visible::after {
+  bottom: calc(100% + var(--space-1\.5));
+  right: 0;
+}
+.tip-l:hover::after,
+.tip-l:focus-visible::after {
+  right: calc(100% + var(--space-1\.5));
+  top: 50%;
+  transform: translateY(-50%);
+}
 
 /* === Button === */
 .btn {

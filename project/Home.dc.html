@@ -29,49 +29,6 @@
           button {
             font-family: inherit;
           }
-          button:focus-visible,
-          input:focus-visible,
-          textarea:focus-visible {
-            outline: var(--focus-ring) solid var(--accent);
-            outline-offset: var(--focus-ring);
-          }
-          .tip {
-            position: relative;
-          }
-          .tip:hover::after,
-          .tip:focus-visible::after {
-            content: attr(data-tip);
-            position: absolute;
-            z-index: 60;
-            white-space: nowrap;
-            padding: var(--space-1) var(--space-2);
-            border-radius: var(--radius-sm);
-            background: var(--ink);
-            color: var(--on-ink);
-            font:
-              500 12px/1.3 Inter,
-              system-ui,
-              sans-serif;
-            pointer-events: none;
-          }
-          .tip-r:hover::after,
-          .tip-r:focus-visible::after {
-            left: calc(100% + var(--space-1\.5));
-            top: 50%;
-            transform: translateY(-50%);
-          }
-          .tip-b:hover::after,
-          .tip-b:focus-visible::after {
-            top: calc(100% + var(--space-1\.5));
-            left: 50%;
-            transform: translateX(-50%);
-          }
-          .tip-t:hover::after,
-          .tip-t:focus-visible::after {
-            bottom: calc(100% + var(--space-1\.5));
-            left: 50%;
-            transform: translateX(-50%);
-          }
           .home-shell {
             position: relative;
             outline: none;
@@ -91,23 +48,11 @@
             border-radius: 0;
           }
           .home-logo {
-            width: var(--icon-xs);
-            height: var(--icon-xs);
+            width: var(--icon-sm);
+            height: var(--icon-sm);
             border-radius: var(--radius-pill);
             background: var(--accent);
             box-shadow: var(--shadow-logo);
-          }
-          .home-avatar {
-            width: var(--tile-24);
-            height: var(--tile-24);
-            border-radius: var(--radius-pill);
-            background: var(--selected);
-            color: var(--muted);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: 600;
           }
           .home-acct-pop {
             position: absolute;
@@ -115,30 +60,6 @@
             left: 42px;
             bottom: 0;
             width: var(--popover-w);
-          }
-          .home-acct-avatar {
-            width: var(--tile-32);
-            height: var(--tile-32);
-            flex: 0 0 var(--tile-32);
-            border-radius: var(--radius-pill);
-            background: var(--accent-tint);
-            color: var(--accent);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            font-weight: 600;
-          }
-          .home-acct-plan {
-            height: var(--status);
-            padding: 0 var(--space-2);
-            border-radius: var(--radius-pill);
-            background: var(--fill);
-            color: var(--muted);
-            font-size: 11px;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
           }
           .home-main {
             position: relative;
@@ -151,18 +72,18 @@
           .home-col {
             width: var(--column-w);
             margin: 0 auto;
-            padding: 196px 0 var(--space-12);
+            padding: 196px 0 var(--rail-w);
           }
           .home-news {
             display: flex;
             justify-content: center;
-            margin-bottom: var(--space-4\.5);
+            margin-bottom: var(--space-4);
           }
           .home-news-pill {
             display: inline-flex;
             align-items: center;
             gap: var(--space-1\.5);
-            height: 26px;
+            height: var(--seg-h);
             padding: 0 var(--space-1) 0 var(--space-2\.5);
             border-radius: var(--radius-pill);
             background: var(--fill);
@@ -188,47 +109,6 @@
             line-height: 1.25;
             letter-spacing: -0.015em;
           }
-          .home-composer {
-            border: 1px solid var(--line-control);
-            border-radius: var(--radius-xl);
-            background: var(--surface);
-            box-shadow: var(--shadow-card);
-          }
-          .home-composer-field {
-            display: block;
-            padding: var(--space-3) var(--space-3\.5) var(--space-1);
-          }
-          .home-composer-field textarea {
-            width: 100%;
-            box-sizing: border-box;
-            resize: none;
-            border: 0;
-            outline: none;
-            background: transparent;
-            font: inherit;
-            font-size: 16px;
-            line-height: 1.5;
-            color: var(--ink);
-          }
-          .home-composer-bar {
-            display: flex;
-            align-items: center;
-            gap: var(--space-1);
-            padding: var(--space-1) var(--space-2) var(--space-2);
-          }
-          .home-chip {
-            height: var(--seg-h);
-            padding: 0 var(--space-2);
-            gap: var(--space-1\.5);
-            border: 0;
-            background: var(--fill);
-            color: var(--ink);
-            font-size: 12px;
-            cursor: pointer;
-          }
-          .home-chip:hover {
-            background: var(--hover);
-          }
           .home-where-pop {
             position: absolute;
             z-index: 40;
@@ -236,88 +116,19 @@
             top: var(--control-lg);
             width: var(--popover-w);
           }
-          .home-send {
-            width: var(--control-sm);
-            height: var(--control-sm);
-            margin-left: var(--space-1);
-            border: 0;
-            border-radius: var(--radius-pill);
-            color: var(--on-ink);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-          }
-          .home-send:disabled {
-            cursor: default;
-          }
-          .hcap {
+          .home-section-cap {
             font-size: 12px;
             line-height: 1.35;
             font-weight: 500;
             color: var(--subtle);
             margin-bottom: var(--space-1\.5);
           }
-          .wrow {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: var(--space-2);
-            height: var(--row-h);
-            padding: 0 var(--space-2\.5);
-            border: 0;
-            border-radius: var(--radius-md);
-            background: transparent;
-            text-align: left;
-            cursor: pointer;
-            font: inherit;
-            font-size: 14px;
-            line-height: 1.4;
-          }
-          .wrow:hover {
-            background: var(--hover);
-          }
-          .wrow .go {
-            opacity: 0;
-            flex: 0 0 auto;
-            color: var(--muted);
-          }
-          .wrow:hover .go {
-            opacity: 1;
-          }
-          .rrow {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: var(--space-2);
-            height: var(--row-h);
-            padding: 0 var(--space-2);
-            border: 0;
-            border-radius: var(--radius-sm);
-            background: transparent;
-            text-align: left;
-            cursor: pointer;
-            font: inherit;
-            font-size: 14px;
-            line-height: 1.4;
-            color: var(--ink);
-          }
-          .rrow:hover {
-            background: var(--hover);
-          }
           .home-toast {
             position: absolute;
-            bottom: var(--space-7);
+            bottom: var(--space-6);
             transform: translateX(-50%);
             z-index: 90;
             white-space: nowrap;
-          }
-          .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip: rect(0 0 0 0);
           }
         </style>
       </helmet>
@@ -455,6 +266,7 @@
           </button>
           <span style="position: relative; display: inline-flex">
             <button
+              type="button"
               onClick="{{toggleAcct}}"
               class="icon-btn icon-btn-toolbar tip tip-r"
               data-tip="Аккаунт"
@@ -462,13 +274,22 @@
               aria-haspopup="menu"
               aria-expanded="{{acctOpen}}"
             >
-              <span class="home-avatar">{{acctInit}}</span>
+              <span class="tile tile-md rail-avatar">{{acctInit}}</span>
             </button>
             <sc-if value="{{acctOpen}}" hint-placeholder-val="{{ false }}">
               <div onClick="{{toggleAcct}}" style="position: fixed; inset: 0; z-index: 79"></div>
               <div class="pop menu home-acct-pop" role="menu" aria-label="Аккаунт">
                 <div class="menu-account-head">
-                  <span class="home-acct-avatar">{{acctInit}}</span>
+                  <span
+                    class="tile tone-accent"
+                    style="
+                      width: var(--control-md);
+                      height: var(--control-md);
+                      border-radius: var(--radius-pill);
+                      font-size: 16px;
+                    "
+                    >{{acctInit}}</span
+                  >
                   <span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
                     <span style="font-size: 16px; font-weight: 500">{{acctName}}</span>
                     <span
@@ -477,9 +298,19 @@
                       >dmitry@example.com</span
                     >
                   </span>
-                  <span class="home-acct-plan">{{acctPlan}}</span>
+                  <span
+                    class="chip"
+                    style="
+                      height: var(--status);
+                      padding: 0 var(--space-2);
+                      background: var(--fill);
+                      color: var(--muted);
+                      font-size: 11px;
+                    "
+                    >{{acctPlan}}</span
+                  >
                 </div>
-                <button onClick="{{acctProfile}}" class="row" role="menuitem">
+                <button type="button" onClick="{{acctProfile}}" class="row" role="menuitem">
                   <svg
                     class="icon"
                     width="16"
@@ -498,7 +329,7 @@
                   <span class="row-title">Профиль</span>
                 </button>
                 <sc-if value="{{acctCanUp}}" hint-placeholder-val="{{ true }}">
-                  <button onClick="{{acctUpgrade}}" class="row" role="menuitem">
+                  <button type="button" onClick="{{acctUpgrade}}" class="row" role="menuitem">
                     <svg
                       class="icon"
                       width="16"
@@ -519,7 +350,7 @@
                   </button>
                 </sc-if>
                 <hr class="divider" />
-                <button onClick="{{acctLogout}}" class="row" role="menuitem">
+                <button type="button" onClick="{{acctLogout}}" class="row" role="menuitem">
                   <svg
                     class="icon"
                     width="16"
@@ -604,8 +435,8 @@
             </sc-if>
             <h1 class="home-hero">{{greet}}</h1>
             <div style="position: relative; width: var(--column-w); margin: 0 auto">
-              <div class="home-composer">
-                <label class="home-composer-field">
+              <div class="composer">
+                <label class="composer-field">
                   <span class="sr-only">Сообщение агенту</span>
                   <textarea
                     rows="2"
@@ -616,8 +447,9 @@
                     placeholder="С чего начнём? # — документ или источник"
                   ></textarea>
                 </label>
-                <div class="home-composer-bar">
+                <div class="composer-bar">
                   <button
+                    type="button"
                     class="icon-btn tip tip-t"
                     data-tip="Прикрепить файл"
                     aria-label="Прикрепить файл"
@@ -641,10 +473,11 @@
                   </button>
                   <span style="position: relative; display: inline-flex">
                     <button
+                      type="button"
                       onClick="{{toggleWhere}}"
                       aria-haspopup="listbox"
                       aria-expanded="{{whereOpen}}"
-                      class="chip home-chip tip tip-t"
+                      class="chip chip-scope composer-chip tip tip-t"
                       data-tip="Где создать чат"
                     >
                       <span
@@ -678,6 +511,7 @@
                       >
                         <sc-for list="{{whereList}}" as="o" hint-placeholder-count="4">
                           <button
+                            type="button"
                             onClick="{{o.pick}}"
                             class="row"
                             role="option"
@@ -712,7 +546,11 @@
                       </div>
                     </sc-if>
                   </span>
-                  <button class="chip home-chip tip tip-t" data-tip="Источники">
+                  <button
+                    type="button"
+                    class="chip chip-scope composer-chip tip tip-t"
+                    data-tip="Источники"
+                  >
                     <svg
                       class="icon"
                       width="16"
@@ -748,9 +586,10 @@
                   </button>
                   <div style="flex: 1 1 0"></div>
                   <button
-                    class="chip home-chip tip tip-t"
+                    type="button"
+                    class="chip chip-scope composer-chip tip tip-t"
                     data-tip="Оркестратор"
-                    style="padding-left: 5px"
+                    style="padding-left: var(--menu-pad)"
                   >
                     <span
                       class="tile tile-xs"
@@ -772,13 +611,14 @@
                     </svg>
                   </button>
                   <span
+                    class="divider-v"
                     aria-hidden="true"
-                    style="width: 1px; height: var(--icon-md); background: var(--line-strong)"
+                    style="height: var(--icon-md); align-self: center"
                   ></span>
                   <button
-                    class="chip home-chip tip tip-t"
+                    type="button"
+                    class="chip chip-scope composer-chip is-auto tip tip-t"
                     data-tip="Модель"
-                    style="color: var(--accent-ink)"
                   >
                     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                       <defs>
@@ -818,6 +658,7 @@
                     </svg>
                   </button>
                   <button
+                    type="button"
                     class="icon-btn tip tip-t"
                     data-tip="Голосовой ввод"
                     aria-label="Голосовой ввод"
@@ -841,12 +682,13 @@
                     </svg>
                   </button>
                   <button
+                    type="button"
                     onClick="{{send}}"
-                    class="home-send tip tip-t"
+                    class="composer-send tip tip-t"
                     data-tip="Отправить · Enter"
                     aria-label="Отправить"
                     disabled="{{cantSend}}"
-                    style="background: {{sendBg}}"
+                    style="margin-left: var(--space-1); background: {{sendBg}}"
                   >
                     <svg
                       class="icon"
@@ -878,7 +720,7 @@
                 "
               >
                 <sc-for list="{{waits}}" as="w" hint-placeholder-count="2">
-                  <button onClick="{{w.open}}" class="wrow">
+                  <button type="button" onClick="{{w.open}}" class="row">
                     <sc-if value="{{w.isWait}}" hint-placeholder-val="{{ true }}">
                       <svg
                         class="status tip tip-t"
@@ -921,14 +763,14 @@
                     <span class="truncate" style="flex: 1 1 0; color: var(--subtle)"
                       >{{w.what}}</span
                     >
-                    <span class="go">{{w.cta}}</span>
+                    <span class="row-actions" style="color: var(--muted)">{{w.cta}}</span>
                   </button>
                 </sc-for>
               </div>
             </sc-if>
             <div style="margin-top: var(--space-8)">
               <section aria-label="Недавнее">
-                <div class="hcap">Недавнее</div>
+                <div class="home-section-cap">Недавнее</div>
                 <div
                   style="
                     display: flex;
@@ -938,7 +780,7 @@
                   "
                 >
                   <sc-for list="{{recent}}" as="r" hint-placeholder-count="4">
-                    <button onClick="{{r.open}}" class="rrow">
+                    <button type="button" onClick="{{r.open}}" class="row">
                       <span style="display: inline-flex; color: var(--subtle)">
                         <sc-if value="{{r.kChat}}" hint-placeholder-val="{{ true }}">
                           <svg
@@ -1070,7 +912,7 @@
       </div>
     </x-dc>
     <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
-      const HUES = [['var(--accent)', 'var(--accent-tint)'], ['var(--teal)', 'var(--teal-tint)'], ['var(--csv)', 'var(--csv-tint)'], ['var(--amber)', 'var(--amber-tint)'], ['#C2410C', '#FBEFE7'], ['var(--rose)', 'var(--rose-tint)'], ['var(--tag)', 'var(--tag-tint)'], ['var(--slate)', 'var(--slate-tint)']];
+      const HUES = [['var(--accent)', 'var(--accent-tint)'], ['var(--teal)', 'var(--teal-tint)'], ['var(--csv)', 'var(--csv-tint)'], ['var(--amber)', 'var(--amber-tint)'], ['var(--danger)', 'var(--danger-tint)'], ['var(--rose)', 'var(--rose-tint)'], ['var(--tag)', 'var(--tag-tint)'], ['var(--slate)', 'var(--slate-tint)']];
       const FOLDERS = [
         { id: 'ml', name: 'ML-курсовая', h: 0, when: '14:20', wait: 'Аналитик ждёт подтверждения плана' },
         { id: 'art', name: 'Статья в журнал', h: 3, when: '13:05' },

@@ -29,48 +29,15 @@
           button {
             font-family: inherit;
           }
-          button:focus-visible,
-          input:focus-visible,
-          textarea:focus-visible {
-            outline: var(--focus-ring) solid var(--accent);
-            outline-offset: var(--focus-ring);
-          }
-          .tip {
+          .prof-shell {
             position: relative;
-          }
-          .tip:hover::after,
-          .tip:focus-visible::after {
-            content: attr(data-tip);
-            position: absolute;
-            z-index: 60;
-            white-space: nowrap;
-            padding: var(--space-1) var(--space-2);
-            border-radius: var(--radius-sm);
-            background: var(--ink);
-            color: var(--on-ink);
-            font:
-              500 12px/1.3 Inter,
-              system-ui,
-              sans-serif;
-            pointer-events: none;
-          }
-          .tip-r:hover::after,
-          .tip-r:focus-visible::after {
-            left: calc(100% + var(--space-1\.5));
-            top: 50%;
-            transform: translateY(-50%);
-          }
-          .tip-b:hover::after,
-          .tip-b:focus-visible::after {
-            top: calc(100% + var(--space-1\.5));
-            left: 50%;
-            transform: translateX(-50%);
-          }
-          .tip-t:hover::after,
-          .tip-t:focus-visible::after {
-            bottom: calc(100% + var(--space-1\.5));
-            left: 50%;
-            transform: translateX(-50%);
+            outline: none;
+            display: flex;
+            width: 1440px;
+            height: 900px;
+            overflow: hidden;
+            background: var(--bg);
+            color: var(--ink);
           }
           .prof-rail {
             flex: 0 0 var(--rail-w);
@@ -81,56 +48,83 @@
             border-radius: 0;
           }
           .prof-logo {
-            width: var(--icon-xs);
-            height: var(--icon-xs);
+            width: var(--icon-sm);
+            height: var(--icon-sm);
             border-radius: var(--radius-pill);
             background: var(--accent);
             box-shadow: var(--shadow-logo);
           }
-          .prof-avatar {
-            width: var(--tile-24);
-            height: var(--tile-24);
-            border-radius: var(--radius-pill);
-            background: var(--selected);
-            color: var(--muted);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: 600;
-          }
-          .pscroll {
-            scrollbar-width: thin;
-            scrollbar-color: var(--line-control) transparent;
-          }
-          .ttl {
-            font-size: 16px;
-            font-weight: 600;
-            line-height: 1.4;
-            color: var(--ink);
-          }
-          .lnk {
-            border: 0;
-            background: transparent;
-            padding: 0;
-            color: var(--accent-ink);
-            font: inherit;
-            cursor: pointer;
-          }
-          .bar {
-            position: relative;
-            height: var(--space-1);
-            border-radius: var(--radius-xs);
-            background: var(--hover);
-            overflow: hidden;
-          }
-          .bar > span {
+          .prof-acct-pop {
             position: absolute;
-            left: 0;
-            top: 0;
+            z-index: 80;
+            left: 42px;
             bottom: 0;
-            border-radius: var(--radius-xs);
-            background: var(--accent);
+            width: var(--popover-w);
+          }
+          .prof-main {
+            position: relative;
+            flex: 1 1 0;
+            min-width: 0;
+            height: 900px;
+            overflow: hidden;
+            background: var(--bg);
+          }
+          .prof-cols {
+            max-width: 1200px;
+            height: 900px;
+            box-sizing: border-box;
+            margin: 0 auto;
+            padding: 0 var(--space-10);
+            display: grid;
+            grid-template-columns: 272px minmax(0, 1fr);
+            gap: 56px;
+          }
+          .prof-aside {
+            display: flex;
+            flex-direction: column;
+            padding-top: var(--space-6);
+          }
+          .prof-scroll {
+            min-width: 0;
+            height: 900px;
+            overflow-y: auto;
+            box-sizing: border-box;
+            padding: var(--space-6) 0;
+          }
+          .prof-hcap {
+            font-size: 12px;
+            line-height: 1.35;
+            font-weight: 500;
+            color: var(--subtle);
+            margin-bottom: var(--space-2);
+          }
+          .prof-srow {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            min-height: var(--row-h);
+          }
+          .prof-srow > .lab {
+            flex: 1 1 0;
+            min-width: 0;
+            font-size: 16px;
+          }
+          .prof-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: var(--space-2\.5);
+          }
+          .prof-charts-top {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 232px;
+            gap: var(--space-2\.5);
+            margin-top: var(--space-2\.5);
+          }
+          .prof-charts-bot {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--space-2\.5);
+            margin-top: var(--space-2\.5);
           }
           .hcol {
             position: relative;
@@ -148,456 +142,82 @@
             width: 1px;
             background: var(--line-check);
           }
-          .hcap {
-            font-size: 12px;
-            line-height: 1.35;
-            font-weight: 500;
-            color: var(--subtle);
-            margin-bottom: var(--space-2);
+          .prof-backdrop {
+            position: absolute;
+            inset: 0;
+            z-index: 70;
+            background: var(--tooltip-kbd-bg);
           }
-          .hm {
-            display: grid;
-            grid-template-rows: repeat(7, 11px);
-            grid-auto-flow: column;
-            grid-auto-columns: 11px;
-            gap: 3px;
-          }
-          .hm span,
-          .lg span {
-            width: 11px;
-            height: 11px;
-            border-radius: var(--radius-xs);
-          }
-          .l0 {
-            background: var(--fill);
-          }
-          .l1 {
-            background: var(--chart-tint);
-          }
-          .l2 {
-            background: var(--chart-3);
-          }
-          .l3 {
-            background: var(--chart-2);
-          }
-          .l4 {
-            background: var(--chart-1);
-          }
-          .hm span:hover {
-            outline: 1.5px solid var(--accent-ink);
-            outline-offset: 1px;
-          }
-          .hmo {
-            display: grid;
-            grid-auto-flow: column;
-            grid-auto-columns: 11px;
-            gap: 3px;
-            height: var(--icon-md);
-            font-size: 10.5px;
-            line-height: 11px;
-            color: var(--subtle);
-            white-space: nowrap;
-          }
-          .hmd {
-            display: grid;
-            grid-template-rows: repeat(7, 11px);
-            gap: 3px;
-            font-size: 10.5px;
-            line-height: 11px;
-            color: var(--subtle);
-          }
-          .card {
-            border: 1px solid var(--line);
-            border-radius: var(--radius-lg);
-            background: var(--surface);
-          }
-          .srow {
-            display: flex;
-            align-items: center;
-            gap: var(--space-2);
-            min-height: var(--row-h);
-          }
-          .srow > .lab {
-            flex: 1 1 0;
-            min-width: 0;
-            font-size: 16px;
-          }
-          .vsel {
-            position: relative;
-          }
-          .vsel > button {
-            font-size: 14px;
-            color: var(--ink-body);
+          .prof-modal {
+            position: absolute;
+            z-index: 71;
+            left: calc((100% - var(--panel-w)) / 2);
+            top: 50%;
+            transform: translate(-50%, -50%);
+            max-height: 820px;
             padding: 0;
+            overflow: hidden;
           }
-          .vsel > button:hover {
-            background: var(--hover);
+          .prof-modal-wide {
+            width: 1040px;
           }
-          .stat {
-            padding: var(--space-3) var(--space-3\.5);
+          .prof-modal-narrow {
+            width: 400px;
           }
-          .stat b {
-            display: block;
-            font-size: 20px;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            font-variant-numeric: tabular-nums;
+          .prof-plans-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: var(--space-2\.5);
           }
-          .stat span {
-            font-size: 12px;
-            color: var(--subtle);
-          }
-          .plan {
+          .prof-plan {
             display: flex;
             flex-direction: column;
-            gap: var(--space-4\.5);
-            padding: var(--space-5) var(--space-4\.5) var(--space-4);
+            gap: var(--space-4);
+            padding: var(--space-5) var(--space-4) var(--space-4);
             min-height: 320px;
             box-sizing: border-box;
           }
-          .plan-on {
+          .prof-plan-on {
             border-color: var(--ink);
             box-shadow: 0 0 0 1px var(--ink);
           }
-          .plan-name {
-            font-size: 14px;
-            font-weight: 600;
-          }
-          .plan-you {
-            margin-top: var(--space-1);
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--muted);
-          }
-          .plan-price {
-            margin-top: var(--space-2);
-            font-size: 22px;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            line-height: 1.2;
-            font-variant-numeric: tabular-nums;
-            white-space: nowrap;
-          }
-          .plan-was {
-            margin-right: var(--space-1\.5);
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--muted);
-            text-decoration: line-through;
-          }
-          .plan-per {
-            font-size: 12px;
-            color: var(--subtle);
-          }
-          .plan-feats {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-2);
-            flex: 1 1 auto;
-          }
-          .plan-cta {
-            min-height: var(--tile-32);
-            display: flex;
-            align-items: center;
-          }
-          .plan-cta .btn {
-            width: 100%;
-            height: var(--tile-32);
-            justify-content: center;
-          }
-          .up {
-            position: absolute;
-            z-index: 71;
-            left: calc((100% - 340px) / 2);
-            top: 50%;
-            transform: translate(-50%, -50%);
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            max-height: 820px;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--line-strong);
-            background: var(--surface);
-            box-shadow: var(--shadow-dialog);
-            overflow: hidden;
-          }
-          .up-wide {
-            width: 1040px;
-          }
-          .up-narrow {
-            width: 400px;
-          }
-          .up-head {
-            display: flex;
-            align-items: center;
-            gap: var(--space-2);
-            height: var(--tile-52);
-            padding: 0 var(--space-2) 0 var(--space-5);
-          }
-          .up-head .ttl {
-            flex: 1 1 0;
-            min-width: 0;
-            font-size: 16px;
-            font-weight: 600;
-            line-height: 1.4;
-          }
-          .up-plans {
-            padding: var(--space-1) var(--space-5) var(--space-5);
-          }
-          .up-pay {
-            box-sizing: border-box;
-            padding: var(--space-1) var(--space-6) var(--space-6);
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-3\.5);
-          }
-          .up-row {
-            display: flex;
-            gap: var(--space-3);
-            font-size: 16px;
-          }
-          .up-row span:first-child {
-            flex: 1 1 0;
-            color: var(--ink-body);
-          }
-          .up-sum {
-            font-weight: 600;
-            color: var(--ink);
-          }
-          .feat {
-            display: flex;
-            align-items: flex-start;
-            gap: 7px;
-            font-size: 14px;
-            color: var(--ink-body);
-            line-height: 1.4;
-          }
-          .feat svg {
-            flex: 0 0 14px;
-            margin-top: var(--space-0\.5);
-            color: var(--accent);
-          }
-          .ipk {
-            position: absolute;
-            z-index: 45;
-            width: 296px;
-            box-sizing: border-box;
-            padding: var(--space-2);
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--line-strong);
-            background: var(--surface);
-            box-shadow: var(--shadow-pop);
-            white-space: normal;
-            text-align: left;
-            cursor: default;
-          }
-          .ipk-seg {
-            display: flex;
-            gap: var(--space-0\.5);
-            padding: var(--space-0\.5);
-            border-radius: var(--radius-md);
-            background: var(--fill);
-          }
-          .ipk-seg button {
-            flex: 1 1 0;
-            height: 26px;
-            border: 0;
-            border-radius: var(--radius-sm);
-            background: transparent;
-            color: var(--muted);
-            font: inherit;
-            font-size: 12px;
-            cursor: pointer;
-          }
-          .ipk-seg button:hover {
-            color: var(--ink);
-          }
-          .ipk-seg .is-on {
-            background: var(--surface);
-            color: var(--ink);
-            font-weight: 500;
-            box-shadow: var(--shadow-seg);
-          }
-          .ipk-grid {
-            display: grid;
-            grid-template-columns: repeat(8, 30px);
-            justify-content: space-between;
-            row-gap: var(--space-1);
-            margin-top: var(--space-2);
-          }
-          .ipk-gl {
-            width: var(--control-sm);
-            height: var(--control-sm);
-            border-radius: var(--radius-md);
-            border: 0;
-            padding: 0;
-            background: transparent;
-            color: var(--muted);
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 17px;
-            line-height: 1;
-          }
-          .ipk-gl:hover {
-            background: var(--fill);
-            color: var(--ink);
-          }
-          .ipk-gl.is-on,
-          .ipk-gl.is-on:hover {
-            background: var(--selected);
-            color: var(--ink);
-          }
-          .ipk-sep {
-            height: 1px;
-            background: var(--hover);
-            margin: var(--space-2) 0;
-          }
-          .ipk-hues {
-            display: flex;
-            justify-content: space-between;
-            padding: var(--space-0\.5) var(--space-1);
-          }
-          .ipk-hue {
-            width: var(--tile-18);
-            height: var(--tile-18);
-            border-radius: var(--radius-pill);
-            border: 0;
-            padding: 0;
-            cursor: pointer;
-            box-shadow: var(--shadow-hairline);
-          }
-          .ipk-hue.is-on {
-            box-shadow:
-              0 0 0 2px var(--surface),
-              0 0 0 4px var(--ink);
-          }
-          .ipk-inp {
-            width: 100%;
-            box-sizing: border-box;
-            height: var(--tile-32);
-            margin-top: var(--space-2);
-            padding: 0 var(--space-2\.5);
-            border-radius: var(--radius-md);
-            border: 1px solid var(--line-control);
-            background: var(--surface);
-            font: inherit;
-            font-size: 16px;
-            color: var(--ink);
-            text-transform: uppercase;
-          }
-          .ipk-inp:focus {
-            outline: var(--focus-ring) solid var(--accent);
-            outline-offset: -1px;
-            border-color: transparent;
-          }
-          .ipk-drop {
-            display: flex;
-            align-items: center;
-            gap: var(--space-2\.5);
-            width: 100%;
-            margin-top: var(--space-2);
-            padding: var(--space-3);
-            box-sizing: border-box;
-            border: 1.5px dashed var(--line-control);
-            border-radius: var(--radius-md);
-            background: var(--bg);
-            color: var(--ink);
-            font: inherit;
-            font-size: 14px;
-            line-height: 1.4;
-            cursor: pointer;
-            text-align: left;
-          }
-          .ipk-drop:hover {
-            border-color: var(--accent);
-            background: var(--accent-tint);
-          }
-          .ipk-act {
-            height: 28px;
-            padding: 0 var(--space-2\.5);
-            border-radius: var(--radius-md);
-            border: 1px solid var(--line-strong);
-            background: var(--surface);
-            color: var(--ink);
-            font: inherit;
-            font-size: 14px;
-            line-height: 1.4;
-            cursor: pointer;
-          }
-          .ipk-act:hover {
-            background: var(--rail);
-          }
           .prof-toast {
             position: absolute;
+            bottom: var(--space-6);
+            transform: translateX(-50%);
             z-index: 90;
             white-space: nowrap;
           }
-          .toast button {
-            margin-left: var(--space-2);
-            padding: 0;
-            border: 0;
-            background: transparent;
-            color: var(--on-ink);
-            font: inherit;
-            font-weight: 500;
-            text-decoration: underline;
-            text-underline-offset: 2px;
-            cursor: pointer;
-          }
         </style>
       </helmet>
-      <div
-        onKeyDown="{{onKey}}"
-        tabindex="-1"
-        style="
-          position: relative;
-          outline: none;
-          font-family: Inter, system-ui, sans-serif;
-          color: #43413e;
-          background: #faf9f5;
-          font-size: 16px;
-          line-height: 1.5;
-          display: flex;
-          width: 1440px;
-          height: 900px;
-          overflow: hidden;
-        "
-      >
+      <div class="prof-shell" onKeyDown="{{onKey}}" tabindex="-1">
         <!-- ТУЛБАР -->
         <nav class="rail prof-rail" aria-label="Основные разделы">
           <button
+            type="button"
             class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Главная"
             aria-label="Главная"
             aria-pressed="false"
-            style="width: 34px; height: 34px; margin-bottom: 8px"
+            style="margin-bottom: var(--space-2)"
           >
-            <span
-              style="
-                width: 12px;
-                height: 12px;
-                border-radius: 50%;
-                background: #5b5bd6;
-                box-shadow: 0 0 10px rgba(91, 91, 214, 0.55);
-              "
-            ></span>
+            <span class="prof-logo"></span>
           </button>
           <button
+            type="button"
             class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Папки и чаты"
             aria-label="Папки и чаты"
             aria-pressed="false"
-            style="width: 34px; height: 34px"
           >
             <svg
+              class="icon"
               width="18"
               height="18"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.75"
+              stroke-width="var(--stroke-18)"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
@@ -608,19 +228,20 @@
             </svg>
           </button>
           <button
+            type="button"
             class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Мои агенты"
             aria-label="Мои агенты"
             aria-pressed="false"
-            style="width: 34px; height: 34px"
           >
             <svg
+              class="icon"
               width="18"
               height="18"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.75"
+              stroke-width="var(--stroke-18)"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
@@ -632,19 +253,20 @@
             </svg>
           </button>
           <button
+            type="button"
             class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Библиотека агентов"
             aria-label="Библиотека агентов"
             aria-pressed="false"
-            style="width: 34px; height: 34px"
           >
             <svg
+              class="icon"
               width="18"
               height="18"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.75"
+              stroke-width="var(--stroke-18)"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
@@ -656,19 +278,20 @@
             </svg>
           </button>
           <button
+            type="button"
             class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Источники"
             aria-label="Источники"
             aria-pressed="false"
-            style="width: 34px; height: 34px"
           >
             <svg
+              class="icon"
               width="18"
               height="18"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.75"
+              stroke-width="var(--stroke-18)"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
@@ -681,19 +304,20 @@
           </button>
           <div style="flex: 1 1 0"></div>
           <button
+            type="button"
             class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Настройки"
             aria-label="Настройки"
             aria-pressed="false"
-            style="width: 34px; height: 34px"
           >
             <svg
+              class="icon"
               width="18"
               height="18"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.75"
+              stroke-width="var(--stroke-18)"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
@@ -706,27 +330,29 @@
           </button>
           <span style="position: relative; display: inline-flex"
             ><button
+              type="button"
               onClick="{{toggleAcct}}"
               class="icon-btn icon-btn-toolbar is-on tip tip-r"
               data-tip="Аккаунт"
               aria-label="Аккаунт"
               aria-haspopup="menu"
               aria-expanded="{{acctOpen}}"
-              style="width: 34px; height: 34px"
             >
               <span
+                class="tile tile-md"
                 aria-hidden="true"
-                style="width: 24px; height: 24px; flex: 0 0 24px; box-sizing: border-box; border-radius: 50%; border: 0; padding: 0; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; letter-spacing: -0.01em; background: {{me.tint}}; color: {{me.hue}}; "
+                style="border-radius: var(--radius-pill); overflow: hidden; background: {{me.tint}}; color: {{me.hue}}"
                 ><sc-if value="{{me.isLetter}}" hint-placeholder-val="{{ false }}"
                   >{{me.init}}</sc-if
                 ><sc-if value="{{me.isGlyph}}" hint-placeholder-val="{{ true }}"
                   ><svg
+                    class="icon"
                     width="16"
                     height="16"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="1.95"
+                    stroke-width="var(--stroke-16)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -742,35 +368,23 @@
               ></span></button
             ><sc-if value="{{acctOpen}}" hint-placeholder-val="{{ false }}"
               ><div onClick="{{toggleAcct}}" style="position: fixed; inset: 0; z-index: 79"></div>
-              <div
-                class="pop menu"
-                role="menu"
-                aria-label="Аккаунт"
-                style="z-index: 80; left: 42px; bottom: 0; width: 248px; padding: 4px"
-              >
-                <div
-                  style="
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
-                    padding: 8px 8px 10px;
-                    border-bottom: 1px solid #f0eee7;
-                    margin-bottom: 4px;
-                  "
-                >
+              <div class="pop menu prof-acct-pop" role="menu" aria-label="Аккаунт">
+                <div class="menu-account-head">
                   <span
+                    class="tile"
                     aria-hidden="true"
-                    style="width: 32px; height: 32px; flex: 0 0 32px; box-sizing: border-box; border-radius: 50%; border: 0; padding: 0; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; background: {{me.tint}}; color: {{me.hue}}; "
+                    style="width: var(--control-md); height: var(--control-md); border-radius: var(--radius-pill); overflow: hidden; font-size: 16px; background: {{me.tint}}; color: {{me.hue}}"
                     ><sc-if value="{{me.isLetter}}" hint-placeholder-val="{{ false }}"
                       >{{me.init}}</sc-if
                     ><sc-if value="{{me.isGlyph}}" hint-placeholder-val="{{ true }}"
                       ><svg
+                        class="icon"
                         width="18"
                         height="18"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.75"
+                        stroke-width="var(--stroke-18)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
@@ -786,55 +400,48 @@
                   ><span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column"
                     ><span style="font-size: 16px; font-weight: 500">{{acctName}}</span
                     ><span
-                      style="
-                        font-size: 12px;
-                        line-height: 1.35;
-                        color: #75726b;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                      "
+                      class="truncate"
+                      style="font-size: 12px; line-height: 1.35; color: var(--subtle)"
                       >dmitry@example.com</span
                     ></span
                   ><span
+                    class="chip"
                     style="
-                      height: 20px;
-                      padding: 0 7px;
-                      border-radius: 999px;
-                      background: #f0eee7;
-                      color: #66645e;
+                      height: var(--status);
+                      padding: 0 var(--space-2);
+                      background: var(--fill);
+                      color: var(--muted);
                       font-size: 11px;
-                      font-weight: 500;
-                      display: inline-flex;
-                      align-items: center;
                     "
                     >{{acctPlan}}</span
                   >
                 </div>
-                <button onClick="{{acctProfile}}" class="row" role="menuitem">
+                <button type="button" onClick="{{acctProfile}}" class="row" role="menuitem">
                   <svg
+                    class="icon"
                     width="16"
                     height="16"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="1.95"
+                    stroke-width="var(--stroke-16)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
                   >
                     <circle cx="12" cy="8.5" r="3.5"></circle>
                     <path d="M5 19.5a7 7 0 0 1 14 0"></path></svg
-                  >Профиль</button
+                  ><span class="row-title">Профиль</span></button
                 ><sc-if value="{{acctCanUp}}" hint-placeholder-val="{{ true }}"
-                  ><button onClick="{{acctUpgrade}}" class="row" role="menuitem">
+                  ><button type="button" onClick="{{acctUpgrade}}" class="row" role="menuitem">
                     <svg
+                      class="icon"
                       width="16"
                       height="16"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="1.95"
+                      stroke-width="var(--stroke-16)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
@@ -842,18 +449,19 @@
                       <path
                         d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"
                       ></path></svg
-                    >Улучшить тариф
+                    ><span class="row-title">Улучшить тариф</span>
                   </button></sc-if
                 >
-                <div style="height: 1px; background: #f0eee7; margin: 4px 0"></div>
-                <button onClick="{{acctLogout}}" class="row" role="menuitem">
+                <hr class="divider" />
+                <button type="button" onClick="{{acctLogout}}" class="row" role="menuitem">
                   <svg
+                    class="icon"
                     width="16"
                     height="16"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="1.95"
+                    stroke-width="var(--stroke-16)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -861,7 +469,7 @@
                     <path d="M14 4h3.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14"></path>
                     <path d="M10 8l-4 4 4 4"></path>
                     <path d="M6 12h9"></path></svg
-                  >Выйти
+                  ><span class="row-title">Выйти</span>
                 </button>
               </div></sc-if
             ></span
@@ -869,40 +477,18 @@
         </nav>
 
         <!-- ПРОФИЛЬ: одна страница — кто вы, лимиты и общие настройки слева, статистика и активность справа -->
-        <main
-          aria-label="Профиль"
-          style="
-            position: relative;
-            flex: 1 1 0;
-            min-width: 0;
-            height: 900px;
-            overflow: hidden;
-            background: #faf9f5;
-          "
-        >
-          <div
-            style="
-              max-width: 1200px;
-              height: 900px;
-              box-sizing: border-box;
-              margin: 0 auto;
-              padding: 0 40px;
-              display: grid;
-              grid-template-columns: 272px minmax(0, 1fr);
-              gap: 56px;
-            "
-          >
-            <aside
-              aria-label="Профиль"
-              style="display: flex; flex-direction: column; padding-top: 28px"
-            >
+        <main class="prof-main" aria-label="Профиль">
+          <div class="prof-cols">
+            <aside class="prof-aside" aria-label="Профиль">
               <div style="position: relative; width: 80px; height: 80px">
                 <button
+                  type="button"
                   onClick="{{changePhoto}}"
                   aria-label="Сменить аватар"
                   aria-haspopup="dialog"
                   aria-expanded="{{mp.open}}"
-                  style="width: 80px; height: 80px; flex: 0 0 80px; box-sizing: border-box; border-radius: 50%; border: 0; padding: 0; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 600; letter-spacing: -0.01em; background: {{me.tint}}; color: {{me.hue}}; cursor: pointer"
+                  class="tile"
+                  style="width: 80px; height: 80px; border-radius: var(--radius-pill); border: 0; padding: 0; overflow: hidden; font-size: 32px; background: {{me.tint}}; color: {{me.hue}}; cursor: pointer"
                 >
                   <sc-if value="{{me.isLetter}}" hint-placeholder-val="{{ false }}"
                     >{{me.init}}</sc-if
@@ -913,7 +499,7 @@
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="1.5"
+                      stroke-width="var(--stroke-24)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
@@ -928,28 +514,28 @@
                       style="width: 100%; height: 100%; object-fit: cover"
                   /></sc-if></button
                 ><button
+                  type="button"
                   onClick="{{changePhoto}}"
-                  class="icon-btn icon-btn-toolbar tip tip-r"
+                  class="icon-btn icon-btn-sm tip tip-r"
                   data-tip="Сменить аватар"
                   aria-label="Сменить аватар"
                   style="
                     position: absolute;
                     right: -2px;
                     bottom: -2px;
-                    width: 28px;
-                    height: 28px;
-                    border-radius: 50%;
-                    background: #ffffff;
-                    border: 1px solid #e3e1d8;
+                    border-radius: var(--radius-pill);
+                    background: var(--surface);
+                    border: 1px solid var(--line-strong);
                   "
                 >
                   <svg
+                    class="icon"
                     width="16"
                     height="16"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="1.95"
+                    stroke-width="var(--stroke-16)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -961,10 +547,16 @@
                   </svg></button
                 ><sc-if value="{{mp.open}}" hint-placeholder-val="{{ false }}"
                   ><div onClick="{{mp.close}}" style="position: fixed; inset: 0; z-index: 44"></div>
-                  <div role="dialog" aria-label="Иконка" class="ipk" style="left: 0; top: 88px">
-                    <div class="ipk-seg" role="tablist">
+                  <div
+                    role="dialog"
+                    aria-label="Иконка"
+                    class="pop icon-picker"
+                    style="position: absolute; z-index: 45; left: 0; top: 88px"
+                  >
+                    <div class="seg text" role="tablist">
                       <sc-for list="{{mp.modes}}" as="m" hint-placeholder-count="3"
                         ><button
+                          type="button"
                           onClick="{{m.pick}}"
                           class="{{m.cls}}"
                           role="tab"
@@ -976,15 +568,16 @@
                     </div>
                     <sc-if value="{{mp.mLetter}}" hint-placeholder-val="{{ false }}"
                       ><input
-                        class="ipk-inp"
+                        class="field-control"
                         value="{{mp.letters}}"
                         onChange="{{mp.onLetters}}"
                         maxlength="2"
                         aria-label="Одна или две буквы" /></sc-if
                     ><sc-if value="{{mp.mGlyph}}" hint-placeholder-val="{{ true }}"
-                      ><div class="ipk-grid" role="radiogroup" aria-label="Знак">
+                      ><div class="icon-picker-grid" role="radiogroup" aria-label="Знак">
                         <sc-for list="{{mp.glyphs}}" as="gx" hint-placeholder-count="24"
                           ><button
+                            type="button"
                             onClick="{{gx.pick}}"
                             class="{{gx.cls}} tip tip-t"
                             data-tip="{{gx.l}}"
@@ -993,12 +586,13 @@
                             aria-label="{{gx.l}}"
                           >
                             <svg
+                              class="icon"
                               width="18"
                               height="18"
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.75"
+                              stroke-width="var(--stroke-18)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1007,14 +601,16 @@
                             </svg></button
                         ></sc-for></div></sc-if
                     ><sc-if value="{{mp.mEmoji}}" hint-placeholder-val="{{ false }}"
-                      ><div class="ipk-grid" role="radiogroup" aria-label="Эмодзи">
+                      ><div class="icon-picker-grid" role="radiogroup" aria-label="Эмодзи">
                         <sc-for list="{{mp.emojis}}" as="ex" hint-placeholder-count="24"
                           ><button
+                            type="button"
                             onClick="{{ex.pick}}"
                             class="{{ex.cls}}"
                             role="radio"
                             aria-checked="{{ex.on}}"
                             aria-label="{{ex.e}}"
+                            style="font-size: 17px; line-height: 1"
                           >
                             {{ex.e}}
                           </button></sc-for
@@ -1022,14 +618,35 @@
                       </div></sc-if
                     ><sc-if value="{{mp.mPhoto}}" hint-placeholder-val="{{ false }}"
                       ><sc-if value="{{mp.noPhoto}}" hint-placeholder-val="{{ true }}"
-                        ><button onClick="{{mp.upload}}" class="ipk-drop">
+                        ><button
+                          type="button"
+                          onClick="{{mp.upload}}"
+                          style="
+                            display: flex;
+                            align-items: center;
+                            gap: var(--space-2\.5);
+                            width: 100%;
+                            padding: var(--space-3);
+                            box-sizing: border-box;
+                            border: 1.5px dashed var(--line-control);
+                            border-radius: var(--radius-md);
+                            background: var(--bg);
+                            color: var(--ink);
+                            font: inherit;
+                            font-size: 14px;
+                            line-height: 1.4;
+                            cursor: pointer;
+                            text-align: left;
+                          "
+                        >
                           <svg
+                            class="icon"
                             width="18"
                             height="18"
                             viewBox="0 0 24 24"
                             fill="none"
-                            stroke="#66645E"
-                            stroke-width="1.75"
+                            stroke="var(--muted)"
+                            stroke-width="var(--stroke-18)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -1040,35 +657,44 @@
                             ></path></svg
                           ><span style="display: flex; flex-direction: column"
                             ><span>Загрузить фото</span
-                            ><span style="font-size: 12px; line-height: 1.35; color: #75726b"
+                            ><span style="font-size: 12px; line-height: 1.35; color: var(--subtle)"
                               >или перетащите сюда · JPG, PNG</span
                             ></span
                           >
                         </button></sc-if
                       ><sc-if value="{{mp.hasPhoto}}" hint-placeholder-val="{{ false }}"
-                        ><div
-                          style="display: flex; align-items: center; gap: 10px; margin-top: 8px"
-                        >
+                        ><div style="display: flex; align-items: center; gap: var(--space-2\.5)">
                           <img
                             src="{{mp.photoSrc}}"
                             alt=""
-                            style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover"
+                            style="
+                              width: var(--palette-row-h);
+                              height: var(--palette-row-h);
+                              border-radius: var(--radius-pill);
+                              object-fit: cover;
+                            "
                           /><span style="flex: 1 1 0"></span
-                          ><button onClick="{{mp.upload}}" class="ipk-act">Заменить</button
                           ><button
+                            type="button"
+                            onClick="{{mp.upload}}"
+                            class="btn btn-line btn-sm"
+                          >
+                            Заменить</button
+                          ><button
+                            type="button"
                             onClick="{{mp.removePhoto}}"
-                            class="ipk-act"
-                            style="color: #c2410c"
+                            class="btn btn-danger btn-sm"
                           >
                             Убрать
                           </button>
                         </div></sc-if
                       ></sc-if
                     ><sc-if value="{{mp.showHues}}" hint-placeholder-val="{{ true }}"
-                      ><div class="ipk-sep"></div>
-                      <div class="ipk-hues" role="radiogroup" aria-label="Цвет">
+                      ><hr class="divider" />
+                      <div class="icon-picker-hues" role="radiogroup" aria-label="Цвет">
                         <sc-for list="{{mp.hues}}" as="h" hint-placeholder-count="8"
                           ><button
+                            type="button"
                             onClick="{{h.pick}}"
                             class="{{h.cls}}"
                             role="radio"
@@ -1081,7 +707,13 @@
                 ></sc-if>
               </div>
               <div
-                style="display: flex; align-items: center; gap: 4px; height: 36px; margin-top: 16px"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: var(--space-1);
+                  height: var(--row-h);
+                  margin-top: var(--space-4);
+                "
               >
                 <sc-if value="{{nameView}}" hint-placeholder-val="{{ true }}"
                   ><h1
@@ -1096,19 +728,20 @@
                     {{name}}
                   </h1>
                   <button
+                    type="button"
                     onClick="{{editName}}"
-                    class="ib tip tip-t"
+                    class="icon-btn icon-btn-sm tip tip-t"
                     data-tip="Изменить имя"
                     aria-label="Изменить имя"
-                    style="width: 26px; height: 26px"
                   >
                     <svg
+                      class="icon"
                       width="16"
                       height="16"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="1.95"
+                      stroke-width="var(--stroke-16)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
@@ -1125,9 +758,9 @@
                     style="
                       flex: 0 1 auto;
                       field-sizing: content;
-                      min-width: 40px;
+                      min-width: var(--palette-row-h);
                       max-width: 230px;
-                      height: 36px;
+                      height: var(--row-h);
                       margin: 0;
                       padding: 0;
                       border: 0;
@@ -1138,23 +771,25 @@
                       font-weight: 600;
                       line-height: 1.25;
                       letter-spacing: -0.01em;
-                      color: #43413e;
-                      caret-color: #5b5bd6;
+                      color: var(--ink);
+                      caret-color: var(--accent);
                     " /><button
+                    type="button"
                     onClick="{{saveName}}"
                     disabled="{{cantSave}}"
-                    class="ib tip tip-t"
+                    class="icon-btn icon-btn-sm tip tip-t"
                     data-tip="Сохранить · Enter"
                     aria-label="Сохранить"
-                    style="width: 26px; height: 26px; color: #4a4acf"
+                    style="color: var(--accent-ink)"
                   >
                     <svg
+                      class="icon"
                       width="16"
                       height="16"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="1.95"
+                      stroke-width="var(--stroke-16)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
@@ -1163,79 +798,101 @@
                     </svg></button
                 ></sc-if>
               </div>
-              <div style="margin-top: 2px; color: #75726b">dmitry@example.com</div>
+              <div style="margin-top: var(--space-0\.5); color: var(--subtle)">
+                dmitry@example.com
+              </div>
               <div
                 style="
                   display: flex;
                   align-items: center;
-                  gap: 8px;
-                  margin-top: 10px;
+                  gap: var(--space-2);
+                  margin-top: var(--space-2\.5);
                   font-size: 12px;
                   line-height: 1.35;
-                  color: #75726b;
+                  color: var(--subtle);
                 "
               >
                 <span
-                  style="display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; background: {{planBg}}; color: {{planFg}}; font-weight: 500"
+                  class="chip"
+                  style="height: var(--status); padding: 0 var(--space-2\.5); background: {{planBg}}; color: {{planFg}}; font-size: 12px"
                   >{{planName}}</span
                 >С нами с октября 2025
               </div>
-              <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 10px">
+              <div
+                style="
+                  margin-top: var(--space-4);
+                  display: flex;
+                  flex-direction: column;
+                  gap: var(--space-2\.5);
+                "
+              >
                 <sc-for list="{{usage}}" as="u" hint-placeholder-count="3"
                   ><div>
                     <div
                       style="
                         display: flex;
                         align-items: baseline;
-                        gap: 6px;
+                        gap: var(--space-1\.5);
                         font-size: 14px;
                         line-height: 1.4;
                       "
                     >
                       <span style="flex: 1 1 0; color: var(--ink-body)">{{u.l}}</span
-                      ><span style="color: #75726b; font-variant-numeric: tabular-nums"
+                      ><span style="color: var(--subtle); font-variant-numeric: tabular-nums"
                         >{{u.v}}</span
                       >
                     </div>
-                    <div class="bar" style="margin-top: 6px">
-                      <span style="width: {{u.pct}}; background: {{u.color}}"></span>
+                    <div class="chart-track">
+                      <span
+                        class="chart-track-fill"
+                        style="width: {{u.pct}}; background: {{u.color}}"
+                      ></span>
                     </div></div
                 ></sc-for>
-                <div style="font-size: 12px; line-height: 1.35; color: #75726b">{{renew}}</div>
+                <div style="font-size: 12px; line-height: 1.35; color: var(--subtle)">
+                  {{renew}}
+                </div>
                 <button
+                  type="button"
                   onClick="{{openUp}}"
                   class="{{upCls}}"
-                  style="justify-content: center; height: 36px; line-height: 1.4"
+                  style="justify-content: center"
                 >
                   {{upLabel}}
                 </button>
               </div>
-              <div style="height: 1px; background: #efede6; margin: 20px 0 14px"></div>
-              <div class="hcap">Общие</div>
+              <hr class="divider" style="margin: var(--space-5) 0 var(--toast-pad-x)" />
+              <div class="prof-hcap">Общие</div>
               <sc-for list="{{sels}}" as="s" hint-placeholder-count="4"
-                ><div class="srow">
+                ><div class="prof-srow">
                   <span class="lab">{{s.label}}</span
-                  ><span class="vsel"
+                  ><span style="position: relative"
                     ><button
+                      type="button"
                       onClick="{{s.toggle}}"
-                      class="chip"
+                      class="btn btn-quiet btn-sm"
                       aria-haspopup="listbox"
                       aria-expanded="{{s.open}}"
+                      style="color: var(--ink-body); padding: 0 var(--space-1\.5)"
                     >
                       <sc-if value="{{s.auto}}" hint-placeholder-val="{{ false }}"
                         ><span style="display: inline-flex"
                           ><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                             <defs>
                               <radialGradient id="qa-p">
-                                <stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop>
-                                <stop offset="1" stop-color="#5B5BD6" stop-opacity="0"></stop>
+                                <stop
+                                  offset="0"
+                                  stop-color="var(--accent-glow)"
+                                  stop-opacity=".55"
+                                ></stop>
+                                <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
                               </radialGradient>
                             </defs>
                             <circle cx="12" cy="12" r="11" fill="url(#qa-p)"></circle>
                             <path
                               d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                              fill="#5B5BD6"
-                              stroke="#5B5BD6"
+                              fill="var(--accent)"
+                              stroke="var(--accent)"
                               stroke-width="1.6"
                               stroke-linejoin="round"
                             ></path>
@@ -1243,15 +900,16 @@
                               cx="12.3"
                               cy="11.8"
                               r="3.2"
-                              fill="#5B5BD6"
+                              fill="var(--accent)"
                             ></circle></svg></span></sc-if
                       >{{s.value}}<svg
+                        class="icon"
                         width="12"
                         height="12"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="#75726B"
-                        stroke-width="2.6"
+                        stroke="var(--subtle)"
+                        stroke-width="var(--stroke-12)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
@@ -1267,25 +925,33 @@
                         class="pop menu"
                         role="listbox"
                         aria-label="{{s.label}}"
-                        style="right: 0; top: 32px; width: 220px; padding: 4px"
+                        style="
+                          position: absolute;
+                          z-index: 41;
+                          right: 0;
+                          top: var(--control-md);
+                          width: 220px;
+                        "
                       >
                         <sc-for list="{{s.opts}}" as="o" hint-placeholder-count="2"
                           ><button
+                            type="button"
                             onClick="{{o.pick}}"
                             class="row"
                             role="option"
                             aria-selected="{{o.on}}"
                           >
-                            <span style="flex: 1 1 0">{{o.l}}</span
+                            <span class="row-title">{{o.l}}</span
                             ><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"
-                              ><span style="display: inline-flex; color: #4a4acf"
+                              ><span class="picker-check"
                                 ><svg
+                                  class="icon"
                                   width="16"
                                   height="16"
                                   viewBox="0 0 24 24"
                                   fill="none"
                                   stroke="currentColor"
-                                  stroke-width="1.95"
+                                  stroke-width="var(--stroke-16)"
                                   stroke-linecap="round"
                                   stroke-linejoin="round"
                                   aria-hidden="true"
@@ -1295,85 +961,65 @@
                         ></sc-for></div></sc-if
                   ></span></div></sc-for
               ><sc-for list="{{sws}}" as="w" hint-placeholder-count="2"
-                ><div class="srow">
+                ><div class="prof-srow">
                   <span class="lab">{{w.label}}</span
                   ><button
+                    type="button"
                     onClick="{{w.toggle}}"
-                    class="{{w.cls}}"
+                    class="switch-row"
                     role="switch"
                     aria-checked="{{w.on}}"
                     aria-label="{{w.label}}"
-                  ></button></div
+                  >
+                    <span class="{{w.cls}}"></span>
+                  </button></div
               ></sc-for>
             </aside>
-            <div
-              class="pscroll"
-              style="
-                min-width: 0;
-                height: 900px;
-                overflow-y: auto;
-                box-sizing: border-box;
-                padding: 28px 0 24px;
-              "
-            >
+            <div class="prof-scroll">
               <section aria-label="Активность">
-                <div class="hcap" style="display: flex">
+                <div class="prof-hcap" style="display: flex">
                   <span style="flex: 1 1 0">Активность</span
                   ><span style="font-weight: 400">{{actSum}}</span>
                 </div>
-                <div
-                  style="
-                    padding: 14px 14px 12px;
-                    border: 1px solid #e8e6dc;
-                    border-radius: 12px;
-                    background: #ffffff;
-                  "
-                >
-                  <div style="display: flex; gap: 8px; justify-content: center">
-                    <div class="hmd" style="padding-top: 16px">
+                <div class="act-card" style="width: 100%">
+                  <div class="act-body" style="justify-content: center">
+                    <div class="act-days">
                       <span>Пн</span><span></span><span>Ср</span><span></span><span>Пт</span
                       ><span></span><span></span>
                     </div>
                     <div>
-                      <div class="hmo">
+                      <div class="act-months">
                         <sc-for list="{{months}}" as="m" hint-placeholder-count="52"
                           ><span>{{m}}</span></sc-for
                         >
                       </div>
-                      <div class="hm" role="img" aria-label="Активность за год">
+                      <div class="act-grid" role="img" aria-label="Активность за год">
                         <sc-for list="{{cells}}" as="c" hint-placeholder-count="20"
                           ><span class="{{c.cls}}" data-tip="{{c.tip}}"></span
                         ></sc-for>
                       </div>
                     </div>
                   </div>
-                  <div
-                    class="lg"
-                    style="
-                      display: flex;
-                      align-items: center;
-                      justify-content: flex-end;
-                      gap: 3px;
-                      margin-top: 10px;
-                      font-size: 12px;
-                      line-height: 1.35;
-                      color: #75726b;
-                    "
-                  >
-                    <span style="width: auto; height: auto; margin-right: 4px">Меньше</span
-                    ><span class="l0"></span><span class="l1"></span><span class="l2"></span
-                    ><span class="l3"></span><span class="l4"></span
-                    ><span style="width: auto; height: auto; margin-left: 4px">Больше</span>
+                  <div class="act-legend">
+                    <span class="act-legend-label">Меньше</span><span class="act-cell is-l0"></span
+                    ><span class="act-cell is-l1"></span><span class="act-cell is-l2"></span
+                    ><span class="act-cell is-l3"></span><span class="act-cell is-l4"></span
+                    ><span class="act-legend-label">Больше</span>
                   </div>
                 </div>
               </section>
-              <div style="height: 28px"></div>
+              <div style="height: var(--space-6)"></div>
               <section aria-label="Статистика">
-                <div class="hcap" style="display: flex; align-items: center">
+                <div class="prof-hcap" style="display: flex; align-items: center">
                   <span style="flex: 1 1 0">Статистика</span>
-                  <div class="seg" role="tablist" style="width: 196px; margin: -4px 0">
+                  <div
+                    class="seg text"
+                    role="tablist"
+                    style="width: 196px; margin: calc(var(--space-1) * -1) 0"
+                  >
                     <sc-for list="{{periods}}" as="p" hint-placeholder-count="2"
                       ><button
+                        type="button"
                         onClick="{{p.pick}}"
                         class="{{p.cls}}"
                         role="tab"
@@ -1384,35 +1030,17 @@
                     >
                   </div>
                 </div>
-                <div
-                  style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px"
-                >
+                <div class="prof-kpi-grid">
                   <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"
-                    ><div class="card" style="padding: 12px 14px 10px; min-width: 0">
-                      <div style="font-size: 12px; line-height: 1.35; color: #75726b">{{k.l}}</div>
-                      <div style="display: flex; align-items: baseline; gap: 6px; margin-top: 2px">
-                        <span
-                          style="
-                            font-size: 20px;
-                            font-weight: 600;
-                            letter-spacing: -0.01em;
-                            font-variant-numeric: tabular-nums;
-                          "
-                          >{{k.v}}</span
-                        ><span style="font-size: 12px; line-height: 1.35; color: #75726b"
-                          >{{k.d}}</span
-                        >
-                      </div>
-                      <svg
-                        viewBox="0 0 160.5 24"
-                        aria-hidden="true"
-                        style="display: block; width: 100%; height: 24px; margin-top: 6px"
-                      >
-                        <path d="{{k.area}}" fill="#EEEEFB"></path>
+                    ><div class="chart-card chart-kpi">
+                      <div class="chart-kpi-label">{{k.l}}</div>
+                      <div class="chart-kpi-val"><strong>{{k.v}}</strong><span>{{k.d}}</span></div>
+                      <svg class="chart-spark" viewBox="0 0 160.5 24" aria-hidden="true">
+                        <path d="{{k.area}}" fill="var(--accent-tint)"></path>
                         <path
                           d="{{k.line}}"
                           fill="none"
-                          stroke="#5B5BD6"
+                          stroke="var(--accent)"
                           stroke-width="1.5"
                           stroke-linejoin="round"
                           stroke-linecap="round"
@@ -1420,52 +1048,18 @@
                       </svg></div
                   ></sc-for>
                 </div>
-                <div
-                  style="
-                    display: grid;
-                    grid-template-columns: minmax(0, 1fr) 232px;
-                    gap: 10px;
-                    margin-top: 10px;
-                  "
-                >
-                  <div class="card" style="padding: 14px 16px 12px; min-width: 0">
-                    <div style="display: flex; align-items: baseline; gap: 8px">
-                      <span style="font-size: 16px; font-weight: 600">Токены</span
-                      ><span style="font-size: 12px; line-height: 1.35; color: #75726b"
-                        >{{tokTotal}}</span
-                      >
-                    </div>
-                    <div
-                      style="
-                        display: flex;
-                        flex-wrap: wrap;
-                        gap: 4px 12px;
-                        margin-top: 8px;
-                        font-size: 12px;
-                        line-height: 1.35;
-                        color: #66645e;
-                      "
-                    >
+                <div class="prof-charts-top">
+                  <div class="chart-card">
+                    <div class="chart-head"><strong>Токены</strong><span>{{tokTotal}}</span></div>
+                    <div class="chart-legend">
                       <sc-for list="{{series}}" as="s" hint-placeholder-count="5"
-                        ><span style="display: inline-flex; align-items: center; gap: 5px"
-                          ><span
-                            style="width: 8px; height: 8px; border-radius: 2px; background: {{s.c}}"
-                          ></span
-                          >{{s.n}}</span
+                        ><span class="chart-lg-item"
+                          ><span class="chart-swatch" style="--c: {{s.c}}"></span>{{s.n}}</span
                         ></sc-for
                       >
                     </div>
-                    <div style="position: relative; display: flex; gap: 8px; margin-top: 12px">
-                      <div
-                        style="
-                          position: relative;
-                          width: 50px;
-                          height: 140px;
-                          font-size: 10.5px;
-                          color: #75726b;
-                          text-align: left;
-                        "
-                      >
+                    <div class="chart-fig">
+                      <div class="chart-axis" style="text-align: left">
                         <sc-for list="{{ticks}}" as="t" hint-placeholder-count="3"
                           ><span
                             style="position: absolute; left: 0; bottom: {{t.y}}; transform: translateY(50%)"
@@ -1473,28 +1067,17 @@
                           ></sc-for
                         >
                       </div>
-                      <div style="position: relative; flex: 1 1 0; min-width: 0">
-                        <div style="position: relative; height: 140px">
+                      <div class="chart-plot">
+                        <div class="chart-grid" style="border: 0">
                           <sc-for list="{{ticks}}" as="t" hint-placeholder-count="3"
                             ><div
                               style="position: absolute; left: 0; right: 0; bottom: {{t.y}}; height: 1px; background: {{t.c}}; transform: translateY(50%)"
                             ></div></sc-for
-                          ><svg
-                            viewBox="0 0 458 140"
-                            aria-hidden="true"
-                            style="
-                              position: absolute;
-                              left: 0;
-                              top: 0;
-                              width: 100%;
-                              height: 140px;
-                              overflow: visible;
-                            "
-                          >
+                          ><svg viewBox="0 0 458 140" aria-hidden="true">
                             <path
                               d="{{ln.p4}}"
                               fill="none"
-                              stroke="#C9C6BB"
+                              stroke="var(--line-check)"
                               stroke-width="1.75"
                               stroke-linejoin="round"
                               stroke-linecap="round"
@@ -1502,7 +1085,7 @@
                             <path
                               d="{{ln.p3}}"
                               fill="none"
-                              stroke="#D6649A"
+                              stroke="var(--chart-6)"
                               stroke-width="2"
                               stroke-linejoin="round"
                               stroke-linecap="round"
@@ -1510,7 +1093,7 @@
                             <path
                               d="{{ln.p2}}"
                               fill="none"
-                              stroke="#E0892B"
+                              stroke="var(--chart-5)"
                               stroke-width="2"
                               stroke-linejoin="round"
                               stroke-linecap="round"
@@ -1518,7 +1101,7 @@
                             <path
                               d="{{ln.p1}}"
                               fill="none"
-                              stroke="#1BA37A"
+                              stroke="var(--chart-4)"
                               stroke-width="2"
                               stroke-linejoin="round"
                               stroke-linecap="round"
@@ -1526,7 +1109,7 @@
                             <path
                               d="{{ln.p0}}"
                               fill="none"
-                              stroke="#5B5BD6"
+                              stroke="var(--chart-1)"
                               stroke-width="2"
                               stroke-linejoin="round"
                               stroke-linecap="round"
@@ -1538,9 +1121,7 @@
                             ></sc-for>
                           </div>
                         </div>
-                        <div
-                          style="display: flex; margin-top: 6px; font-size: 10.5px; color: #75726b"
-                        >
+                        <div class="chart-xs">
                           <sc-for list="{{hcols}}" as="b" hint-placeholder-count="30"
                             ><span
                               style="
@@ -1557,67 +1138,35 @@
                       </div>
                     </div>
                   </div>
-                  <div class="card" style="padding: 14px 16px; min-width: 0">
-                    <div style="font-size: 16px; font-weight: 600">По агентам</div>
-                    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px">
+                  <div class="chart-card">
+                    <div class="chart-head"><strong>По агентам</strong></div>
+                    <div class="chart-bars">
                       <sc-for list="{{byPreset}}" as="p" hint-placeholder-count="5"
-                        ><div>
-                          <div
-                            style="display: flex; align-items: center; gap: 6px; font-size: 14px"
-                          >
-                            <span
-                              style="width: 8px; height: 8px; flex: 0 0 8px; border-radius: 2px; background: {{p.c}}"
-                            ></span
-                            ><span
-                              style="
-                                flex: 1 1 0;
-                                min-width: 0;
-                                white-space: nowrap;
-                                overflow: hidden;
-                                text-overflow: ellipsis;
-                              "
-                              >{{p.n}}</span
-                            ><span style="color: #75726b; font-variant-numeric: tabular-nums"
-                              >{{p.v}}</span
-                            >
+                        ><div class="chart-bar-item">
+                          <div class="chart-bar-row">
+                            <span class="chart-swatch" style="--c: {{p.c}}"></span
+                            ><span class="chart-bar-name">{{p.n}}</span
+                            ><span class="chart-bar-val">{{p.v}}</span>
                           </div>
-                          <div
-                            style="
-                              height: 4px;
-                              margin-top: 5px;
-                              border-radius: 2px;
-                              background: #f0eee7;
-                            "
-                          >
+                          <div class="chart-track">
                             <span
-                              style="display: block; height: 4px; width: {{p.pct}}; border-radius: 2px; background: {{p.c}}"
+                              class="chart-track-fill"
+                              style="width: {{p.pct}}; background: {{p.c}}"
                             ></span>
                           </div></div
                       ></sc-for>
                     </div>
                   </div>
                 </div>
-                <div
-                  style="
-                    display: grid;
-                    grid-template-columns: repeat(2, minmax(0, 1fr));
-                    gap: 10px;
-                    margin-top: 10px;
-                  "
-                >
-                  <div class="card" style="padding: 14px 16px; min-width: 0">
-                    <div style="display: flex; align-items: baseline; gap: 8px">
-                      <span style="font-size: 16px; font-weight: 600">По моделям</span
-                      ><span style="font-size: 12px; line-height: 1.35; color: #75726b"
-                        >{{tokTotal}}</span
-                      >
+                <div class="prof-charts-bot">
+                  <div class="chart-card">
+                    <div class="chart-head">
+                      <strong>По моделям</strong><span>{{tokTotal}}</span>
                     </div>
-                    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px">
+                    <div class="chart-bars">
                       <sc-for list="{{byModel}}" as="m" hint-placeholder-count="3"
-                        ><div>
-                          <div
-                            style="display: flex; align-items: center; gap: 6px; font-size: 14px"
-                          >
+                        ><div class="chart-bar-item">
+                          <div class="chart-bar-row">
                             <sc-if value="{{m.auto}}" hint-placeholder-val="{{ false }}"
                               ><span style="display: inline-flex"
                                 ><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
@@ -1625,17 +1174,21 @@
                                     <radialGradient id="qa-m">
                                       <stop
                                         offset="0"
-                                        stop-color="#8F8FEA"
+                                        stop-color="var(--accent-glow)"
                                         stop-opacity=".55"
                                       ></stop>
-                                      <stop offset="1" stop-color="#5B5BD6" stop-opacity="0"></stop>
+                                      <stop
+                                        offset="1"
+                                        stop-color="var(--accent)"
+                                        stop-opacity="0"
+                                      ></stop>
                                     </radialGradient>
                                   </defs>
                                   <circle cx="12" cy="12" r="11" fill="url(#qa-m)"></circle>
                                   <path
                                     d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                                    fill="#5B5BD6"
-                                    stroke="#5B5BD6"
+                                    fill="var(--accent)"
+                                    stroke="var(--accent)"
                                     stroke-width="1.6"
                                     stroke-linejoin="round"
                                   ></path>
@@ -1643,45 +1196,36 @@
                                     cx="12.3"
                                     cy="11.8"
                                     r="3.2"
-                                    fill="#5B5BD6"
+                                    fill="var(--accent)"
                                   ></circle></svg></span></sc-if
-                            ><span
-                              style="flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{m.fg}}"
-                              >{{m.n}}</span
-                            ><span style="color: #75726b; font-variant-numeric: tabular-nums"
-                              >{{m.v}}</span
-                            >
+                            ><span class="chart-bar-name" style="color: {{m.fg}}">{{m.n}}</span
+                            ><span class="chart-bar-val">{{m.v}}</span>
                           </div>
                           <sc-if value="{{m.plain}}" hint-placeholder-val="{{ true }}"
-                            ><div
-                              style="
-                                height: 4px;
-                                margin-top: 5px;
-                                border-radius: 2px;
-                                background: #f0eee7;
-                              "
-                            >
+                            ><div class="chart-track">
                               <span
-                                style="display: block; height: 4px; width: {{m.pct}}; border-radius: 2px; background: #8282DE"
-                              ></span></div></sc-if
-                          ><sc-if value="{{m.auto}}" hint-placeholder-val="{{ false }}"
+                                class="chart-track-fill"
+                                style="width: {{m.pct}}; background: var(--chart-2)"
+                              ></span></div
+                          ></sc-if>
+                          <sc-if value="{{m.auto}}" hint-placeholder-val="{{ false }}"
                             ><div
-                              style="display: flex; gap: 2px; height: 4px; margin-top: 5px; width: {{m.pct}}"
+                              style="display: flex; gap: var(--space-0\.5); height: var(--space-1); margin-top: var(--space-1); width: {{m.pct}}"
                             >
                               <sc-for list="{{m.split}}" as="x" hint-placeholder-count="4"
                                 ><span
                                   class="tip tip-t"
                                   data-tip="{{x.tip}}"
-                                  style="display: block; height: 4px; flex: {{x.flex}} 1 0; min-width: 2px; border-radius: 2px; background: {{x.c}}"
+                                  style="display: block; height: var(--space-1); flex: {{x.flex}} 1 0; min-width: 2px; border-radius: var(--space-0\.5); background: {{x.c}}"
                                 ></span
                               ></sc-for>
                             </div>
                             <div
                               style="
-                                margin-top: 5px;
+                                margin-top: var(--menu-pad);
                                 font-size: 12px;
                                 line-height: 1.35;
-                                color: #75726b;
+                                color: var(--subtle);
                               "
                             >
                               {{m.cap}}
@@ -1691,46 +1235,39 @@
                       >
                     </div>
                   </div>
-                  <div class="card" style="padding: 14px 16px; min-width: 0">
-                    <div style="display: flex; align-items: baseline; gap: 8px">
-                      <span style="font-size: 16px; font-weight: 600">Запуски агентов</span
-                      ><span style="font-size: 12px; line-height: 1.35; color: #75726b"
-                        >{{runTotal}}</span
-                      >
-                    </div>
-                    <div style="display: flex; height: 6px; gap: 2px; margin-top: 14px">
-                      <sc-for list="{{runParts}}" as="r" hint-placeholder-count="3"
-                        ><span
-                          style="display: block; height: 6px; width: {{r.pct}}; border-radius: 2px; background: {{r.c}}"
-                        ></span
-                      ></sc-for>
+                  <div class="chart-card">
+                    <div class="chart-head">
+                      <strong>Запуски агентов</strong><span>{{runTotal}}</span>
                     </div>
                     <div
                       style="
                         display: flex;
-                        gap: 12px;
-                        margin-top: 8px;
-                        font-size: 12px;
-                        line-height: 1.35;
-                        color: var(--ink-body);
+                        height: var(--space-1\.5);
+                        gap: var(--space-0\.5);
+                        margin-top: var(--toast-pad-x);
                       "
                     >
                       <sc-for list="{{runParts}}" as="r" hint-placeholder-count="3"
                         ><span
-                          style="
-                            display: inline-flex;
-                            align-items: center;
-                            gap: 5px;
-                            white-space: nowrap;
-                          "
+                          style="display: block; height: var(--space-1\.5); width: {{r.pct}}; border-radius: var(--space-0\.5); background: {{r.c}}"
+                        ></span
+                      ></sc-for>
+                    </div>
+                    <div
+                      class="chart-legend"
+                      style="margin-top: var(--space-2); color: var(--ink-body)"
+                    >
+                      <sc-for list="{{runParts}}" as="r" hint-placeholder-count="3"
+                        ><span class="chart-lg-item"
                           ><sc-if value="{{r.ok}}" hint-placeholder-val="{{ true }}"
                             ><svg
+                              class="icon"
                               width="12"
                               height="12"
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="var(--csv)"
-                              stroke-width="2.6"
+                              stroke-width="var(--stroke-12)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1738,12 +1275,13 @@
                               <path d="m5 12 4.5 4.5L19 7"></path></svg></sc-if
                           ><sc-if value="{{r.err}}" hint-placeholder-val="{{ false }}"
                             ><svg
+                              class="icon"
                               width="12"
                               height="12"
                               viewBox="0 0 24 24"
                               fill="none"
-                              stroke="#C2410C"
-                              stroke-width="2.6"
+                              stroke="var(--danger)"
+                              stroke-width="var(--stroke-12)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1753,43 +1291,31 @@
                               <path d="M12 16h.01"></path></svg></sc-if
                           ><sc-if value="{{r.stop}}" hint-placeholder-val="{{ false }}"
                             ><span
-                              style="
-                                width: 8px;
-                                height: 8px;
-                                margin: 0 2px;
-                                border-radius: 2px;
-                                background: #a8a59b;
-                              "
+                              class="chart-swatch"
+                              style="margin: 0 var(--space-0\.5); --c: var(--faint)"
                             ></span></sc-if
                           >{{r.n}}
-                          <span style="color: #75726b; font-variant-numeric: tabular-nums"
+                          <span style="color: var(--subtle); font-variant-numeric: tabular-nums"
                             >{{r.v}}</span
                           ></span
                         ></sc-for
                       >
                     </div>
-                    <div style="height: 1px; background: #f0eee7; margin: 14px 0 6px"></div>
+                    <hr class="divider" style="margin: var(--toast-pad-x) 0 var(--space-1\.5)" />
                     <sc-for list="{{runFacts}}" as="f" hint-placeholder-count="3"
                       ><div
                         style="
                           display: flex;
                           align-items: baseline;
-                          gap: 8px;
-                          height: 28px;
+                          gap: var(--space-2);
+                          height: var(--space-6);
                           font-size: 14px;
                         "
                       >
-                        <span style="flex: 0 0 auto; color: #75726b">{{f.l}}</span
+                        <span style="flex: 0 0 auto; color: var(--subtle)">{{f.l}}</span
                         ><span
-                          style="
-                            flex: 1 1 0;
-                            min-width: 0;
-                            text-align: right;
-                            white-space: nowrap;
-                            overflow: hidden;
-                            text-overflow: ellipsis;
-                            font-variant-numeric: tabular-nums;
-                          "
+                          class="truncate"
+                          style="flex: 1 1 0; text-align: right; font-variant-numeric: tabular-nums"
                           >{{f.v}}</span
                         >
                       </div></sc-for
@@ -1801,35 +1327,34 @@
           </div>
         </main>
         <sc-if value="{{upOpen}}" hint-placeholder-val="{{ false }}">
-          <div
-            onClick="{{closeUp}}"
-            style="
-              position: absolute;
-              left: 0;
-              top: 0;
-              bottom: 0;
-              right: 0;
-              z-index: 70;
-              background: rgba(31, 30, 29, 0.18);
-            "
-          ></div>
+          <div onClick="{{closeUp}}" class="prof-backdrop"></div>
           <div role="dialog" aria-modal="true" aria-label="Тарифы" class="{{upBox}}">
-            <div class="up-head">
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: var(--space-2);
+                height: var(--tile-52);
+                padding: 0 var(--space-2) 0 var(--space-5);
+              "
+            >
               <sc-if value="{{stepPay}}" hint-placeholder-val="{{ false }}"
                 ><button
+                  type="button"
                   onClick="{{backUp}}"
                   class="icon-btn tip tip-b"
                   data-tip="Назад"
                   aria-label="Назад"
-                  style="margin-left: -10px"
+                  style="margin-left: calc(var(--space-2\.5) * -1)"
                 >
                   <svg
+                    class="icon"
                     width="16"
                     height="16"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="1.95"
+                    stroke-width="var(--stroke-16)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -1837,11 +1362,17 @@
                     <path d="M19 12H5"></path>
                     <path d="m11 6-6 6 6 6"></path>
                   </svg></button></sc-if
-              ><span class="ttl">{{upTitle}}</span
+              ><span class="dialog-title" style="flex: 1 1 0">{{upTitle}}</span
               ><sc-if value="{{stepPlans}}" hint-placeholder-val="{{ true }}"
-                ><div class="seg" role="tablist" aria-label="Период оплаты" style="width: 248px">
+                ><div
+                  class="seg text"
+                  role="tablist"
+                  aria-label="Период оплаты"
+                  style="width: 248px"
+                >
                   <sc-for list="{{bills}}" as="b" hint-placeholder-count="2"
                     ><button
+                      type="button"
                       onClick="{{b.pick}}"
                       class="{{b.cls}}"
                       role="tab"
@@ -1852,18 +1383,20 @@
                   >
                 </div></sc-if
               ><button
+                type="button"
                 onClick="{{closeUp}}"
                 class="icon-btn tip tip-b"
                 data-tip="Закрыть · Esc"
                 aria-label="Закрыть"
               >
                 <svg
+                  class="icon"
                   width="16"
                   height="16"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.95"
+                  stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -1873,57 +1406,117 @@
               </button>
             </div>
             <sc-if value="{{stepPlans}}" hint-placeholder-val="{{ true }}"
-              ><div style="padding: 4px 20px 20px">
-                <div
-                  style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px"
-                >
+              ><div style="padding: var(--space-1) var(--space-5) var(--space-5)">
+                <div class="prof-plans-grid">
                   <sc-for list="{{plans}}" as="p" hint-placeholder-count="3"
                     ><div class="{{p.cls}}">
                       <div>
-                        <span class="plan-name">{{p.name}}</span
+                        <span style="font-size: 14px; font-weight: 600">{{p.name}}</span
                         ><sc-if value="{{p.yours}}" hint-placeholder-val="{{ false }}"
-                          ><div class="plan-you">Ваш тариф</div></sc-if
+                          ><div
+                            style="
+                              margin-top: var(--space-1);
+                              font-size: 12px;
+                              font-weight: 500;
+                              color: var(--muted);
+                            "
+                          >
+                            Ваш тариф
+                          </div></sc-if
                         ><sc-if value="{{p.priced}}" hint-placeholder-val="{{ true }}"
-                          ><div class="plan-price">
+                          ><div
+                            style="
+                              margin-top: var(--space-2);
+                              font-size: 22px;
+                              font-weight: 600;
+                              letter-spacing: -0.02em;
+                              line-height: 1.2;
+                              font-variant-numeric: tabular-nums;
+                              white-space: nowrap;
+                            "
+                          >
                             <sc-if value="{{p.struck}}" hint-placeholder-val="{{ false }}"
-                              ><span class="plan-was">{{p.was}}</span></sc-if
+                              ><span
+                                style="
+                                  margin-right: var(--space-1\.5);
+                                  font-size: 14px;
+                                  font-weight: 500;
+                                  color: var(--muted);
+                                  text-decoration: line-through;
+                                "
+                                >{{p.was}}</span
+                              ></sc-if
                             >{{p.now}}
                           </div>
-                          <div class="plan-per">{{p.per}}</div></sc-if
+                          <div style="font-size: 12px; color: var(--subtle)">{{p.per}}</div></sc-if
                         ><sc-if value="{{p.org}}" hint-placeholder-val="{{ false }}"
-                          ><div class="plan-per">Для организаций</div></sc-if
+                          ><div style="font-size: 12px; color: var(--subtle)">
+                            Для организаций
+                          </div></sc-if
                         >
                       </div>
-                      <div style="display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto">
+                      <div
+                        style="
+                          display: flex;
+                          flex-direction: column;
+                          gap: var(--space-2\.5);
+                          flex: 1 1 auto;
+                        "
+                      >
                         <sc-for list="{{p.feats}}" as="f" hint-placeholder-count="4"
-                          ><div class="feat">
+                          ><div
+                            style="
+                              display: flex;
+                              align-items: flex-start;
+                              gap: var(--space-1\.5);
+                              font-size: 14px;
+                              color: var(--ink-body);
+                              line-height: 1.4;
+                            "
+                          >
                             <svg
                               width="16"
                               height="16"
                               viewBox="0 0 24 24"
                               fill="none"
-                              stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke="var(--accent)"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
+                              style="flex: 0 0 14px; margin-top: var(--space-0\.5)"
                             >
                               <path d="m5 12 4.5 4.5L19 7"></path></svg
                             ><span>{{f}}</span>
                           </div></sc-for
                         >
                       </div>
-                      <div class="plan-cta">
+                      <div>
                         <sc-if value="{{p.ink}}" hint-placeholder-val="{{ false }}"
-                          ><button onClick="{{p.buy}}" class="btn btn-primary">
+                          ><button
+                            type="button"
+                            onClick="{{p.buy}}"
+                            class="btn btn-fill"
+                            style="width: 100%; height: var(--control-md)"
+                          >
                             {{p.cta}}
                           </button></sc-if
                         ><sc-if value="{{p.line}}" hint-placeholder-val="{{ false }}"
-                          ><button onClick="{{p.buy}}" class="btn btn-secondary">
+                          ><button
+                            type="button"
+                            onClick="{{p.buy}}"
+                            class="btn btn-line"
+                            style="width: 100%; height: var(--control-md)"
+                          >
                             {{p.cta}}
                           </button></sc-if
                         ><sc-if value="{{p.lead}}" hint-placeholder-val="{{ false }}"
-                          ><button onClick="{{p.ask}}" class="btn btn-secondary">
+                          ><button
+                            type="button"
+                            onClick="{{p.ask}}"
+                            class="btn btn-line"
+                            style="width: 100%; height: var(--control-md)"
+                          >
                             Оставить заявку
                           </button></sc-if
                         >
@@ -1932,11 +1525,12 @@
                   >
                 </div>
                 <sc-if value="{{isPaid}}" hint-placeholder-val="{{ false }}"
-                  ><div style="margin-top: 14px; text-align: center">
+                  ><div style="margin-top: var(--toast-pad-x); text-align: center">
                     <button
+                      type="button"
                       onClick="{{cancelSub}}"
-                      class="lnk"
-                      style="font-size: 12px; line-height: 1.35; color: #75726b"
+                      class="btn btn-quiet btn-sm"
+                      style="color: var(--subtle)"
                     >
                       Отменить подписку
                     </button>
@@ -1944,10 +1538,19 @@
                 >
               </div></sc-if
             ><sc-if value="{{stepPay}}" hint-placeholder-val="{{ false }}"
-              ><div class="up-pay">
-                <div class="seg" role="tablist" aria-label="Период оплаты">
+              ><div
+                style="
+                  box-sizing: border-box;
+                  padding: var(--space-1) var(--space-6) var(--space-6);
+                  display: flex;
+                  flex-direction: column;
+                  gap: var(--toast-pad-x);
+                "
+              >
+                <div class="seg text" role="tablist" aria-label="Период оплаты">
                   <sc-for list="{{bills}}" as="b" hint-placeholder-count="2"
                     ><button
+                      type="button"
                       onClick="{{b.pick}}"
                       class="{{b.cls}}"
                       role="tab"
@@ -1957,32 +1560,41 @@
                     </button></sc-for
                   >
                 </div>
-                <div style="display: flex; flex-direction: column; gap: 8px">
+                <div style="display: flex; flex-direction: column; gap: var(--space-2)">
                   <sc-if value="{{payYear}}" hint-placeholder-val="{{ false }}"
-                    ><div class="up-row">
-                      <span>{{payName}} · год</span
+                    ><div style="display: flex; gap: var(--space-3); font-size: 16px">
+                      <span style="flex: 1 1 0; color: var(--ink-body)">{{payName}} · год</span
                       ><span style="font-variant-numeric: tabular-nums">{{payList}}</span>
                     </div>
-                    <div class="up-row">
-                      <span>Скидка −20%</span
+                    <div style="display: flex; gap: var(--space-3); font-size: 16px">
+                      <span style="flex: 1 1 0; color: var(--ink-body)">Скидка −20%</span
                       ><span style="font-variant-numeric: tabular-nums">{{paySaveText}}</span>
                     </div></sc-if
                   ><sc-if value="{{payMonthOn}}" hint-placeholder-val="{{ true }}"
-                    ><div class="up-row">
-                      <span>{{payName}} · месяц</span
+                    ><div style="display: flex; gap: var(--space-3); font-size: 16px">
+                      <span style="flex: 1 1 0; color: var(--ink-body)">{{payName}} · месяц</span
                       ><span style="font-variant-numeric: tabular-nums">{{payMonth}}</span>
                     </div></sc-if
                   >
-                  <div style="height: 1px; background: #efede6"></div>
-                  <div class="up-row up-sum">
-                    <span>Итого сегодня</span
+                  <hr class="divider" />
+                  <div
+                    style="
+                      display: flex;
+                      gap: var(--space-3);
+                      font-size: 16px;
+                      font-weight: 600;
+                      color: var(--ink);
+                    "
+                  >
+                    <span style="flex: 1 1 0">Итого сегодня</span
                     ><span style="font-variant-numeric: tabular-nums">{{payTotal}}</span>
                   </div>
                 </div>
                 <button
+                  type="button"
                   onClick="{{pay}}"
-                  class="btn btn-primary"
-                  style="height: 36px; justify-content: center; font-size: 16px"
+                  class="btn btn-fill"
+                  style="width: 100%; font-size: 16px"
                 >
                   Перейти к оплате
                 </button>
@@ -1991,34 +1603,32 @@
           </div>
         </sc-if>
         <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
-          <div
-            class="toast prof-toast"
-            role="status"
-            style="left: {{toastX}}px; bottom: 28px; transform: translateX(-50%)"
-          >
+          <div class="toast prof-toast" role="status" style="left: {{toastX}}px">
             <sc-if value="{{toastOk}}" hint-placeholder-val="{{ true }}"
-              ><span class="mark ok"
+              ><span class="ok"
                 ><svg
+                  class="icon"
                   width="16"
                   height="16"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.95"
+                  stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
                   <path d="M20 6 9 17l-5-5"></path></svg></span></sc-if
             ><sc-if value="{{toastBad}}" hint-placeholder-val="{{ false }}"
-              ><span class="mark no"
+              ><span class="no"
                 ><svg
+                  class="icon"
                   width="16"
                   height="16"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.95"
+                  stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -2026,7 +1636,9 @@
                   <path d="M18 6 6 18"></path>
                   <path d="m6 6 12 12"></path></svg></span></sc-if
             >{{toast}}<sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}"
-              ><button type="button" onClick="{{undo}}">Отменить</button></sc-if
+              ><button type="button" onClick="{{undo}}" class="btn btn-quiet btn-sm">
+                Отменить
+              </button></sc-if
             >
           </div>
         </sc-if>
@@ -2061,8 +1673,8 @@
         folder: ['Папка', 'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'],
         sparkle: ['Магия', 'M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z M18.5 16v4 M16.5 18h4']
       };
-      const IC_HUES = [['#5B5BD6', '#EEEEFB', 'Индиго'], ['var(--teal)', 'var(--teal-tint)', 'Бирюзовый'], ['var(--csv)', '#E7F6EC', 'Зелёный'], ['var(--amber)', '#FEF3E2', 'Янтарный'],
-        ['#C2410C', '#FBEFE7', 'Терракота'], ['#BE185D', '#FCE7F3', 'Малиновый'], ['#7C3AED', '#F3E8FF', 'Фиолетовый'], ['#475569', '#EEF0F3', 'Графит']];
+      const IC_HUES = [['var(--accent)', 'var(--accent-tint)', 'Индиго', 'tone-accent'], ['var(--teal)', 'var(--teal-tint)', 'Бирюзовый', 'tone-teal'], ['var(--csv)', 'var(--csv-tint)', 'Зелёный', 'tone-csv'], ['var(--amber)', 'var(--amber-tint)', 'Янтарный', 'tone-amber'],
+        ['var(--danger)', 'var(--danger-tint)', 'Терракота', 'tone-danger'], ['var(--rose)', 'var(--rose-tint)', 'Малиновый', 'tone-rose'], ['var(--tag)', 'var(--tag-tint)', 'Фиолетовый', 'tone-tag'], ['var(--slate)', 'var(--slate-tint)', 'Графит', 'tone-slate']];
       const IC_EMOJI = ['📚', '🧪', '🧠', '✍️', '📊', '🔍', '🎓', '⚖️', '🧭', '💡', '🛠️', '🌍', '📝', '🗂️', '🎯', '🔬', '🤖', '🦉', '🌱', '⭐', '🚀', '🎨', '🧩', '☕'];
       const IC_PHOTO = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9D6E3"/><stop offset="1" stop-color="#8FA4B8"/></linearGradient></defs><rect width="80" height="80" fill="url(#g)"/><circle cx="40" cy="32" r="14" fill="#F2D6C2"/><path d="M14 80c2-16 13-24 26-24s24 8 26 24z" fill="#3D4F63"/><path d="M26 30c0-10 6-16 14-16s14 6 14 15c-4-5-9-7-14-7s-10 3-14 8z" fill="#5A4636"/></svg>');
       const icInit = (name) => { const w = String(name || '?').trim().split(/\s+/); return ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase().slice(0, 1); };
@@ -2078,9 +1690,9 @@
           modes: MODES.map(([m, l]) => ({ l, on: k === m, cls: k === m ? 'is-on' : '', pick: () => apply({ k: m }) })),
           mLetter: k === 'letter', mGlyph: k === 'glyph', mEmoji: k === 'emoji', mPhoto: k === 'photo', showHues: k !== 'photo',
           letters: ic.t || icInit(o.name), onLetters: (e) => apply({ t: e.target.value.slice(0, 2) }),
-          glyphs: Object.keys(IC_GLYPHS).map((g) => ({ l: IC_GLYPHS[g][0], gd: IC_GLYPHS[g][1], on: ic.g === g, cls: 'ipk-gl' + (ic.g === g ? ' is-on' : ''), pick: () => apply({ k: 'glyph', g }) })),
-          emojis: IC_EMOJI.map((e) => ({ e, on: ic.e === e, cls: 'ipk-gl' + (ic.e === e ? ' is-on' : ''), pick: () => apply({ k: 'emoji', e }) })),
-          hues: IC_HUES.map((h, i) => ({ c: h[0], l: h[2], on: (ic.h || 0) === i, cls: 'ipk-hue' + ((ic.h || 0) === i ? ' is-on' : ''), pick: () => apply({ h: i }) })),
+          glyphs: Object.keys(IC_GLYPHS).map((g) => ({ l: IC_GLYPHS[g][0], gd: IC_GLYPHS[g][1], on: ic.g === g, cls: 'icon-btn' + (ic.g === g ? ' is-on' : ''), pick: () => apply({ k: 'glyph', g }) })),
+          emojis: IC_EMOJI.map((e) => ({ e, on: ic.e === e, cls: 'icon-btn' + (ic.e === e ? ' is-on' : ''), pick: () => apply({ k: 'emoji', e }) })),
+          hues: IC_HUES.map((h, i) => ({ c: h[0], l: h[2], on: (ic.h || 0) === i, cls: 'icon-picker-hue ' + h[3] + ((ic.h || 0) === i ? ' is-on' : ''), pick: () => apply({ h: i }) })),
           hasPhoto: !!ic.photo, noPhoto: !ic.photo, photoSrc: IC_PHOTO,
           upload: () => apply({ k: 'photo', photo: true }), removePhoto: () => apply({ k: 'letter', photo: false }) };
       };
@@ -2120,11 +1732,11 @@
       ];
       // token usage by preset: colour follows the preset (validated categorical order), «Другие» in neutral grey
       const SERIES = [
-        { n: 'Универсальный', c: '#5B5BD6', w: 0.42 },
-        { n: 'Курсовая работа · граф', c: '#1BA37A', w: 0.27 },
-        { n: 'Научный редактор', c: '#E0892B', w: 0.17 },
-        { n: 'Репетитор английского', c: '#D6649A', w: 0.09 },
-        { n: 'Другие', c: '#C9C6BB', w: 0.05 }
+        { n: 'Универсальный', c: 'var(--chart-1)', w: 0.42 },
+        { n: 'Курсовая работа · граф', c: 'var(--chart-4)', w: 0.27 },
+        { n: 'Научный редактор', c: 'var(--chart-5)', w: 0.17 },
+        { n: 'Репетитор английского', c: 'var(--chart-6)', w: 0.09 },
+        { n: 'Другие', c: 'var(--line-check)', w: 0.05 }
       ];
       const MS = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
       const MG = ['янв.', 'февр.', 'марта', 'апр.', 'мая', 'июня', 'июля', 'авг.', 'сент.', 'окт.', 'нояб.', 'дек.'];
@@ -2205,7 +1817,7 @@
           const usageRow = (l, u, lim, unit) => {
             const pct = Math.min(100, Math.round(u / lim * 100));
             return { l, v: (unit ? String(u).replace('.', ',') + ' из ' + lim + ' ' + unit : u.toLocaleString('ru-RU').replace(/ /g, ' ') + ' из ' + lim.toLocaleString('ru-RU').replace(/ /g, ' ')),
-              pct: pct + '%', color: pct >= 90 ? '#D97706' : '#5B5BD6' };
+              pct: pct + '%', color: pct >= 90 ? 'var(--wait)' : 'var(--accent)' };
           };
           // Free plan already used 1 284 of 500 would be odd — show the free plan close to its limit instead
           const usedNow = st.plan === 'free' ? [462, 8, 0.6] : used;
@@ -2224,7 +1836,7 @@
             changePhoto: () => this.setState({ mpOpen: !st.mpOpen }),
             me: iconVals(st.me, st.name),
             mp: iconPicker(st.me, (x) => this.setState({ me: { ...this.state.me, ...x } }), { name: st.name, photo: true, open: st.mpOpen, setOpen: (v) => this.setState({ mpOpen: v }) }),
-            planName: P.name, planBg: st.plan === 'free' ? '#F0EEE7' : '#EEEEFB', planFg: st.plan === 'free' ? '#66645E' : '#4A4ACF',
+            planName: P.name, planBg: st.plan === 'free' ? 'var(--fill)' : 'var(--accent-tint)', planFg: st.plan === 'free' ? 'var(--muted)' : 'var(--accent-ink)',
             sels: SELS.map((s) => ({ label: s.label, value: st.sel[s.k], auto: st.sel[s.k] === 'Auto', open: st.openSel === s.k,
               toggle: () => this.setState({ openSel: st.openSel === s.k ? null : s.k }),
               opts: s.opts.map((o) => ({ l: o, on: o === st.sel[s.k], pick: () => this.setState({ sel: { ...st.sel, [s.k]: o }, openSel: null }) })) })),
@@ -2259,15 +1871,15 @@
                     return d; };
                   return {
                     ln: Object.fromEntries(ser.map((v, i) => ['p' + i, curve(v)])),
-                    ticks: [0, 0.5, 1].map((f) => ({ y: Math.round(f * 140) + 'px', l: f === 0 ? '0' : (ymax * f >= 1e6 ? String(+(ymax * f / 1e6).toFixed(2)).replace('.', ',') + ' млн' : Math.round(ymax * f / 1000) + ' тыс.'), c: f === 0 ? '#DAD8CE' : '#F0EEE7' })),
+                    ticks: [0, 0.5, 1].map((f) => ({ y: Math.round(f * 140) + 'px', l: f === 0 ? '0' : (ymax * f >= 1e6 ? String(+(ymax * f / 1e6).toFixed(2)).replace('.', ',') + ' млн' : Math.round(ymax * f / 1000) + ' тыс.'), c: f === 0 ? 'var(--line-control)' : 'var(--fill)' })),
                     hcols: B.map((b, i) => { const lead = b.parts.indexOf(Math.max(...b.parts)); return { x: b.x, tip: b.date + ' · ' + fmtT(b.tot) + ' · больше всего ' + SERIES[lead].n }; })
                   };
                 })(),
                 byModel: (() => {
                   const M = [{ n: 'Auto', s: 0.66, auto: true }, { n: 'Claude Opus 5.5 · вручную', s: 0.23 }, { n: 'Claude Haiku 5.5 · вручную', s: 0.11 }];
                   // what Auto picked: top 3 models by name, the rest folds into «другие»
-                  const AUTO = [['Sonnet', 0.62, '#5B5BD6'], ['Haiku', 0.22, '#ADADEB'], ['Opus', 0.06, '#2F2FA8'], ['другие', 0.10, '#C9C6BB']];
-                  return M.map((m) => ({ n: m.n, auto: !!m.auto, plain: !m.auto, fg: m.auto ? '#4A4ACF' : '#43413E', v: fmtT(Math.round(tot * m.s)), pct: Math.round(m.s / M[0].s * 100) + '%',
+                  const AUTO = [['Sonnet', 0.62, 'var(--chart-1)'], ['Haiku', 0.22, 'var(--chart-3)'], ['Opus', 0.06, 'var(--chart-deep)'], ['другие', 0.10, 'var(--line-check)']];
+                  return M.map((m) => ({ n: m.n, auto: !!m.auto, plain: !m.auto, fg: m.auto ? 'var(--accent-ink)' : 'var(--ink)', v: fmtT(Math.round(tot * m.s)), pct: Math.round(m.s / M[0].s * 100) + '%',
                     split: AUTO.map(([n, p, c]) => ({ c, flex: Math.round(p * 100), tip: n[0].toUpperCase() + n.slice(1) + ' · ' + Math.round(p * 100) + '% · ' + fmtT(Math.round(tot * m.s * p)) })),
                     cap: AUTO.map(([n, p]) => n + ' ' + Math.round(p * 100) + '%').join(' · ') }));
                 })(),
@@ -2276,21 +1888,21 @@
                   const pc = (v) => 'calc(' + (v / all * 100).toFixed(1) + '% - 2px)';
                   return {
                     runTotal: all + ' ' + word(all, 'запуск', 'запуска', 'запусков') + (st.period === 'd' ? ' за 30 дней' : ' за 12 месяцев'),
-                    runParts: [['Завершено', ok, '#3E9E5C', 'ok'], ['С ошибкой', err, '#D9663B', 'err'], ['Остановлено', stop, '#C9C6BB', 'stop']].map(([n, v, c, k]) => ({ n, v: String(v), c, pct: pc(v), ok: k === 'ok', err: k === 'err', stop: k === 'stop' })),
+                    runParts: [['Завершено', ok, 'var(--chart-7)', 'ok'], ['С ошибкой', err, 'var(--chart-8)', 'err'], ['Остановлено', stop, 'var(--line-check)', 'stop']].map(([n, v, c, k]) => ({ n, v: String(v), c, pct: pc(v), ok: k === 'ok', err: k === 'err', stop: k === 'stop' })),
                     runFacts: [['Среднее время', st.period === 'd' ? '4 мин 20 с' : '5 мин 05 с'], ['Токенов на запуск', fmtT(Math.round(tot / all))], ['Запусков в день', (all / (st.period === 'd' ? 30 : 365)).toFixed(1).replace('.', ',')]].map(([l, v]) => ({ l, v }))
                   };
                 })(),
                 byPreset: SERIES.map((s, si) => ({ n: s.n, c: s.c, v: fmtT(totals[si]), pct: Math.round(totals[si] / top * 100) + '%' }))
               };
             })(),
-            cells: CELLS.map((c) => ({ cls: 'tip tip-t l' + lvl(c.n), tip: c.date + ' · ' + (c.n ? c.n + ' ' + word(c.n, 'действие', 'действия', 'действий') : 'нет активности') })),
+            cells: CELLS.map((c) => ({ cls: 'act-cell tip tip-t is-l' + lvl(c.n), tip: c.date + ' · ' + (c.n ? c.n + ' ' + word(c.n, 'действие', 'действия', 'действий') : 'нет активности') })),
             months: MONTH_ROW, actSum: (() => { const n = CELLS.reduce((a, c) => a + c.n, 0); return n + ' ' + word(n, 'действие', 'действия', 'действий') + ' за год'; })(),
             bills: [['month', 'Месяц'], ['year', 'Годовая · −20%']].map(([k, l]) => ({ l, on: st.bill === k, cls: 'seg-btn' + (st.bill === k ? ' is-on' : ''), pick: () => this.setState({ bill: k }) })),
             isPaid: st.plan === 'plus' || st.plan === 'pro',
-            upLabel: st.plan === 'free' ? 'Улучшить тариф' : 'Управлять подпиской', upCls: st.plan === 'free' ? 'btn btn-primary' : 'btn btn-secondary',
+            upLabel: st.plan === 'free' ? 'Улучшить тариф' : 'Управлять подпиской', upCls: st.plan === 'free' ? 'btn btn-fill' : 'btn btn-line',
             openUp: () => this.setState({ up: 'plans' }), closeUp: () => this.setState({ up: null, payFor: null }),
             upOpen: !!st.up, stepPlans: st.up === 'plans', stepPay: st.up === 'pay', backUp: () => this.setState({ up: 'plans' }),
-            upBox: st.up === 'pay' ? 'up up-narrow' : 'up up-wide',
+            upBox: st.up === 'pay' ? 'dialog prof-modal prof-modal-narrow' : 'dialog prof-modal prof-modal-wide',
             upTitle: st.up === 'pay' && pay ? 'Оформление ' + pay.name : 'Тарифы',
             cancelSub: () => { const prev = st.plan; this.setState({ plan: 'free', up: null }); this.flash('Подписка отменена, Free с 1 декабря', () => this.setState({ plan: prev })); },
             usage: [usageRow('Сообщения', usedNow[0], L[0]), usageRow('Запуски агентов', usedNow[1], L[1]), usageRow('Источники', usedNow[2], L[2], 'ГБ')],
@@ -2305,7 +1917,7 @@
                 now: !priced ? '' : (p.m === 0 ? '0 ₽' : rub(year ? disc(p.m) : p.m)),
                 per: p.m === 0 ? 'навсегда' : 'в месяц',
                 feats: cur ? own(p) : versus(p, P),
-                cls: 'card plan' + (p.k === 'pro' ? ' plan-on' : ''),
+                cls: 'chart-card prof-plan' + (p.k === 'pro' ? ' prof-plan-on' : ''),
                 ink: !cur && p.k === 'pro', line: !cur && p.k === 'plus', lead: !cur && !!p.org,
                 cta: p.k === 'pro' ? 'Перейти на Pro' : 'Перейти на Plus',
                 buy: () => this.setState({ payFor: p.k, up: 'pay' }),
