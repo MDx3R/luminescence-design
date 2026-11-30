@@ -284,9 +284,6 @@
   background: var(--tag-tint);
   color: var(--tag);
 }
-.chip-scope .tile {
-  border-radius: var(--radius-pill);
-}
 .chip-close {
   width: var(--tile-18);
   height: var(--tile-18);
@@ -3909,6 +3906,7 @@ p .cite-badge {
 }
 .composer-field {
   display: block;
+  min-width: 0;
   padding: var(--space-3) var(--space-4) var(--space-1);
 }
 .composer-field textarea {
@@ -3984,7 +3982,7 @@ p .cite-badge {
   gap: var(--space-2);
   width: 100%;
   height: var(--control-sm);
-  padding: 0 var(--space-2);
+  padding: 0;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -4018,18 +4016,27 @@ p .cite-badge {
   color: var(--diff-del);
 }
 .composer-draft {
+  min-width: 0;
   font-size: 16px;
   line-height: 1.5;
   color: var(--ink);
   min-height: calc(var(--space-6) * 2);
+  overflow-wrap: break-word;
 }
 .composer-tok {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  padding: 0 var(--space-1\.5);
-  border-radius: var(--radius-sm);
-  font-weight: 500;
+  max-width: 100%;
+  height: var(--tile-24);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  font-weight: 400;
+  line-height: 1;
+  vertical-align: top;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .composer-tok.is-source {
   background: var(--cite-tint);
@@ -4049,6 +4056,9 @@ p .cite-badge {
 .composer-chip.is-auto {
   color: var(--accent-ink);
   font-weight: 500;
+}
+.composer-book {
+  color: var(--cite);
 }
 .composer-right {
   margin-left: auto;
@@ -4089,6 +4099,15 @@ p .cite-badge {
   display: block;
   width: 100%;
   height: 100%;
+}
+.composer-time {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--subtle);
+  font-variant-numeric: tabular-nums;
+}
+.composer-rec-yes {
+  color: var(--ink);
 }
 
 /* === Document === */
@@ -4325,6 +4344,7 @@ p .cite-badge {
   width: min(100%, 400px);
 }
 .comment-field {
+  min-width: 0;
   padding: var(--space-3) var(--space-4) var(--space-1);
 }
 .comment-input,
@@ -4342,6 +4362,13 @@ p .cite-badge {
   font-size: 16px;
   line-height: 1.5;
   color: var(--ink);
+  overflow-wrap: break-word;
+}
+.comment-input .chip-mention {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
 }
 .comment-input {
   min-height: var(--space-10);
