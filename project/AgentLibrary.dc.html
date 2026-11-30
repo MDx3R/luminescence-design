@@ -2754,8 +2754,7 @@
                         ></sc-for>
                         <div style="position: relative; height: 120px">
                           <svg
-                            viewBox="0 0 1000 120"
-                            preserveAspectRatio="none"
+                            viewBox="0 0 628 120"
                             aria-hidden="true"
                             style="
                               position: absolute;
@@ -2774,7 +2773,6 @@
                               stroke-width="2"
                               stroke-linejoin="round"
                               stroke-linecap="round"
-                              vector-effect="non-scaling-stroke"
                             ></path>
                           </svg>
                           <div style="position: absolute; inset: 0; display: flex">
@@ -3480,7 +3478,7 @@
         const n = B.length;
         const vals = n > 12 ? B.map((b, i) => { const w = B.slice(Math.max(0, i - 3), i + 4); return w.reduce((a, x) => a + x.v, 0) / w.length; }) : B.map((b) => b.v);
         const tot = Math.round(B.reduce((a, b) => a + b.v, 0)), ymax = asNice(Math.max(...vals));
-        const P = vals.map((v, i) => [(i + 0.5) / n * 1000, 120 - v / ymax * 120]);
+        const P = vals.map((v, i) => [(i + 0.5) / n * 628, 120 - v / ymax * 120]);
         let line = 'M' + P[0][0].toFixed(1) + ' ' + P[0][1].toFixed(1);
         for (let i = 0; i < n - 1; i++) { const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(n - 1, i + 2)];
           line += ' C' + [[p1[0] + (p2[0] - p0[0]) / 6, Math.min(120, p1[1] + (p2[1] - p0[1]) / 6)], [p2[0] - (p3[0] - p1[0]) / 6, Math.min(120, p2[1] - (p3[1] - p1[1]) / 6)], p2].map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' '); }
