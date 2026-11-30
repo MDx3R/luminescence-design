@@ -114,8 +114,8 @@
         box-sizing: border-box;
         padding: 8px;
         border-radius: 12px;
-        border: 1px solid #e3e1d8;
-        background: #ffffff;
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
         box-shadow: 0 8px 24px rgba(31, 30, 29, 0.12);
         white-space: normal;
         text-align: left;
@@ -126,7 +126,7 @@
         gap: 2px;
         padding: 2px;
         border-radius: 8px;
-        background: #f0eee7;
+        background: var(--fill);
       }
       .ipk-seg button {
         flex: 1 1 0;
@@ -134,19 +134,19 @@
         border: 0;
         border-radius: 6px;
         background: transparent;
-        color: #66645e;
+        color: var(--muted);
         font: inherit;
         font-size: 12px;
         cursor: pointer;
       }
       .ipk-seg button:hover {
-        color: #1f1e1d;
+        color: var(--ink);
       }
       .ipk-seg .seg-on {
-        background: #ffffff;
-        color: #1f1e1d;
+        background: var(--surface);
+        color: var(--ink);
         font-weight: 500;
-        box-shadow: 0 1px 2px rgba(31, 30, 29, 0.1);
+        box-shadow: var(--shadow-seg);
       }
       .ipk-grid {
         display: grid;
@@ -162,7 +162,7 @@
         border: 0;
         padding: 0;
         background: transparent;
-        color: #66645e;
+        color: var(--muted);
         cursor: pointer;
         display: inline-flex;
         align-items: center;
@@ -171,17 +171,17 @@
         line-height: 1;
       }
       .ipk-gl:hover {
-        background: #f0eee7;
-        color: #1f1e1d;
+        background: var(--fill);
+        color: var(--ink);
       }
       .ipk-gl.gl-on,
       .ipk-gl.gl-on:hover {
-        background: #e8e6dc;
-        color: #1f1e1d;
+        background: var(--selected);
+        color: var(--ink);
       }
       .ipk-sep {
         height: 1px;
-        background: #efede6;
+        background: var(--hover);
         margin: 8px 0;
       }
       .ipk-hues {
@@ -200,8 +200,8 @@
       }
       .ipk-hue.hue-on {
         box-shadow:
-          0 0 0 2px #ffffff,
-          0 0 0 4px #1f1e1d;
+          0 0 0 2px var(--surface),
+          0 0 0 4px var(--ink);
       }
       .ipk-inp {
         width: 100%;
@@ -210,15 +210,15 @@
         margin-top: 8px;
         padding: 0 10px;
         border-radius: 8px;
-        border: 1px solid #dad8ce;
-        background: #ffffff;
+        border: 1px solid var(--line-control);
+        background: var(--surface);
         font: inherit;
         font-size: 16px;
-        color: #1f1e1d;
+        color: var(--ink);
         text-transform: uppercase;
       }
       .ipk-inp:focus {
-        outline: 2px solid #5b5bd6;
+        outline: 2px solid var(--accent);
         outline-offset: -1px;
         border-color: transparent;
       }
@@ -230,32 +230,32 @@
         margin-top: 8px;
         padding: 12px;
         box-sizing: border-box;
-        border: 1.5px dashed #dad8ce;
+        border: 1.5px dashed var(--line-control);
         border-radius: 10px;
-        background: #faf9f5;
-        color: #1f1e1d;
+        background: var(--bg);
+        color: var(--ink);
         font: inherit;
         font-size: 14px;
         cursor: pointer;
         text-align: left;
       }
       .ipk-drop:hover {
-        border-color: #5b5bd6;
-        background: #f4f4fd;
+        border-color: var(--accent);
+        background: var(--auto-surface);
       }
       .ipk-act {
         height: 28px;
         padding: 0 10px;
         border-radius: 8px;
-        border: 1px solid #e3e1d8;
-        background: #ffffff;
-        color: #1f1e1d;
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        color: var(--ink);
         font: inherit;
         font-size: 14px;
         cursor: pointer;
       }
       .ipk-act:hover {
-        background: #f4f3ee;
+        background: var(--rail);
       }
       .ipk {
         font-size: 14px;
@@ -277,8 +277,8 @@
               justify-content: center;
               font-size: 10.5px;
               font-weight: 600;
-              background: #fef3e2;
-              color: #b45309;
+              background: var(--amber-tint);
+              color: var(--amber);
             "
             >А</span
           ><span
@@ -292,8 +292,8 @@
               justify-content: center;
               font-size: 11px;
               font-weight: 600;
-              background: #fef3e2;
-              color: #b45309;
+              background: var(--amber-tint);
+              color: var(--amber);
             "
             >А</span
           ><span
@@ -307,8 +307,8 @@
               justify-content: center;
               font-size: 15px;
               font-weight: 600;
-              background: #fef3e2;
-              color: #b45309;
+              background: var(--amber-tint);
+              color: var(--amber);
             "
             >А</span
           ><span
@@ -322,8 +322,8 @@
               justify-content: center;
               font-size: 22px;
               font-weight: 600;
-              background: #fef3e2;
-              color: #b45309;
+              background: var(--amber-tint);
+              color: var(--amber);
             "
             >А</span
           >
@@ -340,8 +340,8 @@
               justify-content: center;
               font-size: 10.5px;
               font-weight: 600;
-              background: #e7f6ec;
-              color: #15803d;
+              background: var(--csv-tint);
+              color: var(--csv);
             "
             ><svg
               class="icon"
@@ -370,8 +370,8 @@
               justify-content: center;
               font-size: 11px;
               font-weight: 600;
-              background: #e7f6ec;
-              color: #15803d;
+              background: var(--csv-tint);
+              color: var(--csv);
             "
             ><svg
               class="icon"
@@ -400,8 +400,8 @@
               justify-content: center;
               font-size: 15px;
               font-weight: 600;
-              background: #e7f6ec;
-              color: #15803d;
+              background: var(--csv-tint);
+              color: var(--csv);
             "
             ><svg
               class="icon"
@@ -430,8 +430,8 @@
               justify-content: center;
               font-size: 22px;
               font-weight: 600;
-              background: #e7f6ec;
-              color: #15803d;
+              background: var(--csv-tint);
+              color: var(--csv);
             "
             ><svg
               class="icon"
@@ -463,8 +463,8 @@
               justify-content: center;
               font-size: 10.5px;
               font-weight: 600;
-              background: #fef3e2;
-              color: #b45309;
+              background: var(--amber-tint);
+              color: var(--amber);
             "
             ><span style="font-size: 12px; line-height: 1">🦉</span></span
           ><span
@@ -478,8 +478,8 @@
               justify-content: center;
               font-size: 11px;
               font-weight: 600;
-              background: #fef3e2;
-              color: #b45309;
+              background: var(--amber-tint);
+              color: var(--amber);
             "
             ><span style="font-size: 15px; line-height: 1">🦉</span></span
           ><span
@@ -493,8 +493,8 @@
               justify-content: center;
               font-size: 15px;
               font-weight: 600;
-              background: #fef3e2;
-              color: #b45309;
+              background: var(--amber-tint);
+              color: var(--amber);
             "
             ><span style="font-size: 20px; line-height: 1">🦉</span></span
           ><span
@@ -508,8 +508,8 @@
               justify-content: center;
               font-size: 22px;
               font-weight: 600;
-              background: #fef3e2;
-              color: #b45309;
+              background: var(--amber-tint);
+              color: var(--amber);
             "
             ><span style="font-size: 28px; line-height: 1">🦉</span></span
           >
@@ -526,8 +526,8 @@
               justify-content: center;
               font-size: 10.5px;
               font-weight: 600;
-              background: #e0f2f7;
-              color: #0e7490;
+              background: var(--teal-tint);
+              color: var(--teal);
             "
             ><svg
               class="icon"
@@ -556,8 +556,8 @@
               justify-content: center;
               font-size: 11px;
               font-weight: 600;
-              background: #e0f2f7;
-              color: #0e7490;
+              background: var(--teal-tint);
+              color: var(--teal);
             "
             ><svg
               class="icon"
@@ -586,8 +586,8 @@
               justify-content: center;
               font-size: 15px;
               font-weight: 600;
-              background: #e0f2f7;
-              color: #0e7490;
+              background: var(--teal-tint);
+              color: var(--teal);
             "
             ><svg
               class="icon"
@@ -616,8 +616,8 @@
               justify-content: center;
               font-size: 22px;
               font-weight: 600;
-              background: #e0f2f7;
-              color: #0e7490;
+              background: var(--teal-tint);
+              color: var(--teal);
             "
             ><svg
               class="icon"
@@ -798,11 +798,12 @@
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path
-                d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"
-              />
-              <path d="M6.453 15h11.094" />
-              <path d="M8.5 2h7" />
+              <path d="m5 8 6 6" />
+              <path d="m4 14 6-6 2-3" />
+              <path d="M2 5h12" />
+              <path d="M7 2h1" />
+              <path d="m22 22-5-10-5 10" />
+              <path d="M14 18h6" />
             </svg></button
           ><button class="ipk-gl" aria-label="Цель">
             <svg
@@ -904,9 +905,10 @@
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path d="M21 5H3" />
-              <path d="M15 12H3" />
-              <path d="M17 19H3" />
+              <path d="M8 2v4" />
+              <path d="M16 2v4" />
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <path d="M3 10h18" />
             </svg></button
           ><button class="ipk-gl" aria-label="Команда">
             <svg
@@ -921,9 +923,10 @@
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <circle cx="12" cy="12" r="10" />
-              <circle cx="12" cy="10" r="3" />
-              <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662" />
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <circle cx="9" cy="7" r="4" />
             </svg></button
           ><button class="ipk-gl" aria-label="Природа">
             <svg
@@ -938,8 +941,10 @@
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path d="M9 14 4 9l5-5" />
-              <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" />
+              <path
+                d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"
+              />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
             </svg></button
           ><button class="ipk-gl" aria-label="Музыка">
             <svg
@@ -1076,14 +1081,18 @@
         </div>
         <div class="ipk-sep"></div>
         <div class="ipk-hues">
-          <button class="ipk-hue" style="background: #5b5bd6" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: #0e7490" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: #15803d" aria-label="Цвет"></button
-          ><button class="ipk-hue hue-on" style="background: #b45309" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: #c2410c" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: #be185d" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: #7c3aed" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: #475569" aria-label="Цвет"></button>
+          <button class="ipk-hue" style="background: var(--accent)" aria-label="Цвет"></button
+          ><button class="ipk-hue" style="background: var(--teal)" aria-label="Цвет"></button
+          ><button class="ipk-hue" style="background: var(--csv)" aria-label="Цвет"></button
+          ><button
+            class="ipk-hue hue-on"
+            style="background: var(--amber)"
+            aria-label="Цвет"
+          ></button
+          ><button class="ipk-hue" style="background: var(--danger)" aria-label="Цвет"></button
+          ><button class="ipk-hue" style="background: var(--rose)" aria-label="Цвет"></button
+          ><button class="ipk-hue" style="background: var(--tag)" aria-label="Цвет"></button
+          ><button class="ipk-hue" style="background: var(--slate)" aria-label="Цвет"></button>
         </div>
       </div>
       <div class="ipk" style="position: relative">
@@ -1107,14 +1116,18 @@
         </div>
         <div class="ipk-sep"></div>
         <div class="ipk-hues">
-          <button class="ipk-hue" style="background: #5b5bd6" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: #0e7490" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: #15803d" aria-label="Цвет"></button
-          ><button class="ipk-hue hue-on" style="background: #b45309" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: #c2410c" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: #be185d" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: #7c3aed" aria-label="Цвет"></button
-          ><button class="ipk-hue" style="background: #475569" aria-label="Цвет"></button>
+          <button class="ipk-hue" style="background: var(--accent)" aria-label="Цвет"></button
+          ><button class="ipk-hue" style="background: var(--teal)" aria-label="Цвет"></button
+          ><button class="ipk-hue" style="background: var(--csv)" aria-label="Цвет"></button
+          ><button
+            class="ipk-hue hue-on"
+            style="background: var(--amber)"
+            aria-label="Цвет"
+          ></button
+          ><button class="ipk-hue" style="background: var(--danger)" aria-label="Цвет"></button
+          ><button class="ipk-hue" style="background: var(--rose)" aria-label="Цвет"></button
+          ><button class="ipk-hue" style="background: var(--tag)" aria-label="Цвет"></button
+          ><button class="ipk-hue" style="background: var(--slate)" aria-label="Цвет"></button>
         </div>
       </div>
     </div>
