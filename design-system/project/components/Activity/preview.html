@@ -13,7 +13,7 @@
         margin: 0;
         padding: 20px 24px;
         background: var(--bg);
-        color: #1f1e1d;
+        color: var(--ink);
         font:
           16px/1.5 Inter,
           system-ui,
@@ -44,9 +44,9 @@
       }
       .card,
       .apcard {
-        border: 1px solid #e8e6df;
+        border: 1px solid var(--line);
         border-radius: var(--radius-lg);
-        background: #ffffff;
+        background: var(--surface);
         box-sizing: border-box;
       }
       .seg {
@@ -66,8 +66,8 @@
         font-size: 12px;
       }
       .seg .seg-on {
-        background: #ffffff;
-        color: #1f1e1d;
+        background: var(--surface);
+        color: var(--ink);
         font-weight: 500;
         box-shadow: 0 1px 2px rgba(31, 30, 29, 0.1);
       }
@@ -271,7 +271,7 @@
         margin-top: 8px;
         font-size: 12px;
         line-height: 1.35;
-        color: #3d3b37;
+        color: var(--ink-body);
         flex-wrap: wrap;
       }
       .runlg span {
@@ -290,7 +290,7 @@
         height: 8px;
         margin: 0 2px;
         border-radius: 2px;
-        background: #a8a59b;
+        background: var(--faint);
         display: inline-block;
       }
       .fact {
@@ -335,7 +335,7 @@
         height: 16px;
         flex: 0 0 16px;
         border-radius: 4px;
-        background: #5b5bd6;
+        background: var(--chart-1);
       }
       .block {
         margin-top: 28px;
@@ -355,19 +355,19 @@
         font-style: normal;
       }
       .l0 {
-        background: #edebe4;
+        background: var(--hover);
       }
       .l1 {
-        background: #d6d6f4;
+        background: var(--chart-tint);
       }
       .l2 {
-        background: #adadeb;
+        background: var(--chart-3);
       }
       .l3 {
-        background: #8282de;
+        background: var(--chart-2);
       }
       .l4 {
-        background: #5b5bd6;
+        background: var(--chart-1);
       }
       .hmo {
         display: grid;
@@ -399,9 +399,9 @@
         width: max-content;
         max-width: 100%;
         padding: 14px 14px 12px;
-        border: 1px solid #e8e6df;
+        border: 1px solid var(--line);
         border-radius: var(--radius-lg);
-        background: #ffffff;
+        background: var(--surface);
       }
       .lg {
         display: flex;
