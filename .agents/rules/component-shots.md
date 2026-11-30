@@ -17,6 +17,7 @@ Every shot in `design-system/project/components/<Name>/preview.html` MUST obey a
 2. **Single root component element:** `el.children.length === 1`. Sibling top-level components inside a single `[data-shot]` are forbidden.
 3. **Zero showcase captions or legends:** No direct non-whitespace text nodes inside `[data-shot]`, and no showcase labels/headers (`.cap`, `.hcap`, `.src`, `.lbl`, `.sec`, `.head`, or explanatory text) inside `[data-shot]`.
 4. **Russian UI copy only:** No English placeholder copy such as `"Label"` inside `[data-shot]`. Keyboard shortcuts use `+` (e.g., `Ctrl + K`, `Esc`), never `⌘ ⌥ ⇧ ⌫`.
+5. **100% real product content (no toy mockups):** Simplifying or replacing real product content with toy/invented mockups in `preview.html` is forbidden. Every structural shot MUST reproduce real Luminescence artboard structure on flat `bundle.css` classes inside bare `<div data-shot="<id>">`.
 
 ```html
 <div data-shot="fill">
