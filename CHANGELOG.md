@@ -4,6 +4,13 @@
 
 ## 2026-11-30
 
+- **DS-3A-Fix (Genuine `bundle.css` component composition across `Home`, `AgentLibrary`, `Profile`, `Sources`):**
+  - Centralized `[data-tip]` hover/focus tooltip rules (`.tip`, `.tip-r`, `.tip-b`, `.tip-bl`, `.tip-br`, `.tip-t`, `.tip-tl`, `.tip-l`) once in `design-system/project/components/bundle.css` and synced to `project/ds/luminescence/components/bundle.css`.
+  - Stripped all private component re-inventions and duplicated `.tip` rules from `<helmet><style>` in `project/Home.dc.html`, `project/AgentLibrary.dc.html`, `project/Profile.dc.html`, and `project/Sources.dc.html` (reducing `<style>` to 94–175 lines of page-level layout slots only).
+  - Replaced private classes (`.home-composer*`, `.home-chip`, `.home-send`, `.wrow`, `.rrow`, `.home-avatar`, `.fchip`, `.lcard`, `.atabs`, `.apcard`, `.ipk*`, `.hm*`, `.card`, `.fld`/`.lbl`/`.inp`, `.froot`/`.flyin`/`.spop`/`.fmi`/`.mrow`/`.li`/`.qrow`, `.area`/`.tag`/`.sug`/`.addc`, `.bar`, `.btn-primary`/`.btn-secondary`) with canonical `bundle.css` classes (`.composer`, `.chip`, `.tile`, `.row`, `.btn-fill`/`.btn-line`/`.btn-quiet`, `.icon-btn`, `.seg`, `.field`, `.checkbox`, `.switch-row`, `.dialog`, `.pop`, `.menu`, `.picker`, `.icon-picker`, `.agent-card`, `.chart-card`, `.act-card`, `.act-grid`, `.toast`, `.divider`, `.divider-v`).
+  - Eliminated all `#hex`/`rgba(` literals (outside `IC_PHOTO` SVG data URI) and undefined CSS variables (`--tile-32`, `--icon-xs`, `--space-3.5`, `--space-4.5`, `--space-7`, `--space-12`), verifying 100% of `var(--*)` against `design-system/project/tokens.json`.
+  - Added `type="button"` to action/row `<button>` elements.
+
 - **DS-2R-Clean (Deep HTML & CSS cleanup across `bundle.css` & all 39 components):**
   - Added Mandatory Line-by-Line Diff & File Review rules to `.agents/rules/ci-and-shots.md`.
   - Restored all 11 Layer 5 CSS sections (`Citation`, `FileEdits`, `Ask`, `Permission`, `Message` with full-width `.msg-code`, `Composer`, `Document`, `Comment`, `AgentCard`, `Chart`, `Activity`) plus `.btn-sm`, `.btn-danger-fill`, and `.sr-only` in `design-system/project/components/bundle.css`; replaced hardcoded `2px`/`4px` rings with `var(--focus-ring)` / `var(--space-1)`, unified `.palette-input`/`.picker-search`, `.palette-group`/`.picker-group`/`.sidebar-section`, `.menu-account-head`/`.panel-who`, removed no-op duplicate rules, and added native `:hover`/`:active`/`:focus-visible`/`:has(:focus-visible)` state rules.

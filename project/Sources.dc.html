@@ -29,55 +29,15 @@
           button {
             font-family: inherit;
           }
-          button:focus-visible,
-          input:focus-visible,
-          textarea:focus-visible {
-            outline: var(--focus-ring) solid var(--accent);
-            outline-offset: var(--focus-ring);
-          }
-          .tip {
+          .src-shell {
             position: relative;
-          }
-          .tip:hover::after,
-          .tip:focus-visible::after {
-            content: attr(data-tip);
-            position: absolute;
-            z-index: 60;
-            white-space: nowrap;
-            padding: var(--space-1) var(--space-2);
-            border-radius: var(--radius-sm);
-            background: var(--ink);
-            color: var(--on-ink);
-            font:
-              500 12px/1.3 Inter,
-              system-ui,
-              sans-serif;
-            pointer-events: none;
-          }
-          .tip-r:hover::after,
-          .tip-r:focus-visible::after {
-            left: calc(100% + var(--space-1\.5));
-            top: 50%;
-            transform: translateY(-50%);
-          }
-          .tip-b:hover::after,
-          .tip-b:focus-visible::after {
-            top: calc(100% + var(--space-1\.5));
-            left: 50%;
-            transform: translateX(-50%);
-          }
-          .tip-bl:hover::after,
-          .tip-bl:focus-visible::after,
-          .tip-br:hover::after,
-          .tip-br:focus-visible::after {
-            top: calc(100% + var(--space-1\.5));
-            right: 0;
-          }
-          .tip-t:hover::after,
-          .tip-t:focus-visible::after {
-            bottom: calc(100% + var(--space-1\.5));
-            left: 50%;
-            transform: translateX(-50%);
+            outline: none;
+            display: flex;
+            width: 1440px;
+            height: 900px;
+            overflow: hidden;
+            background: var(--bg);
+            color: var(--ink);
           }
           .src-rail {
             flex: 0 0 var(--rail-w);
@@ -86,6 +46,13 @@
             padding: var(--space-2\.5) 0;
             border-right: 1px solid var(--line);
             border-radius: 0;
+          }
+          .src-logo {
+            width: var(--icon-sm);
+            height: var(--icon-sm);
+            border-radius: var(--radius-pill);
+            background: var(--accent);
+            box-shadow: var(--shadow-logo);
           }
           .src-side {
             position: relative;
@@ -101,57 +68,7 @@
           .num {
             font-variant-numeric: tabular-nums;
           }
-          .fld {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-1\.5);
-          }
-          .lbl {
-            font-size: 12px;
-            line-height: 1.35;
-            font-weight: 500;
-            color: var(--subtle);
-          }
-          .inp {
-            width: 100%;
-            box-sizing: border-box;
-            height: var(--row-h);
-            padding: 0 var(--space-2\.5);
-            border-radius: var(--radius-md);
-            border: 1px solid var(--line-control);
-            background: var(--surface);
-            font: inherit;
-            font-size: 16px;
-            color: var(--ink);
-          }
-          .inp:focus {
-            outline: var(--focus-ring) solid var(--accent);
-            outline-offset: -1px;
-            border-color: transparent;
-          }
-          .mrow {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: var(--space-2\.5);
-            min-height: var(--row-h);
-            padding: var(--space-1\.5) var(--space-2\.5);
-            border-radius: var(--radius-md);
-            border: 0;
-            background: transparent;
-            color: var(--ink);
-            cursor: pointer;
-            text-align: left;
-            font: inherit;
-          }
-          .mrow:hover {
-            background: var(--hover);
-          }
-          .mrow.is-on,
-          .mrow.is-on:hover {
-            background: var(--selected);
-          }
-          .drop {
+          .src-drop {
             display: flex;
             align-items: center;
             gap: var(--space-2\.5);
@@ -162,33 +79,17 @@
             background: var(--bg);
             cursor: pointer;
           }
-          .drop:hover {
+          .src-drop:hover {
             border-color: var(--accent);
             background: var(--accent-tint);
           }
-          .froot {
-            position: absolute;
-            z-index: 41;
-            width: 216px;
-            box-sizing: border-box;
-            padding: var(--menu-pad);
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--line-strong);
-            background: var(--surface);
-            box-shadow: var(--shadow-pop);
-            display: flex;
-            flex-direction: column;
-          }
-          .frow {
+          .src-frow {
             position: relative;
           }
-          .frow:hover > .fmi {
+          .src-frow:hover > .row {
             background: var(--hover);
           }
-          .frow > .fmi {
-            cursor: default;
-          }
-          .fly {
+          .src-fly {
             display: none;
             position: absolute;
             left: 100%;
@@ -196,255 +97,12 @@
             z-index: 2;
             padding-left: var(--space-1\.5);
           }
-          .frow:hover > .fly {
+          .src-frow:hover > .src-fly {
             display: block;
-          }
-          .flyin {
-            width: var(--popover-w);
-            box-sizing: border-box;
-            padding: var(--menu-pad);
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--line-strong);
-            background: var(--surface);
-            box-shadow: var(--shadow-pop);
-            display: flex;
-            flex-direction: column;
-          }
-          .fsep {
-            height: 1px;
-            margin: var(--space-1) var(--space-1\.5);
-            background: var(--line);
-          }
-          .flab {
-            padding: var(--space-2) var(--space-2) var(--space-0\.5);
-            font-size: 12px;
-            font-weight: 500;
-            line-height: 1.35;
-            color: var(--subtle);
-          }
-          .fmi {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: var(--space-2);
-            height: var(--row-h);
-            padding: 0 var(--space-2);
-            border: 0;
-            border-radius: var(--radius-sm);
-            background: transparent;
-            color: var(--ink);
-            cursor: pointer;
-            text-align: left;
-            font-size: 14px;
-            line-height: 1.4;
-            font-weight: 400;
-          }
-          .fmi:hover {
-            background: var(--hover);
-          }
-          .fmi.is-on,
-          .fmi.is-on:hover {
-            background: var(--selected);
-          }
-          .fmi svg {
-            flex: 0 0 var(--icon-md);
-            color: var(--muted);
-          }
-          .fdot {
-            position: absolute;
-            top: var(--space-1);
-            right: var(--space-1);
-            width: var(--space-1\.5);
-            height: var(--space-1\.5);
-            border-radius: var(--radius-pill);
-            background: var(--accent);
-          }
-          .irow {
-            position: relative;
-          }
-          .irow > .more {
-            background: transparent !important;
-          }
-          .irow:hover > .more,
-          .irow > .more:hover,
-          .irow:focus-within > .more {
-            color: var(--ink);
-          }
-          .irow .more {
-            position: absolute;
-            right: var(--space-2);
-            top: var(--space-2);
-            width: var(--status);
-            height: var(--status);
-            border-radius: var(--radius-sm);
-            opacity: 0;
-            pointer-events: none;
-          }
-          .irow:hover .more,
-          .irow:focus-within .more,
-          .irow.is-open .more,
-          .irow .more:focus-visible {
-            opacity: 1;
-            pointer-events: auto;
-          }
-          .irow:hover .rmeta,
-          .irow:focus-within .rmeta,
-          .irow.is-open .rmeta {
-            visibility: hidden;
-          }
-          .spop {
-            position: absolute;
-            z-index: 6;
-            right: 0;
-            top: var(--tile-32);
-            width: 216px;
-            box-sizing: border-box;
-            padding: var(--menu-pad);
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--line-strong);
-            background: var(--surface);
-            box-shadow: var(--shadow-pop);
-            display: flex;
-            flex-direction: column;
-          }
-          .li {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: var(--space-2);
-            height: var(--row-h);
-            padding: 0 var(--space-2);
-            border: 0;
-            border-radius: var(--radius-sm);
-            background: transparent;
-            color: var(--ink);
-            cursor: pointer;
-            text-align: left;
-            font-size: 14px;
-            line-height: 1.4;
-          }
-          .li:hover {
-            background: var(--hover);
-          }
-          .irow:hover > .li:not(.is-on),
-          .irow:focus-within > .li:not(.is-on),
-          .irow.is-open > .li:not(.is-on) {
-            background: var(--hover) !important;
-          }
-          .irow:hover > .li.is-on,
-          .irow:focus-within > .li.is-on,
-          .irow.is-open > .li.is-on {
-            background: var(--selected) !important;
-          }
-          .li.is-on,
-          .li.is-on:hover {
-            background: var(--selected);
-          }
-          .area {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            height: var(--tile-24);
-            padding: 0 var(--space-2);
-            border-radius: var(--radius-pill);
-            border: 0;
-            background: var(--info-tint);
-            color: var(--info);
-            font-size: 12px;
-            cursor: pointer;
-            white-space: nowrap;
-          }
-          .tag {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-1);
-            height: var(--tile-24);
-            padding: 0 var(--space-2);
-            border-radius: var(--radius-pill);
-            border: 0;
-            background: var(--tag-tint);
-            color: var(--tag);
-            font:
-              10.5px "JetBrains Mono",
-              monospace;
-            cursor: pointer;
-            white-space: nowrap;
-          }
-          .is-on.area,
-          .is-on.tag,
-          .is-on.sug {
-            box-shadow: inset 0 0 0 1.5px currentColor;
-          }
-          .sug {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            height: var(--tile-24);
-            padding: 0 var(--space-2) 0 var(--space-1\.5);
-            border-radius: var(--radius-pill);
-            border: 1px dashed var(--ai-line);
-            background: var(--surface);
-            color: var(--accent-ink);
-            font-size: 12px;
-            cursor: pointer;
-            white-space: nowrap;
-          }
-          .sug:hover {
-            background: var(--accent-tint);
-          }
-          .addc {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-1);
-            height: var(--tile-24);
-            padding: 0 var(--space-2);
-            border-radius: var(--radius-pill);
-            border: 0;
-            background: transparent;
-            color: var(--subtle);
-            font-size: 12px;
-            cursor: pointer;
-          }
-          .addc:hover {
-            background: var(--fill);
-            color: var(--ink);
-          }
-          .bar {
-            position: relative;
-            height: var(--space-1);
-            border-radius: var(--radius-xs);
-            background: var(--hover);
-            overflow: hidden;
-          }
-          .bar > span {
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            border-radius: var(--radius-xs);
-            background: var(--accent);
-          }
-          .qrow {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: var(--space-2\.5);
-            padding: var(--space-2) var(--space-2\.5);
-            border-radius: var(--radius-lg);
-          }
-          .qrow:hover {
-            background: var(--bg);
-          }
-          .qrow .qx {
-            opacity: 0;
-          }
-          .qrow:hover .qx,
-          .qrow .qx:focus-visible {
-            opacity: 1;
           }
           .src-toast {
             position: absolute;
-            bottom: var(--space-7);
+            bottom: var(--space-6);
             transform: translateX(-50%);
             z-index: 90;
             white-space: nowrap;
@@ -458,8 +116,8 @@
           position: relative;
           outline: none;
           font-family: Inter, system-ui, sans-serif;
-          color: #43413e;
-          background: #faf9f5;
+          color: var(--ink);
+          background: var(--bg);
           font-size: 16px;
           line-height: 1.5;
           display: flex;
@@ -482,8 +140,8 @@
                 width: 12px;
                 height: 12px;
                 border-radius: 50%;
-                background: #5b5bd6;
-                box-shadow: 0 0 10px rgba(91, 91, 214, 0.55);
+                background: var(--accent);
+                box-shadow: 0 0 10px var(--accent);
               "
             ></span>
           </button>
@@ -618,8 +276,8 @@
                 width: 24px;
                 height: 24px;
                 border-radius: 50%;
-                background: #e8e6dc;
-                color: #66645e;
+                background: var(--line);
+                color: var(--muted);
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
@@ -675,7 +333,7 @@
                 flex-direction: column;
                 gap: 2px;
                 padding: 4px 8px 8px;
-                border-bottom: 1px solid #e8e6dc;
+                border-bottom: 1px solid var(--line);
               "
             >
               <sc-for list="{{zones}}" as="z" hint-placeholder-count="4"
@@ -688,7 +346,7 @@
                       display: inline-flex;
                       align-items: center;
                       justify-content: center;
-                      color: #66645e;
+                      color: var(--muted);
                     "
                     aria-hidden="true"
                     ><sc-if value="{{z.area}}" hint-placeholder-val="{{ false }}"
@@ -797,7 +455,7 @@
                         <path d="m3 8 4-4 4 4"></path>
                         <path d="M7 4v16"></path></svg
                       ><sc-if value="{{areaSortDot}}" hint-placeholder-val="{{ false }}"
-                        ><span class="fdot"></span
+                        ><span class="rail-dot"></span
                       ></sc-if></button
                     ><button
                       onClick="{{newArea}}"
@@ -823,7 +481,7 @@
                         onClick="{{closeZSort}}"
                         style="position: fixed; inset: 0; z-index: 5"
                       ></div>
-                      <div class="spop" role="menu" aria-label="Сортировка областей">
+                      <div class="pop menu" role="menu" aria-label="Сортировка областей">
                         <button
                           onClick="{{sortAreasName}}"
                           class="fmi {{areaNameCls}}"
@@ -910,8 +568,8 @@
                       height: 36px;
                       padding: 0 8px;
                       border-radius: 6px;
-                      background: #ffffff;
-                      box-shadow: inset 0 0 0 1.5px #5b5bd6;
+                      background: var(--surface);
+                      box-shadow: inset 0 0 0 1.5px var(--accent);
                     "
                   >
                     <span
@@ -933,7 +591,7 @@
                         background: transparent;
                         font: inherit;
                         font-size: 16px;
-                        color: #43413e;
+                        color: var(--ink);
                       "
                     />
                   </div>
@@ -948,8 +606,8 @@
                         height: 36px;
                         padding: 0 8px;
                         border-radius: 6px;
-                        background: #ffffff;
-                        box-shadow: inset 0 0 0 1.5px #5b5bd6;
+                        background: var(--surface);
+                        box-shadow: inset 0 0 0 1.5px var(--accent);
                       "
                     >
                       <span
@@ -971,7 +629,7 @@
                           background: transparent;
                           font: inherit;
                           font-size: 16px;
-                          color: #43413e;
+                          color: var(--ink);
                         "
                       />
                     </div>
@@ -1003,7 +661,7 @@
                             text-align: right;
                             font-size: 12px;
                             line-height: 1.35;
-                            color: #a8a59b;
+                            color: var(--faint);
                           "
                           >{{ar.n}}</span
                         ></button
@@ -1064,7 +722,7 @@
                         <path d="m3 8 4-4 4 4"></path>
                         <path d="M7 4v16"></path></svg
                       ><sc-if value="{{tagSortDot}}" hint-placeholder-val="{{ false }}"
-                        ><span class="fdot"></span
+                        ><span class="rail-dot"></span
                       ></sc-if></button
                     ><button
                       onClick="{{newTag}}"
@@ -1090,7 +748,7 @@
                         onClick="{{closeZSort}}"
                         style="position: fixed; inset: 0; z-index: 5"
                       ></div>
-                      <div class="spop" role="menu" aria-label="Сортировка тегов">
+                      <div class="pop menu" role="menu" aria-label="Сортировка тегов">
                         <button onClick="{{sortTagsName}}" class="fmi {{tagNameCls}}" type="button">
                           <svg
                             width="16"
@@ -1173,7 +831,7 @@
                       height: 36px;
                       padding: 0 8px;
                       border-radius: 6px;
-                      background: #ffffff;
+                      background: var(--surface);
                       box-shadow: inset 0 0 0 1.5px var(--tag);
                     "
                   >
@@ -1195,7 +853,7 @@
                         background: transparent;
                         font: inherit;
                         font-size: 16px;
-                        color: #43413e;
+                        color: var(--ink);
                       "
                     />
                   </div>
@@ -1210,7 +868,7 @@
                         height: 36px;
                         padding: 0 8px;
                         border-radius: 6px;
-                        background: #ffffff;
+                        background: var(--surface);
                         box-shadow: inset 0 0 0 1.5px var(--tag);
                       "
                     >
@@ -1233,7 +891,7 @@
                           background: transparent;
                           font: inherit;
                           font-size: 16px;
-                          color: #43413e;
+                          color: var(--ink);
                         "
                       />
                     </div>
@@ -1274,7 +932,7 @@
                             text-align: right;
                             font-size: 12px;
                             line-height: 1.35;
-                            color: #a8a59b;
+                            color: var(--faint);
                           "
                           >{{tg.n}}</span
                         ></button
@@ -1336,7 +994,7 @@
                         <path d="m3 8 4-4 4 4"></path>
                         <path d="M7 4v16"></path></svg
                       ><sc-if value="{{baseSortDot}}" hint-placeholder-val="{{ false }}"
-                        ><span class="fdot"></span
+                        ><span class="rail-dot"></span
                       ></sc-if></button
                     ><button
                       onClick="{{newBase}}"
@@ -1362,7 +1020,7 @@
                         onClick="{{closeZSort}}"
                         style="position: fixed; inset: 0; z-index: 5"
                       ></div>
-                      <div class="spop" role="menu" aria-label="Сортировка баз">
+                      <div class="pop menu" role="menu" aria-label="Сортировка баз">
                         <button
                           onClick="{{sortBasesName}}"
                           class="fmi {{baseNameCls}}"
@@ -1449,8 +1107,8 @@
                       height: 36px;
                       padding: 0 8px;
                       border-radius: 6px;
-                      background: #ffffff;
-                      box-shadow: inset 0 0 0 1.5px #5b5bd6;
+                      background: var(--surface);
+                      box-shadow: inset 0 0 0 1.5px var(--accent);
                     "
                   >
                     <svg
@@ -1458,7 +1116,7 @@
                       height="16"
                       viewBox="0 0 24 24"
                       fill="none"
-                      stroke="#66645E"
+                      stroke="var(--muted)"
                       stroke-width="1.95"
                       stroke-linecap="round"
                       stroke-linejoin="round"
@@ -1483,7 +1141,7 @@
                         background: transparent;
                         font: inherit;
                         font-size: 16px;
-                        color: #43413e;
+                        color: var(--ink);
                       "
                     />
                   </div>
@@ -1498,8 +1156,8 @@
                         height: 36px;
                         padding: 0 8px;
                         border-radius: 6px;
-                        background: #ffffff;
-                        box-shadow: inset 0 0 0 1.5px #5b5bd6;
+                        background: var(--surface);
+                        box-shadow: inset 0 0 0 1.5px var(--accent);
                       "
                     >
                       <svg
@@ -1507,7 +1165,7 @@
                         height="16"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="#66645E"
+                        stroke="var(--muted)"
                         stroke-width="1.95"
                         stroke-linecap="round"
                         stroke-linejoin="round"
@@ -1532,7 +1190,7 @@
                           background: transparent;
                           font: inherit;
                           font-size: 16px;
-                          color: #43413e;
+                          color: var(--ink);
                         "
                       />
                     </div>
@@ -1550,7 +1208,7 @@
                           height="16"
                           viewBox="0 0 24 24"
                           fill="none"
-                          stroke="#66645E"
+                          stroke="var(--muted)"
                           stroke-width="1.95"
                           stroke-linecap="round"
                           stroke-linejoin="round"
@@ -1575,7 +1233,7 @@
                             text-align: right;
                             font-size: 12px;
                             line-height: 1.35;
-                            color: #a8a59b;
+                            color: var(--faint);
                           "
                           >{{kb.n}}</span
                         ></button
@@ -1615,7 +1273,7 @@
                       >{{paneTitle}}</span
                     ><span style="display: flex; align-items: center; gap: 2px"
                       ><sc-if value="{{hasFilter}}" hint-placeholder-val="{{ false }}"
-                        ><button onClick="{{clearFilter}}" class="addc" style="height: 26px">
+                        ><button onClick="{{clearFilter}}" class="chip" style="height: 26px">
                           Сбросить
                         </button></sc-if
                       ><button
@@ -1639,7 +1297,7 @@
                         >
                           <path d="M4 5h16l-6.2 7.4V19l-3.6 1.6v-8.2z"></path></svg
                         ><sc-if value="{{filtDot}}" hint-placeholder-val="{{ false }}"
-                          ><span class="fdot"></span
+                          ><span class="rail-dot"></span
                         ></sc-if></button
                       ><button
                         onClick="{{openUpload}}"
@@ -1687,8 +1345,8 @@
                               display: inline-flex;
                               align-items: center;
                               justify-content: center;
-                              background: #e8f0fe;
-                              color: #1d4ed8;
+                              background: var(--cite-tint);
+                              color: var(--cite);
                             "
                             ><svg
                               width="16"
@@ -1749,7 +1407,7 @@
                             height="16"
                             viewBox="0 0 24 24"
                             fill="none"
-                            stroke="#5B5BD6"
+                            stroke="var(--accent)"
                             stroke-width="1.95"
                             stroke-linecap="round"
                             stroke-linejoin="round"
@@ -1767,7 +1425,7 @@
                             height="16"
                             viewBox="0 0 24 24"
                             fill="none"
-                            stroke="#C2410C"
+                            stroke="var(--danger)"
                             stroke-width="1.95"
                             stroke-linecap="round"
                             stroke-linejoin="round"
@@ -1793,13 +1451,17 @@
                             style="
                               font-size: 12px;
                               line-height: 1.35;
-                              color: #75726b;
+                              color: var(--subtle);
                               white-space: nowrap;
                               overflow: hidden;
                               text-overflow: ellipsis;
                             "
                             >…{{it.q1}}<mark
-                              style="background: #fdf1c7; color: #43413e; border-radius: 2px"
+                              style="
+                                background: var(--highlight);
+                                color: var(--ink);
+                                border-radius: 2px;
+                              "
                               >{{it.qm}}</mark
                             >{{it.q2}}…</span
                           ></sc-if
@@ -1826,7 +1488,7 @@
                   </div>
                 </sc-for>
                 <sc-if value="{{listEmpty}}" hint-placeholder-val="{{ false }}"
-                  ><div style="padding: 10px 8px; font-size: 14px; color: #75726b">
+                  ><div style="padding: 10px 8px; font-size: 14px; color: var(--subtle)">
                     Ничего не нашлось
                   </div></sc-if
                 >
@@ -1841,7 +1503,9 @@
               >
                 <sc-for list="{{menu}}" as="mi" hint-placeholder-count="6"
                   ><sc-if value="{{mi.sep}}" hint-placeholder-val="{{ false }}"
-                    ><div style="height: 1px; margin: 4px 6px; background: #f0eee7"></div></sc-if
+                    ><div
+                      style="height: 1px; margin: 4px 6px; background: var(--fill)"
+                    ></div></sc-if
                   ><sc-if value="{{mi.item}}" hint-placeholder-val="{{ true }}"
                     ><button onClick="{{mi.run}}" class="{{mi.cls}}" role="menuitem">
                       <sc-if value="{{mi.i_pick}}" hint-placeholder-val="{{ false }}"
@@ -2006,13 +1670,13 @@
             <sc-if value="{{filtOpen}}" hint-placeholder-val="{{ false }}">
               <div onClick="{{closeFilt}}" style="position: fixed; inset: 0; z-index: 39"></div>
               <div
-                class="froot"
+                class="pop menu"
                 role="menu"
                 aria-label="Фильтр источников"
                 style="top: {{filtTop}}px; left: {{filtLeft}}px"
               >
-                <div class="frow">
-                  <div class="fmi">
+                <div class="src-frow">
+                  <div class="row">
                     <svg
                       width="16"
                       height="16"
@@ -2023,7 +1687,7 @@
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
-                      style="color: #66645e; flex: 0 0 16px"
+                      style="color: var(--muted); flex: 0 0 16px"
                     >
                       <path d="m21 16-4 4-4-4"></path>
                       <path d="M17 20V4"></path>
@@ -2040,13 +1704,13 @@
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
-                      style="color: #75726b"
+                      style="color: var(--subtle)"
                     >
                       <path d="m9 18 6-6-6-6"></path>
                     </svg>
                   </div>
-                  <div class="fly">
-                    <div class="flyin" role="menu" aria-label="Сортировка">
+                  <div class="src-fly">
+                    <div class="pop menu" role="menu" aria-label="Сортировка">
                       <sc-for list="{{filtSort}}" as="row" hint-placeholder-count="3"
                         ><button
                           onClick="{{row.pick}}"
@@ -2065,7 +1729,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <circle cx="12" cy="12" r="10"></circle>
                               <path d="M12 6v6l4 2"></path></svg></sc-if
@@ -2080,7 +1744,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path d="m3 16 4 4 4-4"></path>
                               <path d="M7 20V4"></path>
@@ -2098,7 +1762,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <circle cx="12" cy="12" r="10"></circle>
                               <line x1="12" x2="12" y1="8" y2="12"></line>
@@ -2114,7 +1778,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path
                                 d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
@@ -2136,7 +1800,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path
                                 d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
@@ -2153,7 +1817,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <circle cx="12" cy="12" r="10"></circle>
                               <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
@@ -2169,7 +1833,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path
                                 d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
@@ -2185,7 +1849,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path
                                 d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
@@ -2205,7 +1869,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <circle cx="12" cy="12" r="10"></circle>
                               <path d="m15 9-6 6"></path>
@@ -2221,7 +1885,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path d="M12 5v16"></path>
                               <path
@@ -2238,7 +1902,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
                               <path
@@ -2264,8 +1928,8 @@
                     </div>
                   </div>
                 </div>
-                <div class="frow">
-                  <div class="fmi">
+                <div class="src-frow">
+                  <div class="row">
                     <svg
                       width="16"
                       height="16"
@@ -2276,7 +1940,7 @@
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
-                      style="color: #66645e; flex: 0 0 16px"
+                      style="color: var(--muted); flex: 0 0 16px"
                     >
                       <path
                         d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
@@ -2293,14 +1957,14 @@
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
-                      style="color: #75726b"
+                      style="color: var(--subtle)"
                     >
                       <path d="m9 18 6-6-6-6"></path>
                     </svg>
                   </div>
-                  <div class="fly">
-                    <div class="flyin" role="menu" aria-label="Показать">
-                      <div class="flab">Тип</div>
+                  <div class="src-fly">
+                    <div class="pop menu" role="menu" aria-label="Показать">
+                      <div class="sidebar-section">Тип</div>
                       <sc-for list="{{filtKind}}" as="row" hint-placeholder-count="5"
                         ><button
                           onClick="{{row.pick}}"
@@ -2319,7 +1983,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <circle cx="12" cy="12" r="10"></circle>
                               <path d="M12 6v6l4 2"></path></svg></sc-if
@@ -2334,7 +1998,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path d="m3 16 4 4 4-4"></path>
                               <path d="M7 20V4"></path>
@@ -2352,7 +2016,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <circle cx="12" cy="12" r="10"></circle>
                               <line x1="12" x2="12" y1="8" y2="12"></line>
@@ -2368,7 +2032,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path
                                 d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
@@ -2390,7 +2054,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path
                                 d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
@@ -2407,7 +2071,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <circle cx="12" cy="12" r="10"></circle>
                               <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
@@ -2423,7 +2087,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path
                                 d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
@@ -2439,7 +2103,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path
                                 d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
@@ -2459,7 +2123,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <circle cx="12" cy="12" r="10"></circle>
                               <path d="m15 9-6 6"></path>
@@ -2475,7 +2139,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path d="M12 5v16"></path>
                               <path
@@ -2492,7 +2156,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
                               <path
@@ -2515,8 +2179,8 @@
                               <path d="m5 12 5 5L20 7"></path></svg
                           ></sc-if></button
                       ></sc-for>
-                      <div class="fsep"></div>
-                      <div class="flab">Статус</div>
+                      <div class="divider"></div>
+                      <div class="sidebar-section">Статус</div>
                       <sc-for list="{{filtStat}}" as="row" hint-placeholder-count="3"
                         ><button
                           onClick="{{row.pick}}"
@@ -2535,7 +2199,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <circle cx="12" cy="12" r="10"></circle>
                               <path d="M12 6v6l4 2"></path></svg></sc-if
@@ -2550,7 +2214,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path d="m3 16 4 4 4-4"></path>
                               <path d="M7 20V4"></path>
@@ -2568,7 +2232,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <circle cx="12" cy="12" r="10"></circle>
                               <line x1="12" x2="12" y1="8" y2="12"></line>
@@ -2584,7 +2248,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path
                                 d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
@@ -2606,7 +2270,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path
                                 d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
@@ -2623,7 +2287,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <circle cx="12" cy="12" r="10"></circle>
                               <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
@@ -2639,7 +2303,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path
                                 d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
@@ -2655,7 +2319,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path
                                 d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
@@ -2675,7 +2339,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <circle cx="12" cy="12" r="10"></circle>
                               <path d="m15 9-6 6"></path>
@@ -2691,7 +2355,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path d="M12 5v16"></path>
                               <path
@@ -2708,7 +2372,7 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                              style="color: #66645e; flex: 0 0 16px"
+                              style="color: var(--muted); flex: 0 0 16px"
                             >
                               <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
                               <path
@@ -2741,7 +2405,7 @@
         <sc-if value="{{findOpen}}" hint-placeholder-val="{{ false }}">
           <div
             onClick="{{closeSearch}}"
-            style="position: absolute; inset: 0; z-index: 40; background: rgba(31, 30, 29, 0.16)"
+            style="position: absolute; inset: 0; z-index: 40; background: var(--tooltip-kbd-bg)"
           ></div>
           <div
             role="dialog"
@@ -2753,10 +2417,10 @@
               z-index: 41;
               width: 640px;
               border-radius: 12px;
-              background: #ffffff;
+              background: var(--surface);
               box-shadow:
-                0 0 0 1px rgba(31, 30, 29, 0.06),
-                0 24px 60px rgba(31, 30, 29, 0.2);
+                0 0 0 1px var(--hover),
+                0 24px 60px var(--tooltip-kbd-bg);
               overflow: hidden;
             "
           >
@@ -2767,7 +2431,7 @@
                 gap: 10px;
                 height: 56px;
                 padding: 0 14px 0 18px;
-                border-bottom: 1px solid #f0eee7;
+                border-bottom: 1px solid var(--fill);
               "
             >
               <svg
@@ -2775,7 +2439,7 @@
                 height="18"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#75726B"
+                stroke="var(--subtle)"
                 stroke-width="1.75"
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -2793,8 +2457,8 @@
                     height: 26px;
                     padding: 0 4px 0 10px;
                     border-radius: 999px;
-                    background: #f0eee7;
-                    color: #43413e;
+                    background: var(--fill);
+                    color: var(--ink);
                     font-size: 16px;
                     font-weight: 500;
                     white-space: nowrap;
@@ -2810,7 +2474,7 @@
                       border-radius: 999px;
                       border: 0;
                       background: transparent;
-                      color: #75726b;
+                      color: var(--subtle);
                       cursor: pointer;
                       display: inline-flex;
                       align-items: center;
@@ -2856,7 +2520,7 @@
                     background: transparent;
                     font: inherit;
                     font-size: 16px;
-                    color: #43413e;
+                    color: var(--ink);
                   "
               /></label>
               <button
@@ -2884,7 +2548,12 @@
             <div style="max-height: 440px; overflow-y: auto; padding: 6px 8px 8px">
               <sc-for list="{{findGroups}}" as="fg" hint-placeholder-count="2">
                 <div
-                  style="padding: 10px 12px 4px; font-size: 12px; line-height: 1.35; color: #a8a59b"
+                  style="
+                    padding: 10px 12px 4px;
+                    font-size: 12px;
+                    line-height: 1.35;
+                    color: var(--faint);
+                  "
                 >
                   {{fg.title}}
                 </div>
@@ -2893,7 +2562,7 @@
                     onClick="{{fi.pick}}"
                     onMouseEnter="{{fi.hover}}"
                     aria-selected="{{fi.active}}"
-                    style="width: 100%; display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 8px; border: 0; background: {{fi.bg}}; color: #43413E; cursor: pointer; text-align: left; font-size: 14px; line-height: 1.4"
+                    style="width: 100%; display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 8px; border: 0; background: {{fi.bg}}; color: var(--ink); cursor: pointer; text-align: left; font-size: 14px; line-height: 1.4"
                   >
                     <span
                       style="
@@ -2901,7 +2570,7 @@
                         height: 16px;
                         flex: 0 0 16px;
                         display: inline-flex;
-                        color: #75726b;
+                        color: var(--subtle);
                       "
                       aria-hidden="true"
                     >
@@ -2993,7 +2662,7 @@
                         text-overflow: ellipsis;
                       "
                       >{{fi.pre}}<mark
-                        style="background: #fdf0c4; color: inherit; border-radius: 3px"
+                        style="background: var(--highlight); color: inherit; border-radius: 3px"
                         >{{fi.hit}}</mark
                       >{{fi.post}}</span
                     >
@@ -3003,7 +2672,7 @@
                         style="
                           font-size: 14px;
                           line-height: 1.4;
-                          color: #a8a59b;
+                          color: var(--faint);
                           white-space: nowrap;
                         "
                         >{{fi.where}}</span
@@ -3016,7 +2685,7 @@
                 </sc-for>
               </sc-for>
               <sc-if value="{{findNone}}" hint-placeholder-val="{{ false }}"
-                ><div style="padding: 18px 12px; font-size: 14px; color: #75726b">
+                ><div style="padding: 18px 12px; font-size: 14px; color: var(--subtle)">
                   {{findNoneText}}
                 </div></sc-if
               >
@@ -3030,7 +2699,7 @@
                 height: 34px;
                 font-size: 12px;
                 line-height: 1.35;
-                color: #a8a59b;
+                color: var(--faint);
               "
             >
               <span><b>↑↓</b> навигация</span><span><b>↵</b> открыть</span
@@ -3051,7 +2720,7 @@
             height: 900px;
             display: flex;
             flex-direction: column;
-            background: #ffffff;
+            background: var(--surface);
           "
         >
           <div
@@ -3062,8 +2731,8 @@
               gap: 4px;
               height: 48px;
               padding: 0 10px;
-              border-bottom: 1px solid #efede6;
-              background: #faf9f5;
+              border-bottom: 1px solid var(--hover);
+              background: var(--bg);
             "
           >
             <button
@@ -3098,11 +2767,11 @@
                 white-space: nowrap;
                 overflow: hidden;
               "
-              ><span style="color: #75726b">Источники</span
-              ><span style="margin: 0 8px; color: #a8a59b" aria-hidden="true">/</span
+              ><span style="color: var(--subtle)">Источники</span
+              ><span style="margin: 0 8px; color: var(--faint)" aria-hidden="true">/</span
               ><span
                 aria-hidden="true"
-                style="display: inline-flex; flex: 0 0 auto; margin-right: 8px; color: #66645e"
+                style="display: inline-flex; flex: 0 0 auto; margin-right: 8px; color: var(--muted)"
                 ><sc-if value="{{cur.kFile}}" hint-placeholder-val="{{ true }}"
                   ><svg
                     width="18"
@@ -3193,7 +2862,7 @@
                 gap: 2px;
                 padding: 2px;
                 border-radius: 8px;
-                background: #f0eee7;
+                background: var(--fill);
               "
             >
               <button
@@ -3306,7 +2975,7 @@
                   role="menuitem"
                   aria-current="{{tc.on}}"
                   onClick="{{tc.go}}"
-                  class="mrow"
+                  class="row"
                   style="padding: 7px 8px 7px {{tc.pad}}px; background: {{tc.bg}}; font-weight: {{tc.weight}}; color: {{tc.fg}}"
                 >
                   <span
@@ -3352,18 +3021,18 @@
                 gap: 6px;
                 margin-bottom: 24px;
                 font-size: 14px;
-                color: #75726b;
+                color: var(--subtle);
               "
             >
               <span>{{cur.meta}}</span
               ><sc-if value="{{cur.hasChips}}" hint-placeholder-val="{{ true }}"
                 ><span
-                  style="width: 3px; height: 3px; border-radius: 50%; background: #c9c6bb"
+                  style="width: 3px; height: 3px; border-radius: 50%; background: var(--line-check)"
                 ></span></sc-if
               ><sc-for list="{{cur.areas}}" as="ca" hint-placeholder-count="1"
-                ><span class="area" style="cursor: default">{{ca}}</span></sc-for
+                ><span class="chip" style="cursor: default">{{ca}}</span></sc-for
               ><sc-for list="{{cur.tags}}" as="ct" hint-placeholder-count="2"
-                ><span class="tag" style="cursor: default">{{ct}}</span></sc-for
+                ><span class="chip chip-tag" style="cursor: default">{{ct}}</span></sc-for
               >
             </div>
             <sc-if value="{{noView}}" hint-placeholder-val="{{ true }}"
@@ -3376,11 +3045,11 @@
                     margin-bottom: 24px;
                     padding: 12px 14px;
                     border-radius: 12px;
-                    background: #fef3ee;
-                    border: 1px solid #f8d9c8;
+                    background: var(--danger-tint);
+                    border: 1px solid var(--danger-tint);
                   "
                 >
-                  <span style="display: inline-flex; color: #c2410c"
+                  <span style="display: inline-flex; color: var(--danger)"
                     ><svg
                       width="18"
                       height="18"
@@ -3397,11 +3066,11 @@
                       <path d="M12 16h.01"></path></svg></span
                   ><span style="flex: 1 1 0; display: flex; flex-direction: column; gap: 1px"
                     ><span style="font-size: 16px; font-weight: 500">Не удалось прочитать файл</span
-                    ><span style="font-size: 14px; color: #75726b"
+                    ><span style="font-size: 14px; color: var(--subtle)"
                       >Скан без текстового слоя: в нём только изображения страниц</span
                     ></span
-                  ><button onClick="{{ocr}}" class="btn btn-primary">Распознать текст</button
-                  ><button class="btn btn-secondary">Заменить файл</button>
+                  ><button onClick="{{ocr}}" class="btn btn-fill">Распознать текст</button
+                  ><button class="btn btn-line">Заменить файл</button>
                 </div></sc-if
               >
               <sc-if value="{{cur.idx}}" hint-placeholder-val="{{ false }}"
@@ -3414,17 +3083,19 @@
                     padding: 12px 14px;
                     border-radius: 12px;
                     background: var(--auto-surface);
-                    border: 1px solid #e3e3fa;
+                    border: 1px solid var(--auto-border);
                   "
                 >
                   <span style="display: flex; align-items: baseline; gap: 8px"
                     ><span style="flex: 1 1 0; font-size: 16px; font-weight: 500"
                       >{{cur.idxTitle}}</span
-                    ><span class="num" style="font-size: 12px; line-height: 1.35; color: #75726b"
+                    ><span
+                      class="num"
+                      style="font-size: 12px; line-height: 1.35; color: var(--subtle)"
                       >{{cur.pct}}%</span
                     ></span
                   >
-                  <div class="bar"><span style="width: {{cur.pct}}%"></span></div></div
+                  <div class="chart-track"><span style="width: {{cur.pct}}%"></span></div></div
               ></sc-if>
               <!-- содержимое источника (под метаданными) — rendered или raw Markdown --><sc-if
                 value="{{viewVisual}}"
@@ -3440,13 +3111,15 @@
                         font-weight: 600;
                         line-height: 1.35;
                         letter-spacing: -0.005em;
-                        color: #43413e;
+                        color: var(--ink);
                       "
                     >
                       {{b.t}}
                     </h2></sc-if
                   ><sc-if value="{{b.p}}" hint-placeholder-val="{{ true }}"
-                    ><p style="margin: 0 0 14px; font-size: 16px; line-height: 1.6; color: #43413e">
+                    ><p
+                      style="margin: 0 0 14px; font-size: 16px; line-height: 1.6; color: var(--ink)"
+                    >
                       {{b.t}}
                     </p></sc-if
                   ></sc-for
@@ -3458,7 +3131,7 @@
                     font-family: &quot;JetBrains Mono&quot;, monospace;
                     font-size: 15px;
                     line-height: 1.6;
-                    color: #43413e;
+                    color: var(--ink);
                     white-space: pre-wrap;
                   "
                 >
@@ -3472,7 +3145,7 @@
                 <span
                   style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 1px"
                   ><span style="font-size: 16px; font-weight: 500">{{hv.title}}</span
-                  ><span style="font-size: 12px; line-height: 1.35; color: #66645e"
+                  ><span style="font-size: 12px; line-height: 1.35; color: var(--muted)"
                     >{{hv.sub}}</span
                   ></span
                 ><span
@@ -3482,7 +3155,7 @@
                     gap: 8px;
                     font-size: 12px;
                     line-height: 1.35;
-                    color: #66645e;
+                    color: var(--muted);
                     white-space: nowrap;
                   "
                   >Изменения<button
@@ -3492,9 +3165,9 @@
                     aria-label="Подсветить изменения"
                     class="{{diffCls}}"
                   ></button></span
-                ><span style="width: 1px; height: 20px; background: #e3e1d8"></span
+                ><span style="width: 1px; height: 20px; background: var(--line-strong)"></span
                 ><sc-if value="{{hv.old}}" hint-placeholder-val="{{ true }}"
-                  ><button onClick="{{hv.restore}}" class="btn btn-primary" style="height: 36px">
+                  ><button onClick="{{hv.restore}}" class="btn btn-fill" style="height: 36px">
                     Восстановить
                   </button></sc-if
                 ><button
@@ -3519,7 +3192,7 @@
                 </button></div></sc-if
             ><sc-if value="{{viewing}}" hint-placeholder-val="{{ false }}"
               ><sc-for list="{{hv.paras}}" as="hp" hint-placeholder-count="3"
-                ><p style="margin: 0 0 14px; font-size: 16px; line-height: 1.6; color: #43413e">
+                ><p style="margin: 0 0 14px; font-size: 16px; line-height: 1.6; color: var(--ink)">
                   <sc-for list="{{hp}}" as="sg" hint-placeholder-count="2"
                     ><span class="{{sg.c}}">{{sg.t}}</span></sc-for
                   >
@@ -3538,9 +3211,9 @@
               gap: 2px;
               padding: 4px;
               border-radius: 999px;
-              border: 1px solid #e3e1d8;
-              background: #ffffff;
-              box-shadow: 0 8px 24px rgba(31, 30, 29, 0.12);
+              border: 1px solid var(--line-strong);
+              background: var(--surface);
+              box-shadow: 0 8px 24px var(--tooltip-kbd-bg);
               white-space: nowrap;
             "
           >
@@ -3549,7 +3222,7 @@
               class="chip tip tip-t"
               data-tip="Области, теги и настройки"
             >
-              <span style="color: #1d4ed8; display: inline-flex"
+              <span style="color: var(--cite); display: inline-flex"
                 ><svg
                   width="16"
                   height="16"
@@ -3566,7 +3239,7 @@
                     d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
                   ></path></svg></span
               ><sc-if value="{{cur.areaOn}}" hint-placeholder-val="{{ true }}"
-                ><span style="color: #1d4ed8">{{cur.areaTxt}}</span></sc-if
+                ><span style="color: var(--cite)">{{cur.areaTxt}}</span></sc-if
               ><sc-if value="{{cur.noArea}}" hint-placeholder-val="{{ false }}"
                 >{{cur.areaTxt}}</sc-if
               ><sc-if value="{{cur.tagOn}}" hint-placeholder-val="{{ true }}"
@@ -3576,7 +3249,7 @@
                 height="12"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#75726B"
+                stroke="var(--subtle)"
                 stroke-width="2.6"
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -3584,7 +3257,10 @@
               >
                 <path d="m6 9 6 6 6-6"></path>
               </svg></button
-            ><span style="width: 1px; height: 18px; background: #efede6" aria-hidden="true"></span
+            ><span
+              style="width: 1px; height: 18px; background: var(--hover)"
+              aria-hidden="true"
+            ></span
             ><span style="position: relative; display: inline-flex"
               ><button
                 onClick="{{toggleHPopIsl}}"
@@ -3633,8 +3309,8 @@
                       padding: 0 12px;
                       font-size: 12px;
                       line-height: 1.35;
-                      color: #75726b;
-                      border-bottom: 1px solid #f0eee7;
+                      color: var(--subtle);
+                      border-bottom: 1px solid var(--fill);
                     "
                   >
                     <span style="flex: 1 1 0">Версии · {{versN}}</span>
@@ -3644,19 +3320,29 @@
                       ><button onClick="{{w.pick}}" class="{{w.cls}}" aria-current="{{w.on}}">
                         <span
                           class="num"
-                          style="flex: 0 0 auto; font-size: 16px; font-weight: 500; color: #43413e"
+                          style="
+                            flex: 0 0 auto;
+                            font-size: 16px;
+                            font-weight: 500;
+                            color: var(--ink);
+                          "
                           >{{w.n}}</span
                         ><sc-if value="{{w.current}}" hint-placeholder-val="{{ false }}"
-                          ><span style="flex: 0 0 auto; font-size: 14px; color: #66645e"
+                          ><span style="flex: 0 0 auto; font-size: 14px; color: var(--muted)"
                             >текущая</span
                           ></sc-if
                         ><span style="flex: 1 1 0; min-width: 12px"></span
                         ><span class="num" style="flex: 0 0 auto; font-size: 14px"
                           ><span style="color: var(--csv)">{{w.plus}}</span>
-                          <span style="color: #b42318">{{w.minus}}</span></span
+                          <span style="color: var(--danger)">{{w.minus}}</span></span
                         ><span
                           class="num"
-                          style="flex: 0 0 auto; margin-left: 4px; font-size: 14px; color: #66645e"
+                          style="
+                            flex: 0 0 auto;
+                            margin-left: 4px;
+                            font-size: 14px;
+                            color: var(--muted);
+                          "
                           >{{w.at}}</span
                         >
                       </button></sc-for
@@ -3672,7 +3358,7 @@
                 width: 30px;
                 height: 30px;
                 border-radius: 999px;
-                color: #a8a59b;
+                color: var(--faint);
                 cursor: default;
               "
             >
@@ -3726,7 +3412,9 @@
                 >
                   <sc-for list="{{islMenu}}" as="mi" hint-placeholder-count="5"
                     ><sc-if value="{{mi.sep}}" hint-placeholder-val="{{ false }}"
-                      ><div style="height: 1px; margin: 4px 6px; background: #f0eee7"></div></sc-if
+                      ><div
+                        style="height: 1px; margin: 4px 6px; background: var(--fill)"
+                      ></div></sc-if
                     ><sc-if value="{{mi.item}}" hint-placeholder-val="{{ true }}"
                       ><button onClick="{{mi.run}}" class="{{mi.cls}}" role="menuitem">
                         <sc-if value="{{mi.i_chat}}" hint-placeholder-val="{{ false }}"
@@ -3872,7 +3560,7 @@
               bottom: 0;
               right: 0;
               z-index: 70;
-              background: rgba(31, 30, 29, 0.18);
+              background: var(--tooltip-kbd-bg);
             "
           ></div>
           <div
@@ -3891,9 +3579,9 @@
               display: flex;
               flex-direction: column;
               border-radius: 12px;
-              border: 1px solid #e3e1d8;
-              background: #ffffff;
-              box-shadow: 0 24px 60px rgba(31, 30, 29, 0.2);
+              border: 1px solid var(--line-strong);
+              background: var(--surface);
+              box-shadow: 0 24px 60px var(--tooltip-kbd-bg);
               overflow: hidden;
             "
           >
@@ -3914,7 +3602,7 @@
                   style="
                     font-size: 12px;
                     line-height: 1.35;
-                    color: #75726b;
+                    color: var(--subtle);
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
@@ -3958,7 +3646,7 @@
                         height="10"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="#FFFFFF"
+                        stroke="var(--surface)"
                         stroke-width="3"
                         stroke-linecap="round"
                         stroke-linejoin="round"
@@ -4050,10 +3738,10 @@
                 display: flex;
                 align-items: center;
                 padding: 0 20px;
-                border-top: 1px solid #f0eee7;
+                border-top: 1px solid var(--fill);
                 font-size: 12px;
                 line-height: 1.35;
-                color: #75726b;
+                color: var(--subtle);
                 flex: 0 0 auto;
               "
             >
@@ -4071,7 +3759,7 @@
               bottom: 0;
               right: 0;
               z-index: 70;
-              background: rgba(31, 30, 29, 0.18);
+              background: var(--tooltip-kbd-bg);
             "
           ></div>
           <div
@@ -4090,9 +3778,9 @@
               display: flex;
               flex-direction: column;
               border-radius: 14px;
-              border: 1px solid #e3e1d8;
-              background: #ffffff;
-              box-shadow: 0 24px 64px rgba(31, 30, 29, 0.18);
+              border: 1px solid var(--line-strong);
+              background: var(--surface);
+              box-shadow: 0 24px 64px var(--tooltip-kbd-bg);
               overflow: hidden;
             "
           >
@@ -4162,14 +3850,14 @@
               <sc-if value="{{up.isFiles}}" hint-placeholder-val="{{ true }}">
                 <button
                   onClick="{{addFile}}"
-                  class="drop"
+                  class="src-drop"
                   style="
                     flex-direction: column;
                     justify-content: center;
                     gap: 8px;
                     height: 112px;
                     font: inherit;
-                    color: #43413e;
+                    color: var(--ink);
                   "
                 >
                   <span
@@ -4177,12 +3865,12 @@
                       width: 36px;
                       height: 36px;
                       border-radius: 10px;
-                      background: #ffffff;
-                      border: 1px solid #e8e6dc;
+                      background: var(--surface);
+                      border: 1px solid var(--line);
                       display: inline-flex;
                       align-items: center;
                       justify-content: center;
-                      color: #66645e;
+                      color: var(--muted);
                     "
                     ><svg
                       width="18"
@@ -4202,7 +3890,7 @@
                       ></path></svg></span
                   ><span style="font-size: 16px"
                     >Перетащите файлы или
-                    <span style="color: #4a4acf; font-weight: 500">выберите</span></span
+                    <span style="color: var(--accent-ink); font-weight: 500">выберите</span></span
                   >
                 </button>
                 <sc-if value="{{up.hasQueue}}" hint-placeholder-val="{{ true }}">
@@ -4210,7 +3898,7 @@
                     style="display: flex; flex-direction: column; gap: 2px; margin: -6px -10px 0"
                   >
                     <sc-for list="{{up.queue}}" as="f" hint-placeholder-count="4">
-                      <div class="qrow">
+                      <div class="row">
                         <span
                           style="width: 32px; height: 32px; flex: 0 0 32px; border-radius: 8px; background: {{f.tint}}; color: {{f.hue}}; display: inline-flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 600; letter-spacing: 0.02em"
                           >{{f.ext}}</span
@@ -4242,11 +3930,12 @@
                             >
                           </div>
                           <sc-if value="{{f.busy}}" hint-placeholder-val="{{ false }}"
-                            ><div class="bar"><span style="width: {{f.pct}}%"></span></div></sc-if
+                            ><div class="chart-track">
+                              <span style="width: {{f.pct}}%"></span></div></sc-if
                           ><sc-if value="{{f.idle}}" hint-placeholder-val="{{ true }}"
                             ><span
                               class="num"
-                              style="font-size: 12px; line-height: 1.35; color: #a8a59b"
+                              style="font-size: 12px; line-height: 1.35; color: var(--faint)"
                               >{{f.meta}}</span
                             ></sc-if
                           >
@@ -4322,8 +4011,8 @@
                     height: 36px;
                     padding: 0 10px;
                     border-radius: 8px;
-                    border: 1px solid #dad8ce;
-                    background: #ffffff;
+                    border: 1px solid var(--line-control);
+                    background: var(--surface);
                   "
                 >
                   <svg
@@ -4331,7 +4020,7 @@
                     height="16"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="#75726B"
+                    stroke="var(--subtle)"
                     stroke-width="1.95"
                     stroke-linecap="round"
                     stroke-linejoin="round"
@@ -4352,7 +4041,7 @@
                       background: transparent;
                       font: inherit;
                       font-size: 16px;
-                      color: #43413e;
+                      color: var(--ink);
                     "
                   />
                 </div>
@@ -4362,9 +4051,9 @@
                       display: flex;
                       gap: 12px;
                       padding: 12px;
-                      border: 1px solid #e8e6dc;
+                      border: 1px solid var(--line);
                       border-radius: 12px;
-                      background: #faf9f5;
+                      background: var(--bg);
                     "
                   >
                     <span
@@ -4373,8 +4062,8 @@
                         height: 36px;
                         flex: 0 0 36px;
                         border-radius: 8px;
-                        background: #b31b1b;
-                        color: #ffffff;
+                        background: var(--diff-del);
+                        color: var(--surface);
                         display: inline-flex;
                         align-items: center;
                         justify-content: center;
@@ -4394,7 +4083,7 @@
                     >
                       <span style="font-size: 16px; font-weight: 500; line-height: 1.4"
                         >Retrieval-Augmented Generation for Large Language Models: A Survey</span
-                      ><span style="font-size: 12px; line-height: 1.35; color: #75726b"
+                      ><span style="font-size: 12px; line-height: 1.35; color: var(--subtle)"
                         >arxiv.org · есть PDF, 21 стр.</span
                       >
                     </div>
@@ -4433,11 +4122,11 @@
                   flex-direction: column;
                   gap: 14px;
                   padding-top: 16px;
-                  border-top: 1px solid #f0eee7;
+                  border-top: 1px solid var(--fill);
                 "
               >
-                <div class="fld">
-                  <span class="lbl">Области</span>
+                <div class="field">
+                  <span class="field-label">Области</span>
                   <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
                     <sc-for list="{{up.areas}}" as="c" hint-placeholder-count="2"
                       ><button
@@ -4468,23 +4157,27 @@
                         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                           <defs>
                             <radialGradient id="qa-upAreas">
-                              <stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop>
-                              <stop offset="1" stop-color="#5B5BD6" stop-opacity="0"></stop>
+                              <stop
+                                offset="0"
+                                stop-color="var(--accent-glow)"
+                                stop-opacity=".55"
+                              ></stop>
+                              <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
                             </radialGradient>
                           </defs>
                           <circle cx="12" cy="12" r="11" fill="url(#qa-upAreas)"></circle>
                           <path
                             d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                            fill="#5B5BD6"
-                            stroke="#5B5BD6"
+                            fill="var(--accent)"
+                            stroke="var(--accent)"
                             stroke-width="1.6"
                             stroke-linejoin="round"
                           ></path>
-                          <circle cx="12.3" cy="11.8" r="3.2" fill="#5B5BD6"></circle></svg
+                          <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle></svg
                         >{{c.label}}
                       </button></sc-for
                     ><span style="position: relative; display: inline-flex"
-                      ><button onClick="{{apOpen_upAreas}}" class="addc">
+                      ><button onClick="{{apOpen_upAreas}}" class="chip">
                         <svg
                           width="12"
                           height="12"
@@ -4511,7 +4204,7 @@
                               gap: 8px;
                               height: 38px;
                               padding: 0 10px;
-                              border-bottom: 1px solid #f0eee7;
+                              border-bottom: 1px solid var(--fill);
                             "
                           >
                             <svg
@@ -4519,7 +4212,7 @@
                               height="16"
                               viewBox="0 0 24 24"
                               fill="none"
-                              stroke="#A8A59B"
+                              stroke="var(--faint)"
                               stroke-width="1.95"
                               stroke-linecap="round"
                               stroke-linejoin="round"
@@ -4561,7 +4254,7 @@
                                       height="10"
                                       viewBox="0 0 24 24"
                                       fill="none"
-                                      stroke="#FFFFFF"
+                                      stroke="var(--surface)"
                                       stroke-width="3"
                                       stroke-linecap="round"
                                       stroke-linejoin="round"
@@ -4596,27 +4289,29 @@
                                 >
                               </button></sc-for
                             ><sc-if value="{{ap.none}}" hint-placeholder-val="{{ false }}"
-                              ><div style="padding: 8px 10px; font-size: 14px; color: #75726b">
+                              ><div
+                                style="padding: 8px 10px; font-size: 14px; color: var(--subtle)"
+                              >
                                 Нет совпадений
                               </div></sc-if
                             >
                           </div>
                           <sc-if value="{{ap.canCreate}}" hint-placeholder-val="{{ false }}"
-                            ><div style="padding: 4px; border-top: 1px solid #f0eee7">
+                            ><div style="padding: 4px; border-top: 1px solid var(--fill)">
                               <button onClick="{{apCreate}}" class="pick-foot">
                                 <svg
                                   width="16"
                                   height="16"
                                   viewBox="0 0 24 24"
                                   fill="none"
-                                  stroke="#4A4ACF"
+                                  stroke="var(--accent-ink)"
                                   stroke-width="1.95"
                                   stroke-linecap="round"
                                   stroke-linejoin="round"
                                   aria-hidden="true"
                                 >
                                   <path d="M12 5v14M5 12h14"></path></svg
-                                ><span style="color: #4a4acf">{{ap.createLabel}}</span>
+                                ><span style="color: var(--accent-ink)">{{ap.createLabel}}</span>
                               </button>
                             </div></sc-if
                           >
@@ -4625,8 +4320,8 @@
                     >
                   </div>
                 </div>
-                <div class="fld">
-                  <span class="lbl">Теги</span>
+                <div class="field">
+                  <span class="field-label">Теги</span>
                   <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
                     <sc-for list="{{up.tags}}" as="c" hint-placeholder-count="2"
                       ><button
@@ -4657,23 +4352,27 @@
                         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                           <defs>
                             <radialGradient id="qa-upTags">
-                              <stop offset="0" stop-color="#8F8FEA" stop-opacity=".55"></stop>
-                              <stop offset="1" stop-color="#5B5BD6" stop-opacity="0"></stop>
+                              <stop
+                                offset="0"
+                                stop-color="var(--accent-glow)"
+                                stop-opacity=".55"
+                              ></stop>
+                              <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
                             </radialGradient>
                           </defs>
                           <circle cx="12" cy="12" r="11" fill="url(#qa-upTags)"></circle>
                           <path
                             d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                            fill="#5B5BD6"
-                            stroke="#5B5BD6"
+                            fill="var(--accent)"
+                            stroke="var(--accent)"
                             stroke-width="1.6"
                             stroke-linejoin="round"
                           ></path>
-                          <circle cx="12.3" cy="11.8" r="3.2" fill="#5B5BD6"></circle></svg
+                          <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle></svg
                         >{{c.label}}
                       </button></sc-for
                     ><span style="position: relative; display: inline-flex"
-                      ><button onClick="{{apOpen_upTags}}" class="addc">
+                      ><button onClick="{{apOpen_upTags}}" class="chip">
                         <svg
                           width="12"
                           height="12"
@@ -4700,7 +4399,7 @@
                               gap: 8px;
                               height: 38px;
                               padding: 0 10px;
-                              border-bottom: 1px solid #f0eee7;
+                              border-bottom: 1px solid var(--fill);
                             "
                           >
                             <svg
@@ -4708,7 +4407,7 @@
                               height="16"
                               viewBox="0 0 24 24"
                               fill="none"
-                              stroke="#A8A59B"
+                              stroke="var(--faint)"
                               stroke-width="1.95"
                               stroke-linecap="round"
                               stroke-linejoin="round"
@@ -4750,7 +4449,7 @@
                                       height="10"
                                       viewBox="0 0 24 24"
                                       fill="none"
-                                      stroke="#FFFFFF"
+                                      stroke="var(--surface)"
                                       stroke-width="3"
                                       stroke-linecap="round"
                                       stroke-linejoin="round"
@@ -4785,27 +4484,29 @@
                                 >
                               </button></sc-for
                             ><sc-if value="{{ap.none}}" hint-placeholder-val="{{ false }}"
-                              ><div style="padding: 8px 10px; font-size: 14px; color: #75726b">
+                              ><div
+                                style="padding: 8px 10px; font-size: 14px; color: var(--subtle)"
+                              >
                                 Нет совпадений
                               </div></sc-if
                             >
                           </div>
                           <sc-if value="{{ap.canCreate}}" hint-placeholder-val="{{ false }}"
-                            ><div style="padding: 4px; border-top: 1px solid #f0eee7">
+                            ><div style="padding: 4px; border-top: 1px solid var(--fill)">
                               <button onClick="{{apCreate}}" class="pick-foot">
                                 <svg
                                   width="16"
                                   height="16"
                                   viewBox="0 0 24 24"
                                   fill="none"
-                                  stroke="#4A4ACF"
+                                  stroke="var(--accent-ink)"
                                   stroke-width="1.95"
                                   stroke-linecap="round"
                                   stroke-linejoin="round"
                                   aria-hidden="true"
                                 >
                                   <path d="M12 5v14M5 12h14"></path></svg
-                                ><span style="color: #4a4acf">{{ap.createLabel}}</span>
+                                ><span style="color: var(--accent-ink)">{{ap.createLabel}}</span>
                               </button>
                             </div></sc-if
                           >
@@ -4823,15 +4524,15 @@
                 align-items: center;
                 gap: 8px;
                 padding: 12px 16px 12px 20px;
-                border-top: 1px solid #f0eee7;
+                border-top: 1px solid var(--fill);
               "
             >
               <span
                 class="num"
                 style="flex: 1 1 0; font-size: 12px; line-height: 1.35; color: {{up.footColor}}"
                 >{{up.foot}}</span
-              ><button onClick="{{closeUpload}}" class="btn btn-secondary">Отмена</button
-              ><button onClick="{{submit}}" class="btn btn-primary" disabled="{{up.cantSubmit}}">
+              ><button onClick="{{closeUpload}}" class="btn btn-line">Отмена</button
+              ><button onClick="{{submit}}" class="btn btn-fill" disabled="{{up.cantSubmit}}">
                 {{up.submit}}
               </button>
             </div>
@@ -4847,7 +4548,7 @@
               bottom: 0;
               right: 0;
               z-index: 70;
-              background: rgba(31, 30, 29, 0.18);
+              background: var(--tooltip-kbd-bg);
             "
           ></div>
           <div
@@ -4866,9 +4567,9 @@
               display: flex;
               flex-direction: column;
               border-radius: 14px;
-              border: 1px solid #e3e1d8;
-              background: #ffffff;
-              box-shadow: 0 24px 64px rgba(31, 30, 29, 0.18);
+              border: 1px solid var(--line-strong);
+              background: var(--surface);
+              box-shadow: 0 24px 64px var(--tooltip-kbd-bg);
               overflow: hidden;
             "
           >
@@ -4883,7 +4584,7 @@
               "
             >
               <span
-                style="width: 30px; height: 30px; flex: 0 0 30px; border-radius: 8px; background: #F4F3EE; color: {{set.icColor}}; display: inline-flex; align-items: center; justify-content: center"
+                style="width: 30px; height: 30px; flex: 0 0 30px; border-radius: 8px; background: var(--rail); color: {{set.icColor}}; display: inline-flex; align-items: center; justify-content: center"
                 ><sc-if value="{{set.kFile}}" hint-placeholder-val="{{ true }}"
                   ><svg
                     width="16"
@@ -4956,7 +4657,7 @@
                   style="
                     font-size: 12px;
                     line-height: 1.35;
-                    color: #75726b;
+                    color: var(--subtle);
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
@@ -4995,16 +4696,16 @@
                 gap: 18px;
               "
             >
-              <label class="fld"
-                ><span class="lbl">Название</span
+              <label class="field"
+                ><span class="field-label">Название</span
                 ><input
-                  class="inp"
+                  class="field-control"
                   value="{{set.name}}"
                   onChange="{{onSetName}}"
                   style="height: 36px"
               /></label>
-              <div class="fld">
-                <span class="lbl">Области</span>
+              <div class="field">
+                <span class="field-label">Области</span>
                 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
                   <sc-for list="{{set.areas}}" as="c" hint-placeholder-count="2"
                     ><button
@@ -5027,7 +4728,7 @@
                         <path d="M7 7l10 10M17 7 7 17"></path>
                       </svg></button></sc-for
                   ><span style="position: relative; display: inline-flex"
-                    ><button onClick="{{apOpen_setAreas}}" class="addc">
+                    ><button onClick="{{apOpen_setAreas}}" class="chip">
                       <svg
                         width="12"
                         height="12"
@@ -5054,7 +4755,7 @@
                             gap: 8px;
                             height: 38px;
                             padding: 0 10px;
-                            border-bottom: 1px solid #f0eee7;
+                            border-bottom: 1px solid var(--fill);
                           "
                         >
                           <svg
@@ -5062,7 +4763,7 @@
                             height="16"
                             viewBox="0 0 24 24"
                             fill="none"
-                            stroke="#A8A59B"
+                            stroke="var(--faint)"
                             stroke-width="1.95"
                             stroke-linecap="round"
                             stroke-linejoin="round"
@@ -5104,7 +4805,7 @@
                                     height="10"
                                     viewBox="0 0 24 24"
                                     fill="none"
-                                    stroke="#FFFFFF"
+                                    stroke="var(--surface)"
                                     stroke-width="3"
                                     stroke-linecap="round"
                                     stroke-linejoin="round"
@@ -5139,27 +4840,27 @@
                               >
                             </button></sc-for
                           ><sc-if value="{{ap.none}}" hint-placeholder-val="{{ false }}"
-                            ><div style="padding: 8px 10px; font-size: 14px; color: #75726b">
+                            ><div style="padding: 8px 10px; font-size: 14px; color: var(--subtle)">
                               Нет совпадений
                             </div></sc-if
                           >
                         </div>
                         <sc-if value="{{ap.canCreate}}" hint-placeholder-val="{{ false }}"
-                          ><div style="padding: 4px; border-top: 1px solid #f0eee7">
+                          ><div style="padding: 4px; border-top: 1px solid var(--fill)">
                             <button onClick="{{apCreate}}" class="pick-foot">
                               <svg
                                 width="16"
                                 height="16"
                                 viewBox="0 0 24 24"
                                 fill="none"
-                                stroke="#4A4ACF"
+                                stroke="var(--accent-ink)"
                                 stroke-width="1.95"
                                 stroke-linecap="round"
                                 stroke-linejoin="round"
                                 aria-hidden="true"
                               >
                                 <path d="M12 5v14M5 12h14"></path></svg
-                              ><span style="color: #4a4acf">{{ap.createLabel}}</span>
+                              ><span style="color: var(--accent-ink)">{{ap.createLabel}}</span>
                             </button>
                           </div></sc-if
                         >
@@ -5168,8 +4869,8 @@
                   >
                 </div>
               </div>
-              <div class="fld">
-                <span class="lbl">Теги</span>
+              <div class="field">
+                <span class="field-label">Теги</span>
                 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
                   <sc-for list="{{set.tags}}" as="c" hint-placeholder-count="2"
                     ><button
@@ -5192,7 +4893,7 @@
                         <path d="M7 7l10 10M17 7 7 17"></path>
                       </svg></button></sc-for
                   ><span style="position: relative; display: inline-flex"
-                    ><button onClick="{{apOpen_setTags}}" class="addc">
+                    ><button onClick="{{apOpen_setTags}}" class="chip">
                       <svg
                         width="12"
                         height="12"
@@ -5219,7 +4920,7 @@
                             gap: 8px;
                             height: 38px;
                             padding: 0 10px;
-                            border-bottom: 1px solid #f0eee7;
+                            border-bottom: 1px solid var(--fill);
                           "
                         >
                           <svg
@@ -5227,7 +4928,7 @@
                             height="16"
                             viewBox="0 0 24 24"
                             fill="none"
-                            stroke="#A8A59B"
+                            stroke="var(--faint)"
                             stroke-width="1.95"
                             stroke-linecap="round"
                             stroke-linejoin="round"
@@ -5269,7 +4970,7 @@
                                     height="10"
                                     viewBox="0 0 24 24"
                                     fill="none"
-                                    stroke="#FFFFFF"
+                                    stroke="var(--surface)"
                                     stroke-width="3"
                                     stroke-linecap="round"
                                     stroke-linejoin="round"
@@ -5304,27 +5005,27 @@
                               >
                             </button></sc-for
                           ><sc-if value="{{ap.none}}" hint-placeholder-val="{{ false }}"
-                            ><div style="padding: 8px 10px; font-size: 14px; color: #75726b">
+                            ><div style="padding: 8px 10px; font-size: 14px; color: var(--subtle)">
                               Нет совпадений
                             </div></sc-if
                           >
                         </div>
                         <sc-if value="{{ap.canCreate}}" hint-placeholder-val="{{ false }}"
-                          ><div style="padding: 4px; border-top: 1px solid #f0eee7">
+                          ><div style="padding: 4px; border-top: 1px solid var(--fill)">
                             <button onClick="{{apCreate}}" class="pick-foot">
                               <svg
                                 width="16"
                                 height="16"
                                 viewBox="0 0 24 24"
                                 fill="none"
-                                stroke="#4A4ACF"
+                                stroke="var(--accent-ink)"
                                 stroke-width="1.95"
                                 stroke-linecap="round"
                                 stroke-linejoin="round"
                                 aria-hidden="true"
                               >
                                 <path d="M12 5v14M5 12h14"></path></svg
-                              ><span style="color: #4a4acf">{{ap.createLabel}}</span>
+                              ><span style="color: var(--accent-ink)">{{ap.createLabel}}</span>
                             </button>
                           </div></sc-if
                         >
@@ -5334,8 +5035,8 @@
                 </div>
               </div>
               <sc-if value="{{set.isLink}}" hint-placeholder-val="{{ false }}"
-                ><div class="fld" style="padding-top: 16px; border-top: 1px solid #f0eee7">
-                  <span class="lbl">Проверять обновления</span>
+                ><div class="field" style="padding-top: 16px; border-top: 1px solid var(--fill)">
+                  <span class="field-label">Проверять обновления</span>
                   <div class="seg" role="radiogroup" aria-label="Проверять обновления">
                     <sc-for list="{{set.freq}}" as="fq" hint-placeholder-count="4"
                       ><button
@@ -5349,9 +5050,9 @@
                     >
                   </div>
                   <div style="display: flex; align-items: center; gap: 10px; margin-top: 6px">
-                    <span class="num" style="flex: 1 1 0; font-size: 14px; color: #75726b"
+                    <span class="num" style="flex: 1 1 0; font-size: 14px; color: var(--subtle)"
                       >{{set.checked}}</span
-                    ><button onClick="{{checkNow}}" class="btn btn-secondary">
+                    ><button onClick="{{checkNow}}" class="btn btn-line">
                       <svg
                         width="16"
                         height="16"
@@ -5371,15 +5072,15 @@
                 </div></sc-if
               >
               <sc-if value="{{set.isFile}}" hint-placeholder-val="{{ true }}"
-                ><div class="fld" style="padding-top: 16px; border-top: 1px solid #f0eee7">
-                  <span class="lbl">Файл</span>
+                ><div class="field" style="padding-top: 16px; border-top: 1px solid var(--fill)">
+                  <span class="field-label">Файл</span>
                   <div
                     style="
                       display: flex;
                       align-items: center;
                       gap: 10px;
                       padding: 8px 8px 8px 10px;
-                      border: 1px solid #e8e6dc;
+                      border: 1px solid var(--line);
                       border-radius: 10px;
                     "
                   >
@@ -5389,8 +5090,8 @@
                         height: 30px;
                         flex: 0 0 30px;
                         border-radius: 8px;
-                        background: #fdecec;
-                        color: #b42318;
+                        background: var(--diff-del-tint);
+                        color: var(--danger);
                         display: inline-flex;
                         align-items: center;
                         justify-content: center;
@@ -5407,7 +5108,9 @@
                           text-overflow: ellipsis;
                         "
                         >{{set.file}}</span
-                      ><span class="num" style="font-size: 12px; line-height: 1.35; color: #75726b"
+                      ><span
+                        class="num"
+                        style="font-size: 12px; line-height: 1.35; color: var(--subtle)"
                         >{{set.size}}</span
                       ></span
                     ><button
@@ -5464,15 +5167,15 @@
                   </div></div
               ></sc-if>
               <sc-if value="{{set.isSaved}}" hint-placeholder-val="{{ false }}"
-                ><div class="fld" style="padding-top: 16px; border-top: 1px solid #f0eee7">
-                  <span class="lbl">Сохранено из</span>
+                ><div class="field" style="padding-top: 16px; border-top: 1px solid var(--fill)">
+                  <span class="field-label">Сохранено из</span>
                   <div
                     style="
                       display: flex;
                       align-items: center;
                       gap: 10px;
                       padding: 8px 8px 8px 10px;
-                      border: 1px solid #e8e6dc;
+                      border: 1px solid var(--line);
                       border-radius: 10px;
                     "
                   >
@@ -5552,7 +5255,7 @@
                         text-overflow: ellipsis;
                       "
                       >{{set.origin}}</span
-                    ><button class="btn btn-secondary" style="height: 28px">Открыть</button>
+                    ><button class="btn btn-line" style="height: 28px">Открыть</button>
                   </div>
                 </div></sc-if
               >
@@ -5564,7 +5267,7 @@
                 align-items: center;
                 gap: 8px;
                 padding: 12px 16px 12px 12px;
-                border-top: 1px solid #f0eee7;
+                border-top: 1px solid var(--fill);
               "
             >
               <button
@@ -5589,14 +5292,14 @@
                 >Удалить источник
               </button>
               <div style="flex: 1 1 0"></div>
-              <button onClick="{{closeSet}}" class="btn btn-primary">Готово</button>
+              <button onClick="{{closeSet}}" class="btn btn-fill">Готово</button>
             </div>
           </div>
         </sc-if>
         <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
           <div
             role="status"
-            style="position: absolute; left: {{toastX}}px; bottom: 76px; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 8px 0 14px; border-radius: 10px; background: #43413E; color: #FAF9F5; font-size: 14px; line-height: 1.4; box-shadow: 0 8px 24px rgba(31,30,29,0.2); white-space: nowrap"
+            style="position: absolute; left: {{toastX}}px; bottom: 76px; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 8px 0 14px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: 14px; line-height: 1.4; box-shadow: 0 8px 24px var(--tooltip-kbd-bg); white-space: nowrap"
           >
             {{toast}}<sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}"
               ><button
@@ -5621,8 +5324,8 @@
       </div>
     </x-dc>
     <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
-      const COLORS = ['#3B82F6', '#0EA5E9', '#6366F1', '#14B8A6', '#8B5CF6', '#F59E0B', '#EF4444', '#64748B'];
-      const AREAS0 = [{ k: 'th', name: 'Теория', color: '#3B82F6' }, { k: 'me', name: 'Методология', color: '#0EA5E9' }, { k: 'gost', name: 'Нормативка', color: '#6366F1' }, { k: 'data', name: 'Данные', color: '#14B8A6' }];
+      const COLORS = ['var(--info)', 'var(--teal)', 'var(--accent)', 'var(--teal)', 'var(--tag)', 'var(--wait)', 'var(--danger)', 'var(--slate)'];
+      const AREAS0 = [{ k: 'th', name: 'Теория', color: 'var(--info)' }, { k: 'me', name: 'Методология', color: 'var(--teal)' }, { k: 'gost', name: 'Нормативка', color: 'var(--accent)' }, { k: 'data', name: 'Данные', color: 'var(--teal)' }];
       const TAGN = ['rag', 'обзор', 'препринт', 'оформление', 'гост', 'метрики', 'эмбеддинги', 'ml', 'код', 'эксперимент', 'датасет'];
       const TAGS0 = TAGN.map((n, i) => ({ k: 'g' + i, name: n }));
       const BASES0 = [{ k: 'rag', name: 'Курсовая по RAG' }, { k: 'gost', name: 'Оформление по ГОСТ' }];
@@ -5729,7 +5432,7 @@
           if (!this._boot) { this._boot = true; setInterval(() => this.tick(), 700); }
           const st = this.state;
           const kf = (k) => ({ kFile: k === 'file', kLink: k === 'link', kChat: k === 'chat', kDoc: k === 'doc' });
-          const KCOL = { file: '#66645E', link: 'var(--teal)', chat: '#4A4ACF', doc: 'var(--amber)' };
+          const KCOL = { file: 'var(--muted)', link: 'var(--teal)', chat: 'var(--accent-ink)', doc: 'var(--amber)' };
           const areaOf = (k) => st.areas.find((a) => a.k === k);
           const tagOf = (k) => st.tags.find((t) => t.k === k);
           const baseOf = (k) => st.bases.find((b) => b.k === k);
@@ -5755,8 +5458,8 @@
           const list = items.map((s) => {
             const on = s.id === st.open;
             const isIdx = s.status === 'index', isErr = s.status === 'error', isWatch = s.kind === 'link' && (s.freq || 'manual') !== 'manual' && !isIdx && !isErr;
-            const lead = { PDF: ['#FBE4E1', '#C2410C'], DOC: ['#E5EEFC', '#2563EB'], CSV: ['var(--csv-tint)', 'var(--csv)'], XLS: ['var(--csv-tint)', 'var(--csv)'], PPT: ['#FCEFD6', '#8A5A0B'] }[s.ext] || ['#F4F3EE', '#66645E'];
-            return { name: s.name, cls: on ? 'is-on' : '', ext: s.ext || '', leadBg: lead[0], leadFg: lead[1], ...kf(s.kind), icColor: KCOL[s.kind], nameColor: isIdx ? '#75726B' : '#43413E', h: 36, hasQuote: false, q1: '', qm: '', q2: '',
+            const lead = { PDF: ['var(--danger-tint)', 'var(--danger)'], DOC: ['var(--info-tint)', 'var(--info)'], CSV: ['var(--csv-tint)', 'var(--csv)'], XLS: ['var(--csv-tint)', 'var(--csv)'], PPT: ['var(--wait-tint)', 'var(--wait-ink)'] }[s.ext] || ['var(--rail)', 'var(--muted)'];
+            return { name: s.name, cls: on ? 'is-on' : '', ext: s.ext || '', leadBg: lead[0], leadFg: lead[1], ...kf(s.kind), icColor: KCOL[s.kind], nameColor: isIdx ? 'var(--subtle)' : 'var(--ink)', h: 36, hasQuote: false, q1: '', qm: '', q2: '',
               isIdx, isErr, isWatch, ver: isIdx || isErr ? '' : s.ver || '',
               stTip: isIdx ? 'Читаем и индексируем · ' + (st.idx[s.id] || 0) + '%' : isErr ? 'Не удалось прочитать · откройте, чтобы исправить' : isWatch ? 'Следим за изменениями · ' + FREQ_TXT[s.freq].replace('проверяется ', '') : '',
               open: () => this.setState({ open: s.id, menu: null, hvSel: null, vMenu: null }),
@@ -5869,10 +5572,10 @@
               setTarget(AP.key, [...sel, k]); }; }
           const apFns = {}; ['upAreas', 'upTags', 'setAreas', 'setTags'].forEach((k) => { apFns['apOpen_' + k] = () => this.setState({ ap: AP && AP.key === k ? null : { key: k, q: '' } }); apFns['apShow_' + k] = !!AP && AP.key === k; });
           // upload
-          const HUE = { PDF: ['#FDECEC', '#B42318'], DOC: ['#E8F0FE', '#1D4ED8'], PPT: ['#FFF1E6', '#C2410C'], CSV: ['#E7F6EC', 'var(--csv)'] };
+          const HUE = { PDF: ['var(--diff-del-tint)', 'var(--danger)'], DOC: ['var(--cite-tint)', 'var(--cite)'], PPT: ['var(--amber-tint)', 'var(--danger)'], CSV: ['var(--csv-tint)', 'var(--csv)'] };
           const queue = st.queue.map((f) => ({ ...f, tint: (HUE[f.ext] || HUE.PDF)[0], hue: (HUE[f.ext] || HUE.PDF)[1], busy: f.st === 'load' || f.st === 'read', idle: f.st === 'ok' || f.st === 'err', ok: f.st === 'ok', err: f.st === 'err',
             status: f.st === 'ok' ? 'Готово' : f.st === 'read' ? 'Читаем текст · ' + f.pct + '%' : f.st === 'load' ? 'Загрузка · ' + f.pct + '%' : 'Не удалось прочитать',
-            stColor: f.st === 'err' ? '#C2410C' : f.st === 'ok' ? 'var(--csv)' : '#75726B', meta: f.st === 'err' ? f.size + ' · скан без текста' : f.meta,
+            stColor: f.st === 'err' ? 'var(--danger)' : f.st === 'ok' ? 'var(--csv)' : 'var(--subtle)', meta: f.st === 'err' ? f.size + ' · скан без текста' : f.meta,
             remove: () => this.setState({ queue: this.state.queue.filter((x) => x.id !== f.id) }),
             retry: () => this.setState({ queue: this.state.queue.map((x) => x.id === f.id ? { ...x, st: 'read', pct: 4 } : x) }) }));
           const nOk = queue.filter((f) => !f.err).length, nErr = queue.filter((f) => f.err).length;
@@ -5885,7 +5588,7 @@
             url: st.url, hasUrl: /^https?:\/\/\S+\.\S+/.test(st.url), watch: st.watch, watchCls: 'switch' + (st.watch ? ' is-on' : ''),
             freq: FREQ.map(([k, l]) => ({ l, on: st.freq === k, cls: st.freq === k ? 'seg-btn is-on' : '', pick: () => this.setState({ freq: k }) })),
             areas: ca.sel, areasSug: ca.sug, tags: ct.sel, tagsSug: ct.sug,
-            foot: files && nErr ? nErr + ' не прочитан' : '', footColor: '#C2410C',
+            foot: files && nErr ? nErr + ' не прочитан' : '', footColor: 'var(--danger)',
             submit: files ? (nOk ? 'Добавить ' + plural(nOk, 'источник', 'источника', 'источников') : 'Добавить') : 'Добавить ссылку',
             cantSubmit: files ? nOk === 0 : !/^https?:\/\/\S+\.\S+/.test(st.url) };
           // settings dialog
@@ -5930,7 +5633,7 @@
               o_file: v.o === 'file', o_chat: v.o === 'chat', o_user: v.o === 'user', o_link: v.o === 'link', o_restore: v.o === 'restore', o_ocr: v.o === 'ocr',
               naming: st.vNaming === v.n, view: st.vNaming !== v.n, menuOpen: st.vMenu === v.n, isFile: cs.kind === 'file',
               nameLabel: name ? 'Переименовать версию' : 'Назвать версию',
-              delColor: current ? '#A8A59B' : '#B42318', delTip: current ? 'Текущую версию удалить нельзя' : 'Удалить без возможности восстановления',
+              delColor: current ? 'var(--faint)' : 'var(--danger)', delTip: current ? 'Текущую версию удалить нельзя' : 'Удалить без возможности восстановления',
               pick: () => this.setState({ hvSel: v.n, vMenu: null, hpop: null }),
               menu: () => this.setState({ vMenu: st.vMenu === v.n ? null : v.n }),
               rename: () => this.setState({ vNaming: v.n, vName: name, vMenu: null }),
@@ -5947,7 +5650,7 @@
             title: 'v' + vSel.n + (selName ? ' «' + selName + '»' : '') + (isOld ? '' : ' · текущая'),
             sub: vSel.at + (isOld ? '' : ' · только просмотр')
               + (st.diff ? (vPrev ? ' · отличия от v' + vPrev.n : ' · первая версия') : ''),
-            bg: isOld ? '#F3F3FD' : '#F7F6F2', bd: isOld ? 'var(--auto-border)' : '#E8E6DC', ic: isOld ? '#4A4ACF' : '#75726B' };
+            bg: isOld ? 'var(--auto-surface)' : 'var(--table-head)', bd: isOld ? 'var(--auto-border)' : 'var(--line)', ic: isOld ? 'var(--accent-ink)' : 'var(--subtle)' };
           const scopeName = st.tag ? '#' + tagName : st.area ? areaName : ({ file: 'Файлы', link: 'Ссылки', chat: 'Из чата', doc: 'Из документа' }[kind] || '');
           const canScope = !!scopeName, scoped = canScope && st.srcScope !== false;
           const pq = (st.q || '').trim().toLowerCase();
@@ -5972,7 +5675,7 @@
           const findFlat = [].concat(...rawFind.map((g) => g.items));
           const findSel = Math.min(st.palSel || 0, Math.max(findFlat.length - 1, 0));
           let findIdx = 0;
-          const findGroups = rawFind.map((g) => ({ title: g.title, items: g.items.map((it) => { const i = findIdx++; return { ...it, active: i === findSel, bg: i === findSel ? '#F0EEE7' : 'transparent', hover: () => { if (st.palSel !== i) this.setState({ palSel: i }); } }; }) }));
+          const findGroups = rawFind.map((g) => ({ title: g.title, items: g.items.map((it) => { const i = findIdx++; return { ...it, active: i === findSel, bg: i === findSel ? 'var(--fill)' : 'transparent', hover: () => { if (st.palSel !== i) this.setState({ palSel: i }); } }; }) }));
           this.findFlat = findFlat; this.findSelNow = findSel;
           const zone = st.zone === 'areas' || st.zone === 'tags' || st.zone === 'bases' ? st.zone : 'src';
           const zones = [
@@ -5994,14 +5697,14 @@
           return {
             toggleSide: () => this.setState({ sideOpen: !this.state.sideOpen }), sideOpen: this.state.sideOpen, sideTip: this.state.sideOpen ? 'Скрыть панель · Ctrl + \\' : 'Показать панель',
             viewVisual: (st.view || 'visual') === 'visual', viewSource: st.view === 'source', toVisual: () => this.setState({ view: 'visual', tocOpen: false }), toSource: () => this.setState({ view: 'source', tocOpen: false }),
-            ...(() => { const sg = (on) => ({ bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#43413E' : '#66645E', sh: on ? '0 1px 2px rgba(0,0,0,0.08)' : 'none' }); const a = sg(st.view !== 'source'), b = sg(st.view === 'source');
+            ...(() => { const sg = (on) => ({ bg: on ? 'var(--surface)' : 'transparent', fg: on ? 'var(--ink)' : 'var(--muted)', sh: on ? '0 1px 2px var(--line)' : 'none' }); const a = sg(st.view !== 'source'), b = sg(st.view === 'source');
               return { visBg: a.bg, visFg: a.fg, visShadow: a.sh, srcBg: b.bg, srcFg: b.fg, srcShadow: b.sh }; })(),
             tocOpen: !!st.tocOpen, tocCls: st.tocOpen ? 'is-on' : '', toggleToc: () => this.setState({ tocOpen: !st.tocOpen, hpop: null, islMenu: false }),
             toc: (() => { const hs = cur.blocks.filter((b) => b.h); const list = [{ id: 'stoc-title', l: cur.title, lv: 1 }].concat(hs.map((b) => ({ id: b.id, l: b.t, lv: 2 })));
               return list.map(({ id, l, lv }) => { const on = id === (st.tocAt || (hs[0] ? hs[0].id : 'stoc-title'));
-                return { l, on, pad: lv === 1 ? 10 : 24, weight: lv === 1 ? 600 : on ? 500 : 400, bg: on ? '#F4F3EE' : 'transparent', fg: '#43413E',
+                return { l, on, pad: lv === 1 ? 10 : 24, weight: lv === 1 ? 600 : on ? 500 : 400, bg: on ? 'var(--rail)' : 'transparent', fg: 'var(--ink)',
                   go: () => { if (st.view === 'source') this.setState({ view: 'visual' }); setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); this.setState({ tocAt: id, tocOpen: false }); } }; }); })(),
-            islVer: st.hvSel !== null ? 'v' + vSel.n : cur.ver, islVerFg: st.hvSel !== null && vSel !== vCur ? '#4A4ACF' : '#43413E', islVerBg: st.hvSel !== null && vSel !== vCur ? '#EEEEFB' : 'transparent',
+            islVer: st.hvSel !== null ? 'v' + vSel.n : cur.ver, islVerFg: st.hvSel !== null && vSel !== vCur ? 'var(--accent-ink)' : 'var(--ink)', islVerBg: st.hvSel !== null && vSel !== vCur ? 'var(--accent-tint)' : 'transparent',
             hist: st.hist, viewing: st.hvSel !== null, noView: st.hvSel === null, histBtnCls: 'ib tip tip-b' + (st.hpop === 'head' ? ' is-on' : ''),
             islMenu, islMenuOn: st.islMenu, toggleIslMenu: () => this.setState({ islMenu: !st.islMenu, hpop: null }), closeIslMenu: () => this.setState({ islMenu: false }),
             hpopHead: st.hpop === 'head', hpopIsl: st.hpop === 'isl', closeHPop: () => this.setState({ hpop: null }),
