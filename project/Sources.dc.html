@@ -100,6 +100,45 @@
           .src-frow:hover > .src-fly {
             display: block;
           }
+          .src-irow {
+            position: relative;
+          }
+          .src-irow .row-actions {
+            position: absolute;
+            right: var(--space-2);
+            top: var(--space-2);
+            width: var(--status);
+            height: var(--status);
+            border-radius: var(--radius-sm);
+            opacity: 0;
+            pointer-events: none;
+          }
+          .src-irow:hover .row-actions,
+          .src-irow:focus-within .row-actions,
+          .src-irow.is-open .row-actions,
+          .src-irow .row-actions:focus-visible {
+            display: inline-flex;
+            opacity: 1;
+            pointer-events: auto;
+          }
+          .src-irow:hover .row-meta,
+          .src-irow:focus-within .row-meta,
+          .src-irow.is-open .row-meta {
+            visibility: hidden;
+          }
+          .src-sug {
+            gap: var(--space-1);
+            height: var(--tile-24);
+            padding: 0 var(--space-2) 0 var(--space-1\.5);
+            border: 1px dashed var(--ai-line);
+            background: var(--surface);
+            color: var(--accent-ink);
+            font-size: 12px;
+            cursor: pointer;
+          }
+          .src-sug:hover {
+            background: var(--accent-tint);
+          }
           .src-toast {
             position: absolute;
             bottom: var(--space-6);
@@ -109,23 +148,7 @@
           }
         </style>
       </helmet>
-      <div
-        onKeyDown="{{onKey}}"
-        tabindex="-1"
-        style="
-          position: relative;
-          outline: none;
-          font-family: Inter, system-ui, sans-serif;
-          color: var(--ink);
-          background: var(--bg);
-          font-size: 16px;
-          line-height: 1.5;
-          display: flex;
-          width: 1440px;
-          height: 900px;
-          overflow: hidden;
-        "
-      >
+      <div onKeyDown="{{onKey}}" tabindex="-1" class="src-shell">
         <!-- ТУЛБАР -->
         <nav class="rail src-rail" aria-label="Основные разделы">
           <button
@@ -133,24 +156,15 @@
             data-tip="Главная"
             aria-label="Главная"
             aria-pressed="false"
-            style="width: 34px; height: 34px; margin-bottom: 8px"
+            style="margin-bottom: var(--space-2)"
           >
-            <span
-              style="
-                width: 12px;
-                height: 12px;
-                border-radius: 50%;
-                background: var(--accent);
-                box-shadow: 0 0 10px var(--accent);
-              "
-            ></span>
+            <span class="src-logo"></span>
           </button>
           <button
             class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Папки и чаты"
             aria-label="Папки и чаты"
             aria-pressed="false"
-            style="width: 34px; height: 34px"
           >
             <svg
               width="18"
@@ -158,7 +172,7 @@
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.75"
+              stroke-width="var(--stroke-18)"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
@@ -173,7 +187,6 @@
             data-tip="Мои агенты"
             aria-label="Мои агенты"
             aria-pressed="false"
-            style="width: 34px; height: 34px"
           >
             <svg
               width="18"
@@ -181,7 +194,7 @@
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.75"
+              stroke-width="var(--stroke-18)"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
@@ -197,7 +210,6 @@
             data-tip="Библиотека агентов"
             aria-label="Библиотека агентов"
             aria-pressed="false"
-            style="width: 34px; height: 34px"
           >
             <svg
               width="18"
@@ -205,7 +217,7 @@
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.75"
+              stroke-width="var(--stroke-18)"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
@@ -221,7 +233,6 @@
             data-tip="Источники"
             aria-label="Источники"
             aria-pressed="true"
-            style="width: 34px; height: 34px"
           >
             <svg
               width="18"
@@ -229,7 +240,7 @@
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.75"
+              stroke-width="var(--stroke-18)"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
@@ -246,7 +257,6 @@
             data-tip="Настройки"
             aria-label="Настройки"
             aria-pressed="false"
-            style="width: 34px; height: 34px"
           >
             <svg
               width="18"
@@ -254,7 +264,7 @@
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.75"
+              stroke-width="var(--stroke-18)"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
@@ -269,23 +279,8 @@
             class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Аккаунт"
             aria-label="Аккаунт"
-            style="width: 34px; height: 34px"
           >
-            <span
-              style="
-                width: 24px;
-                height: 24px;
-                border-radius: 50%;
-                background: var(--line);
-                color: var(--muted);
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 11px;
-                font-weight: 600;
-              "
-              >Д</span
-            >
+            <span class="tile tile-md rail-avatar">Д</span>
           </button>
         </nav>
 
@@ -316,7 +311,7 @@
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.75"
+                  stroke-width="var(--stroke-18)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -356,7 +351,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.95"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                       >
@@ -371,7 +366,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.95"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                       >
@@ -383,7 +378,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.95"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                       >
@@ -397,7 +392,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.95"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                       >
@@ -445,7 +440,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.95"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
@@ -470,7 +465,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.95"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         aria-hidden="true"
                       >
@@ -484,7 +479,7 @@
                       <div class="pop menu" role="menu" aria-label="Сортировка областей">
                         <button
                           onClick="{{sortAreasName}}"
-                          class="fmi {{areaNameCls}}"
+                          class="row {{areaNameCls}}"
                           type="button"
                         >
                           <svg
@@ -493,7 +488,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -511,7 +506,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -521,7 +516,7 @@
                           ></sc-if></button
                         ><button
                           onClick="{{sortAreasCount}}"
-                          class="fmi {{areaCountCls}}"
+                          class="row {{areaCountCls}}"
                           type="button"
                         >
                           <svg
@@ -530,7 +525,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -548,7 +543,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -635,11 +630,11 @@
                     </div>
                   </sc-if>
                   <sc-if value="{{ar.idle}}" hint-placeholder-val="{{ true }}"
-                    ><div class="irow {{ar.open}}" onContextMenu="{{ar.ctx}}">
+                    ><div class="src-irow {{ar.open}}" onContextMenu="{{ar.ctx}}">
                       <button
                         onClick="{{ar.pick}}"
                         onDoubleClick="{{ar.rename}}"
-                        class="li {{ar.cls}}"
+                        class="row {{ar.cls}}"
                         aria-pressed="{{ar.on}}"
                       >
                         <span
@@ -655,7 +650,7 @@
                           "
                           >{{ar.name}}</span
                         ><span
-                          class="num rmeta"
+                          class="num row-meta"
                           style="
                             width: 22px;
                             text-align: right;
@@ -667,7 +662,7 @@
                         ></button
                       ><button
                         onClick="{{ar.ctx}}"
-                        class="icon-btn more tip tip-bl"
+                        class="icon-btn row-actions tip tip-bl"
                         data-tip="Действия"
                         aria-label="Действия с областью"
                       >
@@ -712,7 +707,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.95"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
@@ -737,7 +732,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.95"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         aria-hidden="true"
                       >
@@ -749,14 +744,14 @@
                         style="position: fixed; inset: 0; z-index: 5"
                       ></div>
                       <div class="pop menu" role="menu" aria-label="Сортировка тегов">
-                        <button onClick="{{sortTagsName}}" class="fmi {{tagNameCls}}" type="button">
+                        <button onClick="{{sortTagsName}}" class="row {{tagNameCls}}" type="button">
                           <svg
                             width="16"
                             height="16"
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -774,7 +769,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -784,7 +779,7 @@
                           ></sc-if></button
                         ><button
                           onClick="{{sortTagsCount}}"
-                          class="fmi {{tagCountCls}}"
+                          class="row {{tagCountCls}}"
                           type="button"
                         >
                           <svg
@@ -793,7 +788,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -811,7 +806,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -897,11 +892,11 @@
                     </div>
                   </sc-if>
                   <sc-if value="{{tg.idle}}" hint-placeholder-val="{{ true }}"
-                    ><div class="irow {{tg.open}}" onContextMenu="{{tg.ctx}}">
+                    ><div class="src-irow {{tg.open}}" onContextMenu="{{tg.ctx}}">
                       <button
                         onClick="{{tg.pick}}"
                         onDoubleClick="{{tg.rename}}"
-                        class="li {{tg.cls}}"
+                        class="row {{tg.cls}}"
                         aria-pressed="{{tg.on}}"
                       >
                         <svg
@@ -910,7 +905,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="var(--tag)"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -926,7 +921,7 @@
                           "
                           >{{tg.name}}</span
                         ><span
-                          class="num rmeta"
+                          class="num row-meta"
                           style="
                             width: 22px;
                             text-align: right;
@@ -938,7 +933,7 @@
                         ></button
                       ><button
                         onClick="{{tg.ctx}}"
-                        class="icon-btn more tip tip-bl"
+                        class="icon-btn row-actions tip tip-bl"
                         data-tip="Действия"
                         aria-label="Действия с тегом"
                       >
@@ -984,7 +979,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.95"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
@@ -1009,7 +1004,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.95"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         aria-hidden="true"
                       >
@@ -1023,7 +1018,7 @@
                       <div class="pop menu" role="menu" aria-label="Сортировка баз">
                         <button
                           onClick="{{sortBasesName}}"
-                          class="fmi {{baseNameCls}}"
+                          class="row {{baseNameCls}}"
                           type="button"
                         >
                           <svg
@@ -1032,7 +1027,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -1050,7 +1045,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1060,7 +1055,7 @@
                           ></sc-if></button
                         ><button
                           onClick="{{sortBasesCount}}"
-                          class="fmi {{baseCountCls}}"
+                          class="row {{baseCountCls}}"
                           type="button"
                         >
                           <svg
@@ -1069,7 +1064,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -1087,7 +1082,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1117,7 +1112,7 @@
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="var(--muted)"
-                      stroke-width="1.95"
+                      stroke-width="var(--stroke-16)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
@@ -1166,7 +1161,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="var(--muted)"
-                        stroke-width="1.95"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
@@ -1196,11 +1191,11 @@
                     </div>
                   </sc-if>
                   <sc-if value="{{kb.idle}}" hint-placeholder-val="{{ true }}"
-                    ><div class="irow {{kb.open}}" onContextMenu="{{kb.ctx}}">
+                    ><div class="src-irow {{kb.open}}" onContextMenu="{{kb.ctx}}">
                       <button
                         onClick="{{kb.pick}}"
                         onDoubleClick="{{kb.rename}}"
-                        class="li {{kb.cls}}"
+                        class="row {{kb.cls}}"
                         aria-pressed="{{kb.on}}"
                       >
                         <svg
@@ -1209,7 +1204,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="var(--muted)"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -1227,7 +1222,7 @@
                           "
                           >{{kb.name}}</span
                         ><span
-                          class="num rmeta"
+                          class="num row-meta"
                           style="
                             width: 22px;
                             text-align: right;
@@ -1239,7 +1234,7 @@
                         ></button
                       ><button
                         onClick="{{kb.ctx}}"
-                        class="icon-btn more tip tip-bl"
+                        class="icon-btn row-actions tip tip-bl"
                         data-tip="Действия"
                         aria-label="Действия с базой"
                       >
@@ -1278,7 +1273,7 @@
                         </button></sc-if
                       ><button
                         onClick="{{toggleFilt}}"
-                        class="ib tip tip-b {{filtCls}}"
+                        class="icon-btn tip tip-b {{filtCls}}"
                         data-tip="Фильтр"
                         aria-label="Фильтр"
                         aria-expanded="{{filtOpen}}"
@@ -1290,7 +1285,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -1312,7 +1307,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           aria-hidden="true"
                         >
@@ -1322,10 +1317,10 @@
                   </div>
                 </div>
                 <sc-for list="{{list}}" as="it" hint-placeholder-count="8">
-                  <div class="irow {{it.mark}}" onContextMenu="{{it.ctx}}">
+                  <div class="src-irow {{it.mark}}" onContextMenu="{{it.ctx}}">
                     <button
                       onClick="{{it.open}}"
-                      class="li {{it.cls}}"
+                      class="row {{it.cls}}"
                       style="height: {{it.h}}px; align-items: flex-start; padding-top: 7px"
                     >
                       <span
@@ -1354,7 +1349,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1371,7 +1366,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -1386,7 +1381,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -1408,7 +1403,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="var(--accent)"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -1426,7 +1421,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="var(--danger)"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -1469,7 +1464,7 @@
                       ></button
                     ><button
                       onClick="{{it.ctx}}"
-                      class="icon-btn more tip tip-bl"
+                      class="icon-btn row-actions tip tip-bl"
                       data-tip="Действия"
                       aria-label="Действия"
                     >
@@ -1515,7 +1510,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -1532,7 +1527,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -1547,7 +1542,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -1562,7 +1557,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -1577,7 +1572,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -1590,7 +1585,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -1607,7 +1602,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -1621,7 +1616,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -1636,7 +1631,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -1683,7 +1678,7 @@
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="1.95"
+                      stroke-width="var(--stroke-16)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
@@ -1700,7 +1695,7 @@
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="2.6"
+                      stroke-width="var(--stroke-12)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
@@ -1714,7 +1709,7 @@
                       <sc-for list="{{filtSort}}" as="row" hint-placeholder-count="3"
                         ><button
                           onClick="{{row.pick}}"
-                          class="fmi {{row.cls}}"
+                          class="row {{row.cls}}"
                           type="button"
                           aria-pressed="{{row.pressed}}"
                         >
@@ -1725,7 +1720,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1740,7 +1735,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1758,7 +1753,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1774,7 +1769,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1796,7 +1791,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1813,7 +1808,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1829,7 +1824,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1845,7 +1840,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1865,7 +1860,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1881,7 +1876,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1898,7 +1893,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1916,7 +1911,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1936,7 +1931,7 @@
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="1.95"
+                      stroke-width="var(--stroke-16)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
@@ -1953,7 +1948,7 @@
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="2.6"
+                      stroke-width="var(--stroke-12)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
@@ -1968,7 +1963,7 @@
                       <sc-for list="{{filtKind}}" as="row" hint-placeholder-count="5"
                         ><button
                           onClick="{{row.pick}}"
-                          class="fmi {{row.cls}}"
+                          class="row {{row.cls}}"
                           type="button"
                           aria-pressed="{{row.pressed}}"
                         >
@@ -1979,7 +1974,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -1994,7 +1989,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2012,7 +2007,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2028,7 +2023,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2050,7 +2045,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2067,7 +2062,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2083,7 +2078,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2099,7 +2094,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2119,7 +2114,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2135,7 +2130,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2152,7 +2147,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2170,7 +2165,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2184,7 +2179,7 @@
                       <sc-for list="{{filtStat}}" as="row" hint-placeholder-count="3"
                         ><button
                           onClick="{{row.pick}}"
-                          class="fmi {{row.cls}}"
+                          class="row {{row.cls}}"
                           type="button"
                           aria-pressed="{{row.pressed}}"
                         >
@@ -2195,7 +2190,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2210,7 +2205,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2228,7 +2223,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2244,7 +2239,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2266,7 +2261,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2283,7 +2278,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2299,7 +2294,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2315,7 +2310,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2335,7 +2330,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2351,7 +2346,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2368,7 +2363,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2386,7 +2381,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -2440,7 +2435,7 @@
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="var(--subtle)"
-                stroke-width="1.75"
+                stroke-width="var(--stroke-18)"
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 aria-hidden="true"
@@ -2488,7 +2483,7 @@
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="3"
+                      stroke-width="var(--stroke-10)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
@@ -2536,7 +2531,7 @@
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.95"
+                  stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -2581,7 +2576,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                         >
@@ -2597,7 +2592,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                         >
@@ -2614,7 +2609,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                         >
@@ -2629,7 +2624,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                         >
@@ -2646,7 +2641,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                         >
@@ -2748,7 +2743,7 @@
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="1.75"
+                stroke-width="var(--stroke-18)"
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 aria-hidden="true"
@@ -2779,7 +2774,7 @@
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="1.75"
+                    stroke-width="var(--stroke-18)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -2793,7 +2788,7 @@
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="1.75"
+                    stroke-width="var(--stroke-18)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -2810,7 +2805,7 @@
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="1.75"
+                    stroke-width="var(--stroke-18)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -2825,7 +2820,7 @@
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="1.75"
+                    stroke-width="var(--stroke-18)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -2846,7 +2841,7 @@
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="1.95"
+                stroke-width="var(--stroke-16)"
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 aria-hidden="true"
@@ -2880,7 +2875,7 @@
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.95"
+                  stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -2905,7 +2900,7 @@
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.95"
+                  stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -2922,7 +2917,7 @@
                 onClick="{{toggleToc}}"
                 aria-haspopup="menu"
                 aria-expanded="{{tocOpen}}"
-                class="ib tip tip-b {{tocCls}}"
+                class="icon-btn tip tip-b {{tocCls}}"
                 data-tip="Оглавление"
                 aria-label="Оглавление"
               >
@@ -2932,7 +2927,7 @@
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.75"
+                  stroke-width="var(--stroke-18)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -2952,7 +2947,7 @@
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="1.75"
+                stroke-width="var(--stroke-18)"
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 aria-hidden="true"
@@ -3056,7 +3051,7 @@
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="1.75"
+                      stroke-width="var(--stroke-18)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
@@ -3182,7 +3177,7 @@
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="1.95"
+                    stroke-width="var(--stroke-16)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -3229,7 +3224,7 @@
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.95"
+                  stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -3250,7 +3245,7 @@
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="var(--subtle)"
-                stroke-width="2.6"
+                stroke-width="var(--stroke-12)"
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 aria-hidden="true"
@@ -3277,7 +3272,7 @@
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.95"
+                  stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -3368,7 +3363,7 @@
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="1.95"
+                stroke-width="var(--stroke-16)"
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 aria-hidden="true"
@@ -3424,7 +3419,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -3439,7 +3434,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -3454,7 +3449,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -3469,7 +3464,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -3482,7 +3477,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -3499,7 +3494,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -3513,7 +3508,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -3528,7 +3523,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -3621,7 +3616,7 @@
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.95"
+                  stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -3647,7 +3642,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="var(--surface)"
-                        stroke-width="3"
+                        stroke-width="var(--stroke-10)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
@@ -3661,7 +3656,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.95"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
@@ -3677,7 +3672,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.95"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
@@ -3694,7 +3689,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.95"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
@@ -3709,7 +3704,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.95"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
@@ -3808,7 +3803,7 @@
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.95"
+                  stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -3878,7 +3873,7 @@
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="1.75"
+                      stroke-width="var(--stroke-18)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
@@ -3954,7 +3949,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -3970,7 +3965,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -3978,7 +3973,7 @@
                               <path d="m5 12 4.5 4.5L19 7"></path></svg></span></sc-if
                         ><button
                           onClick="{{f.remove}}"
-                          class="icon-btn qx tip tip-bl"
+                          class="icon-btn tip tip-bl"
                           data-tip="Убрать из списка"
                           aria-label="Убрать из списка"
                           style="width: 26px; height: 26px"
@@ -3989,7 +3984,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -4021,7 +4016,7 @@
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="var(--subtle)"
-                    stroke-width="1.95"
+                    stroke-width="var(--stroke-16)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -4141,7 +4136,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="3"
+                          stroke-width="var(--stroke-10)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -4151,7 +4146,7 @@
                     ><sc-for list="{{up.areasSug}}" as="c" hint-placeholder-count="2"
                       ><button
                         onClick="{{c.add}}"
-                        class="sug tip tip-t"
+                        class="chip src-sug tip tip-t"
                         data-tip="Предложено по содержанию · добавить"
                       >
                         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
@@ -4170,7 +4165,7 @@
                             d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
                             fill="var(--accent)"
                             stroke="var(--accent)"
-                            stroke-width="1.6"
+                            stroke-width="var(--stroke-24)"
                             stroke-linejoin="round"
                           ></path>
                           <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle></svg
@@ -4184,7 +4179,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="2.6"
+                          stroke-width="var(--stroke-12)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -4213,7 +4208,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="var(--faint)"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -4255,7 +4250,7 @@
                                       viewBox="0 0 24 24"
                                       fill="none"
                                       stroke="var(--surface)"
-                                      stroke-width="3"
+                                      stroke-width="var(--stroke-10)"
                                       stroke-linecap="round"
                                       stroke-linejoin="round"
                                       aria-hidden="true"
@@ -4297,15 +4292,15 @@
                             >
                           </div>
                           <sc-if value="{{ap.canCreate}}" hint-placeholder-val="{{ false }}"
-                            ><div style="padding: 4px; border-top: 1px solid var(--fill)">
-                              <button onClick="{{apCreate}}" class="pick-foot">
+                            ><div class="picker-foot">
+                              <button onClick="{{apCreate}}" class="row" type="button">
                                 <svg
                                   width="16"
                                   height="16"
                                   viewBox="0 0 24 24"
                                   fill="none"
                                   stroke="var(--accent-ink)"
-                                  stroke-width="1.95"
+                                  stroke-width="var(--stroke-16)"
                                   stroke-linecap="round"
                                   stroke-linejoin="round"
                                   aria-hidden="true"
@@ -4336,7 +4331,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="3"
+                          stroke-width="var(--stroke-10)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -4346,7 +4341,7 @@
                     ><sc-for list="{{up.tagsSug}}" as="c" hint-placeholder-count="2"
                       ><button
                         onClick="{{c.add}}"
-                        class="sug tip tip-t"
+                        class="chip src-sug tip tip-t"
                         data-tip="Предложено по содержанию · добавить"
                       >
                         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
@@ -4365,7 +4360,7 @@
                             d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
                             fill="var(--accent)"
                             stroke="var(--accent)"
-                            stroke-width="1.6"
+                            stroke-width="var(--stroke-24)"
                             stroke-linejoin="round"
                           ></path>
                           <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle></svg
@@ -4379,7 +4374,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="2.6"
+                          stroke-width="var(--stroke-12)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -4408,7 +4403,7 @@
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="var(--faint)"
-                              stroke-width="1.95"
+                              stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
@@ -4450,7 +4445,7 @@
                                       viewBox="0 0 24 24"
                                       fill="none"
                                       stroke="var(--surface)"
-                                      stroke-width="3"
+                                      stroke-width="var(--stroke-10)"
                                       stroke-linecap="round"
                                       stroke-linejoin="round"
                                       aria-hidden="true"
@@ -4492,15 +4487,15 @@
                             >
                           </div>
                           <sc-if value="{{ap.canCreate}}" hint-placeholder-val="{{ false }}"
-                            ><div style="padding: 4px; border-top: 1px solid var(--fill)">
-                              <button onClick="{{apCreate}}" class="pick-foot">
+                            ><div class="picker-foot">
+                              <button onClick="{{apCreate}}" class="row" type="button">
                                 <svg
                                   width="16"
                                   height="16"
                                   viewBox="0 0 24 24"
                                   fill="none"
                                   stroke="var(--accent-ink)"
-                                  stroke-width="1.95"
+                                  stroke-width="var(--stroke-16)"
                                   stroke-linecap="round"
                                   stroke-linejoin="round"
                                   aria-hidden="true"
@@ -4592,7 +4587,7 @@
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="1.95"
+                    stroke-width="var(--stroke-16)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -4608,7 +4603,7 @@
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="1.95"
+                    stroke-width="var(--stroke-16)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -4625,7 +4620,7 @@
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="1.95"
+                    stroke-width="var(--stroke-16)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -4640,7 +4635,7 @@
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="1.95"
+                    stroke-width="var(--stroke-16)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -4676,7 +4671,7 @@
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.95"
+                  stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -4720,7 +4715,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="3"
+                        stroke-width="var(--stroke-10)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
@@ -4735,7 +4730,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="2.6"
+                        stroke-width="var(--stroke-12)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
@@ -4764,7 +4759,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="var(--faint)"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -4806,7 +4801,7 @@
                                     viewBox="0 0 24 24"
                                     fill="none"
                                     stroke="var(--surface)"
-                                    stroke-width="3"
+                                    stroke-width="var(--stroke-10)"
                                     stroke-linecap="round"
                                     stroke-linejoin="round"
                                     aria-hidden="true"
@@ -4846,15 +4841,15 @@
                           >
                         </div>
                         <sc-if value="{{ap.canCreate}}" hint-placeholder-val="{{ false }}"
-                          ><div style="padding: 4px; border-top: 1px solid var(--fill)">
-                            <button onClick="{{apCreate}}" class="pick-foot">
+                          ><div class="picker-foot">
+                            <button onClick="{{apCreate}}" class="row" type="button">
                               <svg
                                 width="16"
                                 height="16"
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 stroke="var(--accent-ink)"
-                                stroke-width="1.95"
+                                stroke-width="var(--stroke-16)"
                                 stroke-linecap="round"
                                 stroke-linejoin="round"
                                 aria-hidden="true"
@@ -4885,7 +4880,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="3"
+                        stroke-width="var(--stroke-10)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
@@ -4900,7 +4895,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="2.6"
+                        stroke-width="var(--stroke-12)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
@@ -4929,7 +4924,7 @@
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="var(--faint)"
-                            stroke-width="1.95"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -4971,7 +4966,7 @@
                                     viewBox="0 0 24 24"
                                     fill="none"
                                     stroke="var(--surface)"
-                                    stroke-width="3"
+                                    stroke-width="var(--stroke-10)"
                                     stroke-linecap="round"
                                     stroke-linejoin="round"
                                     aria-hidden="true"
@@ -5011,15 +5006,15 @@
                           >
                         </div>
                         <sc-if value="{{ap.canCreate}}" hint-placeholder-val="{{ false }}"
-                          ><div style="padding: 4px; border-top: 1px solid var(--fill)">
-                            <button onClick="{{apCreate}}" class="pick-foot">
+                          ><div class="picker-foot">
+                            <button onClick="{{apCreate}}" class="row" type="button">
                               <svg
                                 width="16"
                                 height="16"
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 stroke="var(--accent-ink)"
-                                stroke-width="1.95"
+                                stroke-width="var(--stroke-16)"
                                 stroke-linecap="round"
                                 stroke-linejoin="round"
                                 aria-hidden="true"
@@ -5059,7 +5054,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.95"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
@@ -5124,7 +5119,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.95"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
@@ -5144,7 +5139,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.95"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
@@ -5187,7 +5182,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -5203,7 +5198,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -5220,7 +5215,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -5235,7 +5230,7 @@
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="1.95"
+                          stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -5281,7 +5276,7 @@
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.95"
+                  stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -5581,7 +5576,7 @@
           const nOk = queue.filter((f) => !f.err).length, nErr = queue.filter((f) => f.err).length;
           const files = st.mode === 'files';
           const chipsOf = (selKey, sugKey, isArea) => ({
-            sel: st[selKey].filter(isArea ? areaOf : tagOf).map((k) => { const o = isArea ? areaOf(k) : tagOf(k); return { name: o.name, label: isArea ? o.name : '#' + o.name, cls: isArea ? 'area' : 'tag', remove: () => this.setState({ [selKey]: this.state[selKey].filter((x) => x !== k) }) }; }),
+            sel: st[selKey].filter(isArea ? areaOf : tagOf).map((k) => { const o = isArea ? areaOf(k) : tagOf(k); return { name: o.name, label: isArea ? o.name : '#' + o.name, cls: isArea ? 'chip chip-mention' : 'chip chip-tag', remove: () => this.setState({ [selKey]: this.state[selKey].filter((x) => x !== k) }) }; }),
             sug: st[sugKey].filter(isArea ? areaOf : tagOf).map((k) => { const o = isArea ? areaOf(k) : tagOf(k); return { label: isArea ? o.name : '#' + o.name, add: () => this.setState({ [selKey]: [...this.state[selKey], k], [sugKey]: this.state[sugKey].filter((x) => x !== k) }) }; }) });
           const ca = chipsOf('upAreas', 'upAreasSug', true), ct = chipsOf('upTags', 'upTagsSug', false);
           const up = { isFiles: files, isLink: !files, filesCls: files ? 'seg-btn is-on' : '', linkCls: files ? '' : 'seg-btn is-on', queue, hasQueue: queue.length > 0,
@@ -5593,8 +5588,8 @@
             cantSubmit: files ? nOk === 0 : !/^https?:\/\/\S+\.\S+/.test(st.url) };
           // settings dialog
           const set = setSrc ? { ...kf(setSrc.kind), icColor: KCOL[setSrc.kind], kindLabel: KIND_LABEL[setSrc.kind] + ' · ' + setSrc.meta.split(' · ').slice(0, 2).join(' · '), name: setSrc.name,
-            areas: setSrc.areas.map((k) => ({ name: areaOf(k).name, label: areaOf(k).name, cls: 'area', remove: () => editSrc(setSrc.id, { areas: setSrc.areas.filter((x) => x !== k) }) })),
-            tags: setSrc.tags.map((k) => ({ name: tagOf(k).name, label: '#' + tagOf(k).name, cls: 'tag', remove: () => editSrc(setSrc.id, { tags: setSrc.tags.filter((x) => x !== k) }) })),
+            areas: setSrc.areas.map((k) => ({ name: areaOf(k).name, label: areaOf(k).name, cls: 'chip chip-mention', remove: () => editSrc(setSrc.id, { areas: setSrc.areas.filter((x) => x !== k) }) })),
+            tags: setSrc.tags.map((k) => ({ name: tagOf(k).name, label: '#' + tagOf(k).name, cls: 'chip chip-tag', remove: () => editSrc(setSrc.id, { tags: setSrc.tags.filter((x) => x !== k) }) })),
             isLink: setSrc.kind === 'link', isFile: setSrc.kind === 'file', isSaved: setSrc.kind === 'chat' || setSrc.kind === 'doc',
             freq: FREQ_SET.map(([k, l]) => ({ l, on: (setSrc.freq || 'manual') === k, cls: (setSrc.freq || 'manual') === k ? 'seg-btn is-on' : '', pick: () => editSrc(setSrc.id, { freq: k }) })),
             checked: (setSrc.freq || 'manual') === 'manual' ? 'Последняя проверка 21 окт.' : 'Проверено сегодня в 09:12 · изменений нет',
@@ -5705,7 +5700,7 @@
                 return { l, on, pad: lv === 1 ? 10 : 24, weight: lv === 1 ? 600 : on ? 500 : 400, bg: on ? 'var(--rail)' : 'transparent', fg: 'var(--ink)',
                   go: () => { if (st.view === 'source') this.setState({ view: 'visual' }); setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); this.setState({ tocAt: id, tocOpen: false }); } }; }); })(),
             islVer: st.hvSel !== null ? 'v' + vSel.n : cur.ver, islVerFg: st.hvSel !== null && vSel !== vCur ? 'var(--accent-ink)' : 'var(--ink)', islVerBg: st.hvSel !== null && vSel !== vCur ? 'var(--accent-tint)' : 'transparent',
-            hist: st.hist, viewing: st.hvSel !== null, noView: st.hvSel === null, histBtnCls: 'ib tip tip-b' + (st.hpop === 'head' ? ' is-on' : ''),
+            hist: st.hist, viewing: st.hvSel !== null, noView: st.hvSel === null, histBtnCls: 'icon-btn tip tip-b' + (st.hpop === 'head' ? ' is-on' : ''),
             islMenu, islMenuOn: st.islMenu, toggleIslMenu: () => this.setState({ islMenu: !st.islMenu, hpop: null }), closeIslMenu: () => this.setState({ islMenu: false }),
             hpopHead: st.hpop === 'head', hpopIsl: st.hpop === 'isl', closeHPop: () => this.setState({ hpop: null }),
             toggleHPopHead: () => this.setState({ hpop: st.hpop === 'head' ? null : 'head' }), toggleHPopIsl: () => this.setState({ hpop: st.hpop === 'isl' ? null : 'isl' }),
