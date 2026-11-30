@@ -67,6 +67,9 @@ async function ensureDesignFonts() {
     });
   }
   await document.fonts.ready;
+  if (document.fonts.size === 0) {
+    throw new Error("document.fonts пуст — локальные @font-face не подключились");
+  }
   const sample = "Сохранить Ctrl + K [1]";
   const requiredFaces = [
     "400 14px Inter",
@@ -408,7 +411,7 @@ async function shootArtboards(browser) {
             }
           }),
       );
-      const snapshot = await frame.locator("html").evaluate((fontsCss) => {
+      const snapshot = await frame.locator("html").evaluate((_el, fontsCss) => {
         const scrolls = [];
         for (const el of document.querySelectorAll("*")) {
           if ([...el.attributes].some((attr) => attr.name.startsWith("data-baoyu"))) {
