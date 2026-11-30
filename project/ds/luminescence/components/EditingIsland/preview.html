@@ -1,0 +1,166 @@
+<!-- @dsCard group="Редактор" height=160 -->
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>EditingIsland</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="../bundle.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: var(--space-5) var(--space-6);
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-shot="toolbar">
+      <div class="island" role="toolbar" aria-label="Форматирование выделенного текста">
+        <button class="island-btn" type="button" aria-label="Быстрые действия ИИ">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <radialGradient id="ei-g-1" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="var(--accent-glow)" stop-opacity="0.55" />
+                <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="12" cy="12" r="11" fill="url(#ei-g-1)" />
+            <path
+              d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
+              fill="var(--accent)"
+              stroke="var(--accent)"
+              stroke-width="var(--stroke-16)"
+              stroke-linejoin="round"
+            />
+            <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)" />
+          </svg>
+        </button>
+        <button class="island-btn" type="button" aria-label="Комментарий">
+          <svg
+            class="icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="var(--stroke-16)"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+            />
+          </svg>
+        </button>
+        <span class="divider-v" aria-hidden="true"></span>
+        <button class="island-btn" type="button" aria-label="Вставить">
+          <svg
+            class="icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="var(--stroke-16)"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14" />
+            <path d="M12 5v14" />
+          </svg>
+        </button>
+        <button class="island-btn" type="button" aria-label="Стиль">
+          Тт
+          <svg
+            class="icon"
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="var(--stroke-12)"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <span class="divider-v" aria-hidden="true"></span>
+        <button class="island-btn is-bold" type="button" aria-label="Жирный">B</button>
+        <button class="island-btn is-italic" type="button" aria-label="Курсив">I</button>
+        <button class="island-btn is-underline" type="button" aria-label="Подчёркнутый">U</button>
+        <button class="island-btn is-strike" type="button" aria-label="Зачёркнутый">S</button>
+        <button class="island-btn is-code" type="button" aria-label="Код">{}</button>
+        <span class="divider-v" aria-hidden="true"></span>
+        <button class="island-btn" type="button" aria-label="Список">
+          <svg
+            class="icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="var(--stroke-16)"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 5h.01" />
+            <path d="M3 12h.01" />
+            <path d="M3 19h.01" />
+            <path d="M8 5h13" />
+            <path d="M8 12h13" />
+            <path d="M8 19h13" />
+          </svg>
+          <svg
+            class="icon"
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="var(--stroke-12)"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <span class="divider-v" aria-hidden="true"></span>
+        <button class="island-btn" type="button" aria-label="Ссылка">
+          <svg
+            class="icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="var(--stroke-16)"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+        </button>
+        <button class="island-btn is-cite" type="button" aria-label="Ссылка на источник">
+          [1]
+        </button>
+      </div>
+    </div>
+  </body>
+</html>

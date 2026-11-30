@@ -1,0 +1,195 @@
+<!-- @dsCard group="Поиск и ввод" height=360 -->
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Participants</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../bundle.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: var(--space-5) var(--space-6);
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      .showcase-grid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--space-6);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="showcase-grid">
+      <div data-shot="with-members">
+        <div class="pop participants" role="dialog" aria-label="В этом чате">
+          <div class="participants-label">Оркестратор</div>
+          <div class="row">
+            <span class="tile tile-md tone-accent" aria-hidden="true">Н</span>
+            <span class="row-stack">
+              <span class="row-title">Научный руководитель</span>
+              <span class="row-sub">Ведёт курсовую · Sonnet 5.5</span>
+            </span>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Сменить оркестратора">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m3 16 4 4 4-4" />
+                <path d="M7 20V4" />
+                <path d="m21 8-4-4-4 4" />
+                <path d="M17 4v16" />
+              </svg>
+            </button>
+          </div>
+          <hr class="divider" />
+          <div class="participants-label">Участники</div>
+          <div class="row">
+            <span class="tile tile-md tone-info" aria-hidden="true">М</span>
+            <span class="row-stack">
+              <span class="row-title">Методолог</span>
+              <span class="row-sub">позвал Научный руководитель</span>
+            </span>
+            <button
+              class="icon-btn icon-btn-sm"
+              type="button"
+              aria-label="Убрать Методолога из чата"
+            >
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="row">
+            <span class="tile tile-md tone-success" aria-hidden="true">К</span>
+            <span class="row-stack">
+              <span class="row-title">Нормоконтролёр</span>
+            </span>
+            <button
+              class="icon-btn icon-btn-sm"
+              type="button"
+              aria-label="Убрать Нормоконтролёра из чата"
+            >
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <hr class="divider" />
+          <button class="participants-invite" type="button">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="M12 5v14" />
+            </svg>
+            <span>Позвать агента</span>
+            <kbd class="kbd">@</kbd>
+          </button>
+        </div>
+      </div>
+
+      <div data-shot="orchestrator-only">
+        <div class="pop participants" role="dialog" aria-label="В этом чате">
+          <div class="participants-label">Оркестратор</div>
+          <div class="row">
+            <span class="tile tile-md tone-accent" aria-hidden="true">Н</span>
+            <span class="row-stack">
+              <span class="row-title">Научный руководитель</span>
+              <span class="row-sub">Ведёт курсовую · Sonnet 5.5</span>
+            </span>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Сменить оркестратора">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m3 16 4 4 4-4" />
+                <path d="M7 20V4" />
+                <path d="m21 8-4-4-4 4" />
+                <path d="M17 4v16" />
+              </svg>
+            </button>
+          </div>
+          <hr class="divider" />
+          <button class="participants-invite" type="button">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="M12 5v14" />
+            </svg>
+            <span>Позвать агента</span>
+            <kbd class="kbd">@</kbd>
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

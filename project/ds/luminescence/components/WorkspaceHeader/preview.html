@@ -1,4 +1,4 @@
-<!-- @dsCard group="Навигация" height=330 -->
+<!-- @dsCard group="Навигация" height=420 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -12,7 +12,7 @@
     <style>
       body {
         margin: 0;
-        padding: var(--space-4) 0 var(--space-5);
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -23,80 +23,15 @@
       .showcase-stack {
         display: flex;
         flex-direction: column;
-        gap: var(--space-6);
+        gap: var(--space-5);
       }
     </style>
   </head>
   <body>
     <div class="showcase-stack">
-      <div data-shot="loose-chat">
-        <header class="wh" aria-label="Как оформить список литературы">
-          <button class="icon-btn icon-btn-toolbar" type="button" aria-label="Скрыть панель">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect width="18" height="18" x="3" y="3" rx="2" />
-              <path d="M9 3v18" />
-            </svg>
-          </button>
-          <span class="wh-title">Как оформить список литературы</span>
-          <button class="icon-btn icon-btn-toolbar" type="button" aria-label="Настройки чата">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M10 5H3" />
-              <path d="M12 19H3" />
-              <path d="M14 3v4" />
-              <path d="M16 17v4" />
-              <path d="M21 12h-9" />
-              <path d="M21 19h-5" />
-              <path d="M21 5h-7" />
-              <path d="M8 10v4" />
-              <path d="M8 12H3" />
-            </svg>
-          </button>
-          <button class="icon-btn icon-btn-toolbar" type="button" aria-label="Ещё">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="1" />
-              <circle cx="19" cy="12" r="1" />
-              <circle cx="5" cy="12" r="1" />
-            </svg>
-          </button>
-        </header>
-      </div>
-
       <div data-shot="folder-document">
         <header class="wh" aria-label="Глава 1. Обзор литературы.md">
-          <button class="icon-btn icon-btn-toolbar" type="button" aria-label="Скрыть панель">
+          <button class="icon-btn" type="button" aria-label="Скрыть панель">
             <svg
               class="icon"
               width="18"
@@ -113,17 +48,37 @@
               <path d="M9 3v18" />
             </svg>
           </button>
-          <span class="tile tile-xs tone-wait" aria-hidden="true">M</span>
-          <span class="wh-title">ML-курсовая / Глава 1. Обзор литературы.md</span>
-          <span class="status status-done" aria-label="Сохранено">
+          <span class="wh-path">
+            <span class="wh-scope">Главы</span>
+            <span class="wh-sep" aria-hidden="true">/</span>
+            <span class="wh-name">
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+              </svg>
+              <span class="wh-name-text">Глава 1. Обзор литературы.md</span>
+            </span>
+          </span>
+          <span class="wh-status" title="Сохранено">
             <svg
               class="icon"
-              width="14"
-              height="14"
+              width="16"
+              height="16"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="var(--stroke-14)"
+              stroke-width="var(--stroke-16)"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
@@ -131,11 +86,52 @@
               <path d="M20 6 9 17l-5-5" />
             </svg>
           </span>
-          <div class="seg" role="tablist" aria-label="Режим документа">
-            <button type="button" class="is-on" role="tab" aria-selected="true">Документ</button>
-            <button type="button" role="tab" aria-selected="false">Markdown</button>
+          <div class="seg" role="radiogroup" aria-label="Вид">
+            <button
+              type="button"
+              class="is-on"
+              role="radio"
+              aria-checked="true"
+              aria-label="Визуальный режим"
+            >
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 5H3" />
+                <path d="M15 12H3" />
+                <path d="M17 19H3" />
+              </svg>
+            </button>
+            <button type="button" role="radio" aria-checked="false" aria-label="Исходный Markdown">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2.5" y="5" width="19" height="14" rx="3" />
+                <path d="M6 15V9l2.5 3L11 9v6" />
+                <path d="M15.5 9v6" />
+                <path d="m13.5 13 2 2 2-2" />
+              </svg>
+            </button>
           </div>
-          <button class="icon-btn icon-btn-toolbar" type="button" aria-label="Ещё">
+          <button class="icon-btn" type="button" aria-label="Оглавление">
             <svg
               class="icon"
               width="18"
@@ -148,9 +144,157 @@
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <circle cx="12" cy="12" r="1" />
-              <circle cx="19" cy="12" r="1" />
-              <circle cx="5" cy="12" r="1" />
+              <path d="M3 5h.01" />
+              <path d="M3 12h.01" />
+              <path d="M3 19h.01" />
+              <path d="M8 5h13" />
+              <path d="M8 12h13" />
+              <path d="M8 19h13" />
+            </svg>
+          </button>
+          <button class="icon-btn" type="button" aria-label="Чат папки">
+            <svg
+              class="icon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-18)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M15 3v18" />
+            </svg>
+          </button>
+        </header>
+      </div>
+
+      <div data-shot="folder-chat">
+        <header class="wh" aria-label="Обзор источников">
+          <button class="icon-btn" type="button" aria-label="Скрыть панель">
+            <svg
+              class="icon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-18)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M9 3v18" />
+            </svg>
+          </button>
+          <span class="wh-path">
+            <span class="wh-scope">ML-курсовая</span>
+            <span class="wh-sep" aria-hidden="true">/</span>
+            <span class="wh-name">
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+                />
+              </svg>
+              <span class="wh-name-text">Обзор источников</span>
+            </span>
+          </span>
+          <span class="wh-avatars" aria-label="Участники: Редактор и Научный руководитель">
+            <span class="tile tile-xs tone-info" aria-hidden="true">Р</span>
+            <span class="tile tile-xs tone-accent" aria-hidden="true">Н</span>
+          </span>
+          <button class="icon-btn" type="button" aria-label="Настройки чата">
+            <svg
+              class="icon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-18)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M15 3v18" />
+            </svg>
+          </button>
+        </header>
+      </div>
+
+      <div data-shot="loose-chat">
+        <header class="wh" aria-label="Как оформить список литературы">
+          <button class="icon-btn" type="button" aria-label="Показать панель">
+            <svg
+              class="icon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-18)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M9 3v18" />
+            </svg>
+          </button>
+          <span class="wh-path">
+            <span class="wh-scope">Без папки</span>
+            <span class="wh-sep" aria-hidden="true">/</span>
+            <span class="wh-name">
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+                />
+              </svg>
+              <span class="wh-name-text">Как оформить список литературы</span>
+            </span>
+          </span>
+          <button class="icon-btn" type="button" aria-label="Настройки чата">
+            <svg
+              class="icon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-18)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M15 3v18" />
             </svg>
           </button>
         </header>
@@ -158,7 +302,7 @@
 
       <div data-shot="source">
         <header class="wh" aria-label="Систематический обзор RAG-систем.pdf">
-          <button class="icon-btn icon-btn-toolbar" type="button" aria-label="Скрыть панель">
+          <button class="icon-btn" type="button" aria-label="Скрыть панель">
             <svg
               class="icon"
               width="18"
@@ -175,13 +319,90 @@
               <path d="M9 3v18" />
             </svg>
           </button>
-          <span class="tile tile-xs ext tone-pdf" aria-hidden="true">PDF</span>
-          <span class="wh-title">Систематический обзор RAG-систем.pdf</span>
-          <div class="seg" role="tablist" aria-label="Режим источника">
-            <button type="button" class="is-on" role="tab" aria-selected="true">Текст</button>
-            <button type="button" role="tab" aria-selected="false">Заметки</button>
+          <span class="wh-path">
+            <span class="wh-scope">Источники</span>
+            <span class="wh-sep" aria-hidden="true">/</span>
+            <span class="wh-name">
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+              </svg>
+              <span class="wh-name-text">Систематический обзор RAG-систем.pdf</span>
+            </span>
+          </span>
+          <span class="wh-status" title="Все правки сохранены">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </span>
+          <div class="seg" role="radiogroup" aria-label="Вид">
+            <button
+              type="button"
+              class="is-on"
+              role="radio"
+              aria-checked="true"
+              aria-label="Визуальный режим"
+            >
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 5H3" />
+                <path d="M15 12H3" />
+                <path d="M17 19H3" />
+              </svg>
+            </button>
+            <button type="button" role="radio" aria-checked="false" aria-label="Исходный Markdown">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2.5" y="5" width="19" height="14" rx="3" />
+                <path d="M6 15V9l2.5 3L11 9v6" />
+                <path d="M15.5 9v6" />
+                <path d="m13.5 13 2 2 2-2" />
+              </svg>
+            </button>
           </div>
-          <button class="icon-btn icon-btn-toolbar" type="button" aria-label="Ещё">
+          <button class="icon-btn" type="button" aria-label="Оглавление">
             <svg
               class="icon"
               width="18"
@@ -194,9 +415,12 @@
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <circle cx="12" cy="12" r="1" />
-              <circle cx="19" cy="12" r="1" />
-              <circle cx="5" cy="12" r="1" />
+              <path d="M3 5h.01" />
+              <path d="M3 12h.01" />
+              <path d="M3 19h.01" />
+              <path d="M8 5h13" />
+              <path d="M8 12h13" />
+              <path d="M8 19h13" />
             </svg>
           </button>
         </header>
@@ -204,7 +428,7 @@
 
       <div data-shot="agent">
         <header class="wh" aria-label="Аналитик литературы">
-          <button class="icon-btn icon-btn-toolbar" type="button" aria-label="Скрыть панель">
+          <button class="icon-btn" type="button" aria-label="Скрыть панель">
             <svg
               class="icon"
               width="18"
@@ -221,10 +445,16 @@
               <path d="M9 3v18" />
             </svg>
           </button>
-          <span class="tile tile-xs tone-accent" aria-hidden="true">А</span>
-          <span class="wh-title">Аналитик литературы</span>
+          <span class="wh-path">
+            <span class="wh-scope">Мои агенты</span>
+            <span class="wh-sep" aria-hidden="true">/</span>
+            <span class="wh-name">
+              <span class="tile tile-xs tone-accent" aria-hidden="true">А</span>
+              <span class="wh-name-text">Аналитик литературы</span>
+            </span>
+          </span>
           <button class="btn btn-fill btn-sm" type="button">Опубликовать</button>
-          <button class="icon-btn icon-btn-toolbar" type="button" aria-label="Ещё">
+          <button class="icon-btn" type="button" aria-label="Ещё">
             <svg
               class="icon"
               width="18"
@@ -238,8 +468,8 @@
               aria-hidden="true"
             >
               <circle cx="12" cy="12" r="1" />
-              <circle cx="19" cy="12" r="1" />
-              <circle cx="5" cy="12" r="1" />
+              <circle cx="12" cy="5" r="1" />
+              <circle cx="12" cy="19" r="1" />
             </svg>
           </button>
         </header>

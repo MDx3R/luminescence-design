@@ -1,4 +1,4 @@
-<!-- @dsCard group="Навигация" height=560 -->
+<!-- @dsCard group="Навигация" height=980 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -20,7 +20,7 @@
           system-ui,
           sans-serif;
       }
-      .showcase-grid {
+      .showcase-row {
         display: flex;
         flex-wrap: wrap;
         align-items: flex-start;
@@ -29,12 +29,132 @@
     </style>
   </head>
   <body>
-    <div class="showcase-grid">
-      <div data-shot="folder-zones">
-        <aside class="sidebar" aria-label="Папки и чаты">
+    <div class="showcase-row">
+      <div data-shot="folder-chats">
+        <aside class="sidebar" aria-label="Панель папки">
           <div class="sidebar-head">
-            <span class="tile tile-sm tone-accent" aria-hidden="true">M</span>
+            <span class="tile tile-md tone-accent" aria-hidden="true">M</span>
             <span class="sidebar-title">ML-курсовая</span>
+            <svg
+              class="icon"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-12)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Настройки папки">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M10 5H3" />
+                <path d="M12 19H3" />
+                <path d="M14 3v4" />
+                <path d="M16 17v4" />
+                <path d="M21 12h-9" />
+                <path d="M21 19h-5" />
+                <path d="M21 5h-7" />
+                <path d="M8 10v4" />
+                <path d="M8 12H3" />
+              </svg>
+            </button>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Поиск">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m21 21-4.34-4.34" />
+                <circle cx="11" cy="11" r="8" />
+              </svg>
+            </button>
+          </div>
+          <div class="sidebar-banner">
+            <span class="spin" aria-hidden="true"></span>
+            <span class="sidebar-banner-text">Аналитик работает в «Идеи для методологии»</span>
+          </div>
+          <div class="sidebar-zones" role="tablist" aria-label="Зоны папки">
+            <button class="row" type="button" role="tab" aria-selected="false">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+              </svg>
+              <span class="row-title">Агенты</span>
+            </button>
+            <button class="row is-on" type="button" role="tab" aria-selected="true">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+                />
+              </svg>
+              <span class="row-title">Чаты</span>
+            </button>
+            <button class="row" type="button" role="tab" aria-selected="false">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+              </svg>
+              <span class="row-title">Документы</span>
+            </button>
+          </div>
+          <hr class="divider" />
+          <div class="sidebar-pane-head">
+            <span>Чаты</span>
             <button class="icon-btn icon-btn-sm" type="button" aria-label="Новый чат">
               <svg
                 class="icon"
@@ -53,8 +173,92 @@
               </svg>
             </button>
           </div>
-          <div class="sidebar-zones">
-            <button class="row is-on" type="button">
+          <div class="sidebar-list">
+            <div class="sidebar-group">Закреплённые</div>
+            <div class="picker-frow">
+              <button class="row is-on" type="button">
+                <span class="row-title">Обзор источников</span>
+                <span class="spin" aria-label="Работает"></span>
+              </button>
+            </div>
+            <div class="sidebar-group">Сегодня</div>
+            <div class="picker-frow is-hover">
+              <button class="row" type="button">
+                <span class="row-title">Идеи для методологии</span>
+              </button>
+              <button class="picker-pin" type="button" aria-label="Закрепить">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 17v5" />
+                  <path
+                    d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
+                  />
+                </svg>
+              </button>
+              <button class="picker-dots" type="button" aria-label="Действия">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="1" />
+                  <circle cx="19" cy="12" r="1" />
+                  <circle cx="5" cy="12" r="1" />
+                </svg>
+              </button>
+            </div>
+            <div class="picker-frow">
+              <button class="row" type="button">
+                <span class="row-title">План введения</span>
+              </button>
+            </div>
+            <div class="picker-frow">
+              <button class="row" type="button">
+                <span class="row-title">Сравнение метрик</span>
+              </button>
+            </div>
+            <button class="sidebar-more" type="button">Ещё 4</button>
+          </div>
+        </aside>
+      </div>
+
+      <div data-shot="folder-documents">
+        <aside class="sidebar" aria-label="Документы папки">
+          <div class="sidebar-head">
+            <span class="tile tile-md tone-accent" aria-hidden="true">M</span>
+            <span class="sidebar-title">ML-курсовая</span>
+            <svg
+              class="icon"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-12)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Поиск">
               <svg
                 class="icon"
                 width="16"
@@ -67,15 +271,31 @@
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <rect width="7" height="7" x="3" y="3" rx="1" />
-                <rect width="7" height="7" x="14" y="3" rx="1" />
-                <rect width="7" height="7" x="14" y="14" rx="1" />
-                <rect width="7" height="7" x="3" y="14" rx="1" />
+                <path d="m21 21-4.34-4.34" />
+                <circle cx="11" cy="11" r="8" />
               </svg>
-              <span class="row-title">Все чаты и документы</span>
-              <span class="row-meta">9</span>
             </button>
-            <button class="row" type="button">
+          </div>
+          <div class="sidebar-zones" role="tablist" aria-label="Зоны папки">
+            <button class="row" type="button" role="tab" aria-selected="false">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+              </svg>
+              <span class="row-title">Агенты</span>
+            </button>
+            <button class="row" type="button" role="tab" aria-selected="false">
               <svg
                 class="icon"
                 width="16"
@@ -93,9 +313,8 @@
                 />
               </svg>
               <span class="row-title">Чаты</span>
-              <span class="row-meta">5</span>
             </button>
-            <button class="row" type="button">
+            <button class="row is-on" type="button" role="tab" aria-selected="true">
               <svg
                 class="icon"
                 width="16"
@@ -112,13 +331,12 @@
                 <path d="M14 2v4a2 2 0 0 0 2 2h4" />
               </svg>
               <span class="row-title">Документы</span>
-              <span class="row-meta">4</span>
             </button>
           </div>
           <hr class="divider" />
-          <div class="sidebar-section">Закреплённые</div>
-          <div class="sidebar-list">
-            <button class="row" type="button">
+          <div class="sidebar-pane-head">
+            <span>Документы</span>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Новый документ">
               <svg
                 class="icon"
                 width="16"
@@ -131,14 +349,14 @@
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <path
-                  d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-                />
+                <path d="M5 12h14" />
+                <path d="M12 5v14" />
               </svg>
-              <span class="row-title">Обзор аналогов</span>
-              <span class="spin" aria-label="Выполняется"></span>
             </button>
-            <button class="row" type="button">
+          </div>
+          <div class="sidebar-list">
+            <div class="sidebar-group">Главы</div>
+            <button class="row is-on" type="button">
               <svg
                 class="icon"
                 width="16"
@@ -156,39 +374,7 @@
               </svg>
               <span class="row-title">Глава 1. Обзор литературы.md</span>
             </button>
-          </div>
-        </aside>
-      </div>
-
-      <div data-shot="folder-tree">
-        <aside class="sidebar" aria-label="Дерево папки">
-          <div class="sidebar-head">
-            <span class="sidebar-title">Папки и чаты</span>
-            <button class="icon-btn icon-btn-sm" type="button" aria-label="Новая папка">
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14" />
-                <path d="M12 5v14" />
-              </svg>
-            </button>
-          </div>
-          <div class="sidebar-section">Папки</div>
-          <div class="sidebar-list">
-            <button class="row is-on" type="button">
-              <span class="tile tile-xs tone-accent" aria-hidden="true">M</span>
-              <span class="row-title">ML-курсовая</span>
-            </button>
-            <button class="row sidebar-indent" type="button">
+            <button class="row" type="button">
               <svg
                 class="icon"
                 width="16"
@@ -204,9 +390,9 @@
                 <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
                 <path d="M14 2v4a2 2 0 0 0 2 2h4" />
               </svg>
-              <span class="row-title">Глава 1. Обзор.md</span>
+              <span class="row-title">Глава 2. Методология.md</span>
             </button>
-            <button class="row sidebar-indent is-hover" type="button">
+            <button class="row" type="button">
               <svg
                 class="icon"
                 width="16"
@@ -219,30 +405,52 @@
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <path
-                  d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-                />
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                <path d="M14 2v4a2 2 0 0 0 2 2h4" />
               </svg>
-              <span class="row-title">Методика оценки</span>
-              <span class="spin" aria-label="Выполняется"></span>
-            </button>
-            <button class="row" type="button">
-              <span class="tile tile-xs tone-wait" aria-hidden="true">В</span>
-              <span class="row-title">ВКР</span>
-            </button>
-            <button class="row" type="button">
-              <span class="tile tile-xs tone-success" aria-hidden="true">С</span>
-              <span class="row-title">Статья в журнал</span>
+              <span class="row-title">Заключение.md</span>
             </button>
           </div>
         </aside>
       </div>
 
-      <div data-shot="sources">
-        <aside class="sidebar" aria-label="Источники">
+      <div data-shot="loose-chats">
+        <aside class="sidebar" aria-label="Чаты без папки">
           <div class="sidebar-head">
-            <span class="sidebar-title">Источники</span>
-            <button class="icon-btn icon-btn-sm" type="button" aria-label="Добавить источник">
+            <span class="picker-loose" aria-hidden="true">
+              <svg
+                class="icon"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-12)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+                />
+              </svg>
+            </span>
+            <span class="sidebar-title">Без папки</span>
+            <svg
+              class="icon"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-12)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Новый чат">
               <svg
                 class="icon"
                 width="16"
@@ -260,8 +468,46 @@
               </svg>
             </button>
           </div>
-          <div class="sidebar-zones">
+          <div class="sidebar-list">
+            <div class="sidebar-group">Закреплённые</div>
             <button class="row is-on" type="button">
+              <span class="row-title">Как оформить список литературы</span>
+            </button>
+            <div class="sidebar-group">Сегодня</div>
+            <button class="row" type="button">
+              <span class="row-title">Перевод аннотации на английский</span>
+            </button>
+            <button class="row" type="button">
+              <span class="row-title">Подбор формулы для F1-меры</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <div data-shot="sources">
+        <aside class="sidebar" aria-label="Источники">
+          <div class="sidebar-head">
+            <span class="sidebar-title">Источники</span>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Поиск">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m21 21-4.34-4.34" />
+                <circle cx="11" cy="11" r="8" />
+              </svg>
+            </button>
+          </div>
+          <div class="sidebar-zones" role="tablist" aria-label="Разделы источников">
+            <button class="row is-on" type="button" role="tab" aria-selected="true">
               <svg
                 class="icon"
                 width="16"
@@ -279,10 +525,9 @@
                   d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
                 />
               </svg>
-              <span class="row-title">Вся библиотека</span>
-              <span class="row-meta">42</span>
+              <span class="row-title">Области</span>
             </button>
-            <button class="row" type="button">
+            <button class="row" type="button" role="tab" aria-selected="false">
               <svg
                 class="icon"
                 width="16"
@@ -301,28 +546,104 @@
                 <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
               </svg>
               <span class="row-title">Теги</span>
-              <span class="row-meta">8</span>
+            </button>
+            <button class="row" type="button" role="tab" aria-selected="false">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                <path d="M3 12a9 3 0 0 0 18 0" />
+              </svg>
+              <span class="row-title">Базы знаний</span>
+            </button>
+            <button class="row" type="button" role="tab" aria-selected="false">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+              </svg>
+              <span class="row-title">Все источники</span>
             </button>
           </div>
           <hr class="divider" />
-          <div class="sidebar-section">Недавние</div>
+          <div class="sidebar-pane-head">
+            <span>Области</span>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Новая область">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="M12 5v14" />
+              </svg>
+            </button>
+          </div>
           <div class="sidebar-list">
-            <button class="row" type="button">
-              <span class="tile tile-xs ext tone-pdf" aria-hidden="true">PDF</span>
-              <span class="row-title">Систематический обзор RAG-систем.pdf</span>
+            <button class="row is-on" type="button">
+              <span class="row-title">Теория</span>
+              <span class="row-meta">14</span>
             </button>
             <button class="row" type="button">
-              <span class="tile tile-xs ext tone-doc" aria-hidden="true">DOC</span>
-              <span class="row-title">Методика оценки.docx</span>
+              <span class="row-title">Методика и ГОСТы</span>
+              <span class="row-meta">9</span>
+            </button>
+            <button class="row" type="button">
+              <span class="row-title">Эксперименты</span>
+              <span class="row-meta">19</span>
             </button>
           </div>
         </aside>
       </div>
 
-      <div data-shot="segmented-list">
+      <div data-shot="my-agents">
         <aside class="sidebar" aria-label="Мои агенты">
           <div class="sidebar-head">
             <span class="sidebar-title">Мои агенты</span>
+            <button class="icon-btn icon-btn-sm" type="button" aria-label="Поиск">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m21 21-4.34-4.34" />
+                <circle cx="11" cy="11" r="8" />
+              </svg>
+            </button>
             <button class="icon-btn icon-btn-sm" type="button" aria-label="Создать агента">
               <svg
                 class="icon"
@@ -341,32 +662,105 @@
               </svg>
             </button>
           </div>
-          <div class="seg" role="tablist" aria-label="Фильтр агентов">
-            <button type="button" class="is-on" role="tab" aria-selected="true">Все</button>
-            <button type="button" role="tab" aria-selected="false">Мои</button>
-            <button type="button" role="tab" aria-selected="false">Общие</button>
+          <div class="seg sidebar-seg" role="radiogroup" aria-label="Фильтр агентов">
+            <button
+              type="button"
+              class="is-on"
+              role="radio"
+              aria-checked="true"
+              aria-label="Все агенты"
+            >
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+            </button>
+            <button type="button" role="radio" aria-checked="false" aria-label="Свои агенты">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </button>
+            <button type="button" role="radio" aria-checked="false" aria-label="Из библиотеки">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 7v14" />
+                <path
+                  d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                />
+              </svg>
+            </button>
           </div>
           <div class="sidebar-list">
+            <div class="sidebar-group">В папках</div>
             <button class="row is-on" type="button">
-              <span class="tile tile-sm tone-accent" aria-hidden="true">А</span>
-              <span class="row-stack">
-                <span class="row-title">Аналитик литературы</span>
-                <span class="row-sub">Sonnet 5.5 · 4 папки</span>
-              </span>
+              <span class="tile tile-xs tone-accent" aria-hidden="true">А</span>
+              <span class="row-title">Аналитик литературы</span>
             </button>
             <button class="row" type="button">
-              <span class="tile tile-sm tone-info" aria-hidden="true">М</span>
-              <span class="row-stack">
-                <span class="row-title">Методолог</span>
-                <span class="row-sub">Opus 5.5 · 2 папки</span>
-              </span>
+              <span class="tile tile-xs tone-info" aria-hidden="true">М</span>
+              <span class="row-title">Методолог</span>
             </button>
+            <div class="sidebar-group">Библиотека</div>
             <button class="row" type="button">
-              <span class="tile tile-sm tone-success" aria-hidden="true">К</span>
-              <span class="row-stack">
-                <span class="row-title">Нормоконтролёр</span>
-                <span class="row-sub">Auto · ГОСТ 7.32</span>
-              </span>
+              <span class="tile tile-xs tone-success" aria-hidden="true">К</span>
+              <span class="row-title">Нормоконтролёр</span>
+            </button>
+          </div>
+          <div class="sidebar-foot">
+            <button class="row" type="button">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+              <span class="row-title">Библиотека агентов</span>
             </button>
           </div>
         </aside>

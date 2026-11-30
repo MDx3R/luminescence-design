@@ -1,4 +1,4 @@
-<!-- @dsCard group="Чат" height=1380 -->
+<!-- @dsCard group="Чат" height=1920 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -6,7 +6,7 @@
     <title>Composer</title>
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="../bundle.css" />
     <style>
@@ -49,15 +49,15 @@
               ></textarea>
             </label>
             <div class="composer-bar">
-              <button class="icon-btn" type="button" aria-label="Прикрепить файл">
+              <button class="icon-btn icon-btn-sm" type="button" aria-label="Прикрепить файл">
                 <svg
                   class="icon"
-                  width="18"
-                  height="18"
+                  width="16"
+                  height="16"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="var(--stroke-18)"
+                  stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -67,7 +67,7 @@
                   />
                 </svg>
               </button>
-              <button class="chip composer-chip" type="button">
+              <button class="composer-chip" type="button">
                 <svg
                   class="icon"
                   width="16"
@@ -102,7 +102,7 @@
                 </svg>
               </button>
               <div class="composer-right">
-                <button class="chip composer-chip is-auto" type="button">
+                <button class="composer-chip is-auto" type="button">
                   Auto
                   <svg
                     class="icon"
@@ -119,15 +119,15 @@
                     <path d="m6 9 6 6 6-6" />
                   </svg>
                 </button>
-                <button class="icon-btn" type="button" aria-label="Голосовой ввод">
+                <button class="icon-btn icon-btn-sm" type="button" aria-label="Голосовой ввод">
                   <svg
                     class="icon"
-                    width="18"
-                    height="18"
+                    width="16"
+                    height="16"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="var(--stroke-18)"
+                    stroke-width="var(--stroke-16)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -168,19 +168,19 @@
               <textarea
                 rows="2"
                 placeholder="С чего начнём? # — документ или источник"
-                aria-label="Сообщение агенту"
+                aria-label="Начать новый чат"
               ></textarea>
             </label>
             <div class="composer-bar">
-              <button class="icon-btn" type="button" aria-label="Прикрепить файл">
+              <button class="icon-btn icon-btn-sm" type="button" aria-label="Прикрепить файл">
                 <svg
                   class="icon"
-                  width="18"
-                  height="18"
+                  width="16"
+                  height="16"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="var(--stroke-18)"
+                  stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -190,12 +190,9 @@
                   />
                 </svg>
               </button>
-              <button
-                class="chip composer-chip is-muted"
-                type="button"
-                aria-label="Где создать чат"
-              >
-                <span class="tile tile-xs tone-folder">Б</span>Без папки
+              <button class="composer-chip" type="button">
+                <span class="tile tile-xs tone-accent" aria-hidden="true">M</span>
+                ML-курсовая
                 <svg
                   class="icon"
                   width="12"
@@ -211,7 +208,7 @@
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </button>
-              <button class="chip composer-chip" type="button">
+              <button class="composer-chip" type="button">
                 <svg
                   class="icon"
                   width="16"
@@ -246,12 +243,9 @@
                 </svg>
               </button>
               <div class="composer-right">
-                <button
-                  class="chip composer-chip"
-                  type="button"
-                  aria-label="Оркестратор: Универсальный"
-                >
-                  <span class="tile tile-xs tone-accent">У</span>Универсальный
+                <button class="composer-chip" type="button">
+                  <span class="tile tile-xs tone-folder" aria-hidden="true">У</span>
+                  Универсальный
                   <svg
                     class="icon"
                     width="12"
@@ -268,7 +262,7 @@
                   </svg>
                 </button>
                 <span class="divider-v" aria-hidden="true"></span>
-                <button class="chip composer-chip is-auto" type="button">
+                <button class="composer-chip is-auto" type="button">
                   Auto
                   <svg
                     class="icon"
@@ -285,15 +279,15 @@
                     <path d="m6 9 6 6 6-6" />
                   </svg>
                 </button>
-                <button class="icon-btn" type="button" aria-label="Голосовой ввод">
+                <button class="icon-btn icon-btn-sm" type="button" aria-label="Голосовой ввод">
                   <svg
                     class="icon"
-                    width="18"
-                    height="18"
+                    width="16"
+                    height="16"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="var(--stroke-18)"
+                    stroke-width="var(--stroke-16)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -327,36 +321,18 @@
       </section>
 
       <section>
-        <p class="showcase-cap">В панели чата (380px)</p>
+        <p class="showcase-cap">Компактный (боковая панель)</p>
         <div data-shot="compact">
           <form class="composer composer-compact">
             <label class="composer-field">
               <textarea
                 rows="2"
-                placeholder="Спросить или позвать @агента…"
+                placeholder="Сообщение в чат папки"
                 aria-label="Сообщение в чат папки"
               ></textarea>
             </label>
             <div class="composer-bar">
-              <button class="icon-btn" type="button" aria-label="Прикрепить">
-                <svg
-                  class="icon"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-18)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"
-                  />
-                </svg>
-              </button>
-              <button class="chip composer-chip" type="button">
+              <button class="icon-btn icon-btn-sm" type="button" aria-label="Прикрепить файл">
                 <svg
                   class="icon"
                   width="16"
@@ -369,15 +345,14 @@
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M12 7v14" />
                   <path
-                    d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                    d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"
                   />
                 </svg>
-                Все источники
               </button>
+              <button class="composer-chip is-muted" type="button">Все источники</button>
               <div class="composer-right">
-                <button class="chip composer-chip is-auto" type="button">
+                <button class="composer-chip" type="button">
                   Sonnet 5.5
                   <svg
                     class="icon"
@@ -418,17 +393,199 @@
       </section>
 
       <section>
-        <p class="showcase-cap">Над полем · работает и правки ждут</p>
-        <div data-shot="with-banner">
-          <form class="composer">
+        <p class="showcase-cap">Запись голоса</p>
+        <div data-shot="recording">
+          <div class="composer">
+            <div class="composer-rec" role="status" aria-label="Идёт запись голоса">
+              <button class="icon-btn icon-btn-sm" type="button" aria-label="Отменить запись">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+              <div class="composer-wave" aria-hidden="true">
+                <svg viewBox="0 0 200 20" preserveAspectRatio="none">
+                  <line
+                    x1="4"
+                    y1="8"
+                    x2="4"
+                    y2="12"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="12"
+                    y1="5"
+                    x2="12"
+                    y2="15"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="20"
+                    y1="3"
+                    x2="20"
+                    y2="17"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="28"
+                    y1="7"
+                    x2="28"
+                    y2="13"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="36"
+                    y1="4"
+                    x2="36"
+                    y2="16"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="44"
+                    y1="2"
+                    x2="44"
+                    y2="18"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="52"
+                    y1="6"
+                    x2="52"
+                    y2="14"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="60"
+                    y1="4"
+                    x2="60"
+                    y2="16"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="68"
+                    y1="8"
+                    x2="68"
+                    y2="12"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="76"
+                    y1="3"
+                    x2="76"
+                    y2="17"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="84"
+                    y1="6"
+                    x2="84"
+                    y2="14"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="92"
+                    y1="4"
+                    x2="92"
+                    y2="16"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="100"
+                    y1="2"
+                    x2="100"
+                    y2="18"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="108"
+                    y1="7"
+                    x2="108"
+                    y2="13"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="116"
+                    y1="5"
+                    x2="116"
+                    y2="15"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <button class="composer-send" type="button" aria-label="Завершить запись">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="showcase-cap">Агент работает + правки в файлах</p>
+        <div data-shot="working-and-edits">
+          <div class="composer">
             <div class="composer-band" role="status" aria-label="Сейчас работают">
               <div class="row">
-                <span class="tile tile-xs tone-wait" aria-hidden="true">Н</span>
+                <span class="tile tile-xs tone-amber" aria-hidden="true">Н</span>
                 <span class="composer-who">
                   <span class="composer-nm">Нормоконтролёр</span>
                   <span class="composer-task">проверяет список литературы</span>
                 </span>
-                <span class="spin" role="img" aria-label="Работает"></span>
+                <span class="spin" aria-label="Работает"></span>
               </div>
             </div>
             <div class="composer-band">
@@ -448,30 +605,27 @@
                   >
                     <path d="m9 18 6-6-6-6" />
                   </svg>
-                  <span class="fe-wait-dot" aria-hidden="true"></span>
+                  <span class="composer-waitdot" aria-hidden="true"></span>
                   <span>2 файла</span>
                 </button>
-                <button class="btn btn-sm btn-quiet" type="button">Отклонить все</button>
-                <button class="btn btn-sm btn-fill" type="button">Принять все</button>
+                <button class="btn btn-plain btn-sm" type="button">Отклонить все</button>
+                <button class="btn btn-fill btn-sm" type="button">Принять все</button>
               </div>
             </div>
             <label class="composer-field">
-              <textarea
-                rows="2"
-                placeholder="Сообщение в чат папки"
-                aria-label="Сообщение в чат папки"
-              ></textarea>
+              <span class="sr-only">Сообщение в чат папки</span>
+              <textarea rows="2" placeholder="Сообщение в чат папки"></textarea>
             </label>
             <div class="composer-bar">
-              <button class="icon-btn" type="button" aria-label="Прикрепить документ или файл">
+              <button class="icon-btn icon-btn-sm" type="button" aria-label="Прикрепить файл">
                 <svg
                   class="icon"
-                  width="18"
-                  height="18"
+                  width="16"
+                  height="16"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="var(--stroke-18)"
+                  stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -499,79 +653,322 @@
                 </svg>
               </button>
             </div>
-          </form>
+          </div>
         </div>
       </section>
 
       <section>
-        <p class="showcase-cap">Запись</p>
-        <div data-shot="recording">
-          <form class="composer">
-            <div class="composer-rec" role="status" aria-label="Запись, 0:07">
-              <button class="icon-btn" type="button" aria-label="Отмена">
-                <svg
-                  class="icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M18 6 6 18" />
-                  <path d="m6 6 12 12" />
-                </svg>
-              </button>
-              <span class="composer-wave" aria-hidden="true">
-                <svg viewBox="0 0 549 20">
-                  <path
+        <p class="showcase-cap">Двое работают</p>
+        <div data-shot="two-working">
+          <div class="composer">
+            <div class="composer-band" role="status" aria-label="Сейчас работают">
+              <div class="row">
+                <span class="tile tile-xs tone-accent" aria-hidden="true">Н</span>
+                <span class="composer-who">
+                  <span class="composer-nm">Научный руководитель</span>
+                  <span class="composer-task">зовёт нормоконтролёра</span>
+                </span>
+                <span class="spin" aria-label="Работает"></span>
+              </div>
+              <div class="row">
+                <span class="tile tile-xs tone-amber" aria-hidden="true">Н</span>
+                <span class="composer-who">
+                  <span class="composer-nm">Нормоконтролёр</span>
+                  <span class="composer-task">оформление по ГОСТ</span>
+                </span>
+                <span class="spin" aria-label="Работает"></span>
+              </div>
+            </div>
+            <label class="composer-field">
+              <span class="sr-only">Сообщение в чат папки</span>
+              <textarea rows="1" placeholder="Сообщение в чат папки"></textarea>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="showcase-cap">Много агентов</p>
+        <div data-shot="many-agents">
+          <div class="composer">
+            <div class="composer-band" role="status" aria-label="Сейчас работают">
+              <div class="composer-rsum">
+                <button class="composer-sum" type="button" aria-expanded="false">
+                  <svg
+                    class="icon"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="1.75"
+                    stroke-width="var(--stroke-12)"
                     stroke-linecap="round"
-                    d="M3.82 8.00V12.00 M11.44 7.00V13.00 M19.05 5.50V14.50 M26.70 3.50V16.50 M34.31 6.00V14.00 M41.93 2.00V18.00 M49.57 4.50V15.50 M57.19 7.50V12.50 M64.80 3.00V17.00 M72.45 6.50V13.50 M80.06 8.00V12.00 M87.68 4.00V16.00 M95.32 1.50V18.50 M102.94 5.50V14.50 M110.55 7.00V13.00 M118.20 4.50V15.50 M125.81 2.50V17.50 M133.43 6.00V14.00 M141.07 7.50V12.50 M148.69 3.50V16.50 M156.30 8.00V12.00 M163.95 7.00V13.00 M171.56 5.50V14.50 M179.18 3.50V16.50 M186.82 6.00V14.00 M194.44 2.00V18.00 M202.05 4.50V15.50 M209.70 7.50V12.50 M217.31 3.00V17.00 M224.93 6.50V13.50 M232.57 8.00V12.00 M240.19 4.00V16.00 M247.80 1.50V18.50 M255.45 5.50V14.50 M263.06 7.00V13.00 M270.68 4.50V15.50 M278.32 2.50V17.50 M285.94 6.00V14.00 M293.55 7.50V12.50 M301.20 3.50V16.50 M308.81 8.00V12.00 M316.43 7.00V13.00 M324.07 5.50V14.50 M331.69 3.50V16.50 M339.30 6.00V14.00 M346.95 2.00V18.00 M354.56 4.50V15.50 M362.18 7.50V12.50 M369.82 3.00V17.00 M377.44 6.50V13.50 M385.05 8.00V12.00 M392.70 4.00V16.00 M400.31 1.50V18.50 M407.93 5.50V14.50 M415.57 7.00V13.00 M423.19 4.50V15.50 M430.80 2.50V17.50 M438.45 6.00V14.00 M446.06 7.50V12.50 M453.68 3.50V16.50 M461.32 8.00V12.00 M468.94 7.00V13.00 M476.55 5.50V14.50 M484.20 3.50V16.50 M491.81 6.00V14.00 M499.43 2.00V18.00 M507.07 4.50V15.50 M514.69 7.50V12.50 M522.30 3.00V17.00 M529.95 6.50V13.50 M537.56 8.00V12.00 M545.18 4.00V16.00"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                  <span class="composer-faces" aria-hidden="true">
+                    <span class="tile tile-xs tone-accent">Н</span>
+                    <span class="tile tile-xs tone-info">М</span>
+                    <span class="tile tile-xs tone-amber">А</span>
+                  </span>
+                  <span>5 агентов</span>
+                </button>
+                <span class="spin" aria-label="Работает"></span>
+              </div>
+            </div>
+            <label class="composer-field">
+              <span class="sr-only">Сообщение в чат папки</span>
+              <textarea rows="1" placeholder="Сообщение в чат папки"></textarea>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="showcase-cap">Много агентов · список открыт</p>
+        <div data-shot="many-agents-open">
+          <div class="composer">
+            <div class="composer-band" role="status" aria-label="Сейчас работают">
+              <div class="composer-rsum">
+                <button class="composer-sum" type="button" aria-expanded="true">
+                  <svg
+                    class="icon composer-chev-open"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-12)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                  <span class="composer-faces" aria-hidden="true">
+                    <span class="tile tile-xs tone-accent">Н</span>
+                    <span class="tile tile-xs tone-info">М</span>
+                    <span class="tile tile-xs tone-amber">А</span>
+                  </span>
+                  <span>5 агентов</span>
+                </button>
+              </div>
+              <div class="row">
+                <span class="tile tile-xs tone-accent" aria-hidden="true">Н</span>
+                <span class="composer-who">
+                  <span class="composer-nm">Научный руководитель</span>
+                  <span class="composer-task">зовёт методолога</span>
+                </span>
+                <span class="spin" aria-label="Работает"></span>
+              </div>
+              <div class="row">
+                <span class="tile tile-xs tone-info" aria-hidden="true">М</span>
+                <span class="composer-who">
+                  <span class="composer-nm">Методолог</span>
+                  <span class="composer-task">проверяет гипотезы</span>
+                </span>
+                <span class="spin" aria-label="Работает"></span>
+              </div>
+            </div>
+            <label class="composer-field">
+              <span class="sr-only">Сообщение в чат папки</span>
+              <textarea rows="1" placeholder="Сообщение в чат папки"></textarea>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="showcase-cap">Правки в файлах · список открыт</p>
+        <div data-shot="edits-open">
+          <div class="composer">
+            <div class="composer-band">
+              <div class="composer-rsum">
+                <button class="composer-sum" type="button" aria-expanded="true">
+                  <svg
+                    class="icon composer-chev-open"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-12)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                  <span class="composer-waitdot" aria-hidden="true"></span>
+                  <span>2 файла</span>
+                </button>
+                <button class="btn btn-plain btn-sm" type="button">Отклонить все</button>
+                <button class="btn btn-fill btn-sm" type="button">Принять все</button>
+              </div>
+              <div class="composer-files">
+                <button class="composer-frow" type="button">
+                  <svg
+                    class="icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                  </svg>
+                  <span class="composer-frow-path">глава-1.md</span>
+                  <span class="composer-diff">
+                    <span class="composer-diff-add">+12</span>
+                    <span class="composer-diff-del">−3</span>
+                  </span>
+                </button>
+                <button class="composer-frow" type="button">
+                  <svg
+                    class="icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                  </svg>
+                  <span class="composer-frow-path">список-литературы.md</span>
+                  <span class="composer-diff">
+                    <span class="composer-diff-add">+4</span>
+                    <span class="composer-diff-del">−1</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <label class="composer-field">
+              <span class="sr-only">Сообщение в чат папки</span>
+              <textarea rows="1" placeholder="Сообщение в чат папки"></textarea>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="showcase-cap">Выбран источник · #</p>
+        <div data-shot="source-selected">
+          <div class="composer">
+            <div class="composer-field">
+              <div class="composer-draft">
+                <span class="composer-tok is-source">#ГОСТ Р 7.0.100-2018</span> проверь оформление
+                ссылок
+              </div>
+            </div>
+            <div class="composer-bar">
+              <button class="icon-btn icon-btn-sm" type="button" aria-label="Прикрепить файл">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"
                   />
                 </svg>
-              </span>
-              <span class="time">0:07</span>
-              <button class="icon-btn" type="button" aria-label="Готово">
-                <svg
-                  class="icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M20 6 9 17l-5-5" />
-                </svg>
               </button>
-              <button class="composer-send" type="button" aria-label="Отправить">
-                <svg
-                  class="icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m5 12 7-7 7 7" />
-                  <path d="M12 19V5" />
-                </svg>
-              </button>
+              <button class="composer-chip" type="button">Все источники</button>
+              <div class="composer-right">
+                <button class="composer-chip is-auto" type="button">Auto</button>
+                <button class="composer-send" type="button" aria-label="Отправить">
+                  <svg
+                    class="icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 7-7 7 7" />
+                    <path d="M12 19V5" />
+                  </svg>
+                </button>
+              </div>
             </div>
-          </form>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="showcase-cap">Упоминание агента · @</p>
+        <div data-shot="agent-mention">
+          <div class="composer">
+            <div class="composer-field">
+              <div class="composer-draft">
+                <span class="composer-tok is-agent">@Аналитик литературы</span> посмотри список
+                литературы
+              </div>
+            </div>
+            <div class="composer-bar">
+              <button class="icon-btn icon-btn-sm" type="button" aria-label="Прикрепить файл">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"
+                  />
+                </svg>
+              </button>
+              <button class="composer-chip" type="button">Все источники</button>
+              <div class="composer-right">
+                <button class="composer-chip is-auto" type="button">Auto</button>
+                <button class="composer-send" type="button" aria-label="Отправить">
+                  <svg
+                    class="icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 7-7 7 7" />
+                    <path d="M12 19V5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>

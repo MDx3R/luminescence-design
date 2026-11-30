@@ -1,4 +1,4 @@
-<!-- @dsCard group="Редактор" height=300 -->
+<!-- @dsCard group="Редактор" height=240 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -30,56 +30,67 @@
   </head>
   <body>
     <div class="showcase-stack">
-      <div data-shot="status">
-        <div class="island" role="status" aria-label="Статус документа">
-          <button class="btn btn-quiet btn-sm" type="button">
+      <div data-shot="folder">
+        <div class="island" role="toolbar" aria-label="Контекст папки">
+          <button class="island-chip is-tile is-strong" type="button">
             <span class="tile tile-xs tone-accent" aria-hidden="true">M</span>
             ML-курсовая
           </button>
           <span class="divider-v" aria-hidden="true"></span>
-          <span class="chip chip-tag">12 источников</span>
-          <span class="divider-v" aria-hidden="true"></span>
-          <span class="status status-done">
+          <button class="island-chip" type="button">
             <svg
-              class="icon"
-              width="14"
-              height="14"
+              class="icon island-scope"
+              width="16"
+              height="16"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="var(--stroke-14)"
+              stroke-width="var(--stroke-16)"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path d="M20 6 9 17l-5-5" />
-            </svg>
-          </span>
-        </div>
-      </div>
-
-      <div data-shot="toolbar">
-        <div class="island" role="toolbar" aria-label="Форматирование">
-          <button class="icon-btn icon-btn-sm" type="button" aria-label="Быстрые действия">
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-              <defs>
-                <radialGradient id="qa-g-1" cx="50%" cy="50%" r="50%">
-                  <stop offset="0" stop-color="var(--accent-glow)" stop-opacity="0.55" />
-                  <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
-                </radialGradient>
-              </defs>
-              <circle cx="12" cy="12" r="11" fill="url(#qa-g-1)" />
+              <path d="M12 7v14" />
               <path
-                d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                fill="var(--accent)"
-                stroke="var(--accent)"
-                stroke-width="var(--stroke-16)"
-                stroke-linejoin="round"
+                d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
               />
-              <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)" />
+            </svg>
+            <span class="island-scope">Теория</span>
+            <span class="island-tag">#вуз/методичка</span>
+            <svg
+              class="icon"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-12)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
             </svg>
           </button>
-          <button class="icon-btn icon-btn-sm" type="button" aria-label="Комментарий">
+          <button class="island-chip is-tile" type="button">
+            <span class="tile tile-xs tone-amber" aria-hidden="true">А</span>
+            Аналитик литературы
+            <svg
+              class="icon"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-12)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <button class="icon-btn icon-btn-sm" type="button" aria-label="Ещё">
             <svg
               class="icon"
               width="16"
@@ -92,74 +103,52 @@
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              <circle cx="12" cy="12" r="1" />
+              <circle cx="12" cy="5" r="1" />
+              <circle cx="12" cy="19" r="1" />
             </svg>
           </button>
-          <span class="divider-v" aria-hidden="true"></span>
-          <button class="icon-btn icon-btn-sm is-on" type="button" aria-label="Жирный">
-            <svg
-              class="icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8" />
-            </svg>
-          </button>
-          <button class="icon-btn icon-btn-sm" type="button" aria-label="Курсив">
-            <svg
-              class="icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <line x1="19" x2="10" y1="4" y2="4" />
-              <line x1="14" x2="5" y1="20" y2="20" />
-              <line x1="15" x2="9" y1="4" y2="20" />
-            </svg>
-          </button>
-          <button class="icon-btn icon-btn-sm" type="button" aria-label="Ссылка">
-            <svg
-              class="icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-            </svg>
-          </button>
-          <span class="divider-v" aria-hidden="true"></span>
-          <button class="btn btn-quiet btn-sm" type="button">Цитировать</button>
         </div>
       </div>
 
-      <div data-shot="review">
-        <div class="island" role="toolbar" aria-label="Проверка правок">
-          <button class="btn btn-quiet btn-sm" type="button">
-            <span class="tile tile-xs tone-wait" aria-hidden="true">П</span>
-            Правка 2 из 5
+      <div data-shot="source">
+        <div class="island" role="toolbar" aria-label="Действия с источником">
+          <button class="island-chip" type="button">
+            <svg
+              class="icon island-scope"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 7v14" />
+              <path
+                d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+              />
+            </svg>
+            <span class="island-scope">Теория</span>
+            <span class="island-tag">#rag +1</span>
+            <svg
+              class="icon"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-12)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
           </button>
-          <span class="divider-v" aria-hidden="true"></span>
-          <button class="icon-btn icon-btn-sm" type="button" aria-label="Предыдущая правка">
+          <button class="icon-btn icon-btn-sm" type="button" aria-label="История версий">
             <svg
               class="icon"
               width="16"
@@ -172,10 +161,11 @@
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path d="m15 18-6-6 6-6" />
+              <path d="M12 6v6l4 2" />
+              <circle cx="12" cy="12" r="10" />
             </svg>
           </button>
-          <button class="icon-btn icon-btn-sm" type="button" aria-label="Следующая правка">
+          <button class="icon-btn icon-btn-sm" type="button" aria-label="Сохранить">
             <svg
               class="icon"
               width="16"
@@ -188,12 +178,31 @@
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path d="m9 18 6-6-6-6" />
+              <path
+                d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+              />
+              <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+              <path d="M7 3v4a1 1 0 0 0 1 1h7" />
             </svg>
           </button>
-          <span class="divider-v" aria-hidden="true"></span>
-          <button class="btn btn-quiet btn-sm" type="button">Отклонить</button>
-          <button class="btn btn-fill btn-sm" type="button">Принять</button>
+          <button class="icon-btn icon-btn-sm" type="button" aria-label="Ещё">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="1" />
+              <circle cx="12" cy="5" r="1" />
+              <circle cx="12" cy="19" r="1" />
+            </svg>
+          </button>
         </div>
       </div>
     </div>
