@@ -28,7 +28,7 @@
       .showcase-box,
       .showcase-names {
         display: grid;
-        grid-template-rows: auto repeat(5, var(--row-h));
+        grid-template-rows: 20px repeat(5, var(--row-h));
         row-gap: var(--space-3);
         align-items: center;
       }
@@ -42,14 +42,14 @@
       .showcase-names {
         padding: var(--space-4) 0;
       }
+      .showcase-names > :first-child {
+        grid-row: 2;
+      }
       .showcase-head {
         font-size: 14px;
         line-height: 1.4;
         font-weight: 600;
         text-align: center;
-      }
-      .showcase-ghost {
-        visibility: hidden;
       }
       .showcase-state {
         height: var(--row-h);
@@ -63,63 +63,76 @@
   <body>
     <div class="showcase-layout">
       <div class="showcase-box">
-        <span class="showcase-head">default</span>
-        <span class="showcase-head">isChecked</span>
+        <span class="showcase-head">Выкл</span>
+        <span class="showcase-head">Вкл</span>
 
         <div data-shot="off">
-          <label class="switch-row"><span class="switch"></span><span>Пункт</span></label>
+          <label class="switch-row"
+            ><input type="checkbox" class="sr-only" /><span class="switch"></span>Пункт</label
+          >
         </div>
         <div data-shot="on">
-          <label class="switch-row is-on"><span class="switch"></span><span>Пункт</span></label>
+          <label class="switch-row is-on"
+            ><input type="checkbox" class="sr-only" checked /><span class="switch"></span
+            >Пункт</label
+          >
         </div>
 
         <div data-shot="hover">
-          <label class="switch-row is-hover"><span class="switch"></span><span>Пункт</span></label>
+          <label class="switch-row is-hover"
+            ><input type="checkbox" class="sr-only" /><span class="switch"></span>Пункт</label
+          >
         </div>
         <div data-shot="on-hover">
-          <label class="switch-row is-on is-hover">
-            <span class="switch"></span><span>Пункт</span>
-          </label>
+          <label class="switch-row is-on is-hover"
+            ><input type="checkbox" class="sr-only" checked /><span class="switch"></span
+            >Пункт</label
+          >
         </div>
 
         <div data-shot="pressed">
-          <label class="switch-row is-pressed">
-            <span class="switch"></span><span>Пункт</span>
-          </label>
+          <label class="switch-row is-pressed"
+            ><input type="checkbox" class="sr-only" /><span class="switch"></span>Пункт</label
+          >
         </div>
         <div data-shot="on-pressed">
-          <label class="switch-row is-on is-pressed">
-            <span class="switch"></span><span>Пункт</span>
-          </label>
+          <label class="switch-row is-on is-pressed"
+            ><input type="checkbox" class="sr-only" checked /><span class="switch"></span
+            >Пункт</label
+          >
         </div>
 
         <div data-shot="focus">
-          <label class="switch-row is-focus"><span class="switch"></span><span>Пункт</span></label>
+          <label class="switch-row is-focus"
+            ><input type="checkbox" class="sr-only" /><span class="switch"></span>Пункт</label
+          >
         </div>
         <div data-shot="on-focus">
-          <label class="switch-row is-on is-focus">
-            <span class="switch"></span><span>Пункт</span>
-          </label>
+          <label class="switch-row is-on is-focus"
+            ><input type="checkbox" class="sr-only" checked /><span class="switch"></span
+            >Пункт</label
+          >
         </div>
 
         <div data-shot="disabled">
-          <label class="switch-row is-disabled">
-            <span class="switch"></span><span>Пункт</span>
-          </label>
+          <label class="switch-row is-disabled"
+            ><input type="checkbox" class="sr-only" disabled /><span class="switch"></span
+            >Пункт</label
+          >
         </div>
         <div data-shot="on-disabled">
-          <label class="switch-row is-on is-disabled">
-            <span class="switch"></span><span>Пункт</span>
-          </label>
+          <label class="switch-row is-on is-disabled"
+            ><input type="checkbox" class="sr-only" checked disabled /><span class="switch"></span
+            >Пункт</label
+          >
         </div>
       </div>
       <div class="showcase-names">
-        <span class="showcase-head showcase-ghost">default</span>
-        <span class="showcase-state">default</span>
-        <span class="showcase-state">isHovered</span>
-        <span class="showcase-state">isPressed</span>
-        <span class="showcase-state">isFocused</span>
-        <span class="showcase-state">isInactive</span>
+        <span class="showcase-state">Покой</span>
+        <span class="showcase-state">Наведение</span>
+        <span class="showcase-state">Нажатие</span>
+        <span class="showcase-state">Фокус</span>
+        <span class="showcase-state">Отключено</span>
       </div>
     </div>
   </body>

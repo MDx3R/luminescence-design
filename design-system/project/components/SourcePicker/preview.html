@@ -91,7 +91,7 @@
               </svg>
             </div>
             <hr class="divider" />
-            <div class="row">
+            <button class="row" type="button">
               <span class="tile tile-sm tone-info" aria-hidden="true">
                 <svg
                   class="icon"
@@ -115,10 +115,11 @@
                 <span class="row-title">Вся библиотека</span>
                 <span class="row-sub">42 источника</span>
               </span>
-            </div>
+            </button>
             <hr class="divider" />
             <div class="picker-group">Источники</div>
             <label class="row is-on">
+              <input type="checkbox" class="sr-only" checked />
               <span class="tile tile-sm ext tone-pdf" aria-hidden="true">PDF</span>
               <span class="row-stack">
                 <span class="row-title">Систематический обзор RAG-систем.pdf</span>
@@ -143,6 +144,7 @@
               </span>
             </label>
             <label class="row">
+              <input type="checkbox" class="sr-only" />
               <span class="tile tile-sm ext tone-doc" aria-hidden="true">DOC</span>
               <span class="row-stack">
                 <span class="row-title">Методика оценки качества поиска.docx</span>
@@ -153,6 +155,7 @@
               </span>
             </label>
             <label class="row is-hover">
+              <input type="checkbox" class="sr-only" />
               <span class="tile tile-sm ext tone-xls" aria-hidden="true">XLS</span>
               <span class="row-stack">
                 <span class="row-title">Результаты экспериментов.xlsx</span>
@@ -237,7 +240,7 @@
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
               </svg>
             </div>
-            <div class="row is-on">
+            <button class="row is-on" type="button">
               <span class="tile tile-sm tone-info" aria-hidden="true">
                 <svg
                   class="icon"
@@ -261,22 +264,21 @@
                 <span class="row-title">Вся библиотека</span>
                 <span class="row-sub">42 источника</span>
               </span>
-              <span class="picker-check" aria-hidden="true">
-                <svg
-                  class="icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M20 6 9 17l-5-5" />
-                </svg>
-              </span>
-            </div>
+              <svg
+                class="icon picker-check"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </button>
           </div>
           <div class="source-picker-foot">
             <span class="source-picker-foot-note">Поиск по всей библиотеке и папке</span>

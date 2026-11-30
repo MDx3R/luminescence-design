@@ -28,7 +28,7 @@
       .showcase-box,
       .showcase-names {
         display: grid;
-        grid-template-rows: auto repeat(6, var(--row-h));
+        grid-template-rows: 20px repeat(6, var(--row-h));
         row-gap: var(--space-3);
         align-items: center;
       }
@@ -42,14 +42,14 @@
       .showcase-names {
         padding: var(--space-4) 0;
       }
+      .showcase-names > :first-child {
+        grid-row: 2;
+      }
       .showcase-head {
         font-size: 14px;
         line-height: 1.4;
         font-weight: 600;
         text-align: center;
-      }
-      .showcase-ghost {
-        visibility: hidden;
       }
       .showcase-cell {
         display: flex;
@@ -70,11 +70,11 @@
     <div class="showcase-layout">
       <div class="showcase-box">
         <span class="showcase-head">30</span><span class="showcase-head">34</span>
-        <span class="showcase-cell">
+        <div class="showcase-cell">
           <div data-shot="search">
             <button class="icon-btn" type="button" aria-label="Поиск">
               <svg
-                class="icon ico-lg"
+                class="icon"
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
@@ -90,12 +90,12 @@
               </svg>
             </button>
           </div>
-        </span>
-        <span class="showcase-cell">
+        </div>
+        <div class="showcase-cell">
           <div data-shot="toolbar">
             <button class="icon-btn icon-btn-toolbar" type="button" aria-label="Поиск">
               <svg
-                class="icon ico-lg"
+                class="icon"
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
@@ -111,12 +111,12 @@
               </svg>
             </button>
           </div>
-        </span>
-        <span class="showcase-cell">
+        </div>
+        <div class="showcase-cell">
           <div data-shot="hover">
             <button class="icon-btn is-hover" type="button" aria-label="Поиск">
               <svg
-                class="icon ico-lg"
+                class="icon"
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
@@ -132,12 +132,12 @@
               </svg>
             </button>
           </div>
-        </span>
-        <span class="showcase-cell">
+        </div>
+        <div class="showcase-cell">
           <div data-shot="toolbar-hover">
             <button class="icon-btn icon-btn-toolbar is-hover" type="button" aria-label="Поиск">
               <svg
-                class="icon ico-lg"
+                class="icon"
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
@@ -153,17 +153,12 @@
               </svg>
             </button>
           </div>
-        </span>
-        <span class="showcase-cell">
+        </div>
+        <div class="showcase-cell">
           <div data-shot="pressed">
-            <button
-              class="icon-btn is-pressed"
-              type="button"
-              aria-pressed="true"
-              aria-label="Поиск"
-            >
+            <button class="icon-btn is-pressed" type="button" aria-label="Поиск">
               <svg
-                class="icon ico-lg"
+                class="icon"
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
@@ -179,17 +174,12 @@
               </svg>
             </button>
           </div>
-        </span>
-        <span class="showcase-cell">
+        </div>
+        <div class="showcase-cell">
           <div data-shot="toolbar-pressed">
-            <button
-              class="icon-btn icon-btn-toolbar is-pressed"
-              type="button"
-              aria-pressed="true"
-              aria-label="Поиск"
-            >
+            <button class="icon-btn icon-btn-toolbar is-pressed" type="button" aria-label="Поиск">
               <svg
-                class="icon ico-lg"
+                class="icon"
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
@@ -205,12 +195,12 @@
               </svg>
             </button>
           </div>
-        </span>
-        <span class="showcase-cell">
+        </div>
+        <div class="showcase-cell">
           <div data-shot="active">
             <button class="icon-btn is-on" type="button" aria-pressed="true" aria-label="Поиск">
               <svg
-                class="icon ico-lg"
+                class="icon"
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
@@ -226,8 +216,8 @@
               </svg>
             </button>
           </div>
-        </span>
-        <span class="showcase-cell">
+        </div>
+        <div class="showcase-cell">
           <div data-shot="toolbar-active">
             <button
               class="icon-btn icon-btn-toolbar is-on"
@@ -236,7 +226,7 @@
               aria-label="Поиск"
             >
               <svg
-                class="icon ico-lg"
+                class="icon"
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
@@ -252,12 +242,12 @@
               </svg>
             </button>
           </div>
-        </span>
-        <span class="showcase-cell">
+        </div>
+        <div class="showcase-cell">
           <div data-shot="focus">
             <button class="icon-btn is-focus" type="button" aria-label="Поиск">
               <svg
-                class="icon ico-lg"
+                class="icon"
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
@@ -273,12 +263,12 @@
               </svg>
             </button>
           </div>
-        </span>
-        <span class="showcase-cell">
+        </div>
+        <div class="showcase-cell">
           <div data-shot="toolbar-focus">
             <button class="icon-btn icon-btn-toolbar is-focus" type="button" aria-label="Поиск">
               <svg
-                class="icon ico-lg"
+                class="icon"
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
@@ -294,12 +284,12 @@
               </svg>
             </button>
           </div>
-        </span>
-        <span class="showcase-cell">
+        </div>
+        <div class="showcase-cell">
           <div data-shot="disabled">
             <button class="icon-btn" type="button" disabled aria-label="Поиск">
               <svg
-                class="icon ico-lg"
+                class="icon"
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
@@ -315,12 +305,12 @@
               </svg>
             </button>
           </div>
-        </span>
-        <span class="showcase-cell">
+        </div>
+        <div class="showcase-cell">
           <div data-shot="toolbar-disabled">
             <button class="icon-btn icon-btn-toolbar" type="button" disabled aria-label="Поиск">
               <svg
-                class="icon ico-lg"
+                class="icon"
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
@@ -336,16 +326,15 @@
               </svg>
             </button>
           </div>
-        </span>
+        </div>
       </div>
       <div class="showcase-names">
-        <span class="showcase-head showcase-ghost">30</span>
-        <span class="showcase-state">default</span>
-        <span class="showcase-state">isHovered</span>
-        <span class="showcase-state">isPressed</span>
-        <span class="showcase-state">isActive</span>
-        <span class="showcase-state">isFocused</span>
-        <span class="showcase-state">isDisabled</span>
+        <span class="showcase-state">Покой</span>
+        <span class="showcase-state">Наведение</span>
+        <span class="showcase-state">Нажатие</span>
+        <span class="showcase-state">Активна</span>
+        <span class="showcase-state">Фокус</span>
+        <span class="showcase-state">Отключено</span>
       </div>
     </div>
   </body>

@@ -4,6 +4,14 @@
 
 ## 2026-11-30
 
+- **DS-2R-Clean (Deep HTML & CSS cleanup across `bundle.css` & all 39 components):**
+  - Added Mandatory Line-by-Line Diff & File Review rules to `.agents/rules/ci-and-shots.md`.
+  - Restored all 11 Layer 5 CSS sections (`Citation`, `FileEdits`, `Ask`, `Permission`, `Message` with full-width `.msg-code`, `Composer`, `Document`, `Comment`, `AgentCard`, `Chart`, `Activity`) plus `.btn-sm`, `.btn-danger-fill`, and `.sr-only` in `design-system/project/components/bundle.css`; replaced hardcoded `2px`/`4px` rings with `var(--focus-ring)` / `var(--space-1)`, unified `.palette-input`/`.picker-search`, `.palette-group`/`.picker-group`/`.sidebar-section`, `.menu-account-head`/`.panel-who`, removed no-op duplicate rules, and added native `:hover`/`:active`/`:focus-visible`/`:has(:focus-visible)` state rules.
+  - Fixed Layers 1–2 (`Checkbox` mixed minus SVG, real `<input>` inside `Checkbox`/`Radio`/`Switch`, Russian showcase labels, removed empty `<span>`/`.showcase-ghost` fillers and `aria-pressed` on transient `is-pressed`, `IconButton` icon sizing, `StatusIndicator` `role="status"`, `Toast` button, `Tabs` `role="tablist"`, `SegmentedControl` redundant `aria-disabled`, `ListRow` `<button>` and non-duplicated `.row-actions`/`.status`).
+  - Fixed Layers 3–4 (`Picker` & `ModelPicker` `role="dialog"`/`role="listbox"`/`role="group"`/`role="menuitem"`/`role="menuitemcheckbox"`, `var(--stroke-16)`, `.icon.picker-check`, `SourcePicker` `<button>` & `<input type="checkbox">`, `IconPicker` `role="radio"` + `aria-checked`, `CommandPalette` real `<input class="picker-search-input">`, `Panel` `<button role="switch">` & removed `.panel-composer` wrapper).
+  - Fixed Layer 5 (`Comment` real `<textarea>`, `AgentCard` `<button class="agent-go">`, `Document` native `<table>`, `Ask` trimmed `<textarea>`, and `Composer`/`Message`/`FileEdits` reusing `.row` and `.btn`).
+  - Synced `project/ds/luminescence/` and regenerated component reference PNGs via Docker (`shots:ci`).
+
 - **DS-3A (Migrate first 4 interactive `.dc.html` artboards onto `bundle.css`):**
   - Linked `ds/luminescence/components/bundle.css` right after `./support.js` in `project/Home.dc.html`, `project/AgentLibrary.dc.html`, `project/Profile.dc.html`, and `project/Sources.dc.html`.
   - Replaced monolithic copy-pasted `<style>` blocks (1,150–1,500 lines per board) with `bundle.css` primitives/shell classes (`.rail`, `.sidebar`, `.pop`, `.menu`, `.row`, `.btn`, `.icon-btn`, `.chip`, `.tile`, `.seg`, `.checkbox`, `.switch`, `.spin`, `.toast`, `.truncate`) and minimal token-only board layout CSS (`0` `#hex` or `rgb(` literals in `<style>`), unifying `--sidebar-w: 280px` on `Sources`.

@@ -25,6 +25,16 @@ Every merge to `main` MUST pass in GitHub Actions CI:
 
 Semantic rules in `.agents/rules/*.md` are enforced by Author + Independent Reviewer subagents before merge.
 
+## Mandatory Line-by-Line Diff & File Review
+
+Running linters, `artifact.mjs check`, `ds-sync --check`, or other CLI checks alone is **forbidden** as a review. Every Independent Reviewer MUST perform a thorough line-by-line inspection before issuing a verdict:
+
+- Read the full `git diff` and read every modified file via `read_file`.
+- Cite the exact reviewed line ranges per modified file in the review report.
+- Verify HTML semantics: `<label>` wraps a real form control (`<input>`/`<textarea>`/`<select>`), icons match their visual state (e.g. minus for mixed/indeterminate, check for checked), and all ARIA roles/attributes are valid.
+- Verify every `var(--*)` token reference exists in `design-system/project/tokens.json`.
+- Reject (`FAIL`) any artboard or component `<style>` block that re-implements DS components instead of using `bundle.css`.
+
 ## `CHANGELOG.md` Rules
 
 Every change merged to `main` MUST be recorded under a dated heading at the top of `CHANGELOG.md` (`## YYYY-MM-DD`, or `## YYYY-MM-DD.2`, `.3`, etc. if a release already exists for that date). Leaving an `## Unreleased` / `## Без версии` section on `main` is forbidden.
