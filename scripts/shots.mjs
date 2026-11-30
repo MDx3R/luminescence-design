@@ -322,6 +322,10 @@ async function shootComponents(browser) {
             stage.style.display = "none";
             stage.offsetHeight;
             stage.style.display = "inline-block";
+            for (const ta of stage.querySelectorAll("textarea.ainp, textarea.alt")) {
+              ta.style.height = "auto";
+              ta.style.height = `${ta.scrollHeight}px`;
+            }
             const focusable = stage.querySelectorAll("input.is-focus, textarea.is-focus");
             if (focusable.length === 1) {
               const target = focusable[0];
