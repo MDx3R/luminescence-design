@@ -14,54 +14,62 @@ Every UI concept or interface pattern has **exactly one** canonical folder under
 
 - Higher-layer components MUST mount canonical primitive HTML and classes (`.btn`, `.icon-btn`, `.row`, `.chip`, `.tile`, `.status`, `.field`, `.seg`, `.tabs`, `.divider`, `.divider-v`, `.msg`, `.composer`) rather than inventing private look-alikes (`.isl-ib`, `.picker-row`, `.side-zone`, `.panel-fld`, `.panel-user`, `.act`).
 
-## Canonical 37-Component Catalog
+## Parametric vs Structural Variants Rule
 
-The design system consists of the following 37 canonical components (plus consolidated `Picker`, `Menu`, `Island`, `Dialog`, `Panel`):
+- **Parametric primitives** with uniform DOM structure (`Tile` 13 base shots, `Icon` 3 sizes, `Kbd` 2 variants, `Button`, `IconButton`, `Checkbox`, `Radio`, `Switch`, `StatusIndicator`, `Chip`, `Citation`, `Tooltip`) keep minimal non-cartesian base cases. Documentation/legend grids such as `Message/step-icons` remain forbidden.
+- **Structurally distinct components** (`FolderPicker`, `AgentPicker`, `Participants`, `SourcePicker`, `ModelPicker`, `IconPicker`, `Island`, `EditingIsland`, `ReviewIsland`, plus structural `[data-shot]` modes of `Sidebar`, `WorkspaceHeader`, `Panel`, `Dialog`, `Menu`, `Composer`, `Comment`, `Message`, `Chart`) MUST all exist in `design-system/project/components/` with **100% real product content** from Luminescence artboards and zero invented mockups.
+
+## Canonical Component Catalog
+
+The design system consists of the canonical components below (with `FolderPicker`, `AgentPicker`, `Participants`, `EditingIsland`, and `ReviewIsland` explicitly allowed as canonical structural components alongside `Picker` and `Island`):
 
 1. `Activity`
 2. `AgentCard`
-3. `Ask`
-4. `Button`
-5. `Chart`
-6. `Checkbox`
-7. `Chip`
-8. `Citation`
-9. `CommandPalette`
-10. `Comment`
-11. `Composer`
-12. `Dialog` (consolidates `Dialog` and `FolderSettings`)
-13. `Document`
-14. `Field`
-15. `FileEdits`
-16. `Icon`
-17. `IconButton`
-18. `IconPicker` (or specialized picker variant when distinct from generic `Picker`)
-19. `Island` (consolidates `Island`, `EditingIsland`, and `ReviewIsland`)
-20. `Kbd`
-21. `ListRow`
-22. `Menu` (consolidates `Menu`, `AccountMenu`, and `TocPopover`)
-23. `Message`
-24. `ModelPicker` (or specialized picker variant when distinct from generic `Picker`)
-25. `Panel` (consolidates `Panel` and `FolderChatPanel`)
-26. `Permission`
-27. `Picker` (consolidates `Popover`, `Picker`, `FolderPicker`, `AgentPicker`, and `Participants`)
-28. `Radio`
-29. `Rail`
-30. `SegmentedControl`
-31. `Sidebar`
-32. `SourcePicker` (or specialized picker variant when distinct from generic `Picker`)
-33. `StatusIndicator`
-34. `Switch`
-35. `Tabs`
-36. `Tile`
-37. `Toast`
-38. `Tooltip`
-39. `WorkspaceHeader`
-
-*(Note: during consolidation, `IconPicker`, `ModelPicker`, and `SourcePicker` may remain or fold into `Picker` per the canonical 37-component target; no new picker folders may be introduced.)*
+3. `AgentPicker`
+4. `Ask`
+5. `Button`
+6. `Chart`
+7. `Checkbox`
+8. `Chip`
+9. `Citation`
+10. `CommandPalette`
+11. `Comment`
+12. `Composer`
+13. `Dialog` (consolidates `Dialog` and `FolderSettings`)
+14. `Document`
+15. `EditingIsland`
+16. `Field`
+17. `FileEdits`
+18. `FolderPicker`
+19. `Icon`
+20. `IconButton`
+21. `IconPicker`
+22. `Island`
+23. `Kbd`
+24. `ListRow`
+25. `Menu` (consolidates `Menu`, `AccountMenu`, and `TocPopover`)
+26. `Message`
+27. `ModelPicker`
+28. `Panel` (consolidates `Panel` and `FolderChatPanel`)
+29. `Participants`
+30. `Permission`
+31. `Picker` (consolidates generic `Popover` / `Picker`)
+32. `Radio`
+33. `Rail`
+34. `ReviewIsland`
+35. `SegmentedControl`
+36. `Sidebar`
+37. `SourcePicker`
+38. `StatusIndicator`
+39. `Switch`
+40. `Tabs`
+41. `Tile`
+42. `Toast`
+43. `Tooltip`
+44. `WorkspaceHeader`
 
 ## Retired / Forbidden Folders
 
-- **Retired private-case folders (MUST NOT exist after migration):** `AccountMenu`, `TocPopover`, `Popover`, `FolderPicker`, `AgentPicker`, `Participants`, `FolderSettings`, `FolderChatPanel`, `EditingIsland`, `ReviewIsland`.
+- **Retired private-case folders (MUST NOT exist):** `AccountMenu`, `TocPopover`, `Popover`, `FolderSettings`, `FolderChatPanel`.
 - **Forbidden screen-specific folders (MUST NOT be created):** `AgentTabs`, `AgentPublishDialog`, `ProfilePlanDialog`, `HomeComposer`, `SourceViewer`, or any other single-screen composition.
 - **Forbidden non-existent legend shots:** Documentation/legend grids such as `Message/step-icons` MUST NOT exist as `[data-shot]` items.
