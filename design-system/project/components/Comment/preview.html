@@ -42,7 +42,12 @@
         <div data-shot="note-empty">
           <div class="pop comment-card" role="dialog" aria-label="Заметка к фрагменту">
             <div class="comment-field">
-              <p class="comment-txt is-ph">Заметка к фрагменту. @ — позвать агента</p>
+              <textarea
+                class="comment-input"
+                rows="2"
+                placeholder="Заметка к фрагменту. @ — позвать агента"
+                aria-label="Заметка к фрагменту"
+              ></textarea>
             </div>
             <div class="comment-foot">
               <button
@@ -76,7 +81,9 @@
         <div data-shot="note-filled">
           <div class="pop comment-card" role="dialog" aria-label="Заметка к фрагменту">
             <div class="comment-field">
-              <p class="comment-txt">проверить, что ссылки ведут на обзор, а не на пересказ</p>
+              <textarea class="comment-input" rows="2" aria-label="Заметка к фрагменту">
+проверить, что ссылки ведут на обзор, а не на пересказ</textarea
+              >
             </div>
             <div class="comment-foot">
               <button
@@ -132,7 +139,12 @@
               <p>Предложил правку прямо в тексте — примите или отклоните.</p>
             </div>
             <div class="comment-reply">
-              <span class="comment-reply-ph">Ответить…</span>
+              <textarea
+                class="comment-reply-input"
+                rows="1"
+                placeholder="Ответить…"
+                aria-label="Ответить"
+              ></textarea>
               <button class="icon-btn comment-send" type="button" aria-label="Ответить · Enter">
                 <svg
                   class="icon"

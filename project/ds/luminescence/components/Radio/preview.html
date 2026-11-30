@@ -28,7 +28,7 @@
       .showcase-box,
       .showcase-names {
         display: grid;
-        grid-template-rows: auto repeat(5, var(--row-h));
+        grid-template-rows: 20px repeat(5, var(--row-h));
         row-gap: var(--space-3);
         align-items: center;
       }
@@ -42,14 +42,17 @@
       .showcase-names {
         padding: var(--space-4) 0;
       }
+      .showcase-names > :first-child {
+        grid-row: 2;
+      }
+      .showcase-col-1 {
+        grid-column: 1;
+      }
       .showcase-head {
         font-size: 14px;
         line-height: 1.4;
         font-weight: 600;
         text-align: center;
-      }
-      .showcase-ghost {
-        visibility: hidden;
       }
       .showcase-state {
         height: var(--row-h);
@@ -63,51 +66,82 @@
   <body>
     <div class="showcase-layout">
       <div class="showcase-box">
-        <span class="showcase-head">default</span>
-        <span class="showcase-head">isSelected</span>
+        <span class="showcase-head">Покой</span>
+        <span class="showcase-head">Выбрано</span>
 
         <div data-shot="idle">
-          <label class="radio"><span class="dot"></span><span>Вариант</span></label>
+          <label class="radio"
+            ><input type="radio" name="demo" class="sr-only" /><span class="dot"></span
+            >Вариант</label
+          >
         </div>
         <div data-shot="selected">
-          <label class="radio is-on"><span class="dot"></span><span>Вариант</span></label>
+          <label class="radio is-on"
+            ><input type="radio" name="demo-on" class="sr-only" checked /><span class="dot"></span
+            >Вариант</label
+          >
         </div>
 
         <div data-shot="hover">
-          <label class="radio is-hover"><span class="dot"></span><span>Вариант</span></label>
+          <label class="radio is-hover"
+            ><input type="radio" name="demo" class="sr-only" /><span class="dot"></span
+            >Вариант</label
+          >
         </div>
         <div data-shot="selected-hover">
-          <label class="radio is-on is-hover"><span class="dot"></span><span>Вариант</span></label>
+          <label class="radio is-on is-hover"
+            ><input type="radio" name="demo-hover" class="sr-only" checked /><span
+              class="dot"
+            ></span
+            >Вариант</label
+          >
         </div>
 
         <div data-shot="pressed">
-          <label class="radio is-pressed"><span class="dot"></span><span>Вариант</span></label>
+          <label class="radio is-pressed"
+            ><input type="radio" name="demo" class="sr-only" /><span class="dot"></span
+            >Вариант</label
+          >
         </div>
-        <span></span>
 
-        <div data-shot="focus">
-          <label class="radio is-focus"><span class="dot"></span><span>Вариант</span></label>
+        <div class="showcase-col-1">
+          <div data-shot="focus">
+            <label class="radio is-focus"
+              ><input type="radio" name="demo" class="sr-only" /><span class="dot"></span
+              >Вариант</label
+            >
+          </div>
         </div>
         <div data-shot="selected-focus">
-          <label class="radio is-on is-focus"><span class="dot"></span><span>Вариант</span></label>
+          <label class="radio is-on is-focus"
+            ><input type="radio" name="demo-focus" class="sr-only" checked /><span
+              class="dot"
+            ></span
+            >Вариант</label
+          >
         </div>
 
         <div data-shot="disabled">
-          <label class="radio is-disabled"><span class="dot"></span><span>Вариант</span></label>
+          <label class="radio is-disabled"
+            ><input type="radio" name="demo" class="sr-only" disabled /><span class="dot"></span
+            >Вариант</label
+          >
         </div>
         <div data-shot="selected-disabled">
-          <label class="radio is-on is-disabled">
-            <span class="dot"></span><span>Вариант</span>
-          </label>
+          <label class="radio is-on is-disabled"
+            ><input type="radio" name="demo-dis" class="sr-only" checked disabled /><span
+              class="dot"
+            ></span
+            >Вариант</label
+          >
         </div>
       </div>
       <div class="showcase-names">
-        <span class="showcase-head showcase-ghost">default</span>
-        <span class="showcase-state">default</span>
-        <span class="showcase-state">isHovered</span>
-        <span class="showcase-state">isPressed</span>
-        <span class="showcase-state">isFocused</span>
-        <span class="showcase-state">isDisabled</span>
+        <span class="showcase-state">Покой</span>
+        <span class="showcase-state">Наведение</span>
+        <span class="showcase-state">Нажатие</span>
+        <span class="showcase-state">Фокус</span>
+        <span class="showcase-state">Отключено</span>
       </div>
     </div>
   </body>

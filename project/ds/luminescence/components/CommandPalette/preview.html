@@ -25,7 +25,7 @@
   <body>
     <div data-shot="palette">
       <div class="palette" role="dialog" aria-label="Палитра команд">
-        <div class="palette-input">
+        <div class="picker-search">
           <svg
             class="icon"
             width="18"
@@ -62,9 +62,13 @@
               </svg>
             </button>
           </span>
-          <span class="palette-query"
-            >обзор<span class="palette-caret" aria-hidden="true"></span
-          ></span>
+          <input
+            class="picker-search-input"
+            type="text"
+            value="обзор"
+            placeholder="Искать в папке…"
+            aria-label="Поиск по команде или названию"
+          />
           <button class="icon-btn icon-btn-sm" type="button" aria-label="Очистить">
             <svg
               class="icon"

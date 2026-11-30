@@ -61,10 +61,10 @@
               </span>
             </div>
             <div class="panel-auto-card">
-              <div class="switch-row is-on" role="switch" aria-checked="true">
+              <button type="button" class="switch-row is-on" role="switch" aria-checked="true">
                 <span class="switch-label">Автоподбор модели</span>
                 <span class="switch" aria-hidden="true"></span>
-              </div>
+              </button>
             </div>
             <div class="field">
               <span class="field-label">Стиль ответа</span>
@@ -127,17 +127,33 @@
               </div>
             </article>
           </div>
-          <div class="panel-composer">
-            <form class="composer composer-compact">
-              <div class="composer-field">
-                <textarea
-                  placeholder="Спросить по папке…"
-                  rows="2"
-                  aria-label="Сообщение"
-                ></textarea>
-              </div>
-              <div class="composer-bar">
-                <button class="composer-chip" type="button">
+          <form class="composer composer-compact">
+            <div class="composer-field">
+              <textarea placeholder="Спросить по папке…" rows="2" aria-label="Сообщение"></textarea>
+            </div>
+            <div class="composer-bar">
+              <button class="composer-chip" type="button">
+                <svg
+                  class="icon"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-14)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 7v14" />
+                  <path
+                    d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                  />
+                </svg>
+                <span>Папка</span>
+              </button>
+              <div class="composer-right">
+                <button class="composer-send" type="submit" aria-label="Отправить">
                   <svg
                     class="icon"
                     width="14"
@@ -150,35 +166,13 @@
                     stroke-linejoin="round"
                     aria-hidden="true"
                   >
-                    <path d="M12 7v14" />
-                    <path
-                      d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-                    />
+                    <path d="m5 12 7-7 7 7" />
+                    <path d="M12 19V5" />
                   </svg>
-                  <span>Папка</span>
                 </button>
-                <div class="composer-right">
-                  <button class="composer-send" type="submit" aria-label="Отправить">
-                    <svg
-                      class="icon"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="var(--stroke-14)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m5 12 7-7 7 7" />
-                      <path d="M12 19V5" />
-                    </svg>
-                  </button>
-                </div>
               </div>
-            </form>
-          </div>
+            </div>
+          </form>
         </aside>
       </div>
     </div>

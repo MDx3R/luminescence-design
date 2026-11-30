@@ -34,7 +34,7 @@
   <body>
     <div class="showcase-sidebar">
       <div data-shot="default">
-        <div class="row">
+        <button type="button" class="row">
           <svg
             class="icon"
             width="16"
@@ -52,7 +52,7 @@
           </svg>
           <span class="row-title">Черновик статьи</span>
           <span class="row-meta">вчера</span>
-        </div>
+        </button>
       </div>
       <div data-shot="hover">
         <div class="row is-hover">
@@ -117,17 +117,6 @@
               </svg>
             </button>
           </span>
-          <svg class="status" viewBox="0 0 30 30" aria-hidden="true">
-            <circle cx="15" cy="15" r="13" fill="var(--wait-tint)"></circle>
-            <path
-              d="M9 9.2a3 3 0 1 1 4.4 2.6c-.8.5-1.4 1-1.4 2M12 17.4v.5"
-              transform="translate(3 3)"
-              fill="none"
-              stroke="var(--wait-ink)"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-            ></path>
-          </svg>
         </div>
       </div>
       <div data-shot="active">
@@ -193,11 +182,10 @@
               </svg>
             </button>
           </span>
-          <span class="spin" aria-hidden="true"></span>
         </div>
       </div>
       <div data-shot="pinned">
-        <div class="row is-hover">
+        <button type="button" class="row is-hover">
           <svg
             class="icon"
             width="16"
@@ -215,54 +203,8 @@
             />
           </svg>
           <span class="row-title">Идеи для методологии</span>
-          <span class="row-actions">
-            <button
-              class="icon-btn icon-btn-sm"
-              type="button"
-              aria-pressed="true"
-              aria-label="Открепить"
-            >
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 17v5" />
-                <path d="M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89" />
-                <path d="m2 2 20 20" />
-                <path
-                  d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11"
-                />
-              </svg>
-            </button>
-            <button class="icon-btn icon-btn-sm" type="button" aria-label="Действия">
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="1" />
-                <circle cx="19" cy="12" r="1" />
-                <circle cx="5" cy="12" r="1" />
-              </svg>
-            </button>
-          </span>
           <span class="row-meta">12:40</span>
-        </div>
+        </button>
       </div>
       <div data-shot="more-toggle">
         <button type="button" class="row row-more">Ещё 2</button>
