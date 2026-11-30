@@ -1,24 +1,41 @@
-# Агенты в luminescence-design
+# Agents in `luminescence-design`
 
-Этот репозиторий хранит макеты и дизайн-систему. Код приложения здесь не пишется: экраны на Next.js живут в https://github.com/MDx3R/luminescence-web , а из этого репозитория берётся только дизайн система и макеты системы.
+This repository holds the **design system and screen artboards only**. No application code is written here: the Next.js app lives in `MDx3R/luminescence-web`, which consumes this repository's design system, tokens, artboards, and reference component snapshots.
 
-Перед новым или изменённым экраном прочитай `design-system/project/README.md` и `design-system/project/tokens.json`. Отступ, граница, скругление, тень, кегль и цвет берутся только оттуда: литерал и своя константа величину не задают. Компонент, который уже есть в `design-system/project/components/`, не рисуется заново. Иконки лежат в `design-system/project/assets/Icons/`. Если токена нет, его сначала заводят в системе, а в ответе пишут, какого не хватало: новое число или цвет в стиль не подставляют.
+Before creating or modifying any screen or component, read `design-system/project/README.md` and `design-system/project/tokens.json`. Every spacing, border, radius, shadow, font size, and color MUST come from `tokens.json` — literal `#hex`/`rgb()` values and off-token `px` constants are defects. Existing components in `design-system/project/components/` MUST be reused, and icons MUST come from `design-system/project/assets/Icons/*.svg`. If a token is missing, add it to `design-system/project/tokens.json` first and report the added token.
 
-Холст — корень репозитория, файлы в `project/`. Правь его по скиллу `.agents/skills/claude-design/SKILL.md`: один артборд в одном `.dc.html`, разметка и логика в этом файле, интерфейс собирается разметкой. Систему правь по скиллу `.agents/skills/claude-design-system/SKILL.md`, корень системы — `design-system/`. JS, JSON, CSS и HTML, включая `.dc.html`, приводит в порядок Prettier: `make format` записывает, `make lint` только проверяет, ширина строки 100.
+## Canvas and Design System Workflow
 
-Комментарий на холсте — обычный способ попросить правку. В начале сессии запусти `make canvas`, затем `make listen` в фоне и не заканчивай ход, пока ожидание не запущено. Пока оно идёт, на холсте есть **Send to Agent**. Когда `make listen` завершится, пришедший тред — это просьба изменить указанное место: прочитай файл артборда заново, поправь только его, ответь `comment-reply` и снова запусти `make listen`. Закрывать тред сам не нужно. Если ожидание оборвалось без комментария, запусти его опять.
+- **Canvas (`project/`):** Edit artboards using `.agents/skills/claude-design/SKILL.md` — one screen artboard per `project/<Screen>.dc.html` file.
+- **Design System (`design-system/`):** Edit tokens, components, and previews using `.agents/skills/claude-design-system/SKILL.md`.
+- **Centralized Component Styles:** All shared component CSS lives in `design-system/project/components/bundle.css`. Component `preview.html` files and `project/*.dc.html` artboards MUST NOT duplicate component CSS rules.
+- **Canvas Sync:** After any change to `design-system/`, sync the canvas copy with `make sync` (verified by `node .agents/skills/claude-design/scripts/artifact.mjs ds-sync . luminescence --check`). The canvas editor reads `project/ds/luminescence`, not `design-system/` directly.
+- **Formatting & Linting:** Prettier formats JS, JSON, CSS, and HTML (including `.dc.html`) with line width 100 (`make format` to write, `make lint` to check).
+- **Rule Enforcement:** Semantic rules in `.agents/rules/*.md` are enforced by **Author + Independent Reviewer** subagents (no heuristic audit scripts).
 
-Обязательные правила репозитория лежат в `.agents/rules/*.md` и действуют наравне с этим файлом:
+## Canvas Comments
 
-- `.agents/rules/tokens-and-components.md` — токены, матрица состояний примитивов, общие композиты, `--sidebar-w`, иконки и русский копирайт.
-- `.agents/rules/artboard-shots.md` — снятие кадров интерактивных макетов в `shots/artboards/`.
-- `.agents/rules/component-shots.md` — снятие кадров вариаций компонентов из `preview.html` в `shots/components/`.
-- `.agents/rules/ci-and-shots.md` — Docker-снимки, проверки CI и правила `CHANGELOG.md`.
+When working on canvas comments, start `make canvas` and `make listen` in the background. When a comment thread arrives, re-read the target artboard file, fix only the requested area, reply with `comment-reply`, and restart `make listen` without closing the thread yourself.
 
-После изменения системы обнови копию на холсте командой `make sync` (проверка актуальности — `node .agents/skills/claude-design/scripts/artifact.mjs ds-sync . luminescence --check`). Редактор холста читает `project/ds/luminescence`, а не папку `design-system/`, и сам за источником не следит.
+## Mandatory Rules
 
-Эталонные снимки компонентов и экранов снимаются внутри контейнера `mcr.microsoft.com/playwright:v1.65.1-noble` командой `make shots` и хранятся в git в `shots/`. `shootComponents` не открывает холст: она берёт каждый узел с `data-shot` из `preview.html`, кроме обложки, подключает таблицу токенов и `bundle.css` со страницы системы и пишет `shots/components/<Имя>/<id>.png`, где `id` — английское имя варианта. Кадр — один образец на фоне `--bg` с полем `--space-4`, без подписи витрины и без соседей. Образец, который тянется за родителем, получает колонку макета: шапка — рабочую область рядом с рельсом и открытой панелью, чат и поле ввода — колонку 720px макетов. Анимации выключены, пиксель кадра равен CSS-пикселю. Карточка без метки останавливает прогон. `shootArtboards` не читает карточки: для каждого интерактивного артборда она прячет интерфейс холста и кнопку истории версий, которую редактор вставляет во фрейм, ставит слой в натуральный размер и пишет `shots/artboards/<stem>.png` ровно в `w` и `h` из `project/canvas.json`. Доски с `is_interactive: false` в набор не входят. Эти PNG — эталон макета и вариаций дизайн-системы, с которым `MDx3R/luminescence-web` сверяется напрямую; конкретный релиз дизайн-системы (или SHA коммита в `main`) приложение фиксирует в `design-system.version`.
+All rules in `.agents/rules/*.md` are mandatory and carry equal weight with this file:
 
-Релизы системы и правки артбордов пишутся в `CHANGELOG.md` в корне. Релиз — это пакет изменений, который попадает в `main` из дочерней ветки. Идентификатор — дата слияния `ГГГГ-ММ-ДД`; если в этот день релиз уже есть, к дате добавляется суффикс `.2`, `.3` и дальше. Новый заголовок ставится сверху. В записи говорят, какие токены, компоненты и знаки появились, изменились или ушли. Правка артборда попадает в ту же запись, если заголовок этого пакета уже стоит: называют артборды и что на них изменилось. Пакет только из макетов, когда заголовок дня занят другим пакетом, получает следующий суффикс.
+- `.agents/rules/architecture-and-taxonomy.md` — 1 concept/interface = 1 component folder, canonical 37-component catalog, retired/forbidden folders.
+- `.agents/rules/component-shots.md` — bare `<div data-shot="<id>">` contract, single root element, minimal non-cartesian shot matrix.
+- `.agents/rules/styles-and-tokens.md` — `tokens.json` + centralized `bundle.css`, zero `#hex`/`rgb` or off-token `px`, zero component CSS in `preview.html`, visual preservation + natural bugfixes.
+- `.agents/rules/artboards.md` — `project/*.dc.html` linkage to `ds/luminescence/components/bundle.css`, canonical DS markup, unified `--sidebar-w: 280px`, zero-defect DS gate.
+- `.agents/rules/ci-and-shots.md` — Docker `mcr.microsoft.com/playwright:v1.65.1-noble` `make shots` (`shots/components/` and `shots/artboards/`), CI checks, and `CHANGELOG.md` rules.
 
-Пути в репозитории относительные, включая `artifact` в `project/canvas.json`. Абсолютный путь машины в файлы, которые коммитятся, не записывается. `.artifact-server.json`, логи, `history/` и `exports/` принадлежат редактору на этом компьютере и в git не входят.
+## Reference Snapshots (`shots/`)
+
+Reference PNGs are generated inside Docker `mcr.microsoft.com/playwright:v1.65.1-noble` via `make shots`:
+- `shots/components/<Name>/<id>.png` — component variation snapshots.
+- `shots/artboards/<Screen>.png` — `shootArtboards` is preserved in `scripts/shots.mjs` for clean artboards (`DS-3`/`DS-4` and final pixel-perfect Artboard VRT in `MDx3R/luminescence-web`). During `DS-1`–`DS-2` component refactoring, `shots:ci` temporarily passes `--components-only` to `scripts/shots.mjs`.
+
+`MDx3R/luminescence-web` pins a specific commit SHA from `main` in `design-system.version` and verifies DS-owned baselines against it.
+
+## Changelog and Relative Paths
+
+- **Changelog:** Every merge to `main` MUST have a dated entry (`## YYYY-MM-DD`, or `## YYYY-MM-DD.2`, `.3`, etc. for multiple releases on the same day) at the top of `CHANGELOG.md` listing added, changed, or removed tokens, components, icons, and artboard updates.
+- **Relative Paths Only:** All paths committed to the repository (including `artifact` in `project/canvas.json`) MUST be relative. Never commit machine-specific absolute paths, `.artifact-server.json`, logs, `history/`, or `exports/`.

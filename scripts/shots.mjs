@@ -1,6 +1,6 @@
-// Две независимые съёмки. make shots вызывает их по очереди.
-// shootComponents читает preview.html и пишет shots/components.
-// shootArtboards читает холст и пишет shots/artboards.
+// Reference snapshot generator.
+// shootComponents reads design-system/project/components/*/preview.html and writes shots/components/<Name>/<id>.png.
+// shootArtboards reads project/*.dc.html and writes shots/artboards/<Screen>.png (skipped when --components-only is passed).
 
 import { chromium } from "playwright";
 import {
@@ -197,6 +197,8 @@ function fitWidth(name, id, shot, slots) {
 async function shootComponents(browser) {
   const slots = layoutSlots();
   const css = await systemCss(browser);
+  const bundlePath = path.join(systemRoot, "components", "bundle.css");
+  const bundleCss = existsSync(bundlePath) ? readFileSync(bundlePath, "utf8") : "";
   const page = await browser.newPage({
     deviceScaleFactor: 1,
     locale: "ru-RU",
@@ -221,6 +223,7 @@ async function shootComponents(browser) {
         waitUntil: "load",
       });
       await page.addStyleTag({ content: css });
+      if (bundleCss) await page.addStyleTag({ content: bundleCss });
       await page.evaluate((fontsCss) => {
         for (const el of document.querySelectorAll(
           'link[href*="fonts.googleapis.com"], link[href*="fonts.gstatic.com"]',
@@ -495,12 +498,15 @@ async function shootArtboards(browser) {
   }
 }
 
+const componentsOnly = process.argv.includes("--components-only");
 const browser = await chromium.launch({
   args: ["--font-render-hinting=none", "--disable-lcd-text"],
 });
 try {
   await shootComponents(browser);
-  await shootArtboards(browser);
+  if (!componentsOnly) {
+    await shootArtboards(browser);
+  }
 } finally {
   await browser.close();
 }
