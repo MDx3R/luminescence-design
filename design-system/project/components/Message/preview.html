@@ -1,4 +1,4 @@
-<!-- @dsCard group="Чат" height=3200 -->
+<!-- @dsCard group="Чат" height=2400 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -8,13 +8,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     />
+    <link rel="stylesheet" href="../bundle.css" />
     <style>
-      * {
-        box-sizing: border-box;
-      }
       body {
         margin: 0;
-        padding: 20px 24px;
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -22,928 +20,312 @@
           system-ui,
           sans-serif;
       }
-      button {
-        font: inherit;
-        cursor: pointer;
-      }
-      .board {
+      .showcase-stack {
         display: flex;
         flex-direction: column;
         gap: var(--space-8);
+        width: var(--column-w);
+        max-width: 100%;
       }
-      .board > section {
-        min-width: 0;
-      }
-      .cap {
+      .showcase-cap {
         margin: 0 0 var(--space-2);
         font-size: 12px;
         line-height: 1.35;
         color: var(--subtle);
       }
-      .right {
-        display: flex;
-        justify-content: flex-end;
-      }
-      .bubble {
-        max-width: 80%;
-        padding: var(--space-3) var(--space-4);
-        border-radius: 14px;
-        background: var(--fill);
-        font-size: 16px;
-        line-height: 1.5;
-      }
-      .qbub {
-        max-width: 100%;
-        padding: var(--space-1\.5);
-        border-radius: 14px;
-        background: var(--fill);
-        display: flex;
-        flex-direction: column;
-      }
-      .ans {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        gap: 1px;
-        padding: var(--space-1\.5) var(--space-8) var(--space-1\.5) var(--space-2);
-        border-radius: var(--radius-md);
-      }
-      .ans.hover {
-        background: var(--selected);
-      }
-      .ans .q {
-        font-size: 12px;
-        line-height: 1.35;
-        color: var(--subtle);
-      }
-      .ans .a {
-        font-size: 14px;
-        line-height: 1.4;
-      }
-      .ans .skip {
-        color: var(--subtle);
-      }
-      .edit {
-        position: absolute;
-        right: var(--space-1);
-        top: 50%;
-        transform: translateY(-50%);
-        width: var(--seg-h);
-        height: var(--seg-h);
-        border: 0;
-        border-radius: var(--radius-sm);
-        background: transparent;
-        color: var(--muted);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-      }
-      .reply {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-4);
-        min-width: 0;
-      }
-      .who {
-        display: flex;
-        align-items: center;
-        gap: var(--space-2);
-        font-size: 14px;
-        line-height: 1.4;
-        color: var(--subtle);
-      }
-      .av {
-        width: var(--space-5);
-        height: var(--space-5);
-        flex: 0 0 var(--space-5);
-        border-radius: var(--radius-sm);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--hover);
-        color: var(--ink);
-        font-size: 10.5px;
-        font-weight: 600;
-      }
-      .av.wait {
-        background: var(--wait-tint);
-        color: var(--wait-ink);
-      }
-      .who b {
-        font-weight: 600;
-        color: var(--ink);
-      }
-      .when {
-        color: var(--faint);
-      }
-      .trace {
-        border: 1px solid var(--line);
-        border-radius: var(--radius-lg);
-        background: var(--surface);
-        box-shadow: var(--shadow-hairline);
-      }
-      .rz {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: var(--space-2);
-        width: 100%;
-        min-height: var(--palette-row-h);
-        padding: 0 var(--space-3);
-        border: 0;
-        border-radius: var(--radius-lg);
-        background: transparent;
-        color: var(--ink);
-        text-align: left;
-        font-size: 16px;
-      }
-      .rz .meta {
-        color: var(--faint);
-        font-variant-numeric: tabular-nums;
-      }
-      .rz .grow {
-        flex: 1 1 var(--space-4);
-      }
-      .dots {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-1);
-      }
-      .kdot {
-        width: 22px;
-        height: 22px;
-        flex: 0 0 22px;
-        border-radius: var(--radius-pill);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .kdot.route {
-        background: var(--fill);
-        color: var(--muted);
-      }
-      .kdot.think {
-        background: var(--accent-tint);
-        color: var(--accent-ink);
-      }
-      .kdot.book {
-        background: var(--cite-tint);
-        color: var(--cite);
-      }
-      .kdot.web,
-      .kdot.page {
-        background: var(--info-tint);
-        color: var(--info);
-      }
-      .kdot.answer {
-        background: var(--success-tint);
-        color: var(--success);
-      }
-      .kdot.live {
-        background: var(--accent-tint);
-        color: var(--accent);
-      }
-      .lib {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-5) var(--space-6);
-      }
-      .libi {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--space-2);
-        font-size: 12px;
-        line-height: 1.35;
-        color: var(--subtle);
-        text-align: center;
-      }
-      .spin {
-        animation: spin 0.9s linear infinite;
-      }
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .spin {
-          animation: none;
-        }
-      }
-      .chev {
-        display: inline-flex;
-        color: var(--subtle);
-      }
-      .chev.open {
-        transform: rotate(90deg);
-      }
-      .prose {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-3);
-        font-size: 16px;
-        line-height: 1.5;
-      }
-      .prose p {
-        margin: 0;
-      }
-      .c {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: var(--space-0\.5);
-        height: 20px;
-        padding: 0 var(--space-1\.5);
-        margin: 0 var(--space-0\.5);
-        border: 0;
-        border-radius: var(--radius-sm);
-        background: var(--cite-tint);
-        color: var(--cite);
-        font:
-          500 10.5px/1 "JetBrains Mono",
-          ui-monospace,
-          Menlo,
-          Consolas,
-          monospace;
-        vertical-align: 1px;
-      }
-      .c::before {
-        content: "[";
-      }
-      .c::after {
-        content: "]";
-      }
-      .caret {
-        display: inline-block;
-        width: var(--space-1\.5);
-        height: 1em;
-        margin-left: var(--space-0\.5);
-        background: var(--ink);
-        vertical-align: -2px;
-      }
-      .code {
-        margin: 0;
-        padding: var(--space-3) var(--space-4);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        background: var(--surface);
-        color: var(--ink);
-        font:
-          400 15px/1.6 "JetBrains Mono",
-          ui-monospace,
-          Menlo,
-          Consolas,
-          monospace;
-        white-space: pre-wrap;
-      }
-      .srcs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-1\.5);
-        min-width: 0;
-      }
-      .src {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-1\.5);
-        height: 28px;
-        max-width: 100%;
-        padding: 0 var(--space-2);
-        border: 1px solid var(--line);
-        border-radius: var(--radius-pill);
-        background: var(--surface);
-        color: var(--ink);
-        font-size: 12px;
-        line-height: 1.35;
-      }
-      .src .c {
-        margin: 0;
-      }
-      .src .nm {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .src .where {
-        color: var(--faint);
-        white-space: nowrap;
-      }
-      .src.more {
-        padding: 0 var(--space-2);
-        color: var(--muted);
-      }
-      .acts {
-        display: flex;
-        align-items: center;
-        gap: var(--space-0\.5);
-        margin-left: calc(var(--space-1\.5) * -1);
-      }
-      .act {
-        width: 28px;
-        height: 28px;
-        border: 0;
-        border-radius: var(--radius-sm);
-        background: transparent;
-        color: var(--muted);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-      }
-      .act.on {
-        background: var(--selected);
-        color: var(--ink);
-      }
-      .ol {
-        list-style: none;
-        margin: 0;
-        padding: var(--space-1) var(--space-2) var(--space-3);
-        border-top: 1px solid var(--fill);
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-0\.5);
-      }
-      .step {
-        position: relative;
-      }
-      .step .line {
-        position: absolute;
-        left: var(--space-5);
-        top: var(--space-8);
-        bottom: calc(var(--space-1) * -1);
-        width: 1px;
-        background: var(--line);
-      }
-      .st {
-        display: flex;
-        align-items: flex-start;
-        gap: var(--space-3);
-        width: 100%;
-        padding: var(--space-1\.5) var(--space-2);
-        border: 0;
-        border-radius: var(--radius-md);
-        background: transparent;
-        color: var(--ink);
-        text-align: left;
-      }
-      .dot {
-        width: var(--space-6);
-        height: var(--space-6);
-        flex: 0 0 var(--space-6);
-        border-radius: var(--radius-pill);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .txt {
-        flex: 1 1 0;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 1px;
-        padding-top: var(--space-0\.5);
-      }
-      .lab {
-        font-size: 16px;
-        font-weight: 500;
-        line-height: 1.4;
-      }
-      .sub {
-        font-size: 14px;
-        line-height: 1.4;
-        color: var(--subtle);
-      }
-      .dur {
-        flex: 0 0 auto;
-        padding-top: var(--space-1);
-        font-size: 12px;
-        line-height: 1.35;
-        color: var(--faint);
-        font-variant-numeric: tabular-nums;
-      }
-      .info {
-        border: 1px solid var(--line);
-        border-radius: var(--radius-lg);
-        background: var(--surface);
-      }
-      .ih {
-        display: flex;
-        align-items: center;
-        gap: var(--space-2);
-        padding: var(--space-3) var(--space-2) 0 var(--space-4);
-      }
-      .ih h3 {
-        margin: 0;
-        font-size: 16px;
-        line-height: 1.4;
-        font-weight: 600;
-      }
-      .ih .rest {
-        flex: 1 1 0;
-        min-width: 0;
-        color: var(--subtle);
-        font-size: 14px;
-        line-height: 1.4;
-      }
-      .kpis {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-4);
-        padding: var(--space-3) var(--space-4) var(--space-4);
-      }
-      .kpi {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-0\.5);
-        min-width: 0;
-      }
-      .kpi .k {
-        font-size: 12px;
-        line-height: 1.35;
-        color: var(--subtle);
-      }
-      .kpi b {
-        font-size: 16px;
-        line-height: 1.4;
-        font-weight: 600;
-        font-variant-numeric: tabular-nums;
-      }
-      .kpi em {
-        font-style: normal;
-        font-size: 12px;
-        line-height: 1.35;
-        color: var(--faint);
-      }
-      .block {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-2);
-        padding: var(--space-4);
-        border-top: 1px solid var(--fill);
-      }
-      .block h4 {
-        margin: 0;
-        font-size: 14px;
-        line-height: 1.4;
-        font-weight: 600;
-      }
-      .block h4 span {
-        font-weight: 400;
-        color: var(--subtle);
-      }
-      .track {
-        display: flex;
-        gap: var(--space-0\.5);
-        height: var(--space-1\.5);
-      }
-      .track i {
-        display: block;
-        min-width: var(--space-1);
-        border-radius: var(--radius-pill);
-      }
-      .leg {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-1);
-        font-size: 14px;
-        line-height: 1.4;
-      }
-      .leg div {
-        display: flex;
-        align-items: baseline;
-        gap: var(--space-2);
-        min-width: 0;
-      }
-      .sw {
-        width: var(--space-2);
-        height: var(--space-2);
-        flex: 0 0 var(--space-2);
-        border-radius: var(--radius-pill);
-      }
-      .leg .nm {
-        flex: 1 1 0;
-        min-width: 0;
-      }
-      .leg .nm span {
-        color: var(--subtle);
-      }
-      .val {
-        margin-left: auto;
-        font-variant-numeric: tabular-nums;
-      }
-      .pct {
-        width: var(--space-8);
-        flex: 0 0 var(--space-8);
-        text-align: right;
-        color: var(--faint);
-        font-variant-numeric: tabular-nums;
-      }
-      .pair {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-6);
-        padding: var(--space-4);
-        border-top: 1px solid var(--fill);
-      }
-      .pair .block {
-        padding: 0;
-        border-top: 0;
-      }
-      .tree {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        max-width: 560px;
-      }
-      .states {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-4);
-        margin-top: var(--space-6);
-      }
-      .fu {
-        position: relative;
-        isolation: isolate;
-        display: flex;
-        align-items: center;
-        gap: var(--space-2);
-        width: fit-content;
-        max-width: 100%;
-        min-height: var(--row-h);
-        padding: var(--space-1) 10px var(--space-1) var(--space-6);
-        border: 0;
-        border-radius: var(--radius-sm);
-        background: transparent;
-        text-align: left;
-        font-size: 16px;
-        line-height: 1.5;
-        color: var(--muted);
-      }
-      .fu::before {
-        content: "";
-        position: absolute;
-        left: 18px;
-        right: 0;
-        top: 0;
-        bottom: 0;
-        border-radius: var(--radius-sm);
-        z-index: -1;
-      }
-      .fu .elbow {
-        position: absolute;
-        left: var(--space-2);
-        top: 0;
-        height: 50%;
-        width: 10px;
-        box-sizing: border-box;
-        border-left: 1px solid var(--line-control);
-        border-bottom: 1px solid var(--line-control);
-        border-bottom-left-radius: var(--radius-md);
-      }
-      .fu .stem {
-        position: absolute;
-        left: var(--space-2);
-        top: 50%;
-        bottom: 0;
-        width: 1px;
-        background: var(--line-control);
-      }
-      .fu.hover,
-      .fu:hover {
-        color: var(--ink);
-      }
-      .fu.hover::before,
-      .fu:hover::before {
-        background: var(--hover);
-      }
-      .go {
-        margin-left: auto;
-        display: inline-flex;
-        color: var(--accent);
-      }
-      .book {
-        width: var(--space-5);
-        height: var(--space-5);
-        flex: 0 0 var(--space-5);
-        border-radius: var(--radius-sm);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--cite-tint);
-        color: var(--cite);
-      }
-      .book.work {
-        background: var(--accent-tint);
-        color: var(--accent);
-      }
-      .book.done {
-        background: var(--success-tint);
-        color: var(--success);
-      }
-      .book.bad {
-        background: var(--danger-tint);
-        color: var(--danger);
-      }
-      .kdot.book {
-        width: 22px;
-        height: 22px;
-        flex: 0 0 22px;
-        border-radius: var(--radius-pill);
-      }
-      .dot.book {
-        width: var(--space-6);
-        height: var(--space-6);
-        flex: 0 0 var(--space-6);
-        border-radius: var(--radius-pill);
-      }
-      .save {
-        color: var(--cite);
-        font-weight: 500;
-      }
-      .fname {
-        font: inherit;
-        font-weight: 500;
-        color: var(--ink);
-      }
-      .fu.still,
-      .fu.still:hover {
-        color: var(--muted);
-        cursor: default;
-      }
-      .fu.still:hover::before {
-        background: transparent;
-      }
-      .retry {
-        border: 0;
-        background: transparent;
-        padding: 0;
-        color: var(--accent-ink);
-        font: inherit;
-        cursor: pointer;
-      }
-      .ok {
-        color: var(--success);
-      }
-      .dline {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: var(--space-2);
-        font-size: 14px;
-        line-height: 1.4;
-        color: var(--muted);
-      }
-      .back {
-        border: 0;
-        background: transparent;
-        padding: 0;
-        color: var(--accent-ink);
-        font: inherit;
-      }
-      .panel-slot {
-        width: var(--chat-panel-w);
-        max-width: 100%;
-      }
-      .panel-slot .bubble {
-        max-width: 88%;
-        border-radius: var(--radius-xl);
-      }
-      .quote-ref {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-0\.5);
-        padding: var(--space-1\.5) var(--space-3);
-        margin-bottom: var(--space-1\.5);
-        border-left: 2px solid var(--line-strong);
-      }
-      .quote-ref .qp {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 10.5px;
-        color: var(--muted);
-      }
-      .quote-ref .qt {
-        font-size: 14px;
-        line-height: 1.4;
-        color: var(--muted);
-      }
-      .handoff-card {
-        display: flex;
-        flex-direction: column;
-        border: 1px solid var(--line);
-        border-radius: var(--radius-lg);
-        background: var(--surface);
-        padding: var(--space-1);
-      }
-      .handoff-row {
-        display: flex;
-        align-items: center;
-        gap: var(--space-2\.5);
-        padding: var(--space-1\.5) var(--space-2\.5);
-      }
-      .handoff-av {
-        width: 22px;
-        height: 22px;
-        flex: 0 0 22px;
-        border-radius: var(--radius-sm);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 10.5px;
-        font-weight: 600;
-      }
-      .handoff-txt {
-        flex: 1 1 0;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        line-height: 1.4;
-      }
-      .handoff-name {
-        font-size: 14px;
-        font-weight: 500;
-        color: var(--ink);
-      }
-      .handoff-task {
-        font-size: 12px;
-        line-height: 1.35;
-        color: var(--subtle);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .handoff-st {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-1);
-        font-size: 12px;
-        line-height: 1.35;
-        flex: 0 0 auto;
-      }
-      .handoff-st.done {
-        color: var(--success);
-      }
-      .handoff-st.busy {
-        color: var(--muted);
-      }
-      .reply.delegated {
-        padding-left: var(--space-3);
-        border-left: 2px solid var(--amber);
-      }
-      .chip-at {
-        display: inline-flex;
-        align-items: center;
-        height: 24px;
-        padding: 0 var(--space-2);
-        border-radius: var(--radius-pill);
-        background: var(--info-tint);
-        color: var(--info);
-        font-size: 14px;
-        font-weight: 500;
-        line-height: 1.4;
-        vertical-align: baseline;
-      }
-      .chip-doc {
-        display: inline-flex;
-        align-items: center;
-        height: 24px;
-        padding: 0 var(--space-2);
-        border-radius: var(--radius-pill);
-        background: var(--cite-tint);
-        color: var(--cite);
-        font-size: 14px;
-        font-weight: 500;
-        line-height: 1.4;
-        vertical-align: baseline;
-      }
     </style>
   </head>
   <body>
-    <div class="board">
+    <div class="showcase-stack">
       <section>
-        <p class="cap">Реплика человека</p>
-        <div class="right" data-shot="user">
-          <div class="bubble">Как оформить в списке литературы препринт с arXiv по ГОСТ?</div>
+        <p class="showcase-cap">Реплика человека</p>
+        <div data-shot="user">
+          <article class="msg msg-user">
+            <div class="msg-bubble">Как оформить в списке литературы препринт с arXiv по ГОСТ?</div>
+          </article>
         </div>
       </section>
 
       <section>
-        <p class="cap">Ответ пишется</p>
-        <div class="reply" data-shot="writing">
-          <div class="who">
-            <span class="av" aria-hidden="true">У</span><b>Универсальный</b><span>Sonnet 5.5</span>
-          </div>
-          <div class="trace">
-            <div class="rz">
-              <span class="chev"
-                ><svg
-                  class="icon"
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-12)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
+        <p class="showcase-cap">Упоминания @агент и #документ</p>
+        <div data-shot="user-mentions">
+          <article class="msg msg-user">
+            <div class="msg-bubble">
+              <span class="chip chip-mention">@Аналитик</span> сверь выводы в
+              <span class="chip chip-tag">#Глава 1. Обзор литературы</span> с таблицей из
+              <span class="chip chip-tag">#experiments.csv</span>.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <p class="showcase-cap">Результат вопроса</p>
+        <div data-shot="user-answers">
+          <article class="msg msg-user">
+            <div class="msg-bubble msg-answers" role="group" aria-label="Ваши ответы">
+              <div class="msg-ans is-hover">
+                <span class="msg-ans-q">За какой период брать публикации?</span>
+                <span class="msg-ans-a">Последние 3 года</span>
+                <button
+                  class="icon-btn icon-btn-sm msg-ans-edit"
+                  type="button"
+                  aria-label="Изменить ответ"
                 >
-                  <path d="m9 18 6-6-6-6" /></svg
-              ></span>
-              <svg
-                class="icon spin"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-12)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                style="color: var(--accent)"
-                aria-hidden="true"
-              >
-                <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-              </svg>
-              <span>Пишу ответ…</span>
-              <span class="meta">4 шага</span>
-              <span class="grow"></span>
-              <span class="dots" aria-hidden="true">
-                <span class="kdot think"
-                  ><svg
+                  <svg
                     class="icon"
-                    width="12"
-                    height="12"
+                    width="16"
+                    height="16"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="var(--stroke-12)"
+                    stroke-width="var(--stroke-16)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
                   >
                     <path
-                      d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"
+                      d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
                     />
-                    <path d="M9 18h6" />
-                    <path d="M10 22h4" /></svg
-                ></span>
-                <span class="kdot web"
-                  ><svg
-                    class="icon"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-12)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                    <path d="M2 12h20" /></svg
-                ></span>
-                <span class="kdot answer"
-                  ><svg
-                    class="icon"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-12)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M21 5H3" />
-                    <path d="M15 12H3" />
-                    <path d="M17 19H3" /></svg
-                ></span>
-              </span>
+                    <path d="m15 5 4 4" />
+                  </svg>
+                </button>
+              </div>
+              <div class="msg-ans">
+                <span class="msg-ans-q">Где искать публикации?</span>
+                <span class="msg-ans-a is-skip">Пропущено · решит агент</span>
+              </div>
             </div>
-          </div>
-          <div class="prose">
-            <p>
-              Тогда ссылайтесь на опубликованную версию: статья Lewis et al. вышла в трудах NeurIPS
-              2020 <button class="c" type="button">1</button
-              ><span class="caret" aria-hidden="true"></span>
-            </p>
-          </div>
+          </article>
         </div>
       </section>
 
       <section>
-        <p class="cap">Результат вопроса</p>
-        <div class="right" data-shot="question-result">
-          <div class="qbub" role="group" aria-label="Ваши ответы">
-            <div class="ans hover">
-              <span class="q">За какой период брать публикации?</span>
-              <span class="a">Последние 3 года</span>
-              <button class="edit" type="button" aria-label="Изменить ответ">
+        <p class="showcase-cap">Ответ пишется</p>
+        <div data-shot="writing">
+          <article class="msg msg-assistant">
+            <div class="msg-head">
+              <span class="tile tile-sm tone-folder" aria-hidden="true">У</span>
+              <strong>Универсальный</strong>
+              <span>Sonnet 5.5</span>
+            </div>
+            <div class="msg-trace">
+              <button class="msg-trace-btn" type="button" aria-expanded="false">
+                <span class="msg-chev" aria-hidden="true">
+                  <svg
+                    class="icon"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-12)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </span>
+                <span class="spin" aria-hidden="true"></span>
+                <span>Пишу ответ…</span>
+                <span class="msg-trace-meta">4 шага</span>
+                <span class="msg-dots" aria-hidden="true">
+                  <span class="msg-kdot tone-think">
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"
+                      />
+                      <path d="M9 18h6" />
+                      <path d="M10 22h4" />
+                    </svg>
+                  </span>
+                  <span class="msg-kdot tone-web">
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                      <path d="M2 12h20" />
+                    </svg>
+                  </span>
+                  <span class="msg-kdot tone-answer">
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M21 5H3" />
+                      <path d="M15 12H3" />
+                      <path d="M17 19H3" />
+                    </svg>
+                  </span>
+                </span>
+              </button>
+            </div>
+            <div class="msg-body">
+              <p>
+                Тогда ссылайтесь на опубликованную версию: статья Lewis et al. вышла в трудах
+                NeurIPS 2020 <button class="cite-badge" type="button">1</button
+                ><span class="msg-caret" aria-hidden="true"></span>
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <p class="showcase-cap">Ответ готов</p>
+        <div data-shot="ready">
+          <article class="msg msg-assistant">
+            <div class="msg-head">
+              <span class="tile tile-sm tone-folder" aria-hidden="true">У</span>
+              <strong>Универсальный</strong>
+              <span>Sonnet 5.5</span>
+              <span class="msg-when">· 14:02</span>
+            </div>
+            <div class="msg-trace">
+              <button class="msg-trace-btn" type="button" aria-expanded="false">
+                <span class="msg-chev" aria-hidden="true">
+                  <svg
+                    class="icon"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-12)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </span>
+                <span class="msg-trace-label">Рассуждения и действия</span>
+                <span class="msg-trace-meta">7 шагов · 14,0 с</span>
+                <span class="msg-dots" aria-hidden="true">
+                  <span class="msg-kdot tone-think">
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"
+                      />
+                      <path d="M9 18h6" />
+                      <path d="M10 22h4" />
+                    </svg>
+                  </span>
+                  <span class="msg-kdot tone-book">
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M12 7v14" />
+                      <path
+                        d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                      />
+                    </svg>
+                  </span>
+                  <span class="msg-kdot tone-web">
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                      <path d="M2 12h20" />
+                    </svg>
+                  </span>
+                  <span class="msg-kdot tone-answer">
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M21 5H3" />
+                      <path d="M15 12H3" />
+                      <path d="M17 19H3" />
+                    </svg>
+                  </span>
+                </span>
+              </button>
+            </div>
+            <div class="msg-body">
+              <p>
+                Методичка ссылается на ГОСТ Р 7.0.100-2018
+                <button class="cite-badge" type="button">2</button>. Препринт оформляют как
+                электронный ресурс: в конце «Текст : электронный», перед этим URL и дата обращения
+                <button class="cite-badge" type="button">1</button>.
+              </p>
+              <!-- prettier-ignore -->
+              <pre class="msg-code">Lewis, P. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks : preprint. — arXiv:2005.11401. — Текст : электронный.</pre>
+            </div>
+            <div class="msg-sources">
+              <span class="chip msg-source">
+                <button class="cite-badge" type="button">1</button>
+                <span class="msg-source-name">ГОСТ Р 7.0.100-2018</span>
+                <span class="msg-source-where">п. 5.6</span>
+              </span>
+              <span class="chip msg-source">
+                <button class="cite-badge" type="button">2</button>
+                <span class="msg-source-name">Методичка кафедры.pdf</span>
+                <span class="msg-source-where">с. 14</span>
+              </span>
+              <button class="chip msg-source" type="button">+ ещё 3</button>
+            </div>
+            <div class="msg-actions">
+              <button class="icon-btn icon-btn-sm" type="button" aria-label="Копировать">
                 <svg
                   class="icon"
                   width="16"
@@ -956,231 +338,182 @@
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path
-                    d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
-                  />
-                  <path d="m15 5 4 4" />
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
                 </svg>
               </button>
-            </div>
-            <div class="ans">
-              <span class="q">Где искать публикации?</span>
-              <span class="a skip">Пропущено · решит агент</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <p class="cap">Результат разрешения</p>
-        <div class="reply" data-shot="permission-result">
-          <div class="who">
-            <span class="av wait" aria-hidden="true">А</span><b>Аналитик литературы</b
-            ><span>Sonnet 5.5</span>
-          </div>
-          <div class="dline">
-            <svg
-              class="icon ok"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5" /></svg
-            ><span>Поиск в интернете · разрешено один раз</span>
-          </div>
-          <div class="dline">
-            <svg
-              class="icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              style="color: var(--subtle)"
-              aria-hidden="true"
-            >
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" /></svg
-            ><span>Удаление черновиков · отклонено</span>
-          </div>
-          <div class="dline">
-            <svg
-              class="icon ok"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5" /></svg
-            ><span>Удаление черновиков · разрешено</span
-            ><button class="back" type="button">Вернуть</button>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <p class="cap">Что дальше</p>
-        <div class="tree" role="list" aria-label="Что дальше" data-shot="next">
-          <div class="fu hover" role="listitem">
-            <span class="elbow"></span><span class="stem"></span
-            ><span>Оформить весь список литературы по ГОСТ</span
-            ><span class="go" aria-hidden="true"
-              ><svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" /></svg
-            ></span>
-          </div>
-          <div class="fu" role="listitem">
-            <span class="elbow"></span><span class="stem"></span
-            ><span>Проверить список на ошибки оформления</span>
-          </div>
-          <button class="fu" type="button" role="listitem">
-            <span class="elbow"></span
-            ><span class="book" aria-hidden="true"
-              ><svg
-                class="icon"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-12)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 7v14" />
-                <path
-                  d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-                /></svg></span
-            ><span class="save">Сохранить как источник</span>
-          </button>
-        </div>
-        <div class="states">
-          <p class="cap">В работе</p>
-          <div class="tree" role="list" aria-label="Сохранение в работе" data-shot="saving">
-            <div class="fu still" role="listitem">
-              <span class="elbow"></span
-              ><span class="book work" aria-hidden="true"
-                ><svg
-                  class="icon spin"
-                  width="12"
-                  height="12"
+              <button class="icon-btn icon-btn-sm" type="button" aria-label="Ответить заново">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="var(--stroke-12)"
+                  stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg></span
-              ><span>В работе</span>
-            </div>
-          </div>
-          <p class="cap">Сохранено</p>
-          <div class="tree" role="list" aria-label="Источник сохранён" data-shot="saved">
-            <button class="fu" type="button" role="listitem">
-              <span class="elbow"></span
-              ><span class="book done" aria-hidden="true"
-                ><svg
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                  <path d="M21 3v5h-5" />
+                </svg>
+              </button>
+              <button
+                class="icon-btn icon-btn-sm"
+                type="button"
+                aria-label="Сведения о генерации"
+                aria-expanded="false"
+              >
+                <svg
                   class="icon"
-                  width="12"
-                  height="12"
+                  width="16"
+                  height="16"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="var(--stroke-12)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M20 6 9 17l-5-5" /></svg></span
-              ><span>Сохранено как <span class="fname">препринт-arxiv-по-гост.md</span></span>
-            </button>
-          </div>
-          <p class="cap">Ошибка</p>
-          <div class="tree" role="list" aria-label="Сохранение не удалось" data-shot="error">
-            <div class="fu still" role="listitem">
-              <span class="elbow"></span
-              ><span class="book bad" aria-hidden="true"
-                ><svg
-                  class="icon"
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-12)"
+                  stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
                   <circle cx="12" cy="12" r="10" />
-                  <line x1="12" x2="12" y1="8" y2="12" />
-                  <line x1="12" x2="12.01" y1="16" y2="16" /></svg></span
-              ><span>Не удалось сохранить</span
-              ><button class="retry" type="button">Повторить</button>
+                  <path d="M12 16v-4" />
+                  <path d="M12 8h.01" />
+                </svg>
+              </button>
             </div>
-          </div>
+          </article>
         </div>
       </section>
 
       <section>
-        <p class="cap">Ответ готов</p>
-        <div class="reply" data-shot="ready">
-          <div class="who">
-            <span class="av" aria-hidden="true">У</span><b>Универсальный</b><span>Sonnet 5.5</span
-            ><span class="when">· 14:02</span>
-          </div>
-          <div class="trace">
-            <button class="rz" type="button" aria-expanded="false">
-              <span class="chev"
-                ><svg
-                  class="icon"
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-12)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m9 18 6-6-6-6" /></svg
-              ></span>
-              <span style="font-weight: 500">Рассуждения и действия</span>
-              <span class="meta">7 шагов · 14,0 с</span>
-              <span class="grow"></span>
-              <span class="dots" aria-hidden="true">
-                <span class="kdot think"
-                  ><svg
+        <p class="showcase-cap">Шаги раскрыты</p>
+        <div data-shot="steps-open">
+          <article class="msg msg-assistant">
+            <div class="msg-trace">
+              <button class="msg-trace-btn" type="button" aria-expanded="true">
+                <span class="msg-chev" aria-hidden="true">
+                  <svg
+                    class="icon"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-12)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </span>
+                <span class="msg-trace-label">Рассуждения и действия</span>
+                <span class="msg-trace-meta">3 шага · 8,4 с</span>
+              </button>
+              <ol class="msg-steps">
+                <li class="msg-step">
+                  <span class="msg-kdot tone-route" aria-hidden="true">
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M16 3h5v5" />
+                      <path d="M8 3H3v5" />
+                      <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+                      <path d="m15 9 6-6" />
+                    </svg>
+                  </span>
+                  <div class="msg-step-txt">
+                    <span class="msg-step-lab">Выбор модели · Sonnet 5.5</span>
+                    <span class="msg-step-sub"
+                      >Нужны поиск по источникам и оформление по стандарту</span
+                    >
+                  </div>
+                  <span class="msg-step-dur">0,3 с</span>
+                </li>
+                <li class="msg-step">
+                  <span class="msg-kdot tone-book" aria-hidden="true">
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M12 7v14" />
+                      <path
+                        d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                      />
+                    </svg>
+                  </span>
+                  <div class="msg-step-txt">
+                    <span class="msg-step-lab">Поиск по источникам</span>
+                    <span class="msg-step-sub">«электронный ресурс» → 3 фрагмента</span>
+                  </div>
+                  <span class="msg-step-dur">1,2 с</span>
+                </li>
+                <li class="msg-step">
+                  <span class="msg-kdot tone-answer" aria-hidden="true">
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M21 5H3" />
+                      <path d="M15 12H3" />
+                      <path d="M17 19H3" />
+                    </svg>
+                  </span>
+                  <div class="msg-step-txt">
+                    <span class="msg-step-lab">Ответ</span>
+                    <span class="msg-step-sub">1 240 токенов текста · 5 ссылок</span>
+                  </div>
+                  <span class="msg-step-dur">6,9 с</span>
+                </li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <p class="showcase-cap">Делегирование оркестратора</p>
+        <div data-shot="handoff">
+          <article class="msg msg-assistant">
+            <div class="msg-head">
+              <span class="tile tile-sm tone-accent" aria-hidden="true">Р</span>
+              <strong>Редактор папки</strong>
+              <span>Sonnet 5.5</span>
+            </div>
+            <div class="msg-handoff">
+              <div class="msg-handoff-row">
+                <span class="tile tile-sm tone-wait" aria-hidden="true">Н</span>
+                <span class="msg-handoff-txt">
+                  <span class="msg-handoff-name">Позвал: Нормоконтролёр</span>
+                  <span class="msg-handoff-task"
+                    >Проверить библиографические ссылки по ГОСТ Р 7.0.5</span
+                  >
+                </span>
+                <span class="msg-handoff-st is-done">
+                  <svg
                     class="icon"
                     width="12"
                     height="12"
@@ -1192,147 +525,47 @@
                     stroke-linejoin="round"
                     aria-hidden="true"
                   >
-                    <path
-                      d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"
-                    />
-                    <path d="M9 18h6" />
-                    <path d="M10 22h4" /></svg
-                ></span>
-                <span class="kdot book"
-                  ><svg
-                    class="icon"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-12)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 7v14" />
-                    <path
-                      d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-                    /></svg
-                ></span>
-                <span class="kdot web"
-                  ><svg
-                    class="icon"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-12)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                    <path d="M2 12h20" /></svg
-                ></span>
-                <span class="kdot page"
-                  ><svg
-                    class="icon"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-12)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-                    <path d="M14 2v4a2 2 0 0 0 2 2h4" /></svg
-                ></span>
-                <span class="kdot answer"
-                  ><svg
-                    class="icon"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-12)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M21 5H3" />
-                    <path d="M15 12H3" />
-                    <path d="M17 19H3" /></svg
-                ></span>
-              </span>
-            </button>
-          </div>
-          <div class="prose">
-            <p>
-              Методичка ссылается на ГОСТ Р 7.0.100-2018 <button class="c" type="button">2</button>.
-              Препринт оформляют как электронный ресурс: в конце «Текст : электронный», перед этим
-              URL и дата обращения <button class="c" type="button">1</button>.
-            </p>
-            <pre class="code">
-Lewis, P. Retrieval-Augmented Generation
-for Knowledge-Intensive NLP Tasks : preprint.
-— arXiv:2005.11401. — Текст : электронный.</pre
-            >
-          </div>
-          <div class="srcs">
-            <span class="src"
-              ><button class="c" type="button">1</button><span class="nm">ГОСТ Р 7.0.100-2018</span
-              ><span class="where">п. 5.6</span></span
-            >
-            <span class="src"
-              ><button class="c" type="button">2</button
-              ><span class="nm">Методичка кафедры.pdf</span><span class="where">с. 14</span></span
-            >
-            <button class="src more" type="button">+ ещё 3</button>
-          </div>
-          <div class="acts">
-            <button class="act" type="button" aria-label="Копировать">
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-              </svg>
-            </button>
-            <button class="act" type="button" aria-label="Ответить заново">
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
-                <path d="M21 3v5h-5" />
-              </svg>
-            </button>
-            <button
-              class="act"
-              type="button"
-              aria-label="Сведения о генерации"
-              aria-expanded="false"
-            >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  ответил
+                </span>
+              </div>
+              <div class="msg-handoff-row">
+                <span class="tile tile-sm tone-info" aria-hidden="true">А</span>
+                <span class="msg-handoff-txt">
+                  <span class="msg-handoff-name">Позвал: Аналитик таблиц</span>
+                  <span class="msg-handoff-task">Сверить числа в таблице 1 с исходным CSV</span>
+                </span>
+                <span class="msg-handoff-st is-busy">
+                  <span class="spin" aria-hidden="true"></span>
+                  работает
+                </span>
+              </div>
+            </div>
+            <div class="msg-delegated">
+              <div class="msg-head">
+                <span class="tile tile-sm tone-wait" aria-hidden="true">Н</span>
+                <strong>Нормоконтролёр</strong>
+                <span class="msg-when">позвал Редактор папки</span>
+              </div>
+              <div class="msg-body">
+                <p>Найдено 2 несоответствия в списке литературы; исправления подготовлены.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <p class="showcase-cap">Ошибка</p>
+        <div data-shot="error">
+          <article class="msg msg-assistant">
+            <div class="msg-head">
+              <span class="tile tile-sm tone-folder" aria-hidden="true">У</span>
+              <strong>Универсальный</strong>
+              <span>Sonnet 5.5</span>
+            </div>
+            <div class="msg-error-row" role="alert">
               <svg
                 class="icon"
                 width="16"
@@ -1346,433 +579,33 @@ for Knowledge-Intensive NLP Tasks : preprint.
                 aria-hidden="true"
               >
                 <circle cx="12" cy="12" r="10" />
-                <path d="M12 16v-4" />
-                <path d="M12 8h.01" />
+                <line x1="12" x2="12" y1="8" y2="12" />
+                <line x1="12" x2="12.01" y1="16" y2="16" />
               </svg>
-            </button>
-          </div>
+              <span>Не удалось сохранить источник в папку</span>
+              <button class="msg-error-retry" type="button">Повторить</button>
+            </div>
+          </article>
         </div>
       </section>
 
       <section>
-        <p class="cap">Иконки шагов</p>
-        <div class="lib" role="list" aria-label="Иконки шагов" data-shot="step-icons">
-          <div class="libi" role="listitem">
-            <span class="dot kdot route"
-              ><svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M16 3h5v5" />
-                <path d="M8 3H3v5" />
-                <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
-                <path d="m15 9 6-6" /></svg></span
-            ><span>Маршрут</span>
-          </div>
-          <div class="libi" role="listitem">
-            <span class="dot kdot think"
-              ><svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"
-                />
-                <path d="M9 18h6" />
-                <path d="M10 22h4" /></svg></span
-            ><span>Мысль</span>
-          </div>
-          <div class="libi" role="listitem">
-            <span class="dot kdot book"
-              ><svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 7v14" />
-                <path
-                  d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-                /></svg></span
-            ><span>Источник</span>
-          </div>
-          <div class="libi" role="listitem">
-            <span class="dot kdot web"
-              ><svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                <path d="M2 12h20" /></svg></span
-            ><span>Веб</span>
-          </div>
-          <div class="libi" role="listitem">
-            <span class="dot kdot page"
-              ><svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-                <path d="M14 2v4a2 2 0 0 0 2 2h4" /></svg></span
-            ><span>Страница</span>
-          </div>
-          <div class="libi" role="listitem">
-            <span class="dot kdot answer"
-              ><svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M21 5H3" />
-                <path d="M15 12H3" />
-                <path d="M17 19H3" /></svg></span
-            ><span>Ответ</span>
-          </div>
-          <div class="libi" role="listitem">
-            <span class="dot kdot live"
-              ><svg
-                class="icon spin"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg></span
-            ><span>Идёт</span>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <p class="cap">Шаги раскрыты</p>
-        <div class="trace" data-shot="steps-open">
-          <button class="rz" type="button" aria-expanded="true">
-            <span class="chev open"
-              ><svg
-                class="icon"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-12)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" /></svg
-            ></span>
-            <span style="font-weight: 500">Рассуждения и действия</span>
-            <span class="meta">7 шагов · 14,0 с</span>
-          </button>
-          <ol class="ol">
-            <li class="step">
-              <span class="line" aria-hidden="true"></span>
-              <div class="st">
-                <span class="dot kdot route"
-                  ><svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M16 3h5v5" />
-                    <path d="M8 3H3v5" />
-                    <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
-                    <path d="m15 9 6-6" /></svg></span
-                ><span class="txt"
-                  ><span class="lab">Выбор модели · Sonnet 5.5</span
-                  ><span class="sub"
-                    >Нужны поиск по источникам и оформление по стандарту</span
-                  ></span
-                ><span class="dur">0,3 с</span>
-              </div>
-            </li>
-            <li class="step">
-              <span class="line" aria-hidden="true"></span>
-              <div class="st">
-                <span class="dot kdot think"
-                  ><svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"
-                    />
-                    <path d="M9 18h6" />
-                    <path d="M10 22h4" /></svg></span
-                ><span class="txt"
-                  ><span class="lab">Рассуждение</span
-                  ><span class="sub">Найти правило ГОСТ и сверить его с методичкой</span></span
-                ><span class="dur">1,1 с</span>
-              </div>
-            </li>
-            <li class="step">
-              <span class="line" aria-hidden="true"></span>
-              <div class="st">
-                <span class="dot kdot route"
-                  ><svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M16 3h5v5" />
-                    <path d="M8 3H3v5" />
-                    <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
-                    <path d="m15 9 6-6" /></svg></span
-                ><span class="txt"
-                  ><span class="lab">Оркестратор позвал · Методолог</span
-                  ><span class="sub">Хватит ли 50 вопросов, чтобы сравнить две системы?</span></span
-                ><span class="dur">0,4 с</span>
-              </div>
-            </li>
-            <li class="step">
-              <span class="line" aria-hidden="true"></span>
-              <div class="st">
-                <span class="dot kdot book"
-                  ><svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 7v14" />
-                    <path
-                      d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-                    /></svg></span
-                ><span class="txt"
-                  ><span class="lab">Поиск по источникам</span
-                  ><span class="sub">«электронный ресурс» → 3 фрагмента</span></span
-                ><span class="dur">1,2 с</span>
-              </div>
-            </li>
-            <li class="step">
-              <span class="line" aria-hidden="true"></span>
-              <div class="st">
-                <span class="dot kdot web"
-                  ><svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                    <path d="M2 12h20" /></svg></span
-                ><span class="txt"
-                  ><span class="lab">Поиск в интернете</span
-                  ><span class="sub">«ГОСТ Р 7.0.100-2018» → 6 результатов</span></span
-                ><span class="dur">2,1 с</span>
-              </div>
-            </li>
-            <li class="step">
-              <span class="line" aria-hidden="true"></span>
-              <div class="st">
-                <span class="dot kdot page"
-                  ><svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-                    <path d="M14 2v4a2 2 0 0 0 2 2h4" /></svg></span
-                ><span class="txt"
-                  ><span class="lab">Чтение страницы</span
-                  ><span class="sub">docs.cntd.ru · п. 5.6, 9 КБ</span></span
-                ><span class="dur">1,4 с</span>
-              </div>
-            </li>
-            <li class="step">
-              <div class="st">
-                <span class="dot kdot answer"
-                  ><svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M21 5H3" />
-                    <path d="M15 12H3" />
-                    <path d="M17 19H3" /></svg></span
-                ><span class="txt"
-                  ><span class="lab">Ответ</span
-                  ><span class="sub">1 240 токенов текста · 5 ссылок</span></span
-                ><span class="dur">7,1 с</span>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section>
-        <p class="cap">Сведения о генерации</p>
-        <div class="reply" data-shot="generation">
-          <div class="prose">
-            <p>
-              Препринт оформляют как электронный ресурс <button class="c" type="button">1</button>.
-            </p>
-          </div>
-          <div class="acts">
-            <button class="act" type="button" aria-label="Копировать">
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-              </svg>
-            </button>
-            <button class="act" type="button" aria-label="Ответить заново">
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
-                <path d="M21 3v5h-5" />
-              </svg>
-            </button>
-            <button
-              class="act on"
-              type="button"
-              aria-label="Сведения о генерации"
-              aria-expanded="true"
-            >
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 16v-4" />
-                <path d="M12 8h.01" />
-              </svg>
-            </button>
-          </div>
-          <div class="info" role="region" aria-label="Сведения о генерации">
-            <div class="ih">
-              <h3>Сведения о генерации</h3>
-              <span class="rest">Auto → Claude Sonnet 5.5 · 2 итерации</span>
-              <button class="act" type="button" aria-label="Закрыть сведения">
+        <p class="showcase-cap">Ответ агента в панели (380px)</p>
+        <div data-shot="compact">
+          <article class="msg msg-assistant msg-compact">
+            <div class="msg-head">
+              <span class="tile tile-sm tone-wait" aria-hidden="true">Н</span>
+              <strong>Нормоконтролёр</strong>
+              <span class="msg-when">позвал Редактор</span>
+            </div>
+            <div class="msg-body">
+              <p>
+                Проверил оформление: ссылку на arXiv нужно дополнить датой обращения
+                <button class="cite-badge" type="button">1</button>.
+              </p>
+            </div>
+            <div class="msg-actions">
+              <button class="icon-btn icon-btn-sm" type="button" aria-label="Копировать">
                 <svg
                   class="icon"
                   width="16"
@@ -1785,305 +618,12 @@ for Knowledge-Intensive NLP Tasks : preprint.
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M18 6 6 18" />
-                  <path d="m6 6 12 12" />
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
                 </svg>
               </button>
             </div>
-            <div class="kpis">
-              <div class="kpi">
-                <span class="k">Токены</span><b>20,1 тыс.</b
-                ><em>18,4 тыс. вход · 1,7 тыс. выход</em>
-              </div>
-              <div class="kpi">
-                <span class="k">Инструменты</span><b>3 вызова</b><em>0 ошибок</em>
-              </div>
-              <div class="kpi">
-                <span class="k">Источники</span><b>5 из 6</b><em>процитировано</em>
-              </div>
-              <div class="kpi">
-                <span class="k">Стоимость</span><b>2,1 ₽</b><em>0,3 ₽ экономии</em>
-              </div>
-            </div>
-            <div class="block">
-              <h4>Вход <span>· 18 400 токенов</span></h4>
-              <div
-                class="track"
-                role="img"
-                aria-label="Вход: инструменты 57%, фрагменты 21%, промпт 12%, описание 8%, разметка и сообщение 2%"
-              >
-                <i style="width: 57%; background: var(--info)"></i
-                ><i style="width: 21%; background: var(--accent)"></i
-                ><i style="width: 12%; background: var(--muted)"></i
-                ><i style="width: 8%; background: var(--faint)"></i
-                ><i style="width: 1%; background: var(--line-control)"></i
-                ><i style="width: 1%; background: var(--wait)"></i>
-              </div>
-              <div class="leg">
-                <div>
-                  <span class="sw" style="background: var(--info)"></span
-                  ><span class="nm">Результаты инструментов <span>· веб и страница ГОСТ</span></span
-                  ><span class="val">10 640</span><span class="pct">58%</span>
-                </div>
-                <div>
-                  <span class="sw" style="background: var(--accent)"></span
-                  ><span class="nm">Фрагменты источников <span>· 3 фрагмента</span></span
-                  ><span class="val">3 900</span><span class="pct">21%</span>
-                </div>
-                <div>
-                  <span class="sw" style="background: var(--muted)"></span
-                  ><span class="nm">Системный промпт <span>· из кэша</span></span
-                  ><span class="val">2 150</span><span class="pct">12%</span>
-                </div>
-                <div>
-                  <span class="sw" style="background: var(--faint)"></span
-                  ><span class="nm">Описание инструментов <span>· из кэша</span></span
-                  ><span class="val">1 450</span><span class="pct">8%</span>
-                </div>
-                <div>
-                  <span class="sw" style="background: var(--line-control)"></span
-                  ><span class="nm">Служебная разметка шагов</span><span class="val">200</span
-                  ><span class="pct">1%</span>
-                </div>
-                <div>
-                  <span class="sw" style="background: var(--wait)"></span
-                  ><span class="nm">Ваше сообщение</span><span class="val">60</span
-                  ><span class="pct">&lt;1%</span>
-                </div>
-              </div>
-            </div>
-            <div class="block">
-              <h4>Выход <span>· 1 740 токенов</span></h4>
-              <div
-                class="track"
-                role="img"
-                aria-label="Выход: текст 71%, рассуждения 24%, аргументы 5%"
-              >
-                <i style="width: 71%; background: var(--success)"></i
-                ><i style="width: 24%; background: var(--accent)"></i
-                ><i style="width: 5%; background: var(--info)"></i>
-              </div>
-              <div class="leg">
-                <div>
-                  <span class="sw" style="background: var(--success)"></span
-                  ><span class="nm">Текст ответа</span><span class="val">1 240</span
-                  ><span class="pct">71%</span>
-                </div>
-                <div>
-                  <span class="sw" style="background: var(--accent)"></span
-                  ><span class="nm">Рассуждения <span>· 2 шага</span></span
-                  ><span class="val">410</span><span class="pct">24%</span>
-                </div>
-                <div>
-                  <span class="sw" style="background: var(--info)"></span
-                  ><span class="nm">Аргументы вызовов <span>· 3 вызова</span></span
-                  ><span class="val">90</span><span class="pct">5%</span>
-                </div>
-              </div>
-            </div>
-            <div class="pair">
-              <div class="block" style="border-top: 0; padding-top: 0">
-                <h4>Инструменты <span>· 3 вызова</span></h4>
-                <div class="leg">
-                  <div>
-                    <span class="nm">search_sources</span
-                    ><span class="val" style="color: var(--subtle)"
-                      >1 раз · 1,2 с · 3 фрагмента</span
-                    >
-                  </div>
-                  <div>
-                    <span class="nm">web_search</span
-                    ><span class="val" style="color: var(--subtle)"
-                      >1 раз · 2,1 с · 6 результатов</span
-                    >
-                  </div>
-                  <div>
-                    <span class="nm">fetch_page</span
-                    ><span class="val" style="color: var(--subtle)">1 раз · 1,4 с · 9 КБ</span>
-                  </div>
-                </div>
-              </div>
-              <div class="block" style="border-top: 0; padding-top: 0">
-                <h4>Время <span>· 14,0 с</span></h4>
-                <div class="leg">
-                  <div>
-                    <span class="nm">Выбор модели</span
-                    ><span class="val" style="color: var(--subtle)">0,3 с</span>
-                  </div>
-                  <div>
-                    <span class="nm">Рассуждения</span
-                    ><span class="val" style="color: var(--subtle)">1,9 с</span>
-                  </div>
-                  <div>
-                    <span class="nm">Инструменты</span
-                    ><span class="val" style="color: var(--subtle)">4,7 с</span>
-                  </div>
-                  <div>
-                    <span class="nm">Генерация ответа</span
-                    ><span class="val" style="color: var(--subtle)">7,1 с</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <p class="cap">Реплика человека в панели (380px)</p>
-        <div class="right panel-slot" data-shot="panel-user">
-          <div class="bubble">
-            <div class="quote-ref">
-              <span class="qp">Глава 1. Обзор литературы.md</span>
-              <span class="qt">RAG дополняет модель поиском по внешним источникам.</span>
-            </div>
-            <span
-              ><span class="chip-at">@Нормоконтролёр</span> проверь ссылки по ГОСТ в этом
-              абзаце.</span
-            >
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <p class="cap">Ответ агента в панели (380px)</p>
-        <div class="reply panel-slot" data-shot="panel-assistant">
-          <div class="who">
-            <span
-              class="av"
-              style="background: var(--amber-tint); color: var(--amber)"
-              aria-hidden="true"
-              >Н</span
-            >
-            <b>Нормоконтролёр</b>
-            <span class="when">позвал Редактор</span>
-          </div>
-          <div class="prose">
-            <p>
-              Проверил оформление: ссылку на arXiv нужно дополнить датой обращения
-              <button class="c" type="button">1</button>.
-            </p>
-          </div>
-          <div class="acts">
-            <button class="act" type="button" aria-label="Копировать">
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <p class="cap">Делегирование оркестратора (handoff-result)</p>
-        <div class="reply" data-shot="handoff-result">
-          <div class="who">
-            <span
-              class="av"
-              style="background: var(--accent-tint); color: var(--accent)"
-              aria-hidden="true"
-              >Р</span
-            >
-            <b>Редактор папки</b>
-            <span>Sonnet 5.5</span>
-          </div>
-          <div class="handoff-card">
-            <div class="handoff-row">
-              <span
-                class="handoff-av"
-                style="background: var(--amber-tint); color: var(--amber)"
-                aria-hidden="true"
-                >Н</span
-              >
-              <span class="handoff-txt">
-                <span class="handoff-name">Позвал: Нормоконтролёр</span>
-                <span class="handoff-task">Проверить библиографические ссылки по ГОСТ Р 7.0.5</span>
-              </span>
-              <span class="handoff-st done">
-                <svg
-                  class="icon"
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-12)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M20 6 9 17l-5-5" />
-                </svg>
-                ответил
-              </span>
-            </div>
-            <div class="handoff-row">
-              <span
-                class="handoff-av"
-                style="background: var(--teal-tint); color: var(--teal)"
-                aria-hidden="true"
-                >А</span
-              >
-              <span class="handoff-txt">
-                <span class="handoff-name">Позвал: Аналитик таблиц</span>
-                <span class="handoff-task">Сверить числа в таблице 1 с исходным CSV</span>
-              </span>
-              <span class="handoff-st busy">
-                <svg
-                  class="icon spin"
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="var(--accent)"
-                  stroke-width="var(--stroke-12)"
-                  stroke-linecap="round"
-                  aria-hidden="true"
-                >
-                  <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-                </svg>
-                работает
-              </span>
-            </div>
-          </div>
-          <div class="reply delegated">
-            <div class="who">
-              <span
-                class="av"
-                style="background: var(--amber-tint); color: var(--amber)"
-                aria-hidden="true"
-                >Н</span
-              >
-              <b>Нормоконтролёр</b>
-              <span class="when">позвал Редактор папки</span>
-            </div>
-            <div class="prose">
-              <p>Найдено 2 несоответствия в списке литературы; исправления подготовлены.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <p class="cap">Упоминания @агент и #документ</p>
-        <div class="right" data-shot="mentions">
-          <div class="bubble">
-            <span class="chip-at">@Аналитик</span> сверь выводы в
-            <span class="chip-doc">#Глава 1. Обзор литературы</span> с таблицей из
-            <span class="chip-doc">#experiments.csv</span>.
-          </div>
+          </article>
         </div>
       </section>
     </div>

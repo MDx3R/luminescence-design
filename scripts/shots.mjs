@@ -191,6 +191,7 @@ function fitWidth(name, id, shot, slots) {
   }
   if (name === "Document") return slots.folder;
   if (name === "Chart" || name === "Activity") return slots.profile;
+  if (name === "AgentCard") return 320;
   return slots.column;
 }
 
@@ -333,7 +334,9 @@ async function shootComponents(browser) {
             stage.style.display = "none";
             stage.offsetHeight;
             stage.style.display = "inline-block";
-            for (const ta of stage.querySelectorAll("textarea.ainp, textarea.alt")) {
+            for (const ta of stage.querySelectorAll(
+              "textarea.ask-input, textarea.ainp, textarea.alt",
+            )) {
               ta.style.height = "auto";
               ta.style.height = `${ta.scrollHeight}px`;
             }

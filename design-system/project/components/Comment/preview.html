@@ -1,4 +1,4 @@
-<!-- @dsCard group="Редактор" height=1520 -->
+<!-- @dsCard group="Редактор" height=920 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -8,13 +8,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
     />
+    <link rel="stylesheet" href="../bundle.css" />
     <style>
-      * {
-        box-sizing: border-box;
-      }
       body {
         margin: 0;
-        padding: 20px 24px;
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -22,494 +20,140 @@
           system-ui,
           sans-serif;
       }
-      button {
-        font: inherit;
-        cursor: pointer;
-      }
-      .stack {
+      .showcase-stack {
         display: flex;
         flex-direction: column;
-        align-items: stretch;
         gap: var(--space-6);
         width: min(100%, 400px);
       }
-      .cap {
+      .showcase-cap {
         margin: 0 0 var(--space-2);
         font-size: 12px;
         line-height: 1.35;
         font-weight: 500;
         color: var(--subtle);
       }
-      .box {
-        width: 100%;
-      }
-      .field {
-        padding: var(--space-3) var(--space-4) var(--space-1);
-      }
-      .at {
-        display: inline-flex;
-        align-items: center;
-        max-width: 100%;
-        height: 24px;
-        padding: 0 var(--space-2);
-        border-radius: var(--radius-pill);
-        background: var(--accent-tint);
-        color: var(--accent-ink);
-        font-size: 16px;
-        font-weight: 500;
-        line-height: 1;
-        white-space: nowrap;
-        vertical-align: top;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .with {
-        white-space: nowrap;
-      }
-      .txt {
-        margin: 0;
-        min-height: calc(1.5em * 2);
-        font-size: 16px;
-        line-height: 1.5;
-        color: var(--ink);
-      }
-      .txt.ph,
-      .txt .ph {
-        color: var(--faint);
-      }
-      .foot {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        padding: var(--space-1) var(--space-2) var(--space-2);
-      }
-      .send {
-        width: var(--control-sm);
-        height: var(--control-sm);
-        flex: 0 0 var(--control-sm);
-        border: 0;
-        border-radius: var(--radius-pill);
-        background: var(--ink);
-        color: var(--on-ink);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-      }
-      .send.note {
-        background: var(--muted);
-      }
-      .frag {
-        width: 100%;
-        margin: 0 0 var(--space-2);
-        font-size: 16px;
-        line-height: 1.6;
-      }
-      .mark {
-        background: var(--note-tint);
-        border-bottom: var(--space-0\.5) solid var(--note-line);
-      }
-      .thread {
-        display: flex;
-        flex-direction: column;
-        padding-top: var(--space-4);
-      }
-      .msg {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: calc(var(--space-3) * 0.75);
-        padding: 0 var(--space-4) calc(var(--space-6) * 0.75);
-      }
-      .av {
-        width: var(--space-5);
-        height: var(--space-5);
-        flex: 0 0 var(--space-5);
-        border-radius: var(--radius-sm);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 10.5px;
-        font-weight: 600;
-      }
-      .av.me {
-        background: var(--hover);
-        color: var(--ink);
-      }
-      .av.ag {
-        background: var(--amber-tint);
-        color: var(--amber);
-      }
-      .who {
-        display: flex;
-        align-items: center;
-        font-size: 14px;
-        line-height: 1.4;
-      }
-      .who .av {
-        margin-right: var(--space-2);
-      }
-      .who b {
-        color: var(--ink);
-        font-weight: 600;
-      }
-      .when {
-        margin-left: var(--space-1);
-        font-size: 12px;
-        line-height: 1.35;
-        color: var(--faint);
-        font-weight: 400;
-      }
-      .msg p {
-        margin: 0;
-        font-size: 16px;
-        line-height: 1.5;
-      }
-      .at2 {
-        color: var(--accent-ink);
-        font-weight: 500;
-      }
-      .reply {
-        display: flex;
-        align-items: center;
-        gap: var(--space-2);
-        padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
-        border-top: 1px solid var(--fill);
-      }
-      .reply .ph {
-        flex: 1 1 auto;
-        min-width: 0;
-        color: var(--faint);
-        font-size: 16px;
-        line-height: 1.5;
-      }
-      .add {
-        background: var(--success-tint);
-        color: var(--diff-add);
-      }
-      .pill {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 2px;
-        width: max-content;
-        max-width: 100%;
-        margin: 0 0 var(--space-2);
-        padding: 4px;
-        border-radius: var(--radius-pill);
-        border: 1px solid var(--line-strong);
-        background: var(--surface);
-        box-shadow: var(--shadow-pop);
-        font-size: 14px;
-      }
-      .pill .c {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        height: 28px;
-        padding: 0 10px;
-        border-radius: var(--radius-pill);
-        border: 0;
-        background: transparent;
-        color: var(--ink);
-        font-weight: 500;
-      }
-      .pill .c.t {
-        padding-left: 5px;
-      }
-      .pill .tile {
-        width: var(--space-5);
-        height: var(--space-5);
-        border-radius: var(--radius-sm);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--amber-tint);
-        color: var(--amber);
-        font-size: 11px;
-        font-weight: 600;
-      }
-      .pill .r {
-        width: var(--control-sm);
-        height: var(--control-sm);
-        border-radius: var(--radius-pill);
-        border: 0;
-        background: transparent;
-        color: var(--muted);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-      }
-      .pill .ok {
-        color: var(--success);
-      }
-      .pill .no {
-        color: var(--diff-del);
-      }
-      .pill > i {
-        width: 1px;
-        height: 18px;
-        background: var(--hover);
-        margin: 0 2px;
-      }
     </style>
   </head>
   <body>
-    <div class="stack">
-      <div>
-        <p class="cap">Поле, с чипом агента · пустое</p>
-        <div
-          class="pop box"
-          role="dialog"
-          aria-label="Комментарий к фрагменту"
-          data-shot="agent-chip-empty"
-        >
-          <div class="field">
-            <p class="txt">
-              <span class="at">@Аналитик литературы</span>
-              <span class="ph">Что сделать с фрагментом?</span>
-            </p>
-          </div>
-          <div class="foot">
-            <button class="send" type="button" aria-label="Отправить агенту · Enter">
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m5 12 7-7 7 7" />
-                <path d="M12 19V5" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <p class="cap">Поле, с чипом агента · с текстом</p>
-        <div
-          class="pop box"
-          role="dialog"
-          aria-label="Комментарий к фрагменту"
-          data-shot="agent-chip-filled"
-        >
-          <div class="field">
-            <p class="txt">
-              дополни содержание из
-              <span class="with">источника X <span class="at">@Аналитик литературы</span></span>
-            </p>
-          </div>
-          <div class="foot">
-            <button class="send" type="button" aria-label="Отправить агенту · Enter">
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m5 12 7-7 7 7" />
-                <path d="M12 19V5" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <p class="cap">Заметка без чипа · пустая</p>
-        <p class="frag" data-shot="note-empty">
-          <span class="mark"
-            >В образовательном контексте это особенно важно, потому что студентам нужны проверяемые
-            ответы со ссылками на конкретные источники, а не просто правдоподобный текст.</span
-          >
-        </p>
-        <div class="pop box" role="dialog" aria-label="Заметка к фрагменту">
-          <div class="field"><p class="txt ph">Заметка к фрагменту. @ — позвать агента</p></div>
-          <div class="foot">
-            <button class="send note" type="button" aria-label="Сохранить заметку · Enter">
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m5 12 7-7 7 7" />
-                <path d="M12 19V5" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <p class="cap">Заметка без чипа · с текстом</p>
-        <p class="frag" data-shot="note-filled">
-          <span class="mark"
-            >В образовательном контексте это особенно важно, потому что студентам нужны проверяемые
-            ответы со ссылками на конкретные источники, а не просто правдоподобный текст.</span
-          >
-        </p>
-        <div class="pop box" role="dialog" aria-label="Заметка к фрагменту">
-          <div class="field">
-            <p class="txt">проверить, что ссылки ведут на обзор, а не на пересказ</p>
-          </div>
-          <div class="foot">
-            <button class="send note" type="button" aria-label="Сохранить заметку · Enter">
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m5 12 7-7 7 7" />
-                <path d="M12 19V5" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <p class="cap">Комментарии к фрагменту</p>
-        <div
-          class="pop box thread"
-          role="dialog"
-          aria-label="Комментарии к фрагменту"
-          data-shot="thread"
-        >
-          <div class="msg">
-            <div class="who">
-              <span class="av me" aria-hidden="true">Д</span>
-              <b>Вы</b>
-              <span class="when">· сейчас</span>
+    <div class="showcase-stack">
+      <section>
+        <p class="showcase-cap">Заметка · пустая</p>
+        <div data-shot="note-empty">
+          <div class="pop comment-card" role="dialog" aria-label="Заметка к фрагменту">
+            <div class="comment-field">
+              <p class="comment-txt is-ph">Заметка к фрагменту. @ — позвать агента</p>
             </div>
-            <p><span class="at2">@Аналитик литературы</span> добавь пример из обзора</p>
-          </div>
-          <div class="msg">
-            <div class="who">
-              <span class="av ag" aria-hidden="true">А</span>
-              <b>Аналитик литературы</b>
-              <span class="when">· сейчас</span>
-            </div>
-            <p>Предложил правку прямо в тексте — примите или отклоните.</p>
-          </div>
-          <div class="reply">
-            <span class="ph">Ответить…</span
-            ><button class="send" type="button" aria-label="Ответить · Enter">
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
+            <div class="comment-foot">
+              <button
+                class="icon-btn comment-send is-note"
+                type="button"
+                aria-label="Сохранить заметку · Enter"
               >
-                <path d="m5 12 7-7 7 7" />
-                <path d="M12 19V5" />
-              </svg>
-            </button>
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m5 12 7-7 7 7" />
+                  <path d="M12 19V5" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div>
-        <p class="cap">Предложенная правка</p>
-        <div
-          class="pill"
-          role="toolbar"
-          aria-label="Предложенная правка"
-          data-shot="suggested-edit"
-        >
-          <button class="c t" type="button" aria-label="Тред с Аналитиком литературы">
-            <span class="tile">А</span>Аналитик литературы
-          </button>
-          <i></i>
-          <button class="r" type="button" aria-label="Другой вариант">
-            <svg
-              class="icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
-              <path d="M21 3v5h-5" />
-            </svg>
-          </button>
-          <button class="r ok" type="button" aria-label="Принять">
-            <svg
-              class="icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5" />
-            </svg>
-          </button>
-          <button class="r no" type="button" aria-label="Отклонить">
-            <svg
-              class="icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
-          </button>
+      <section>
+        <p class="showcase-cap">Заметка · с текстом</p>
+        <div data-shot="note-filled">
+          <div class="pop comment-card" role="dialog" aria-label="Заметка к фрагменту">
+            <div class="comment-field">
+              <p class="comment-txt">проверить, что ссылки ведут на обзор, а не на пересказ</p>
+            </div>
+            <div class="comment-foot">
+              <button
+                class="icon-btn comment-send is-note"
+                type="button"
+                aria-label="Сохранить заметку · Enter"
+              >
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m5 12 7-7 7 7" />
+                  <path d="M12 19V5" />
+                </svg>
+              </button>
+            </div>
+          </div>
         </div>
-        <p class="frag">
-          студентам нужны проверяемые ответы, <span class="add">как в обзоре Lewis et al.,</span> со
-          ссылками
-        </p>
-      </div>
+      </section>
+
+      <section>
+        <p class="showcase-cap">Комментарии к фрагменту</p>
+        <div data-shot="thread">
+          <div
+            class="pop comment-card comment-thread"
+            role="dialog"
+            aria-label="Комментарии к фрагменту"
+          >
+            <div class="comment-msg">
+              <div class="comment-who">
+                <span class="tile tile-sm tone-folder" aria-hidden="true">Д</span>
+                <strong>Вы</strong>
+                <span class="time">· сейчас</span>
+              </div>
+              <p>
+                <span class="chip chip-mention">@Аналитик литературы</span> добавь пример из обзора
+              </p>
+            </div>
+            <div class="comment-msg">
+              <div class="comment-who">
+                <span class="tile tile-sm tone-wait" aria-hidden="true">А</span>
+                <strong>Аналитик литературы</strong>
+                <span class="time">· сейчас</span>
+              </div>
+              <p>Предложил правку прямо в тексте — примите или отклоните.</p>
+            </div>
+            <div class="comment-reply">
+              <span class="comment-reply-ph">Ответить…</span>
+              <button class="icon-btn comment-send" type="button" aria-label="Ответить · Enter">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m5 12 7-7 7 7" />
+                  <path d="M12 19V5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </body>
 </html>
