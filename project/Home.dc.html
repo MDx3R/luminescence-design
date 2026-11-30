@@ -136,6 +136,7 @@
         <!-- ТУЛБАР -->
         <nav class="rail home-rail" aria-label="Основные разделы">
           <button
+            type="button"
             class="icon-btn icon-btn-toolbar is-on tip tip-r"
             data-tip="Главная"
             aria-label="Главная"
@@ -145,6 +146,7 @@
             <span class="home-logo"></span>
           </button>
           <button
+            type="button"
             class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Папки и чаты"
             aria-label="Папки и чаты"
@@ -168,6 +170,7 @@
             </svg>
           </button>
           <button
+            type="button"
             class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Мои агенты"
             aria-label="Мои агенты"
@@ -192,6 +195,7 @@
             </svg>
           </button>
           <button
+            type="button"
             class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Библиотека агентов"
             aria-label="Библиотека агентов"
@@ -216,6 +220,7 @@
             </svg>
           </button>
           <button
+            type="button"
             class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Источники"
             aria-label="Источники"
@@ -241,6 +246,7 @@
           </button>
           <div style="flex: 1 1 0"></div>
           <button
+            type="button"
             class="icon-btn icon-btn-toolbar tip tip-r"
             data-tip="Настройки"
             aria-label="Настройки"
@@ -380,7 +386,7 @@
             <sc-if value="{{newsOn}}" hint-placeholder-val="{{ true }}">
               <div class="home-news">
                 <span class="home-news-pill">
-                  <button onClick="{{readNews}}" class="home-news-btn">
+                  <button type="button" onClick="{{readNews}}" class="home-news-btn">
                     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                       <defs>
                         <radialGradient id="qa-n">
@@ -397,7 +403,7 @@
                         d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
                         fill="var(--accent)"
                         stroke="var(--accent)"
-                        stroke-width="1.6"
+                        stroke-width="var(--stroke-16)"
                         stroke-linejoin="round"
                       ></path>
                       <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle>
@@ -405,6 +411,7 @@
                     Новое в 0.9: параллельные агенты в запуске графа
                   </button>
                   <button
+                    type="button"
                     onClick="{{hideNews}}"
                     class="icon-btn tip tip-b"
                     data-tip="Скрыть"
@@ -636,7 +643,7 @@
                         d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
                         fill="var(--accent)"
                         stroke="var(--accent)"
-                        stroke-width="1.6"
+                        stroke-width="var(--stroke-16)"
                         stroke-linejoin="round"
                       ></path>
                       <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle>
@@ -891,6 +898,7 @@
             {{toast}}
             <sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}">
               <button
+                type="button"
                 onClick="{{undo}}"
                 style="
                   height: 26px;
@@ -989,7 +997,7 @@
             where: { name: W.name, init: W.name[0], hue: HUES[W.h][0], tint: HUES[W.h][1] }, whereOpen: st.whereOpen, toggleWhere: () => this.setState({ whereOpen: !st.whereOpen }),
             whereList: [NONE, ...FOLDERS].map((f) => ({ name: f.name, init: f.name[0], hue: HUES[f.h][0], tint: HUES[f.h][1], on: f.id === st.where, pick: () => this.setState({ where: f.id, whereOpen: false }) })),
             hasWait: waits.length > 0, waits, waitN: String(waits.length),
-            rtabs: [['all', 'Всё'], ['chats', 'Чаты'], ['docs', 'Документы']].map(([k, l]) => ({ l, on: st.tab === k, cls: 'seg-btn' + (st.tab === k ? ' is-on' : ''), pick: () => this.setState({ tab: k }) })),
+            rtabs: [['all', 'Всё'], ['chats', 'Чаты'], ['docs', 'Документы']].map(([k, l]) => ({ l, on: st.tab === k, cls: st.tab === k ? 'is-on' : '', pick: () => this.setState({ tab: k }) })),
             recent,
             folders: FOLDERS.map((f) => ({ name: f.name, init: f.name[0], hue: HUES[f.h][0], tint: HUES[f.h][1], when: f.when, wait: !!f.wait && !st.done.w1, waitTip: f.wait || '',
               open: () => this.flash('Открыта папка «' + f.name + '»') })),

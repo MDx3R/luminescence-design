@@ -893,7 +893,7 @@
                               d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
                               fill="var(--accent)"
                               stroke="var(--accent)"
-                              stroke-width="1.6"
+                              stroke-width="var(--stroke-16)"
                               stroke-linejoin="round"
                             ></path>
                             <circle
@@ -1189,7 +1189,7 @@
                                     d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
                                     fill="var(--accent)"
                                     stroke="var(--accent)"
-                                    stroke-width="1.6"
+                                    stroke-width="var(--stroke-16)"
                                     stroke-linejoin="round"
                                   ></path>
                                   <circle
@@ -1844,7 +1844,7 @@
             sws: SWS.map((w) => ({ label: w.label, on: st.sw[w.k], cls: 'switch' + (st.sw[w.k] ? ' is-on' : ''), toggle: () => this.setState({ sw: { ...st.sw, [w.k]: !st.sw[w.k] } }) })),
             acctOpen: st.acct, toggleAcct: () => this.setState({ acct: !st.acct }), acctInit: st.name.trim()[0] || 'Д', acctName: st.name, acctPlan: P.name, acctCanUp: st.plan === 'free',
             acctProfile: () => this.setState({ acct: false }), acctUpgrade: () => this.setState({ acct: false, up: 'plans' }), acctLogout: () => { this.setState({ acct: false }); this.flash('Вы вышли из аккаунта'); },
-            periods: [['d', '30 дней'], ['m', '12 месяцев']].map(([k, l]) => ({ l, on: st.period === k, cls: 'seg-btn' + (st.period === k ? ' is-on' : ''), pick: () => this.setState({ period: k }) })),
+            periods: [['d', '30 дней'], ['m', '12 месяцев']].map(([k, l]) => ({ l, on: st.period === k, cls: st.period === k ? 'is-on' : '', pick: () => this.setState({ period: k }) })),
             ...(() => {
               const B = BUCKETS[st.period], tot = B.reduce((a, b) => a + b.tot, 0);
               const toks = B.map((b) => b.tot), lines = toks.map((t, i) => Math.round(t / 46 * (0.8 + ((i * 37) % 10) / 25)));
@@ -1897,7 +1897,7 @@
             })(),
             cells: CELLS.map((c) => ({ cls: 'act-cell tip tip-t is-l' + lvl(c.n), tip: c.date + ' · ' + (c.n ? c.n + ' ' + word(c.n, 'действие', 'действия', 'действий') : 'нет активности') })),
             months: MONTH_ROW, actSum: (() => { const n = CELLS.reduce((a, c) => a + c.n, 0); return n + ' ' + word(n, 'действие', 'действия', 'действий') + ' за год'; })(),
-            bills: [['month', 'Месяц'], ['year', 'Годовая · −20%']].map(([k, l]) => ({ l, on: st.bill === k, cls: 'seg-btn' + (st.bill === k ? ' is-on' : ''), pick: () => this.setState({ bill: k }) })),
+            bills: [['month', 'Месяц'], ['year', 'Годовая · −20%']].map(([k, l]) => ({ l, on: st.bill === k, cls: st.bill === k ? 'is-on' : '', pick: () => this.setState({ bill: k }) })),
             isPaid: st.plan === 'plus' || st.plan === 'pro',
             upLabel: st.plan === 'free' ? 'Улучшить тариф' : 'Управлять подпиской', upCls: st.plan === 'free' ? 'btn btn-fill' : 'btn btn-line',
             openUp: () => this.setState({ up: 'plans' }), closeUp: () => this.setState({ up: null, payFor: null }),

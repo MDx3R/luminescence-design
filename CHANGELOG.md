@@ -4,6 +4,12 @@
 
 ## 2026-11-30
 
+- **DS-3B (Migrate `ChatDS`, `Ask`, `Confirm`, and `Agents` onto canonical `bundle.css` components):**
+  - Linked `ds/luminescence/components/bundle.css` right after `./support.js` in `project/ChatDS.dc.html`, `project/Ask.dc.html`, `project/Confirm.dc.html`, and `project/Agents.dc.html`.
+  - Replaced monolithic copy-pasted `<style>` blocks (800–1,350 lines per board) with minimal page-level layout/positioning CSS using `var(--*)` tokens from `design-system/project/tokens.json` only (`0` `#hex`/`rgb(`/`rgba(` literals, `0` undefined tokens, `0` hardcoded `stroke-width` attributes).
+  - Upgraded `ChatDS`, `Ask`, and `Confirm` onto the unified `280px` `.sidebar` (`var(--sidebar-w)`) and `.wh` workspace header structure, and mounted canonical `bundle.css` classes (`.rail`, `.sidebar`, `.wh`, `.msg` / `.msg-user` / `.msg-assistant` / `.msg-trace` / `.msg-body` / `.msg-sources` / `.msg-actions` / `.msg-code`, `.composer`, `.dialog.ask-card` / `.perm-body`, `.tabs`, `.seg`, `.field`, `.row`, `.btn`, `.icon-btn`, `.chip`, `.tile`, `.status-done`, `.spin`, `.divider`, `.divider-v`, `.tip`, `.pop`, `.menu`, `.picker`, `.source-picker`, `.model-picker`, `.icon-picker`, `.toast`).
+  - Migrated all interactive state classes to `.is-on` / `.is-mixed` / `.is-filled` and updated `armAskFoot()` in `Ask` and `Confirm` to target `.ask-card .ask-foot` and `.is-filled`.
+
 - **DS-3A-Fix (Genuine `bundle.css` component composition across `Home`, `AgentLibrary`, `Profile`, `Sources`):**
   - Centralized `[data-tip]` hover/focus tooltip rules (`.tip`, `.tip-r`, `.tip-b`, `.tip-bl`, `.tip-br`, `.tip-t`, `.tip-tl`, `.tip-l`) once in `design-system/project/components/bundle.css` and synced to `project/ds/luminescence/components/bundle.css`.
   - Stripped all private component re-inventions and duplicated `.tip` rules from `<helmet><style>` in `project/Home.dc.html`, `project/AgentLibrary.dc.html`, `project/Profile.dc.html`, and `project/Sources.dc.html` (reducing `<style>` to 94–175 lines of page-level layout slots only).
