@@ -4,6 +4,10 @@
 
 ## 2026-11-30
 
+- **DS-2R-1 (Clean Layers 1–2 primitives & flat semantic HTML):**
+  - Strengthened `.agents/rules/styles-and-tokens.md` and `.agents/rules/architecture-and-taxonomy.md` with Minimal Flat Semantic HTML, Strict Primitive Reuse, and Unified State Modifier Convention (`.is-hover`, `.is-pressed`, `.is-focus`, `.is-on`).
+  - Removed magic-number tokens (`radius-tile-24`, `radius-tile-32`, `tile-22`) from `design-system/project/tokens.json` and standardized `Tile` to 5 sizes (`xs`/`sm`/`md`/`lg`/`xl`).
+  - Rewrote Layers 1 & 2 in `design-system/project/components/bundle.css` and all affected `preview.html` files (`.btn`, `.icon-btn`, `.checkbox`, `.radio`, `.switch-row` with CSS `::after` thumb, `.field-control`, `.seg`, `.tabs`, `.row`, `.chip`, `.tile`, `.divider`, `.divider-v`, `.truncate`).
 - **DS-2A (Layers 1–2 centralization & `[data-shot]` contract):**
   - Updated `scripts/shots.mjs` (`shootComponents` `rootOf(el)` for bare `<div data-shot="<id>">` wrappers, and `WorkspaceHeader` `id === "agent"` -> `slots.agents`).
   - Added missing tokens to `design-system/project/tokens.json`: `tooltip-kbd-bg`, `radius-tile-24`, `radius-tile-32`, `tile-18`, `tile-22`, `tile-24`, `tile-52`, `spin-size`, `textarea-min-h`.

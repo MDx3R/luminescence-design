@@ -10,6 +10,10 @@ description: Component taxonomy, canonical 37-component catalog, and forbidden p
 
 Every UI concept or interface pattern has **exactly one** canonical folder under `design-system/project/components/<Name>/`. Private-case variants, context-specific wrappers, and screen-specific compositions MUST NOT be split into separate component folders.
 
+## Strict Primitive Reuse (Zero Re-invention)
+
+- Higher-layer components MUST mount canonical primitive HTML and classes (`.btn`, `.icon-btn`, `.row`, `.chip`, `.tile`, `.status`, `.field`, `.seg`, `.tabs`, `.divider`, `.divider-v`, `.msg`, `.composer`) rather than inventing private look-alikes (`.isl-ib`, `.picker-row`, `.side-zone`, `.panel-fld`, `.panel-user`, `.act`).
+
 ## Canonical 37-Component Catalog
 
 The design system consists of the following 37 canonical components (plus consolidated `Picker`, `Menu`, `Island`, `Dialog`, `Panel`):

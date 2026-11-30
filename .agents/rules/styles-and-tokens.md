@@ -21,6 +21,16 @@ description: Tokens, centralized bundle.css, zero inline/preview component CSS, 
 - Icons MUST render as inline `<svg class="icon" ...>` using paths from `design-system/project/assets/Icons/*.svg` with `stroke-width="var(--stroke-<size>)"`.
 - CSS `mask` and `vector-effect` MUST NOT be used for monochrome icons.
 
+## Minimal Flat Semantic HTML
+
+- Keep component DOM flat and semantic.
+- **Forbidden:** empty layout spacer elements (`<span class="*-sp"></span>`), redundant nested text wrappers (`<span><span><b>...</b></span></span>`), and decorative `<i></i>` elements when CSS/flex (`flex: 1`, `gap`, `margin-left: auto`, `::after`) suffices.
+
+## Unified State Modifier Convention
+
+- Interactive state classes MUST use ONLY `.is-hover`, `.is-pressed`, `.is-focus`, `.is-on` (plus native `:disabled`, `[aria-selected="true"]`, `[aria-checked="true"]`).
+- **Forbidden:** legacy shorthand or variant state classes (`.hov`, `.prs`, `.foc`, `.ina`, `.is-sel`, `.tab-on`).
+
 ## Visual Preservation + Natural Bugfixes
 
 When migrating styles into `bundle.css` and cleaning up `preview.html`:
