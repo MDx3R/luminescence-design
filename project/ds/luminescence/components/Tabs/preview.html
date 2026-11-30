@@ -8,10 +8,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
     />
+    <link rel="stylesheet" href="../bundle.css" />
     <style>
       body {
         margin: 0;
-        padding: 20px 24px;
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -19,107 +20,48 @@
           system-ui,
           sans-serif;
       }
-      button {
-        font: inherit;
-        cursor: pointer;
-      }
-      .col {
+      .showcase-col {
         display: flex;
         flex-direction: column;
         gap: var(--space-4);
         width: 420px;
       }
-      .tabs {
-        box-sizing: border-box;
+      .showcase-row {
         display: flex;
         gap: var(--space-4);
-        width: 420px;
         padding: 0 var(--space-4);
-        border-bottom: 1px solid var(--line);
-      }
-      .tab {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        height: 36px;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.4;
-      }
-      .tab:hover,
-      .tab.is-hover {
-        color: var(--ink);
-      }
-      .tab-on {
-        color: var(--ink);
-        font-weight: 500;
-      }
-      .tab-on::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: -1px;
-        height: 2px;
-        border-radius: 2px;
-        background: var(--accent);
-      }
-      .tab:focus-visible,
-      .tab.is-focus {
-        outline: var(--focus-ring) solid var(--accent);
-        outline-offset: 2px;
-        border-radius: var(--radius-xs);
-      }
-      .tab:disabled {
-        opacity: 0.4;
-        cursor: default;
-        color: var(--muted);
       }
     </style>
   </head>
   <body>
-    <div class="col">
-      <div class="tabs" role="tablist" aria-label="Раздел" data-shot="tabs">
-        <button type="button" class="tab tab-on" role="tab" aria-selected="true">Обзор</button>
-        <button type="button" class="tab is-hover" role="tab" aria-selected="false">
-          Инструкции
-        </button>
-        <button type="button" class="tab" role="tab" aria-selected="false">Источники</button>
-        <button type="button" class="tab is-focus" role="tab" aria-selected="false">Доступ</button>
-        <button type="button" class="tab" role="tab" aria-selected="false" disabled>Архив</button>
+    <div class="showcase-col">
+      <div data-shot="tabs">
+        <div class="tabs" role="tablist" aria-label="Раздел">
+          <button type="button" class="tab tab-on" role="tab" aria-selected="true">Обзор</button>
+          <button type="button" class="tab is-hover" role="tab" aria-selected="false">
+            Инструкции
+          </button>
+          <button type="button" class="tab" role="tab" aria-selected="false">Источники</button>
+          <button type="button" class="tab is-focus" role="tab" aria-selected="false">
+            Доступ
+          </button>
+          <button type="button" class="tab" role="tab" aria-selected="false" disabled>Архив</button>
+        </div>
       </div>
-      <div style="display: flex; gap: var(--space-4); padding: 0 var(--space-4)">
-        <button
-          type="button"
-          class="tab is-hover"
-          role="tab"
-          aria-selected="false"
-          data-shot="hover"
-        >
-          Инструкции
-        </button>
-        <button
-          type="button"
-          class="tab is-focus"
-          role="tab"
-          aria-selected="false"
-          data-shot="focus"
-        >
-          Доступ
-        </button>
-        <button
-          type="button"
-          class="tab"
-          role="tab"
-          aria-selected="false"
-          disabled
-          data-shot="disabled"
-        >
-          Архив
-        </button>
+      <div class="showcase-row">
+        <div data-shot="hover">
+          <button type="button" class="tab is-hover" role="tab" aria-selected="false">
+            Инструкции
+          </button>
+        </div>
+        <div data-shot="focus">
+          <button type="button" class="tab is-focus" role="tab" aria-selected="false">
+            Доступ
+          </button>
+        </div>
+        <div data-shot="disabled">
+          <button type="button" class="tab" role="tab" aria-selected="false" disabled>Архив</button>
+        </div>
       </div>
     </div>
   </body>

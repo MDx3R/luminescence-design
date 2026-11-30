@@ -4,6 +4,11 @@
 
 ## 2026-11-30
 
+- **DS-2A (Layers 1–2 centralization & `[data-shot]` contract):**
+  - Updated `scripts/shots.mjs` (`shootComponents` `rootOf(el)` for bare `<div data-shot="<id>">` wrappers, and `WorkspaceHeader` `id === "agent"` -> `slots.agents`).
+  - Added missing tokens to `design-system/project/tokens.json`: `tooltip-kbd-bg`, `radius-tile-24`, `radius-tile-32`, `tile-18`, `tile-22`, `tile-24`, `tile-52`, `spin-size`, `textarea-min-h`.
+  - Centralized all Layer 1 (`Icon`, `Tile`, `Chip`, `Kbd`, `StatusIndicator`, `Toast`, `Tooltip`) and Layer 2 (`Button`, `IconButton`, `Checkbox`, `Radio`, `Switch`, `Field`, `SegmentedControl`, `Tabs`, `ListRow`) component CSS into `design-system/project/components/bundle.css` using `var(--*)` tokens only.
+  - Cleaned all 16 `preview.html` files to link `../bundle.css`, keep only `.showcase-*` layout styles, and wrap every shot in a bare `<div data-shot="<id>">` with a single root element (`Field` mounts `.field` with label + control, `Checkbox`/`Radio`/`Switch` use unified `.checkbox`/`.radio`/`.switch-row` roots, non-cartesian `Icon`/`Tile` matrices).
 - **English governance & DS-1 rules:** Translated `AGENTS.md` to English and replaced `.agents/rules/*.md` with 5 strict English rule files (`architecture-and-taxonomy.md`, `component-shots.md`, `styles-and-tokens.md`, `artboards.md`, `ci-and-shots.md`), enforced by Author + Independent Reviewer subagents.
 - **Snapshot pipeline (`scripts/shots.mjs`):** Preserved `shootArtboards(browser)` for clean artboards (`DS-3`/`DS-4` and Artboard VRT in `luminescence-web`) while adding `--components-only` (temporarily enabled in `shots:ci` during `DS-1`–`DS-2`, with legacy `shots/artboards/` removed until `DS-4`). Updated `shootComponents` to inject `design-system/project/components/bundle.css` if present alongside `systemCss` tokens.
 

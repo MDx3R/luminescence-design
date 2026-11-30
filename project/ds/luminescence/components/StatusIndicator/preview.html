@@ -1,4 +1,4 @@
-<!-- @dsCard group="Статусы" height=400 -->
+<!-- @dsCard group="Статусы" height=120 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -8,10 +8,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
     />
+    <link rel="stylesheet" href="../bundle.css" />
     <style>
       body {
         margin: 0;
-        padding: 20px 24px;
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -19,13 +20,13 @@
           system-ui,
           sans-serif;
       }
-      .row {
+      .showcase-row {
         display: flex;
         align-items: center;
         gap: var(--space-6);
         flex-wrap: wrap;
       }
-      .st {
+      .showcase-st {
         display: inline-flex;
         align-items: center;
         gap: var(--space-1\.5);
@@ -33,368 +34,54 @@
         line-height: 1.35;
         color: var(--subtle);
       }
-      .spin {
-        display: inline-block;
-        width: 14px;
-        height: 14px;
-        box-sizing: border-box;
-        border-radius: var(--radius-pill);
-        border: var(--spin-border, 2px) solid var(--line-control);
-        border-top-color: var(--accent);
-        animation: spin 0.9s linear infinite;
-      }
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .spin {
-          animation: none;
-        }
-      }
-      .mk {
-        width: var(--icon-md);
-        height: var(--icon-md);
-        flex: 0 0 var(--icon-md);
-      }
-      .ok {
-        color: var(--success);
-      }
-      .time {
-        font-size: 12px;
-        line-height: 1.35;
-        color: var(--faint);
-        font-variant-numeric: tabular-nums;
-      }
-      .pins {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        margin-top: 22px;
-        width: 280px;
-      }
-      .sec {
-        padding: 8px var(--space-2) 2px;
-        font-size: 12px;
-        font-weight: 500;
-        color: var(--subtle);
-      }
-      .li {
-        position: relative;
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        height: var(--row-h);
-        padding: 0 var(--space-2);
-        border-radius: var(--radius-sm);
-        font-size: 14px;
-        color: var(--ink);
-      }
-      .li.is-hover,
-      .li:hover,
-      .irow:hover .li,
-      .irow:focus-within .li,
-      .irow.is-hover .li,
-      .irow:has(.act:checked) .li {
-        background: var(--hover);
-      }
-      .t {
-        flex: 1;
-        min-width: 0;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .pin {
-        display: none;
-        order: 1;
-        width: var(--icon-md);
-        height: var(--icon-md);
-        flex: 0 0 var(--icon-md);
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: var(--muted);
-        cursor: pointer;
-      }
-      .li.is-hover .pin,
-      .li:hover .pin,
-      .li:focus-within .pin {
-        display: inline-flex;
-      }
-      .li.is-hover .spin,
-      .li:hover .spin,
-      .li:focus-within .spin,
-      .li.is-hover .status,
-      .li:hover .status,
-      .li:focus-within .status,
-      .li.is-hover .time,
-      .li:hover .time,
-      .li:focus-within .time {
-        display: none;
-      }
-      .li.is-hover:has(.pin),
-      .li:hover:has(.pin),
-      .li:focus-within:has(.pin) {
-        padding-right: var(--space-8);
-      }
-      .dots {
-        position: absolute;
-        right: 2px;
-        top: 0;
-        width: 26px;
-        height: var(--row-h);
-        border: 0;
-        border-radius: var(--radius-sm);
-        background: transparent;
-        color: var(--muted);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        opacity: 0;
-        cursor: pointer;
-      }
-      .li:hover .dots,
-      .li.is-hover .dots,
-      .li:focus-within .dots {
-        opacity: 1;
-      }
-      .li .dots:hover,
-      .li .pin:hover {
-        background: transparent;
-        color: var(--ink);
-      }
     </style>
   </head>
   <body>
-    <div class="row">
-      <span class="st"
-        ><span class="spin" data-shot="working" aria-hidden="true"></span>работает</span
-      >
-      <span class="st"
-        ><svg class="status" data-shot="new" viewBox="0 0 30 30" aria-hidden="true">
-          <circle cx="15" cy="15" r="13" fill="var(--info-tint)"></circle>
-          <g
-            transform="translate(3 3)"
-            fill="none"
-            stroke="var(--info)"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-          >
-            <path d="M12 6v2.6M12 15.4v2.6M6 12h2.6M15.4 12h2.6"></path>
-            <path d="m7.2 7.2 1.8 1.8M15 15l1.8 1.8M16.8 7.2l-1.8 1.8M9 15l-1.8 1.8"></path>
-          </g></svg
-        >новое</span
-      >
-      <span class="st"
-        ><svg class="status" data-shot="waiting" viewBox="0 0 30 30" aria-hidden="true">
-          <circle cx="15" cy="15" r="13" fill="var(--wait-tint)"></circle>
-          <path
-            d="M9 9.2a3 3 0 1 1 4.4 2.6c-.8.5-1.4 1-1.4 2M12 17.4v.5"
-            transform="translate(3 3)"
-            fill="none"
-            stroke="var(--wait-ink)"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-          ></path></svg
-        >ждёт вас</span
-      >
-      <span class="st"
-        ><svg class="status" data-shot="paused" viewBox="0 0 30 30" aria-hidden="true">
-          <circle cx="15" cy="15" r="13" fill="var(--fill)"></circle>
-          <path
-            d="M9 6v12M15 6v12"
-            transform="translate(3 3)"
-            fill="none"
-            stroke="var(--subtle)"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-          ></path></svg
-        >пауза</span
-      >
-      <span class="st"
-        ><svg class="status" data-shot="error" viewBox="0 0 30 30" aria-hidden="true">
-          <circle cx="15" cy="15" r="13" fill="var(--danger-tint)"></circle>
-          <path
-            d="M12 7.5v6.2M12 17.2v.6"
-            transform="translate(3 3)"
-            fill="none"
-            stroke="var(--danger)"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-          ></path></svg
-        >ошибка</span
-      >
-      <span class="st"
-        ><svg
-          class="icon mk ok"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="var(--stroke-16)"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          data-shot="done"
-          aria-hidden="true"
-        >
-          <path d="M20 6 9 17l-5-5" /></svg
-        >готово</span
-      >
-      <span class="time" data-shot="time">12:40</span>
-    </div>
-    <div class="pins">
-      <div class="sec">Закреплённые</div>
-      <div class="li">
-        <span class="t">План главы</span><span class="time" data-shot="time-in-row">12:40</span
-        ><button class="pin" type="button" aria-pressed="true" aria-label="Открепить">
-          <svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M12 17v5" />
-            <path d="M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89" />
-            <path d="m2 2 20 20" />
-            <path d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11" />
-          </svg></button
-        ><button class="dots" type="button" aria-label="Действия">
-          <svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="1" />
-            <circle cx="19" cy="12" r="1" />
-            <circle cx="5" cy="12" r="1" />
+    <div class="showcase-row">
+      <span class="showcase-st">
+        <div data-shot="new">
+          <svg class="status" viewBox="0 0 30 30" aria-label="Новое">
+            <circle cx="15" cy="15" r="13" fill="var(--info-tint)"></circle>
+            <g
+              transform="translate(3 3)"
+              fill="none"
+              stroke="var(--info)"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+            >
+              <path d="M12 6v2.6M12 15.4v2.6M6 12h2.6M15.4 12h2.6"></path>
+              <path d="m7.2 7.2 1.8 1.8M15 15l1.8 1.8M16.8 7.2l-1.8 1.8M9 15l-1.8 1.8"></path>
+            </g>
           </svg>
-        </button>
-      </div>
-      <div class="li is-hover">
-        <span class="t">Идеи для методологии</span><span class="spin" aria-label="Работает"></span
-        ><button class="pin" type="button" aria-pressed="true" aria-label="Открепить">
-          <svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M12 17v5" />
-            <path d="M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89" />
-            <path d="m2 2 20 20" />
-            <path d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11" />
-          </svg></button
-        ><button class="dots" type="button" aria-label="Действия">
-          <svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="1" />
-            <circle cx="19" cy="12" r="1" />
-            <circle cx="5" cy="12" r="1" />
-          </svg>
-        </button>
-      </div>
-      <div class="sec">Сегодня</div>
-      <div class="li">
-        <span class="t">Без наведения</span
-        ><svg class="status" viewBox="0 0 30 30" aria-label="Новое">
-          <circle cx="15" cy="15" r="13" fill="var(--info-tint)"></circle>
-          <g
-            transform="translate(3 3)"
-            fill="none"
-            stroke="var(--info)"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-          >
-            <path d="M12 6v2.6M12 15.4v2.6M6 12h2.6M15.4 12h2.6"></path>
-            <path d="m7.2 7.2 1.8 1.8M15 15l1.8 1.8M16.8 7.2l-1.8 1.8M9 15l-1.8 1.8"></path>
-          </g></svg
-        ><button class="pin" type="button" aria-pressed="false" aria-label="Закрепить">
-          <svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M12 17v5" />
+        </div>
+        новое
+      </span>
+      <span class="showcase-st">
+        <div data-shot="waiting">
+          <svg class="status" viewBox="0 0 30 30" aria-label="Ждёт вас">
+            <circle cx="15" cy="15" r="13" fill="var(--wait-tint)"></circle>
             <path
-              d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
-            />
-          </svg></button
-        ><button class="dots" type="button" aria-label="Действия">
-          <svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="1" />
-            <circle cx="19" cy="12" r="1" />
-            <circle cx="5" cy="12" r="1" />
+              d="M9 9.2a3 3 0 1 1 4.4 2.6c-.8.5-1.4 1-1.4 2M12 17.4v.5"
+              transform="translate(3 3)"
+              fill="none"
+              stroke="var(--wait-ink)"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+            ></path>
           </svg>
-        </button>
-      </div>
-      <div class="li is-hover">
-        <span class="t">Наведение</span
-        ><svg class="status" viewBox="0 0 30 30" aria-label="Ждёт вас">
-          <circle cx="15" cy="15" r="13" fill="var(--wait-tint)"></circle>
-          <path
-            d="M9 9.2a3 3 0 1 1 4.4 2.6c-.8.5-1.4 1-1.4 2M12 17.4v.5"
-            transform="translate(3 3)"
-            fill="none"
-            stroke="var(--wait-ink)"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-          ></path></svg
-        ><button class="pin" type="button" aria-pressed="false" aria-label="Закрепить">
+        </div>
+        ждёт вас
+      </span>
+      <span class="showcase-st">
+        <div data-shot="working">
+          <span class="spin" aria-label="Работает"></span>
+        </div>
+        работает
+      </span>
+      <span class="showcase-st">
+        <div data-shot="done">
           <svg
-            class="icon"
+            class="icon status-done"
             width="16"
             height="16"
             viewBox="0 0 24 24"
@@ -403,31 +90,47 @@
             stroke-width="var(--stroke-16)"
             stroke-linecap="round"
             stroke-linejoin="round"
-            aria-hidden="true"
+            aria-label="Готово"
           >
-            <path d="M12 17v5" />
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </div>
+        готово
+      </span>
+      <span class="showcase-st">
+        <div data-shot="error">
+          <svg class="status" viewBox="0 0 30 30" aria-label="Ошибка">
+            <circle cx="15" cy="15" r="13" fill="var(--danger-tint)"></circle>
             <path
-              d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
-            />
-          </svg></button
-        ><button class="dots" type="button" aria-label="Действия">
-          <svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="1" />
-            <circle cx="19" cy="12" r="1" />
-            <circle cx="5" cy="12" r="1" />
+              d="M12 7.5v6.2M12 17.2v.6"
+              transform="translate(3 3)"
+              fill="none"
+              stroke="var(--danger)"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+            ></path>
           </svg>
-        </button>
+        </div>
+        ошибка
+      </span>
+      <span class="showcase-st">
+        <div data-shot="paused">
+          <svg class="status" viewBox="0 0 30 30" aria-label="Пауза">
+            <circle cx="15" cy="15" r="13" fill="var(--fill)"></circle>
+            <path
+              d="M9 6v12M15 6v12"
+              transform="translate(3 3)"
+              fill="none"
+              stroke="var(--subtle)"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+            ></path>
+          </svg>
+        </div>
+        пауза
+      </span>
+      <div data-shot="time">
+        <span class="time">12:40</span>
       </div>
     </div>
   </body>
