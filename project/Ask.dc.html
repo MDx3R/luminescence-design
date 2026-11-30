@@ -113,26 +113,6 @@
             max-width: var(--column-w);
             margin: 0 auto;
           }
-          .ask-opt-key {
-            width: var(--space-5);
-            height: var(--space-5);
-            flex: none;
-            margin-top: var(--space-0\.5);
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--line-control);
-            background: var(--surface);
-            color: var(--subtle);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: 500;
-          }
-          .ask-opt.is-on .ask-opt-key {
-            border-color: var(--accent);
-            background: var(--accent-tint);
-            color: var(--accent-ink);
-          }
           .ask-toast {
             position: absolute;
             bottom: var(--space-6);
@@ -584,7 +564,7 @@
                             aria-selected="{{o.on}}"
                           >
                             <sc-if value="{{o.single}}" hint-placeholder-val="{{ true }}">
-                              <span class="ask-opt-key">{{o.n}}</span>
+                              <span class="ask-num" aria-hidden="true">{{o.n}}</span>
                             </sc-if>
                             <sc-if value="{{o.multi}}" hint-placeholder-val="{{ false }}">
                               <span class="checkbox {{o.cbCls}}" aria-hidden="true">
@@ -650,14 +630,14 @@
                         ></textarea>
                       </label>
                       <div class="ask-acts">
-                        <button onClick="{{skip}}" class="btn btn-sm btn-quiet" type="button">
+                        <button onClick="{{skip}}" class="btn btn-quiet" type="button">
                           Пропустить
                         </button>
                         <sc-if value="{{multi}}" hint-placeholder-val="{{ false }}">
                           <button
                             onClick="{{submit}}"
                             disabled="{{noSel}}"
-                            class="btn btn-sm btn-fill"
+                            class="btn btn-fill"
                             type="button"
                           >
                             Ответить
@@ -704,7 +684,7 @@
                     </button>
                     <button type="button" class="chip composer-chip">
                       <svg
-                        class="icon"
+                        class="icon composer-book"
                         width="16"
                         height="16"
                         viewBox="0 0 24 24"
