@@ -60,7 +60,7 @@ async function ensureDesignFonts() {
       const link = document.createElement("link");
       link.rel = "stylesheet";
       link.href =
-        "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap";
+        "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap";
       link.onload = () => resolve();
       link.onerror = () => reject(new Error("Не загрузился локальный CSS шрифтов Inter"));
       document.head.appendChild(link);
@@ -77,6 +77,8 @@ async function ensureDesignFonts() {
     "600 16px Inter",
     '400 14px "JetBrains Mono"',
     '500 12px "JetBrains Mono"',
+    '400 16px "STIX Two Text"',
+    'italic 400 16px "STIX Two Text"',
   ];
   await Promise.all(requiredFaces.map((face) => document.fonts.load(face, sample)));
   await document.fonts.ready;
