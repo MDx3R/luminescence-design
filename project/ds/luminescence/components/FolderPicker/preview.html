@@ -1,0 +1,259 @@
+<!-- @dsCard group="Поиск и ввод" height=480 -->
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>FolderPicker</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../bundle.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: var(--space-5) var(--space-6);
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      .showcase-grid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--space-8);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="showcase-grid">
+      <div data-shot="picker">
+        <div class="pop picker" role="dialog" aria-label="Выбор папки">
+          <div class="picker-search">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m21 21-4.34-4.34" />
+              <circle cx="11" cy="11" r="8" />
+            </svg>
+            <input placeholder="Найти папку…" aria-label="Найти папку" />
+          </div>
+          <div class="picker-body">
+            <div class="picker-frow">
+              <button class="row" type="button">
+                <span class="picker-loose" aria-hidden="true">
+                  <svg
+                    class="icon"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-12)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+                    />
+                  </svg>
+                </span>
+                <span class="row-title">Без папки</span>
+              </button>
+            </div>
+            <div class="picker-group">Закреплённые</div>
+            <div class="picker-frow">
+              <button class="row is-on" type="button" aria-current="true">
+                <span class="tile tile-xs tone-accent" aria-hidden="true">M</span>
+                <span class="row-title">ML-курсовая</span>
+                <span class="spin" aria-label="Работает"></span>
+              </button>
+              <button class="picker-pin" type="button" aria-pressed="true" aria-label="Открепить">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 17v5" />
+                  <path d="M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89" />
+                  <path d="m2 2 20 20" />
+                  <path
+                    d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11"
+                  />
+                </svg>
+              </button>
+              <button class="picker-dots" type="button" aria-label="Действия">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="1" />
+                  <circle cx="19" cy="12" r="1" />
+                  <circle cx="5" cy="12" r="1" />
+                </svg>
+              </button>
+            </div>
+            <div class="picker-frow is-hover">
+              <button class="row" type="button">
+                <span class="tile tile-xs tone-wait" aria-hidden="true">В</span>
+                <span class="row-title">ВКР</span>
+              </button>
+              <button class="picker-pin" type="button" aria-pressed="true" aria-label="Открепить">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 17v5" />
+                  <path d="M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89" />
+                  <path d="m2 2 20 20" />
+                  <path
+                    d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11"
+                  />
+                </svg>
+              </button>
+              <button class="picker-dots" type="button" aria-label="Действия">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="1" />
+                  <circle cx="19" cy="12" r="1" />
+                  <circle cx="5" cy="12" r="1" />
+                </svg>
+              </button>
+            </div>
+            <div class="picker-group">Недавние</div>
+            <div class="picker-frow">
+              <button class="row" type="button">
+                <span class="tile tile-xs tone-success" aria-hidden="true">С</span>
+                <span class="row-title">Статья в журнал</span>
+                <svg class="picker-sparkle" viewBox="0 0 30 30" aria-label="Новое">
+                  <circle cx="15" cy="15" r="13" fill="var(--info-tint)" />
+                  <g
+                    transform="translate(3 3)"
+                    fill="none"
+                    stroke="var(--info)"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                  >
+                    <path d="M12 6v2.6M12 15.4v2.6M6 12h2.6M15.4 12h2.6" />
+                    <path d="m7.2 7.2 1.8 1.8M15 15l1.8 1.8M16.8 7.2l-1.8 1.8M9 15l-1.8 1.8" />
+                  </g>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="picker-foot">
+            <button class="picker-foot-add" type="button">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="M12 5v14" />
+              </svg>
+              Новая папка
+            </button>
+            <span class="picker-foot-hint"><b>↑↓</b> <b>↵</b></span>
+          </div>
+        </div>
+      </div>
+
+      <div data-shot="empty-search">
+        <div class="pop picker" role="dialog" aria-label="Пустой поиск папок">
+          <div class="picker-search">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m21 21-4.34-4.34" />
+              <circle cx="11" cy="11" r="8" />
+            </svg>
+            <input value="квант" aria-label="Найти папку" />
+          </div>
+          <div class="picker-empty">Ничего не нашлось по запросу «квант».</div>
+          <div class="picker-foot">
+            <button class="picker-foot-add" type="button">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="M12 5v14" />
+              </svg>
+              Создать папку «квант»
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
