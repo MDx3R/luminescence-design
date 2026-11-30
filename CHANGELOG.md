@@ -4,6 +4,12 @@
 
 ## 2026-11-30
 
+- **DS-3C (Migrate `MyAgents`, `AgentPublish`, `ChatPanel`, and `Edits` onto canonical `bundle.css` components):**
+  - Linked `ds/luminescence/components/bundle.css` right after `./support.js` in `project/MyAgents.dc.html`, `project/AgentPublish.dc.html`, `project/ChatPanel.dc.html`, and `project/Edits.dc.html`.
+  - Replaced monolithic copy-pasted `<style>` blocks (1,136–1,268 lines per board) with minimal 210-line page-level layout/positioning CSS using `var(--*)` tokens from `design-system/project/tokens.json` only (`0` `#hex`/`rgb(`/`rgba(` literals in `<style>`, `0` undefined tokens, `0` hardcoded numeric `stroke-width` attributes).
+  - Mounted canonical `bundle.css` classes (`.rail`, `.sidebar` at `var(--sidebar-w)` with `.sidebar-seg` in `MyAgents`, `.panel.panel-chat`, `.dialog.dialog-wide.dialog-publish` in `AgentPublish`, `.dialog-upd-list`/`.dialog-upd-row`/`.dialog-diff` in `MyAgents`, `.agent-card`, `.tabs`, `.seg`, `.field`, `.row`, `.btn`/`.btn-fill`/`.btn-line`, `.icon-btn`/`.icon-btn-toolbar`, `.chip`, `.cite-badge`, `.checkbox`, `.switch`, `.pop.menu`/`.pop.picker`/`.pop.icon-picker`, `.palette`, `.toast`, `.msg-caret`, `.tip`) and unified interactive state classes onto `.is-on` / `.is-mixed` / `.is-disabled` / `.is-danger`.
+  - Added `type="button"` to all `<button>` elements and `aria-label` to all `<input>`/`<textarea>` elements, and replaced `"откачено"` with `"отменено"`.
+
 - **DS-3B (Migrate `ChatDS`, `Ask`, `Confirm`, and `Agents` onto canonical `bundle.css` components):**
   - Linked `ds/luminescence/components/bundle.css` right after `./support.js` in `project/ChatDS.dc.html`, `project/Ask.dc.html`, `project/Confirm.dc.html`, and `project/Agents.dc.html`.
   - Replaced monolithic copy-pasted `<style>` blocks (800–1,350 lines per board) with minimal page-level layout/positioning CSS using `var(--*)` tokens from `design-system/project/tokens.json` only (`0` `#hex`/`rgb(`/`rgba(` literals, `0` undefined tokens, `0` hardcoded `stroke-width` attributes).
