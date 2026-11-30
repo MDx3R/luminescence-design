@@ -1,4 +1,4 @@
-<!-- @dsCard group="Редактор" height=440 -->
+<!-- @dsCard group="Редактор" height=240 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -8,10 +8,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
     />
+    <link rel="stylesheet" href="../bundle.css" />
     <style>
       body {
         margin: 0;
-        padding: 20px 24px;
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -19,212 +20,79 @@
           system-ui,
           sans-serif;
       }
-      button {
-        font: inherit;
-        cursor: pointer;
-      }
-      .c {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: var(--space-0\.5);
-        height: 20px;
-        padding: 0 var(--space-1\.5);
-        margin: 0 var(--space-0\.5);
-        border: 0;
-        border-radius: var(--radius-sm);
-        background: var(--cite-tint);
-        color: var(--cite);
-        font:
-          500 10.5px/1 "JetBrains Mono",
-          ui-monospace,
-          Menlo,
-          Consolas,
-          monospace;
-        vertical-align: 1px;
-      }
-      .c::before {
-        content: "[";
-      }
-      .c::after {
-        content: "]";
-      }
-      .cards {
+      .showcase-stack {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         gap: var(--space-4);
-        margin-top: var(--space-4);
       }
-      .card {
-        box-sizing: border-box;
-        width: max-content;
-        max-width: 100%;
-        padding: var(--space-3);
-      }
-      .top {
-        display: flex;
-        align-items: flex-start;
-        gap: var(--space-2);
-      }
-      .top .c {
-        margin: 0;
-        flex: 0 0 auto;
-      }
-      .nm {
-        display: flex;
-        align-items: flex-start;
-        gap: var(--space-2);
-        min-width: 0;
-        max-width: 100%;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: var(--ink);
-        font-size: 14px;
-        line-height: 1.4;
-        font-weight: 500;
-        text-align: left;
-      }
-      .nm .t {
-        min-width: 0;
-      }
-      .nm:hover {
-        color: var(--cite);
-      }
-      .nm.out:hover {
-        color: var(--info);
-      }
-      .logo {
-        flex: 0 0 var(--space-5);
-        width: var(--space-5);
-        height: var(--space-5);
-        border-radius: var(--radius-sm);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .logo.ours {
-        background: var(--cite-tint);
-        color: var(--cite);
-      }
-      .logo.ext {
-        background: var(--info-tint);
-        color: var(--info);
-      }
-      .logo .go {
-        display: none;
-      }
-      .nm:hover .logo .mark {
-        display: none;
-      }
-      .nm:hover .logo .go {
-        display: block;
-      }
-      .q {
-        margin: var(--space-2) 0 0;
-        font-size: 14px;
-        line-height: 1.5;
-      }
-      .q mark {
-        background: var(--highlight);
-        color: inherit;
+      .showcase-cap {
+        margin: 0 0 var(--space-2);
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--subtle);
       }
     </style>
   </head>
   <body>
-    <p style="max-width: 560px; margin: 0" data-shot="inline">
-      Гибридный поиск повышает полноту на 12–18% по сравнению с чисто векторным
-      <button class="c" type="button">1</button><button class="c" type="button">3</button>, однако
-      требует настройки весов <button class="c" type="button">4</button>.
-    </p>
-
-    <div class="cards" data-shot="cards">
-      <div class="pop card">
-        <div class="top">
-          <span class="c">1</span>
-          <button class="nm" type="button">
-            <span class="t">Что такое RAG — сохранённая страница</span
-            ><span class="logo ours" aria-hidden="true"
-              ><svg
-                class="icon mark"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 7v14" />
-                <path
-                  d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-                /></svg
-              ><svg
-                class="icon go"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M7 7h10v10" />
-                <path d="M7 17 17 7" /></svg
-            ></span>
-          </button>
+    <div class="showcase-stack">
+      <section>
+        <p class="showcase-cap">Индекс</p>
+        <div data-shot="badge">
+          <button class="cite-badge" type="button">1</button>
         </div>
-        <p class="q">
-          RAG <mark>заметно снижает</mark> долю выдуманных фактов по сравнению с ответами без
-          поиска.
-        </p>
-      </div>
-
-      <div class="pop card">
-        <div class="top">
-          <span class="c">4</span>
-          <button class="nm out" type="button">
-            <span class="t">Lewis et al. Retrieval-Augmented Generation</span
-            ><span class="logo ext" aria-hidden="true"
-              ><svg
-                class="icon mark"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                <path d="M2 12h20" /></svg
-              ><svg
-                class="icon go"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M7 7h10v10" />
-                <path d="M7 17 17 7" /></svg
-            ></span>
-          </button>
+      </section>
+      <section>
+        <p class="showcase-cap">Карточка источника</p>
+        <div data-shot="card">
+          <div class="pop cite-card">
+            <div class="cite-top">
+              <span class="cite-badge">1</span>
+              <button class="cite-link" type="button">
+                <span class="cite-title">Что такое RAG — сохранённая страница</span>
+                <span class="tile tile-sm tone-info cite-logo" aria-hidden="true">
+                  <svg
+                    class="icon cite-mark"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-12)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 7v14" />
+                    <path
+                      d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                    />
+                  </svg>
+                  <svg
+                    class="icon cite-go"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-12)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <p class="cite-quote">
+              RAG <mark>заметно снижает</mark> долю выдуманных фактов по сравнению с ответами без
+              поиска.
+            </p>
+          </div>
         </div>
-        <p class="q">Поиск перед ответом <mark>повышает полноту</mark>, но веса нужно подбирать.</p>
-      </div>
+      </section>
     </div>
   </body>
 </html>

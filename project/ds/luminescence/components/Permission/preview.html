@@ -1,4 +1,4 @@
-<!-- @dsCard group="Чат" height=600 -->
+<!-- @dsCard group="Чат" height=640 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -8,13 +8,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
     />
+    <link rel="stylesheet" href="../bundle.css" />
     <style>
-      * {
-        box-sizing: border-box;
-      }
       body {
         margin: 0;
-        padding: 20px 24px;
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -22,310 +20,76 @@
           system-ui,
           sans-serif;
       }
-      button,
-      textarea {
-        font: inherit;
-      }
-      button {
-        cursor: pointer;
-      }
-      .pair {
+      .showcase-stack {
         display: flex;
         flex-direction: column;
-        align-items: stretch;
         gap: var(--space-6);
-        width: 100%;
+        width: var(--column-w);
+        max-width: 100%;
       }
-      .col {
-        min-width: 0;
-      }
-      .cap {
+      .showcase-cap {
         margin: 0 0 var(--space-2);
         font-size: 12px;
         line-height: 1.35;
         color: var(--subtle);
       }
-      .dialog.ask {
-        --mark: 28px;
-        border-color: var(--line-control);
-        border-radius: var(--radius-xl);
-        box-shadow: var(--shadow-hairline);
-      }
-      .head {
-        display: flex;
-        align-items: center;
-        gap: var(--space-1\.5);
-      }
-      .lead {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-2\.5);
-      }
-      .wait {
-        width: var(--space-1\.5);
-        height: var(--space-1\.5);
-        flex: 0 0 var(--space-1\.5);
-        margin-left: calc((var(--mark) - var(--space-1\.5)) / 2);
-        border-radius: var(--radius-pill);
-        background: var(--wait);
-      }
-      .meta {
-        font-size: 12px;
-        line-height: 1.35;
-        font-weight: 500;
-        color: var(--subtle);
-      }
-      .grow {
-        flex: 1 1 0;
-      }
-      .pg {
-        width: var(--icon-md);
-        height: var(--icon-md);
-        border: 0;
-        border-radius: var(--radius-sm);
-        background: transparent;
-        color: var(--muted);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-      }
-      .pg.off {
-        color: var(--faint);
-      }
-      .body {
-        display: flex;
-        align-items: flex-start;
-        gap: var(--space-2);
-        margin-top: var(--space-3);
-        padding: 0 0 var(--space-2);
-      }
-      .tile {
-        width: 28px;
-        height: 28px;
-        flex: 0 0 28px;
-        border-radius: var(--radius-md);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .tile.web {
-        background: var(--cite-tint);
-        color: var(--cite);
-      }
-      .tile.del {
-        background: var(--danger-tint);
-        color: var(--danger);
-      }
-      .copy {
-        flex: 1 1 0;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-0\.5);
-        padding-top: var(--space-1);
-      }
-      h2 {
-        margin: 0;
-        font-size: 16px;
-        line-height: 1.4;
-        font-weight: 600;
-      }
-      .sub {
-        font-size: 14px;
-        line-height: 1.4;
-        color: var(--subtle);
-      }
-      .files {
-        display: flex;
-        flex-direction: column;
-        margin-top: var(--space-1\.5);
-        margin-left: calc(-28px - var(--space-2));
-        width: calc(100% + 28px + var(--space-2));
-      }
-      .frow {
-        display: flex;
-        align-items: center;
-        gap: var(--space-2);
-        width: 100%;
-        height: var(--row-h);
-        padding: 0 var(--space-2) 0 var(--space-1\.5);
-        border: 0;
-        border-radius: var(--radius-sm);
-        background: transparent;
-        color: var(--ink);
-        text-align: left;
-        font-size: 14px;
-        line-height: 1.4;
-      }
-      .frow:hover,
-      .frow.on {
-        background: var(--hover);
-      }
-      .frow span {
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .frow .when {
-        margin-left: auto;
-        color: var(--subtle);
-        flex: 0 0 auto;
-      }
-      .foot {
-        display: flex;
-        align-items: flex-end;
-        gap: var(--space-1\.5);
-      }
-      .pen {
-        flex: 0 0 var(--space-5);
-        width: var(--space-5);
-        height: var(--space-5);
-        margin-top: var(--space-0\.5);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--faint);
-      }
-      .mine {
-        flex: 1 1 auto;
-        min-width: 0;
-        display: flex;
-        align-items: flex-start;
-        gap: var(--space-2);
-        padding: var(--space-1\.5) 0;
-      }
-      .alt {
-        flex: 1 1 auto;
-        width: 100%;
-        min-width: 0;
-        margin: 0;
-        padding: 0;
-        border: 0;
-        outline: none;
-        resize: none;
-        overflow: hidden;
-        background: transparent;
-        font: inherit;
-        font-size: 16px;
-        line-height: 1.5;
-        color: var(--ink);
-      }
-      .alt::placeholder {
-        color: var(--faint);
-      }
-      .acts {
-        display: flex;
-        flex: 0 0 auto;
-        align-items: center;
-        gap: var(--space-1\.5);
-      }
-      .foot.filled {
-        flex-wrap: wrap;
-      }
-      .foot.filled .mine {
-        flex-basis: 100%;
-        padding-bottom: 0;
-      }
-      .foot.filled .acts {
-        margin-left: auto;
-      }
-      .ask .button {
-        border-radius: var(--radius-md);
-      }
-      .ask .button.quiet {
-        color: var(--muted);
-      }
-      .ask .button.fill,
-      .ask .button.danger {
-        font-weight: 500;
-      }
-      .ask .button.danger {
-        background: var(--danger);
-        color: var(--on-ink);
-      }
     </style>
   </head>
   <body>
-    <div class="pair">
-      <section class="col">
-        <p class="cap">Безопасное действие</p>
-        <div
-          class="dialog ask"
-          role="alertdialog"
-          aria-label="Искать в интернете?"
-          data-shot="safe"
-        >
-          <div class="head">
-            <span class="lead"
-              ><span class="wait" aria-hidden="true"></span
-              ><span class="meta">Нужно разрешение</span></span
-            >
-            <span class="grow"></span>
-            <button class="pg off" type="button" aria-label="Предыдущий запрос" disabled>
-              <svg
-                class="icon"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-12)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m15 18-6-6 6-6" />
-              </svg>
-            </button>
-            <span class="meta">1 из 2</span>
-            <button class="pg" type="button" aria-label="Следующий запрос">
-              <svg
-                class="icon"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-12)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-          </div>
-          <div class="body">
-            <span class="tile web" aria-hidden="true"
-              ><svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                <path d="M2 12h20" /></svg
-            ></span>
-            <div class="copy">
-              <h2>Искать в интернете?</h2>
-              <span class="sub"
-                >Запрос «RAG evaluation benchmark 2025–2026», откроет до 5 страниц.</span
-              >
+    <div class="showcase-stack">
+      <section>
+        <p class="showcase-cap">Безопасное действие</p>
+        <div data-shot="safe">
+          <div class="dialog ask-card" role="alertdialog" aria-label="Искать в интернете?">
+            <div class="ask-head">
+              <span class="ask-lead">
+                <span class="ask-wait" aria-hidden="true"></span>
+                <span class="ask-meta">Нужно разрешение</span>
+              </span>
+              <div class="ask-pager">
+                <button
+                  class="icon-btn icon-btn-sm"
+                  type="button"
+                  aria-label="Предыдущий запрос"
+                  disabled
+                >
+                  <svg
+                    class="icon"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-12)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+                <span class="ask-meta">1 из 2</span>
+                <button class="icon-btn icon-btn-sm" type="button" aria-label="Следующий запрос">
+                  <svg
+                    class="icon"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-12)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
             </div>
-          </div>
-          <div class="foot filled">
-            <div class="mine">
-              <span class="pen" aria-hidden="true"
-                ><svg
+            <div class="perm-body">
+              <span class="tile tile-md tone-info" aria-hidden="true">
+                <svg
                   class="icon"
                   width="16"
                   height="16"
@@ -335,139 +99,105 @@
                   stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  aria-hidden="true"
                 >
-                  <path
-                    d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
-                  />
-                  <path d="m15 5 4 4" /></svg></span
-              ><textarea class="alt" rows="1" aria-label="Свой вариант">
-Искать только в открытых обзорах и не открывать страницы издательств, даже если они есть в выдаче</textarea
-              >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <path d="M2 12h20" />
+                </svg>
+              </span>
+              <div class="perm-copy">
+                <h2 class="perm-title">Искать в интернете?</h2>
+                <span class="perm-sub"
+                  >Запрос «RAG evaluation benchmark 2025–2026», откроет до 5 страниц.</span
+                >
+              </div>
             </div>
-            <div class="acts">
-              <button class="button quiet" type="button">Отклонить</button
-              ><button class="button fill" type="button">Разрешить</button>
+            <div class="ask-foot is-filled">
+              <div class="ask-mine">
+                <span class="ask-pen" aria-hidden="true">
+                  <svg
+                    class="icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                    />
+                    <path d="m15 5 4 4" />
+                  </svg>
+                </span>
+                <textarea class="ask-input" rows="2" aria-label="Свой вариант">
+Искать только в открытых обзорах и не открывать страницы издательств, даже если они есть в выдаче</textarea
+                >
+              </div>
+              <div class="ask-acts">
+                <button class="btn btn-quiet" type="button">Отклонить</button>
+                <button class="btn btn-fill" type="button">Разрешить</button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="col">
-        <p class="cap">Опасное действие · со списком файлов</p>
-        <div
-          class="dialog ask"
-          role="alertdialog"
-          aria-label="Удалить 2 файла из папки?"
-          data-shot="dangerous"
-        >
-          <div class="head">
-            <span class="lead"
-              ><span class="wait" aria-hidden="true"></span
-              ><span class="meta">Нужно разрешение</span></span
-            >
-            <span class="grow"></span>
-            <button class="pg" type="button" aria-label="Предыдущий запрос">
-              <svg
-                class="icon"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-12)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m15 18-6-6 6-6" />
-              </svg>
-            </button>
-            <span class="meta">2 из 2</span>
-            <button class="pg off" type="button" aria-label="Следующий запрос" disabled>
-              <svg
-                class="icon"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-12)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-          </div>
-          <div class="body">
-            <span class="tile del" aria-hidden="true"
-              ><svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M10 11v6" />
-                <path d="M14 11v6" />
-                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                <path d="M3 6h18" />
-                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg
-            ></span>
-            <div class="copy">
-              <h2>Удалить 2 файла из папки?</h2>
-              <div class="files">
-                <button class="frow on" type="button">
+      <section>
+        <p class="showcase-cap">Опасное действие · со списком файлов</p>
+        <div data-shot="dangerous">
+          <div class="dialog ask-card" role="alertdialog" aria-label="Удалить 2 файла из папки?">
+            <div class="ask-head">
+              <span class="ask-lead">
+                <span class="ask-wait" aria-hidden="true"></span>
+                <span class="ask-meta">Нужно разрешение</span>
+              </span>
+              <div class="ask-pager">
+                <button class="icon-btn icon-btn-sm" type="button" aria-label="Предыдущий запрос">
                   <svg
                     class="icon"
-                    width="16"
-                    height="16"
+                    width="12"
+                    height="12"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
+                    stroke-width="var(--stroke-12)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    style="color: var(--muted)"
                     aria-hidden="true"
                   >
-                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-                    <path d="M14 2v4a2 2 0 0 0 2 2h4" /></svg
-                  ><span>Черновик введения (старый).md</span
-                  ><span class="when">изменён 12 сен</span>
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
                 </button>
-                <button class="frow" type="button">
+                <span class="ask-meta">2 из 2</span>
+                <button
+                  class="icon-btn icon-btn-sm"
+                  type="button"
+                  aria-label="Следующий запрос"
+                  disabled
+                >
                   <svg
                     class="icon"
-                    width="16"
-                    height="16"
+                    width="12"
+                    height="12"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
+                    stroke-width="var(--stroke-12)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    style="color: var(--muted)"
                     aria-hidden="true"
                   >
-                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-                    <path d="M14 2v4a2 2 0 0 0 2 2h4" /></svg
-                  ><span>Глава 2 — копия.md</span><span class="when">изменён 3 окт</span>
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
                 </button>
               </div>
             </div>
-          </div>
-          <div class="foot">
-            <div class="mine">
-              <span class="pen" aria-hidden="true"
-                ><svg
+            <div class="perm-body">
+              <span class="tile tile-md tone-pdf" aria-hidden="true">
+                <svg
                   class="icon"
                   width="16"
                   height="16"
@@ -477,117 +207,93 @@
                   stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  aria-hidden="true"
                 >
-                  <path
-                    d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
-                  />
-                  <path d="m15 5 4 4" /></svg></span
-              ><textarea
-                class="alt"
-                rows="1"
-                placeholder="Или скажите, что сделать иначе…"
-                aria-label="Свой вариант"
-              ></textarea>
+                  <path d="M10 11v6" />
+                  <path d="M14 11v6" />
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                  <path d="M3 6h18" />
+                  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                </svg>
+              </span>
+              <div class="perm-copy">
+                <h2 class="perm-title">Удалить 2 файла из папки?</h2>
+                <div class="perm-files">
+                  <button class="row is-hover" type="button">
+                    <svg
+                      class="icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-16)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                    </svg>
+                    <span class="row-title">Черновик введения (старый).md</span>
+                    <span class="row-meta">изменён 12 сен</span>
+                  </button>
+                  <button class="row" type="button">
+                    <svg
+                      class="icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-16)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                    </svg>
+                    <span class="row-title">Глава 2 — копия.md</span>
+                    <span class="row-meta">изменён 3 окт</span>
+                  </button>
+                </div>
+              </div>
             </div>
-            <div class="acts">
-              <button class="button quiet" type="button">Отклонить</button
-              ><button class="button danger" type="button">Удалить</button>
+            <div class="ask-foot">
+              <div class="ask-mine">
+                <span class="ask-pen" aria-hidden="true">
+                  <svg
+                    class="icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                    />
+                    <path d="m15 5 4 4" />
+                  </svg>
+                </span>
+                <textarea
+                  class="ask-input"
+                  rows="1"
+                  placeholder="Или скажите, что сделать иначе…"
+                  aria-label="Свой вариант"
+                ></textarea>
+              </div>
+              <div class="ask-acts">
+                <button class="btn btn-quiet" type="button">Отклонить</button>
+                <button class="btn btn-danger-fill" type="button">Удалить</button>
+              </div>
             </div>
           </div>
         </div>
       </section>
     </div>
-    <script>
-      (function () {
-        var root = getComputedStyle(document.documentElement);
-        var dur = parseFloat(root.getPropertyValue("--duration-base")) || 200;
-        var bez = (
-          root.getPropertyValue("--ease-standard").match(/[\d.]+/g) || ["0.2", "0", "0", "1"]
-        ).map(Number);
-        var x1 = bez[0],
-          y1 = bez[1],
-          x2 = bez[2],
-          y2 = bez[3];
-        document.querySelectorAll(".foot").forEach(function (foot) {
-          var field = foot.querySelector("textarea");
-          var acts = foot.querySelector(".acts");
-          function grow() {
-            field.style.height = "auto";
-            field.style.height = field.scrollHeight + "px";
-          }
-          var mine = foot.querySelector(".mine");
-          var job = 0;
-          function ease(t) {
-            var u = t;
-            for (var i = 0; i < 5; i++) {
-              var a = 1 - u,
-                x = 3 * a * a * u * x1 + 3 * a * u * u * x2 + u * u * u,
-                dxdt = 3 * a * a * x1 + 6 * a * u * (x2 - x1) + 3 * u * u * (1 - x2);
-              if (Math.abs(x - t) < 0.001) break;
-              u = Math.min(1, Math.max(0, u - (x - t) / (dxdt || 1)));
-            }
-            var b = 1 - u;
-            return 3 * b * b * u * y1 + 3 * b * u * u * y2 + u * u * u;
-          }
-          function release() {
-            foot.style.height = "";
-            foot.style.overflow = "";
-            foot.style.alignContent = "";
-            foot.style.alignItems = "";
-            mine.style.flexShrink = "";
-            acts.style.flexShrink = "";
-            acts.style.transform = "";
-          }
-          function glide(dx, dy, h0, h1) {
-            cancelAnimationFrame(job);
-            acts.style.transform = "translate(" + dx + "px," + dy + "px)";
-            foot.style.overflow = "hidden";
-            foot.style.height = Math.round(h0) + "px";
-            var t0 = performance.now();
-            function frame(now) {
-              var t = Math.min(1, (now - t0) / dur);
-              var k = ease(t);
-              if (t < 1) {
-                acts.style.transform =
-                  "translate(" +
-                  Math.round(dx * (1 - k)) +
-                  "px," +
-                  Math.round(dy * (1 - k)) +
-                  "px)";
-                foot.style.height = Math.round(h0 + (h1 - h0) * k) + "px";
-                job = requestAnimationFrame(frame);
-              } else release();
-            }
-            job = requestAnimationFrame(frame);
-          }
-          function sync(animate) {
-            var filled = field.value.trim().length > 0;
-            if (foot.classList.contains("filled") === filled) {
-              grow();
-              return;
-            }
-            cancelAnimationFrame(job);
-            release();
-            var h0 = foot.getBoundingClientRect().height;
-            var first = animate ? acts.getBoundingClientRect() : null;
-            foot.classList.toggle("filled", filled);
-            grow();
-            foot.style.alignItems = "flex-start";
-            foot.style.alignContent = "flex-start";
-            mine.style.flexShrink = "0";
-            acts.style.flexShrink = "0";
-            var h1 = foot.getBoundingClientRect().height;
-            if (!first) return;
-            var last = acts.getBoundingClientRect();
-            glide(Math.round(first.left - last.left), Math.round(first.top - last.top), h0, h1);
-          }
-          field.addEventListener("input", function () {
-            sync(true);
-          });
-          sync(false);
-        });
-      })();
-    </script>
   </body>
 </html>
