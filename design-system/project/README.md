@@ -99,7 +99,14 @@ Inter для всего интерфейса и документа, JetBrains Mo
 - Пустое состояние — одно предложение и одно действие, как в голосе текста.
 - Граф — холст в духе Langflow/n8n; утверждённый вид графа не меняется.
 
-Повторяющиеся куски выбора, чата, документа и сущностей — карточки `Picker`, `FolderPicker`, `AgentPicker`, `SourcePicker`, `ModelPicker`, `FolderSettings`, `Composer`, `Message`, `Ask`, `Permission`, `Participants`, `Document`, `Comment`, `AgentCard`. Окна публикации и обновления агента в коллекцию не входят.
+Канонические компоненты в `design-system/project/components/` (43):
+
+- **Примитивы:** `Icon`, `Tile`, `Chip`, `Kbd`, `StatusIndicator`, `Toast`, `Tooltip`, `Button`, `IconButton`, `Checkbox`, `Radio`, `Switch`, `Field`, `SegmentedControl`, `Tabs`, `ListRow`.
+- **Поповеры и модальные окна:** `Menu`, `FolderPicker`, `AgentPicker`, `SourcePicker`, `ModelPicker`, `IconPicker`, `Dialog`, `CommandPalette`, `Participants`.
+- **Каркас и островки:** `Rail`, `Sidebar`, `WorkspaceHeader`, `Panel`, `Island`, `EditingIsland`, `ReviewIsland`.
+- **Контентные композиты:** `Composer`, `Message`, `Citation`, `FileEdits`, `Ask`, `Permission`, `Document`, `Comment`, `AgentCard`, `Chart`, `Activity`.
+
+Окна публикации и обновления агента в коллекцию не входят.
 
 ## Доступность
 

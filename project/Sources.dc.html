@@ -329,16 +329,7 @@
                 </svg>
               </button>
             </div>
-            <div
-              style="
-                flex: 0 0 auto;
-                display: flex;
-                flex-direction: column;
-                gap: 2px;
-                padding: 4px 8px 8px;
-                border-bottom: 1px solid var(--line);
-              "
-            >
+            <div class="sidebar-zones">
               <sc-for list="{{zones}}" as="z" hint-placeholder-count="4"
                 ><button
                   type="button"
@@ -3176,7 +3167,8 @@
                     white-space: pre-wrap;
                   "
                 >
-{{cur.md}}</pre></sc-if
+{{cur.md}}</pre
+                ></sc-if
               ><!--/body--></sc-if
             ><sc-if value="{{viewing}}" hint-placeholder-val="{{ false }}"
               ><div
@@ -3267,7 +3259,7 @@
             <button
               type="button"
               onClick="{{openSettingsCur}}"
-              class="chip tip tip-t"
+              class="island-chip tip tip-t"
               data-tip="Области, теги и настройки"
             >
               <span style="color: var(--cite); display: inline-flex"
@@ -5778,7 +5770,7 @@
             { id: 'tags', name: 'Теги', area: false, tag: true, base: false, src: false },
             { id: 'bases', name: 'Базы знаний', area: false, tag: false, base: true, src: false },
             { id: 'src', name: 'Источники', area: false, tag: false, base: false, src: true }
-          ].map((z) => ({ ...z, pressed: zone === z.id ? 'true' : 'false', cls: zone === z.id ? 'zone zone-on' : 'zone', pick: () => this.setState({ zone: z.id, filt: false, menu: null, zsort: null }) }));
+          ].map((z) => ({ ...z, pressed: zone === z.id ? 'true' : 'false', cls: zone === z.id ? 'row is-on' : 'row', pick: () => this.setState({ zone: z.id, filt: false, menu: null, zsort: null }) }));
           const P = st.pick;
           const pickRows = P ? live.map((s) => { const key = P.kind === 'area' ? 'areas' : P.kind === 'tag' ? 'tags' : 'bases'; const on = (s[key] || []).includes(P.id);
             return { name: s.name, ...kf(s.kind), icColor: KCOL[s.kind], on, cb: 'checkbox' + (on ? ' is-checked' : ''), toggle: () => { const next = on ? s[key].filter((k) => k !== P.id) : s[key].concat(P.id); editSrc(s.id, { [key]: next }); } }; }) : [];
