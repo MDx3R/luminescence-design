@@ -45,7 +45,7 @@
 }
 .sidebar {
   --inset: var(--space-2);
-  background: var(--rail);
+  background: var(--bg);
 }
 
 /* === Shared Primitives === */
@@ -2468,7 +2468,7 @@ select.field-control {
   box-sizing: border-box;
   width: var(--sidebar-w);
   padding: var(--space-2);
-  background: var(--rail);
+  background: var(--bg);
   border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
@@ -2478,13 +2478,14 @@ select.field-control {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: var(--row-h);
-  padding: 0 var(--space-1\.5);
+  height: var(--rail-w);
+  flex: none;
+  padding: 0 var(--space-2);
 }
 .sidebar-title {
   flex: 1;
   min-width: 0;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.4;
   color: var(--ink);
@@ -2519,13 +2520,13 @@ select.field-control {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-1\.5) var(--space-2);
+  padding: var(--space-2) var(--space-2\.5);
+  border: 0;
   border-radius: var(--radius-md);
-  background: var(--auto-surface);
-  border: 1px solid var(--auto-border);
-  font-size: 12px;
-  line-height: 1.35;
-  color: var(--accent-ink);
+  background: var(--rail);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
 }
 .sidebar-banner-text {
   flex: 1 1 0;
