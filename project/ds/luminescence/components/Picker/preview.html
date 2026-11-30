@@ -8,10 +8,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
     />
+    <link rel="stylesheet" href="../bundle.css" />
     <style>
       body {
         margin: 0;
-        padding: 20px 24px;
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -19,183 +20,19 @@
           system-ui,
           sans-serif;
       }
-      button {
-        font: inherit;
-        cursor: pointer;
-      }
-      .stage {
+      .showcase-grid {
         display: flex;
         align-items: flex-start;
         gap: var(--space-8);
         flex-wrap: wrap;
       }
-      .use {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--space-2);
-      }
-      .cap {
-        margin: 0;
-        font-size: 12px;
-        line-height: 1.35;
-        color: var(--subtle);
-      }
-      .sw {
-        height: var(--row-h);
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-2);
-        padding: 0 6px;
-        border: 0;
-        border-radius: 7px;
-        background: var(--hover);
-        color: var(--ink);
-        text-align: left;
-      }
-      .tile {
-        width: 20px;
-        height: 20px;
-        flex: 0 0 20px;
-        border-radius: 5px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 11px;
-        font-weight: 600;
-      }
-      .sw b {
-        font-size: 16px;
-        font-weight: 600;
-        line-height: 1.4;
-      }
-      .pick {
-        width: var(--sidebar-w);
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-      }
-      .hd {
-        display: flex;
-        align-items: center;
-        gap: var(--space-2);
-        height: var(--palette-row-h);
-        flex: 0 0 auto;
-        padding: 0 var(--space-3);
-        border-bottom: 1px solid var(--line);
-      }
-      .hd svg {
-        flex: 0 0 auto;
-        color: var(--subtle);
-      }
-      .hd input {
-        flex: 1 1 0;
-        min-width: 0;
-        border: 0;
-        outline: none;
-        background: transparent;
-        font: inherit;
-        font-size: 16px;
-        color: var(--ink);
-      }
-      .hd input::placeholder {
-        color: var(--faint);
-      }
-      .body {
-        padding: 2px var(--space-1\.5) var(--space-1\.5);
-      }
-      .g {
-        padding: 10px var(--space-2) var(--space-1);
-        font-size: 12px;
-        line-height: 1.35;
-        color: var(--faint);
-      }
-      .row {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        width: 100%;
-        min-height: var(--row-h);
-        padding: 0 var(--space-2);
-        border: 0;
-        border-radius: var(--radius-sm);
-        background: transparent;
-        color: var(--ink);
-        font-size: 14px;
-        line-height: 1.4;
-        text-align: left;
-      }
-      .row .t {
-        flex: 1 1 0;
-        min-width: 0;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .row.on {
-        background: var(--selected);
-      }
-      .row.is-hover {
-        background: var(--hover);
-      }
-      .ck {
-        display: inline-flex;
-        color: var(--accent);
-      }
-      .empty {
-        padding: 14px 10px;
-        font-size: 14px;
-        line-height: 1.4;
-        color: var(--subtle);
-      }
-      .foot {
-        display: flex;
-        align-items: center;
-        gap: var(--space-2);
-        padding: var(--space-1\.5);
-        border-top: 1px solid var(--line);
-      }
-      .foot.end {
-        justify-content: flex-end;
-      }
-      button:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-      }
     </style>
   </head>
   <body>
-    <div class="stage">
-      <div class="use">
-        <p class="cap">Переключатель папки</p>
-        <button
-          class="sw"
-          type="button"
-          aria-expanded="true"
-          aria-label="Папка ML-курсовая, сменить"
-          data-shot="folder-switcher"
-        >
-          <span class="tile" style="background: var(--accent-tint); color: var(--accent-ink)"
-            >M</span
-          ><b>ML-курсовая</b
-          ><svg
-            class="icon"
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-12)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            style="color: var(--subtle)"
-            aria-hidden="true"
-          >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </button>
-        <div class="pop pick" role="listbox" aria-label="Выбор папки">
-          <div class="hd">
+    <div class="showcase-grid">
+      <div data-shot="list">
+        <div class="pop picker" role="listbox" aria-label="Выбор папки">
+          <div class="picker-search">
             <svg
               class="icon"
               width="16"
@@ -213,17 +50,16 @@
             </svg>
             <input placeholder="Найти папку…" aria-label="Поиск папки" />
           </div>
-          <div class="body">
+          <div class="picker-body">
             <button class="row" type="button" role="option" aria-selected="false">
-              <span class="t">Без папки</span>
+              <span class="row-title">Без папки</span>
             </button>
-            <div class="g">Закреплённые</div>
-            <button class="row on" type="button" role="option" aria-selected="true">
-              <span class="tile" style="background: var(--accent-tint); color: var(--accent-ink)"
-                >M</span
-              ><span class="t">ML-курсовая</span
-              ><span class="ck" aria-hidden="true"
-                ><svg
+            <div class="picker-group">Закреплённые</div>
+            <button class="row is-on" type="button" role="option" aria-selected="true">
+              <span class="tile tile-xs tone-accent" aria-hidden="true">M</span>
+              <span class="row-title">ML-курсовая</span>
+              <span class="picker-check" aria-hidden="true">
+                <svg
                   class="icon"
                   width="16"
                   height="16"
@@ -235,22 +71,21 @@
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M20 6 9 17l-5-5" /></svg
-              ></span>
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
             </button>
             <button class="row" type="button" role="option" aria-selected="false">
-              <span class="tile" style="background: var(--wait-tint); color: var(--wait-ink)"
-                >В</span
-              ><span class="t">ВКР</span>
+              <span class="tile tile-xs tone-wait" aria-hidden="true">В</span>
+              <span class="row-title">ВКР</span>
             </button>
-            <div class="g">Недавние</div>
+            <div class="picker-group">Недавние</div>
             <button class="row is-hover" type="button" role="option" aria-selected="false">
-              <span class="tile" style="background: var(--success-tint); color: var(--success)"
-                >С</span
-              ><span class="t">Статья в журнал</span>
+              <span class="tile tile-xs tone-success" aria-hidden="true">С</span>
+              <span class="row-title">Статья в журнал</span>
             </button>
           </div>
-          <div class="foot">
+          <div class="picker-foot">
             <button class="row" type="button">
               <svg
                 class="icon"
@@ -265,21 +100,17 @@
                 aria-hidden="true"
               >
                 <path d="M5 12h14" />
-                <path d="M12 5v14" /></svg
-              ><span class="t">Новая папка</span>
+                <path d="M12 5v14" />
+              </svg>
+              <span class="row-title">Новая папка</span>
             </button>
           </div>
         </div>
       </div>
-      <div class="use">
-        <p class="cap">Пустой поиск</p>
-        <div
-          class="pop pick"
-          role="listbox"
-          aria-label="Пустой выбор папки"
-          data-shot="empty-search"
-        >
-          <div class="hd">
+
+      <div data-shot="search-empty">
+        <div class="pop picker" role="listbox" aria-label="Пустой выбор папки">
+          <div class="picker-search">
             <svg
               class="icon"
               width="16"
@@ -297,12 +128,204 @@
             </svg>
             <input placeholder="Найти папку…" aria-label="Поиск папки" value="квантовая химия" />
           </div>
-          <div class="body">
-            <div class="empty">Ничего не нашлось</div>
+          <div class="picker-body">
+            <div class="picker-empty">Ничего не нашлось</div>
           </div>
-          <div class="foot end">
-            <button class="button quiet" type="button">Сбросить</button>
-            <button class="button fill" type="button">Готово</button>
+          <div class="picker-foot is-end">
+            <button class="btn btn-quiet" type="button">Сбросить</button>
+            <button class="btn btn-fill" type="button">Готово</button>
+          </div>
+        </div>
+      </div>
+
+      <div data-shot="participants">
+        <div class="pop picker" role="dialog" aria-label="В этом чате">
+          <div class="picker-body">
+            <div class="picker-group">Оркестратор</div>
+            <div class="row">
+              <span class="tile tile-sm tone-accent" aria-hidden="true">Н</span>
+              <span class="row-stack">
+                <span class="row-title">Научный руководитель</span>
+                <span class="row-sub">Ведёт курсовую · Sonnet 5.5</span>
+              </span>
+              <button class="icon-btn icon-btn-sm" type="button" aria-label="Сменить оркестратора">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m3 16 4 4 4-4" />
+                  <path d="M7 20V4" />
+                  <path d="m21 8-4-4-4 4" />
+                  <path d="M17 4v16" />
+                </svg>
+              </button>
+            </div>
+            <hr class="divider" />
+            <div class="picker-group">Участники</div>
+            <div class="row">
+              <span class="tile tile-sm tone-info" aria-hidden="true">М</span>
+              <span class="row-stack">
+                <span class="row-title">Методолог</span>
+                <span class="row-sub">позвал Научный руководитель</span>
+              </span>
+              <button
+                class="icon-btn icon-btn-sm"
+                type="button"
+                aria-label="Убрать Методолога из чата"
+              >
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+            </div>
+            <div class="row">
+              <span class="tile tile-sm tone-success" aria-hidden="true">К</span>
+              <span class="row-stack">
+                <span class="row-title">Нормоконтролёр</span>
+              </span>
+              <button
+                class="icon-btn icon-btn-sm"
+                type="button"
+                aria-label="Убрать Нормоконтролёра из чата"
+              >
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+            </div>
+            <hr class="divider" />
+            <button class="row" type="button">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="M12 5v14" />
+              </svg>
+              <span class="row-title">Позвать агента</span>
+              <kbd class="kbd">@</kbd>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div data-shot="folder-switcher">
+        <div class="pop picker" role="listbox" aria-label="Переключение папки">
+          <div class="picker-search">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m21 21-4.34-4.34" />
+              <circle cx="11" cy="11" r="8" />
+            </svg>
+            <input placeholder="Найти папку…" aria-label="Поиск папки" />
+          </div>
+          <div class="picker-body">
+            <button class="row" type="button" role="option" aria-selected="false">
+              <span class="picker-loose" aria-hidden="true">
+                <svg
+                  class="icon"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-12)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+                  />
+                </svg>
+              </span>
+              <span class="row-title">Без папки</span>
+            </button>
+            <div class="picker-group">Закреплённые</div>
+            <button class="row is-on" type="button" role="option" aria-selected="true">
+              <span class="tile tile-xs tone-accent" aria-hidden="true">M</span>
+              <span class="row-title">ML-курсовая</span>
+              <span class="spin" aria-hidden="true"></span>
+            </button>
+            <button class="row" type="button" role="option" aria-selected="false">
+              <span class="tile tile-xs tone-wait" aria-hidden="true">В</span>
+              <span class="row-title">ВКР</span>
+            </button>
+            <div class="picker-group">Недавние</div>
+            <button class="row is-hover" type="button" role="option" aria-selected="false">
+              <span class="tile tile-xs tone-success" aria-hidden="true">С</span>
+              <span class="row-title">Статья в журнал</span>
+            </button>
+          </div>
+          <div class="picker-foot">
+            <button class="row" type="button">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="M12 5v14" />
+              </svg>
+              <span class="row-title">Новая папка</span>
+            </button>
           </div>
         </div>
       </div>

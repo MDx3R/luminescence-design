@@ -4,10 +4,11 @@
 
 ## 2026-11-30
 
-- **DS-2R-2 (Clean Layer 5 content composites):**
-  - Centralized all 11 Layer 5 content composites (`Citation`, `FileEdits`, `Ask`, `Permission`, `Message`, `Composer`, `Document`, `Comment`, `AgentCard`, `Chart`, `Activity`) into `design-system/project/components/bundle.css` and refactored their `preview.html` files to minimal flat semantic HTML reusing primitives (`.btn`, `.icon-btn`, `.chip`, `.tile`, `.status`, `.spin`, `.checkbox`, `.radio`, `.row`, `.divider-v`) and unified state modifiers (`.is-hover`, `.is-on`, `:disabled`, `[aria-selected="true"]`).
-  - Removed `Message/step-icons` legend shot, detached `Composer` popovers (`mention-panel`, `source-list`), redundant `Message`/`Composer`/`Comment`/`Chart` wrappers, and fixed `Message/ready` `<pre class="msg-code">` single-line wrapping across full row width.
-  - Updated `scripts/shots.mjs` (`fitWidth` `AgentCard` -> `320` and `textarea.ask-input` auto-size).
+- **DS-2R-3 (Clean Layer 3 & 4 overlays/shell + strict `[data-shot]` invariant):**
+  - Archived 10 retired duplicate folders (`AccountMenu`, `TocPopover`, `Popover`, `FolderPicker`, `AgentPicker`, `Participants`, `FolderSettings`, `FolderChatPanel`, `EditingIsland`, `ReviewIsland`) into `design-system/project/archived/components/` and removed their `project/ds/luminescence/components/` and `shots/components/` copies.
+  - Centralized all 12 Layer 3 & Layer 4 components (`Menu`, `Picker`, `SourcePicker`, `ModelPicker`, `IconPicker`, `Dialog`, `CommandPalette`, `Rail`, `Sidebar`, `WorkspaceHeader`, `Panel`, `Island`) into `design-system/project/components/bundle.css` and refactored their `preview.html` files onto minimal flat HTML strictly reusing primitives and content composites (`.row`, `.btn`, `.icon-btn`, `.chip`, `.tile`, `.field`, `.seg`, `.tabs`, `.divider`, `.divider-v`, `.status`/`.spin`, `.msg`, `.composer`, `.agent-card`).
+  - Enabled the strict `<div data-shot="<id>">` DOM invariant in `scripts/shots.mjs` (`shootComponents`) across all 37 canonical components and updated `fitWidth` for `Sidebar` and `WorkspaceHeader`.
+
 - **DS-2R-1 (Clean Layers 1–2 primitives & flat semantic HTML):**
   - Strengthened `.agents/rules/styles-and-tokens.md` and `.agents/rules/architecture-and-taxonomy.md` with Minimal Flat Semantic HTML, Strict Primitive Reuse, and Unified State Modifier Convention (`.is-hover`, `.is-pressed`, `.is-focus`, `.is-on`).
   - Removed magic-number tokens (`radius-tile-24`, `radius-tile-32`, `tile-22`) from `design-system/project/tokens.json` and standardized `Tile` to 5 sizes (`xs`/`sm`/`md`/`lg`/`xl`).
