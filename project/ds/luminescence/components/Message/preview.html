@@ -27,6 +27,13 @@
         width: var(--column-w);
         max-width: 100%;
       }
+      .showcase-stack > section:has(.msg-user) {
+        display: flex;
+        flex-direction: column;
+      }
+      .showcase-stack > section:has(.msg-user) > [data-shot^="user"] {
+        align-self: flex-end;
+      }
       .showcase-cap {
         margin: 0 0 var(--space-2);
         font-size: 12px;
@@ -41,7 +48,7 @@
         <p class="showcase-cap">Реплика человека</p>
         <div data-shot="user">
           <article class="msg msg-user">
-            <div class="msg-bubble">Как оформить в списке литературы препринт с arXiv по ГОСТ?</div>
+            Как оформить в списке литературы препринт с arXiv по ГОСТ?
           </article>
         </div>
       </section>
@@ -50,11 +57,9 @@
         <p class="showcase-cap">Упоминания @агент и #документ</p>
         <div data-shot="user-mentions">
           <article class="msg msg-user">
-            <div class="msg-bubble">
-              <span class="chip chip-mention">@Аналитик</span> сверь выводы в
-              <span class="chip chip-tag">#Глава 1. Обзор литературы</span> с таблицей из
-              <span class="chip chip-tag">#experiments.csv</span>.
-            </div>
+            <span class="chip chip-mention">@Аналитик</span> сверь выводы в
+            <span class="chip chip-tag">#Глава 1. Обзор литературы</span> с таблицей из
+            <span class="chip chip-tag">#experiments.csv</span>.
           </article>
         </div>
       </section>
@@ -62,39 +67,37 @@
       <section>
         <p class="showcase-cap">Результат вопроса</p>
         <div data-shot="user-answers">
-          <article class="msg msg-user">
-            <div class="msg-bubble msg-answers" role="group" aria-label="Ваши ответы">
-              <div class="msg-ans is-hover">
-                <span class="msg-ans-q">За какой период брать публикации?</span>
-                <span class="msg-ans-a">Последние 3 года</span>
-                <button
-                  class="icon-btn icon-btn-sm msg-ans-edit"
-                  type="button"
-                  aria-label="Изменить ответ"
+          <article class="msg msg-user msg-answers" role="group" aria-label="Ваши ответы">
+            <div class="msg-ans is-hover">
+              <span class="msg-ans-q">За какой период брать публикации?</span>
+              <span class="msg-ans-a">Последние 3 года</span>
+              <button
+                class="icon-btn icon-btn-sm msg-ans-edit"
+                type="button"
+                aria-label="Изменить ответ"
+              >
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
                 >
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
-                    />
-                    <path d="m15 5 4 4" />
-                  </svg>
-                </button>
-              </div>
-              <div class="msg-ans">
-                <span class="msg-ans-q">Где искать публикации?</span>
-                <span class="msg-ans-a is-skip">Пропущено · решит агент</span>
-              </div>
+                  <path
+                    d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                  />
+                  <path d="m15 5 4 4" />
+                </svg>
+              </button>
+            </div>
+            <div class="msg-ans">
+              <span class="msg-ans-q">Где искать публикации?</span>
+              <span class="msg-ans-a is-skip">Пропущено · решит агент</span>
             </div>
           </article>
         </div>

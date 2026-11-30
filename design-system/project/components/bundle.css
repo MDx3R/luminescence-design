@@ -1098,11 +1098,15 @@ select.field-control {
 .row:focus-within:has(.row-actions) .spin {
   display: none;
 }
-.row-more {
+.row.row-more {
+  width: fit-content;
+  padding: 0 var(--space-2\.5);
   color: var(--subtle);
   font-size: 12px;
   line-height: 1.35;
-  padding-left: var(--space-8);
+}
+.sidebar-list > .row-more {
+  margin-left: var(--space-5\.5);
 }
 
 /* === Menu === */
@@ -2521,7 +2525,7 @@ select.field-control {
   gap: var(--space-0\.5);
   height: var(--status);
   padding: 0 var(--space-1\.5);
-  margin: 0 var(--space-0\.5);
+  margin: 0;
   border: 0;
   border-radius: var(--radius-sm);
   background: var(--cite-tint);
@@ -2532,8 +2536,11 @@ select.field-control {
     Menlo,
     Consolas,
     monospace;
-  vertical-align: 1px;
   cursor: pointer;
+}
+p .cite-badge {
+  margin: 0 var(--space-0\.5);
+  vertical-align: 1px;
 }
 .cite-badge::before {
   content: "[";
@@ -2979,15 +2986,14 @@ select.field-control {
 
 /* === Message === */
 .msg {
-  width: 100%;
   min-width: 0;
 }
 .msg-user {
-  display: flex;
-  justify-content: flex-end;
-}
-.msg-bubble {
-  max-width: 80%;
+  align-self: flex-end;
+  width: fit-content;
+  max-width: calc(var(--column-w) * 0.8);
+  box-sizing: border-box;
+  margin: 0;
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-xl);
   background: var(--fill);
@@ -2995,7 +3001,10 @@ select.field-control {
   line-height: 1.5;
   color: var(--ink);
 }
-.msg-answers {
+.msg-user.msg-compact {
+  max-width: calc(var(--chat-panel-w) * 0.85);
+}
+.msg-user.msg-answers {
   max-width: 100%;
   padding: var(--space-1\.5);
   display: flex;
@@ -3035,7 +3044,11 @@ select.field-control {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  max-width: var(--column-w);
   min-width: 0;
+}
+.msg-assistant.msg-compact {
+  gap: var(--space-2\.5);
 }
 .msg-compact {
   width: var(--chat-panel-w);
@@ -3266,6 +3279,11 @@ select.field-control {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+}
+.msg-assistant > .msg-tree {
+  padding-left: var(--space-2);
 }
 .msg-fu {
   display: inline-flex;

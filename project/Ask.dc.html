@@ -375,9 +375,7 @@
 
           <div class="ask-scroll">
             <div class="ask-col">
-              <div class="msg msg-user">
-                <div class="msg-bubble">Собери обзор литературы по RAG для первой главы</div>
-              </div>
+              <div class="msg msg-user">Собери обзор литературы по RAG для первой главы</div>
 
               <div class="msg msg-assistant">
                 <div class="msg-head">
@@ -418,47 +416,45 @@
 
               <!-- Ответ на вопросы -->
               <sc-if value="{{answered}}" hint-placeholder-val="{{ false }}">
-                <div class="msg msg-user">
-                  <div
-                    class="msg-bubble msg-answers"
-                    role="group"
-                    aria-label="Ваши ответы"
-                    style="width: var(--panel-w)"
-                  >
-                    <sc-for list="{{ansRows}}" as="a" hint-placeholder-count="2">
-                      <div class="msg-ans">
-                        <span class="msg-ans-q">{{a.q}}</span>
-                        <sc-if value="{{a.given}}" hint-placeholder-val="{{ true }}">
-                          <span class="msg-ans-a">{{a.v}}</span>
-                        </sc-if>
-                        <sc-if value="{{a.skipped}}" hint-placeholder-val="{{ false }}">
-                          <span class="msg-ans-a is-skip">Пропущено · решит агент</span>
-                        </sc-if>
-                        <button
-                          type="button"
-                          onClick="{{a.edit}}"
-                          class="icon-btn msg-ans-edit tip tip-l"
-                          data-tip="Изменить ответ"
-                          aria-label="Изменить ответ"
+                <div
+                  class="msg msg-user msg-answers"
+                  role="group"
+                  aria-label="Ваши ответы"
+                  style="width: var(--panel-w)"
+                >
+                  <sc-for list="{{ansRows}}" as="a" hint-placeholder-count="2">
+                    <div class="msg-ans">
+                      <span class="msg-ans-q">{{a.q}}</span>
+                      <sc-if value="{{a.given}}" hint-placeholder-val="{{ true }}">
+                        <span class="msg-ans-a">{{a.v}}</span>
+                      </sc-if>
+                      <sc-if value="{{a.skipped}}" hint-placeholder-val="{{ false }}">
+                        <span class="msg-ans-a is-skip">Пропущено · решит агент</span>
+                      </sc-if>
+                      <button
+                        type="button"
+                        onClick="{{a.edit}}"
+                        class="icon-btn msg-ans-edit tip tip-l"
+                        data-tip="Изменить ответ"
+                        aria-label="Изменить ответ"
+                      >
+                        <svg
+                          class="icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
                         >
-                          <svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z" />
-                          </svg>
-                        </button>
-                      </div>
-                    </sc-for>
-                  </div>
+                          <path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z" />
+                        </svg>
+                      </button>
+                    </div>
+                  </sc-for>
                 </div>
               </sc-if>
 

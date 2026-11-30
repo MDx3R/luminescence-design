@@ -180,8 +180,12 @@ function layoutSlots() {
 }
 
 function fitWidth(name, id, shot, slots) {
-  if (name === "ListRow") return slots.sidebar;
-  if (name === "Message") return id === "compact" ? tokenPx("chat-panel-w") : slots.column;
+  if (name === "ListRow") return id === "more-toggle" ? 0 : slots.sidebar;
+  if (name === "Message") {
+    if (id === "compact") return tokenPx("chat-panel-w");
+    if (["writing", "ready", "steps-open", "handoff", "error"].includes(id)) return slots.column;
+    return 0;
+  }
   if (name === "Composer") {
     return id === "panel" || id === "compact" ? tokenPx("chat-panel-w") : slots.column;
   }
@@ -216,6 +220,7 @@ async function shootComponents(browser) {
     viewport: { width: PROBE, height: 1200 },
   });
   const written = new Set();
+  const centeringErrors = [];
   try {
     await routeOfflineFonts(page);
     await page.route("http://shots.local/**", (route) => {
@@ -339,6 +344,12 @@ async function shootComponents(browser) {
           ({ markup, pad, width }) => {
             const inner = width ? `<div id="fit" style="width:${width}px">${markup}</div>` : markup;
             document.body.innerHTML = `<div id="stage" style="display:inline-block;width:max-content;padding:${pad}px;background:var(--bg)">${inner}</div>`;
+            const stage = document.getElementById("stage");
+            const shotWrap = stage?.querySelector("[data-shot]");
+            if (shotWrap) {
+              shotWrap.style.display = "flex";
+              shotWrap.style.flexDirection = "column";
+            }
             document.body.style.margin = "0";
             document.body.style.padding = "0";
             document.body.style.background = "var(--bg)";
@@ -369,6 +380,31 @@ async function shootComponents(browser) {
           }
           await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         });
+        const gaps = await page.evaluate((pad) => {
+          const stage = document.getElementById("stage");
+          const target = stage?.querySelector("[data-shot]")?.firstElementChild;
+          if (!stage || !target) return { error: "Missing #stage or [data-shot] target" };
+          const sRect = stage.getBoundingClientRect();
+          const tRect = target.getBoundingClientRect();
+          const leftGap = Math.round(tRect.left - sRect.left);
+          const rightGap = Math.round(sRect.right - tRect.right);
+          const topGap = Math.round(tRect.top - sRect.top);
+          const bottomGap = Math.round(sRect.bottom - tRect.bottom);
+          if (
+            Math.abs(leftGap - pad) > 2 ||
+            Math.abs(rightGap - pad) > 2 ||
+            Math.abs(topGap - pad) > 2 ||
+            Math.abs(bottomGap - pad) > 2
+          ) {
+            return {
+              error: `left=${leftGap} right=${rightGap} top=${topGap} bottom=${bottomGap} (expected ${pad})`,
+            };
+          }
+          return null;
+        }, PAD);
+        if (gaps?.error) {
+          centeringErrors.push(`${name}/${shot.id}: ${gaps.error}`);
+        }
         await page.locator("#stage").screenshot({
           path: path.join(dir, `${shot.id}.png`),
           animations: "disabled",
@@ -384,6 +420,9 @@ async function shootComponents(browser) {
     }
   } finally {
     await page.close();
+  }
+  if (centeringErrors.length) {
+    throw new Error(`Centering assertion failed:\n${centeringErrors.join("\n")}`);
   }
   const dir = path.join(shotsRoot, "components");
   if (existsSync(dir)) {
