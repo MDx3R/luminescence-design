@@ -117,7 +117,11 @@
             position: absolute;
             inset: 0;
             z-index: 70;
-            background: var(--line-strong);
+            background: var(--ink);
+            opacity: 0.18;
+          }
+          sc-for {
+            display: none;
           }
           .ap-dialog {
             position: absolute;
@@ -132,6 +136,7 @@
             display: flex;
             flex-direction: column;
             gap: var(--space-4);
+            margin-top: var(--space-5);
           }
           .ap-card {
             border: 1px solid var(--line);
@@ -168,6 +173,42 @@
           }
           .ap-irow {
             position: relative;
+          }
+          .ap-irow .more {
+            position: absolute;
+            top: 50%;
+            right: var(--space-1\.5);
+            transform: translateY(-50%);
+            width: var(--tile-24);
+            height: var(--tile-24);
+            border: 0;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+          }
+          .ap-irow:hover .more,
+          .ap-irow:focus-within .more,
+          .ap-irow .more.is-on {
+            opacity: 1;
+            pointer-events: auto;
+          }
+          .ap-irow:hover .rmeta,
+          .ap-irow:focus-within .rmeta {
+            opacity: 0;
+          }
+          button.chip {
+            border: 0;
+            background: transparent;
+            padding: 0;
+            font: inherit;
+            color: inherit;
+            cursor: pointer;
           }
           .ap-mem-x {
             opacity: 0;
@@ -7776,7 +7817,8 @@
               bottom: 0;
               right: 0;
               z-index: 70;
-              background: var(--line-strong);
+              background: var(--ink);
+              opacity: 0.18;
             "
           ></div>
           <div
@@ -8442,7 +8484,8 @@
               bottom: 0;
               right: 0;
               z-index: 70;
-              background: var(--line-strong);
+              background: var(--ink);
+              opacity: 0.18;
             "
           ></div>
           <div
@@ -8512,12 +8555,11 @@
               >
                 <div class="field">
                   <span class="field-label">Доступ</span>
-                  <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+                  <div class="publish-access">
                     <div
-                      class="seg pubseg"
+                      class="seg text publish-seg"
                       role="radiogroup"
                       aria-label="Где доступен агент"
-                      style="flex: 0 0 auto"
                     >
                       <sc-for list="{{pd.vis}}" as="v" hint-placeholder-count="2"
                         ><button
@@ -8532,17 +8574,7 @@
                       >
                     </div>
                     <sc-if value="{{pd.isAll}}" hint-placeholder-val="{{ true }}"
-                      ><button
-                        type="button"
-                        class="chip"
-                        style="
-                          height: 36px;
-                          border: 1px solid var(--line-strong);
-                          background: transparent;
-                          padding: 0 10px;
-                          color: var(--ink);
-                        "
-                      >
+                      ><button type="button" class="publish-cat">
                         {{pd.cat}}<svg
                           width="12"
                           height="12"
@@ -9118,28 +9150,7 @@
                         "
                         >новая версия</span
                       ></sc-if
-                    ><span
-                      class="lgo"
-                      style="
-                        display: inline-flex;
-                        align-items: center;
-                        gap: 4px;
-                        color: var(--accent-ink);
-                        font-weight: 500;
-                      "
-                      >Открыть<svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-12)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="m9 6 6 6-6 6"></path></svg
-                    ></span>
+                    >
                   </div>
                 </div>
                 <span class="ap-hint" style="padding: 4px 2px 0">{{pd.after}}</span>
@@ -9181,7 +9192,8 @@
               bottom: 0;
               right: 0;
               z-index: 70;
-              background: var(--line-strong);
+              background: var(--ink);
+              opacity: 0.18;
             "
           ></div>
           <div

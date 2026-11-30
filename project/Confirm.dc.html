@@ -364,9 +364,7 @@
           <div class="cfm-scroll">
             <div class="cfm-col">
               <div class="msg msg-user">
-                <div class="msg-bubble">
-                  Найди свежие работы для заметок и убери из папки устаревшие черновики
-                </div>
+                Найди свежие работы для заметок и убери из папки устаревшие черновики
               </div>
 
               <div class="msg msg-assistant">
@@ -614,8 +612,8 @@
                         </div>
                       </sc-if>
                       <div class="{{footCls}}">
-                        <label class="ask-mine">
-                          <span class="ask-pen" aria-hidden="true">
+                        <label class="perm-note">
+                          <span class="perm-pen" aria-hidden="true">
                             <svg
                               class="icon"
                               width="16"
@@ -640,13 +638,13 @@
                             onKeyDown="{{onAltKey}}"
                             placeholder="Или скажите, что сделать иначе…"
                             aria-label="Свой вариант"
-                            class="ask-input"
+                            class="perm-input"
                           ></textarea>
                         </label>
-                        <div class="ask-acts">
+                        <div class="perm-actions">
                           <button
                             onClick="{{reject}}"
-                            class="btn btn-sm btn-quiet tip tip-t"
+                            class="btn btn-quiet tip tip-t"
                             type="button"
                             data-tip="Esc"
                           >
@@ -655,7 +653,7 @@
                           <sc-if value="{{r.safe}}" hint-placeholder-val="{{ true }}">
                             <button
                               onClick="{{allow}}"
-                              class="btn btn-sm btn-fill tip tip-t"
+                              class="btn btn-fill tip tip-t"
                               type="button"
                               data-tip="Enter"
                             >
@@ -665,7 +663,7 @@
                           <sc-if value="{{r.danger}}" hint-placeholder-val="{{ false }}">
                             <button
                               onClick="{{allow}}"
-                              class="btn btn-sm btn-danger-fill tip tip-t"
+                              class="btn btn-danger-fill tip tip-t"
                               type="button"
                               data-tip="Enter"
                             >
@@ -714,7 +712,7 @@
                     </button>
                     <button type="button" class="chip composer-chip">
                       <svg
-                        class="icon"
+                        class="icon composer-book"
                         width="16"
                         height="16"
                         viewBox="0 0 24 24"
@@ -822,11 +820,11 @@
       const INIT = () => ({ step: 0, dec: {}, alt: '', phase: 'ask', restored: false, toast: null });
 
       function armAskFoot() {
-        var foot = document.querySelector('.ask-card .ask-foot');
+        var foot = document.querySelector('.ask-card .perm-foot, .ask-card .ask-foot');
         if (!foot) return;
         var field = foot.querySelector('textarea');
-        var acts = foot.querySelector('.ask-acts');
-        var mine = foot.querySelector('.ask-mine');
+        var acts = foot.querySelector('.perm-actions, .ask-acts');
+        var mine = foot.querySelector('.perm-note, .ask-mine');
         if (!field || !acts || !mine) return;
         if (foot._armed) {
           if (!foot._gliding && field._sync) field._sync(false);
@@ -946,7 +944,7 @@
             noNext: !(st.step < REQS.length - 1 && st.dec[r.k]), nextCls: 'icon-btn tip tip-t',
             prev: () => { if (st.step > 0) { clearTimeout(this.wt); this.setState({ step: st.step - 1, phase: 'ask' }); } },
             next: () => { if (st.step < REQS.length - 1 && st.dec[r.k]) { clearTimeout(this.wt); this.setState({ step: st.step + 1, phase: 'ask' }); } },
-            footCls: 'ask-foot is-note' + (alt ? ' is-filled' : ''),
+            footCls: 'perm-foot' + (alt ? ' is-filled' : ''),
             reqs: [{ ...r, hasSub: !!r.sub, hasFiles: !!r.files, files: (r.files || []).map((f, i) => ({ n: f.n, m: f.m, cls: i === 0 ? 'is-on' : '' })), sub: r.sub || '', safe: !r.danger, iWeb: !!r.iWeb, iDel: !!r.iDel, tileCls: r.danger ? 'tone-pdf' : 'tone-info' }],
             alt: st.alt,
             onAlt: (e) => this.setState({ alt: e.target.value }),

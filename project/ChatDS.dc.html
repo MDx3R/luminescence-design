@@ -536,9 +536,7 @@
             <div class="chat-col">
               <sc-for list="{{msgs}}" as="m" hint-placeholder-count="4">
                 <sc-if value="{{m.isUser}}" hint-placeholder-val="{{ true }}">
-                  <div class="msg msg-user">
-                    <div class="msg-bubble">{{m.text}}</div>
-                  </div>
+                  <div class="msg msg-user">{{m.text}}</div>
                 </sc-if>
 
                 <sc-if value="{{m.isBot}}" hint-placeholder-val="{{ false }}">
@@ -1557,7 +1555,7 @@
                       data-tip="{{pickTip}}"
                     >
                       <svg
-                        class="icon"
+                        class="icon composer-book"
                         width="16"
                         height="16"
                         viewBox="0 0 24 24"

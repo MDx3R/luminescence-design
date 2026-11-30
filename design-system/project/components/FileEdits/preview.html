@@ -150,8 +150,8 @@
               </span>
               <span class="fe-head-title">Изменения в папке · 3 файла</span>
               <div class="fe-actions">
-                <button type="button" class="btn btn-sm btn-quiet">Отклонить все</button>
-                <button type="button" class="btn btn-sm btn-fill">Принять все</button>
+                <button type="button" class="btn btn-pill btn-quiet">Отклонить все</button>
+                <button type="button" class="btn btn-pill btn-fill">Принять все</button>
               </div>
             </div>
             <div class="fe-row-wrap">
@@ -172,14 +172,14 @@
                       <path d="m9 6 6 6-6 6" />
                     </svg>
                   </span>
-                  <span class="fe-file">Глава 1. Обзор литературы.md</span>
-                  <span class="fe-wait-dot" aria-hidden="true"></span>
-                  <span class="fe-stat is-muted">ждёт</span>
+                  <span class="fe-file">Глава 2. Методика.md</span>
+                  <span class="fe-stat is-add">+18</span>
+                  <span class="fe-stat is-del">−4</span>
                 </button>
                 <button
                   type="button"
                   class="icon-btn icon-btn-sm"
-                  aria-label="Открыть Глава 1. Обзор литературы.md"
+                  aria-label="Принять изменения в файле"
                 >
                   <svg
                     class="icon"
@@ -193,14 +193,13 @@
                     stroke-linejoin="round"
                     aria-hidden="true"
                   >
-                    <path d="M7 7h10v10" />
-                    <path d="M7 17 17 7" />
+                    <path d="M20 6 9 17l-5-5" />
                   </svg>
                 </button>
                 <button
                   type="button"
                   class="icon-btn icon-btn-sm"
-                  aria-label="Откатить изменения в файле"
+                  aria-label="Отклонить изменения в файле"
                 >
                   <svg
                     class="icon"
@@ -214,8 +213,8 @@
                     stroke-linejoin="round"
                     aria-hidden="true"
                   >
-                    <path d="M9 14 4 9l5-5" />
-                    <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
                   </svg>
                 </button>
               </div>
@@ -249,36 +248,28 @@
                       <path d="m9 6 6 6-6 6" />
                     </svg>
                   </span>
-                  <span class="fe-file">Таблица 1. Сравнение систем.md</span>
-                  <span class="fe-stat is-add">+8</span>
-                  <span class="fe-stat is-del">−2</span>
+                  <span class="fe-file">Список литературы.md</span>
+                  <span class="fe-badge is-applied">
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                    принято
+                  </span>
+                  <span class="fe-stat is-muted">+12</span>
+                  <span class="fe-stat is-muted">−3</span>
                 </button>
-                <button
-                  type="button"
-                  class="icon-btn icon-btn-sm"
-                  aria-label="Открыть Таблица 1. Сравнение систем.md"
-                >
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 7h10v10" />
-                    <path d="M7 17 17 7" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  class="icon-btn icon-btn-sm"
-                  aria-label="Откатить изменения в файле"
-                >
+                <button type="button" class="icon-btn icon-btn-sm" aria-label="Отменить изменение">
                   <svg
                     class="icon"
                     width="16"
@@ -315,46 +306,17 @@
                       <path d="m9 6 6 6-6 6" />
                     </svg>
                   </span>
-                  <span class="fe-file is-reverted">Приложения.md</span>
+                  <span class="fe-file is-reverted">Введение.md</span>
                   <span class="fe-stat is-muted">отменено</span>
+                  <span class="fe-stat is-muted">+6</span>
+                  <span class="fe-stat is-muted">−1</span>
                 </button>
                 <button
                   type="button"
-                  class="icon-btn icon-btn-sm"
-                  aria-label="Открыть Приложения.md"
+                  class="btn btn-quiet btn-pill"
+                  aria-label="Применить изменение"
                 >
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 7h10v10" />
-                    <path d="M7 17 17 7" />
-                  </svg>
-                </button>
-                <button type="button" class="icon-btn icon-btn-sm" aria-label="Вернуть изменения">
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M9 14 4 9l5-5" />
-                    <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
-                  </svg>
+                  Применить
                 </button>
               </div>
             </div>

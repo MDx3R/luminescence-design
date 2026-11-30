@@ -42,9 +42,6 @@
       .showcase-names {
         padding: var(--space-4) 0;
       }
-      .showcase-names > :first-child {
-        grid-row: 2;
-      }
       .showcase-col-1 {
         grid-column: 1;
       }
@@ -71,9 +68,26 @@
         <span class="showcase-head">Смешанно</span>
 
         <div data-shot="off">
-          <label class="checkbox"
-            ><input type="checkbox" class="sr-only" /><span class="cb"></span>Пункт</label
-          >
+          <label class="checkbox">
+            <input type="checkbox" class="sr-only" />
+            <span class="cb">
+              <svg
+                class="icon"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-12)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            Пункт
+          </label>
         </div>
         <div data-shot="on">
           <label class="checkbox is-on">
@@ -121,9 +135,26 @@
         </div>
 
         <div data-shot="hover">
-          <label class="checkbox is-hover"
-            ><input type="checkbox" class="sr-only" /><span class="cb"></span>Пункт</label
-          >
+          <label class="checkbox is-hover">
+            <input type="checkbox" class="sr-only" />
+            <span class="cb">
+              <svg
+                class="icon"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-12)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            Пункт
+          </label>
         </div>
         <div data-shot="on-hover">
           <label class="checkbox is-on is-hover">
@@ -150,9 +181,26 @@
 
         <div class="showcase-col-1">
           <div data-shot="pressed">
-            <label class="checkbox is-pressed"
-              ><input type="checkbox" class="sr-only" /><span class="cb"></span>Пункт</label
-            >
+            <label class="checkbox is-pressed">
+              <input type="checkbox" class="sr-only" />
+              <span class="cb">
+                <svg
+                  class="icon"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-12)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              Пункт
+            </label>
           </div>
         </div>
         <div data-shot="on-pressed">
@@ -180,9 +228,26 @@
 
         <div class="showcase-col-1">
           <div data-shot="focus">
-            <label class="checkbox is-focus"
-              ><input type="checkbox" class="sr-only" /><span class="cb"></span>Пункт</label
-            >
+            <label class="checkbox is-focus">
+              <input type="checkbox" class="sr-only" />
+              <span class="cb">
+                <svg
+                  class="icon"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-12)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              Пункт
+            </label>
           </div>
         </div>
         <div data-shot="on-focus">
@@ -231,9 +296,26 @@
         </div>
 
         <div data-shot="disabled">
-          <label class="checkbox is-disabled"
-            ><input type="checkbox" class="sr-only" disabled /><span class="cb"></span>Пункт</label
-          >
+          <label class="checkbox is-disabled">
+            <input type="checkbox" class="sr-only" disabled />
+            <span class="cb">
+              <svg
+                class="icon"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-12)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            Пункт
+          </label>
         </div>
         <div data-shot="on-disabled">
           <label class="checkbox is-on is-disabled">
@@ -281,6 +363,7 @@
         </div>
       </div>
       <div class="showcase-names">
+        <span class="showcase-head" aria-hidden="true"></span>
         <span class="showcase-state">Покой</span>
         <span class="showcase-state">Наведение</span>
         <span class="showcase-state">Нажатие</span>

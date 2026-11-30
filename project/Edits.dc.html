@@ -213,43 +213,232 @@
             color: inherit;
             cursor: pointer;
           }
-          .tbl-grid {
-            display: flex;
-            flex-direction: column;
-            border: 1px solid var(--line);
-            border-radius: var(--radius-md);
-            overflow: hidden;
+          .tbl .tbl-add {
+            opacity: 0;
+            transition: opacity 0.12s;
+          }
+          .tbl:hover .tbl-add,
+          .tbl .tbl-add:focus-visible {
+            opacity: 1;
+          }
+          .tbl-add {
+            position: absolute;
+            z-index: 5;
+            width: 20px;
+            height: 20px;
+            box-sizing: border-box;
+            border-radius: 50%;
+            border: 1px solid var(--line-control);
             background: var(--surface);
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            cursor: pointer;
+            box-shadow: var(--shadow-hairline);
+          }
+          .tbl-mid {
+            position: absolute;
+            z-index: 6;
+            width: 20px;
+            height: 20px;
+            box-sizing: border-box;
+            border-radius: 50%;
+            border: 1px solid var(--line-control);
+            background: var(--surface);
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            cursor: pointer;
+            box-shadow: var(--shadow-hairline);
+            opacity: 0;
+            transform: scale(0.4);
+            transition:
+              opacity 0.12s,
+              transform 0.12s;
+          }
+          .tbl-mid svg {
+            opacity: 0;
+            transition: opacity 0.12s;
+          }
+          .tbl:hover .tbl-mid {
+            opacity: 1;
+          }
+          .tbl-mid:hover,
+          .tbl-mid:focus-visible {
+            opacity: 1;
+            transform: scale(1);
+            background: var(--ink);
+            color: var(--on-ink);
+            border-color: var(--ink);
+          }
+          .tbl-mid:hover svg,
+          .tbl-mid:focus-visible svg {
+            opacity: 1;
+          }
+          .tbl-col {
+            top: -14px;
+            margin-left: -10px;
+          }
+          .tbl-row {
+            left: -10px;
+            bottom: -10px;
+          }
+          .tbl {
+            position: relative;
+            box-sizing: border-box;
+            margin: 0 0 16px;
+            width: 100%;
+            max-width: 100%;
+          }
+          .tbl-scroll {
+            overflow-x: auto;
+            overflow-y: hidden;
+            box-sizing: content-box;
+            width: 100%;
+            margin-left: -18px;
+            margin-right: -12px;
+            padding-left: 18px;
+            padding-right: 12px;
+          }
+          .tbl-grip {
+            position: absolute;
+            z-index: 4;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: 0;
+            border-radius: 3px;
+            background: transparent;
+            color: var(--faint);
+            cursor: grab;
+            opacity: 0;
+            transition:
+              opacity 0.16s ease,
+              background-color 0.16s ease,
+              color 0.16s ease;
+          }
+          .tbl:hover .tbl-grip,
+          .tbl-grip:hover,
+          .tbl-grip:focus-visible,
+          .tbl-grip-on {
+            opacity: 1;
+          }
+          .tbl-grip:hover,
+          .tbl-grip-on,
+          .tbl-grip:focus-visible {
+            background: var(--accent-tint);
+            color: var(--accent);
+          }
+          .tbl-grip:active {
+            cursor: grabbing;
+          }
+          .tbl-cgrip {
+            top: -16px;
+            left: 50%;
+            width: 18px;
+            height: 12px;
+            margin-left: -9px;
+          }
+          .tbl-rgrip {
+            left: -14px;
+            top: 50%;
+            width: 12px;
+            height: 18px;
+            margin-top: -9px;
+          }
+          .tbl-handle {
+            position: absolute;
+            z-index: 5;
+            right: -4px;
+            bottom: -4px;
+            width: 6px;
+            height: 6px;
+            box-sizing: border-box;
+            border-radius: 1px;
+            border: 1px solid var(--surface);
+            padding: 0;
+            background: var(--accent);
+            cursor: crosshair;
+          }
+          .tbl-on::after {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            z-index: 3;
+            pointer-events: none;
+          }
+          .tbl-t::after {
+            border-top: 1px solid var(--accent);
+          }
+          .tbl-b::after {
+            border-bottom: 1px solid var(--accent);
+          }
+          .tbl-l::after {
+            border-left: 1px solid var(--accent);
+          }
+          .tbl-r::after {
+            border-right: 1px solid var(--accent);
+          }
+          .tbl th,
+          .tbl td {
+            position: relative;
+            height: 34px;
+            box-sizing: border-box;
           }
           .tbl-line {
             display: grid;
-          }
-          .tbl-line + .tbl-line {
-            border-top: 1px solid var(--line);
+            width: 100%;
           }
           .tbl-h,
           .tbl-c {
             position: relative;
-            padding: var(--space-2) var(--space-3);
+            box-sizing: border-box;
+            min-height: 34px;
+            padding: 7px 10px;
+            text-align: left;
+            border-right: 1px solid var(--line-strong);
+            border-bottom: 1px solid var(--line-strong);
             min-width: 0;
+            user-select: none;
+            transition:
+              background-color 0.14s ease,
+              box-shadow 0.14s ease,
+              opacity 0.14s ease;
           }
-          .tbl-h + .tbl-h,
-          .tbl-c + .tbl-c {
-            border-left: 1px solid var(--line);
+          .tbl-grid {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 22px 0 14px;
           }
           .tbl-h {
             background: var(--table-head);
-            font-weight: 500;
-            font-size: 14px;
+            font-weight: 600;
+            border-top: 1px solid var(--line-strong);
           }
-          .tbl-grip,
-          .ed-tbl-mid {
-            position: absolute;
-            border: 0;
-            background: transparent;
-            padding: 0;
-            opacity: 0;
-            pointer-events: none;
+          .tbl-c .chg {
+            display: inline;
+          }
+          .tbl-add:hover {
+            background: var(--ink);
+            color: var(--on-ink);
+            border-color: var(--ink);
+          }
+          .tbl td,
+          .tbl th {
+            border: 1px solid var(--line-strong);
+            padding: 7px 10px;
+            text-align: left;
+            vertical-align: top;
+            min-width: 60px;
+          }
+          .tbl th {
+            background: var(--table-head);
+            font-weight: 600;
           }
           .gut {
             position: absolute;
@@ -334,16 +523,6 @@
           .row:hover .ed-pin,
           .ed-pin.is-on {
             opacity: 1;
-          }
-          .ed-tbl {
-            display: table;
-          }
-          .ed-tbl-row {
-            display: table-row;
-          }
-          .ed-tbl-col,
-          .ed-tbl-mid {
-            display: table-cell;
           }
           .ed-ttl {
             font-weight: 500;
@@ -3315,7 +3494,7 @@
                     >
                       Название таблицы
                     </p>
-                    <div class="ed-tbl">
+                    <div class="tbl">
                       <div class="tbl-scroll">
                         <div
                           class="tbl-grid"
@@ -3374,7 +3553,7 @@
                                     >{{td.t}}<button
                                       type="button"
                                       onClick="{{td.colBefore}}"
-                                      class="ed-tbl-mid ed-tbl-col"
+                                      class="tbl-mid tbl-col"
                                       aria-label="Вставить столбец"
                                       style="left: 0"
                                     >
@@ -3395,7 +3574,7 @@
                                       ><button
                                         type="button"
                                         onClick="{{td.colAfter}}"
-                                        class="ed-tbl-mid ed-tbl-col"
+                                        class="tbl-mid tbl-col"
                                         aria-label="Вставить столбец"
                                         style="left: 100%"
                                       >
@@ -3416,7 +3595,7 @@
                                       ><button
                                         type="button"
                                         onClick="{{td.rowAfter}}"
-                                        class="ed-tbl-mid ed-tbl-row"
+                                        class="tbl-mid tbl-row"
                                         aria-label="Вставить строку"
                                       >
                                         <svg
@@ -3574,7 +3753,7 @@
                                       ><button
                                         type="button"
                                         onClick="{{td.rowAfter}}"
-                                        class="ed-tbl-mid ed-tbl-row"
+                                        class="tbl-mid tbl-row"
                                         aria-label="Вставить строку"
                                       >
                                         <svg
@@ -3780,7 +3959,7 @@
                   <p style="margin: 0 0 4px; font-size: 14px; font-weight: 500">
                     Таблица 1 — Сценарии и требования к источникам
                   </p>
-                  <div class="ed-tbl">
+                  <div class="tbl">
                     <div class="tbl-scroll">
                       <div
                         class="tbl-grid"
@@ -3829,7 +4008,7 @@
                                   >{{td.t}}<button
                                     type="button"
                                     onClick="{{td.colBefore}}"
-                                    class="ed-tbl-mid ed-tbl-col"
+                                    class="tbl-mid tbl-col"
                                     aria-label="Вставить столбец"
                                     style="left: 0"
                                   >
@@ -3850,7 +4029,7 @@
                                     ><button
                                       type="button"
                                       onClick="{{td.colAfter}}"
-                                      class="ed-tbl-mid ed-tbl-col"
+                                      class="tbl-mid tbl-col"
                                       aria-label="Вставить столбец"
                                       style="left: 100%"
                                     >
@@ -3871,7 +4050,7 @@
                                     ><button
                                       type="button"
                                       onClick="{{td.rowAfter}}"
-                                      class="ed-tbl-mid ed-tbl-row"
+                                      class="tbl-mid tbl-row"
                                       aria-label="Вставить строку"
                                     >
                                       <svg
@@ -4029,7 +4208,7 @@
                                     ><button
                                       type="button"
                                       onClick="{{td.rowAfter}}"
-                                      class="ed-tbl-mid ed-tbl-row"
+                                      class="tbl-mid tbl-row"
                                       aria-label="Вставить строку"
                                     >
                                       <svg
@@ -4324,24 +4503,9 @@
                   style="width: 1px; height: 18px; background: var(--hover)"
                   aria-hidden="true"
                 ></span
-                ><button
-                  type="button"
-                  onClick="{{revRejectAll}}"
-                  class="chip"
-                  style="padding: 0 10px"
-                >
+                ><button type="button" onClick="{{revRejectAll}}" class="btn btn-pill btn-quiet">
                   Отклонить все</button
-                ><button
-                  type="button"
-                  onClick="{{revAcceptAll}}"
-                  class="chip"
-                  style="
-                    padding: 0 12px;
-                    background: var(--ink);
-                    color: var(--bg);
-                    font-weight: 500;
-                  "
-                >
+                ><button type="button" onClick="{{revAcceptAll}}" class="btn btn-pill btn-fill">
                   Принять все
                 </button></sc-if
               ><sc-if value="{{revNextFile}}" hint-placeholder-val="{{ false }}"
@@ -4391,17 +4555,7 @@
                   >
                     <path d="M20 6 9 17l-5-5"></path></svg
                   >Файл проверен</span
-                ><button
-                  type="button"
-                  onClick="{{revGoNext}}"
-                  class="chip"
-                  style="
-                    padding: 0 12px;
-                    background: var(--ink);
-                    color: var(--bg);
-                    font-weight: 500;
-                  "
-                >
+                ><button type="button" onClick="{{revGoNext}}" class="btn btn-pill btn-fill">
                   Следующий файл<svg
                     width="12"
                     height="12"
@@ -7479,79 +7633,56 @@
                       </sc-if>
                       <!-- Изменения файлов папки: агент может править любой файл, не только открытый -->
                       <sc-if value="{{m.hasEdits}}" hint-placeholder-val="{{ false }}">
-                        <div
-                          style="
-                            border: 1px solid var(--line);
-                            border-radius: 12px;
-                            background: var(--surface);
-                            overflow: hidden;
-                          "
-                        >
-                          <div
-                            style="
-                              display: flex;
-                              align-items: center;
-                              gap: 8px;
-                              height: 36px;
-                              padding: 0 12px;
-                              font-size: 14px;
-                              font-weight: 500;
-                              line-height: 1.4;
-                              color: var(--ink);
-                              border-bottom: 1px solid var(--fill);
-                            "
-                          >
-                            <svg
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="var(--muted)"
-                              stroke-width="var(--stroke-16)"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path
-                                d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
-                              ></path>
-                              <path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg
-                            >{{m.editsLabel}}
+                        <div class="fe-card">
+                          <div class="fe-head">
+                            <span class="fe-head-ico" aria-hidden="true">
+                              <svg
+                                class="icon"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="var(--stroke-16)"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              >
+                                <path
+                                  d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
+                                ></path>
+                                <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                              </svg>
+                            </span>
+                            <span class="fe-head-title">{{m.editsLabel}}</span>
+                            <div class="fe-actions">
+                              <button
+                                type="button"
+                                onClick="{{revRejectAll}}"
+                                class="btn btn-pill btn-quiet"
+                              >
+                                Отклонить все
+                              </button>
+                              <button
+                                type="button"
+                                onClick="{{revAcceptAll}}"
+                                class="btn btn-pill btn-fill"
+                              >
+                                Принять все
+                              </button>
+                            </div>
                           </div>
                           <sc-for list="{{m.edits}}" as="ed" hint-placeholder-count="2">
-                            <div style="border-top: {{ed.border}}; padding: 0 2px">
-                              <div
-                                style="
-                                  display: flex;
-                                  align-items: center;
-                                  gap: 2px;
-                                  padding: 2px 4px 2px 0;
-                                "
-                              >
+                            <div class="fe-row-wrap">
+                              <div class="row">
                                 <button
                                   type="button"
                                   onClick="{{ed.toggle}}"
                                   aria-expanded="{{ed.open}}"
-                                  class="row"
-                                  style="
-                                    flex: 1 1 0;
-                                    min-width: 0;
-                                    display: flex;
-                                    align-items: center;
-                                    gap: 6px;
-                                    padding: 5px 6px;
-                                    border: 0;
-                                    border-radius: 6px;
-                                    background: transparent;
-                                    color: var(--ink);
-                                    cursor: pointer;
-                                    text-align: left;
-                                  "
+                                  class="fe-toggle"
                                 >
-                                  <span
-                                    style="display: inline-flex; color: var(--muted); transform: rotate({{ed.rot}}deg)"
-                                    aria-hidden="true"
-                                    ><svg
+                                  <span class="fe-chev" aria-hidden="true">
+                                    <svg
+                                      class="icon"
                                       width="12"
                                       height="12"
                                       viewBox="0 0 24 24"
@@ -7560,145 +7691,142 @@
                                       stroke-width="var(--stroke-12)"
                                       stroke-linecap="round"
                                       stroke-linejoin="round"
+                                    >
+                                      <path d="m9 6 6 6-6 6"></path>
+                                    </svg>
+                                  </span>
+                                  <span class="fe-file {{ed.isRevertedCls}}">{{ed.path}}</span>
+                                  <sc-if value="{{ed.isPending}}" hint-placeholder-val="{{ true }}">
+                                    <span class="fe-stat is-add">+{{ed.add}}</span>
+                                    <sc-if value="{{ed.hasDel}}" hint-placeholder-val="{{ true }}">
+                                      <span class="fe-stat is-del">−{{ed.del}}</span>
+                                    </sc-if>
+                                  </sc-if>
+                                  <sc-if
+                                    value="{{ed.isApplied}}"
+                                    hint-placeholder-val="{{ false }}"
+                                  >
+                                    <span class="fe-badge is-applied">
+                                      <svg
+                                        class="icon"
+                                        width="12"
+                                        height="12"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="var(--stroke-12)"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                      >
+                                        <path d="M20 6 9 17l-5-5"></path>
+                                      </svg>
+                                      принято
+                                    </span>
+                                    <span class="fe-stat is-muted">+{{ed.add}}</span>
+                                    <sc-if value="{{ed.hasDel}}" hint-placeholder-val="{{ true }}">
+                                      <span class="fe-stat is-muted">−{{ed.del}}</span>
+                                    </sc-if>
+                                  </sc-if>
+                                  <sc-if value="{{ed.reverted}}" hint-placeholder-val="{{ false }}">
+                                    <span class="fe-stat is-muted">отменено</span>
+                                    <span class="fe-stat is-muted">+{{ed.add}}</span>
+                                    <sc-if value="{{ed.hasDel}}" hint-placeholder-val="{{ true }}">
+                                      <span class="fe-stat is-muted">−{{ed.del}}</span>
+                                    </sc-if>
+                                  </sc-if>
+                                </button>
+                                <sc-if value="{{ed.isPending}}" hint-placeholder-val="{{ true }}">
+                                  <button
+                                    type="button"
+                                    onClick="{{ed.acceptFile}}"
+                                    class="icon-btn icon-btn-sm"
+                                    aria-label="Принять изменения в файле"
+                                  >
+                                    <svg
+                                      class="icon"
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
                                       aria-hidden="true"
                                     >
-                                      <path d="m9 6 6 6-6 6"></path></svg
-                                  ></span>
-                                  <span
-                                    style="flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: {{ed.fg}}; text-decoration: {{ed.deco}}"
-                                    >{{ed.path}}</span
+                                      <path d="M20 6 9 17l-5-5"></path>
+                                    </svg>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick="{{ed.rejectFile}}"
+                                    class="icon-btn icon-btn-sm"
+                                    aria-label="Отклонить изменения в файле"
                                   >
-                                  <sc-if value="{{ed.wait}}" hint-placeholder-val="{{ false }}"
-                                    ><span class="wait" aria-hidden="true"></span
-                                    ><span
-                                      style="
-                                        font-size: 12px;
-                                        line-height: 1.35;
-                                        color: var(--subtle);
-                                      "
-                                      >{{ed.waitTxt}}</span
-                                    ></sc-if
-                                  ><sc-if value="{{ed.live}}" hint-placeholder-val="{{ true }}"
-                                    ><span
-                                      style="
-                                        font-size: 12px;
-                                        line-height: 1.35;
-                                        font-variant-numeric: tabular-nums;
-                                        color: var(--success);
-                                      "
-                                      >+{{ed.add}}</span
-                                    ><sc-if value="{{ed.hasDel}}" hint-placeholder-val="{{ true }}"
-                                      ><span
-                                        style="
-                                          font-size: 12px;
-                                          line-height: 1.35;
-                                          font-variant-numeric: tabular-nums;
-                                          color: var(--danger);
-                                        "
-                                        >−{{ed.del}}</span
-                                      ></sc-if
-                                    ></sc-if
+                                    <svg
+                                      class="icon"
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                    >
+                                      <path d="M18 6 6 18"></path>
+                                      <path d="m6 6 12 12"></path>
+                                    </svg>
+                                  </button>
+                                </sc-if>
+                                <sc-if value="{{ed.isApplied}}" hint-placeholder-val="{{ false }}">
+                                  <button
+                                    type="button"
+                                    onClick="{{ed.revert}}"
+                                    class="icon-btn icon-btn-sm"
+                                    aria-label="Отменить изменение"
                                   >
-                                  <sc-if value="{{ed.reverted}}" hint-placeholder-val="{{ false }}"
-                                    ><span
-                                      style="
-                                        font-size: 12px;
-                                        line-height: 1.35;
-                                        color: var(--subtle);
-                                      "
-                                      >отменено</span
-                                    ></sc-if
+                                    <svg
+                                      class="icon"
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                    >
+                                      <path d="M9 14 4 9l5-5"></path>
+                                      <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
+                                    </svg>
+                                  </button>
+                                </sc-if>
+                                <sc-if value="{{ed.reverted}}" hint-placeholder-val="{{ false }}">
+                                  <button
+                                    type="button"
+                                    onClick="{{ed.revert}}"
+                                    class="btn btn-quiet btn-pill"
+                                    aria-label="Применить изменение"
                                   >
-                                </button>
-                                <button
-                                  type="button"
-                                  class="icon-btn tip tip-bl"
-                                  data-tip="Открыть файл"
-                                  aria-label="Открыть {{ed.path}}"
-                                  style="width: 26px; height: 26px"
-                                >
-                                  <svg
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="var(--stroke-16)"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                  >
-                                    <path d="M7 7h10v10"></path>
-                                    <path d="M7 17 17 7"></path>
-                                  </svg>
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick="{{ed.revert}}"
-                                  class="icon-btn tip tip-bl"
-                                  data-tip="{{ed.revertTip}}"
-                                  aria-label="{{ed.revertTip}}"
-                                  style="width: 26px; height: 26px"
-                                >
-                                  <svg
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="var(--stroke-16)"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                  >
-                                    <path d="M9 14 4 9l5-5"></path>
-                                    <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
-                                  </svg>
-                                </button>
+                                    Применить
+                                  </button>
+                                </sc-if>
                               </div>
                               <sc-if value="{{ed.showDiff}}" hint-placeholder-val="{{ true }}">
-                                <div
-                                  style="
-                                    margin: 0 6px 8px;
-                                    padding: 6px 0;
-                                    border-radius: 8px;
-                                    background: var(--bg);
-                                    font-family: &quot;JetBrains Mono&quot;, monospace;
-                                    font-size: 11px;
-                                    line-height: 1.6;
-                                    overflow: hidden;
-                                  "
-                                >
+                                <div class="fe-diff">
                                   <sc-for list="{{ed.lines}}" as="ln" hint-placeholder-count="3">
-                                    <div
-                                      style="display: flex; gap: 6px; padding: 0 10px 0 8px; background: {{ln.bg}}; color: {{ln.fg}}"
-                                    >
-                                      <span
-                                        style="flex: 0 0 8px; color: {{ln.signFg}}"
-                                        aria-hidden="true"
-                                        >{{ln.s}}</span
-                                      ><span
-                                        style="
-                                          flex: 1 1 0;
-                                          min-width: 0;
-                                          white-space: pre-wrap;
-                                          word-break: break-word;
-                                        "
-                                        >{{ln.t}}</span
-                                      >
+                                    <div class="fe-line {{ln.cls}}">
+                                      <span class="fe-sign" aria-hidden="true">{{ln.s}}</span>
+                                      <span class="fe-text">{{ln.t}}</span>
                                     </div>
                                   </sc-for>
-                                  <sc-if value="{{ed.hasRest}}" hint-placeholder-val="{{ false }}"
-                                    ><div
-                                      style="
-                                        padding: 2px 10px 0 22px;
-                                        color: var(--subtle);
-                                        font-family: Inter, system-ui, sans-serif;
-                                      "
-                                    >
-                                      {{ed.rest}}
-                                    </div></sc-if
-                                  >
+                                  <sc-if value="{{ed.hasRest}}" hint-placeholder-val="{{ false }}">
+                                    <div class="fe-foot">{{ed.rest}}</div>
+                                  </sc-if>
                                 </div>
                               </sc-if>
                             </div>
@@ -8667,20 +8795,21 @@
                       style="padding: 0 8px; color: var(--muted)"
                     >
                       <svg
+                        class="icon composer-book"
                         width="16"
                         height="16"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="var(--muted)"
+                        stroke="currentColor"
                         stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
                       >
+                        <path d="M12 7v14"></path>
                         <path
-                          d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"
-                        ></path>
-                        <path d="M12 6.5v14"></path></svg
+                          d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                        ></path></svg
                       >{{chatSrcLabel}}
                     </button>
                     <div style="flex: 1 1 0"></div>
@@ -8695,8 +8824,9 @@
                       style="max-width: 200px; min-width: 0; padding: 0 8px 0 5px"
                     >
                       <span
+                        class="tile tile-xs"
                         aria-hidden="true"
-                        style="width: 20px; height: 20px; flex: 0 0 20px; box-sizing: border-box; border-radius: 6px; border: 0; padding: 0; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; letter-spacing: -0.01em; background: {{who.lead.tint}}; color: {{who.lead.hue}}; "
+                        style="overflow: hidden; background: {{who.lead.tint}}; color: {{who.lead.hue}}"
                         ><sc-if value="{{who.lead.isLetter}}" hint-placeholder-val="{{ false }}"
                           >{{who.lead.init}}</sc-if
                         ><sc-if value="{{who.lead.isGlyph}}" hint-placeholder-val="{{ true }}"
@@ -10655,12 +10785,14 @@
           const editsOf = (list) => list.map((e, i) => {
             const o = !!edOpen[e.id], rv = !!reverted[e.id];
             const wl = e.id === 'e1' ? rp.length : e.id === 'e2' && !st.notesDec ? 1 : 0, wt = wl > 0;
-            return { path: e.path, add: e.add, del: e.del, hasDel: e.del > 0, live: !rv && !wt, wait: wt, waitTxt: wt ? wl + ' ' + rpl(wl, 'правка', 'правки', 'правок') : '', reverted: rv, open: o, rot: o ? 90 : 0, showDiff: o && !rv,
-              fg: rv ? 'var(--subtle)' : 'var(--ink)', deco: rv ? 'line-through' : 'none', border: i ? '1px solid var(--hover)' : '0',
-              lines: e.lines.map(([s, t]) => ({ s, t, bg: s === '+' ? 'var(--success-tint)' : s === '-' ? 'var(--danger-tint)' : 'transparent', fg: s === '-' ? 'var(--diff-del)' : 'var(--diff-add)', signFg: s === '+' ? 'var(--success)' : 'var(--danger)' })),
+            return { path: e.path, add: e.add, del: e.del, hasDel: e.del > 0,
+              isPending: wt && !rv, isApplied: !wt && !rv, reverted: rv, isRevertedCls: rv ? 'is-reverted' : '',
+              open: o, showDiff: o && !rv,
+              lines: e.lines.map(([s, t]) => ({ s, t, cls: s === '-' ? 'is-del' : s === '+' ? 'is-add' : 'is-ctx' })),
               hasRest: !!e.rest, rest: e.rest || '',
               toggle: () => this.setState({ edOpen: { ...edOpen, [e.id]: !o } }),
-              revertTip: rv ? 'Вернуть изменения' : 'Откатить изменения в файле',
+              acceptFile: () => e.id === 'e1' ? decideAll('ok') : this.setState({ notesDec: 'ok' }),
+              rejectFile: () => this.setState({ reverted: { ...reverted, [e.id]: true } }),
               revert: () => this.setState({ reverted: { ...reverted, [e.id]: !rv } }) };
           });
           const sent = st.sent || {};

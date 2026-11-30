@@ -5355,83 +5355,123 @@
                                     style="flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: {{ed.fg}}; text-decoration: {{ed.deco}}"
                                     >{{ed.path}}</span
                                   >
-                                  <sc-if value="{{ed.live}}" hint-placeholder-val="{{ true }}"
-                                    ><span
-                                      style="
-                                        font-size: 12px;
-                                        line-height: 1.35;
-                                        font-variant-numeric: tabular-nums;
-                                        color: var(--success);
-                                      "
-                                      >+{{ed.add}}</span
+                                  <sc-if value="{{ed.pending}}" hint-placeholder-val="{{ true }}"
+                                    ><span class="fe-stat is-add">+{{ed.add}}</span
                                     ><sc-if value="{{ed.hasDel}}" hint-placeholder-val="{{ true }}"
-                                      ><span
-                                        style="
-                                          font-size: 12px;
-                                          line-height: 1.35;
-                                          font-variant-numeric: tabular-nums;
-                                          color: var(--danger);
-                                        "
-                                        >−{{ed.del}}</span
-                                      ></sc-if
+                                      ><span class="fe-stat is-del">−{{ed.del}}</span></sc-if
+                                    ></sc-if
+                                  >
+                                  <sc-if value="{{ed.applied}}" hint-placeholder-val="{{ false }}"
+                                    ><span class="fe-badge is-applied"
+                                      ><svg
+                                        class="icon"
+                                        width="12"
+                                        height="12"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="var(--stroke-12)"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                      >
+                                        <path d="M20 6 9 17l-5-5"></path></svg
+                                      >принято</span
+                                    ><span class="fe-stat is-muted">+{{ed.add}}</span
+                                    ><sc-if value="{{ed.hasDel}}" hint-placeholder-val="{{ false }}"
+                                      ><span class="fe-stat is-muted">−{{ed.del}}</span></sc-if
                                     ></sc-if
                                   >
                                   <sc-if value="{{ed.reverted}}" hint-placeholder-val="{{ false }}"
-                                    ><span
-                                      style="
-                                        font-size: 12px;
-                                        line-height: 1.35;
-                                        color: var(--subtle);
-                                      "
-                                      >отменено</span
+                                    ><span class="fe-stat is-muted">отменено</span
+                                    ><span class="fe-stat is-muted">+{{ed.add}}</span
+                                    ><sc-if value="{{ed.hasDel}}" hint-placeholder-val="{{ false }}"
+                                      ><span class="fe-stat is-muted">−{{ed.del}}</span></sc-if
                                     ></sc-if
                                   >
                                 </button>
-                                <button
-                                  type="button"
-                                  class="icon-btn tip tip-bl"
-                                  data-tip="Открыть файл"
-                                  aria-label="Открыть {{ed.path}}"
-                                  style="width: 26px; height: 26px"
-                                >
-                                  <svg
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="var(--stroke-16)"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
+                                <sc-if value="{{ed.pending}}" hint-placeholder-val="{{ true }}">
+                                  <button
+                                    type="button"
+                                    onClick="{{ed.accept}}"
+                                    class="icon-btn icon-btn-sm tip tip-bl"
+                                    data-tip="Принять изменения в файле"
+                                    aria-label="Принять изменения в файле"
                                   >
-                                    <path d="M7 7h10v10"></path>
-                                    <path d="M7 17 17 7"></path>
-                                  </svg>
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick="{{ed.revert}}"
-                                  class="icon-btn tip tip-bl"
-                                  data-tip="{{ed.revertTip}}"
-                                  aria-label="{{ed.revertTip}}"
-                                  style="width: 26px; height: 26px"
-                                >
-                                  <svg
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="var(--stroke-16)"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
+                                    <svg
+                                      class="icon"
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                    >
+                                      <path d="M20 6 9 17l-5-5"></path>
+                                    </svg>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick="{{ed.reject}}"
+                                    class="icon-btn icon-btn-sm tip tip-bl"
+                                    data-tip="Отклонить изменения в файле"
+                                    aria-label="Отклонить изменения в файле"
                                   >
-                                    <path d="M9 14 4 9l5-5"></path>
-                                    <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
-                                  </svg>
-                                </button>
+                                    <svg
+                                      class="icon"
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                    >
+                                      <path d="M18 6 6 18"></path>
+                                      <path d="m6 6 12 12"></path>
+                                    </svg>
+                                  </button>
+                                </sc-if>
+                                <sc-if value="{{ed.applied}}" hint-placeholder-val="{{ false }}">
+                                  <button
+                                    type="button"
+                                    onClick="{{ed.undo}}"
+                                    class="icon-btn icon-btn-sm tip tip-bl"
+                                    data-tip="Отменить изменение"
+                                    aria-label="Отменить изменение"
+                                  >
+                                    <svg
+                                      class="icon"
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                    >
+                                      <path d="M9 14 4 9l5-5"></path>
+                                      <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
+                                    </svg>
+                                  </button>
+                                </sc-if>
+                                <sc-if value="{{ed.reverted}}" hint-placeholder-val="{{ false }}">
+                                  <button
+                                    type="button"
+                                    onClick="{{ed.apply}}"
+                                    class="btn btn-quiet btn-pill"
+                                    aria-label="Применить изменение"
+                                  >
+                                    Применить
+                                  </button>
+                                </sc-if>
                               </div>
                               <sc-if value="{{ed.showDiff}}" hint-placeholder-val="{{ true }}">
                                 <div
@@ -6471,11 +6511,12 @@
                       style="height: 28px; padding: 0 8px; font-size: 12px; color: var(--muted)"
                     >
                       <svg
+                        class="icon composer-book"
                         width="16"
                         height="16"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="var(--muted)"
+                        stroke="currentColor"
                         stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
@@ -9242,83 +9283,123 @@
                                     style="flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: {{ed.fg}}; text-decoration: {{ed.deco}}"
                                     >{{ed.path}}</span
                                   >
-                                  <sc-if value="{{ed.live}}" hint-placeholder-val="{{ true }}"
-                                    ><span
-                                      style="
-                                        font-size: 12px;
-                                        line-height: 1.35;
-                                        font-variant-numeric: tabular-nums;
-                                        color: var(--success);
-                                      "
-                                      >+{{ed.add}}</span
+                                  <sc-if value="{{ed.pending}}" hint-placeholder-val="{{ true }}"
+                                    ><span class="fe-stat is-add">+{{ed.add}}</span
                                     ><sc-if value="{{ed.hasDel}}" hint-placeholder-val="{{ true }}"
-                                      ><span
-                                        style="
-                                          font-size: 12px;
-                                          line-height: 1.35;
-                                          font-variant-numeric: tabular-nums;
-                                          color: var(--danger);
-                                        "
-                                        >−{{ed.del}}</span
-                                      ></sc-if
+                                      ><span class="fe-stat is-del">−{{ed.del}}</span></sc-if
+                                    ></sc-if
+                                  >
+                                  <sc-if value="{{ed.applied}}" hint-placeholder-val="{{ false }}"
+                                    ><span class="fe-badge is-applied"
+                                      ><svg
+                                        class="icon"
+                                        width="12"
+                                        height="12"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="var(--stroke-12)"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                      >
+                                        <path d="M20 6 9 17l-5-5"></path></svg
+                                      >принято</span
+                                    ><span class="fe-stat is-muted">+{{ed.add}}</span
+                                    ><sc-if value="{{ed.hasDel}}" hint-placeholder-val="{{ false }}"
+                                      ><span class="fe-stat is-muted">−{{ed.del}}</span></sc-if
                                     ></sc-if
                                   >
                                   <sc-if value="{{ed.reverted}}" hint-placeholder-val="{{ false }}"
-                                    ><span
-                                      style="
-                                        font-size: 12px;
-                                        line-height: 1.35;
-                                        color: var(--subtle);
-                                      "
-                                      >отменено</span
+                                    ><span class="fe-stat is-muted">отменено</span
+                                    ><span class="fe-stat is-muted">+{{ed.add}}</span
+                                    ><sc-if value="{{ed.hasDel}}" hint-placeholder-val="{{ false }}"
+                                      ><span class="fe-stat is-muted">−{{ed.del}}</span></sc-if
                                     ></sc-if
                                   >
                                 </button>
-                                <button
-                                  type="button"
-                                  class="icon-btn tip tip-bl"
-                                  data-tip="Открыть файл"
-                                  aria-label="Открыть {{ed.path}}"
-                                  style="width: 26px; height: 26px"
-                                >
-                                  <svg
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="var(--stroke-16)"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
+                                <sc-if value="{{ed.pending}}" hint-placeholder-val="{{ true }}">
+                                  <button
+                                    type="button"
+                                    onClick="{{ed.accept}}"
+                                    class="icon-btn icon-btn-sm tip tip-bl"
+                                    data-tip="Принять изменения в файле"
+                                    aria-label="Принять изменения в файле"
                                   >
-                                    <path d="M7 7h10v10"></path>
-                                    <path d="M7 17 17 7"></path>
-                                  </svg>
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick="{{ed.revert}}"
-                                  class="icon-btn tip tip-bl"
-                                  data-tip="{{ed.revertTip}}"
-                                  aria-label="{{ed.revertTip}}"
-                                  style="width: 26px; height: 26px"
-                                >
-                                  <svg
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="var(--stroke-16)"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
+                                    <svg
+                                      class="icon"
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                    >
+                                      <path d="M20 6 9 17l-5-5"></path>
+                                    </svg>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick="{{ed.reject}}"
+                                    class="icon-btn icon-btn-sm tip tip-bl"
+                                    data-tip="Отклонить изменения в файле"
+                                    aria-label="Отклонить изменения в файле"
                                   >
-                                    <path d="M9 14 4 9l5-5"></path>
-                                    <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
-                                  </svg>
-                                </button>
+                                    <svg
+                                      class="icon"
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                    >
+                                      <path d="M18 6 6 18"></path>
+                                      <path d="m6 6 12 12"></path>
+                                    </svg>
+                                  </button>
+                                </sc-if>
+                                <sc-if value="{{ed.applied}}" hint-placeholder-val="{{ false }}">
+                                  <button
+                                    type="button"
+                                    onClick="{{ed.undo}}"
+                                    class="icon-btn icon-btn-sm tip tip-bl"
+                                    data-tip="Отменить изменение"
+                                    aria-label="Отменить изменение"
+                                  >
+                                    <svg
+                                      class="icon"
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                    >
+                                      <path d="M9 14 4 9l5-5"></path>
+                                      <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
+                                    </svg>
+                                  </button>
+                                </sc-if>
+                                <sc-if value="{{ed.reverted}}" hint-placeholder-val="{{ false }}">
+                                  <button
+                                    type="button"
+                                    onClick="{{ed.apply}}"
+                                    class="btn btn-quiet btn-pill"
+                                    aria-label="Применить изменение"
+                                  >
+                                    Применить
+                                  </button>
+                                </sc-if>
                               </div>
                               <sc-if value="{{ed.showDiff}}" hint-placeholder-val="{{ true }}">
                                 <div
@@ -10351,11 +10432,12 @@
                       style="height: 28px; padding: 0 8px; font-size: 12px; color: var(--muted)"
                     >
                       <svg
+                        class="icon composer-book"
                         width="16"
                         height="16"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="var(--muted)"
+                        stroke="currentColor"
                         stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
@@ -10504,8 +10586,8 @@
               width: 340px;
               height: 900px;
               box-sizing: border-box;
-              border-left: 1px solid rgb(232, 230, 220);
-              background: rgb(255, 255, 255);
+              border-left: 1px solid var(--line);
+              background: var(--surface);
               display: flex;
               flex-direction: column;
             "
@@ -10598,7 +10680,7 @@
                       border: 0px;
                       border-radius: 6px;
                       background: transparent;
-                      color: rgb(31, 30, 29);
+                      color: var(--ink);
                       cursor: pointer;
                       font-size: 14px;
                       font-weight: 600;
@@ -10623,7 +10705,7 @@
                     style="
                       font-size: 12px;
                       line-height: 1.35;
-                      color: rgb(117, 114, 107);
+                      color: var(--subtle);
                       white-space: nowrap;
                       overflow: hidden;
                       text-overflow: ellipsis;
@@ -10681,7 +10763,7 @@
                               height: 28px;
                               font-size: 14px;
                               font-weight: 500;
-                              color: rgb(74, 74, 207);
+                              color: var(--accent-ink);
                               cursor: default;
                             "
                             ><span
@@ -10690,7 +10772,7 @@
                                 height: 24px;
                                 flex: 0 0 24px;
                                 border-radius: 6px;
-                                background: rgb(238, 238, 252);
+                                background: var(--accent-tint);
                                 display: inline-flex;
                                 align-items: center;
                                 justify-content: center;
@@ -10805,7 +10887,7 @@
                     flex-direction: column;
                     gap: 10px;
                     padding-top: 14px;
-                    border-top: 1px solid rgb(240, 238, 231);
+                    border-top: 1px solid var(--fill);
                   "
                 >
                   <button
@@ -11232,11 +11314,12 @@
                       "
                     >
                       <svg
+                        class="icon composer-book"
                         width="16"
                         height="16"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="var(--muted)"
+                        stroke="currentColor"
                         stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
@@ -12468,16 +12551,18 @@
             if (open) return { shown: list, more: { open, toggle, label: '− свернуть' } };
             return { shown: list.slice(0, n), more: { open, toggle, label: '+ ещё ' + (list.length - n) } };
           };
-          const edOpen = st.edOpen || { e1: true }, reverted = st.reverted || {};
+          const edOpen = st.edOpen || { e1: true }, reverted = st.reverted || {}, applied = st.applied || {};
           const editsOf = (list) => list.map((e, i) => {
-            const o = !!edOpen[e.id], rv = !!reverted[e.id];
-            return { path: e.path, add: e.add, del: e.del, hasDel: e.del > 0, live: !rv, reverted: rv, open: o, rot: o ? 90 : 0, showDiff: o && !rv,
+            const o = !!edOpen[e.id], rv = !!reverted[e.id], ap = !!applied[e.id] && !rv, pn = !rv && !ap;
+            return { path: e.path, add: e.add, del: e.del, hasDel: e.del > 0, pending: pn, applied: ap, reverted: rv, open: o, rot: o ? 90 : 0, showDiff: o && !rv,
               fg: rv ? 'var(--subtle)' : 'var(--ink)', deco: rv ? 'line-through' : 'none', border: i ? '1px solid var(--hover)' : '0',
               lines: e.lines.map(([s, t]) => ({ s, t, bg: s === '+' ? 'var(--success-tint)' : s === '-' ? 'var(--danger-tint)' : 'transparent', fg: s === '-' ? 'var(--diff-del)' : 'var(--diff-add)', signFg: s === '+' ? 'var(--success)' : 'var(--danger)' })),
               hasRest: !!e.rest, rest: e.rest || '',
               toggle: () => this.setState({ edOpen: { ...edOpen, [e.id]: !o } }),
-              revertTip: rv ? 'Вернуть изменения' : 'Откатить изменения в файле',
-              revert: () => this.setState({ reverted: { ...reverted, [e.id]: !rv } }) };
+              accept: () => this.setState({ applied: { ...applied, [e.id]: true }, reverted: { ...reverted, [e.id]: false } }),
+              reject: () => this.setState({ reverted: { ...reverted, [e.id]: true }, applied: { ...applied, [e.id]: false } }),
+              undo: () => this.setState({ applied: { ...applied, [e.id]: false } }),
+              apply: () => this.setState({ applied: { ...applied, [e.id]: true }, reverted: { ...reverted, [e.id]: false } }) };
           });
           const sent = st.sent || {};
           const nc = st.newChat;
@@ -12507,7 +12592,7 @@
               hasSources: cited.length > 0, sources: fit.shown, srcMore: fit.more, srcWrap: fit.more && fit.more.open ? 'wrap' : 'nowrap' };
           });
           const msgs = chat ? mkMsgs(chat) : [];
-          const editIds = []; (chat ? chat.msgs.concat(sent[rc] || []) : []).forEach((m) => (m.edits || []).forEach((e) => { if (!(st.reverted || {})[e.id]) editIds.push(e.id); }));
+          const editIds = []; (chat ? chat.msgs.concat(sent[rc] || []) : []).forEach((m) => (m.edits || []).forEach((e) => { if (!(st.reverted || {})[e.id] && !(st.applied || {})[e.id]) editIds.push(e.id); }));
           const workIc = iconVals(L, L.name);
 
           const chatList = [['c1', CHATS.c1], ['c2', CHATS.c2]].concat(nc ? [['new', nc]] : []);
@@ -12650,7 +12735,7 @@
             bandWork: rc === 'c1', workName: L.name, workTask: 'Работает', workTint: workIc.tint, workHue: workIc.hue, workInit: workIc.init,
             bandEdits: editIds.length > 0, editCount: plural(editIds.length, 'файл', 'файла', 'файлов'),
             rejectEdits: () => this.setState({ reverted: { ...(this.state.reverted || {}), ...Object.fromEntries(editIds.map((id) => [id, true])) } }),
-            acceptEdits: () => this.setState({ reverted: { ...(this.state.reverted || {}), ...Object.fromEntries(editIds.map((id) => [id, true])) }, toast: 'Правки приняты' }),
+            acceptEdits: () => this.setState({ applied: { ...(this.state.applied || {}), ...Object.fromEntries(editIds.map((id) => [id, true])) }, toast: 'Правки приняты' }),
             voiceTip: st.voice ? 'Остановить и вставить текст' : 'Голосовой ввод',
             toggleVoice: () => this.setState(st.voice
               ? { voice: false, draft: ((st.draft || '') + ' Можно ли взять ответы из опроса студентов как набор вопросов для оценки?').trim() }

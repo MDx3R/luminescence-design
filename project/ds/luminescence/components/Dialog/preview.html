@@ -1,4 +1,4 @@
-<!-- @dsCard group="Диалоги" height=1200 -->
+<!-- @dsCard group="Диалоги" width=868 height=2200 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -37,17 +37,17 @@
             Документы и чаты папки перенесутся в «Без папки». Источники в библиотеке останутся.
           </p>
           <div class="dialog-ft">
-            <button class="btn btn-line btn-sm" type="button">Отмена</button>
-            <button class="btn btn-danger btn-sm" type="button">Удалить</button>
+            <button class="btn btn-quiet" type="button">Отмена</button>
+            <button class="btn btn-danger-fill" type="button">Удалить</button>
           </div>
         </div>
       </div>
 
       <div data-shot="folder-settings">
-        <div class="pop dialog" role="dialog" aria-label="Настройки папки">
-          <div class="dialog-folder-top">
+        <div class="pop dialog folder-settings" role="dialog" aria-label="Настройки папки">
+          <div class="folder-settings-top">
             <span class="tile tile-md tone-accent" aria-hidden="true">M</span>
-            <span class="dialog-folder-name">ML-курсовая</span>
+            <span class="folder-settings-name">ML-курсовая</span>
             <button class="icon-btn icon-btn-sm" type="button" aria-label="Переименовать">
               <svg
                 class="icon"
@@ -68,10 +68,14 @@
               </svg>
             </button>
           </div>
-          <div class="dialog-list">
+          <div class="folder-settings-body">
             <div class="dialog-group">Для всех чатов папки</div>
-            <button class="row" type="button">
-              <span class="tile tile-md tone-info" aria-hidden="true">
+            <button class="row folder-settings-row" type="button">
+              <span
+                class="folder-settings-lead"
+                style="background: var(--cite-tint); color: var(--cite)"
+                aria-hidden="true"
+              >
                 <svg
                   class="icon"
                   width="16"
@@ -82,7 +86,6 @@
                   stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  aria-hidden="true"
                 >
                   <path d="M12 7v14" />
                   <path
@@ -92,46 +95,51 @@
               </span>
               <span class="row-stack">
                 <span class="row-title">Источники</span>
-                <span class="row-sub">Теория · #вуз/методички, #препринт</span>
+                <span class="row-sub">
+                  <span style="color: var(--cite)">Теория</span>
+                  <span style="color: var(--tag)">#вуз/методички, #препринт</span>
+                </span>
               </span>
-              <svg
-                class="icon"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-12)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
+              <span class="folder-settings-chev" aria-hidden="true">
+                <svg
+                  class="icon"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-12)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </span>
             </button>
-            <button class="row" type="button">
-              <span class="tile tile-md tone-accent" aria-hidden="true">А</span>
+            <button class="row folder-settings-row" type="button">
+              <span class="folder-settings-lead is-letter" aria-hidden="true">А</span>
               <span class="row-stack">
                 <span class="row-title">Оркестратор</span>
                 <span class="row-sub">Аналитик литературы</span>
               </span>
-              <svg
-                class="icon"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-12)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
+              <span class="folder-settings-chev" aria-hidden="true">
+                <svg
+                  class="icon"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-12)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </span>
             </button>
-            <button class="row is-on" type="button" role="switch" aria-checked="true">
-              <span class="tile tile-md tone-folder" aria-hidden="true">
+            <button class="row folder-settings-row" type="button" role="switch" aria-checked="true">
+              <span class="folder-settings-lead is-icon" aria-hidden="true">
                 <svg
                   class="icon"
                   width="16"
@@ -142,46 +150,48 @@
                   stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  aria-hidden="true"
                 >
                   <path d="M4 7h11" />
                   <path d="M4 12h7" />
+                  <path d="M15 12h5" stroke-dasharray="1.5 3" />
+                  <path d="M4 17h5" stroke-dasharray="1.5 3" />
                 </svg>
               </span>
               <span class="row-stack">
-                <span class="row-title">Автодополнение в документах</span>
+                <span class="row-title folder-settings-wrap">Автодополнение в документах</span>
               </span>
-              <span class="switch" aria-hidden="true"></span>
+              <span class="switch is-on" aria-hidden="true"></span>
+            </button>
+            <hr class="divider folder-settings-sep" />
+            <button class="row folder-settings-row row-danger" type="button">
+              <span class="folder-settings-lead is-icon" aria-hidden="true">
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M10 11v6" />
+                  <path d="M14 11v6" />
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                  <path d="M3 6h18" />
+                  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                </svg>
+              </span>
+              <span class="row-title">Удалить папку</span>
             </button>
           </div>
-          <hr class="divider" />
-          <button class="menu-item is-danger" type="button">
-            <svg
-              class="icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M10 11v6" />
-              <path d="M14 11v6" />
-              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-              <path d="M3 6h18" />
-              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-            </svg>
-            Удалить папку
-          </button>
         </div>
       </div>
 
       <div data-shot="agent-publish">
-        <div class="pop dialog dialog-wide" role="dialog" aria-label="Публикация агента">
-          <div class="dialog-hd">
+        <div class="pop dialog publish-modal" role="dialog" aria-label="Публикация агента">
+          <div class="publish-hd">
             <h3 class="dialog-title">Публикация агента</h3>
             <button class="icon-btn icon-btn-sm" type="button" aria-label="Закрыть">
               <svg
@@ -201,105 +211,330 @@
               </svg>
             </button>
           </div>
-          <div class="dialog-pub-grid">
-            <div class="dialog-pub-col">
-              <div class="seg text" role="radiogroup" aria-label="Где доступен агент">
-                <button type="button" role="radio" aria-checked="false">По ссылке</button>
-                <button class="is-on" type="button" role="radio" aria-checked="true">
-                  В библиотеке
-                </button>
+          <div class="publish-body">
+            <div class="publish-col">
+              <div>
+                <div class="publish-lbl">Доступ</div>
+                <div class="publish-access">
+                  <div
+                    class="seg text publish-seg"
+                    role="radiogroup"
+                    aria-label="Где доступен агент"
+                  >
+                    <button type="button" role="radio" aria-checked="false">По ссылке</button>
+                    <button class="is-on" type="button" role="radio" aria-checked="true">
+                      В библиотеке
+                    </button>
+                  </div>
+                  <button class="publish-cat" type="button">
+                    Исследование
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="publish-hint" style="margin-top: var(--space-1\.5)">
+                  Агента найдут в библиотеке по названию и категории
+                </p>
               </div>
-              <div class="dialog-group">Что получит тот, кто добавит агента</div>
-              <div class="row">
-                <span class="dialog-well" aria-hidden="true">А</span>
-                <span class="row-stack">
-                  <span class="row-title">Имя, иконка, описание</span>
-                  <span class="row-sub">Как на странице агента</span>
-                </span>
-                <span class="dialog-ok" aria-hidden="true">
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                </span>
+
+              <div>
+                <div class="publish-lbl">Что получит тот, кто добавит агента</div>
+                <div class="publish-list">
+                  <div class="publish-row">
+                    <span class="publish-well" aria-hidden="true">
+                      <span class="tile tile-md tone-accent">А</span>
+                    </span>
+                    <span class="publish-txt">
+                      <b>Имя, иконка, описание</b>
+                      <span class="publish-hint">Как на странице агента</span>
+                    </span>
+                    <span class="dialog-ok" aria-hidden="true">
+                      <svg
+                        class="icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="var(--stroke-16)"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="m5 12 4.5 4.5L19 7" />
+                      </svg>
+                    </span>
+                  </div>
+
+                  <div class="publish-row">
+                    <span class="publish-well" aria-hidden="true">
+                      <svg
+                        class="icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="var(--stroke-16)"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                        <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                        <path d="M10 13h4" />
+                        <path d="M10 17h4" />
+                      </svg>
+                    </span>
+                    <span class="publish-txt">
+                      <b>Инструкция</b>
+                      <span class="publish-hint">
+                        Открыта: видна в библиотеке, в копии её можно поправить
+                      </span>
+                    </span>
+                    <span class="dialog-ok" aria-hidden="true">
+                      <svg
+                        class="icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="var(--stroke-16)"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="m5 12 4.5 4.5L19 7" />
+                      </svg>
+                    </span>
+                  </div>
+
+                  <div class="publish-row">
+                    <span class="publish-well" aria-hidden="true">
+                      <svg
+                        class="icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="var(--stroke-16)"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M5 7h9M18 7h1M5 17h3M12 17h7" />
+                        <circle cx="16" cy="7" r="2" />
+                        <circle cx="10" cy="17" r="2" />
+                      </svg>
+                    </span>
+                    <span class="publish-txt">
+                      <b>Модель и права</b>
+                      <span class="publish-hint">Как настройки по умолчанию — у каждого свои</span>
+                    </span>
+                    <span class="dialog-ok" aria-hidden="true">
+                      <svg
+                        class="icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="var(--stroke-16)"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="m5 12 4.5 4.5L19 7" />
+                      </svg>
+                    </span>
+                  </div>
+
+                  <div class="publish-grow">
+                    <div class="publish-grow-line">
+                      <span class="publish-well" aria-hidden="true">
+                        <svg
+                          class="icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M12 7v14" />
+                          <path
+                            d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                          />
+                        </svg>
+                      </span>
+                      <span class="publish-txt">
+                        <b>Свои знания</b>
+                        <span class="publish-hint">Приложено 6 документов</span>
+                      </span>
+                      <span
+                        class="switch is-on"
+                        role="switch"
+                        aria-checked="true"
+                        aria-label="Приложить свои знания"
+                      ></span>
+                    </div>
+                    <button class="publish-src" type="button" role="checkbox" aria-checked="true">
+                      <span class="checkbox is-on">
+                        <span class="cb" aria-hidden="true">
+                          <svg
+                            class="icon"
+                            width="12"
+                            height="12"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-12)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="m5 12 4.5 4.5L19 7" />
+                          </svg>
+                        </span>
+                      </span>
+                      <span style="flex: 1; color: var(--cite)">Теория</span>
+                      <span class="publish-src-count">6 док.</span>
+                    </button>
+                    <div class="publish-warn">
+                      <svg
+                        class="icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="var(--stroke-16)"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 8v4.5" />
+                        <path d="M12 16h.01" />
+                      </svg>
+                      <span>
+                        Эти файлы смогут открыть все, кто добавит агента. Ссылки и препринты —
+                        безопасно, личные заметки лучше не прикладывать.
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="row">
-                <span class="dialog-well" aria-hidden="true">
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-                  </svg>
-                </span>
-                <span class="row-stack">
-                  <span class="row-title">Инструкция</span>
-                  <span class="row-sub">Видна в библиотеке, в копии её можно поправить</span>
-                </span>
-                <span class="dialog-ok" aria-hidden="true">
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                </span>
-              </div>
-              <div class="row">
-                <span class="dialog-well" aria-hidden="true">
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M12 7v14" />
-                    <path
-                      d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-                    />
-                  </svg>
-                </span>
-                <span class="row-stack">
-                  <span class="row-title">Свои знания</span>
-                  <span class="row-sub">Приложено 6 документов</span>
-                </span>
-                <span class="switch is-on" aria-hidden="true"></span>
+
+              <div>
+                <div class="publish-lbl">Остаётся у вас</div>
+                <div class="publish-list">
+                  <div class="publish-row">
+                    <span class="publish-well" aria-hidden="true">
+                      <svg
+                        class="icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="var(--stroke-16)"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <rect x="5" y="11" width="14" height="9" rx="2" />
+                        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                      </svg>
+                    </span>
+                    <span class="publish-txt">
+                      <b>Память</b>
+                      <span class="publish-hint">
+                        3 записи — у нового владельца память начнётся с нуля
+                      </span>
+                    </span>
+                  </div>
+                  <div class="publish-row">
+                    <span class="publish-well" aria-hidden="true">
+                      <svg
+                        class="icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="var(--stroke-16)"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <rect x="5" y="11" width="14" height="9" rx="2" />
+                        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                      </svg>
+                    </span>
+                    <span class="publish-txt">
+                      <b>Документы папки «ML-курсовая»</b>
+                      <span class="publish-hint">
+                        Агент получит документы той папки, куда его добавят
+                      </span>
+                    </span>
+                  </div>
+                  <div class="publish-row">
+                    <span class="publish-well" aria-hidden="true">
+                      <svg
+                        class="icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="var(--stroke-16)"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <rect x="5" y="11" width="14" height="9" rx="2" />
+                        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                      </svg>
+                    </span>
+                    <span class="publish-txt">
+                      <b>Чаты</b>
+                      <span class="publish-hint">Ваши разговоры с агентом не видит никто</span>
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="dialog-pub-col">
-              <div class="dialog-group">Так увидят в библиотеке</div>
+
+            <div class="publish-side">
+              <div class="publish-lbl">Так увидят в библиотеке</div>
               <article class="agent-card" aria-label="Аналитик литературы">
                 <div class="agent-top">
-                  <span class="tile tile-lg tone-accent" aria-hidden="true">А</span>
+                  <span class="tile tile-lg tone-accent" aria-hidden="true">
+                    <svg
+                      class="icon"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-18)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M12 7v14" />
+                      <path
+                        d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                      />
+                    </svg>
+                  </span>
                   <span class="agent-id">
                     <span class="agent-name">Аналитик литературы</span>
                     <span class="agent-by">Дмитрий К.</span>
@@ -310,27 +545,80 @@
                   Ищет и сравнивает статьи о RAG в образовании, ведёт таблицу обзора литературы.
                 </p>
                 <div class="agent-meta">
-                  <span class="model-picker-auto">Auto</span>
-                  <span>4 инструмента</span>
+                  <span class="agent-meta-item model-picker-auto qa">
+                    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11 9.6 14.2 2.7Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                    Auto
+                  </span>
+                  <span
+                    class="agent-meta-item"
+                    title="Поиск по источникам, Интернет, Правка документов, Создание документов"
+                  >
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M14.5 5.5a4.5 4.5 0 0 0 4.9 6l-7.9 7.9a2.1 2.1 0 0 1-3-3l7.9-7.9a4.5 4.5 0 0 0-1.9-3z"
+                      />
+                    </svg>
+                    4
+                  </span>
+                  <span class="agent-meta-item">
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5" />
+                      <path
+                        d="M15.5 8.5V6.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2"
+                      />
+                    </svg>
+                    0
+                  </span>
                 </div>
               </article>
+              <p class="publish-hint">
+                Кто добавит агента, получит свою копию. Новые версии придут к нему предложением
+                обновиться.
+              </p>
             </div>
           </div>
-          <div class="dialog-ft">
-            <button class="btn btn-line btn-sm" type="button">Отмена</button>
-            <button class="btn btn-fill btn-sm" type="button">Опубликовать</button>
+          <div class="publish-ft">
+            <button class="btn btn-line" type="button">Отмена</button>
+            <button class="btn btn-fill" type="button">Опубликовать</button>
           </div>
         </div>
       </div>
 
       <div data-shot="agent-update">
         <div
-          class="pop dialog dialog-wide"
+          class="pop dialog publish-update"
           role="dialog"
           aria-label="Обновить «Научный руководитель»"
         >
-          <div class="dialog-hd">
-            <div>
+          <div class="publish-hd">
+            <div style="flex: 1 1 0">
               <h3 class="dialog-title">Обновить «Научный руководитель»</h3>
               <div class="dialog-sub">
                 Отметьте, что взять из новой версии. Остальное останется как у вас.
@@ -354,32 +642,69 @@
               </svg>
             </button>
           </div>
-          <div class="dialog-banner">
-            <strong>Что нового · Luminescence · 3 нояб.</strong>
-            <span>
-              Выводы теперь сверяются с задачами из введения. Приложены требования к ВКР.
-            </span>
-          </div>
-          <div class="dialog-upd-list">
-            <div class="dialog-upd-row is-off">
-              <span class="checkbox">
-                <span class="cb" aria-hidden="true"></span>
+          <div class="publish-pad">
+            <div class="publish-banner">
+              <b>Что нового · Luminescence · 3 нояб.</b>
+              <span>
+                Выводы теперь сверяются с задачами из введения. Агент может создавать документы, но
+                сначала спросит. Приложены требования к ВКР.
               </span>
-              <div class="dialog-upd-main">
-                <div class="dialog-upd-title">Инструкция</div>
-                <div class="dialog-diff">
-                  <span class="dialog-diff-del">
-                    Сначала оцени структуру: тема, цель, задачи и выводы должны совпадать.
-                  </span>
-                  <span class="dialog-diff-add">
-                    Сначала сверь выводы с задачами из введения: у каждой задачи — свой вывод.
-                  </span>
+            </div>
+            <div class="publish-bar">
+              <span>Изменения · 5</span>
+              <button class="publish-link" type="button">Выбрать все</button>
+            </div>
+            <div class="dialog-upd-list">
+              <div class="dialog-upd-row is-off">
+                <span class="checkbox">
+                  <span class="cb" aria-hidden="true"></span>
+                </span>
+                <div class="dialog-upd-main">
+                  <div class="publish-upd-title">
+                    Инструкция
+                    <button class="publish-link" type="button">Скрыть</button>
+                  </div>
+                  <div class="publish-hint">Останется ваша инструкция</div>
+                  <div class="dialog-diff">
+                    <span>
+                      Ты — научный руководитель студента. Помогай довести работу до защиты, а не
+                      пиши её за студента.
+                    </span>
+                    <span class="dialog-diff-del">
+                      Сначала оцени структуру: тема, цель, задачи и выводы должны совпадать.
+                    </span>
+                    <span class="dialog-diff-add">
+                      Сначала сверь выводы с задачами из введения: у каждой задачи — свой вывод.
+                      Если вывода нет, назови задачу.
+                    </span>
+                    <span>Замечания давай по пунктам и с приоритетом.</span>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div class="dialog-upd-row">
-              <span class="checkbox is-on">
-                <span class="cb" aria-hidden="true">
+              <div class="dialog-upd-row">
+                <span class="checkbox is-on">
+                  <span class="cb" aria-hidden="true">
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                </span>
+                <div class="dialog-upd-main">
+                  <div class="publish-upd-title">Права</div>
+                  <div class="dialog-sub">Новое право «Создание документов»</div>
+                </div>
+                <span class="publish-pills">
+                  <span class="publish-pill">Нельзя</span>
                   <svg
                     class="icon"
                     width="12"
@@ -390,20 +715,143 @@
                     stroke-width="var(--stroke-12)"
                     stroke-linecap="round"
                     stroke-linejoin="round"
+                    aria-hidden="true"
                   >
-                    <path d="M20 6 9 17l-5-5" />
+                    <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
+                  <span class="publish-pill is-new">Спросит</span>
                 </span>
-              </span>
-              <div class="dialog-upd-main">
-                <div class="dialog-upd-title">Права</div>
-                <div class="dialog-sub">Разрешено создавать новые документы с подтверждением</div>
+              </div>
+              <div class="dialog-upd-row">
+                <span class="checkbox is-on">
+                  <span class="cb" aria-hidden="true">
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                </span>
+                <div class="dialog-upd-main">
+                  <div class="publish-upd-title">Модель</div>
+                  <div class="dialog-sub">Глубина рассуждений</div>
+                </div>
+                <span class="publish-pills">
+                  <span class="publish-pill">Средняя</span>
+                  <svg
+                    class="icon"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-12)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                  <span class="publish-pill is-new">Гибкая</span>
+                </span>
+              </div>
+              <div class="dialog-upd-row">
+                <span class="checkbox is-on">
+                  <span class="cb" aria-hidden="true">
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                </span>
+                <div class="dialog-upd-main">
+                  <div class="publish-upd-title">Знания</div>
+                  <div class="dialog-sub">Автор приложил область «Требования к ВКР»</div>
+                </div>
+                <span class="publish-pills">
+                  <span class="publish-pill">нет</span>
+                  <svg
+                    class="icon"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-12)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                  <span class="publish-pill is-new">4 док.</span>
+                </span>
+              </div>
+              <div class="dialog-upd-row">
+                <span class="checkbox is-on">
+                  <span class="cb" aria-hidden="true">
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                </span>
+                <div class="dialog-upd-main">
+                  <div class="publish-upd-title">Описание</div>
+                  <div class="dialog-sub">
+                    «Ведёт курсовую или ВКР целиком и зовёт нужных агентов»
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-          <div class="dialog-ft">
-            <button class="btn btn-line btn-sm" type="button">Позже</button>
-            <button class="btn btn-fill btn-sm" type="button">Применить выбранное</button>
+          <div class="publish-ft">
+            <span class="publish-ft-note">
+              <svg
+                class="icon"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-12)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="5" y="11" width="14" height="9" rx="2" />
+                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+              </svg>
+              Память, папки и чаты не меняются
+            </span>
+            <button class="btn btn-line" type="button">Отмена</button>
+            <button class="btn btn-fill" type="button">Обновить в библиотеке</button>
           </div>
         </div>
       </div>
