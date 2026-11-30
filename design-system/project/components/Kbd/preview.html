@@ -1,4 +1,4 @@
-<!-- @dsCard group="Действия" height=130 -->
+<!-- @dsCard group="Действия" height=110 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -8,10 +8,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
     />
+    <link rel="stylesheet" href="../bundle.css" />
     <style>
       body {
         margin: 0;
-        padding: 20px 24px;
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -19,52 +20,18 @@
           system-ui,
           sans-serif;
       }
-      button {
-        font: inherit;
-      }
-      .row {
+      .showcase-row {
         display: flex;
         align-items: center;
         gap: var(--space-3);
         flex-wrap: wrap;
       }
-      .col {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-2);
-      }
-      .cap {
-        font-size: 12px;
-        color: var(--subtle);
-      }
     </style>
   </head>
   <body>
-    <div class="col" style="gap: 14px">
-      <div class="row">
-        <kbd class="kbd" data-shot="ctrl-k">Ctrl + K</kbd
-        ><kbd class="kbd" data-shot="ctrl-n">Ctrl + N</kbd
-        ><kbd class="kbd" data-shot="ctrl-o">Ctrl + O</kbd
-        ><kbd class="kbd" data-shot="ctrl-backslash">Ctrl + \</kbd
-        ><kbd class="kbd" data-shot="esc">Esc</kbd
-        ><kbd class="kbd" data-shot="backspace">Backspace</kbd>
-      </div>
-      <div
-        class="row"
-        style="
-          justify-content: center;
-          gap: 18px;
-          font-size: 12px;
-          color: var(--faint);
-          padding: 8px 0;
-          border-top: 1px solid var(--fill);
-        "
-      >
-        <span><b style="font-weight: 600; color: var(--muted)">↑↓</b> навигация</span
-        ><span><b style="font-weight: 600; color: var(--muted)">↵</b> открыть</span
-        ><span><b style="font-weight: 600; color: var(--muted)">esc</b> отмена</span
-        ><span><b style="font-weight: 600; color: var(--muted)">Backspace</b> искать везде</span>
-      </div>
+    <div class="showcase-row">
+      <div data-shot="single"><kbd class="kbd">Esc</kbd></div>
+      <div data-shot="combo"><kbd class="kbd">Ctrl + K</kbd></div>
     </div>
   </body>
 </html>

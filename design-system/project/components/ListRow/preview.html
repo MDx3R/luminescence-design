@@ -1,4 +1,4 @@
-<!-- @dsCard group="Навигация" height=320 -->
+<!-- @dsCard group="Навигация" height=300 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -8,10 +8,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
     />
+    <link rel="stylesheet" href="../bundle.css" />
     <style>
       body {
         margin: 0;
-        padding: 20px 24px;
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -19,250 +20,21 @@
           system-ui,
           sans-serif;
       }
-      button {
-        font: inherit;
-      }
-      .col {
+      .showcase-sidebar {
+        width: var(--sidebar-w);
+        background: var(--rail);
+        border-radius: var(--radius-md);
+        padding: var(--space-1\.5);
         display: flex;
         flex-direction: column;
-        gap: var(--space-2);
-      }
-      .cap {
-        font-size: 12px;
-        color: var(--subtle);
-      }
-      .ib {
-        width: var(--control-sm);
-        height: var(--control-sm);
-        border-radius: var(--radius-sm);
-        border: 0;
-        background: transparent;
-        color: var(--muted);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        cursor: pointer;
-      }
-      .ib:hover,
-      .ib.is-hover {
-        background: var(--hover);
-        color: var(--ink);
-      }
-      .ib.is-on {
-        background: var(--selected);
-        color: var(--ink);
-      }
-      .ib:focus-visible,
-      .ib.is-focus {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-      }
-      kbd {
-        display: inline-flex;
-        align-items: center;
-        height: 20px;
-        padding: 0 8px;
-        border-radius: var(--radius-pill);
-        border: 0;
-        background: var(--hover);
-        color: var(--muted);
-        font:
-          500 12px/1 Inter,
-          system-ui,
-          sans-serif;
-        white-space: nowrap;
-      }
-      .tipbox {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 4px 8px;
-        border-radius: var(--radius-sm);
-        background: var(--ink);
-        color: var(--on-ink);
-        font:
-          500 12px/1.3 Inter,
-          system-ui,
-          sans-serif;
-        white-space: nowrap;
-      }
-      .tipbox kbd {
-        height: 16px;
-        padding: 0 6px;
-        font-size: 10.5px;
-        background: rgba(250, 249, 245, 0.14);
-        color: var(--on-ink);
-      }
-      .sec {
-        padding: 10px 8px 4px;
-        font-size: 12px;
-        font-weight: 500;
-        color: var(--subtle);
-      }
-      .li {
-        position: relative;
-        display: flex;
-        align-items: center;
-        gap: var(--space-2);
-        height: var(--row-h);
-        border-radius: var(--radius-sm);
-        color: var(--subtle);
-        font-size: 14px;
-      }
-      .li .t {
-        flex: 1;
-        min-width: 0;
-        color: var(--ink);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .li:hover,
-      .li.is-hover {
-        background: var(--hover);
-      }
-      .li.is-sel,
-      .li.is-sel:hover {
-        background: var(--selected);
-      }
-      .li.is-sel > .icon {
-        color: var(--ink);
-      }
-      .li .d {
-        font-size: 12px;
-        color: var(--faint);
-      }
-      .slot {
-        width: 20px;
-        height: 20px;
-        flex: 0 0 20px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .spin {
-        width: 14px;
-        height: 14px;
-        flex: 0 0 14px;
-        box-sizing: border-box;
-        border-radius: var(--radius-pill);
-        border: var(--spin-border, 2px) solid var(--line-control);
-        border-top-color: var(--accent);
-        animation: spin 0.9s linear infinite;
-      }
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .spin {
-          animation: none;
-        }
-      }
-      .disc {
-        width: 20px;
-        height: 20px;
-        flex: 0 0 20px;
-      }
-      .pin {
-        display: none;
-        order: 1;
-        width: var(--icon-md);
-        height: var(--icon-md);
-        flex: 0 0 var(--icon-md);
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: var(--muted);
-        cursor: pointer;
-      }
-      .li.is-hover .pin,
-      .li:hover .pin,
-      .li:focus-within .pin {
-        display: inline-flex;
-      }
-      .li.is-hover .spin,
-      .li:hover .spin,
-      .li:focus-within .spin,
-      .li.is-hover .disc,
-      .li:hover .disc,
-      .li:focus-within .disc,
-      .li.is-hover .slot,
-      .li:hover .slot,
-      .li:focus-within .slot,
-      .li.is-hover:has(.pin) .d,
-      .li:hover:has(.pin) .d,
-      .li:focus-within:has(.pin) .d {
-        display: none;
-      }
-      .li.is-hover:has(.pin),
-      .li:hover:has(.pin),
-      .li:focus-within:has(.pin) {
-        padding-right: var(--space-8);
-      }
-      .dots {
-        position: absolute;
-        right: 2px;
-        top: 0;
-        width: 26px;
-        height: var(--row-h);
-        border: 0;
-        border-radius: var(--radius-sm);
-        background: transparent;
-        color: var(--muted);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        opacity: 0;
-        cursor: pointer;
-      }
-      .li:hover .dots,
-      .li.is-hover .dots,
-      .li:focus-within .dots {
-        opacity: 1;
-      }
-      .li .dots:hover,
-      .li .pin:hover {
-        background: transparent;
-        color: var(--ink);
+        gap: var(--space-0\.5);
       }
     </style>
   </head>
   <body>
-    <div
-      class="sidebar"
-      style="
-        width: var(--sidebar-w);
-        background: var(--rail);
-        border-radius: var(--radius-md);
-        padding: 6px;
-      "
-      data-shot="pinned"
-    >
-      <div class="sec">Закреплённые</div>
-      <div class="li row is-hover">
-        <svg
-          class="icon"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="var(--stroke-16)"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path
-            d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-          /></svg
-        ><span class="t">Идеи для методологии</span
-        ><button class="pin" type="button" aria-pressed="true" aria-label="Открепить">
+    <div class="showcase-sidebar">
+      <div data-shot="default">
+        <div class="li row">
           <svg
             class="icon"
             width="16"
@@ -275,49 +47,15 @@
             stroke-linejoin="round"
             aria-hidden="true"
           >
-            <path d="M12 17v5" />
-            <path d="M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89" />
-            <path d="m2 2 20 20" />
-            <path d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11" />
-          </svg></button
-        ><button class="dots" type="button" aria-label="Действия">
-          <svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="1" />
-            <circle cx="19" cy="12" r="1" />
-            <circle cx="5" cy="12" r="1" />
-          </svg></button
-        ><span class="d">12:40</span>
+            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+            <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+          </svg>
+          <span class="t">Черновик статьи</span>
+          <span class="d">вчера</span>
+        </div>
       </div>
-      <div class="sec">Сегодня</div>
-      <div class="li row is-sel">
-        <svg
-          class="icon"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="var(--stroke-16)"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path
-            d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-          /></svg
-        ><span class="t">Применение RAG в образовании</span
-        ><button class="pin" type="button" aria-pressed="false" aria-label="Закрепить">
+      <div data-shot="hover">
+        <div class="li row is-hover">
           <svg
             class="icon"
             width="16"
@@ -330,112 +68,63 @@
             stroke-linejoin="round"
             aria-hidden="true"
           >
-            <path d="M12 17v5" />
             <path
-              d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
+              d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
             />
-          </svg></button
-        ><button class="dots" type="button" aria-label="Действия">
-          <svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="1" />
-            <circle cx="19" cy="12" r="1" />
-            <circle cx="5" cy="12" r="1" />
-          </svg></button
-        ><span class="slot"><span class="spin" aria-hidden="true"></span></span>
-      </div>
-      <div class="li row is-hover">
-        <svg
-          class="icon"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="var(--stroke-16)"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path
-            d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-          /></svg
-        ><span class="t">План ВКР</span
-        ><button class="pin" type="button" aria-pressed="false" aria-label="Закрепить">
-          <svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M12 17v5" />
+          </svg>
+          <span class="t">План ВКР</span>
+          <button class="pin" type="button" aria-pressed="false" aria-label="Закрепить">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 17v5" />
+              <path
+                d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
+              />
+            </svg>
+          </button>
+          <button class="dots" type="button" aria-label="Действия">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="1" />
+              <circle cx="19" cy="12" r="1" />
+              <circle cx="5" cy="12" r="1" />
+            </svg>
+          </button>
+          <svg class="disc" viewBox="0 0 30 30" aria-hidden="true">
+            <circle cx="15" cy="15" r="13" fill="var(--wait-tint)"></circle>
             <path
-              d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
-            />
-          </svg></button
-        ><button class="dots" type="button" aria-label="Действия">
-          <svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="1" />
-            <circle cx="19" cy="12" r="1" />
-            <circle cx="5" cy="12" r="1" />
-          </svg></button
-        ><svg class="disc" viewBox="0 0 30 30" aria-hidden="true">
-          <circle cx="15" cy="15" r="13" fill="var(--wait-tint)"></circle>
-          <path
-            d="M9 9.2a3 3 0 1 1 4.4 2.6c-.8.5-1.4 1-1.4 2M12 17.4v.5"
-            transform="translate(3 3)"
-            fill="none"
-            stroke="var(--wait-ink)"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-          ></path>
-        </svg>
+              d="M9 9.2a3 3 0 1 1 4.4 2.6c-.8.5-1.4 1-1.4 2M12 17.4v.5"
+              transform="translate(3 3)"
+              fill="none"
+              stroke="var(--wait-ink)"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+            ></path>
+          </svg>
+        </div>
       </div>
-      <div class="li row">
-        <svg
-          class="icon"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="var(--stroke-16)"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path
-            d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-          /></svg
-        ><span class="t" style="font-weight: 600">Перевод аннотации</span
-        ><button class="pin" type="button" aria-pressed="false" aria-label="Закрепить">
+      <div data-shot="active">
+        <div class="li row is-sel">
           <svg
             class="icon"
             width="16"
@@ -448,60 +137,53 @@
             stroke-linejoin="round"
             aria-hidden="true"
           >
-            <path d="M12 17v5" />
             <path
-              d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
+              d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
             />
-          </svg></button
-        ><button class="dots" type="button" aria-label="Действия">
-          <svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="1" />
-            <circle cx="19" cy="12" r="1" />
-            <circle cx="5" cy="12" r="1" />
-          </svg></button
-        ><svg class="disc" viewBox="0 0 30 30" aria-label="Новое">
-          <circle cx="15" cy="15" r="13" fill="var(--info-tint)"></circle>
-          <g
-            transform="translate(3 3)"
-            fill="none"
-            stroke="var(--info)"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-          >
-            <path d="M12 6v2.6M12 15.4v2.6M6 12h2.6M15.4 12h2.6"></path>
-            <path d="m7.2 7.2 1.8 1.8M15 15l1.8 1.8M16.8 7.2l-1.8 1.8M9 15l-1.8 1.8"></path>
-          </g>
-        </svg>
+          </svg>
+          <span class="t">Применение RAG в образовании</span>
+          <button class="pin" type="button" aria-pressed="false" aria-label="Закрепить">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 17v5" />
+              <path
+                d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
+              />
+            </svg>
+          </button>
+          <button class="dots" type="button" aria-label="Действия">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="1" />
+              <circle cx="19" cy="12" r="1" />
+              <circle cx="5" cy="12" r="1" />
+            </svg>
+          </button>
+          <span class="slot"><span class="spin" aria-hidden="true"></span></span>
+        </div>
       </div>
-      <div class="li row">
-        <svg
-          class="icon"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="var(--stroke-16)"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path
-            d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-          /></svg
-        ><span class="t">Проверка оригинальности</span
-        ><button class="pin" type="button" aria-pressed="false" aria-label="Закрепить">
+      <div data-shot="pinned">
+        <div class="li row is-hover">
           <svg
             class="icon"
             width="16"
@@ -514,63 +196,55 @@
             stroke-linejoin="round"
             aria-hidden="true"
           >
-            <path d="M12 17v5" />
             <path
-              d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
+              d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
             />
-          </svg></button
-        ><button class="dots" type="button" aria-label="Действия">
-          <svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="1" />
-            <circle cx="19" cy="12" r="1" />
-            <circle cx="5" cy="12" r="1" />
-          </svg></button
-        ><svg class="disc" viewBox="0 0 30 30" aria-hidden="true">
-          <circle cx="15" cy="15" r="13" fill="var(--danger-tint)"></circle>
-          <path
-            d="M12 7.5v6.2M12 17.2v.6"
-            transform="translate(3 3)"
-            fill="none"
-            stroke="var(--danger)"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-          ></path>
-        </svg>
+          </svg>
+          <span class="t">Идеи для методологии</span>
+          <button class="pin" type="button" aria-pressed="true" aria-label="Открепить">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 17v5" />
+              <path d="M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89" />
+              <path d="m2 2 20 20" />
+              <path
+                d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11"
+              />
+            </svg>
+          </button>
+          <button class="dots" type="button" aria-label="Действия">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="1" />
+              <circle cx="19" cy="12" r="1" />
+              <circle cx="5" cy="12" r="1" />
+            </svg>
+          </button>
+          <span class="d">12:40</span>
+        </div>
       </div>
-      <div class="sec">Документы</div>
-      <div class="li row">
-        <svg
-          class="icon"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="var(--stroke-16)"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-          <path d="M14 2v4a2 2 0 0 0 2 2h4" /></svg
-        ><span class="t">Черновик статьи</span><span class="d">вчера</span>
-      </div>
-      <div
-        class="li row"
-        style="color: var(--subtle); font-size: 12px; line-height: 1.35; padding-left: 32px"
-      >
-        Ещё 2
+      <div data-shot="more-toggle">
+        <button type="button" class="li row li-more">Ещё 2</button>
       </div>
     </div>
   </body>

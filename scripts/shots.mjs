@@ -186,7 +186,7 @@ function fitWidth(name, id, shot, slots) {
   if (name === "WorkspaceHeader") {
     if (id === "loose-chat") return slots.bare;
     if (id === "source") return slots.sources;
-    if (id === "preset") return slots.agents;
+    if (id === "preset" || id === "agent") return slots.agents;
     return slots.folder;
   }
   if (name === "Document") return slots.folder;
@@ -272,14 +272,19 @@ async function shootComponents(browser) {
             fr: columns.some((value) => value.includes("fr")),
           };
         };
+        const rootOf = (el) =>
+          el.tagName === "DIV" && el.attributes.length === 1 && el.children.length === 1
+            ? el.firstElementChild
+            : el;
         const shots = [...document.querySelectorAll("[data-shot]")];
         const read = () =>
           shots.map((el) => {
-            const nodes = [...el.querySelectorAll("*")];
+            const target = rootOf(el);
+            const nodes = [target, ...target.querySelectorAll("*")];
             const spacers = nodes.filter((node) => parseFloat(getComputedStyle(node).flexGrow) > 0);
             return {
               id: el.getAttribute("data-shot"),
-              width: Math.round(el.getBoundingClientRect().width),
+              width: Math.round(target.getBoundingClientRect().width),
               spacer: spacers.reduce(
                 (max, node) => Math.max(max, node.getBoundingClientRect().width),
                 0,
@@ -299,7 +304,7 @@ async function shootComponents(browser) {
           wide: wide[index].width,
           spacer: wide[index].spacer - narrow[index].spacer > 8,
           child: wide[index].kids.some((value, kid) => value - narrow[index].kids[kid] > 24),
-          ...declared(el),
+          ...declared(rootOf(el)),
         }));
       }, PROBE);
       const got = new Set(found.map((shot) => shot.id));

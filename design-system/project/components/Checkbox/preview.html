@@ -8,10 +8,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
     />
+    <link rel="stylesheet" href="../bundle.css" />
     <style>
       body {
         margin: 0;
-        padding: 20px 24px;
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -19,102 +20,38 @@
           system-ui,
           sans-serif;
       }
-      .layout {
+      .showcase-layout {
         display: flex;
         align-items: flex-start;
         gap: var(--space-6);
       }
-      .box,
-      .names {
+      .showcase-box,
+      .showcase-names {
         display: grid;
         grid-template-rows: auto repeat(5, var(--row-h));
         row-gap: var(--space-3);
         align-items: center;
       }
-      .box {
+      .showcase-box {
         grid-template-columns: max-content max-content max-content;
         column-gap: var(--space-6);
         padding: var(--space-4) var(--space-5);
         border: 1px dashed var(--line-control);
         border-radius: var(--radius-lg);
       }
-      .names {
+      .showcase-names {
         padding: var(--space-4) 0;
       }
-      .head {
+      .showcase-head {
         font-size: 14px;
         line-height: 1.4;
         font-weight: 600;
         text-align: center;
       }
-      .ghost {
+      .showcase-ghost {
         visibility: hidden;
       }
-      .item {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-2);
-        height: var(--row-h);
-        font-size: 16px;
-        line-height: 1;
-      }
-      .cb {
-        width: var(--icon-md);
-        height: var(--icon-md);
-        flex: 0 0 var(--icon-md);
-        box-sizing: border-box;
-        border-radius: var(--radius-check);
-        border: var(--check-border) solid var(--line-check);
-        background: var(--surface);
-        display: inline-flex;
-        vertical-align: top;
-        align-items: center;
-        justify-content: center;
-        color: var(--surface);
-      }
-      .cb svg {
-        display: none;
-      }
-      .cb.is-hover:not(.on):not(.via) {
-        border-color: var(--muted);
-      }
-      .cb.is-pressed:not(.on):not(.via) {
-        border-color: var(--ink);
-        background: var(--hover);
-      }
-      .cb.on {
-        background: var(--accent);
-        border-color: var(--accent);
-      }
-      .cb.on.is-hover {
-        background: var(--accent-ink);
-        border-color: var(--accent-ink);
-      }
-      .cb.on.is-pressed {
-        background: var(--accent-ink);
-        border-color: var(--accent-ink);
-        opacity: 0.9;
-      }
-      .cb.on svg {
-        display: block;
-      }
-      .cb.via {
-        background: var(--check-via);
-        border-color: var(--check-via-line);
-        color: var(--accent);
-      }
-      .cb.via svg {
-        display: block;
-      }
-      .cb.is-focus {
-        outline: var(--focus-ring) solid var(--accent);
-        outline-offset: var(--focus-ring);
-      }
-      .cb.is-disabled {
-        opacity: 0.45;
-        cursor: default;
-      }
-      .state {
+      .showcase-state {
         height: var(--row-h);
         display: flex;
         align-items: center;
@@ -124,174 +61,211 @@
     </style>
   </head>
   <body>
-    <div class="layout">
-      <div class="box">
-        <span class="head">default</span><span class="head">isChecked</span
-        ><span class="head">isMixed</span>
+    <div class="showcase-layout">
+      <div class="showcase-box">
+        <span class="showcase-head">default</span>
+        <span class="showcase-head">isChecked</span>
+        <span class="showcase-head">isMixed</span>
 
-        <span class="item"><span class="cb" data-shot="off"></span><span>Пункт</span></span>
-        <span class="item"
-          ><span class="cb on" data-shot="on"
-            ><svg
-              class="icon"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-12)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5" /></svg></span
-          ><span>Пункт</span></span
-        >
-        <span class="item"
-          ><span class="cb via" data-shot="mixed"
-            ><svg
-              class="icon"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-12)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5" /></svg></span
-          ><span>Пункт</span></span
-        >
+        <div data-shot="off">
+          <label class="checkbox"><span class="cb"></span><span>Пункт</span></label>
+        </div>
+        <div data-shot="on">
+          <label class="checkbox">
+            <span class="cb on">
+              <svg
+                class="icon"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-12)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            <span>Пункт</span>
+          </label>
+        </div>
+        <div data-shot="mixed">
+          <label class="checkbox">
+            <span class="cb via">
+              <svg
+                class="icon"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-12)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            <span>Пункт</span>
+          </label>
+        </div>
 
-        <span class="item"
-          ><span class="cb is-hover" data-shot="hover"></span><span>Пункт</span></span
-        >
-        <span class="item"
-          ><span class="cb on is-hover" data-shot="on-hover"
-            ><svg
-              class="icon"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-12)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5" /></svg></span
-          ><span>Пункт</span></span
-        >
+        <div data-shot="hover">
+          <label class="checkbox"><span class="cb is-hover"></span><span>Пункт</span></label>
+        </div>
+        <div data-shot="on-hover">
+          <label class="checkbox">
+            <span class="cb on is-hover">
+              <svg
+                class="icon"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-12)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            <span>Пункт</span>
+          </label>
+        </div>
         <span></span>
 
-        <span class="item"
-          ><span class="cb is-pressed" data-shot="pressed"></span><span>Пункт</span></span
-        >
-        <span class="item"
-          ><span class="cb on is-pressed" data-shot="on-pressed"
-            ><svg
-              class="icon"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-12)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5" /></svg></span
-          ><span>Пункт</span></span
-        >
+        <div data-shot="pressed">
+          <label class="checkbox"><span class="cb is-pressed"></span><span>Пункт</span></label>
+        </div>
+        <div data-shot="on-pressed">
+          <label class="checkbox">
+            <span class="cb on is-pressed">
+              <svg
+                class="icon"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-12)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            <span>Пункт</span>
+          </label>
+        </div>
         <span></span>
 
-        <span class="item"
-          ><span class="cb is-focus" data-shot="focus"></span><span>Пункт</span></span
-        >
-        <span class="item"
-          ><span class="cb on is-focus" data-shot="on-focus"
-            ><svg
-              class="icon"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-12)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5" /></svg></span
-          ><span>Пункт</span></span
-        >
-        <span class="item"
-          ><span class="cb via is-focus" data-shot="mixed-focus"
-            ><svg
-              class="icon"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-12)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5" /></svg></span
-          ><span>Пункт</span></span
-        >
+        <div data-shot="focus">
+          <label class="checkbox"><span class="cb is-focus"></span><span>Пункт</span></label>
+        </div>
+        <div data-shot="on-focus">
+          <label class="checkbox">
+            <span class="cb on is-focus">
+              <svg
+                class="icon"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-12)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            <span>Пункт</span>
+          </label>
+        </div>
+        <div data-shot="mixed-focus">
+          <label class="checkbox">
+            <span class="cb via is-focus">
+              <svg
+                class="icon"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-12)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            <span>Пункт</span>
+          </label>
+        </div>
 
-        <span class="item"
-          ><span class="cb is-disabled" data-shot="disabled"></span><span>Пункт</span></span
-        >
-        <span class="item"
-          ><span class="cb on is-disabled" data-shot="on-disabled"
-            ><svg
-              class="icon"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-12)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5" /></svg></span
-          ><span>Пункт</span></span
-        >
-        <span class="item"
-          ><span class="cb via is-disabled" data-shot="mixed-disabled"
-            ><svg
-              class="icon"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-12)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5" /></svg></span
-          ><span>Пункт</span></span
-        >
+        <div data-shot="disabled">
+          <label class="checkbox is-disabled">
+            <span class="cb is-disabled"></span><span>Пункт</span>
+          </label>
+        </div>
+        <div data-shot="on-disabled">
+          <label class="checkbox is-disabled">
+            <span class="cb on is-disabled">
+              <svg
+                class="icon"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-12)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            <span>Пункт</span>
+          </label>
+        </div>
+        <div data-shot="mixed-disabled">
+          <label class="checkbox is-disabled">
+            <span class="cb via is-disabled">
+              <svg
+                class="icon"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-12)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            <span>Пункт</span>
+          </label>
+        </div>
       </div>
-      <div class="names">
-        <span class="head ghost">default</span>
-        <span class="state">default</span>
-        <span class="state">isHovered</span>
-        <span class="state">isPressed</span>
-        <span class="state">isFocused</span>
-        <span class="state">isDisabled</span>
+      <div class="showcase-names">
+        <span class="showcase-head showcase-ghost">default</span>
+        <span class="showcase-state">default</span>
+        <span class="showcase-state">isHovered</span>
+        <span class="showcase-state">isPressed</span>
+        <span class="showcase-state">isFocused</span>
+        <span class="showcase-state">isDisabled</span>
       </div>
     </div>
   </body>

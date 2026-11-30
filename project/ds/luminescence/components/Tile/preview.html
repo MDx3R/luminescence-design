@@ -1,4 +1,4 @@
-<!-- @dsCard group="Навигация" height=440 -->
+<!-- @dsCard group="Навигация" height=200 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -8,10 +8,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
     />
+    <link rel="stylesheet" href="../bundle.css" />
     <style>
       body {
         margin: 0;
-        padding: 20px 24px;
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -19,590 +20,71 @@
           system-ui,
           sans-serif;
       }
-      .list {
+      .showcase-list {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         gap: var(--space-4);
       }
-      .row {
+      .showcase-row {
         display: flex;
         align-items: center;
         gap: var(--space-3);
       }
-      .cap {
-        width: 2rem;
+      .showcase-cap {
+        width: 4.5rem;
         font-size: 12px;
         line-height: 1.35;
         color: var(--subtle);
       }
-      .tile {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 600;
-        flex: 0 0 auto;
-        line-height: 1;
-      }
-      .s18 {
-        width: 18px;
-        height: 18px;
-        border-radius: 5px;
-        font-size: 10.5px;
-      }
-      .s20 {
-        width: 20px;
-        height: 20px;
-        border-radius: var(--radius-sm);
-        font-size: 11px;
-      }
-      .s22 {
-        width: 22px;
-        height: 22px;
-        border-radius: var(--radius-sm);
-        font-size: 11px;
-      }
-      .s24 {
-        width: 24px;
-        height: 24px;
-        border-radius: 7px;
-        font-size: 11px;
-      }
-      .s32 {
-        width: var(--control-md);
-        height: var(--control-md);
-        border-radius: 9px;
-        font-size: 14px;
-      }
-      .s36 {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
-        font-size: 15px;
-      }
-      .s52 {
-        width: 52px;
-        height: 52px;
-        border-radius: var(--radius-xl);
-        font-size: 22px;
-      }
-      .ext {
-        letter-spacing: 0.02em;
-      }
-      .s18.ext,
-      .s20.ext,
-      .s22.ext,
-      .s24.ext {
-        font-size: 8.5px;
-      }
-      .s32.ext {
-        font-size: 11px;
-      }
-      .s36.ext {
-        font-size: 14px;
-      }
-      .s52.ext {
-        font-size: 22px;
-        letter-spacing: 0;
-      }
-      .s18 svg,
-      .s20 svg {
-        width: 12px;
-        height: 12px;
-      }
-      .s22 svg,
-      .s24 svg {
-        width: var(--icon-md);
-        height: var(--icon-md);
-      }
-      .s32 svg,
-      .s36 svg {
-        width: var(--icon-lg);
-        height: var(--icon-lg);
-      }
-      .s52 svg {
-        width: 26px;
-        height: 26px;
-      }
-      .dot {
-        position: absolute;
-        right: -3px;
-        top: -3px;
-        width: 7px;
-        height: 7px;
-        border-radius: var(--radius-pill);
-        background: var(--wait);
-        box-shadow: 0 0 0 2px var(--bg);
-      }
-      .wrap {
-        position: relative;
-        display: flex;
-      }
     </style>
   </head>
   <body>
-    <div class="list">
-      <div class="row">
-        <span class="cap">18</span>
-        <span
-          class="tile s18"
-          style="background: var(--success-tint); color: var(--success)"
-          data-shot="18-success"
-          >С</span
-        >
-        <span
-          class="tile s18"
-          style="background: var(--info-tint); color: var(--info)"
-          data-shot="18-info"
-          >К</span
-        >
-        <span
-          class="tile s18"
-          style="background: var(--accent-tint); color: var(--accent-ink)"
-          data-shot="18-accent"
-          >В</span
-        >
-        <span
-          class="tile s18"
-          style="background: var(--wait-tint); color: var(--wait-ink)"
-          data-shot="18-wait"
-          >М</span
-        >
-        <span
-          class="tile s18"
-          style="background: var(--fill); color: var(--muted)"
-          data-shot="18-folder"
-          ><svg
-            class="icon"
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-12)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path
-              d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-            /></svg
-        ></span>
-        <span class="wrap" data-shot="18-unread"
-          ><span class="tile s18" style="background: var(--info-tint); color: var(--info)">Д</span
-          ><span class="dot"></span
-        ></span>
-        <span
-          class="tile s18 ext"
-          style="background: var(--danger-tint); color: var(--danger)"
-          data-shot="18-pdf"
-          >PDF</span
-        >
-        <span
-          class="tile s18 ext"
-          style="background: var(--info-tint); color: var(--info)"
-          data-shot="18-doc"
-          >DOC</span
-        >
-        <span class="tile s18 ext" style="background: #e3f3ea; color: #15803d" data-shot="18-xls"
-          >XLS</span
-        >
+    <div class="showcase-list">
+      <div class="showcase-row">
+        <span class="showcase-cap">размеры</span>
+        <div data-shot="18-accent"><span class="tile s18 tone-accent">В</span></div>
+        <div data-shot="20-accent"><span class="tile s20 tone-accent">В</span></div>
+        <div data-shot="22-accent"><span class="tile s22 tone-accent">В</span></div>
+        <div data-shot="24-accent"><span class="tile s24 tone-accent">В</span></div>
+        <div data-shot="32-accent"><span class="tile s32 tone-accent">В</span></div>
+        <div data-shot="36-accent"><span class="tile s36 tone-accent">В</span></div>
+        <div data-shot="52-accent"><span class="tile s52 tone-accent">В</span></div>
       </div>
-      <div class="row">
-        <span class="cap">20</span>
-        <span
-          class="tile s20"
-          style="background: var(--success-tint); color: var(--success)"
-          data-shot="20-success"
-          >С</span
-        >
-        <span
-          class="tile s20"
-          style="background: var(--info-tint); color: var(--info)"
-          data-shot="20-info"
-          >К</span
-        >
-        <span
-          class="tile s20"
-          style="background: var(--accent-tint); color: var(--accent-ink)"
-          data-shot="20-accent"
-          >В</span
-        >
-        <span
-          class="tile s20"
-          style="background: var(--wait-tint); color: var(--wait-ink)"
-          data-shot="20-wait"
-          >М</span
-        >
-        <span
-          class="tile s20"
-          style="background: var(--fill); color: var(--muted)"
-          data-shot="20-folder"
-          ><svg
-            class="icon"
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-12)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path
-              d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-            /></svg
-        ></span>
-        <span class="wrap" data-shot="20-unread"
-          ><span class="tile s20" style="background: var(--info-tint); color: var(--info)">Д</span
-          ><span class="dot"></span
-        ></span>
-        <span
-          class="tile s20 ext"
-          style="background: var(--danger-tint); color: var(--danger)"
-          data-shot="20-pdf"
-          >PDF</span
-        >
-        <span
-          class="tile s20 ext"
-          style="background: var(--info-tint); color: var(--info)"
-          data-shot="20-doc"
-          >DOC</span
-        >
-        <span class="tile s20 ext" style="background: #e3f3ea; color: #15803d" data-shot="20-xls"
-          >XLS</span
-        >
-      </div>
-      <div class="row">
-        <span class="cap">22</span>
-        <span
-          class="tile s22"
-          style="background: var(--success-tint); color: var(--success)"
-          data-shot="22-success"
-          >С</span
-        >
-        <span
-          class="tile s22"
-          style="background: var(--info-tint); color: var(--info)"
-          data-shot="22-info"
-          >К</span
-        >
-        <span
-          class="tile s22"
-          style="background: var(--accent-tint); color: var(--accent-ink)"
-          data-shot="22-accent"
-          >В</span
-        >
-        <span
-          class="tile s22"
-          style="background: var(--wait-tint); color: var(--wait-ink)"
-          data-shot="22-wait"
-          >М</span
-        >
-        <span
-          class="tile s22"
-          style="background: var(--fill); color: var(--muted)"
-          data-shot="22-folder"
-          ><svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path
-              d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-            /></svg
-        ></span>
-        <span class="wrap" data-shot="22-unread"
-          ><span class="tile s22" style="background: var(--info-tint); color: var(--info)">Д</span
-          ><span class="dot"></span
-        ></span>
-        <span
-          class="tile s22 ext"
-          style="background: var(--danger-tint); color: var(--danger)"
-          data-shot="22-pdf"
-          >PDF</span
-        >
-        <span
-          class="tile s22 ext"
-          style="background: var(--info-tint); color: var(--info)"
-          data-shot="22-doc"
-          >DOC</span
-        >
-        <span class="tile s22 ext" style="background: #e3f3ea; color: #15803d" data-shot="22-xls"
-          >XLS</span
-        >
-      </div>
-      <div class="row">
-        <span class="cap">24</span>
-        <span
-          class="tile s24"
-          style="background: var(--success-tint); color: var(--success)"
-          data-shot="24-success"
-          >С</span
-        >
-        <span
-          class="tile s24"
-          style="background: var(--info-tint); color: var(--info)"
-          data-shot="24-info"
-          >К</span
-        >
-        <span
-          class="tile s24"
-          style="background: var(--accent-tint); color: var(--accent-ink)"
-          data-shot="24-accent"
-          >В</span
-        >
-        <span
-          class="tile s24"
-          style="background: var(--wait-tint); color: var(--wait-ink)"
-          data-shot="24-wait"
-          >М</span
-        >
-        <span
-          class="tile s24"
-          style="background: var(--fill); color: var(--muted)"
-          data-shot="24-folder"
-          ><svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path
-              d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-            /></svg
-        ></span>
-        <span class="wrap" data-shot="24-unread"
-          ><span class="tile s24" style="background: var(--info-tint); color: var(--info)">Д</span
-          ><span class="dot"></span
-        ></span>
-        <span
-          class="tile s24 ext"
-          style="background: var(--danger-tint); color: var(--danger)"
-          data-shot="24-pdf"
-          >PDF</span
-        >
-        <span
-          class="tile s24 ext"
-          style="background: var(--info-tint); color: var(--info)"
-          data-shot="24-doc"
-          >DOC</span
-        >
-        <span class="tile s24 ext" style="background: #e3f3ea; color: #15803d" data-shot="24-xls"
-          >XLS</span
-        >
-      </div>
-      <div class="row">
-        <span class="cap">32</span>
-        <span
-          class="tile s32"
-          style="background: var(--success-tint); color: var(--success)"
-          data-shot="32-success"
-          >С</span
-        >
-        <span
-          class="tile s32"
-          style="background: var(--info-tint); color: var(--info)"
-          data-shot="32-info"
-          >К</span
-        >
-        <span
-          class="tile s32"
-          style="background: var(--accent-tint); color: var(--accent-ink)"
-          data-shot="32-accent"
-          >В</span
-        >
-        <span
-          class="tile s32"
-          style="background: var(--wait-tint); color: var(--wait-ink)"
-          data-shot="32-wait"
-          >М</span
-        >
-        <span
-          class="tile s32"
-          style="background: var(--fill); color: var(--muted)"
-          data-shot="32-folder"
-          ><svg
-            class="icon"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-18)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path
-              d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-            /></svg
-        ></span>
-        <span class="wrap" data-shot="32-unread"
-          ><span class="tile s32" style="background: var(--info-tint); color: var(--info)">Д</span
-          ><span class="dot"></span
-        ></span>
-        <span
-          class="tile s32 ext"
-          style="background: var(--danger-tint); color: var(--danger)"
-          data-shot="32-pdf"
-          >PDF</span
-        >
-        <span
-          class="tile s32 ext"
-          style="background: var(--info-tint); color: var(--info)"
-          data-shot="32-doc"
-          >DOC</span
-        >
-        <span class="tile s32 ext" style="background: #e3f3ea; color: #15803d" data-shot="32-xls"
-          >XLS</span
-        >
-      </div>
-      <div class="row">
-        <span class="cap">36</span>
-        <span
-          class="tile s36"
-          style="background: var(--success-tint); color: var(--success)"
-          data-shot="36-success"
-          >С</span
-        >
-        <span
-          class="tile s36"
-          style="background: var(--info-tint); color: var(--info)"
-          data-shot="36-info"
-          >К</span
-        >
-        <span
-          class="tile s36"
-          style="background: var(--accent-tint); color: var(--accent-ink)"
-          data-shot="36-accent"
-          >В</span
-        >
-        <span
-          class="tile s36"
-          style="background: var(--wait-tint); color: var(--wait-ink)"
-          data-shot="36-wait"
-          >М</span
-        >
-        <span
-          class="tile s36"
-          style="background: var(--fill); color: var(--muted)"
-          data-shot="36-folder"
-          ><svg
-            class="icon"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-18)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path
-              d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-            /></svg
-        ></span>
-        <span class="wrap" data-shot="36-unread"
-          ><span class="tile s36" style="background: var(--info-tint); color: var(--info)">Д</span
-          ><span class="dot"></span
-        ></span>
-        <span
-          class="tile s36 ext"
-          style="background: var(--danger-tint); color: var(--danger)"
-          data-shot="36-pdf"
-          >PDF</span
-        >
-        <span
-          class="tile s36 ext"
-          style="background: var(--info-tint); color: var(--info)"
-          data-shot="36-doc"
-          >DOC</span
-        >
-        <span class="tile s36 ext" style="background: #e3f3ea; color: #15803d" data-shot="36-xls"
-          >XLS</span
-        >
-      </div>
-      <div class="row">
-        <span class="cap">52</span>
-        <span
-          class="tile s52"
-          style="background: var(--success-tint); color: var(--success)"
-          data-shot="52-success"
-          >С</span
-        >
-        <span
-          class="tile s52"
-          style="background: var(--info-tint); color: var(--info)"
-          data-shot="52-info"
-          >К</span
-        >
-        <span
-          class="tile s52"
-          style="background: var(--accent-tint); color: var(--accent-ink)"
-          data-shot="52-accent"
-          >В</span
-        >
-        <span
-          class="tile s52"
-          style="background: var(--wait-tint); color: var(--wait-ink)"
-          data-shot="52-wait"
-          >М</span
-        >
-        <span
-          class="tile s52"
-          style="background: var(--fill); color: var(--muted)"
-          data-shot="52-folder"
-          ><svg
-            class="icon"
-            width="26"
-            height="26"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-18)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path
-              d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-            /></svg
-        ></span>
-        <span class="wrap" data-shot="52-unread"
-          ><span class="tile s52" style="background: var(--info-tint); color: var(--info)">Д</span
-          ><span class="dot"></span
-        ></span>
-        <span
-          class="tile s52 ext"
-          style="background: var(--danger-tint); color: var(--danger)"
-          data-shot="52-pdf"
-          >PDF</span
-        >
-        <span
-          class="tile s52 ext"
-          style="background: var(--info-tint); color: var(--info)"
-          data-shot="52-doc"
-          >DOC</span
-        >
-        <span class="tile s52 ext" style="background: #e3f3ea; color: #15803d" data-shot="52-xls"
-          >XLS</span
-        >
+      <div class="showcase-row">
+        <span class="showcase-cap">тоны (24)</span>
+        <div data-shot="24-success"><span class="tile s24 tone-success">С</span></div>
+        <div data-shot="24-info"><span class="tile s24 tone-info">К</span></div>
+        <div data-shot="24-wait"><span class="tile s24 tone-wait">М</span></div>
+        <div data-shot="24-folder">
+          <span class="tile s24 tone-folder">
+            <svg
+              class="icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="var(--stroke-16)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+              />
+            </svg>
+          </span>
+        </div>
+        <div data-shot="24-unread">
+          <span class="tile-wrap">
+            <span class="tile s24 tone-info">Д</span>
+            <span class="tile-dot"></span>
+          </span>
+        </div>
+        <div data-shot="24-pdf"><span class="tile s24 ext tone-pdf">PDF</span></div>
+        <div data-shot="24-doc"><span class="tile s24 ext tone-doc">DOC</span></div>
+        <div data-shot="24-xls"><span class="tile s24 ext tone-xls">XLS</span></div>
       </div>
     </div>
   </body>

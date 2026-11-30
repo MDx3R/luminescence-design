@@ -1,4 +1,4 @@
-<!-- @dsCard group="Навигация" width=460 height=400 -->
+<!-- @dsCard group="Навигация" width=460 height=320 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -8,10 +8,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
     />
+    <link rel="stylesheet" href="../bundle.css" />
     <style>
       body {
         margin: 0;
-        padding: 20px 24px;
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -19,248 +20,140 @@
           system-ui,
           sans-serif;
       }
-      button {
-        font: inherit;
-        cursor: pointer;
-      }
-      .col {
+      .showcase-col {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: var(--space-3);
-        width: 280px;
-      }
-      .seg {
-        width: 100%;
-      }
-      .seg button:hover,
-      .seg button.is-hover {
-        color: var(--ink);
-      }
-      .seg button.is-on {
-        background: var(--surface);
-        color: var(--ink);
-        font-weight: 500;
-        box-shadow: var(--shadow-seg);
-      }
-      .seg button.is-focus {
-        outline: var(--focus-ring) solid var(--accent);
-        outline-offset: var(--focus-ring);
-      }
-      .seg button:disabled {
-        opacity: 0.4;
-        cursor: default;
-        color: var(--muted);
-      }
-      .seg button:disabled:hover {
-        color: var(--muted);
-      }
-      .seg.text {
-        width: 420px;
-      }
-      .names {
-        margin-top: var(--space-3);
-      }
-      .seg.text button {
-        padding: 0 var(--space-1\.5);
-        font-size: 12px;
-        line-height: 1.35;
-      }
-      .fields {
-        display: flex;
-        flex-direction: column;
         gap: var(--space-4);
+      }
+      .showcase-w-280 {
+        width: var(--sidebar-w);
+      }
+      .showcase-w-420 {
         width: 420px;
-        margin-top: var(--space-6);
       }
-      .fld {
+      .showcase-row {
         display: flex;
-        flex-direction: column;
-        gap: var(--space-1\.5);
+        gap: var(--space-3);
+        align-items: center;
       }
-      .lbl {
-        font-size: 12px;
-        line-height: 1.35;
-        color: var(--muted);
+      .showcase-w-110 {
+        width: 110px;
       }
     </style>
   </head>
   <body>
-    <div class="col">
-      <div class="seg" role="tablist" aria-label="Тип источника" data-shot="source-type">
-        <button type="button" class="is-on" role="tab" aria-selected="true" aria-label="Все">
-          <svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <rect width="7" height="7" x="3" y="3" rx="1" />
-            <rect width="7" height="7" x="14" y="3" rx="1" />
-            <rect width="7" height="7" x="14" y="14" rx="1" />
-            <rect width="7" height="7" x="3" y="14" rx="1" />
-          </svg>
-        </button>
-        <button type="button" class="is-hover" role="tab" aria-label="Файлы">
-          <svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-            <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-          </svg>
-        </button>
-        <button type="button" role="tab" aria-label="Ссылки">
-          <svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="10" />
-            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-            <path d="M2 12h20" />
-          </svg>
-        </button>
-        <button type="button" class="is-focus" role="tab" aria-label="Сохранённые">
-          <svg
-            class="icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
-          </svg>
-        </button>
-      </div>
-    </div>
-    <div
-      class="seg text names"
-      role="tablist"
-      aria-label="Тип источника, подписи"
-      data-shot="source-type-labels"
-    >
-      <button type="button" class="is-on" role="tab" aria-selected="true">Все</button>
-      <button type="button" class="is-hover" role="tab" aria-selected="false">Файлы</button>
-      <button type="button" role="tab" aria-selected="false">Ссылки</button>
-      <button type="button" class="is-focus" role="tab" aria-selected="false">Сохранённые</button>
-    </div>
-    <div class="fields">
-      <div class="fld">
-        <span class="lbl">Глубина рассуждений</span>
-        <div
-          class="seg text"
-          role="radiogroup"
-          aria-label="Глубина рассуждений"
-          data-shot="reasoning-depth"
-        >
-          <button
-            type="button"
-            class="is-on"
-            role="radio"
-            aria-checked="true"
-            title="При модели Auto глубину тоже выбирает Auto"
-          >
-            Гибкая
-          </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked="false"
-            disabled
-            aria-disabled="true"
-            title="При модели Auto глубину тоже выбирает Auto"
-          >
-            Низкая
-          </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked="false"
-            disabled
-            aria-disabled="true"
-            title="При модели Auto глубину тоже выбирает Auto"
-          >
-            Средняя
-          </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked="false"
-            disabled
-            aria-disabled="true"
-            title="При модели Auto глубину тоже выбирает Auto"
-          >
-            Высокая
-          </button>
+    <div class="showcase-col">
+      <div class="showcase-w-420">
+        <div data-shot="default">
+          <div class="seg text" role="tablist" aria-label="Тип источника">
+            <button type="button" class="is-on" role="tab" aria-selected="true">Все</button>
+            <button type="button" role="tab" aria-selected="false">Файлы</button>
+            <button type="button" role="tab" aria-selected="false">Ссылки</button>
+            <button type="button" role="tab" aria-selected="false">Сохранённые</button>
+          </div>
         </div>
       </div>
-      <div class="fld">
-        <span class="lbl">Длинная история</span>
-        <div
-          class="seg text"
-          role="radiogroup"
-          aria-label="Длинная история"
-          data-shot="long-history"
-        >
-          <button
-            type="button"
-            class="is-on"
-            role="radio"
-            aria-checked="true"
-            title="Старые сообщения сжимаются в краткое содержание"
-          >
-            Сжимать
-          </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked="false"
-            title="Агент видит только последние сообщения"
-          >
-            Окно
-          </button>
-        </div>
-      </div>
-      <div class="fld">
-        <span class="lbl">Состояния элемента</span>
-        <div style="display: flex; gap: var(--space-3); align-items: center">
-          <div class="seg text" style="width: 110px" data-shot="hover">
-            <button type="button" class="is-hover" role="tab" aria-selected="false">Файлы</button>
-          </div>
-          <div class="seg text" style="width: 110px" data-shot="focus">
-            <button type="button" class="is-focus" role="tab" aria-selected="false">Ссылки</button>
-          </div>
-          <div class="seg text" style="width: 110px" data-shot="disabled">
-            <button type="button" role="tab" aria-selected="false" disabled aria-disabled="true">
-              Архив
+      <div class="showcase-w-280">
+        <div data-shot="with-icons">
+          <div class="seg" role="tablist" aria-label="Тип источника, иконки">
+            <button type="button" class="is-on" role="tab" aria-selected="true" aria-label="Все">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
             </button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Файлы">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+              </svg>
+            </button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Ссылки">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                <path d="M2 12h20" />
+              </svg>
+            </button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Сохранённые">
+              <svg
+                class="icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-16)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="showcase-row">
+        <div class="showcase-w-110">
+          <div data-shot="hover">
+            <div class="seg text" role="tablist" aria-label="Состояние наведения">
+              <button type="button" class="is-hover" role="tab" aria-selected="false">Файлы</button>
+            </div>
+          </div>
+        </div>
+        <div class="showcase-w-110">
+          <div data-shot="focus">
+            <div class="seg text" role="tablist" aria-label="Состояние фокуса">
+              <button type="button" class="is-focus" role="tab" aria-selected="false">
+                Ссылки
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="showcase-w-110">
+          <div data-shot="disabled">
+            <div class="seg text" role="tablist" aria-label="Отключено">
+              <button type="button" role="tab" aria-selected="false" disabled aria-disabled="true">
+                Архив
+              </button>
+            </div>
           </div>
         </div>
       </div>

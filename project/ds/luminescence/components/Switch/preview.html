@@ -8,10 +8,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
     />
+    <link rel="stylesheet" href="../bundle.css" />
     <style>
       body {
         margin: 0;
-        padding: 20px 24px;
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -19,80 +20,38 @@
           system-ui,
           sans-serif;
       }
-      button {
-        font: inherit;
-        cursor: pointer;
-      }
-      .layout {
+      .showcase-layout {
         display: flex;
         align-items: flex-start;
         gap: var(--space-6);
       }
-      .box,
-      .names {
+      .showcase-box,
+      .showcase-names {
         display: grid;
         grid-template-rows: auto repeat(5, var(--row-h));
         row-gap: var(--space-3);
         align-items: center;
       }
-      .box {
+      .showcase-box {
         grid-template-columns: max-content max-content;
         column-gap: var(--space-6);
         padding: var(--space-4) var(--space-5);
         border: 1px dashed var(--line-control);
         border-radius: var(--radius-lg);
       }
-      .names {
+      .showcase-names {
         padding: var(--space-4) 0;
       }
-      .head {
+      .showcase-head {
         font-size: 14px;
         line-height: 1.4;
         font-weight: 600;
         text-align: center;
       }
-      .ghost {
+      .showcase-ghost {
         visibility: hidden;
       }
-      .cell {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-2);
-        height: var(--row-h);
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: var(--ink);
-        font-size: 16px;
-        line-height: 1;
-      }
-      .on .switch,
-      .switch.on {
-        background: var(--accent);
-      }
-      .on .switch i,
-      .switch.on i {
-        left: auto;
-        right: var(--space-0\.5);
-      }
-      .hov:not(.on) .switch,
-      .switch.hov:not(.on) {
-        background: var(--line-control);
-      }
-      .prs:not(.on) .switch,
-      .switch.prs:not(.on) {
-        background: var(--scroll);
-      }
-      .foc .switch,
-      .switch.foc {
-        outline: var(--focus-ring) solid var(--accent);
-        outline-offset: var(--focus-ring);
-      }
-      .ina,
-      .switch.ina {
-        opacity: 0.45;
-      }
-      .state {
+      .showcase-state {
         height: var(--row-h);
         display: flex;
         align-items: center;
@@ -102,47 +61,73 @@
     </style>
   </head>
   <body>
-    <div class="layout">
-      <div class="box">
-        <span class="head">default</span><span class="head">isChecked</span>
-        <button class="cell" type="button" aria-pressed="false">
-          <span class="switch" data-shot="off"><i></i></span><span>Пункт</span>
-        </button>
-        <button class="cell on" type="button" aria-pressed="true">
-          <span class="switch on" data-shot="on"><i></i></span><span>Пункт</span>
-        </button>
-        <button class="cell hov" type="button" aria-pressed="false">
-          <span class="switch hov" data-shot="hover"><i></i></span><span>Пункт</span>
-        </button>
-        <button class="cell on hov" type="button" aria-pressed="true">
-          <span class="switch on hov" data-shot="on-hover"><i></i></span><span>Пункт</span>
-        </button>
-        <button class="cell prs" type="button" aria-pressed="false">
-          <span class="switch prs" data-shot="pressed"><i></i></span><span>Пункт</span>
-        </button>
-        <button class="cell on prs" type="button" aria-pressed="true">
-          <span class="switch on prs" data-shot="on-pressed"><i></i></span><span>Пункт</span>
-        </button>
-        <button class="cell foc" type="button" aria-pressed="false">
-          <span class="switch foc" data-shot="focus"><i></i></span><span>Пункт</span>
-        </button>
-        <button class="cell on foc" type="button" aria-pressed="true">
-          <span class="switch on foc" data-shot="on-focus"><i></i></span><span>Пункт</span>
-        </button>
-        <button class="cell ina" type="button" aria-pressed="false" disabled>
-          <span class="switch ina" data-shot="disabled"><i></i></span><span>Пункт</span>
-        </button>
-        <button class="cell on ina" type="button" aria-pressed="true" disabled>
-          <span class="switch on ina" data-shot="on-disabled"><i></i></span><span>Пункт</span>
-        </button>
+    <div class="showcase-layout">
+      <div class="showcase-box">
+        <span class="showcase-head">default</span>
+        <span class="showcase-head">isChecked</span>
+
+        <div data-shot="off">
+          <label class="switch-row"
+            ><span class="switch"><i></i></span><span>Пункт</span></label
+          >
+        </div>
+        <div data-shot="on">
+          <label class="switch-row on">
+            <span class="switch on"><i></i></span><span>Пункт</span>
+          </label>
+        </div>
+
+        <div data-shot="hover">
+          <label class="switch-row hov">
+            <span class="switch hov"><i></i></span><span>Пункт</span>
+          </label>
+        </div>
+        <div data-shot="on-hover">
+          <label class="switch-row on hov">
+            <span class="switch on hov"><i></i></span><span>Пункт</span>
+          </label>
+        </div>
+
+        <div data-shot="pressed">
+          <label class="switch-row prs">
+            <span class="switch prs"><i></i></span><span>Пункт</span>
+          </label>
+        </div>
+        <div data-shot="on-pressed">
+          <label class="switch-row on prs">
+            <span class="switch on prs"><i></i></span><span>Пункт</span>
+          </label>
+        </div>
+
+        <div data-shot="focus">
+          <label class="switch-row foc">
+            <span class="switch foc"><i></i></span><span>Пункт</span>
+          </label>
+        </div>
+        <div data-shot="on-focus">
+          <label class="switch-row on foc">
+            <span class="switch on foc"><i></i></span><span>Пункт</span>
+          </label>
+        </div>
+
+        <div data-shot="disabled">
+          <label class="switch-row ina">
+            <span class="switch ina"><i></i></span><span>Пункт</span>
+          </label>
+        </div>
+        <div data-shot="on-disabled">
+          <label class="switch-row on ina">
+            <span class="switch on ina"><i></i></span><span>Пункт</span>
+          </label>
+        </div>
       </div>
-      <div class="names">
-        <span class="head ghost">default</span>
-        <span class="state">default</span>
-        <span class="state">isHovered</span>
-        <span class="state">isPressed</span>
-        <span class="state">isFocused</span>
-        <span class="state">isInactive</span>
+      <div class="showcase-names">
+        <span class="showcase-head showcase-ghost">default</span>
+        <span class="showcase-state">default</span>
+        <span class="showcase-state">isHovered</span>
+        <span class="showcase-state">isPressed</span>
+        <span class="showcase-state">isFocused</span>
+        <span class="showcase-state">isInactive</span>
       </div>
     </div>
   </body>

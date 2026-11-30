@@ -1,4 +1,4 @@
-<!-- @dsCard group="Действия" height=110 -->
+<!-- @dsCard group="Действия" height=100 -->
 <!doctype html>
 <html lang="ru">
   <head>
@@ -8,10 +8,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
     />
+    <link rel="stylesheet" href="../bundle.css" />
     <style>
       body {
         margin: 0;
-        padding: 20px 24px;
+        padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
         font:
@@ -19,137 +20,21 @@
           system-ui,
           sans-serif;
       }
-      button {
-        font: inherit;
-      }
-      .row {
+      .showcase-row {
         display: flex;
         align-items: center;
-        gap: var(--space-3);
+        gap: var(--space-4);
         flex-wrap: wrap;
-      }
-      .col {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-1\.5);
-      }
-      .cap {
-        font-size: 12px;
-        color: var(--subtle);
-      }
-      .ib {
-        width: var(--control-sm);
-        height: var(--control-sm);
-        border-radius: var(--radius-sm);
-        border: 0;
-        background: transparent;
-        color: var(--muted);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        cursor: pointer;
-      }
-      .ib:hover,
-      .ib.is-hover {
-        background: var(--hover);
-        color: var(--ink);
-      }
-      .ib.is-on {
-        background: var(--selected);
-        color: var(--ink);
-      }
-      .ib:focus-visible,
-      .ib.is-focus {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-      }
-      kbd {
-        display: inline-flex;
-        align-items: center;
-        height: 20px;
-        padding: 0 8px;
-        border-radius: var(--radius-pill);
-        border: 0;
-        background: var(--hover);
-        color: var(--muted);
-        font:
-          500 12px/1 Inter,
-          system-ui,
-          sans-serif;
-        white-space: nowrap;
-      }
-      .tooltip kbd {
-        height: 16px;
-        padding: 0 6px;
-        font-size: 10.5px;
-        background: rgba(250, 249, 245, 0.14);
-        color: var(--on-ink);
       }
     </style>
   </head>
   <body>
-    <div class="row" style="align-items: flex-start; gap: 28px">
-      <div class="col" style="align-items: center" data-shot="new-chat">
-        <button class="ib is-hover" aria-label="Новый чат">
-          <svg
-            class="icon"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-18)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path
-              d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
-            />
-            <path d="m15 5 4 4" />
-          </svg></button
-        ><span class="tooltip">Новый чат <kbd>Ctrl + N</kbd></span>
+    <div class="showcase-row">
+      <div data-shot="text">
+        <span class="tooltip">Комментарий</span>
       </div>
-      <div class="col" style="align-items: center" data-shot="switch-folder">
-        <button class="ib is-hover" aria-label="Сменить папку">
-          <svg
-            class="icon"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-18)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path
-              d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-            />
-          </svg></button
-        ><span class="tooltip">Сменить папку <kbd>Ctrl + O</kbd></span>
-      </div>
-      <div class="col" style="align-items: center" data-shot="comment">
-        <button class="ib is-hover" aria-label="Комментарий">
-          <svg
-            class="icon"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-18)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path
-              d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-            />
-          </svg></button
-        ><span class="tooltip">Комментарий</span>
+      <div data-shot="shortcut">
+        <span class="tooltip">Новый чат <kbd>Ctrl + N</kbd></span>
       </div>
     </div>
   </body>
