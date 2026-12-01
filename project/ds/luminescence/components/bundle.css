@@ -260,13 +260,13 @@
 .chip {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-1\.5);
   border-radius: var(--radius-pill);
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
 }
 .chip-scope {
-  gap: var(--space-1\.5);
   height: var(--seg-h);
   padding: 0 var(--space-1);
   background: var(--fill);
@@ -1174,7 +1174,7 @@ select.field-control {
 }
 .palette-list .row {
   min-height: var(--palette-row-h);
-  gap: var(--space-3);
+  gap: var(--space-2\.5);
   border-radius: var(--radius-md);
 }
 .palette-list .row.is-on {
@@ -1436,7 +1436,7 @@ select.field-control {
 }
 .mention-list .row {
   padding: var(--space-1\.5) var(--space-2);
-  gap: var(--space-2\.5);
+  gap: var(--space-2);
 }
 .mention-list .row-meta {
   font-size: 12px;
@@ -1722,6 +1722,23 @@ select.field-control {
 }
 .model-config-disc:hover {
   background: var(--hover);
+  color: var(--ink);
+}
+.model-gen-toggle {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1\.5);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.model-gen-toggle:hover {
   color: var(--ink);
 }
 .model-manual-card {
@@ -2250,7 +2267,7 @@ select.field-control {
 .publish-row {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2\.5);
   padding: var(--space-2) var(--space-4);
   background: var(--surface);
 }
@@ -2464,7 +2481,7 @@ select.field-control {
 .sidebar {
   box-sizing: border-box;
   width: var(--sidebar-w);
-  padding: var(--space-2);
+  padding: var(--space-2) 0;
   background: var(--bg);
   border-radius: var(--radius-md);
   display: flex;
@@ -2477,7 +2494,27 @@ select.field-control {
   gap: var(--space-2);
   height: var(--rail-w);
   flex: none;
+  padding: 0 var(--space-2) 0 var(--space-4);
+}
+.sidebar-folder-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+  height: var(--row-h);
+  margin-left: calc(-1 * var(--space-2));
   padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sidebar-folder-btn:hover {
+  background: var(--hover);
 }
 .sidebar-title {
   flex: 1;
@@ -2494,18 +2531,21 @@ select.field-control {
   display: flex;
   flex-direction: column;
   gap: var(--space-0\.5);
+  padding: 0 var(--space-2);
 }
 .sidebar-zones .row {
   min-height: var(--zone-h);
 }
-.sidebar-section {
-  padding-bottom: var(--space-0\.5);
+.sidebar-section,
+.sidebar-sec-head {
+  padding: 0 var(--space-2) 0 var(--space-4);
   color: var(--subtle);
 }
 .sidebar-list {
   display: flex;
   flex-direction: column;
   gap: var(--space-0\.5);
+  padding: 0 var(--space-2);
 }
 .sidebar-indent {
   padding-left: var(--space-6);
@@ -2517,7 +2557,8 @@ select.field-control {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-2\.5);
+  margin: 0 var(--space-2);
+  padding: var(--space-2);
   border: 0;
   border-radius: var(--radius-md);
   background: var(--rail);
@@ -2537,7 +2578,7 @@ select.field-control {
   align-items: center;
   justify-content: space-between;
   height: var(--row-h);
-  padding: 0 var(--space-0\.5) 0 var(--space-2);
+  padding: 0 var(--space-2\.5) 0 var(--space-4);
   font-size: 16px;
   font-weight: 600;
   line-height: 1.4;
@@ -2569,11 +2610,14 @@ select.field-control {
   background: var(--hover);
   color: var(--ink);
 }
+.sidebar-seg-wrap {
+  padding: 0 var(--space-2);
+}
 .sidebar-seg {
   margin-bottom: var(--space-2);
 }
 .sidebar-foot {
-  padding-top: var(--space-1);
+  padding: var(--space-1) var(--space-2) 0;
   border-top: 1px solid var(--line);
   margin-top: var(--space-1);
 }
@@ -2705,6 +2749,9 @@ select.field-control {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+}
+.panel > .tabs {
+  padding: 0 var(--space-4);
 }
 .panel-auto-card {
   padding: var(--space-3);
@@ -3940,7 +3987,7 @@ p .cite-badge {
 .composer-chip {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-1\.5);
   height: var(--control-sm);
   padding: 0 var(--space-2);
   border: 0;
@@ -4568,8 +4615,9 @@ p .cite-badge {
   font-weight: 600;
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
+  color: var(--ink);
 }
-.chart-kpi-val span {
+.chart-kpi-val > span {
   font-size: 12px;
   line-height: 1.35;
   color: var(--subtle);
@@ -4588,8 +4636,9 @@ p .cite-badge {
 .chart-head strong {
   font-size: 16px;
   font-weight: 600;
+  color: var(--ink);
 }
-.chart-head span {
+.chart-head > span {
   font-size: 12px;
   line-height: 1.35;
   color: var(--subtle);
