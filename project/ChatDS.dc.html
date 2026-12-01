@@ -1573,19 +1573,22 @@
                       </svg>
                       <span>{{pickLabel}}</span>
                     </button>
-                    <button
-                      type="button"
-                      onClick="{{togglePresetMenu}}"
-                      aria-expanded="{{presetMenuC}}"
-                      class="chip composer-chip is-muted tip tip-t {{presetCls}}"
-                      data-tip="Оркестратор чата"
-                    >
-                      <span class="tile tile-xs" style="background: {{cp.tint}}; color: {{cp.hue}}"
-                        >{{cp.init}}</span
-                      >
-                      <span>{{cp.name}}</span>
-                    </button>
                     <span class="composer-right">
+                      <button
+                        type="button"
+                        onClick="{{togglePresetMenu}}"
+                        aria-expanded="{{presetMenuC}}"
+                        class="chip composer-chip is-muted tip tip-t {{presetCls}}"
+                        data-tip="Оркестратор чата"
+                      >
+                        <span
+                          class="tile tile-xs"
+                          style="background: {{cp.tint}}; color: {{cp.hue}}"
+                          >{{cp.init}}</span
+                        >
+                        <span>{{cp.name}}</span>
+                      </button>
+                      <span class="divider-v" aria-hidden="true"></span>
                       <button
                         type="button"
                         onClick="{{toggleModel}}"
@@ -2053,21 +2056,38 @@
               <!-- Модель -->
               <sc-if value="{{tabModel}}" hint-placeholder-val="{{ true }}">
                 <div style="display: flex; flex-direction: column; gap: var(--space-4)">
-                  <div class="panel-auto-card">
-                    <label
-                      class="switch-row {{autoSwCls}}"
-                      style="width: 100%; justify-content: space-between"
-                    >
-                      <input
-                        type="checkbox"
-                        checked="{{autoOn}}"
-                        onChange="{{toggleAuto}}"
-                        class="sr-only"
-                      />
-                      <span style="font-size: 14px; font-weight: 600">Режим Auto</span>
-                      <span class="switch"></span>
-                    </label>
-                    <div style="font-size: 12px; color: var(--subtle)">{{autoDesc}}</div>
+                  <div class="model-auto-card">
+                    <span class="tile tile-md qa" aria-hidden="true">
+                      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                        <defs>
+                          <radialGradient id="chat-auto-g" cx="50%" cy="50%" r="50%">
+                            <stop offset="0" stop-color="var(--accent-glow)" stop-opacity="0.55" />
+                            <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
+                          </radialGradient>
+                        </defs>
+                        <circle cx="12" cy="12" r="11" fill="url(#chat-auto-g)" />
+                        <path
+                          d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
+                          fill="var(--accent)"
+                          stroke="var(--accent)"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linejoin="round"
+                        />
+                        <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)" />
+                      </svg>
+                    </span>
+                    <span class="row-stack">
+                      <span class="row-title model-picker-auto">Режим Auto</span>
+                      <span class="row-sub">{{autoDesc}}</span>
+                    </span>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked="{{autoOn}}"
+                      onClick="{{toggleAuto}}"
+                      class="switch {{autoSwCls}}"
+                      aria-label="Режим Auto"
+                    ></button>
                   </div>
 
                   <div class="field">
@@ -2109,27 +2129,61 @@
                     type="button"
                     onClick="{{toggleFine}}"
                     aria-expanded="{{fineOpen}}"
-                    class="btn btn-sm btn-quiet"
-                    style="justify-content: flex-start"
+                    class="model-gen-toggle"
                   >
+                    <span style="display: inline-flex; transform: rotate({{fineRot}}deg)">
+                      <svg
+                        class="icon"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="var(--stroke-12)"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m9 6 6 6-6 6" />
+                      </svg>
+                    </span>
                     <span>Параметры генерации</span>
-                    <span style="color: var(--subtle); font-size: 12px">{{fineSummary}}</span>
+                    <span style="color: var(--subtle); font-size: 12px; font-weight: 400"
+                      >{{fineSummary}}</span
+                    >
                   </button>
                   <sc-if value="{{fineOpen}}" hint-placeholder-val="{{ false }}">
                     <div style="display: flex; flex-direction: column; gap: var(--space-2)">
-                      <sc-for list="{{cpParams}}" as="pm" hint-placeholder-count="5">
-                        <div
-                          style="
-                            display: flex;
-                            align-items: center;
-                            justify-content: space-between;
-                            font-size: 14px;
-                          "
-                        >
-                          <span style="color: var(--subtle)">{{pm.l}}</span>
-                          <span class="num" style="font-weight: 500">{{pm.v}}</span>
+                      <div
+                        style="
+                          display: grid;
+                          grid-template-columns: repeat(3, 1fr);
+                          gap: var(--space-2);
+                        "
+                      >
+                        <sc-for list="{{fineFields}}" as="f" hint-placeholder-count="3">
+                          <label class="field">
+                            <span class="field-label">{{f.l}}</span>
+                            <input
+                              class="field-control num"
+                              value="{{f.v}}"
+                              onChange="{{f.on}}"
+                              aria-label="{{f.l}}"
+                            />
+                          </label>
+                        </sc-for>
+                      </div>
+                      <sc-if value="{{fineDirty}}" hint-placeholder-val="{{ false }}">
+                        <div style="display: flex; justify-content: flex-end">
+                          <button
+                            type="button"
+                            onClick="{{resetFine}}"
+                            class="btn btn-sm btn-quiet"
+                          >
+                            Сбросить
+                          </button>
                         </div>
-                      </sc-for>
+                      </sc-if>
                     </div>
                   </sc-if>
                 </div>
@@ -2368,6 +2422,16 @@
             return { presetGroups: groups, presetNone: groups.length === 0, presetQ: st.presetQ || '', onPresetQ: (e) => this.setState({ presetQ: e.target.value }), presetCount: String(items.length) };
           };
 
+          const fineTemp = st.fineTemp != null ? st.fineTemp : v.cp.temp;
+          const fineTopP = st.fineTopP != null ? st.fineTopP : v.cp.topP;
+          const fineMaxTok = st.fineMaxTok != null ? st.fineMaxTok : v.cp.maxTok;
+          const fineDirty = fineTemp !== v.cp.temp || fineTopP !== v.cp.topP || fineMaxTok !== v.cp.maxTok;
+          const fineFields = [
+            { l: 'Температура', v: fineTemp, on: (e) => this.setState({ fineTemp: e.target.value }) },
+            { l: 'Top P', v: fineTopP, on: (e) => this.setState({ fineTopP: e.target.value }) },
+            { l: 'Макс. токенов', v: fineMaxTok, on: (e) => this.setState({ fineMaxTok: e.target.value }) }
+          ];
+
           Object.assign(v, {
             presetTipCls: v.presetMenuA ? '' : 'tip tip-b',
             settingsOpen: sOpen,
@@ -2377,7 +2441,7 @@
             openAssistant: () => this.setState({ presetMenu: null, settings: true, sTab: 'model' }),
             cpModified: mods.length > 0,
             cpState: 'Изменено: ' + mods.join(', '),
-            resetPreset: () => this.setState({ model: v.cp.model, toolsOff: {}, depth: null, ctxMode: null }),
+            resetPreset: () => this.setState({ model: v.cp.model, toolsOff: {}, depth: null, ctxMode: null, fineTemp: null, fineTopP: null, fineMaxTok: null }),
             sTabs: [['model', 'Модель'], ['know', 'Знания']].map(([id, l]) => ({ l, on: id === sTab, cls: id === sTab ? 'is-on' : '', pick: pickTab(id) })),
             tabModel: sTab === 'model',
             tabKnow: sTab === 'know',
@@ -2386,8 +2450,12 @@
             ctxOpts: CTX.map(([id, l], i) => ({ l, tip: id === 'сжатие истории' ? 'Старые сообщения пересказываются кратко' : 'Видны только последние сообщения', on: id === ctx, cls: (id === ctx ? 'is-on ' : '') + 'tip ' + (i === 0 ? 'tip-br' : 'tip-bl'), pick: () => this.setState({ ctxMode: id }) })),
             ctxHint: ctx === 'сжатие истории' ? 'Старые сообщения пересказываются кратко, важное не теряется.' : 'Модель видит только последние сообщения, ранние отбрасываются.',
             fineOpen: !!st.fine,
+            fineRot: st.fine ? 90 : 0,
             toggleFine: () => this.setState({ fine: !st.fine }),
-            fineSummary: '· ' + v.cpParams[0].v + ' · ' + v.cpParams[3].v,
+            fineSummary: '· ' + fineTemp + ' · ' + fineMaxTok,
+            fineFields,
+            fineDirty,
+            resetFine: () => this.setState({ fineTemp: null, fineTopP: null, fineMaxTok: null }),
             attached
           });
           Object.assign(v, presetPick(v.presetOpts));
