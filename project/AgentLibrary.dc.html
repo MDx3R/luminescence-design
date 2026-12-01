@@ -1931,31 +1931,24 @@
           >
         </main>
 
-        <!-- Обновление агента из библиотеки: пользователь выбирает, какие изменения автора применить -->
+        <!-- Обновление агента из библиотеки -->
         <sc-if value="{{umOpen}}" hint-placeholder-val="{{ false }}">
           <div onClick="{{um.close}}" class="lib-backdrop"></div>
           <div
-            class="dialog dialog-wide lib-modal"
+            class="pop dialog publish-update lib-modal"
             role="dialog"
             aria-modal="true"
             aria-label="{{um.title}}"
           >
-            <div
-              style="
-                display: flex;
-                align-items: flex-start;
-                gap: var(--space-2);
-                padding: var(--space-4) var(--space-2\.5) var(--space-1) var(--space-5);
-                flex: 0 0 auto;
-              "
-            >
-              <span style="flex: 1 1 0; display: flex; flex-direction: column; gap: var(--space-1)"
-                ><span class="dialog-title">{{um.title}}</span
-                ><span class="dialog-body">{{um.sub}}</span></span
-              ><button
+            <div class="publish-hd">
+              <div class="publish-hd-main">
+                <h3 class="dialog-title">{{um.title}}</h3>
+                <div class="dialog-sub">{{um.sub}}</div>
+              </div>
+              <button
                 type="button"
                 onClick="{{um.close}}"
-                class="icon-btn tip tip-bl"
+                class="icon-btn icon-btn-sm tip tip-bl"
                 data-tip="Закрыть · Esc"
                 aria-label="Закрыть"
               >
@@ -1971,273 +1964,81 @@
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M7 7l10 10M17 7 7 17"></path>
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
                 </svg>
               </button>
             </div>
-            <div
-              style="
-                flex: 0 1 auto;
-                min-height: 0;
-                overflow-y: auto;
-                padding: var(--space-3) var(--space-5) var(--space-4);
-              "
-            >
-              <div
-                class="panel-auto-card"
-                style="
-                  display: flex;
-                  flex-direction: column;
-                  gap: var(--space-1);
-                  margin-bottom: var(--space-4);
-                "
-              >
-                <span
-                  style="
-                    font-size: 12px;
-                    line-height: 1.35;
-                    font-weight: 500;
-                    color: var(--accent-ink);
-                  "
-                  >Что нового · {{um.noteBy}}</span
-                ><span style="font-size: 16px; line-height: 1.6; color: var(--ink)"
-                  >{{um.note}}</span
-                >
+            <div class="publish-pad">
+              <div class="publish-banner">
+                <span>{{um.note}}</span>
               </div>
-              <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: var(--space-2);
-                  margin-bottom: var(--space-2);
-                "
-              >
-                <span
-                  style="
-                    flex: 1 1 0;
-                    font-size: 12px;
-                    line-height: 1.35;
-                    font-weight: 500;
-                    color: var(--subtle);
-                  "
-                  >Изменения · {{um.total}}</span
-                ><button
-                  type="button"
-                  onClick="{{um.all}}"
-                  class="btn btn-quiet btn-sm"
-                  style="color: var(--accent-ink); padding: 0"
-                >
-                  {{um.allLabel}}
-                </button>
+              <div class="publish-section">
+                <div class="publish-lbl">Что изменится</div>
+                <div class="dialog-upd-list">
+                  <div class="dialog-upd-row">
+                    <div class="dialog-upd-main">
+                      <div class="publish-upd-title">Инструкция</div>
+                      <div class="dialog-sub">Сверка выводов с задачами из введения</div>
+                    </div>
+                  </div>
+                  <div class="dialog-upd-row">
+                    <div class="dialog-upd-main">
+                      <div class="publish-upd-title">Права</div>
+                      <div class="dialog-sub">Создание документов</div>
+                    </div>
+                    <span class="publish-pills">
+                      <span class="publish-pill">Нельзя</span>
+                      <svg
+                        class="icon"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="var(--stroke-12)"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                      <span class="publish-pill is-new">Спросит</span>
+                    </span>
+                  </div>
+                  <div class="dialog-upd-row">
+                    <div class="dialog-upd-main">
+                      <div class="publish-upd-title">Знания</div>
+                      <div class="dialog-sub">Требования к ВКР</div>
+                    </div>
+                    <span class="publish-pills">
+                      <span class="publish-pill is-new">+4 док.</span>
+                    </span>
+                  </div>
+                </div>
               </div>
-              <div class="chart-card" style="padding: 0; overflow: hidden">
-                <sc-for list="{{um.rows}}" as="r" hint-placeholder-count="5"
-                  ><div
-                    style="
-                      display: flex;
-                      align-items: flex-start;
-                      gap: var(--space-3);
-                      padding: var(--space-3) var(--toast-pad-x);
-                      border-top: 1px solid var(--fill);
-                      background: {{r.rowBg}};
-                    "
-                  >
-                    <button
-                      type="button"
-                      onClick="{{r.toggle}}"
-                      class="{{r.cbCls}}"
-                      role="checkbox"
-                      aria-checked="{{r.on}}"
-                      aria-label="{{r.t}}"
-                      style="
-                        border: 0;
-                        background: transparent;
-                        padding: 0;
-                        height: auto;
-                        margin-top: var(--space-0\.5);
-                      "
-                    >
-                      <span class="cb">
-                        <svg
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-12)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="m5 12 4.5 4.5L19 7"></path>
-                        </svg>
-                      </span>
-                    </button>
-                    <span
-                      style="
-                        flex: 1 1 0;
-                        min-width: 0;
-                        display: flex;
-                        flex-direction: column;
-                        gap: var(--space-0\.5);
-                      "
-                      ><span style="display: flex; align-items: center; gap: var(--space-2)"
-                        ><span style="font-size: 16px; font-weight: 500; color: var(--ink)"
-                          >{{r.t}}</span
-                        ><sc-if value="{{r.hasDiff}}" hint-placeholder-val="{{ false }}"
-                          ><button
-                            type="button"
-                            onClick="{{r.expand}}"
-                            aria-expanded="{{r.open}}"
-                            class="btn btn-quiet btn-sm"
-                            style="color: var(--accent-ink); padding: 0; height: auto"
-                          >
-                            {{r.expandL}}
-                          </button></sc-if
-                        ></span
-                      ><sc-if value="{{r.hasWhat}}" hint-placeholder-val="{{ true }}"
-                        ><span style="font-size: 14px; line-height: 1.4; color: var(--ink-body)"
-                          >{{r.what}}</span
-                        ></sc-if
-                      ><sc-if value="{{r.warn}}" hint-placeholder-val="{{ false }}"
-                        ><span
-                          style="
-                            display: inline-flex;
-                            align-items: center;
-                            gap: var(--space-1\.5);
-                            margin-top: var(--space-0\.5);
-                            font-size: 12px;
-                            line-height: 1.35;
-                            color: var(--amber);
-                          "
-                          ><svg
-                            width="12"
-                            height="12"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-12)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="M12 4 2.8 19.5h18.4z"></path>
-                            <path d="M12 10v4.5M12 17.2v.1"></path></svg
-                          >{{r.warnText}}</span
-                        ></sc-if
-                      ><sc-if value="{{r.keep}}" hint-placeholder-val="{{ false }}"
-                        ><span
-                          style="
-                            margin-top: var(--space-0\.5);
-                            font-size: 12px;
-                            line-height: 1.35;
-                            color: var(--subtle);
-                          "
-                          >{{r.keepText}}</span
-                        ></sc-if
-                      ><sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}"
-                        ><div
-                          style="
-                            display: flex;
-                            flex-direction: column;
-                            gap: var(--space-1\.5);
-                            margin-top: var(--space-2\.5);
-                            padding: var(--space-2\.5) var(--space-3);
-                            border-radius: var(--radius-md);
-                            background: var(--bg);
-                            font-size: 14px;
-                            line-height: 1.4;
-                            color: var(--ink-body);
-                          "
-                        >
-                          <sc-for list="{{r.diff}}" as="d" hint-placeholder-count="3"
-                            ><span><span style="{{d.st}}">{{d.t}}</span></span></sc-for
-                          >
-                        </div></sc-if
-                      ></span
-                    ><sc-if value="{{r.hasFromTo}}" hint-placeholder-val="{{ false }}"
-                      ><span
-                        style="
-                          flex: 0 0 auto;
-                          display: inline-flex;
-                          align-items: center;
-                          gap: var(--space-1\.5);
-                        "
-                        ><span
-                          class="chip"
-                          style="
-                            height: var(--tile-24);
-                            padding: 0 var(--space-2);
-                            background: var(--rail);
-                            font-size: 12px;
-                            color: var(--muted);
-                          "
-                          >{{r.from}}</span
-                        ><svg
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="var(--faint)"
-                          stroke-width="var(--stroke-12)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M5 12h14M13 6l6 6-6 6"></path></svg
-                        ><span class="chip chip-mention" style="font-size: 12px"
-                          >{{r.to}}</span
-                        ></span
-                      ></sc-if
-                    >
-                  </div></sc-for
-                >
-              </div>
-            </div>
-            <div
-              style="
-                flex: 0 0 auto;
-                display: flex;
-                align-items: center;
-                gap: var(--space-2);
-                padding: var(--space-3) var(--space-4) var(--space-3) var(--space-5);
-                border-top: 1px solid var(--fill);
-              "
-            >
-              <span
-                style="
-                  flex: 1 1 0;
-                  display: inline-flex;
-                  align-items: center;
-                  gap: var(--space-1\.5);
-                  font-size: 12px;
-                  line-height: 1.35;
-                  color: var(--subtle);
-                "
-                ><svg
+              <span class="publish-ft-note">
+                <svg
+                  class="icon"
                   width="12"
                   height="12"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="var(--faint)"
+                  stroke="currentColor"
                   stroke-width="var(--stroke-12)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <rect x="5" y="11" width="14" height="9" rx="2"></rect>
-                  <path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg
-                >Память, папки и чаты не меняются</span
-              ><button type="button" onClick="{{um.close}}" class="btn btn-line">Отмена</button
-              ><button
-                type="button"
-                onClick="{{um.go}}"
-                aria-disabled="{{um.cant}}"
-                class="btn btn-fill"
-                style="opacity: {{um.op}}"
-              >
-                {{um.goLabel}}
-              </button>
+                  <rect x="5" y="11" width="14" height="9" rx="2" />
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                </svg>
+                Память, папки и ваши чаты не меняются
+              </span>
+            </div>
+            <div class="publish-ft">
+              <button type="button" onClick="{{um.close}}" class="btn btn-line">Отмена</button>
+              <button type="button" onClick="{{um.go}}" class="btn btn-fill">{{um.goLabel}}</button>
             </div>
           </div>
         </sc-if>
@@ -2438,11 +2239,11 @@
             warn: conflict && on, warnText: 'Вы меняли инструкцию — ваши правки заменятся',
             keep: conflict && !on, keepText: 'Останется ваша инструкция' }; });
         return { umOpen: !!U, um: {
-          title: 'Обновить «' + o.name + '»', sub: (o.from != null && o.to != null && o.from !== o.to ? 'v' + o.from + ' → v' + o.to + '. ' : '') + 'Отметьте, что взять из новой версии. Остальное останется как у вас.', note: UPD_NOTE.t, noteBy: UPD_NOTE.by, rows, total: String(total), allLabel: allOn ? 'Снять все' : 'Выбрать все',
+          title: 'Обновить «' + o.name + '»', sub: 'Новая версия от ' + UPD_NOTE.by + ' · 3 нояб.', note: UPD_NOTE.t, noteBy: UPD_NOTE.by, rows, total: String(total), allLabel: allOn ? 'Снять все' : 'Выбрать все',
           all: () => set({ pick: Object.fromEntries(changes.map((c) => [c.k, !allOn])) }),
-          cant: n === 0, op: n === 0 ? 0.4 : 1, goLabel: allOn ? 'Применить все' : 'Применить ' + n + ' из ' + total,
+          cant: false, op: 1, goLabel: 'Обновить',
           close: () => host.setState({ um: null }),
-          go: () => { if (!n) return; host.setState({ um: null }); o.onApply(n, total); },
+          go: () => { host.setState({ um: null }); o.onApply(total, total); },
           start: () => host.setState({ um: { pick: defPick(), open: {} } }) } };
       }
 

@@ -387,69 +387,34 @@
         <sc-if value="{{sb.sideOpen}}" hint-placeholder-val="{{ true }}">
           <aside class="sidebar ag-side" aria-label="Папки и чаты">
             <!-- Шапка: переключатель папки и поиск; новый чат — «+» у раздела «Чаты» -->
-            <div
-              style="
-                display: flex;
-                align-items: center;
-                gap: 2px;
-                height: 48px;
-                padding: 0 8px;
-                flex: 0 0 auto;
-              "
-            >
+            <div class="sidebar-head">
               <button
                 type="button"
                 onClick="{{sb.toggleSwitch}}"
                 aria-haspopup="dialog"
                 aria-expanded="{{sb.swOpen}}"
-                class="row {{sb.swTipCls}} {{sb.swCls}}"
+                class="sidebar-folder-btn {{sb.swTipCls}} {{sb.swCls}}"
                 data-tip="Сменить папку"
                 aria-label="Папка {{sb.cur.name}}, сменить"
-                style="
-                  flex: 1 1 0;
-                  min-width: 0;
-                  height: 36px;
-                  display: flex;
-                  align-items: center;
-                  gap: 8px;
-                  padding: 0 6px;
-                  border-radius: 7px;
-                  border: 0;
-                  background: transparent;
-                  color: var(--ink);
-                  cursor: pointer;
-                  text-align: left;
-                "
               >
                 <span
-                  style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; background: {{sb.cur.tint}}; color: {{sb.cur.hue}}"
+                  class="tile tile-sm"
+                  style="background: {{sb.cur.tint}}; color: {{sb.cur.hue}}"
                   aria-hidden="true"
                   >{{sb.cur.init}}</span
                 >
-                <span
-                  style="
-                    flex: 0 1 auto;
-                    min-width: 0;
-                    white-space: nowrap;
-                    overflow: hidden;
-                    text-overflow: ellipsis;
-                    font-size: 16px;
-                    font-weight: 600;
-                    line-height: 1.4;
-                  "
-                  >{{sb.cur.name}}</span
-                >
+                <span class="sidebar-title">{{sb.cur.name}}</span>
                 <svg
+                  class="icon"
                   width="12"
                   height="12"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="var(--subtle)"
+                  stroke="currentColor"
                   stroke-width="var(--stroke-12)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
-                  style="flex: 0 0 auto"
                 >
                   <path d="m6 9 6 6 6-6"></path>
                 </svg>
@@ -524,46 +489,11 @@
                 type="button"
                 onClick="{{sb.openRun}}"
                 aria-label="{{sb.runLabel}}"
-                style="
-                  width: calc(100% - 24px);
-                  margin: 0 12px 8px;
-                  padding: 8px 10px;
-                  border: 0;
-                  border-radius: 8px;
-                  background: var(--rail);
-                  display: flex;
-                  align-items: center;
-                  gap: 8px;
-                  color: var(--ink);
-                  cursor: pointer;
-                  text-align: left;
-                  font: inherit;
-                "
+                class="sidebar-banner"
+                style="cursor: pointer; text-align: left; font: inherit"
               >
-                <span
-                  class="spin"
-                  aria-hidden="true"
-                  style="
-                    width: 14px;
-                    height: 14px;
-                    flex: 0 0 14px;
-                    box-sizing: border-box;
-                    border-radius: 50%;
-                    border: 2px solid var(--line-control);
-                    border-top-color: var(--accent);
-                  "
-                ></span
-                ><span
-                  style="
-                    min-width: 0;
-                    font-size: 14px;
-                    line-height: 1.4;
-                    white-space: nowrap;
-                    overflow: hidden;
-                    text-overflow: ellipsis;
-                  "
-                  >{{sb.runLabel}}</span
-                >
+                <span class="spin" aria-hidden="true"></span
+                ><span class="sidebar-banner-text">{{sb.runLabel}}</span>
               </button>
             </sc-if>
             <div class="sidebar-zones">
@@ -1272,27 +1202,15 @@
             <!-- Настройки папки: название, источники и оркестратор по умолчанию для всех её чатов, автодополнение -->
             <sc-if value="{{sb.fsOpen}}" hint-placeholder-val="{{ false }}">
               <div
+                class="pop dialog folder-settings"
                 role="dialog"
                 aria-label="Настройки папки"
-                style="
-                  position: absolute;
-                  left: 8px;
-                  top: 44px;
-                  z-index: 30;
-                  width: 280px;
-                  box-sizing: border-box;
-                  border-radius: 12px;
-                  border: 1px solid var(--line-strong);
-                  background: var(--surface);
-                  box-shadow: var(--shadow-pop);
-                  display: flex;
-                  flex-direction: column;
-                  overflow: hidden;
-                "
+                style="position: absolute; left: 8px; top: 44px; z-index: 30"
               >
-                <div style="display: flex; align-items: center; gap: 10px; padding: 12px 12px 10px">
+                <div class="folder-settings-top">
                   <span
-                    style="width: 32px; height: 32px; flex: 0 0 32px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: {{sb.cur.tint}}; color: {{sb.cur.hue}}"
+                    class="tile tile-md"
+                    style="background: {{sb.cur.tint}}; color: {{sb.cur.hue}}"
                     aria-hidden="true"
                     >{{sb.cur.init}}</span
                   ><label style="display: contents"
@@ -1300,48 +1218,19 @@
                       value="{{sb.fsName}}"
                       onChange="{{sb.onFsName}}"
                       aria-label="Название папки"
-                      style="
-                        flex: 1 1 0;
-                        min-width: 0;
-                        height: 32px;
-                        box-sizing: border-box;
-                        padding: 0 10px;
-                        border-radius: 8px;
-                        border: 1px solid var(--line-control);
-                        background: var(--surface);
-                        font: inherit;
-                        font-size: 16px;
-                        font-weight: 500;
-                        color: var(--ink);
-                        outline: none;
-                      "
+                      class="field-control"
+                      style="height: 32px; font-weight: 500"
                   /></label>
                 </div>
-                <div style="padding: 0 6px 6px; display: flex; flex-direction: column">
-                  <div
-                    style="
-                      padding: 4px 8px;
-                      font-size: 12px;
-                      line-height: 1.35;
-                      color: var(--faint);
-                    "
-                  >
-                    Для всех чатов папки
-                  </div>
-                  <button type="button" onClick="{{sb.fsSources}}" class="row">
+                <div class="folder-settings-body">
+                  <div class="dialog-group">Для всех чатов папки</div>
+                  <button type="button" onClick="{{sb.fsSources}}" class="row folder-settings-row">
                     <span
-                      style="
-                        width: 24px;
-                        height: 24px;
-                        flex: 0 0 24px;
-                        border-radius: 7px;
-                        display: inline-flex;
-                        align-items: center;
-                        justify-content: center;
-                        background: var(--cite-tint);
-                        color: var(--cite);
-                      "
+                      class="folder-settings-lead"
+                      style="background: var(--cite-tint); color: var(--cite)"
+                      aria-hidden="true"
                       ><svg
+                        class="icon"
                         width="16"
                         height="16"
                         viewBox="0 0 24 24"
@@ -1350,93 +1239,62 @@
                         stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                        aria-hidden="true"
                       >
+                        <path d="M12 7v14" />
                         <path
-                          d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"
-                        ></path>
-                        <path d="M12 6.5v14"></path></svg></span
-                    ><span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column"
-                      ><span>Источники</span
-                      ><span
-                        style="
-                          font-size: 12px;
-                          line-height: 1.35;
-                          color: var(--subtle);
-                          white-space: nowrap;
-                          overflow: hidden;
-                          text-overflow: ellipsis;
-                        "
+                          d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                        /></svg></span
+                    ><span class="row-stack"
+                      ><span class="row-title">Источники</span
+                      ><span class="row-sub"
                         ><span style="color: var(--cite)">Теория</span>
                         <span style="color: var(--tag)">#вуз/методички, #препринт</span></span
                       ></span
-                    ><svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="var(--faint)"
-                      stroke-width="var(--stroke-12)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m9 6 6 6-6 6"></path>
-                    </svg>
+                    ><span class="folder-settings-chev" aria-hidden="true"
+                      ><svg
+                        class="icon"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="var(--stroke-12)"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="m9 18 6-6-6-6" /></svg
+                    ></span>
                   </button>
-                  <button type="button" onClick="{{sb.fsPreset}}" class="row">
-                    <span
-                      style="
-                        width: 24px;
-                        height: 24px;
-                        flex: 0 0 24px;
-                        border-radius: 7px;
-                        display: inline-flex;
-                        align-items: center;
-                        justify-content: center;
-                        font-size: 11px;
-                        font-weight: 600;
-                        background: var(--check-via);
-                        color: var(--accent);
-                      "
-                      >А</span
-                    ><span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column"
-                      ><span>Оркестратор</span
-                      ><span style="font-size: 12px; line-height: 1.35; color: var(--subtle)"
-                        >{{sb.fsAsst}}</span
-                      ></span
-                    ><svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="var(--faint)"
-                      stroke-width="var(--stroke-12)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m9 6 6 6-6 6"></path>
-                    </svg>
+                  <button type="button" onClick="{{sb.fsPreset}}" class="row folder-settings-row">
+                    <span class="folder-settings-lead is-letter" aria-hidden="true">А</span
+                    ><span class="row-stack"
+                      ><span class="row-title">Оркестратор</span
+                      ><span class="row-sub">{{sb.fsAsst}}</span></span
+                    ><span class="folder-settings-chev" aria-hidden="true"
+                      ><svg
+                        class="icon"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="var(--stroke-12)"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="m9 18 6-6-6-6" /></svg
+                    ></span>
                   </button>
                   <button
                     type="button"
                     onClick="{{sb.toggleFsAuto}}"
                     role="switch"
                     aria-checked="{{sb.fsAuto}}"
-                    class="row"
+                    class="row folder-settings-row"
                   >
-                    <span
-                      style="
-                        width: 24px;
-                        height: 24px;
-                        flex: 0 0 24px;
-                        display: inline-flex;
-                        align-items: center;
-                        justify-content: center;
-                        color: var(--muted);
-                      "
+                    <span class="folder-settings-lead is-icon" aria-hidden="true"
                       ><svg
+                        class="icon"
                         width="16"
                         height="16"
                         viewBox="0 0 24 24"
@@ -1445,32 +1303,26 @@
                         stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                        aria-hidden="true"
                       >
-                        <path d="M4 7h11"></path>
-                        <path d="M4 12h7"></path>
-                        <path d="M15 12h5" stroke-dasharray="1.5 3"></path>
-                        <path d="M4 17h5" stroke-dasharray="1.5 3"></path></svg></span
-                    ><span style="flex: 1 1 0">Автодополнение в документах</span
+                        <path d="M4 7h11" />
+                        <path d="M4 12h7" />
+                        <path d="M15 12h5" stroke-dasharray="1.5 3" />
+                        <path d="M4 17h5" stroke-dasharray="1.5 3" /></svg></span
+                    ><span class="row-stack"
+                      ><span class="row-title folder-settings-wrap"
+                        >Автодополнение в документах</span
+                      ></span
                     ><span class="{{sb.fsAutoCls}}" aria-hidden="true"></span>
                   </button>
-                  <div style="height: 1px; background: var(--hover); margin: 4px 2px"></div>
+                  <hr class="divider folder-settings-sep" />
                   <button
                     type="button"
                     onClick="{{sb.fsDelete}}"
-                    class="row"
-                    style="color: var(--danger)"
+                    class="row folder-settings-row row-danger"
                   >
-                    <span
-                      style="
-                        width: 24px;
-                        height: 24px;
-                        flex: 0 0 24px;
-                        display: inline-flex;
-                        align-items: center;
-                        justify-content: center;
-                      "
+                    <span class="folder-settings-lead is-icon" aria-hidden="true"
                       ><svg
+                        class="icon"
                         width="16"
                         height="16"
                         viewBox="0 0 24 24"
@@ -1479,14 +1331,13 @@
                         stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                        aria-hidden="true"
                       >
-                        <path d="M4 7h16"></path>
-                        <path d="M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7"></path>
-                        <path
-                          d="M6 7l.8 11.2A2 2 0 0 0 8.8 20h6.4a2 2 0 0 0 2-1.8L18 7"
-                        ></path></svg></span
-                    >Удалить папку
+                        <path d="M10 11v6" />
+                        <path d="M14 11v6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                        <path d="M3 6h18" />
+                        <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg></span
+                    ><span class="row-title">Удалить папку</span>
                   </button>
                 </div>
               </div>
@@ -1495,126 +1346,51 @@
             <!-- Переключатель папок: поиск, закреплённые, недавние, все -->
             <sc-if value="{{sb.swOpen}}" hint-placeholder-val="{{ false }}">
               <div
+                class="pop picker"
                 role="dialog"
                 aria-label="Выбор папки"
-                style="
-                  position: absolute;
-                  left: 8px;
-                  top: 44px;
-                  z-index: 30;
-                  width: 280px;
-                  border-radius: 12px;
-                  border: 1px solid var(--line-strong);
-                  background: var(--surface);
-                  box-shadow: 0 16px 40px var(--line-strong);
-                  display: flex;
-                  flex-direction: column;
-                  overflow: hidden;
-                "
+                style="position: absolute; left: 8px; top: 44px; z-index: 30; width: 280px"
               >
-                <label
-                  style="
-                    display: flex;
-                    align-items: center;
-                    gap: 8px;
-                    height: 40px;
-                    padding: 0 12px;
-                    border-bottom: 1px solid var(--hover);
-                  "
-                >
+                <label class="picker-search">
                   <svg
-                    stroke-linejoin="round"
-                    width="15"
-                    height="15"
+                    class="icon"
+                    width="16"
+                    height="16"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="var(--subtle)"
+                    stroke="currentColor"
                     stroke-width="var(--stroke-16)"
                     stroke-linecap="round"
+                    stroke-linejoin="round"
                     aria-hidden="true"
                   >
-                    <circle cx="11" cy="11" r="6"></circle>
-                    <path d="m20 20-4-4"></path>
+                    <path d="m21 21-4.34-4.34" />
+                    <circle cx="11" cy="11" r="8" />
                   </svg>
-                  <span
-                    style="
-                      position: absolute;
-                      width: 1px;
-                      height: 1px;
-                      overflow: hidden;
-                      clip: rect(0 0 0 0);
-                    "
-                    >Найти папку</span
-                  >
                   <input
                     value="{{sb.swQ}}"
                     onChange="{{sb.onSwQ}}"
                     placeholder="Найти папку…"
                     aria-label="Найти папку"
-                    style="
-                      flex: 1 1 0;
-                      min-width: 0;
-                      border: 0;
-                      outline: none;
-                      background: transparent;
-                      font: inherit;
-                      font-size: 16px;
-                      color: var(--ink);
-                    "
                   />
                 </label>
-                <div
-                  style="
-                    max-height: 420px;
-                    overflow-y: auto;
-                    padding: 4px 6px 6px;
-                    display: flex;
-                    flex-direction: column;
-                    gap: 1px;
-                  "
-                >
+                <div class="picker-body">
                   <sc-for list="{{sb.swGroups}}" as="sg" hint-placeholder-count="3">
-                    <div
-                      style="
-                        display: flex;
-                        align-items: center;
-                        padding: 8px 8px 3px;
-                        font-size: 12px;
-                        line-height: 1.35;
-                        color: var(--subtle);
-                      "
-                    >
-                      <span style="flex: 1 1 0">{{sg.title}}</span
-                      ><span style="color: var(--faint)">{{sg.count}}</span>
-                    </div>
+                    <sc-if value="{{sg.title}}" hint-placeholder-val="{{ true }}">
+                      <div class="picker-group">{{sg.title}}</div>
+                    </sc-if>
                     <sc-for list="{{sg.items}}" as="fo" hint-placeholder-count="3">
-                      <div
-                        class="row"
-                        style="position: relative; display: flex; align-items: center"
-                      >
+                      <div class="picker-frow">
                         <button
                           type="button"
                           onClick="{{fo.pick}}"
                           aria-current="{{fo.current}}"
-                          class="row"
-                          style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 9px; height: 36px; padding: 0 34px 0 8px; border-radius: 7px; border: 0; background: {{fo.bg}}; color: var(--ink); cursor: pointer; text-align: left; font-size: 14px; line-height: 1.4"
+                          class="row {{fo.cls}}"
                         >
                           <sc-if value="{{fo.isLoose}}" hint-placeholder-val="{{ false }}"
-                            ><span
-                              style="
-                                width: 20px;
-                                height: 20px;
-                                flex: 0 0 20px;
-                                border-radius: 5px;
-                                border: 1px dashed var(--line-check);
-                                box-sizing: border-box;
-                                display: inline-flex;
-                                align-items: center;
-                                justify-content: center;
-                                color: var(--subtle);
-                              "
-                              aria-hidden="true"
+                            ><span class="picker-loose" aria-hidden="true"
                               ><svg
+                                class="icon"
                                 width="12"
                                 height="12"
                                 viewBox="0 0 24 24"
@@ -1630,35 +1406,15 @@
                           ></sc-if>
                           <sc-if value="{{fo.isFolder}}" hint-placeholder-val="{{ true }}"
                             ><span
-                              style="width: 20px; height: 20px; flex: 0 0 20px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; background: {{fo.tint}}; color: {{fo.hue}}"
+                              class="tile tile-xs"
+                              style="background: {{fo.tint}}; color: {{fo.hue}}"
                               aria-hidden="true"
                               >{{fo.init}}</span
                             ></sc-if
                           >
-                          <span
-                            style="
-                              flex: 1 1 0;
-                              min-width: 0;
-                              white-space: nowrap;
-                              overflow: hidden;
-                              text-overflow: ellipsis;
-                            "
-                            >{{fo.name}}</span
-                          >
+                          <span class="row-title">{{fo.name}}</span>
                           <sc-if value="{{fo.hasRun}}" hint-placeholder-val="{{ false }}"
-                            ><span
-                              class="spin"
-                              aria-label="Работает"
-                              style="
-                                width: 11px;
-                                height: 11px;
-                                flex: 0 0 11px;
-                                box-sizing: border-box;
-                                border-radius: 50%;
-                                border: 2px solid var(--auto-border);
-                                border-top-color: var(--accent);
-                              "
-                            ></span
+                            ><span class="spin" aria-label="Работает"></span
                           ></sc-if>
                           <sc-if value="{{fo.hasWait}}" hint-placeholder-val="{{ false }}"
                             ><span
@@ -1715,14 +1471,14 @@
                           ><button
                             type="button"
                             onClick="{{fo.togglePin}}"
-                            class="icon-btn ag-pin tip tip-bl {{fo.pinCls}}"
+                            class="picker-pin tip tip-bl {{fo.pinCls}}"
                             data-tip="{{fo.pinTip}}"
                             aria-label="{{fo.pinTip}}"
                             aria-pressed="{{fo.pinned}}"
-                            style="position: absolute; right: 4px; width: 24px; height: 24px; border-radius: 5px; color: {{fo.pinFg}}"
                           >
                             <sc-if value="{{fo.pinHot}}" hint-placeholder-val="{{ false }}"
                               ><svg
+                                class="icon"
                                 width="16"
                                 height="16"
                                 viewBox="0 0 24 24"
@@ -1741,6 +1497,7 @@
                                 ></path></svg></sc-if
                             ><sc-if value="{{fo.pinIdle}}" hint-placeholder-val="{{ true }}"
                               ><svg
+                                class="icon"
                                 width="16"
                                 height="16"
                                 viewBox="0 0 24 24"
@@ -1761,76 +1518,29 @@
                     </sc-for>
                   </sc-for>
                   <sc-if value="{{sb.swNone}}" hint-placeholder-val="{{ false }}"
-                    ><div style="padding: 14px 10px; font-size: 14px; color: var(--subtle)">
-                      Папок с таким названием нет
-                    </div></sc-if
+                    ><div class="picker-empty">Папок с таким названием нет</div></sc-if
                   >
                 </div>
-                <div
-                  style="
-                    display: flex;
-                    align-items: center;
-                    gap: 8px;
-                    padding: 6px;
-                    border-top: 1px solid var(--hover);
-                  "
-                >
-                  <button
-                    type="button"
-                    onClick="{{sb.newFolder}}"
-                    class="row"
-                    style="
-                      flex: 1 1 0;
-                      display: flex;
-                      align-items: center;
-                      gap: 9px;
-                      height: 36px;
-                      padding: 0 8px;
-                      border-radius: 7px;
-                      border: 0;
-                      background: transparent;
-                      color: var(--ink);
-                      cursor: pointer;
-                      text-align: left;
-                      font-size: 14px;
-                      line-height: 1.4;
-                    "
-                  >
-                    <span
-                      style="
-                        width: 20px;
-                        height: 20px;
-                        display: inline-flex;
-                        align-items: center;
-                        justify-content: center;
-                        color: var(--muted);
-                      "
+                <div class="picker-foot">
+                  <button type="button" onClick="{{sb.newFolder}}" class="picker-foot-add">
+                    <svg
+                      class="icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-16)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
                       aria-hidden="true"
-                      ><svg
-                        stroke-linejoin="round"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-16)"
-                        stroke-linecap="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M12 5v14M5 12h14"></path></svg></span
-                    >Новая папка
+                    >
+                      <path d="M5 12h14" />
+                      <path d="M12 5v14" />
+                    </svg>
+                    Новая папка
+                    <span class="picker-foot-hint" aria-hidden="true"><b>↑↓</b> <b>↵</b></span>
                   </button>
-                  <span
-                    class="ag-hint"
-                    style="
-                      padding-right: 8px;
-                      font-size: 12px;
-                      line-height: 1.35;
-                      color: var(--faint);
-                      white-space: nowrap;
-                    "
-                    ><b>↑↓</b> <b>↵</b></span
-                  >
                 </div>
               </div>
             </sc-if>
@@ -4917,7 +4627,7 @@
                     type="button"
                     onClick="{{agp.toggleFine}}"
                     aria-expanded="{{agp.fineOpen}}"
-                    class="btn btn-quiet"
+                    class="model-gen-toggle"
                     style="margin-top: 12px"
                   >
                     <span style="display: inline-flex; transform: rotate({{agp.fineRot}}deg)"
@@ -7587,7 +7297,7 @@
           // Переключатель папок
           const q = st.swQ.trim().toLowerCase();
           const fItem = (f) => { const a = agg(f.id); const pinned = !!st.pins[f.id];
-            return { name: f.name, init: f.init, tint: f.tint, hue: f.hue, isLoose: !!f.loose, isFolder: !f.loose, current: f.id === cur.id, bg: f.id === cur.id ? 'var(--fill)' : 'transparent',
+            return { name: f.name, init: f.init, tint: f.tint, hue: f.hue, isLoose: !!f.loose, isFolder: !f.loose, current: f.id === cur.id, cls: f.id === cur.id ? 'is-on' : '', bg: f.id === cur.id ? 'var(--fill)' : 'transparent',
               hasRun: a.run, hasWait: a.wait > 0, waitN: a.wait, waitTip: 'Ждёт вас: ' + a.wait, hasErr: a.err, hasUnread: a.unread && !a.wait && !a.err,
               canPin: !f.loose, pinned, pinHot: !!pinned, pinIdle: !pinned, pinCls: '', pinTip: pinned ? 'Открепить' : 'Закрепить', pinFg: 'var(--faint)', pinFill: 'none',
               togglePin: () => set({ pins: { ...st.pins, [f.id]: !pinned } }),

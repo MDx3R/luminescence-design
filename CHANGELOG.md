@@ -2,6 +2,15 @@
 
 Перечень изменений дизайн системы и макетов Luminescence.
 
+## 2026-12-01
+
+- **DS & Artboards Final Polish (13 Review Remarks & Popover Synchronization):**
+  - **`.tile`↔Text Gap Normalization & Sidebar Rhythm:** Documented and enforced the 4-tier `.tile`-to-text gap scale (`--space-1.5` 6px, `--space-2` 8px, `--space-2.5` 10px, `--space-3` 12px) across `bundle.css` and `design-system/project/README.md` (including `.chip` gap). Unified `Sidebar` horizontal padding rhythm (`8px` box edge / `16px` icon+title edge via `.sidebar`, `.sidebar-head`, `.sidebar-folder-btn`, `.sidebar-banner`, `.sidebar-zones`, `.sidebar-list`, `.sidebar-seg-wrap`).
+  - **KPI Typography & Panel Controls:** Changed `.chart-kpi-val span` / `.chart-head span` to direct-child `> span` with explicit `color: var(--ink)` on `strong` so `@design-canvas` runtime `<span>` wrappers never override `20px` KPI numbers. Added `.panel > .tabs { padding: 0 var(--space-4); }` and canonical flush-left `.model-gen-toggle`.
+  - **`FileEdits`, `FolderPicker`, & `Composer`:** Replaced `"Применить"` word button on cancelled `FileEdits` rows with compact `↩` (`undo-2.svg`) reset button; moved `.picker-foot-hint` (`↑↓ ↵`) inside `.picker-foot-add` for full-width hover and wrapped `.picker-empty` inside `.picker-body`; added `.composer-band` / `.row` L/R padding in `edits-open` and right-side agent selector before `Auto` across DS chat `Composer` previews.
+  - **Simplified `Dialog/agent-publish` & `Dialog/agent-update`:** Replaced the overloaded two-column publish dialog and checkbox-heavy update dialog with focused `480px` single-column modals (`Комментарий к версии` optional textarea on publish, author's release comment banner + 3 concise read-only change rows on update).
+  - **All 12 Artboards & Hidden Popovers Synced:** Migrated `FolderSettings` (`sb.fsOpen`) and `FolderPicker` (`sb.swOpen`) onto canonical `.pop.dialog.folder-settings` and `.pop.picker` across `Agents`, `MyAgents`, `AgentPublish`, `ChatPanel`, and `Edits`; fixed `Agents` `.model-gen-toggle`, `MyAgents` `20px` banner-to-tabs gap and simplified modals, `AgentPublish` simplified modal, `ChatDS` right-side agent selector + editable `Параметры генерации` + `.qa` `Auto` sparkle, and `ChatPanel`/`Edits` `↩` reset-to-pending `FileEdits` behavior.
+
 ## 2026-11-30.2
 
 - **DS & Artboards Visual Fidelity, Centering, & Interactive Restoration (38 Review Fixes):**
