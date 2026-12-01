@@ -15,10 +15,9 @@
         padding: var(--space-5) var(--space-6);
         background: var(--bg);
         color: var(--ink);
-        font:
-          16px/1.5 Inter,
-          system-ui,
-          sans-serif;
+        font-family: var(--font-sans);
+        font-size: var(--text-base);
+        line-height: var(--leading-normal);
       }
       .showcase-row {
         display: flex;
@@ -52,17 +51,17 @@
               </svg>
             </button>
           </div>
-          <div class="panel-body">
-            <button class="panel-orchestrator" type="button">
-              <span class="tile tile-md tone-accent" aria-hidden="true">
+          <div class="panel-orchestrator-wrap">
+            <div class="panel-orchestrator-row">
+              <span class="tile tile-lg tone-accent" aria-hidden="true">
                 <svg
                   class="icon"
-                  width="16"
-                  height="16"
+                  width="18"
+                  height="18"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
+                  stroke-width="var(--stroke-18)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
@@ -74,25 +73,38 @@
                   <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
                 </svg>
               </span>
-              <span class="row-stack">
-                <span class="row-title">Научный руководитель</span>
-                <span class="row-sub">Оркестратор этого чата</span>
-              </span>
-              <svg
-                class="icon"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-12)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
+              <div class="panel-orchestrator-info">
+                <button
+                  class="panel-orchestrator-btn"
+                  type="button"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  <span class="truncate">Научный руководитель</span>
+                  <svg
+                    class="icon"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-12)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+                <span class="panel-orchestrator-role">Оркестратор этого чата</span>
+              </div>
+            </div>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Раздел настроек">
+            <button class="tab is-on" type="button" role="tab" aria-selected="true">Модель</button>
+            <button class="tab" type="button" role="tab" aria-selected="false">Знания</button>
+          </div>
+          <div class="panel-body">
             <div class="panel-section-title">Модель в этом чате</div>
             <div class="model-auto-card">
               <span class="tile tile-md qa" aria-hidden="true">

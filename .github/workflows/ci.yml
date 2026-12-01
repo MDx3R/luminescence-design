@@ -31,6 +31,9 @@ jobs:
       - name: Check ds-sync
         run: node .agents/skills/claude-design/scripts/artifact.mjs ds-sync . luminescence --check
 
+      - name: Check DS-artboard parity
+        run: npm run parity:ci
+
       - name: Regenerate shots
         run: npm run shots:ci
 

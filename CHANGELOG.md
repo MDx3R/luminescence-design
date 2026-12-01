@@ -2,6 +2,14 @@
 
 Перечень изменений дизайн системы и макетов Luminescence.
 
+## 2026-12-01.2
+
+- **Full DS ↔ Artboard Parity Gate (`scripts/parity.mjs` / `npm run parity:ci`), 47 New Tokens, & 12-Artboard Refactor:**
+  - **Tokens (`design-system/project/tokens.json`):** Added 47 tokens — `color.backdrop`; `spacing.space-12`, `spacing.space-14`; `size.dot-size`, `size.avatar-lg`, `size.comment-w`, `size.modal-md-w`, `size.modal-lg-w`, `size.modal-wide-w`, `size.catalog-w`, `size.profile-w`, `size.profile-side-w`, `size.scrollbar-w`, `size.header-h`, `size.icon-xl`, `size.radio-border`, `size.act-cell`, `size.chart-h`, `size.gutter-w`, `size.dot-offset`; `font-size` (`text-3xs`..`text-2xl`, `text-sub`); `font-weight` (`weight-regular`..`weight-bold`); `line-height` (`leading-zero`..`leading-relaxed`) — eliminating all literal `font-size`, `font-weight`, `line-height`, and off-token `px` values across DS and all 12 artboards.
+  - **DS Visual & Layout Fixes (`bundle.css` & `components/*/preview.html`):** Restored white `.app-panel` (`var(--surface)`), thin arrowless scrollbars (`width: var(--scrollbar-w)`, `*::-webkit-scrollbar-button { display: none; }`, zero `scrollbar-gutter: stable`), frameless `36×36` (`tile-lg`) orchestrator switcher in `Panel/preview.html` (`chat-settings`), single-line `.seg.is-auto`, `tile-sm` (`24px`) agent icons in `Sidebar/my-agents`, borderless `.tile`, and `assets/Avatars/sample-user.svg` replacing inline base64 PNGs.
+  - **12-Artboard Zero-Crutch Refactor:** Eliminated sibling `margin` crutches, double spacing, empty flex spacers, and local `bundle.css` overrides across all 12 interactive artboards (`Home`, `Ask`, `Confirm`, `ChatDS`, `Profile`, `AgentLibrary`, `Sources`, `Agents`, `MyAgents`, `AgentPublish`, `Edits`, `ChatPanel`), restoring `MyAgents` centered `.agent-sheet`, `Agents` `.sidebar-list` `2px` gap, `AgentPublish` background, `Profile`/`AgentLibrary` single-line `"12 месяцев"`, and `Edits` / `ChatPanel` 1:1 visual & DS parity.
+  - **Blocking CI Parity Gate (`scripts/parity.mjs`):** Documented in `.agents/rules/artboards.md` and `.agents/rules/styles-and-tokens.md`, wired into `package.json` (`parity`, `parity:ci`) and `.github/workflows/ci.yml`; enforces Layer 1 (static tokens/rules/CSS overrides/SVG stroke-width) and Layer 2 (live Playwright 1440×900 computed styles + normalized DOM signatures across all 43 components + `.app-rail`/`.app-sidebar`/`.app-panel`/`.seg.is-auto` and all 12 artboards).
+
 ## 2026-12-01
 
 - **DS & Artboards Final Polish (13 Review Remarks & Popover Synchronization):**

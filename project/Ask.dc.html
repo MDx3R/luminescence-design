@@ -19,9 +19,9 @@
             margin: 0;
             background: var(--bg);
             color: var(--ink);
-            font-family: Inter, system-ui, sans-serif;
-            font-size: 16px;
-            line-height: 1.5;
+            font-family: var(--font-sans);
+            font-size: var(--text-base);
+            line-height: var(--leading-normal);
           }
           a {
             color: var(--accent-ink);
@@ -29,102 +29,11 @@
           button {
             font-family: inherit;
           }
-          .ask-shell {
-            position: relative;
-            outline: none;
-            display: flex;
-            width: 1440px;
-            height: 900px;
-            overflow: hidden;
-            background: var(--bg);
-            color: var(--ink);
-          }
-          .ask-rail {
-            flex: 0 0 var(--rail-w);
-            height: 900px;
-            box-sizing: border-box;
-            padding: var(--space-2\.5) 0;
-            border-right: 1px solid var(--line);
-            border-radius: 0;
-          }
-          .ask-logo {
-            width: var(--icon-sm);
-            height: var(--icon-sm);
-            border-radius: var(--radius-pill);
-            background: var(--accent);
-            box-shadow: var(--shadow-logo);
-          }
-          .ask-main {
-            position: relative;
-            flex: 1 1 0;
-            min-width: 0;
-            height: 900px;
-            display: flex;
-            flex-direction: column;
-            background: var(--bg);
-          }
-          .ask-crumb {
-            min-width: 0;
-            margin-left: var(--space-1);
-            display: inline-flex;
-            align-items: center;
-            font-size: 16px;
-            line-height: 1.4;
-            white-space: nowrap;
-            overflow: hidden;
-          }
-          .ask-crumb-root {
-            color: var(--subtle);
-          }
-          .ask-crumb-sep {
-            margin: 0 var(--space-2);
-            color: var(--faint);
-          }
-          .ask-crumb-icon {
-            display: inline-flex;
-            flex: none;
-            margin-right: var(--space-2);
-            color: var(--muted);
-          }
-          .ask-crumb-name {
-            font-weight: 500;
-            overflow: hidden;
-            text-overflow: ellipsis;
-          }
-          .ask-scroll {
-            flex: 1 1 0;
-            min-height: 0;
-            overflow-y: auto;
-          }
-          .ask-col {
-            max-width: var(--column-w);
-            margin: 0 auto;
-            padding: var(--space-6);
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-6);
-          }
-          .ask-dock {
-            flex: none;
-            padding: 0 var(--space-6) var(--space-4);
-            background: var(--bg);
-          }
-          .ask-dock-inner {
-            max-width: var(--column-w);
-            margin: 0 auto;
-          }
-          .ask-toast {
-            position: absolute;
-            bottom: var(--space-6);
-            transform: translateX(-50%);
-            z-index: 90;
-            white-space: nowrap;
-          }
         </style>
       </helmet>
-      <div onKeyDown="{{onKey}}" tabindex="-1" class="ask-shell">
+      <div onKeyDown="{{onKey}}" tabindex="-1" class="app-shell">
         <!-- ТУЛБАР -->
-        <nav class="rail ask-rail" aria-label="Основные разделы">
+        <nav class="rail app-rail" aria-label="Основные разделы">
           <button
             type="button"
             class="icon-btn icon-btn-toolbar tip tip-r"
@@ -132,7 +41,7 @@
             aria-label="Главная"
             aria-pressed="false"
           >
-            <span class="ask-logo" aria-hidden="true"></span>
+            <span class="rail-logo" aria-hidden="true"></span>
           </button>
           <button
             type="button"
@@ -154,7 +63,7 @@
               aria-hidden="true"
             >
               <path
-                d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"
+                d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
               />
             </svg>
           </button>
@@ -233,43 +142,44 @@
               />
             </svg>
           </button>
-          <div style="flex: 1 1 0"></div>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Настройки"
-            aria-label="Настройки"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+          <div class="rail-foot">
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Настройки"
+              aria-label="Настройки"
+              aria-pressed="false"
             >
-              <path
-                d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
-              />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Аккаунт"
-            aria-label="Аккаунт"
-          >
-            <span class="tile tile-md rail-avatar">Д</span>
-          </button>
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+                />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Аккаунт"
+              aria-label="Аккаунт"
+            >
+              <span class="tile tile-sm rail-avatar" aria-hidden="true">Д</span>
+            </button>
+          </div>
         </nav>
 
-        <main class="ask-main" aria-label="Чат">
+        <main class="app-main is-bg" aria-label="Чат">
           <header class="wh">
             <button
               type="button"
@@ -295,10 +205,10 @@
                 <path d="M9 3v18" />
               </svg>
             </button>
-            <span class="ask-crumb">
-              <span class="ask-crumb-root">ML-курсовая</span>
-              <span class="ask-crumb-sep" aria-hidden="true">/</span>
-              <span class="ask-crumb-icon" aria-hidden="true">
+            <span class="wh-path">
+              <span class="wh-scope">ML-курсовая</span>
+              <span class="wh-sep" aria-hidden="true">/</span>
+              <span class="wh-name">
                 <svg
                   class="icon"
                   width="18"
@@ -309,25 +219,24 @@
                   stroke-width="var(--stroke-18)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
+                  aria-hidden="true"
                 >
                   <path
                     d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
                   />
                 </svg>
+                <span class="wh-name-text">Обзор литературы по RAG</span>
               </span>
-              <span class="ask-crumb-name">Обзор литературы по RAG</span>
             </span>
             <sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
               <span
-                class="tip tip-b"
+                class="wh-status tip tip-b"
                 data-tip="Ждёт вашего ответа"
                 aria-label="Ждёт вашего ответа"
-                style="display: inline-flex; align-items: center; justify-content: center"
               >
-                <span class="ask-wait"></span>
+                <span class="status-dot is-wait" aria-hidden="true"></span>
               </span>
             </sc-if>
-            <div style="flex: 1 1 0"></div>
             <button
               type="button"
               class="icon-btn tip tip-bl"
@@ -353,20 +262,15 @@
             </button>
           </header>
 
-          <div class="ask-scroll">
-            <div class="ask-col">
+          <div class="chat-scroll">
+            <div class="chat-col">
               <div class="msg msg-user">Собери обзор литературы по RAG для первой главы</div>
 
               <div class="msg msg-assistant">
                 <div class="msg-head">
-                  <span
-                    class="tile tile-sm"
-                    style="background: var(--hover); color: var(--ink)"
-                    aria-hidden="true"
-                    >У</span
-                  >
+                  <span class="tile tile-sm tone-folder" aria-hidden="true">У</span>
                   <strong>Универсальный</strong>
-                  <span class="msg-when">Sonnet 5.5 · сейчас</span>
+                  <span>Sonnet 5.5 · сейчас</span>
                 </div>
                 <div class="msg-trace">
                   <button type="button" class="msg-trace-btn" aria-expanded="false">
@@ -396,12 +300,7 @@
 
               <!-- Ответ на вопросы -->
               <sc-if value="{{answered}}" hint-placeholder-val="{{ false }}">
-                <div
-                  class="msg msg-user msg-answers"
-                  role="group"
-                  aria-label="Ваши ответы"
-                  style="width: var(--panel-w)"
-                >
+                <div class="msg msg-user msg-answers" role="group" aria-label="Ваши ответы">
                   <sc-for list="{{ansRows}}" as="a" hint-placeholder-count="2">
                     <div class="msg-ans">
                       <span class="msg-ans-q">{{a.q}}</span>
@@ -414,7 +313,7 @@
                       <button
                         type="button"
                         onClick="{{a.edit}}"
-                        class="icon-btn msg-ans-edit tip tip-l"
+                        class="icon-btn icon-btn-sm msg-ans-edit tip tip-l"
                         data-tip="Изменить ответ"
                         aria-label="Изменить ответ"
                       >
@@ -430,7 +329,10 @@
                           stroke-linejoin="round"
                           aria-hidden="true"
                         >
-                          <path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z" />
+                          <path
+                            d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                          />
+                          <path d="m15 5 4 4" />
                         </svg>
                       </button>
                     </div>
@@ -441,20 +343,15 @@
               <sc-if value="{{working}}" hint-placeholder-val="{{ false }}">
                 <div class="msg msg-assistant">
                   <div class="msg-head">
-                    <span
-                      class="tile tile-sm"
-                      style="background: var(--hover); color: var(--ink)"
-                      aria-hidden="true"
-                      >У</span
-                    >
+                    <span class="tile tile-sm tone-folder" aria-hidden="true">У</span>
                     <strong>Универсальный</strong>
-                    <span class="msg-when">Sonnet 5.5</span>
+                    <span>Sonnet 5.5</span>
                   </div>
                   <div class="msg-trace">
-                    <div class="msg-trace-btn">
+                    <button type="button" class="msg-trace-btn">
                       <span class="spin" aria-hidden="true"></span>
                       <span class="msg-trace-label">{{workTxt}}</span>
-                    </div>
+                    </button>
                   </div>
                 </div>
               </sc-if>
@@ -462,188 +359,176 @@
               <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
                 <div class="msg msg-assistant">
                   <div class="msg-head">
-                    <span
-                      class="tile tile-sm"
-                      style="background: var(--hover); color: var(--ink)"
-                      aria-hidden="true"
-                      >У</span
-                    >
+                    <span class="tile tile-sm tone-folder" aria-hidden="true">У</span>
                     <strong>Универсальный</strong>
-                    <span class="msg-when">Sonnet 5.5 · сейчас</span>
+                    <span>Sonnet 5.5 · сейчас</span>
                   </div>
                   <div class="msg-body">
                     <p>{{doneTxt}}</p>
-                  </div>
-                  <div class="msg-actions">
-                    <button type="button" onClick="{{restart}}" class="btn btn-sm btn-quiet">
-                      Пройти сценарий заново
-                    </button>
                   </div>
                 </div>
               </sc-if>
             </div>
           </div>
 
-          <div class="ask-dock">
-            <div class="ask-dock-inner">
+          <div class="chat-dock">
+            <div class="chat-dock-inner">
               <!-- ВОПРОС АССИСТЕНТА -->
               <sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
                 <div class="dialog ask-card" role="group" aria-label="Вопрос агента">
-                  <div>
-                    <div class="ask-head">
-                      <span class="ask-lead">
-                        <span class="ask-wait" aria-hidden="true"></span>
-                        <span class="ask-meta">Вопрос агента</span>
-                      </span>
-                      <sc-if value="{{many}}" hint-placeholder-val="{{ true }}">
-                        <span class="ask-pager">
-                          <button
-                            onClick="{{prev}}"
-                            disabled="{{noPrev}}"
-                            class="{{prevCls}}"
-                            type="button"
-                            data-tip="Предыдущий вопрос"
-                            aria-label="Предыдущий вопрос"
-                          >
-                            <svg
-                              class="icon"
-                              width="12"
-                              height="12"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="var(--stroke-12)"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="m15 18-6-6 6-6" />
-                            </svg>
-                          </button>
-                          <span class="ask-meta">{{stepTxt}}</span>
-                          <button
-                            onClick="{{next}}"
-                            disabled="{{noNext}}"
-                            class="{{nextCls}}"
-                            type="button"
-                            data-tip="Следующий вопрос"
-                            aria-label="Следующий вопрос"
-                          >
-                            <svg
-                              class="icon"
-                              width="12"
-                              height="12"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="var(--stroke-12)"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="m9 18 6-6-6-6" />
-                            </svg>
-                          </button>
-                        </span>
-                      </sc-if>
-                    </div>
-                    <div class="ask-body">
-                      <div class="ask-q">{{q}}</div>
-                      <div
-                        class="ask-opts"
-                        role="listbox"
-                        aria-label="{{q}}"
-                        aria-multiselectable="{{multi}}"
-                      >
-                        <sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
-                          <button
-                            onClick="{{o.pick}}"
-                            class="{{o.cls}}"
-                            type="button"
-                            role="option"
-                            aria-selected="{{o.on}}"
-                          >
-                            <sc-if value="{{o.single}}" hint-placeholder-val="{{ true }}">
-                              <span class="ask-num" aria-hidden="true">{{o.n}}</span>
-                            </sc-if>
-                            <sc-if value="{{o.multi}}" hint-placeholder-val="{{ false }}">
-                              <span class="checkbox {{o.cbCls}}" aria-hidden="true">
-                                <span class="cb">
-                                  <svg
-                                    class="icon"
-                                    width="10"
-                                    height="10"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="var(--stroke-10)"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                  >
-                                    <path d="M20 6 9 17l-5-5" />
-                                  </svg>
-                                </span>
-                              </span>
-                            </sc-if>
-                            <span class="ask-opt-body">
-                              <span>{{o.l}}</span>
-                              <sc-if value="{{o.rec}}" hint-placeholder-val="{{ false }}">
-                                <span class="chip chip-mention ask-rec">рекомендую</span>
-                              </sc-if>
-                              <sc-if value="{{o.hasSub}}" hint-placeholder-val="{{ true }}">
-                                <span class="ask-opt-sub">{{o.s}}</span>
-                              </sc-if>
-                            </span>
-                          </button>
-                        </sc-for>
-                      </div>
-                    </div>
-                    <div class="{{footCls}}">
-                      <label class="ask-mine">
-                        <span class="ask-pen" aria-hidden="true">
+                  <div class="ask-head">
+                    <span class="ask-lead">
+                      <span class="ask-wait" aria-hidden="true"></span>
+                      <span class="ask-meta">Вопрос агента</span>
+                    </span>
+                    <sc-if value="{{many}}" hint-placeholder-val="{{ true }}">
+                      <div class="ask-pager">
+                        <button
+                          onClick="{{prev}}"
+                          disabled="{{noPrev}}"
+                          class="{{prevCls}}"
+                          type="button"
+                          data-tip="Предыдущий вопрос"
+                          aria-label="Предыдущий вопрос"
+                        >
                           <svg
                             class="icon"
-                            width="16"
-                            height="16"
+                            width="12"
+                            height="12"
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
+                            stroke-width="var(--stroke-12)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
+                            aria-hidden="true"
                           >
-                            <path
-                              d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
-                            />
-                            <path d="m15 5 4 4" />
+                            <path d="m15 18-6-6 6-6" />
                           </svg>
-                        </span>
-                        <textarea
-                          rows="1"
-                          value="{{custom}}"
-                          onChange="{{onCustom}}"
-                          onKeyDown="{{onCustomKey}}"
-                          placeholder="Свой вариант…"
-                          aria-label="Свой вариант"
-                          class="ask-input"
-                        ></textarea>
-                      </label>
-                      <div class="ask-acts">
-                        <button onClick="{{skip}}" class="btn btn-quiet" type="button">
-                          Пропустить
                         </button>
-                        <sc-if value="{{multi}}" hint-placeholder-val="{{ false }}">
-                          <button
-                            onClick="{{submit}}"
-                            disabled="{{noSel}}"
-                            class="btn btn-fill"
-                            type="button"
+                        <span class="ask-meta">{{stepTxt}}</span>
+                        <button
+                          onClick="{{next}}"
+                          disabled="{{noNext}}"
+                          class="{{nextCls}}"
+                          type="button"
+                          data-tip="Следующий вопрос"
+                          aria-label="Следующий вопрос"
+                        >
+                          <svg
+                            class="icon"
+                            width="12"
+                            height="12"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-12)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
                           >
-                            Ответить
-                          </button>
-                        </sc-if>
+                            <path d="m9 18 6-6-6-6" />
+                          </svg>
+                        </button>
                       </div>
+                    </sc-if>
+                  </div>
+                  <div class="ask-body">
+                    <div class="ask-q">{{q}}</div>
+                    <div
+                      class="ask-opts"
+                      role="listbox"
+                      aria-label="{{q}}"
+                      aria-multiselectable="{{multi}}"
+                    >
+                      <sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+                        <button
+                          onClick="{{o.pick}}"
+                          class="{{o.cls}}"
+                          type="button"
+                          role="option"
+                          aria-selected="{{o.on}}"
+                        >
+                          <sc-if value="{{o.single}}" hint-placeholder-val="{{ true }}">
+                            <span class="ask-num" aria-hidden="true">{{o.n}}</span>
+                          </sc-if>
+                          <sc-if value="{{o.multi}}" hint-placeholder-val="{{ false }}">
+                            <span class="checkbox {{o.cbCls}}" aria-hidden="true">
+                              <span class="cb">
+                                <svg
+                                  class="icon"
+                                  width="10"
+                                  height="10"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="var(--stroke-10)"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  aria-hidden="true"
+                                >
+                                  <path d="M20 6 9 17l-5-5" />
+                                </svg>
+                              </span>
+                            </span>
+                          </sc-if>
+                          <span class="ask-opt-body">
+                            <span>{{o.l}}</span>
+                            <sc-if value="{{o.rec}}" hint-placeholder-val="{{ false }}">
+                              <span class="chip chip-mention ask-rec">рекомендую</span>
+                            </sc-if>
+                            <sc-if value="{{o.hasSub}}" hint-placeholder-val="{{ true }}">
+                              <span class="ask-opt-sub">{{o.s}}</span>
+                            </sc-if>
+                          </span>
+                        </button>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <div class="{{footCls}}">
+                    <div class="ask-mine">
+                      <span class="ask-pen" aria-hidden="true">
+                        <svg
+                          class="icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path
+                            d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                          />
+                          <path d="m15 5 4 4" />
+                        </svg>
+                      </span>
+                      <textarea
+                        rows="1"
+                        value="{{custom}}"
+                        onChange="{{onCustom}}"
+                        onKeyDown="{{onCustomKey}}"
+                        placeholder="Свой вариант…"
+                        aria-label="Свой вариант"
+                        class="ask-input"
+                      ></textarea>
+                    </div>
+                    <div class="ask-acts">
+                      <button onClick="{{skip}}" class="btn btn-quiet" type="button">
+                        Пропустить
+                      </button>
+                      <sc-if value="{{multi}}" hint-placeholder-val="{{ false }}">
+                        <button
+                          onClick="{{submit}}"
+                          disabled="{{noSel}}"
+                          class="btn btn-fill"
+                          type="button"
+                        >
+                          Ответить
+                        </button>
+                      </sc-if>
                     </div>
                   </div>
                 </div>
@@ -661,7 +546,7 @@
                   <div class="composer-bar">
                     <button
                       type="button"
-                      class="icon-btn tip tip-t"
+                      class="icon-btn icon-btn-sm tip tip-t"
                       data-tip="Прикрепить документ или файл"
                       aria-label="Прикрепить документ или файл"
                     >
@@ -682,7 +567,7 @@
                         />
                       </svg>
                     </button>
-                    <button type="button" class="chip composer-chip">
+                    <button type="button" class="composer-chip">
                       <svg
                         class="icon composer-book"
                         width="16"
@@ -717,7 +602,7 @@
                       </svg>
                     </button>
                     <span class="composer-right">
-                      <button type="button" class="chip composer-chip is-muted">
+                      <button type="button" class="composer-chip is-muted">
                         <span class="tile tile-xs tone-accent" aria-hidden="true">У</span>
                         <span>Универсальный</span>
                         <svg
@@ -736,7 +621,7 @@
                         </svg>
                       </button>
                       <span class="divider-v" aria-hidden="true"></span>
-                      <button type="button" class="chip composer-chip is-auto">
+                      <button type="button" class="composer-chip is-auto">
                         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                           <path
                             d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
@@ -744,6 +629,43 @@
                           />
                         </svg>
                         <span>Auto</span>
+                        <svg
+                          class="icon"
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-12)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        class="icon-btn icon-btn-sm tip tip-t"
+                        data-tip="Голосовой ввод"
+                        aria-label="Голосовой ввод"
+                      >
+                        <svg
+                          class="icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M12 19v3" />
+                          <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                          <rect x="9" y="2" width="6" height="13" rx="3" />
+                        </svg>
                       </button>
                       <button
                         type="button"
@@ -772,13 +694,13 @@
               </sc-if>
             </div>
           </div>
-        </main>
 
-        <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
-          <div class="toast ask-toast" style="left: {{toastX}}px" role="status">
-            <span>{{toast}}</span>
-          </div>
-        </sc-if>
+          <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+            <div class="toast screen-toast" role="status">
+              <span>{{toast}}</span>
+            </div>
+          </sc-if>
+        </main>
       </div>
     </x-dc>
     <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
@@ -830,14 +752,14 @@
           foot._gliding = false;
           foot.style.height = '';
           foot.style.overflow = '';
-          foot.style.alignContent = '';
-          foot.style.alignItems = '';
-          mine.style.flexShrink = '';
-          acts.style.flexShrink = '';
           acts.style.transform = '';
         }
         function glide(dx, dy, h0, h1) {
           cancelAnimationFrame(job);
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            release();
+            return;
+          }
           foot._gliding = true;
           acts.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
           foot.style.overflow = 'hidden';
@@ -863,10 +785,6 @@
           var first = animate ? acts.getBoundingClientRect() : null;
           foot.classList.toggle('is-filled', filled);
           grow();
-          foot.style.alignItems = 'flex-start';
-          foot.style.alignContent = 'flex-start';
-          mine.style.flexShrink = '0';
-          acts.style.flexShrink = '0';
           var h1 = foot.getBoundingClientRect().height;
           if (!first) return;
           var last = acts.getBoundingClientRect();
@@ -914,8 +832,8 @@
             workTxt: 'Ищу публикации' + yrs + '…',
             doneTxt: (st.edited ? 'Пересобрал с новыми ответами. ' : '') + 'Нашёл 14 публикаций' + yrs + ' и собрал черновик обзора: три поколения RAG, метрики качества ответов и применение в вузах. Черновик — в документе «Глава 1. Обзор литературы».',
             many: QS.length > 1, stepTxt: (st.step + 1) + ' из ' + QS.length,
-            noPrev: st.step === 0, prevCls: 'icon-btn tip tip-t',
-            noNext: !(st.step < QS.length - 1 && st.ans[k]), nextCls: 'icon-btn tip tip-t',
+            noPrev: st.step === 0, prevCls: 'icon-btn icon-btn-sm tip tip-t',
+            noNext: !(st.step < QS.length - 1 && st.ans[k]), nextCls: 'icon-btn icon-btn-sm tip tip-t',
             footCls: 'ask-foot' + (cust ? ' is-filled' : ''),
             prev: () => { if (st.step > 0) this.setState({ step: st.step - 1 }); },
             next: () => { if (st.step < QS.length - 1 && st.ans[k]) this.setState({ step: st.step + 1 }); },
@@ -936,7 +854,6 @@
             sendCustom: () => { if (q.multi) submitMulti(); else if (cust) answer(cust); },
             skip: () => answer(SKIP),
             submit: submitMulti, noSel: !sel.length && !cust,
-            restart: () => { clearTimeout(this.wt); this.setState(INIT()); },
             onKey: (e) => {
               if (st.phase !== 'ask') return;
               const tag = (e.target && e.target.tagName) || '';
@@ -945,7 +862,7 @@
               if (d >= 1 && d <= q.opts.length) { e.preventDefault(); pick(d - 1); }
               else if (e.key === 'Enter' && q.multi) { e.preventDefault(); submitMulti(); }
             },
-            toastOn: !!st.toast, toast: st.toast || '', toastUndo: !!this.undoFn, toastX: 744, undo: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); }
+            toastOn: !!st.toast, toast: st.toast || '', toastUndo: !!this.undoFn, undo: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); }
           };
         }
       }
