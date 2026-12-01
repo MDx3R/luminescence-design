@@ -19,9 +19,9 @@
             margin: 0;
             background: var(--bg);
             color: var(--ink);
-            font-family: Inter, system-ui, sans-serif;
-            font-size: 16px;
-            line-height: 1.5;
+            font-family: var(--font-sans);
+            font-size: var(--text-base);
+            line-height: var(--leading-normal);
           }
           a {
             color: var(--accent-ink);
@@ -29,55 +29,24 @@
           button {
             font-family: inherit;
           }
-          .home-shell {
-            position: relative;
-            outline: none;
-            display: flex;
-            width: 1440px;
-            height: 900px;
-            overflow: hidden;
-            background: var(--bg);
-            color: var(--ink);
-          }
-          .home-rail {
-            flex: 0 0 var(--rail-w);
-            height: 900px;
-            box-sizing: border-box;
-            padding: var(--space-2\.5) 0;
-            border-right: 1px solid var(--line);
-            border-radius: 0;
-          }
-          .home-logo {
-            width: var(--icon-sm);
-            height: var(--icon-sm);
-            border-radius: var(--radius-pill);
-            background: var(--accent);
-            box-shadow: var(--shadow-logo);
-          }
-          .home-acct-pop {
-            position: absolute;
-            z-index: 80;
-            left: 42px;
-            bottom: 0;
-            width: var(--popover-w);
-          }
-          .home-main {
-            position: relative;
-            flex: 1 1 0;
-            min-width: 0;
-            height: 900px;
-            overflow-y: auto;
-            background: var(--bg);
-          }
           .home-col {
             width: var(--column-w);
             margin: 0 auto;
-            padding: 196px 0 var(--rail-w);
-          }
-          .home-news {
+            padding: calc(var(--space-14) * 3 + var(--space-6)) 0 var(--space-12);
             display: flex;
-            justify-content: center;
-            margin-bottom: var(--space-4);
+            flex-direction: column;
+            gap: var(--space-8);
+          }
+          .home-stage {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-5);
+          }
+          .home-head {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-4);
           }
           .home-news-pill {
             display: inline-flex;
@@ -87,7 +56,7 @@
             padding: 0 var(--space-1) 0 var(--space-2\.5);
             border-radius: var(--radius-pill);
             background: var(--fill);
-            font-size: 12px;
+            font-size: var(--text-xs);
             color: var(--muted);
           }
           .home-news-btn {
@@ -101,241 +70,247 @@
             color: inherit;
             cursor: pointer;
           }
+          .home-news-close {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: none;
+            width: var(--status);
+            height: var(--status);
+            padding: 0;
+            border: 0;
+            border-radius: var(--radius-pill);
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+          }
+          .home-news-close:hover {
+            background: var(--hover);
+            color: var(--ink);
+          }
           .home-hero {
-            margin: 0 0 var(--space-5);
+            margin: 0;
             text-align: center;
-            font-size: 26px;
-            font-weight: 600;
-            line-height: 1.25;
+            font-size: var(--text-2xl);
+            font-weight: var(--weight-semibold);
+            line-height: var(--leading-tight);
             letter-spacing: -0.015em;
+          }
+          .home-compose {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
           }
           .home-where-pop {
             position: absolute;
-            z-index: 40;
+            z-index: 80;
             left: 0;
-            top: var(--control-lg);
+            top: calc(var(--control-sm) + var(--space-1));
             width: var(--popover-w);
           }
-          .home-section-cap {
-            font-size: 12px;
-            line-height: 1.35;
-            font-weight: 500;
-            color: var(--subtle);
-            margin-bottom: var(--space-1\.5);
+          .home-where-check {
+            display: inline-flex;
+            color: var(--accent-ink);
           }
-          .home-toast {
-            position: absolute;
-            bottom: var(--space-6);
-            transform: translateX(-50%);
-            z-index: 90;
+          .home-section {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-1\.5);
+          }
+          .home-section-cap {
+            margin: 0;
+            font-size: var(--text-xs);
+            line-height: var(--leading-snug);
+            font-weight: var(--weight-medium);
+            color: var(--subtle);
+          }
+          .home-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-0\.5);
+            margin: 0 calc(var(--space-2) * -1);
+          }
+          .home-row-title {
+            flex: 0 1 auto;
+          }
+          .home-row-what {
+            flex: 1 1 0;
+            min-width: 0;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--subtle);
+          }
+          .home-list .row-meta {
+            margin-left: auto;
           }
         </style>
       </helmet>
-      <div class="home-shell" onKeyDown="{{onKey}}" tabindex="-1">
+      <div class="app-shell" onKeyDown="{{onKey}}" tabindex="-1">
         <!-- ТУЛБАР -->
-        <nav class="rail home-rail" aria-label="Основные разделы">
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar is-on tip tip-r"
-            data-tip="Главная"
-            aria-label="Главная"
-            aria-pressed="true"
-            style="margin-bottom: var(--space-2)"
-          >
-            <span class="home-logo"></span>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Папки и чаты"
-            aria-label="Папки и чаты"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-              />
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Мои агенты"
-            aria-label="Мои агенты"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-              <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Библиотека агентов"
-            aria-label="Библиотека агентов"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect width="7" height="7" x="3" y="3" rx="1"></rect>
-              <rect width="7" height="7" x="14" y="3" rx="1"></rect>
-              <rect width="7" height="7" x="14" y="14" rx="1"></rect>
-              <rect width="7" height="7" x="3" y="14" rx="1"></rect>
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Источники"
-            aria-label="Источники"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 7v14"></path>
-              <path
-                d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-              ></path>
-            </svg>
-          </button>
-          <div style="flex: 1 1 0"></div>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Настройки"
-            aria-label="Настройки"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
-              ></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-          </button>
-          <span style="position: relative; display: inline-flex">
+        <nav class="rail app-rail" aria-label="Основные разделы">
+          <div class="rail-brand">
             <button
               type="button"
-              onClick="{{toggleAcct}}"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Аккаунт"
-              aria-label="Аккаунт"
-              aria-haspopup="menu"
-              aria-expanded="{{acctOpen}}"
+              class="icon-btn icon-btn-toolbar is-on tip tip-r"
+              data-tip="Главная"
+              aria-label="Главная"
+              aria-pressed="true"
             >
-              <span class="tile tile-md rail-avatar">{{acctInit}}</span>
+              <span class="rail-logo"></span>
             </button>
-            <sc-if value="{{acctOpen}}" hint-placeholder-val="{{ false }}">
-              <div onClick="{{toggleAcct}}" style="position: fixed; inset: 0; z-index: 79"></div>
-              <div class="pop menu home-acct-pop" role="menu" aria-label="Аккаунт">
-                <div class="menu-account-head">
-                  <span
-                    class="tile tone-accent"
-                    style="
-                      width: var(--control-md);
-                      height: var(--control-md);
-                      border-radius: var(--radius-pill);
-                      font-size: 16px;
-                    "
-                    >{{acctInit}}</span
-                  >
-                  <span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
-                    <span style="font-size: 16px; font-weight: 500">{{acctName}}</span>
-                    <span
-                      class="truncate"
-                      style="font-size: 12px; line-height: 1.35; color: var(--subtle)"
-                      >dmitry@example.com</span
-                    >
-                  </span>
-                  <span
-                    class="chip"
-                    style="
-                      height: var(--status);
-                      padding: 0 var(--space-2);
-                      background: var(--fill);
-                      color: var(--muted);
-                      font-size: 11px;
-                    "
-                    >{{acctPlan}}</span
-                  >
-                </div>
-                <button type="button" onClick="{{acctProfile}}" class="row" role="menuitem">
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="8.5" r="3.5"></circle>
-                    <path d="M5 19.5a7 7 0 0 1 14 0"></path>
-                  </svg>
-                  <span class="row-title">Профиль</span>
-                </button>
-                <sc-if value="{{acctCanUp}}" hint-placeholder-val="{{ true }}">
-                  <button type="button" onClick="{{acctUpgrade}}" class="row" role="menuitem">
+          </div>
+          <div class="rail-nav">
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Папки и чаты"
+              aria-label="Папки и чаты"
+              aria-pressed="false"
+            >
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+                ></path>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Мои агенты"
+              aria-label="Мои агенты"
+              aria-pressed="false"
+            >
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Библиотека агентов"
+              aria-label="Библиотека агентов"
+              aria-pressed="false"
+            >
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+                <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+                <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+                <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Источники"
+              aria-label="Источники"
+              aria-pressed="false"
+            >
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 7v14"></path>
+                <path
+                  d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                ></path>
+              </svg>
+            </button>
+          </div>
+          <div class="rail-foot">
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Настройки"
+              aria-label="Настройки"
+              aria-pressed="false"
+            >
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+                ></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+            <span class="pop-anchor">
+              <button
+                type="button"
+                onClick="{{toggleAcct}}"
+                class="icon-btn icon-btn-toolbar tip tip-r"
+                data-tip="Аккаунт"
+                aria-label="Аккаунт"
+                aria-haspopup="menu"
+                aria-expanded="{{acctOpen}}"
+              >
+                <span class="tile tile-sm rail-avatar" aria-hidden="true">{{acctInit}}</span>
+              </button>
+              <sc-if value="{{acctOpen}}" hint-placeholder-val="{{ false }}">
+                <div class="pop-backdrop" onClick="{{toggleAcct}}"></div>
+                <div class="pop menu rail-acct-pop" role="menu" aria-label="Аккаунт">
+                  <div class="menu-account-head">
+                    <span class="tile tile-lg tone-accent" aria-hidden="true">{{acctInit}}</span>
+                    <span class="row-stack">
+                      <span class="menu-account-name">{{acctName}}</span>
+                      <span class="row-sub truncate">dmitry@example.com</span>
+                    </span>
+                    <span class="chip-plan">{{acctPlan}}</span>
+                  </div>
+                  <button type="button" onClick="{{acctProfile}}" class="row" role="menuitem">
                     <svg
                       class="icon"
                       width="16"
@@ -348,355 +323,38 @@
                       stroke-linejoin="round"
                       aria-hidden="true"
                     >
-                      <path
-                        d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"
-                      ></path>
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <circle cx="12" cy="10" r="3"></circle>
+                      <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"></path>
                     </svg>
-                    <span class="row-title">Улучшить тариф</span>
+                    <span class="row-title">Профиль</span>
                   </button>
-                </sc-if>
-                <hr class="divider" />
-                <button type="button" onClick="{{acctLogout}}" class="row" role="menuitem">
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M14 4h3.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14"></path>
-                    <path d="M10 8l-4 4 4 4"></path>
-                    <path d="M6 12h9"></path>
-                  </svg>
-                  <span class="row-title">Выйти</span>
-                </button>
-              </div>
-            </sc-if>
-          </span>
-        </nav>
-
-        <!-- ГЛАВНАЯ: всё вокруг нового сообщения; рядом только то, что ждёт вас, и немного недавнего -->
-        <main class="home-main" aria-label="Главная">
-          <div class="home-col">
-            <sc-if value="{{newsOn}}" hint-placeholder-val="{{ true }}">
-              <div class="home-news">
-                <span class="home-news-pill">
-                  <button type="button" onClick="{{readNews}}" class="home-news-btn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                      <defs>
-                        <radialGradient id="qa-n">
-                          <stop
-                            offset="0"
-                            stop-color="var(--accent-glow)"
-                            stop-opacity=".55"
-                          ></stop>
-                          <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
-                        </radialGradient>
-                      </defs>
-                      <circle cx="12" cy="12" r="11" fill="url(#qa-n)"></circle>
-                      <path
-                        d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                        fill="var(--accent)"
-                        stroke="var(--accent)"
-                        stroke-width="var(--stroke-16)"
-                        stroke-linejoin="round"
-                      ></path>
-                      <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle>
-                    </svg>
-                    Новое в 0.9: параллельные агенты в запуске графа
-                  </button>
-                  <button
-                    type="button"
-                    onClick="{{hideNews}}"
-                    class="icon-btn tip tip-b"
-                    data-tip="Скрыть"
-                    aria-label="Скрыть"
-                    style="
-                      width: var(--status);
-                      height: var(--status);
-                      border-radius: var(--radius-pill);
-                    "
-                  >
-                    <svg
-                      class="icon"
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="var(--stroke-12)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M7 7l10 10M17 7 7 17"></path>
-                    </svg>
-                  </button>
-                </span>
-              </div>
-            </sc-if>
-            <h1 class="home-hero">{{greet}}</h1>
-            <div style="position: relative; width: var(--column-w); margin: 0 auto">
-              <div class="composer">
-                <label class="composer-field">
-                  <span class="sr-only">Сообщение агенту</span>
-                  <textarea
-                    rows="2"
-                    value="{{draft}}"
-                    onChange="{{onDraft}}"
-                    onKeyDown="{{onDraftKey}}"
-                    autofocus="true"
-                    placeholder="С чего начнём? # — документ или источник"
-                  ></textarea>
-                </label>
-                <div class="composer-bar">
-                  <button
-                    type="button"
-                    class="icon-btn tip tip-t"
-                    data-tip="Прикрепить файл"
-                    aria-label="Прикрепить файл"
-                  >
-                    <svg
-                      class="icon"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="var(--stroke-16)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="m20 11.5-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"
-                      ></path>
-                    </svg>
-                  </button>
-                  <span style="position: relative; display: inline-flex">
-                    <button
-                      type="button"
-                      onClick="{{toggleWhere}}"
-                      aria-haspopup="listbox"
-                      aria-expanded="{{whereOpen}}"
-                      class="chip chip-scope composer-chip tip tip-t"
-                      data-tip="Где создать чат"
-                    >
-                      <span
-                        class="tile tile-xs"
-                        style="background: {{where.tint}}; color: {{where.hue}}"
-                        >{{where.init}}</span
-                      >{{where.name}}<svg
+                  <sc-if value="{{acctCanUp}}" hint-placeholder-val="{{ true }}">
+                    <button type="button" onClick="{{acctUpgrade}}" class="row" role="menuitem">
+                      <svg
                         class="icon"
-                        width="12"
-                        height="12"
+                        width="16"
+                        height="16"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="var(--subtle)"
-                        stroke-width="var(--stroke-12)"
+                        stroke="currentColor"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
                       >
-                        <path d="m6 9 6 6 6-6"></path>
+                        <path
+                          d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"
+                        ></path>
+                        <path d="M20 2v4"></path>
+                        <path d="M22 4h-4"></path>
+                        <circle cx="4" cy="20" r="2"></circle>
                       </svg>
+                      <span class="row-title">Улучшить тариф</span>
                     </button>
-                    <sc-if value="{{whereOpen}}" hint-placeholder-val="{{ false }}">
-                      <div
-                        onClick="{{toggleWhere}}"
-                        style="position: fixed; inset: 0; z-index: 39"
-                      ></div>
-                      <div
-                        class="pop menu home-where-pop"
-                        role="listbox"
-                        aria-label="Где создать чат"
-                      >
-                        <sc-for list="{{whereList}}" as="o" hint-placeholder-count="4">
-                          <button
-                            type="button"
-                            onClick="{{o.pick}}"
-                            class="row"
-                            role="option"
-                            aria-selected="{{o.on}}"
-                          >
-                            <span
-                              class="tile tile-xs"
-                              style="background: {{o.tint}}; color: {{o.hue}}"
-                              >{{o.init}}</span
-                            >
-                            <span class="row-title">{{o.name}}</span>
-                            <sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}">
-                              <span style="display: inline-flex; color: var(--accent-ink)">
-                                <svg
-                                  class="icon"
-                                  width="16"
-                                  height="16"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  stroke-width="var(--stroke-16)"
-                                  stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  aria-hidden="true"
-                                >
-                                  <path d="m5 12 4.5 4.5L19 7"></path>
-                                </svg>
-                              </span>
-                            </sc-if>
-                          </button>
-                        </sc-for>
-                      </div>
-                    </sc-if>
-                  </span>
-                  <button
-                    type="button"
-                    class="chip chip-scope composer-chip tip tip-t"
-                    data-tip="Источники"
-                  >
-                    <svg
-                      class="icon composer-book"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="var(--stroke-16)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 7v14"></path>
-                      <path
-                        d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-                      ></path>
-                    </svg>
-                    Все источники
-                    <svg
-                      class="icon"
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="var(--subtle)"
-                      stroke-width="var(--stroke-12)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m6 9 6 6 6-6"></path>
-                    </svg>
-                  </button>
-                  <div style="flex: 1 1 0"></div>
-                  <button
-                    type="button"
-                    class="chip chip-scope composer-chip tip tip-t"
-                    data-tip="Оркестратор"
-                    style="padding-left: var(--menu-pad)"
-                  >
-                    <span
-                      class="tile tile-xs"
-                      style="background: var(--accent-tint); color: var(--accent)"
-                      >У</span
-                    >Универсальный<svg
-                      class="icon"
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="var(--subtle)"
-                      stroke-width="var(--stroke-12)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m6 9 6 6 6-6"></path>
-                    </svg>
-                  </button>
-                  <span
-                    class="divider-v"
-                    aria-hidden="true"
-                    style="height: var(--icon-md); align-self: center"
-                  ></span>
-                  <button
-                    type="button"
-                    class="chip chip-scope composer-chip is-auto tip tip-t"
-                    data-tip="Модель"
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                      <defs>
-                        <radialGradient id="qa-h">
-                          <stop
-                            offset="0"
-                            stop-color="var(--accent-glow)"
-                            stop-opacity=".55"
-                          ></stop>
-                          <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
-                        </radialGradient>
-                      </defs>
-                      <circle cx="12" cy="12" r="11" fill="url(#qa-h)"></circle>
-                      <path
-                        d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                        fill="var(--accent)"
-                        stroke="var(--accent)"
-                        stroke-width="var(--stroke-16)"
-                        stroke-linejoin="round"
-                      ></path>
-                      <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle>
-                    </svg>
-                    Auto
-                    <svg
-                      class="icon"
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="var(--subtle)"
-                      stroke-width="var(--stroke-12)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m6 9 6 6 6-6"></path>
-                    </svg>
-                  </button>
-                  <button
-                    type="button"
-                    class="icon-btn tip tip-t"
-                    data-tip="Голосовой ввод"
-                    aria-label="Голосовой ввод"
-                    style="border-radius: var(--radius-pill)"
-                  >
-                    <svg
-                      class="icon"
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="var(--stroke-18)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 19v3"></path>
-                      <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                      <rect x="9" y="2" width="6" height="13" rx="3"></rect>
-                    </svg>
-                  </button>
-                  <button
-                    type="button"
-                    onClick="{{send}}"
-                    class="composer-send tip tip-t"
-                    data-tip="Отправить · Enter"
-                    aria-label="Отправить"
-                    disabled="{{cantSend}}"
-                    style="margin-left: var(--space-1); background: {{sendBg}}"
-                  >
+                  </sc-if>
+                  <hr class="divider" />
+                  <button type="button" onClick="{{acctLogout}}" class="row" role="menuitem">
                     <svg
                       class="icon"
                       width="16"
@@ -709,143 +367,447 @@
                       stroke-linejoin="round"
                       aria-hidden="true"
                     >
-                      <path d="M12 19V5"></path>
-                      <path d="m5.5 11.5 6.5-6.5 6.5 6.5"></path>
+                      <path d="m16 17 5-5-5-5"></path>
+                      <path d="M21 12H9"></path>
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
                     </svg>
+                    <span class="row-title">Выйти</span>
                   </button>
                 </div>
-              </div>
-            </div>
-            <sc-if value="{{hasWait}}" hint-placeholder-val="{{ true }}">
-              <div
-                aria-label="Ждёт вас"
-                style="
-                  display: flex;
-                  flex-direction: column;
-                  gap: var(--space-0\.5);
-                  margin-top: var(--space-3);
-                "
-              >
-                <sc-for list="{{waits}}" as="w" hint-placeholder-count="2">
-                  <button type="button" onClick="{{w.open}}" class="row">
-                    <sc-if value="{{w.isWait}}" hint-placeholder-val="{{ true }}">
-                      <svg
-                        class="status tip tip-t"
-                        viewBox="0 0 30 30"
-                        data-tip="Ждёт вас"
-                        aria-label="Ждёт вас"
+              </sc-if>
+            </span>
+          </div>
+        </nav>
+
+        <!-- ГЛАВНАЯ -->
+        <main class="app-main is-bg" aria-label="Главная">
+          <div class="main-scroll">
+            <div class="home-col">
+              <div class="home-stage">
+                <div class="home-head">
+                  <sc-if value="{{newsOn}}" hint-placeholder-val="{{ true }}">
+                    <span class="home-news-pill">
+                      <button type="button" onClick="{{readNews}}" class="home-news-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                          <defs>
+                            <radialGradient id="qa-n">
+                              <stop
+                                offset="0"
+                                stop-color="var(--accent-glow)"
+                                stop-opacity=".55"
+                              ></stop>
+                              <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
+                            </radialGradient>
+                          </defs>
+                          <circle cx="12" cy="12" r="11" fill="url(#qa-n)"></circle>
+                          <path
+                            d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
+                            fill="var(--accent)"
+                            stroke="var(--accent)"
+                            stroke-width="var(--stroke-16)"
+                            stroke-linejoin="round"
+                          ></path>
+                          <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle>
+                        </svg>
+                        Новое в 0.9: параллельные агенты в запуске графа
+                      </button>
+                      <button
+                        type="button"
+                        onClick="{{hideNews}}"
+                        class="home-news-close tip tip-b"
+                        data-tip="Скрыть"
+                        aria-label="Скрыть"
                       >
-                        <circle cx="15" cy="15" r="13" fill="var(--wait-tint)"></circle>
-                        <path
-                          d="M9 9.2a3 3 0 1 1 4.4 2.6c-.8.5-1.4 1-1.4 2M12 17.4v.5"
-                          transform="translate(3 3)"
+                        <svg
+                          class="icon"
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
                           fill="none"
-                          stroke="var(--wait-ink)"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-12)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M18 6 6 18"></path>
+                          <path d="m6 6 12 12"></path>
+                        </svg>
+                      </button>
+                    </span>
+                  </sc-if>
+                  <h1 class="home-hero">{{greet}}</h1>
+                </div>
+
+                <div class="home-compose">
+                  <div class="composer">
+                    <label class="composer-field">
+                      <span class="sr-only">Сообщение агенту</span>
+                      <textarea
+                        rows="2"
+                        value="{{draft}}"
+                        onChange="{{onDraft}}"
+                        onKeyDown="{{onDraftKey}}"
+                        autofocus="true"
+                        placeholder="С чего начнём? # — документ или источник"
+                      ></textarea>
+                    </label>
+                    <div class="composer-bar">
+                      <button
+                        type="button"
+                        class="icon-btn icon-btn-sm tip tip-t"
+                        data-tip="Прикрепить файл"
+                        aria-label="Прикрепить файл"
+                      >
+                        <svg
+                          class="icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
                           stroke-width="var(--stroke-16)"
                           stroke-linecap="round"
-                        ></path>
-                      </svg>
-                    </sc-if>
-                    <sc-if value="{{w.isErr}}" hint-placeholder-val="{{ false }}">
-                      <svg
-                        class="status tip tip-t"
-                        viewBox="0 0 30 30"
-                        data-tip="Ошибка"
-                        aria-label="Ошибка"
-                      >
-                        <circle cx="15" cy="15" r="13" fill="var(--danger-tint)"></circle>
-                        <path
-                          d="M12 7.5v6.2M12 17.2v.6"
-                          transform="translate(3 3)"
-                          fill="none"
-                          stroke="var(--danger)"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                        ></path>
-                      </svg>
-                    </sc-if>
-                    <span class="truncate" style="flex: 0 1 auto; color: var(--ink)"
-                      >{{w.title}}</span
-                    >
-                    <span class="truncate" style="flex: 1 1 0; color: var(--subtle)"
-                      >{{w.what}}</span
-                    >
-                    <span class="row-actions" style="color: var(--muted)">{{w.cta}}</span>
-                  </button>
-                </sc-for>
-              </div>
-            </sc-if>
-            <div style="margin-top: var(--space-8)">
-              <section aria-label="Недавнее">
-                <div class="home-section-cap">Недавнее</div>
-                <div
-                  style="
-                    display: flex;
-                    flex-direction: column;
-                    gap: 1px;
-                    margin: 0 calc(var(--space-2) * -1);
-                  "
-                >
-                  <sc-for list="{{recent}}" as="r" hint-placeholder-count="4">
-                    <button type="button" onClick="{{r.open}}" class="row">
-                      <span style="display: inline-flex; color: var(--subtle)">
-                        <sc-if value="{{r.kChat}}" hint-placeholder-val="{{ true }}">
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"
+                          ></path>
+                        </svg>
+                      </button>
+                      <span class="pop-anchor">
+                        <button
+                          type="button"
+                          onClick="{{toggleWhere}}"
+                          aria-haspopup="listbox"
+                          aria-expanded="{{whereOpen}}"
+                          class="composer-chip tip tip-t"
+                          data-tip="Где создать чат"
+                        >
+                          <span class="tile tile-xs {{where.tone}}" aria-hidden="true"
+                            >{{where.init}}</span
+                          >
+                          {{where.name}}
                           <svg
                             class="icon"
-                            width="16"
-                            height="16"
+                            width="12"
+                            height="12"
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
+                            stroke-width="var(--stroke-12)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
                           >
-                            <path
-                              d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-                            />
+                            <path d="m6 9 6 6 6-6"></path>
                           </svg>
-                        </sc-if>
-                        <sc-if value="{{r.kRun}}" hint-placeholder-val="{{ false }}">
-                          <svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
+                        </button>
+                        <sc-if value="{{whereOpen}}" hint-placeholder-val="{{ false }}">
+                          <div class="pop-backdrop" onClick="{{toggleWhere}}"></div>
+                          <div
+                            class="pop menu home-where-pop"
+                            role="listbox"
+                            aria-label="Где создать чат"
                           >
-                            <path
-                              d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-                            />
-                          </svg>
-                        </sc-if>
-                        <sc-if value="{{r.kDoc}}" hint-placeholder-val="{{ false }}">
-                          <svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path
-                              d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"
-                            ></path>
-                            <path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"></path>
-                          </svg>
+                            <sc-for list="{{whereList}}" as="o" hint-placeholder-count="4">
+                              <button
+                                type="button"
+                                onClick="{{o.pick}}"
+                                class="row"
+                                role="option"
+                                aria-selected="{{o.on}}"
+                              >
+                                <span class="tile tile-xs {{o.tone}}" aria-hidden="true"
+                                  >{{o.init}}</span
+                                >
+                                <span class="row-title">{{o.name}}</span>
+                                <sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}">
+                                  <span class="home-where-check">
+                                    <svg
+                                      class="icon"
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                    >
+                                      <path d="m5 12 4.5 4.5L19 7"></path>
+                                    </svg>
+                                  </span>
+                                </sc-if>
+                              </button>
+                            </sc-for>
+                          </div>
                         </sc-if>
                       </span>
-                      <span class="truncate" style="flex: 0 1 auto">{{r.title}}</span>
+                      <button type="button" class="composer-chip tip tip-t" data-tip="Источники">
+                        <svg
+                          class="icon composer-book"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M12 7v14"></path>
+                          <path
+                            d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                          ></path>
+                        </svg>
+                        Все источники
+                        <svg
+                          class="icon"
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-12)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m6 9 6 6 6-6"></path>
+                        </svg>
+                      </button>
+                      <div class="composer-right">
+                        <button
+                          type="button"
+                          class="composer-chip tip tip-t"
+                          data-tip="Оркестратор"
+                        >
+                          <span class="tile tile-xs tone-accent" aria-hidden="true">У</span>
+                          Универсальный
+                          <svg
+                            class="icon"
+                            width="12"
+                            height="12"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-12)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m6 9 6 6 6-6"></path>
+                          </svg>
+                        </button>
+                        <span class="divider-v" aria-hidden="true"></span>
+                        <button
+                          type="button"
+                          class="composer-chip is-auto tip tip-t"
+                          data-tip="Модель"
+                        >
+                          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                            <defs>
+                              <radialGradient id="qa-h">
+                                <stop
+                                  offset="0"
+                                  stop-color="var(--accent-glow)"
+                                  stop-opacity=".55"
+                                ></stop>
+                                <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
+                              </radialGradient>
+                            </defs>
+                            <circle cx="12" cy="12" r="11" fill="url(#qa-h)"></circle>
+                            <path
+                              d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
+                              fill="var(--accent)"
+                              stroke="var(--accent)"
+                              stroke-width="var(--stroke-16)"
+                              stroke-linejoin="round"
+                            ></path>
+                            <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle>
+                          </svg>
+                          Auto
+                          <svg
+                            class="icon"
+                            width="12"
+                            height="12"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-12)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m6 9 6 6 6-6"></path>
+                          </svg>
+                        </button>
+                        <button
+                          type="button"
+                          class="icon-btn icon-btn-sm tip tip-t"
+                          data-tip="Голосовой ввод"
+                          aria-label="Голосовой ввод"
+                        >
+                          <svg
+                            class="icon"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-16)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M12 19v3"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <rect x="9" y="2" width="6" height="13" rx="3"></rect>
+                          </svg>
+                        </button>
+                        <button
+                          type="button"
+                          onClick="{{send}}"
+                          class="composer-send tip tip-t"
+                          data-tip="Отправить · Enter"
+                          aria-label="Отправить"
+                          disabled="{{cantSend}}"
+                        >
+                          <svg
+                            class="icon"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-16)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m5 12 7-7 7 7"></path>
+                            <path d="M12 19V5"></path>
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <sc-if value="{{hasWait}}" hint-placeholder-val="{{ true }}">
+                    <div class="home-list" aria-label="Ждёт вас">
+                      <sc-for list="{{waits}}" as="w" hint-placeholder-count="2">
+                        <button type="button" onClick="{{w.open}}" class="row">
+                          <sc-if value="{{w.isWait}}" hint-placeholder-val="{{ true }}">
+                            <svg
+                              class="status tip tip-t"
+                              viewBox="0 0 30 30"
+                              data-tip="Ждёт вас"
+                              aria-label="Ждёт вас"
+                            >
+                              <circle cx="15" cy="15" r="13" fill="var(--wait-tint)"></circle>
+                              <path
+                                d="M9 9.2a3 3 0 1 1 4.4 2.6c-.8.5-1.4 1-1.4 2M12 17.4v.5"
+                                transform="translate(3 3)"
+                                fill="none"
+                                stroke="var(--wait-ink)"
+                                stroke-width="var(--stroke-16)"
+                                stroke-linecap="round"
+                              ></path>
+                            </svg>
+                          </sc-if>
+                          <sc-if value="{{w.isErr}}" hint-placeholder-val="{{ false }}">
+                            <svg
+                              class="status tip tip-t"
+                              viewBox="0 0 30 30"
+                              data-tip="Ошибка"
+                              aria-label="Ошибка"
+                            >
+                              <circle cx="15" cy="15" r="13" fill="var(--danger-tint)"></circle>
+                              <path
+                                d="M12 7.5v6.2M12 17.2v.6"
+                                transform="translate(3 3)"
+                                fill="none"
+                                stroke="var(--danger)"
+                                stroke-width="var(--stroke-16)"
+                                stroke-linecap="round"
+                              ></path>
+                            </svg>
+                          </sc-if>
+                          <span class="row-title home-row-title">{{w.title}}</span>
+                          <span class="home-row-what">{{w.what}}</span>
+                          <span class="row-actions">{{w.cta}}</span>
+                        </button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+
+              <section class="home-section" aria-label="Недавнее">
+                <h2 class="home-section-cap">Недавнее</h2>
+                <div class="home-list">
+                  <sc-for list="{{recent}}" as="r" hint-placeholder-count="4">
+                    <button type="button" onClick="{{r.open}}" class="row">
+                      <sc-if value="{{r.kChat}}" hint-placeholder-val="{{ true }}">
+                        <svg
+                          class="icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+                          ></path>
+                        </svg>
+                      </sc-if>
+                      <sc-if value="{{r.kRun}}" hint-placeholder-val="{{ false }}">
+                        <svg
+                          class="icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+                          ></path>
+                        </svg>
+                      </sc-if>
+                      <sc-if value="{{r.kDoc}}" hint-placeholder-val="{{ false }}">
+                        <svg
+                          class="icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"
+                          ></path>
+                          <path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"></path>
+                        </svg>
+                      </sc-if>
+                      <span class="row-title home-row-title">{{r.title}}</span>
                       <sc-if value="{{r.sWork}}" hint-placeholder-val="{{ false }}">
                         <span
                           class="spin tip tip-t"
@@ -875,17 +837,7 @@
                           </g>
                         </svg>
                       </sc-if>
-                      <span style="flex: 1 1 0; min-width: var(--space-2)"></span>
-                      <span
-                        style="
-                          flex: 0 0 auto;
-                          color: var(--subtle);
-                          font-size: 12px;
-                          line-height: 1.35;
-                          white-space: nowrap;
-                        "
-                        >{{r.folder}} · {{r.when}}</span
-                      >
+                      <span class="row-meta">{{r.folder}} · {{r.when}}</span>
                     </button>
                   </sc-for>
                 </div>
@@ -894,43 +846,48 @@
           </div>
         </main>
         <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
-          <div class="toast home-toast" role="status" style="left: {{toastX}}px">
+          <div class="toast screen-toast" role="status">
             {{toast}}
             <sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}">
-              <button
-                type="button"
-                onClick="{{undo}}"
-                style="
-                  height: 26px;
-                  padding: 0 var(--space-2);
-                  border: 0;
-                  border-radius: var(--radius-sm);
-                  background: transparent;
-                  color: var(--ai-line);
-                  font: inherit;
-                  font-weight: 500;
-                  cursor: pointer;
-                "
-              >
-                Отменить
-              </button>
+              <button type="button" onClick="{{undo}}" class="toast-action">Отменить</button>
             </sc-if>
           </div>
         </sc-if>
       </div>
     </x-dc>
     <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
-      const HUES = [['var(--accent)', 'var(--accent-tint)'], ['var(--teal)', 'var(--teal-tint)'], ['var(--csv)', 'var(--csv-tint)'], ['var(--amber)', 'var(--amber-tint)'], ['var(--danger)', 'var(--danger-tint)'], ['var(--rose)', 'var(--rose-tint)'], ['var(--tag)', 'var(--tag-tint)'], ['var(--slate)', 'var(--slate-tint)']];
+      const TONES = [
+        'tone-accent',
+        'tone-teal',
+        'tone-csv',
+        'tone-amber',
+        'tone-danger',
+        'tone-rose',
+        'tone-tag',
+        'tone-slate'
+      ];
       const FOLDERS = [
-        { id: 'ml', name: 'ML-курсовая', h: 0, when: '14:20', wait: 'Аналитик ждёт подтверждения плана' },
-        { id: 'art', name: 'Статья в журнал', h: 3, when: '13:05' },
-        { id: 'dip', name: 'Диплом', h: 2, when: 'вчера' },
-        { id: 'eng', name: 'Английский B2', h: 5, when: 'пн' }
+        { id: 'ml', name: 'ML-курсовая', h: 0 },
+        { id: 'art', name: 'Статья в журнал', h: 3 },
+        { id: 'dip', name: 'Диплом', h: 2 },
+        { id: 'eng', name: 'Английский B2', h: 5 }
       ];
       const NONE = { id: 'none', name: 'Без папки', h: 7 };
       const WAITS = [
-        { id: 'w1', kind: 'chat', folder: 'ML-курсовая', when: '12 мин', title: 'Идеи для методологии', what: 'Аналитик ждёт подтверждения плана обзора', cta: 'Ответить', isErr: false },
-        { id: 'w2', kind: 'chat', folder: 'Статья в журнал', when: '1 ч', title: 'Проверка оформления по ГОСТ', what: 'Не удалось прочитать scan_2019_vak.pdf', cta: 'Открыть', isErr: true }
+        {
+          id: 'w1',
+          title: 'Идеи для методологии',
+          what: 'Аналитик ждёт подтверждения плана обзора',
+          cta: 'Ответить',
+          isErr: false
+        },
+        {
+          id: 'w2',
+          title: 'Проверка оформления по ГОСТ',
+          what: 'Не удалось прочитать scan_2019_vak.pdf',
+          cta: 'Открыть',
+          isErr: true
+        }
       ];
       const RECENT = [
         { kind: 'run', title: 'Курсовая работа (стандарт)', f: 'ml', when: 'сейчас', s: 'work' },
@@ -941,76 +898,128 @@
         { kind: 'chat', title: 'Present Perfect или Past Simple', f: 'eng', when: 'пн' },
         { kind: 'doc', title: 'План эксперимента.md', f: 'dip', when: '29 окт.' }
       ];
-      const MONTHS = ['янв.', 'февр.', 'марта', 'апр.', 'мая', 'июня', 'июля', 'авг.', 'сент.', 'окт.', 'нояб.', 'дек.'];
-      // 50 weeks × 7 days ending today (3 нояб., вт), Monday first; deterministic pseudo-random activity, quieter on weekends and in summer
-      const WEEKS = 50;
-      const CELLS = (() => {
-        const out = [], end = new Date(2026, 10, 3), start = new Date(end); start.setDate(end.getDate() - ((WEEKS - 1) * 7 + (end.getDay() + 6) % 7));
-        let seed = 11;
-        const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
-        // intensity by month: semester bursts (февр.–апр., сент.–нояб.), quiet summer and holidays
-        const MI = [0.25, 0.7, 0.9, 0.6, 0.35, 0.3, 0.08, 0.12, 0.8, 1, 0.9, 0.3];
-        let week = 0, wk = 1;
-        for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
-          const wd = (d.getDay() + 6) % 7, m = d.getMonth();
-          if (wd === 0) { week++; wk = 0.4 + rnd() * 1.1; }
-          const p = MI[m] * wk * (wd > 4 ? 0.35 : 1);
-          const n = rnd() < p * 0.85 ? Math.round(1 + rnd() * rnd() * 16 * p) : 0;
-          out.push({ n, date: d.getDate() + ' ' + MONTHS[m], m, first: d.getDate() <= 7 && wd === 0 });
-        }
-        return out;
-      })();
-      const MSHORT = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
-      const MONTH_ROW = Array.from({ length: WEEKS }, (_, w) => { const c = CELLS[w * 7]; return c && c.first ? MSHORT[c.m] : ''; });
-      const lvl = (n) => n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : n < 10 ? 3 : 4;
-      const word = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
 
       class Component extends DCLogic {
-        constructor(props) { super(props); this.state = { draft: '', where: 'none', whereOpen: false, tab: 'all', news: true, done: {}, acct: false, toast: null }; }
-        flash(t, undo) { this.setState({ toast: t }); this.undoFn = undo || null; clearTimeout(this.tt); this.tt = setTimeout(() => { this.undoFn = null; this.setState({ toast: null }); }, undo ? 6000 : 2600); }
+        constructor(props) {
+          super(props);
+          this.state = {
+            draft: '',
+            where: 'none',
+            whereOpen: false,
+            news: true,
+            done: {},
+            acct: false,
+            toast: null
+          };
+        }
+        flash(t, undo) {
+          this.setState({ toast: t });
+          this.undoFn = undo || null;
+          clearTimeout(this.tt);
+          this.tt = setTimeout(() => {
+            this.undoFn = null;
+            this.setState({ toast: null });
+          }, undo ? 6000 : 2600);
+        }
 
         renderVals() {
           const st = this.state;
-          const fOf = (id) => id === 'none' ? NONE : FOLDERS.find((f) => f.id === id);
+          const fOf = (id) => (id === 'none' ? NONE : FOLDERS.find((f) => f.id === id));
           const W = fOf(st.where);
-          const send = () => { const t = st.draft.trim(); if (!t) return; this.setState({ draft: '' }); this.flash('Чат создан в «' + W.name + '»'); };
-          const waits = WAITS.filter((w) => !st.done[w.id]).map((w) => ({ ...w, cls: 'wcard' + (w.isErr ? ' err' : ''), run: w.kind === 'run', chat: w.kind === 'chat', isWait: !w.isErr,
-            icColor: w.kind === 'run' ? 'var(--accent)' : 'var(--muted)', textColor: w.isErr ? 'var(--danger)' : 'var(--wait-ink)',
-            open: () => { this.setState({ done: { ...st.done, [w.id]: true } }); this.flash('Открыт «' + w.title.split(' · ')[0] + '»'); } }));
+          const send = () => {
+            const t = st.draft.trim();
+            if (!t) return;
+            this.setState({ draft: '' });
+            this.flash('Чат создан в «' + W.name + '»');
+          };
+          const waits = WAITS.filter((w) => !st.done[w.id]).map((w) => ({
+            ...w,
+            isWait: !w.isErr,
+            open: () => {
+              this.setState({ done: { ...st.done, [w.id]: true } });
+              this.flash('Открыт «' + w.title.split(' · ')[0] + '»');
+            }
+          }));
           const recent = RECENT.slice(0, 4).map((r) => {
             const f = fOf(r.f);
-            return { title: r.title, folder: f.name, fHue: HUES[f.h][0], when: r.when, kChat: r.kind === 'chat', kRun: r.kind === 'run', kDoc: r.kind === 'doc',
-              icColor: r.kind === 'run' ? 'var(--accent)' : r.kind === 'doc' ? 'var(--amber)' : 'var(--muted)', fw: r.s === 'new' ? 600 : 400, sWork: r.s === 'work', sNew: r.s === 'new',
-              open: () => this.flash('Открыт «' + r.title + '»') };
+            return {
+              title: r.title,
+              folder: f.name,
+              when: r.when,
+              kChat: r.kind === 'chat',
+              kRun: r.kind === 'run',
+              kDoc: r.kind === 'doc',
+              sWork: r.s === 'work',
+              sNew: r.s === 'new',
+              open: () => this.flash('Открыт «' + r.title + '»')
+            };
           });
-          const msgs = CELLS.reduce((a, c) => a + c.n, 0);
-          const cells = CELLS.map((c) => ({ cls: 'tip tip-t l' + lvl(c.n), tip: c.date + ' · ' + (c.n ? c.n + ' ' + word(c.n, 'действие', 'действия', 'действий') : 'нет активности') }));
           const h = 19;
           return {
-            onKey: (e) => { if (e.key === 'Escape') this.setState({ whereOpen: false, acct: false }); },
-            acctOpen: st.acct, toggleAcct: () => this.setState({ acct: !st.acct }), acctInit: 'Д', acctName: 'Дмитрий', acctPlan: 'Free', acctCanUp: true,
-            acctProfile: () => { this.setState({ acct: false }); this.flash('Открыт профиль'); }, acctUpgrade: () => { this.setState({ acct: false }); this.flash('Открыты тарифы'); }, acctLogout: () => { this.setState({ acct: false }); this.flash('Вы вышли из аккаунта'); },
-            greet: h < 6 ? 'Доброй ночи, Дмитрий' : h < 12 ? 'Доброе утро, Дмитрий' : h < 18 ? 'Добрый день, Дмитрий' : 'Добрый вечер, Дмитрий',
-            draft: st.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
-            onDraftKey: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } },
-            send, cantSend: !st.draft.trim(), sendBg: st.draft.trim() ? 'var(--ink)' : 'var(--line-check)',
-            where: { name: W.name, init: W.name[0], hue: HUES[W.h][0], tint: HUES[W.h][1] }, whereOpen: st.whereOpen, toggleWhere: () => this.setState({ whereOpen: !st.whereOpen }),
-            whereList: [NONE, ...FOLDERS].map((f) => ({ name: f.name, init: f.name[0], hue: HUES[f.h][0], tint: HUES[f.h][1], on: f.id === st.where, pick: () => this.setState({ where: f.id, whereOpen: false }) })),
-            hasWait: waits.length > 0, waits, waitN: String(waits.length),
-            rtabs: [['all', 'Всё'], ['chats', 'Чаты'], ['docs', 'Документы']].map(([k, l]) => ({ l, on: st.tab === k, cls: st.tab === k ? 'is-on' : '', pick: () => this.setState({ tab: k }) })),
+            onKey: (e) => {
+              if (e.key === 'Escape') this.setState({ whereOpen: false, acct: false });
+            },
+            acctOpen: st.acct,
+            toggleAcct: () => this.setState({ acct: !st.acct }),
+            acctInit: 'Д',
+            acctName: 'Дмитрий',
+            acctPlan: 'Free',
+            acctCanUp: true,
+            acctProfile: () => {
+              this.setState({ acct: false });
+              this.flash('Открыт профиль');
+            },
+            acctUpgrade: () => {
+              this.setState({ acct: false });
+              this.flash('Открыты тарифы');
+            },
+            acctLogout: () => {
+              this.setState({ acct: false });
+              this.flash('Вы вышли из аккаунта');
+            },
+            greet:
+              h < 6
+                ? 'Доброй ночи, Дмитрий'
+                : h < 12
+                  ? 'Доброе утро, Дмитрий'
+                  : h < 18
+                    ? 'Добрый день, Дмитрий'
+                    : 'Добрый вечер, Дмитрий',
+            draft: st.draft,
+            onDraft: (e) => this.setState({ draft: e.target.value }),
+            onDraftKey: (e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                send();
+              }
+            },
+            send,
+            cantSend: !st.draft.trim(),
+            where: { name: W.name, init: W.name[0], tone: TONES[W.h] },
+            whereOpen: st.whereOpen,
+            toggleWhere: () => this.setState({ whereOpen: !st.whereOpen }),
+            whereList: [NONE, ...FOLDERS].map((f) => ({
+              name: f.name,
+              init: f.name[0],
+              tone: TONES[f.h],
+              on: f.id === st.where,
+              pick: () => this.setState({ where: f.id, whereOpen: false })
+            })),
+            hasWait: waits.length > 0,
+            waits,
             recent,
-            folders: FOLDERS.map((f) => ({ name: f.name, init: f.name[0], hue: HUES[f.h][0], tint: HUES[f.h][1], when: f.when, wait: !!f.wait && !st.done.w1, waitTip: f.wait || '',
-              open: () => this.flash('Открыта папка «' + f.name + '»') })),
-            allFolders: () => this.flash('Переключатель папок · Ctrl + O'), newFolder: () => this.flash('Новая папка'),
-            cells, months: MONTH_ROW, actSum: msgs + ' ' + word(msgs, 'действие', 'действия', 'действий') + ' за год',
-            newsOn: st.news, hideNews: () => this.setState({ news: false }), readNews: () => this.flash('Открыты заметки о выпуске 0.9'),
-            toastOn: !!st.toast, toast: st.toast || '', toastUndo: !!this.undoFn, toastX: 744, undo: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); },
-            notes: [
-              { t: 'Всё вокруг нового сообщения', d: 'Приветствие и поле ввода стоят в оптическом центре экрана: главное действие — написать агенту. «Без папки ▾» решает, куда ляжет чат.' },
-              { t: 'Ждёт вас — одной строкой', d: 'Вопросы агентов и ошибки из всех папок — тихими строками прямо под полем ввода: янтарная точка или «!», что случилось, «Ответить» при наведении. Нечего ждать — строк нет.' },
-              { t: 'Немного недавнего', d: 'Четыре последних чата, запуска или документа с папкой и временем — чтобы продолжить в один клик. Полные списки остаются в боковой панели.' },
-              { t: 'Новость — пилюля над приветствием', d: 'Одна короткая строка о выпуске, скрывается навсегда. Папки, ленту новостей и активность убрал (активность — в профиле): главная — точка входа, а не витрина.' }
-            ].map((n, i) => ({ ...n, n: i + 1 }))
+            newsOn: st.news,
+            hideNews: () => this.setState({ news: false }),
+            readNews: () => this.flash('Открыты заметки о выпуске 0.9'),
+            toastOn: !!st.toast,
+            toast: st.toast || '',
+            toastUndo: !!this.undoFn,
+            undo: () => {
+              const f = this.undoFn;
+              this.undoFn = null;
+              this.setState({ toast: null });
+              if (f) f();
+            }
           };
         }
       }

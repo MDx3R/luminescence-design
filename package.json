@@ -4,6 +4,8 @@
   "type": "module",
   "description": "Снимки компонентов и макетов. Приложение здесь не собирается.",
   "scripts": {
+    "parity": "node scripts/parity.mjs",
+    "parity:ci": "sh -c 'trap \"node .agents/skills/claude-design/scripts/artifact.mjs stop .; node .agents/skills/claude-design-system/scripts/artifact.mjs stop design-system\" EXIT; node .agents/skills/claude-design/scripts/artifact.mjs open . && node .agents/skills/claude-design-system/scripts/artifact.mjs open design-system && node scripts/parity.mjs'",
     "shots": "node scripts/shots.mjs",
     "shots:ci": "sh -c 'trap \"node .agents/skills/claude-design/scripts/artifact.mjs stop .; node .agents/skills/claude-design-system/scripts/artifact.mjs stop design-system\" EXIT; node .agents/skills/claude-design/scripts/artifact.mjs open . && node .agents/skills/claude-design-system/scripts/artifact.mjs open design-system && node scripts/shots.mjs'"
   },

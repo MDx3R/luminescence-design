@@ -19,9 +19,9 @@
             margin: 0;
             background: var(--bg);
             color: var(--ink);
-            font-family: Inter, system-ui, sans-serif;
-            font-size: 16px;
-            line-height: 1.5;
+            font-family: var(--font-sans);
+            font-size: var(--text-base);
+            line-height: var(--leading-normal);
           }
           a {
             color: var(--accent-ink);
@@ -29,110 +29,11 @@
           button {
             font-family: inherit;
           }
-          .cfm-shell {
-            position: relative;
-            outline: none;
-            display: flex;
-            width: 1440px;
-            height: 900px;
-            overflow: hidden;
-            background: var(--bg);
-            color: var(--ink);
-          }
-          .cfm-rail {
-            flex: 0 0 var(--rail-w);
-            height: 900px;
-            box-sizing: border-box;
-            padding: var(--space-2\.5) 0;
-            border-right: 1px solid var(--line);
-            border-radius: 0;
-          }
-          .cfm-logo {
-            width: var(--icon-sm);
-            height: var(--icon-sm);
-            border-radius: var(--radius-pill);
-            background: var(--accent);
-            box-shadow: var(--shadow-logo);
-          }
-          .cfm-main {
-            position: relative;
-            flex: 1 1 0;
-            min-width: 0;
-            height: 900px;
-            display: flex;
-            flex-direction: column;
-            background: var(--bg);
-          }
-          .cfm-crumb {
-            min-width: 0;
-            margin-left: var(--space-1);
-            display: inline-flex;
-            align-items: center;
-            font-size: 16px;
-            line-height: 1.4;
-            white-space: nowrap;
-            overflow: hidden;
-          }
-          .cfm-crumb-root {
-            color: var(--subtle);
-          }
-          .cfm-crumb-sep {
-            margin: 0 var(--space-2);
-            color: var(--faint);
-          }
-          .cfm-crumb-icon {
-            display: inline-flex;
-            flex: none;
-            margin-right: var(--space-2);
-            color: var(--muted);
-          }
-          .cfm-crumb-name {
-            font-weight: 500;
-            overflow: hidden;
-            text-overflow: ellipsis;
-          }
-          .cfm-scroll {
-            flex: 1 1 0;
-            min-height: 0;
-            overflow-y: auto;
-          }
-          .cfm-col {
-            max-width: var(--column-w);
-            margin: 0 auto;
-            padding: var(--space-6);
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-6);
-          }
-          .cfm-dline {
-            display: flex;
-            align-items: center;
-            gap: var(--space-2);
-            font-size: 14px;
-            line-height: 1.4;
-            color: var(--subtle);
-          }
-          .cfm-dock {
-            flex: none;
-            padding: 0 var(--space-6) var(--space-4);
-            background: var(--bg);
-          }
-          .cfm-dock-inner {
-            max-width: var(--column-w);
-            margin: 0 auto;
-          }
-          .cfm-toast {
-            position: absolute;
-            bottom: var(--space-6);
-            transform: translateX(-50%);
-            z-index: 90;
-            white-space: nowrap;
-          }
         </style>
       </helmet>
-      <div onKeyDown="{{onKey}}" tabindex="-1" class="cfm-shell">
+      <div onKeyDown="{{onKey}}" tabindex="-1" class="app-shell">
         <!-- ТУЛБАР -->
-        <nav class="rail cfm-rail" aria-label="Основные разделы">
+        <nav class="rail app-rail" aria-label="Основные разделы">
           <button
             type="button"
             class="icon-btn icon-btn-toolbar tip tip-r"
@@ -140,7 +41,7 @@
             aria-label="Главная"
             aria-pressed="false"
           >
-            <span class="cfm-logo" aria-hidden="true"></span>
+            <span class="rail-logo" aria-hidden="true"></span>
           </button>
           <button
             type="button"
@@ -241,43 +142,44 @@
               />
             </svg>
           </button>
-          <div style="flex: 1 1 0"></div>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Настройки"
-            aria-label="Настройки"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+          <div class="rail-foot">
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Настройки"
+              aria-label="Настройки"
+              aria-pressed="false"
             >
-              <path
-                d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
-              />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Аккаунт"
-            aria-label="Аккаунт"
-          >
-            <span class="tile tile-md rail-avatar">Д</span>
-          </button>
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+                />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Аккаунт"
+              aria-label="Аккаунт"
+            >
+              <span class="tile tile-sm rail-avatar">Д</span>
+            </button>
+          </div>
         </nav>
 
-        <main class="cfm-main" aria-label="Чат">
+        <main class="app-main is-bg" aria-label="Чат">
           <header class="wh">
             <button
               type="button"
@@ -303,10 +205,10 @@
                 <path d="M9 3v18" />
               </svg>
             </button>
-            <span class="cfm-crumb">
-              <span class="cfm-crumb-root">ML-курсовая</span>
-              <span class="cfm-crumb-sep" aria-hidden="true">/</span>
-              <span class="cfm-crumb-icon" aria-hidden="true">
+            <span class="wh-path">
+              <span class="wh-scope">ML-курсовая</span>
+              <span class="wh-sep" aria-hidden="true">/</span>
+              <span class="wh-name">
                 <svg
                   class="icon"
                   width="18"
@@ -317,25 +219,24 @@
                   stroke-width="var(--stroke-18)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
+                  aria-hidden="true"
                 >
                   <path
                     d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
                   />
                 </svg>
+                <span class="wh-name-text">Свежие работы и чистка папки</span>
               </span>
-              <span class="cfm-crumb-name">Свежие работы и чистка папки</span>
             </span>
             <sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
               <span
-                class="tip tip-b"
+                class="wh-status tip tip-b"
                 data-tip="Ждёт вашего разрешения"
                 aria-label="Ждёт вашего разрешения"
-                style="display: inline-flex; align-items: center; justify-content: center"
               >
-                <span class="ask-wait"></span>
+                <span class="status-dot is-wait" aria-hidden="true"></span>
               </span>
             </sc-if>
-            <div style="flex: 1 1 0"></div>
             <button
               type="button"
               class="icon-btn tip tip-bl"
@@ -361,17 +262,17 @@
             </button>
           </header>
 
-          <div class="cfm-scroll">
-            <div class="cfm-col">
-              <div class="msg msg-user">
+          <div class="chat-scroll">
+            <div class="chat-col">
+              <article class="msg msg-user">
                 Найди свежие работы для заметок и убери из папки устаревшие черновики
-              </div>
+              </article>
 
-              <div class="msg msg-assistant">
+              <article class="msg msg-assistant">
                 <div class="msg-head">
                   <span class="tile tile-sm tone-wait" aria-hidden="true">А</span>
                   <strong>Аналитик литературы</strong>
-                  <span class="msg-when">Sonnet 5.5</span>
+                  <span>Sonnet 5.5</span>
                 </div>
                 <div class="msg-trace">
                   <button type="button" class="msg-trace-btn" aria-expanded="false">
@@ -400,43 +301,38 @@
                     черновики.
                   </p>
                   <sc-for list="{{dlines}}" as="dl" hint-placeholder-count="1">
-                    <div class="cfm-dline">
+                    <div class="msg-dline">
                       <sc-if value="{{dl.ok}}" hint-placeholder-val="{{ true }}">
-                        <span
-                          style="display: inline-flex; color: var(--success)"
+                        <svg
+                          class="icon is-ok"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
                           aria-hidden="true"
                         >
-                          <svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          >
-                            <path d="m5 12 4.5 4.5L19 7" />
-                          </svg>
-                        </span>
+                          <path d="m5 12 4.5 4.5L19 7" />
+                        </svg>
                       </sc-if>
                       <sc-if value="{{dl.no}}" hint-placeholder-val="{{ false }}">
-                        <span style="display: inline-flex; color: var(--subtle)" aria-hidden="true">
-                          <svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          >
-                            <path d="M7 7l10 10M17 7 7 17" />
-                          </svg>
-                        </span>
+                        <svg
+                          class="icon is-no"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M7 7l10 10M17 7 7 17" />
+                        </svg>
                       </sc-if>
                       <span>{{dl.t}}</span>
                       <sc-if value="{{dl.undo}}" hint-placeholder-val="{{ false }}">
@@ -455,10 +351,10 @@
                   </sc-if>
                   <sc-if value="{{working}}" hint-placeholder-val="{{ false }}">
                     <div class="msg-trace">
-                      <div class="msg-trace-btn">
+                      <button type="button" class="msg-trace-btn">
                         <span class="spin" aria-hidden="true"></span>
                         <span class="msg-trace-label">{{workTxt}}</span>
-                      </div>
+                      </button>
                     </div>
                   </sc-if>
                   <sc-if value="{{doneOn}}" hint-placeholder-val="{{ false }}">
@@ -470,150 +366,123 @@
                     </div>
                   </sc-if>
                 </div>
-              </div>
+              </article>
             </div>
           </div>
 
-          <div class="cfm-dock">
-            <div class="cfm-dock-inner">
+          <div class="chat-dock">
+            <div class="chat-dock-inner">
               <!-- ЗАПРОС РАЗРЕШЕНИЯ -->
               <sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
                 <sc-for list="{{reqs}}" as="r" hint-placeholder-count="1">
                   <div class="dialog ask-card" role="alertdialog" aria-label="{{r.title}}">
-                    <div>
-                      <div class="ask-head">
-                        <span class="ask-lead">
-                          <span class="ask-wait" aria-hidden="true"></span>
-                          <span class="ask-meta">Нужно разрешение</span>
-                        </span>
-                        <sc-if value="{{many}}" hint-placeholder-val="{{ true }}">
-                          <span class="ask-pager">
-                            <button
-                              onClick="{{prev}}"
-                              disabled="{{noPrev}}"
-                              class="{{prevCls}}"
-                              type="button"
-                              data-tip="Предыдущий запрос"
-                              aria-label="Предыдущий запрос"
-                            >
-                              <svg
-                                class="icon"
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="var(--stroke-12)"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <path d="m15 18-6-6 6-6" />
-                              </svg>
-                            </button>
-                            <span class="ask-meta">{{stepTxt}}</span>
-                            <button
-                              onClick="{{next}}"
-                              disabled="{{noNext}}"
-                              class="{{nextCls}}"
-                              type="button"
-                              data-tip="Следующий запрос"
-                              aria-label="Следующий запрос"
-                            >
-                              <svg
-                                class="icon"
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="var(--stroke-12)"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <path d="m9 18 6-6-6-6" />
-                              </svg>
-                            </button>
-                          </span>
-                        </sc-if>
-                      </div>
-                      <div class="perm-body">
-                        <span class="tile tile-lg {{r.tileCls}}" aria-hidden="true">
-                          <sc-if value="{{r.iWeb}}" hint-placeholder-val="{{ true }}">
+                    <div class="ask-head">
+                      <span class="ask-lead">
+                        <span class="ask-wait" aria-hidden="true"></span>
+                        <span class="ask-meta">Нужно разрешение</span>
+                      </span>
+                      <sc-if value="{{many}}" hint-placeholder-val="{{ true }}">
+                        <div class="ask-pager">
+                          <button
+                            onClick="{{prev}}"
+                            disabled="{{noPrev}}"
+                            class="{{prevCls}}"
+                            type="button"
+                            data-tip="Предыдущий запрос"
+                            aria-label="Предыдущий запрос"
+                          >
                             <svg
                               class="icon"
-                              width="18"
-                              height="18"
+                              width="12"
+                              height="12"
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="var(--stroke-18)"
+                              stroke-width="var(--stroke-12)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
+                              aria-hidden="true"
                             >
-                              <circle cx="12" cy="12" r="10" />
-                              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                              <path d="M2 12h20" />
+                              <path d="m15 18-6-6 6-6" />
                             </svg>
-                          </sc-if>
-                          <sc-if value="{{r.iDel}}" hint-placeholder-val="{{ false }}">
+                          </button>
+                          <span class="ask-meta">{{stepTxt}}</span>
+                          <button
+                            onClick="{{next}}"
+                            disabled="{{noNext}}"
+                            class="{{nextCls}}"
+                            type="button"
+                            data-tip="Следующий запрос"
+                            aria-label="Следующий запрос"
+                          >
                             <svg
                               class="icon"
-                              width="18"
-                              height="18"
+                              width="12"
+                              height="12"
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              stroke-width="var(--stroke-18)"
+                              stroke-width="var(--stroke-12)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
+                              aria-hidden="true"
                             >
-                              <path d="M10 11v6" />
-                              <path d="M14 11v6" />
-                              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                              <path d="M3 6h18" />
-                              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                              <path d="m9 18 6-6-6-6" />
                             </svg>
-                          </sc-if>
-                        </span>
-                        <div class="perm-copy">
-                          <h2 class="perm-title">{{r.title}}</h2>
-                          <sc-if value="{{r.hasSub}}" hint-placeholder-val="{{ true }}">
-                            <span class="perm-sub">{{r.sub}}</span>
-                          </sc-if>
-                        </div>
-                      </div>
-                      <sc-if value="{{r.hasFiles}}" hint-placeholder-val="{{ false }}">
-                        <div class="perm-files">
-                          <sc-for list="{{r.files}}" as="f" hint-placeholder-count="2">
-                            <button type="button" class="row {{f.cls}}">
-                              <svg
-                                class="icon"
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="var(--stroke-16)"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <path
-                                  d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
-                                />
-                                <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-                              </svg>
-                              <span class="row-title">{{f.n}}</span>
-                              <span class="row-meta">{{f.m}}</span>
-                            </button>
-                          </sc-for>
+                          </button>
                         </div>
                       </sc-if>
-                      <div class="{{footCls}}">
-                        <label class="perm-note">
-                          <span class="perm-pen" aria-hidden="true">
+                    </div>
+                    <div class="perm-body">
+                      <span class="tile tile-md {{r.tileCls}}" aria-hidden="true">
+                        <sc-if value="{{r.iWeb}}" hint-placeholder-val="{{ true }}">
+                          <svg
+                            class="icon"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-16)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                            <path d="M2 12h20" />
+                          </svg>
+                        </sc-if>
+                        <sc-if value="{{r.iDel}}" hint-placeholder-val="{{ false }}">
+                          <svg
+                            class="icon"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-16)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M10 11v6" />
+                            <path d="M14 11v6" />
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                            <path d="M3 6h18" />
+                            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                          </svg>
+                        </sc-if>
+                      </span>
+                      <div class="perm-copy">
+                        <h2 class="perm-title">{{r.title}}</h2>
+                        <sc-if value="{{r.hasSub}}" hint-placeholder-val="{{ true }}">
+                          <span class="perm-sub">{{r.sub}}</span>
+                        </sc-if>
+                      </div>
+                    </div>
+                    <sc-if value="{{r.hasFiles}}" hint-placeholder-val="{{ false }}">
+                      <div class="perm-files">
+                        <sc-for list="{{r.files}}" as="f" hint-placeholder-count="2">
+                          <button type="button" class="row">
                             <svg
                               class="icon"
                               width="16"
@@ -624,53 +493,78 @@
                               stroke-width="var(--stroke-16)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
+                              aria-hidden="true"
                             >
                               <path
-                                d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                                d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
                               />
-                              <path d="m15 5 4 4" />
+                              <path d="M14 2v4a2 2 0 0 0 2 2h4" />
                             </svg>
-                          </span>
-                          <textarea
-                            rows="1"
-                            value="{{alt}}"
-                            onChange="{{onAlt}}"
-                            onKeyDown="{{onAltKey}}"
-                            placeholder="Или скажите, что сделать иначе…"
-                            aria-label="Свой вариант"
-                            class="perm-input"
-                          ></textarea>
-                        </label>
-                        <div class="perm-actions">
-                          <button
-                            onClick="{{reject}}"
-                            class="btn btn-quiet tip tip-t"
-                            type="button"
-                            data-tip="Esc"
-                          >
-                            Отклонить
+                            <span class="row-title">{{f.n}}</span>
+                            <span class="row-meta">{{f.m}}</span>
                           </button>
-                          <sc-if value="{{r.safe}}" hint-placeholder-val="{{ true }}">
-                            <button
-                              onClick="{{allow}}"
-                              class="btn btn-fill tip tip-t"
-                              type="button"
-                              data-tip="Enter"
-                            >
-                              {{r.allow}}
-                            </button>
-                          </sc-if>
-                          <sc-if value="{{r.danger}}" hint-placeholder-val="{{ false }}">
-                            <button
-                              onClick="{{allow}}"
-                              class="btn btn-danger-fill tip tip-t"
-                              type="button"
-                              data-tip="Enter"
-                            >
-                              {{r.allow}}
-                            </button>
-                          </sc-if>
-                        </div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                    <div class="{{footCls}}">
+                      <div class="perm-note">
+                        <span class="perm-pen" aria-hidden="true">
+                          <svg
+                            class="icon"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-16)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path
+                              d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                            />
+                            <path d="m15 5 4 4" />
+                          </svg>
+                        </span>
+                        <textarea
+                          rows="1"
+                          value="{{alt}}"
+                          onChange="{{onAlt}}"
+                          onKeyDown="{{onAltKey}}"
+                          placeholder="Или скажите, что сделать иначе…"
+                          aria-label="Свой вариант"
+                          class="perm-input"
+                        ></textarea>
+                      </div>
+                      <div class="perm-actions">
+                        <button
+                          onClick="{{reject}}"
+                          class="btn btn-quiet tip tip-t"
+                          type="button"
+                          data-tip="Esc"
+                        >
+                          Отклонить
+                        </button>
+                        <sc-if value="{{r.safe}}" hint-placeholder-val="{{ true }}">
+                          <button
+                            onClick="{{allow}}"
+                            class="btn btn-fill tip tip-t"
+                            type="button"
+                            data-tip="Enter"
+                          >
+                            {{r.allow}}
+                          </button>
+                        </sc-if>
+                        <sc-if value="{{r.danger}}" hint-placeholder-val="{{ false }}">
+                          <button
+                            onClick="{{allow}}"
+                            class="btn btn-danger-fill tip tip-t"
+                            type="button"
+                            data-tip="Enter"
+                          >
+                            {{r.allow}}
+                          </button>
+                        </sc-if>
                       </div>
                     </div>
                   </div>
@@ -689,7 +583,7 @@
                   <div class="composer-bar">
                     <button
                       type="button"
-                      class="icon-btn tip tip-t"
+                      class="icon-btn icon-btn-sm tip tip-t"
                       data-tip="Прикрепить документ или файл"
                       aria-label="Прикрепить документ или файл"
                     >
@@ -710,7 +604,7 @@
                         />
                       </svg>
                     </button>
-                    <button type="button" class="chip composer-chip">
+                    <button type="button" class="composer-chip">
                       <svg
                         class="icon composer-book"
                         width="16"
@@ -745,7 +639,7 @@
                       </svg>
                     </button>
                     <span class="composer-right">
-                      <button type="button" class="chip composer-chip is-muted">
+                      <button type="button" class="composer-chip is-muted">
                         <span class="tile tile-xs tone-accent" aria-hidden="true">У</span>
                         <span>Универсальный</span>
                         <svg
@@ -764,7 +658,7 @@
                         </svg>
                       </button>
                       <span class="divider-v" aria-hidden="true"></span>
-                      <button type="button" class="chip composer-chip is-auto">
+                      <button type="button" class="composer-chip is-auto">
                         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                           <path
                             d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
@@ -772,6 +666,43 @@
                           />
                         </svg>
                         <span>Auto</span>
+                        <svg
+                          class="icon"
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-12)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        class="icon-btn icon-btn-sm tip tip-t"
+                        data-tip="Голосовой ввод"
+                        aria-label="Голосовой ввод"
+                      >
+                        <svg
+                          class="icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M12 19v3" />
+                          <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                          <rect x="9" y="2" width="6" height="13" rx="3" />
+                        </svg>
                       </button>
                       <button
                         type="button"
@@ -803,7 +734,7 @@
         </main>
 
         <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
-          <div class="toast cfm-toast" style="left: {{toastX}}px" role="status">
+          <div class="toast screen-toast" role="status">
             <span>{{toast}}</span>
           </div>
         </sc-if>
@@ -862,6 +793,10 @@
         }
         function glide(dx, dy, h0, h1) {
           cancelAnimationFrame(job);
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            release();
+            return;
+          }
           foot._gliding = true;
           acts.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
           foot.style.overflow = 'hidden';
@@ -887,12 +822,12 @@
           var first = animate ? acts.getBoundingClientRect() : null;
           foot.classList.toggle('is-filled', filled);
           grow();
+          if (!first) return;
           foot.style.alignItems = 'flex-start';
           foot.style.alignContent = 'flex-start';
           mine.style.flexShrink = '0';
           acts.style.flexShrink = '0';
           var h1 = foot.getBoundingClientRect().height;
-          if (!first) return;
           var last = acts.getBoundingClientRect();
           glide(Math.round(first.left - last.left), Math.round(first.top - last.top), h0, h1);
         }
@@ -940,12 +875,12 @@
             doneTxt: delOk ? 'Готово: заметки обновлены, черновики в корзине.' : 'Готово: заметки обновлены, черновики оставил на месте.',
             restoreFiles: () => { this.setState({ restored: true }); this.flash('2 файла возвращены в папку'); },
             many: REQS.length > 1, stepTxt: (st.step + 1) + ' из ' + REQS.length,
-            noPrev: st.step === 0, prevCls: 'icon-btn tip tip-t',
-            noNext: !(st.step < REQS.length - 1 && st.dec[r.k]), nextCls: 'icon-btn tip tip-t',
+            noPrev: st.step === 0, prevCls: 'icon-btn icon-btn-sm tip tip-t',
+            noNext: !(st.step < REQS.length - 1 && st.dec[r.k]), nextCls: 'icon-btn icon-btn-sm tip tip-t',
             prev: () => { if (st.step > 0) { clearTimeout(this.wt); this.setState({ step: st.step - 1, phase: 'ask' }); } },
             next: () => { if (st.step < REQS.length - 1 && st.dec[r.k]) { clearTimeout(this.wt); this.setState({ step: st.step + 1, phase: 'ask' }); } },
             footCls: 'perm-foot' + (alt ? ' is-filled' : ''),
-            reqs: [{ ...r, hasSub: !!r.sub, hasFiles: !!r.files, files: (r.files || []).map((f, i) => ({ n: f.n, m: f.m, cls: i === 0 ? 'is-on' : '' })), sub: r.sub || '', safe: !r.danger, iWeb: !!r.iWeb, iDel: !!r.iDel, tileCls: r.danger ? 'tone-pdf' : 'tone-info' }],
+            reqs: [{ ...r, hasSub: !!r.sub, hasFiles: !!r.files, files: (r.files || []).map((f) => ({ n: f.n, m: f.m })), sub: r.sub || '', safe: !r.danger, iWeb: !!r.iWeb, iDel: !!r.iDel, tileCls: r.danger ? 'tone-pdf' : 'tone-info' }],
             alt: st.alt,
             onAlt: (e) => this.setState({ alt: e.target.value }),
             onAltKey: (e) => { if (e.key !== 'Enter') return; e.preventDefault(); const v = (e.target.value || '').trim(); if (v) decide('alt', v); },
@@ -958,7 +893,7 @@
               if (tag === 'INPUT' || tag === 'TEXTAREA') return;
               if (e.key === 'Enter') { e.preventDefault(); decide('ok'); }
             },
-            toastOn: !!st.toast, toast: st.toast || '', toastUndo: !!this.undoFn, toastX: 744, undo: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); }
+            toastOn: !!st.toast, toast: st.toast || '', toastUndo: !!this.undoFn, undo: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); }
           };
         }
       }

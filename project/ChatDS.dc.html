@@ -15,13 +15,15 @@
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
         />
         <style>
+          html,
           body {
+            height: 100%;
             margin: 0;
             background: var(--bg);
             color: var(--ink);
-            font-family: Inter, system-ui, sans-serif;
-            font-size: 16px;
-            line-height: 1.5;
+            font-family: var(--font-sans);
+            font-size: var(--text-base);
+            line-height: var(--leading-normal);
           }
           a {
             color: var(--accent-ink);
@@ -29,211 +31,8 @@
           button {
             font-family: inherit;
           }
-          .chat-shell {
-            position: relative;
-            display: flex;
-            width: 1440px;
-            height: 900px;
-            overflow: hidden;
-            background: var(--bg);
-            color: var(--ink);
-          }
-          .chat-rail {
-            flex: 0 0 var(--rail-w);
-            height: 900px;
-            box-sizing: border-box;
-            padding: var(--space-2\.5) 0;
-            border-right: 1px solid var(--line);
-            border-radius: 0;
-          }
-          .chat-logo {
-            width: var(--icon-sm);
-            height: var(--icon-sm);
-            border-radius: var(--radius-pill);
-            background: var(--accent);
-            box-shadow: var(--shadow-logo);
-          }
-          .chat-main {
-            flex: 1 1 0;
-            min-width: 0;
-            height: 900px;
-            display: flex;
-            flex-direction: column;
-            background: var(--bg);
-          }
-          .chat-crumb {
-            min-width: 0;
-            margin-left: var(--space-1);
-            display: inline-flex;
-            align-items: center;
-            font-size: 16px;
-            line-height: 1.4;
-            white-space: nowrap;
-            overflow: hidden;
-          }
-          .chat-crumb-root {
-            color: var(--subtle);
-          }
-          .chat-crumb-sep {
-            margin: 0 var(--space-2);
-            color: var(--faint);
-          }
-          .chat-crumb-icon {
-            display: inline-flex;
-            flex: none;
-            margin-right: var(--space-2);
-            color: var(--muted);
-          }
-          .chat-crumb-name {
-            font-weight: 500;
-            overflow: hidden;
-            text-overflow: ellipsis;
-          }
-          .chat-scroll {
-            flex: 1 1 0;
-            min-height: 0;
-            overflow-y: auto;
-            scrollbar-gutter: stable;
-          }
-          .chat-col {
-            max-width: var(--column-w);
-            margin: 0 auto;
-            padding: var(--space-4) var(--space-6) var(--space-6);
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-8);
-          }
-          .chat-quote {
-            margin: 0;
-            padding: var(--space-1) 0 var(--space-1) var(--space-4);
-            border-left: var(--focus-ring) solid var(--line-strong);
-            color: var(--ink);
-          }
-          .cite-h {
-            position: relative;
-            display: inline-flex;
-            vertical-align: 1px;
-          }
-          .cite-h > .cite-card {
-            display: none;
-            position: absolute;
-            z-index: 70;
-            left: 0;
-            bottom: calc(100% + var(--space-1\.5));
-            width: var(--panel-w);
-          }
-          .cite-h:hover > .cite-card,
-          .cite-h:focus-within > .cite-card {
-            display: block;
-          }
-          .chat-step-dot {
-            width: var(--tile-24);
-            height: var(--tile-24);
-            flex: none;
-            border-radius: var(--radius-pill);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-          }
-          .chat-step-detail {
-            margin: var(--space-1\.5) 0 0;
-            padding: var(--space-2) var(--space-2\.5);
-            border-radius: var(--radius-md);
-            background: var(--fill);
-            font-family: "JetBrains Mono", ui-monospace, monospace;
-            font-size: 12px;
-            line-height: 1.5;
-            color: var(--muted);
-            white-space: pre-wrap;
-          }
-          .chat-info {
-            border: 1px solid var(--line);
-            border-radius: var(--radius-lg);
-            background: var(--surface);
-            font-size: 14px;
-            line-height: 1.4;
-            color: var(--ink);
-          }
-          .chat-info-head {
-            display: flex;
-            align-items: center;
-            gap: var(--space-2);
-            padding: var(--space-3) var(--space-2\.5) 0 var(--space-4);
-          }
-          .chat-info-kpis {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: var(--space-4);
-            padding: var(--space-3) var(--space-4) var(--space-4);
-          }
-          .chat-info-split {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: var(--space-6);
-            padding: var(--space-4);
-            border-top: 1px solid var(--fill);
-          }
-          .chat-bar {
-            display: flex;
-            gap: var(--space-0\.5);
-            height: var(--space-1\.5);
-          }
-          .chat-bar-part {
-            min-width: 3px;
-            border-radius: var(--radius-xs);
-          }
-          .chat-follow {
-            display: flex;
-            flex-direction: column;
-            max-width: 560px;
-          }
-          .chat-fu {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: var(--space-2);
-            width: 100%;
-            min-height: var(--control-md);
-            padding: var(--space-1\.5) var(--space-2) var(--space-1\.5) var(--space-6);
-            border: 0;
-            border-radius: var(--radius-md);
-            background: transparent;
-            color: var(--ink);
-            font-size: 14px;
-            line-height: 1.4;
-            text-align: left;
-            cursor: pointer;
-          }
-          .chat-fu:hover {
-            background: var(--hover);
-          }
-          .chat-fu-elbow {
-            position: absolute;
-            left: var(--space-2);
-            top: 0;
-            width: var(--space-3);
-            height: 50%;
-            border-left: 1px solid var(--line-control);
-            border-bottom: 1px solid var(--line-control);
-            border-bottom-left-radius: var(--radius-sm);
-          }
-          .chat-fu-cont {
-            position: absolute;
-            left: var(--space-2);
-            top: 50%;
-            bottom: 0;
-            width: 1px;
-            background: var(--line-control);
-          }
-          .chat-dock {
-            flex: none;
-            background: var(--bg);
-            padding: 0 var(--space-6) var(--space-4);
-          }
           .chat-dock-inner {
             position: relative;
-            max-width: var(--column-w);
-            margin: 0 auto;
           }
           .chat-composer-pop {
             position: absolute;
@@ -241,222 +40,178 @@
             bottom: calc(100% + var(--space-2));
             z-index: 40;
           }
+          .chat-hash-pop {
+            width: var(--comment-w);
+          }
           .chat-model-pop {
             position: absolute;
             right: var(--space-10);
             bottom: calc(100% - var(--space-10));
             z-index: 40;
           }
-          .chat-mirror-wrap {
-            position: relative;
-            display: block;
-            padding: var(--space-3) var(--space-4) var(--space-1);
-          }
-          .chat-mirror {
-            position: absolute;
-            inset: var(--space-3) var(--space-4) var(--space-1);
-            font: inherit;
-            font-size: 16px;
-            line-height: 1.5;
-            white-space: pre-wrap;
-            word-break: break-word;
-            pointer-events: none;
-          }
-          .chat-mirror-ta {
-            position: relative;
-            width: 100%;
-            resize: none;
-            border: 0;
-            outline: none;
-            padding: 0;
-            background: transparent;
-            color: transparent;
-            caret-color: var(--ink);
-            font: inherit;
-            font-size: 16px;
-            line-height: 1.5;
-          }
-          .chat-mirror-ta::placeholder {
-            color: var(--faint);
-            opacity: 1;
-          }
-          .chat-panel {
-            flex: 0 0 var(--panel-w);
-            height: 900px;
-          }
-          .chat-panel-scroll {
+          .picker-search-label {
             flex: 1 1 0;
-            min-height: 0;
-            overflow-y: auto;
-            padding: var(--space-4);
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-4);
+            font-size: var(--text-xs);
+            color: var(--subtle);
           }
-          .chat-panel-mod {
-            display: flex;
-            align-items: center;
-            gap: var(--space-2);
-            margin-top: var(--space-3);
-            padding: var(--space-2) var(--space-2) var(--space-2) var(--space-2\.5);
-            border-radius: var(--radius-md);
-            background: var(--wait-tint);
-            font-size: 12px;
-            color: var(--wait-ink);
-          }
-          .num {
+          .picker-search-count {
+            font-size: var(--text-xs);
+            color: var(--subtle);
             font-variant-numeric: tabular-nums;
           }
         </style>
       </helmet>
-      <div class="chat-shell">
+      <div class="app-shell">
         <!-- ТУЛБАР -->
-        <nav class="rail chat-rail" aria-label="Основные разделы">
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Главная"
-            aria-label="Главная"
-            aria-pressed="false"
-          >
-            <span class="chat-logo" aria-hidden="true"></span>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Папки и чаты"
-            aria-label="Папки и чаты"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+        <nav class="rail app-rail" aria-label="Основные разделы">
+          <div class="rail-nav">
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Главная"
+              aria-label="Главная"
+              aria-pressed="false"
             >
-              <path
-                d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"
-              />
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Мои агенты"
-            aria-label="Мои агенты"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+              <span class="rail-logo" aria-hidden="true"></span>
+            </button>
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Папки и чаты"
+              aria-label="Папки и чаты"
+              aria-pressed="false"
             >
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-              <path d="M16 3.128a4 4 0 0 1 0 7.744" />
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-              <circle cx="9" cy="7" r="4" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Библиотека агентов"
-            aria-label="Библиотека агентов"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Мои агенты"
+              aria-label="Мои агенты"
+              aria-pressed="false"
             >
-              <rect width="7" height="7" x="3" y="3" rx="1" />
-              <rect width="7" height="7" x="14" y="3" rx="1" />
-              <rect width="7" height="7" x="14" y="14" rx="1" />
-              <rect width="7" height="7" x="3" y="14" rx="1" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Источники"
-            aria-label="Источники"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <circle cx="9" cy="7" r="4" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Библиотека агентов"
+              aria-label="Библиотека агентов"
+              aria-pressed="false"
             >
-              <path d="M12 7v14" />
-              <path
-                d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-              />
-            </svg>
-          </button>
-          <div style="flex: 1 1 0"></div>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Настройки"
-            aria-label="Настройки"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Источники"
+              aria-label="Источники"
+              aria-pressed="false"
             >
-              <path
-                d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
-              />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Аккаунт"
-            aria-label="Аккаунт"
-          >
-            <span class="tile tile-md rail-avatar">Д</span>
-          </button>
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 7v14" />
+                <path
+                  d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="rail-foot">
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Настройки"
+              aria-label="Настройки"
+              aria-pressed="false"
+            >
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+                />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Аккаунт"
+              aria-label="Аккаунт"
+            >
+              <span class="tile tile-sm rail-avatar">Д</span>
+            </button>
+          </div>
         </nav>
 
-        <main class="chat-main">
+        <main class="app-main is-bg">
           <!-- Шапка чата -->
           <header class="wh">
             <button
@@ -482,29 +237,29 @@
                 <path d="M9 3v18" />
               </svg>
             </button>
-            <span class="chat-crumb">
-              <span class="chat-crumb-root">Без папки</span>
-              <span class="chat-crumb-sep" aria-hidden="true">/</span>
-              <span class="chat-crumb-icon" aria-hidden="true">
+            <span class="wh-path">
+              <span class="wh-scope">Без папки</span>
+              <span class="wh-sep" aria-hidden="true">/</span>
+              <span class="wh-name">
                 <svg
                   class="icon"
-                  width="18"
-                  height="18"
+                  width="16"
+                  height="16"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="var(--stroke-18)"
+                  stroke-width="var(--stroke-16)"
                   stroke-linecap="round"
                   stroke-linejoin="round"
+                  aria-hidden="true"
                 >
                   <path
                     d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
                   />
                 </svg>
+                <span class="wh-name-text">Как оформить список литературы</span>
               </span>
-              <span class="chat-crumb-name">Как оформить список литературы</span>
             </span>
-            <div style="flex: 1 1 0"></div>
             <button
               type="button"
               onClick="{{toggleSettings}}"
@@ -542,12 +297,7 @@
                 <sc-if value="{{m.isBot}}" hint-placeholder-val="{{ false }}">
                   <div class="msg msg-assistant">
                     <div class="msg-head">
-                      <span
-                        class="tile tile-sm"
-                        style="background: var(--hover); color: var(--ink)"
-                        aria-hidden="true"
-                        >У</span
-                      >
+                      <span class="tile tile-sm tone-neutral" aria-hidden="true">У</span>
                       <strong>Универсальный</strong>
                       <span class="tip tip-b" data-tip="{{m.modelTip}}">{{m.model}}</span>
                       <sc-if value="{{m.done}}" hint-placeholder-val="{{ true }}">
@@ -588,7 +338,7 @@
                         <span class="msg-trace-meta">{{m.rzMeta}}</span>
                         <span class="msg-dots" aria-hidden="true">
                           <sc-for list="{{m.kindDots}}" as="kd" hint-placeholder-count="4">
-                            <span class="msg-kdot" style="background: {{kd.bg}}; color: {{kd.fg}}">
+                            <span class="msg-kdot {{kd.tone}}">
                               <sc-if value="{{kd.i_route}}" hint-placeholder-val="{{ false }}">
                                 <svg
                                   class="icon"
@@ -704,11 +454,7 @@
                         <ol class="msg-steps">
                           <sc-for list="{{m.steps}}" as="st" hint-placeholder-count="4">
                             <li class="msg-step">
-                              <span
-                                class="chat-step-dot"
-                                style="background: {{st.ibg}}; color: {{st.ifg}}; box-shadow: {{st.ring}}"
-                                aria-hidden="true"
-                              >
+                              <span class="msg-kdot {{st.tone}} {{st.liveCls}}" aria-hidden="true">
                                 <sc-if value="{{st.i_route}}" hint-placeholder-val="{{ false }}">
                                   <svg
                                     class="icon"
@@ -822,15 +568,14 @@
                                   type="button"
                                   onClick="{{st.toggle}}"
                                   aria-expanded="{{st.open}}"
-                                  class="btn btn-quiet tip tip-r"
+                                  class="msg-step-btn tip tip-r"
                                   data-tip="{{st.tip}}"
-                                  style="justify-content: flex-start; height: auto; padding: 0"
                                 >
                                   <span class="msg-step-lab">{{st.label}}</span>
                                 </button>
                                 <span class="msg-step-sub">{{st.sub}}</span>
                                 <sc-if value="{{st.open}}" hint-placeholder-val="{{ false }}">
-                                  <pre class="chat-step-detail">{{st.detail}}</pre>
+                                  <pre class="msg-step-detail">{{st.detail}}</pre>
                                 </sc-if>
                               </div>
                               <span class="msg-step-dur">{{st.dur}}</span>
@@ -844,7 +589,7 @@
                     <div class="msg-body">
                       <sc-for list="{{m.blocks}}" as="b" hint-placeholder-count="2">
                         <sc-if value="{{b.isQuote}}" hint-placeholder-val="{{ false }}">
-                          <blockquote class="chat-quote">{{b.text}}</blockquote>
+                          <blockquote class="msg-quote">{{b.text}}</blockquote>
                         </sc-if>
                         <sc-if value="{{b.isP}}" hint-placeholder-val="{{ true }}">
                           <p>
@@ -853,7 +598,7 @@
                                 <span>{{pt.t}}</span>
                               </sc-if>
                               <sc-if value="{{pt.isCite}}" hint-placeholder-val="{{ false }}">
-                                <span class="cite-h">
+                                <span class="cite-anchor">
                                   <button
                                     type="button"
                                     onClick="{{pt.open}}"
@@ -867,22 +612,19 @@
                                       <span class="cite-badge">{{pt.n}}</span>
                                       <button type="button" onClick="{{pt.open}}" class="cite-link">
                                         <span class="cite-title">{{pt.name}}</span>
-                                        <span
-                                          class="tile tile-md cite-logo"
-                                          style="background: {{pt.logoBg}}; color: {{pt.logoFg}}"
-                                        >
+                                        <span class="tile tile-sm cite-logo {{pt.logoTone}}">
                                           <sc-if
                                             value="{{pt.web}}"
                                             hint-placeholder-val="{{ false }}"
                                           >
                                             <svg
                                               class="icon cite-mark"
-                                              width="16"
-                                              height="16"
+                                              width="12"
+                                              height="12"
                                               viewBox="0 0 24 24"
                                               fill="none"
                                               stroke="currentColor"
-                                              stroke-width="var(--stroke-16)"
+                                              stroke-width="var(--stroke-12)"
                                               stroke-linecap="round"
                                               stroke-linejoin="round"
                                               aria-hidden="true"
@@ -900,12 +642,12 @@
                                           >
                                             <svg
                                               class="icon cite-mark"
-                                              width="16"
-                                              height="16"
+                                              width="12"
+                                              height="12"
                                               viewBox="0 0 24 24"
                                               fill="none"
                                               stroke="currentColor"
-                                              stroke-width="var(--stroke-16)"
+                                              stroke-width="var(--stroke-12)"
                                               stroke-linecap="round"
                                               stroke-linejoin="round"
                                               aria-hidden="true"
@@ -916,6 +658,21 @@
                                               />
                                             </svg>
                                           </sc-if>
+                                          <svg
+                                            class="icon cite-go"
+                                            width="12"
+                                            height="12"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="var(--stroke-12)"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true"
+                                          >
+                                            <path d="M7 7h10v10" />
+                                            <path d="M7 17 17 7" />
+                                          </svg>
                                         </span>
                                       </button>
                                     </span>
@@ -939,10 +696,10 @@
 
                     <!-- Источники -->
                     <sc-if value="{{m.hasSources}}" hint-placeholder-val="{{ false }}">
-                      <div class="msg-sources" style="flex-wrap: {{m.srcWrap}}">
+                      <div class="msg-sources {{m.srcCls}}">
                         <sc-for list="{{m.sources}}" as="sr" hint-placeholder-count="2">
                           <span class="chip msg-source tip tip-b" data-tip="{{sr.kindTip}}">
-                            <span class="cite-badge">{{sr.n}}</span>
+                            <button type="button" class="cite-badge">{{sr.n}}</button>
                             <span class="msg-source-name">{{sr.name}}</span>
                             <span class="msg-source-where">{{sr.where}}</span>
                           </span>
@@ -965,7 +722,7 @@
                       <div class="msg-actions">
                         <button
                           type="button"
-                          class="icon-btn tip tip-b"
+                          class="icon-btn icon-btn-sm tip tip-b"
                           data-tip="Копировать"
                           aria-label="Копировать"
                         >
@@ -989,7 +746,7 @@
                         </button>
                         <button
                           type="button"
-                          class="icon-btn tip tip-b"
+                          class="icon-btn icon-btn-sm tip tip-b"
                           data-tip="Ответить заново"
                           aria-label="Ответить заново"
                         >
@@ -1013,7 +770,7 @@
                           type="button"
                           onClick="{{m.toggleInfo}}"
                           aria-expanded="{{m.infoOpen}}"
-                          class="icon-btn tip tip-b {{m.infoCls}}"
+                          class="icon-btn icon-btn-sm tip tip-b {{m.infoCls}}"
                           data-tip="Сведения о генерации"
                           aria-label="Сведения о генерации"
                         >
@@ -1039,18 +796,14 @@
 
                     <!-- Сведения о генерации -->
                     <sc-if value="{{m.infoOpen}}" hint-placeholder-val="{{ false }}">
-                      <div class="chat-info" role="region" aria-label="Сведения о генерации">
-                        <div class="chat-info-head">
-                          <span style="font-size: 16px; font-weight: 600"
-                            >Сведения о генерации</span
-                          >
-                          <span class="truncate" style="flex: 1 1 0; color: var(--subtle)"
-                            >{{m.info.headline}}</span
-                          >
+                      <div class="msg-info" role="region" aria-label="Сведения о генерации">
+                        <div class="msg-info-head">
+                          <span class="msg-info-title">Сведения о генерации</span>
+                          <span class="truncate msg-info-headline">{{m.info.headline}}</span>
                           <button
                             type="button"
                             onClick="{{m.toggleInfo}}"
-                            class="icon-btn tip tip-bl"
+                            class="icon-btn icon-btn-sm tip tip-bl"
                             data-tip="Закрыть · Esc"
                             aria-label="Закрыть сведения"
                           >
@@ -1070,119 +823,78 @@
                             </svg>
                           </button>
                         </div>
-                        <div class="chat-info-kpis">
+                        <div class="msg-info-kpis">
                           <sc-for list="{{m.info.kpis}}" as="kp" hint-placeholder-count="4">
-                            <div
-                              style="
-                                display: flex;
-                                flex-direction: column;
-                                gap: var(--space-0\.5);
-                                min-width: 0;
-                              "
-                            >
-                              <span style="font-size: 12px; color: var(--subtle)">{{kp.k}}</span>
-                              <span class="num" style="font-size: 16px; font-weight: 600"
-                                >{{kp.v}}</span
-                              >
-                              <span class="truncate" style="font-size: 12px; color: var(--faint)"
-                                >{{kp.sub}}</span
-                              >
+                            <div class="msg-info-kpi">
+                              <span class="msg-info-kpi-k">{{kp.k}}</span>
+                              <span class="num msg-info-kpi-v">{{kp.v}}</span>
+                              <span class="truncate msg-info-kpi-sub">{{kp.sub}}</span>
                             </div>
                           </sc-for>
                         </div>
-                        <div class="chat-info-split">
-                          <div
-                            style="display: flex; flex-direction: column; gap: var(--space-2\.5)"
-                          >
-                            <div
-                              style="display: flex; align-items: baseline; gap: var(--space-1\.5)"
-                            >
-                              <span style="font-weight: 600">Вход</span>
-                              <span class="num" style="color: var(--subtle)"
-                                >{{m.info.inTotal}}</span
-                              >
+                        <div class="msg-info-split">
+                          <div class="msg-info-side">
+                            <div class="msg-info-side-head">
+                              <span class="msg-info-side-label">Вход</span>
+                              <span class="num msg-info-side-total">{{m.info.inTotal}}</span>
                             </div>
-                            <div class="chat-bar" role="img" aria-label="{{m.info.input.aria}}">
+                            <div class="msg-info-bar" role="img" aria-label="{{m.info.input.aria}}">
                               <sc-for
                                 list="{{m.info.input.parts}}"
                                 as="bp"
                                 hint-placeholder-count="4"
                               >
                                 <span
-                                  class="chat-bar-part"
-                                  style="width: {{bp.pct}}%; background: {{bp.color}}"
+                                  class="msg-info-bar-part"
+                                  style="--w: {{bp.pct}}%; --c: {{bp.color}}"
                                 ></span>
                               </sc-for>
                             </div>
-                            <div style="display: flex; flex-direction: column; gap: var(--space-1)">
+                            <div class="msg-info-legend">
                               <sc-for
                                 list="{{m.info.input.parts}}"
                                 as="bp"
                                 hint-placeholder-count="4"
                               >
-                                <div
-                                  style="
-                                    display: flex;
-                                    align-items: center;
-                                    gap: var(--space-1\.5);
-                                    font-size: 12px;
-                                  "
-                                >
-                                  <span
-                                    style="width: var(--space-2); height: var(--space-2); border-radius: var(--radius-xs); background: {{bp.color}}"
-                                  ></span>
-                                  <span style="flex: 1 1 0; min-width: 0" class="truncate"
-                                    >{{bp.label}}</span
-                                  >
-                                  <span class="num" style="color: var(--subtle)">{{bp.v}}</span>
+                                <div class="msg-info-legend-row">
+                                  <span class="msg-info-swatch" style="--c: {{bp.color}}"></span>
+                                  <span class="truncate msg-info-legend-label">{{bp.label}}</span>
+                                  <span class="num msg-info-legend-val">{{bp.v}}</span>
                                 </div>
                               </sc-for>
                             </div>
                           </div>
-                          <div
-                            style="display: flex; flex-direction: column; gap: var(--space-2\.5)"
-                          >
-                            <div
-                              style="display: flex; align-items: baseline; gap: var(--space-1\.5)"
-                            >
-                              <span style="font-weight: 600">Выход</span>
-                              <span class="num" style="color: var(--subtle)"
-                                >{{m.info.outTotal}}</span
-                              >
+                          <div class="msg-info-side">
+                            <div class="msg-info-side-head">
+                              <span class="msg-info-side-label">Выход</span>
+                              <span class="num msg-info-side-total">{{m.info.outTotal}}</span>
                             </div>
-                            <div class="chat-bar" role="img" aria-label="{{m.info.output.aria}}">
+                            <div
+                              class="msg-info-bar"
+                              role="img"
+                              aria-label="{{m.info.output.aria}}"
+                            >
                               <sc-for
                                 list="{{m.info.output.parts}}"
                                 as="bp"
                                 hint-placeholder-count="3"
                               >
                                 <span
-                                  class="chat-bar-part"
-                                  style="width: {{bp.pct}}%; background: {{bp.color}}"
+                                  class="msg-info-bar-part"
+                                  style="--w: {{bp.pct}}%; --c: {{bp.color}}"
                                 ></span>
                               </sc-for>
                             </div>
-                            <div style="display: flex; flex-direction: column; gap: var(--space-1)">
+                            <div class="msg-info-legend">
                               <sc-for
                                 list="{{m.info.output.parts}}"
                                 as="bp"
                                 hint-placeholder-count="3"
                               >
-                                <div
-                                  style="
-                                    display: flex;
-                                    align-items: center;
-                                    gap: var(--space-1\.5);
-                                    font-size: 12px;
-                                  "
-                                >
-                                  <span
-                                    style="width: var(--space-2); height: var(--space-2); border-radius: var(--radius-xs); background: {{bp.color}}"
-                                  ></span>
-                                  <span style="flex: 1 1 0; min-width: 0" class="truncate"
-                                    >{{bp.label}}</span
-                                  >
-                                  <span class="num" style="color: var(--subtle)">{{bp.v}}</span>
+                                <div class="msg-info-legend-row">
+                                  <span class="msg-info-swatch" style="--c: {{bp.color}}"></span>
+                                  <span class="truncate msg-info-legend-label">{{bp.label}}</span>
+                                  <span class="num msg-info-legend-val">{{bp.v}}</span>
                                 </div>
                               </sc-for>
                             </div>
@@ -1193,16 +905,13 @@
 
                     <!-- Что дальше -->
                     <sc-if value="{{m.hasFollow}}" hint-placeholder-val="{{ false }}">
-                      <div class="chat-follow" role="list" aria-label="Что дальше">
-                        <sc-for list="{{m.follow}}" as="fu" hint-placeholder-count="4">
-                          <div role="listitem">
+                      <div>
+                        <div class="msg-tree" role="list" aria-label="Что дальше">
+                          <sc-for list="{{m.follow}}" as="fu" hint-placeholder-count="4">
                             <sc-if value="{{fu.isAsk}}" hint-placeholder-val="{{ true }}">
-                              <button type="button" class="chat-fu">
-                                <span class="chat-fu-elbow"></span>
-                                <sc-if value="{{fu.notLast}}" hint-placeholder-val="{{ true }}">
-                                  <span class="chat-fu-cont"></span>
-                                </sc-if>
-                                <span style="flex: 1 1 0">{{fu.label}}</span>
+                              <button type="button" class="msg-fu" role="listitem">
+                                <span class="msg-elbow" aria-hidden="true"></span>
+                                <span class="msg-fu-label">{{fu.label}}</span>
                                 <svg
                                   class="icon"
                                   width="16"
@@ -1223,15 +932,13 @@
                             <sc-if value="{{fu.isSave}}" hint-placeholder-val="{{ false }}">
                               <button
                                 type="button"
+                                role="listitem"
                                 onClick="{{fu.save}}"
-                                class="chat-fu tip tip-b"
+                                class="msg-fu tip tip-b"
                                 data-tip="Агент соберёт ответ в Markdown и добавит его в источники"
                               >
-                                <span class="chat-fu-elbow"></span>
-                                <sc-if value="{{fu.notLast}}" hint-placeholder-val="{{ true }}">
-                                  <span class="chat-fu-cont"></span>
-                                </sc-if>
-                                <span class="tile tile-sm tone-info" aria-hidden="true">
+                                <span class="msg-elbow" aria-hidden="true"></span>
+                                <span class="msg-book is-work" aria-hidden="true">
                                   <svg
                                     class="icon"
                                     width="12"
@@ -1249,34 +956,41 @@
                                     <path d="M12 6.5v14" />
                                   </svg>
                                 </span>
-                                <span style="color: var(--cite); font-weight: 500"
-                                  >Сохранить как источник</span
-                                >
+                                <span class="msg-fu-save">Сохранить как источник</span>
                               </button>
                             </sc-if>
                             <sc-if value="{{fu.isSaving}}" hint-placeholder-val="{{ false }}">
-                              <div class="chat-fu">
-                                <span class="chat-fu-elbow"></span>
-                                <sc-if value="{{fu.notLast}}" hint-placeholder-val="{{ true }}">
-                                  <span class="chat-fu-cont"></span>
-                                </sc-if>
-                                <span class="spin" aria-hidden="true"></span>
+                              <div class="msg-fu" role="listitem">
+                                <span class="msg-elbow" aria-hidden="true"></span>
+                                <span class="msg-book is-work" aria-hidden="true">
+                                  <span class="spin"></span>
+                                </span>
                                 <span>Собираю Markdown…</span>
                               </div>
                             </sc-if>
                             <sc-if value="{{fu.isSaved}}" hint-placeholder-val="{{ false }}">
-                              <div class="chat-fu">
-                                <span class="chat-fu-elbow"></span>
-                                <sc-if value="{{fu.notLast}}" hint-placeholder-val="{{ true }}">
-                                  <span class="chat-fu-cont"></span>
-                                </sc-if>
-                                <span style="color: var(--success); font-weight: 500"
-                                  >Сохранено: {{fu.file}}</span
-                                >
+                              <div class="msg-fu" role="listitem">
+                                <span class="msg-elbow" aria-hidden="true"></span>
+                                <span class="msg-book is-done" aria-hidden="true">
+                                  <svg
+                                    class="icon"
+                                    width="12"
+                                    height="12"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="var(--stroke-12)"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                  >
+                                    <path d="M20 6 9 17l-5-5" />
+                                  </svg>
+                                </span>
+                                <span class="msg-fu-saved">Сохранено: {{fu.file}}</span>
                               </div>
                             </sc-if>
-                          </div>
-                        </sc-for>
+                          </sc-for>
+                        </div>
                       </div>
                     </sc-if>
                   </div>
@@ -1291,18 +1005,13 @@
               <!-- «#» упоминание источника -->
               <sc-if value="{{hashOpen}}" hint-placeholder-val="{{ false }}">
                 <div
-                  class="pop picker chat-composer-pop"
+                  class="pop picker chat-composer-pop chat-hash-pop"
                   role="listbox"
                   aria-label="Источники"
-                  style="width: 400px"
                 >
                   <div class="picker-search">
-                    <span style="flex: 1 1 0; font-size: 12px; color: var(--subtle)"
-                      >{{hashHead}}</span
-                    >
-                    <span class="num" style="font-size: 12px; color: var(--subtle)"
-                      >{{hashCount}}</span
-                    >
+                    <span class="picker-search-label">{{hashHead}}</span>
+                    <span class="picker-search-count">{{hashCount}}</span>
                   </div>
                   <div class="picker-body">
                     <sc-for list="{{hashRows}}" as="hr" hint-placeholder-count="5">
@@ -1360,11 +1069,15 @@
                       <div class="picker-empty">Ничего не нашлось</div>
                     </sc-if>
                   </div>
-                  <div class="picker-foot">
-                    <span class="kbd">Enter</span>
-                    <span style="font-size: 12px; color: var(--subtle)">вставить</span>
-                    <span class="kbd" style="margin-left: var(--space-2)">Esc</span>
-                    <span style="font-size: 12px; color: var(--subtle)">закрыть</span>
+                  <div class="picker-kbd-foot">
+                    <span class="picker-kbd-item">
+                      <span class="kbd">Enter</span>
+                      <span>вставить</span>
+                    </span>
+                    <span class="picker-kbd-item">
+                      <span class="kbd">Esc</span>
+                      <span>закрыть</span>
+                    </span>
                   </div>
                 </div>
               </sc-if>
@@ -1405,7 +1118,7 @@
                         />
                       </svg>
                     </span>
-                    <span class="num" style="font-size: 12px; color: var(--subtle)">0:07</span>
+                    <span class="composer-time">0:07</span>
                     <button
                       type="button"
                       onClick="{{toggleVoice}}"
@@ -1486,7 +1199,7 @@
                         >
                           <path d="m9 6 6 6-6 6" />
                         </svg>
-                        <span class="ask-wait" aria-hidden="true"></span>
+                        <span class="composer-waitdot" aria-hidden="true"></span>
                         <span>2 файла</span>
                       </button>
                       <button type="button" class="btn btn-sm btn-quiet">Отклонить все</button>
@@ -1494,39 +1207,29 @@
                     </div>
                   </div>
 
-                  <label class="chat-mirror-wrap">
-                    <div class="chat-mirror" aria-hidden="true">
-                      <sc-for list="{{draftSegs}}" as="sg" hint-placeholder-count="1">
-                        <span
-                          style="
-                            background: {{sg.bg}};
-                            color: {{sg.fg}};
-                            border-radius: {{sg.rad}};
-                            padding: {{sg.pad}};
-                            height: {{sg.h}};
-                            display: {{sg.disp}};
-                            vertical-align: {{sg.va}};
-                            margin: {{sg.mg}};
-                          "
-                          >{{sg.t}}</span
-                        >
-                      </sc-for>
-                    </div>
-                    <textarea
-                      rows="2"
-                      value="{{draft}}"
-                      onChange="{{onDraft}}"
-                      onKeyDown="{{onDraftKey}}"
-                      placeholder="Напишите сообщение или # для источника…"
-                      aria-label="Сообщение"
-                      class="chat-mirror-ta"
-                    ></textarea>
+                  <label class="composer-field">
+                    <span class="composer-mirror-wrap">
+                      <span class="composer-mirror" aria-hidden="true">
+                        <sc-for list="{{draftSegs}}" as="sg" hint-placeholder-count="1">
+                          <span class="{{sg.cls}}">{{sg.t}}</span>
+                        </sc-for>
+                      </span>
+                      <textarea
+                        rows="2"
+                        value="{{draft}}"
+                        onChange="{{onDraft}}"
+                        onKeyDown="{{onDraftKey}}"
+                        placeholder="Напишите сообщение или # для источника…"
+                        aria-label="Сообщение"
+                        class="composer-mirror-ta"
+                      ></textarea>
+                    </span>
                   </label>
 
                   <div class="composer-bar">
                     <button
                       type="button"
-                      class="icon-btn tip tip-t"
+                      class="icon-btn icon-btn-sm tip tip-t"
                       data-tip="Прикрепить файл"
                       aria-label="Прикрепить файл"
                     >
@@ -1551,7 +1254,7 @@
                       type="button"
                       onClick="{{togglePick}}"
                       aria-expanded="{{pickOpen}}"
-                      class="chip composer-chip tip tip-t {{pickCls}}"
+                      class="composer-chip tip tip-t {{pickCls}}"
                       data-tip="{{pickTip}}"
                     >
                       <svg
@@ -1572,30 +1275,53 @@
                         />
                       </svg>
                       <span>{{pickLabel}}</span>
+                      <svg
+                        class="icon"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="var(--stroke-12)"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
                     </button>
                     <span class="composer-right">
                       <button
                         type="button"
                         onClick="{{togglePresetMenu}}"
                         aria-expanded="{{presetMenuC}}"
-                        class="chip composer-chip is-muted tip tip-t {{presetCls}}"
+                        class="composer-chip is-muted tip tip-t {{presetCls}}"
                         data-tip="Оркестратор чата"
                       >
-                        <span
-                          class="tile tile-xs"
-                          style="background: {{cp.tint}}; color: {{cp.hue}}"
-                          >{{cp.init}}</span
-                        >
+                        <span class="tile tile-xs {{cp.tone}}">{{cp.init}}</span>
                         <span>{{cp.name}}</span>
+                        <svg
+                          class="icon"
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-12)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
                       </button>
                       <span class="divider-v" aria-hidden="true"></span>
                       <button
                         type="button"
                         onClick="{{toggleModel}}"
                         aria-expanded="{{modelOpen}}"
-                        class="chip composer-chip tip tip-t {{modelCls}}"
+                        class="composer-chip {{modelAutoCls}} tip tip-t {{modelCls}}"
                         data-tip="Выбрать модель"
-                        style="color: {{modelFg}}"
                       >
                         <sc-if value="{{isAuto}}" hint-placeholder-val="{{ true }}">
                           <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
@@ -1606,11 +1332,25 @@
                           </svg>
                         </sc-if>
                         <span>{{modelLabel}}</span>
+                        <svg
+                          class="icon"
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-12)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
                       </button>
                       <button
                         type="button"
                         onClick="{{toggleVoice}}"
-                        class="icon-btn tip tip-t {{voiceCls}}"
+                        class="icon-btn icon-btn-sm tip tip-t {{voiceCls}}"
                         data-tip="{{voiceTip}}"
                         aria-label="{{voiceTip}}"
                       >
@@ -1739,15 +1479,7 @@
                       </button>
                     </sc-if>
                     <sc-for list="{{srcSecs}}" as="ss" hint-placeholder-count="3">
-                      <div
-                        class="sidebar-section"
-                        style="
-                          padding: var(--space-2\.5) var(--space-2) var(--space-1);
-                          font-size: 12px;
-                        "
-                      >
-                        {{ss.title}}
-                      </div>
+                      <div class="picker-group">{{ss.title}}</div>
                       <sc-for list="{{ss.items}}" as="si" hint-placeholder-count="4">
                         <button
                           type="button"
@@ -1756,14 +1488,9 @@
                           onClick="{{si.pick}}"
                           class="row {{si.cls}}"
                         >
-                          <span
-                            class="tile tile-md"
-                            style="background: {{si.tint}}; color: {{si.hue}}"
-                          >
-                            {{si.lead}}
-                          </span>
+                          <span class="tile tile-md {{si.tone}}"> {{si.lead}} </span>
                           <span class="row-stack">
-                            <span class="row-title" style="color: {{si.nameFg}}">{{si.name}}</span>
+                            <span class="row-title {{si.titleCls}}">{{si.name}}</span>
                             <sc-if value="{{si.imp}}" hint-placeholder-val="{{ false }}">
                               <span class="row-sub">через {{si.viasLabel}}</span>
                             </sc-if>
@@ -1853,17 +1580,9 @@
                       class="picker-search-input"
                     />
                   </label>
-                  <div class="picker-body" style="max-height: 320px; overflow-y: auto">
+                  <div class="picker-body is-scroll">
                     <sc-for list="{{presetGroups}}" as="pgr" hint-placeholder-count="3">
-                      <div
-                        class="sidebar-section"
-                        style="
-                          padding: var(--space-2\.5) var(--space-2) var(--space-1);
-                          font-size: 12px;
-                        "
-                      >
-                        {{pgr.title}}
-                      </div>
+                      <div class="picker-group">{{pgr.title}}</div>
                       <sc-for list="{{pgr.items}}" as="po" hint-placeholder-count="3">
                         <button
                           type="button"
@@ -1872,12 +1591,7 @@
                           onClick="{{po.pick}}"
                           class="row {{po.cls}}"
                         >
-                          <span
-                            class="tile tile-md"
-                            style="background: {{po.tint}}; color: {{po.hue}}"
-                          >
-                            {{po.init}}
-                          </span>
+                          <span class="tile tile-md {{po.tone}}"> {{po.init}} </span>
                           <span class="row-stack">
                             <span class="row-title">{{po.name}}</span>
                             <span class="row-sub">{{po.meta}}</span>
@@ -1958,13 +1672,13 @@
 
         <!-- ПРАВАЯ ПАНЕЛЬ: настройки чата -->
         <sc-if value="{{settingsOpen}}" hint-placeholder-val="{{ true }}">
-          <aside class="panel chat-panel" aria-label="Настройки чата">
+          <aside class="panel app-panel is-settings" aria-label="Настройки чата">
             <div class="panel-head">
               <span class="panel-title">Настройки чата</span>
               <button
                 type="button"
                 onClick="{{toggleSettings}}"
-                class="icon-btn tip tip-bl"
+                class="icon-btn icon-btn-sm tip tip-bl"
                 data-tip="Скрыть панель"
                 aria-label="Скрыть панель"
               >
@@ -1986,25 +1700,17 @@
             </div>
 
             <!-- Кто отвечает: оркестратор чата -->
-            <div style="position: relative; padding: var(--space-1) var(--space-4) var(--space-3)">
-              <div style="display: flex; align-items: center; gap: var(--space-2\.5)">
-                <span class="tile tile-lg" style="background: {{cp.tint}}; color: {{cp.hue}}">
-                  {{cp.init}}
-                </span>
-                <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+            <div class="panel-orchestrator-wrap">
+              <div class="panel-orchestrator-row">
+                <span class="tile tile-lg {{cp.tone}}">{{cp.init}}</span>
+                <div class="panel-orchestrator-info">
                   <button
                     type="button"
                     onClick="{{toggleAsidePresetMenu}}"
                     aria-haspopup="listbox"
                     aria-expanded="{{presetMenuA}}"
-                    class="btn btn-sm btn-quiet {{presetTipCls}}"
+                    class="panel-orchestrator-btn {{presetTipCls}}"
                     data-tip="Сменить оркестратора"
-                    style="
-                      align-self: flex-start;
-                      margin-left: calc(var(--space-1\.5) * -1);
-                      padding: 0 var(--space-1\.5);
-                      font-weight: 600;
-                    "
                   >
                     <span class="truncate">{{cp.name}}</span>
                     <svg
@@ -2022,15 +1728,13 @@
                       <path d="m6 9 6 6 6-6" />
                     </svg>
                   </button>
-                  <span class="truncate" style="font-size: 12px; color: var(--subtle)">
-                    {{cp.role}}
-                  </span>
+                  <span class="panel-orchestrator-role">{{cp.role}}</span>
                 </div>
               </div>
               <sc-if value="{{cpModified}}" hint-placeholder-val="{{ false }}">
-                <div class="chat-panel-mod">
-                  <span class="ask-wait" aria-hidden="true"></span>
-                  <span style="flex: 1 1 0; min-width: 0">{{cpState}}</span>
+                <div class="panel-mod">
+                  <span class="fe-wait-dot" aria-hidden="true"></span>
+                  <span class="panel-mod-text">{{cpState}}</span>
                   <button type="button" onClick="{{resetPreset}}" class="btn btn-sm btn-line">
                     Вернуть
                   </button>
@@ -2052,193 +1756,170 @@
               </sc-for>
             </div>
 
-            <div class="chat-panel-scroll">
+            <div class="panel-body">
               <!-- Модель -->
               <sc-if value="{{tabModel}}" hint-placeholder-val="{{ true }}">
-                <div style="display: flex; flex-direction: column; gap: var(--space-4)">
-                  <div class="model-auto-card">
-                    <span class="tile tile-md qa" aria-hidden="true">
-                      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                        <defs>
-                          <radialGradient id="chat-auto-g" cx="50%" cy="50%" r="50%">
-                            <stop offset="0" stop-color="var(--accent-glow)" stop-opacity="0.55" />
-                            <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
-                          </radialGradient>
-                        </defs>
-                        <circle cx="12" cy="12" r="11" fill="url(#chat-auto-g)" />
-                        <path
-                          d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                          fill="var(--accent)"
-                          stroke="var(--accent)"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linejoin="round"
-                        />
-                        <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)" />
-                      </svg>
-                    </span>
-                    <span class="row-stack">
-                      <span class="row-title model-picker-auto">Режим Auto</span>
-                      <span class="row-sub">{{autoDesc}}</span>
-                    </span>
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked="{{autoOn}}"
-                      onClick="{{toggleAuto}}"
-                      class="switch {{autoSwCls}}"
-                      aria-label="Режим Auto"
-                    ></button>
-                  </div>
-
-                  <div class="field">
-                    <span class="field-label">Глубина рассуждений</span>
-                    <div class="seg" role="group" aria-label="Глубина рассуждений">
-                      <sc-for list="{{depthOpts}}" as="dp" hint-placeholder-count="4">
-                        <button
-                          type="button"
-                          onClick="{{dp.pick}}"
-                          disabled="{{dp.dis}}"
-                          class="{{dp.cls}}"
-                        >
-                          {{dp.l}}
-                        </button>
-                      </sc-for>
-                    </div>
-                  </div>
-
-                  <div class="field">
-                    <span class="field-label">Длинная история</span>
-                    <div class="seg" role="group" aria-label="Длинная история">
-                      <sc-for list="{{ctxOpts}}" as="cx" hint-placeholder-count="2">
-                        <button
-                          type="button"
-                          onClick="{{cx.pick}}"
-                          class="{{cx.cls}}"
-                          data-tip="{{cx.tip}}"
-                        >
-                          {{cx.l}}
-                        </button>
-                      </sc-for>
-                    </div>
-                    <span style="font-size: 12px; color: var(--subtle)">{{ctxHint}}</span>
-                  </div>
-
-                  <div class="divider"></div>
-
+                <div class="model-auto-card">
+                  <span class="tile tile-md qa" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                      <defs>
+                        <radialGradient id="chat-auto-g" cx="50%" cy="50%" r="50%">
+                          <stop offset="0" stop-color="var(--accent-glow)" stop-opacity="0.55" />
+                          <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
+                        </radialGradient>
+                      </defs>
+                      <circle cx="12" cy="12" r="11" fill="url(#chat-auto-g)" />
+                      <path
+                        d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
+                        fill="var(--accent)"
+                        stroke="var(--accent)"
+                        stroke-width="var(--stroke-16)"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)" />
+                    </svg>
+                  </span>
+                  <span class="row-stack">
+                    <span class="row-title model-picker-auto">Режим Auto</span>
+                    <span class="row-sub">{{autoDesc}}</span>
+                  </span>
                   <button
                     type="button"
-                    onClick="{{toggleFine}}"
-                    aria-expanded="{{fineOpen}}"
-                    class="model-gen-toggle"
-                  >
-                    <span style="display: inline-flex; transform: rotate({{fineRot}}deg)">
-                      <svg
-                        class="icon"
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-12)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="m9 6 6 6-6 6" />
-                      </svg>
-                    </span>
-                    <span>Параметры генерации</span>
-                    <span style="color: var(--subtle); font-size: 12px; font-weight: 400"
-                      >{{fineSummary}}</span
-                    >
-                  </button>
-                  <sc-if value="{{fineOpen}}" hint-placeholder-val="{{ false }}">
-                    <div style="display: flex; flex-direction: column; gap: var(--space-2)">
-                      <div
-                        style="
-                          display: grid;
-                          grid-template-columns: repeat(3, 1fr);
-                          gap: var(--space-2);
-                        "
-                      >
-                        <sc-for list="{{fineFields}}" as="f" hint-placeholder-count="3">
-                          <label class="field">
-                            <span class="field-label">{{f.l}}</span>
-                            <input
-                              class="field-control num"
-                              value="{{f.v}}"
-                              onChange="{{f.on}}"
-                              aria-label="{{f.l}}"
-                            />
-                          </label>
-                        </sc-for>
-                      </div>
-                      <sc-if value="{{fineDirty}}" hint-placeholder-val="{{ false }}">
-                        <div style="display: flex; justify-content: flex-end">
-                          <button
-                            type="button"
-                            onClick="{{resetFine}}"
-                            class="btn btn-sm btn-quiet"
-                          >
-                            Сбросить
-                          </button>
-                        </div>
-                      </sc-if>
-                    </div>
-                  </sc-if>
+                    role="switch"
+                    aria-checked="{{autoOn}}"
+                    onClick="{{toggleAuto}}"
+                    class="switch {{autoSwCls}}"
+                    aria-label="Режим Auto"
+                  ></button>
                 </div>
+
+                <div class="model-config-field">
+                  <span class="model-config-label">Глубина рассуждений</span>
+                  <div class="seg text" role="group" aria-label="Глубина рассуждений">
+                    <sc-for list="{{depthOpts}}" as="dp" hint-placeholder-count="4">
+                      <button
+                        type="button"
+                        onClick="{{dp.pick}}"
+                        disabled="{{dp.dis}}"
+                        class="{{dp.cls}}"
+                      >
+                        {{dp.l}}
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+
+                <div class="model-config-field">
+                  <span class="model-config-label">Длинная история</span>
+                  <div class="seg text" role="group" aria-label="Длинная история">
+                    <sc-for list="{{ctxOpts}}" as="cx" hint-placeholder-count="2">
+                      <button
+                        type="button"
+                        onClick="{{cx.pick}}"
+                        class="{{cx.cls}}"
+                        data-tip="{{cx.tip}}"
+                      >
+                        {{cx.l}}
+                      </button>
+                    </sc-for>
+                  </div>
+                  <span class="field-hint">{{ctxHint}}</span>
+                </div>
+
+                <div class="divider"></div>
+
+                <button
+                  type="button"
+                  onClick="{{toggleFine}}"
+                  aria-expanded="{{fineOpen}}"
+                  class="model-gen-toggle"
+                >
+                  <svg
+                    class="icon"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-12)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 6 6 6-6 6" />
+                  </svg>
+                  <span>Параметры генерации</span>
+                  <span class="model-gen-summary">{{fineSummary}}</span>
+                </button>
+                <sc-if value="{{fineOpen}}" hint-placeholder-val="{{ false }}">
+                  <div class="model-gen-body">
+                    <div class="model-gen-grid">
+                      <sc-for list="{{fineFields}}" as="f" hint-placeholder-count="3">
+                        <label class="field">
+                          <span class="field-label">{{f.l}}</span>
+                          <input
+                            class="field-control num"
+                            value="{{f.v}}"
+                            onChange="{{f.on}}"
+                            aria-label="{{f.l}}"
+                          />
+                        </label>
+                      </sc-for>
+                    </div>
+                    <sc-if value="{{fineDirty}}" hint-placeholder-val="{{ false }}">
+                      <div class="model-gen-actions">
+                        <button type="button" onClick="{{resetFine}}" class="btn btn-sm btn-quiet">
+                          Сбросить
+                        </button>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-if>
               </sc-if>
 
               <!-- Знания -->
               <sc-if value="{{tabKnow}}" hint-placeholder-val="{{ false }}">
-                <div style="display: flex; flex-direction: column; gap: var(--space-4)">
-                  <div class="field">
-                    <span class="field-label">Источники</span>
-                    <button type="button" onClick="{{togglePickPanel}}" class="btn btn-line">
-                      <span>{{pickLabel}}</span>
-                    </button>
-                    <span style="font-size: 12px; color: var(--subtle)">{{pickSummary}}</span>
-                  </div>
-                  <div class="divider"></div>
-                  <div class="field">
-                    <span class="field-label">Прикреплено в чат</span>
-                    <sc-for list="{{attached}}" as="at" hint-placeholder-count="2">
-                      <div class="row">
-                        <span
-                          class="tile tile-md ext"
-                          style="background: {{at.tint}}; color: {{at.hue}}"
+                <div class="field">
+                  <span class="field-label">Источники</span>
+                  <button type="button" onClick="{{togglePickPanel}}" class="btn btn-line">
+                    <span>{{pickLabel}}</span>
+                  </button>
+                  <span class="field-hint">{{pickSummary}}</span>
+                </div>
+                <div class="divider"></div>
+                <div class="field">
+                  <span class="field-label">Прикреплено в чат</span>
+                  <sc-for list="{{attached}}" as="at" hint-placeholder-count="2">
+                    <div class="row">
+                      <span class="tile tile-md ext {{at.tone}}">{{at.ext}}</span>
+                      <span class="row-stack">
+                        <span class="row-title">{{at.name}}</span>
+                        <span class="row-sub">{{at.meta}}</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick="{{at.remove}}"
+                        class="icon-btn icon-btn-sm"
+                        aria-label="Убрать файл"
+                      >
+                        <svg
+                          class="icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
                         >
-                          {{at.ext}}
-                        </span>
-                        <span class="row-stack">
-                          <span class="row-title">{{at.name}}</span>
-                          <span class="row-sub">{{at.meta}}</span>
-                        </span>
-                        <button
-                          type="button"
-                          onClick="{{at.remove}}"
-                          class="icon-btn"
-                          aria-label="Убрать файл"
-                        >
-                          <svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="M18 6 6 18" />
-                            <path d="m6 6 12 12" />
-                          </svg>
-                        </button>
-                      </div>
-                    </sc-for>
-                  </div>
+                          <path d="M18 6 6 18" />
+                          <path d="m6 6 12 12" />
+                        </svg>
+                      </button>
+                    </div>
+                  </sc-for>
                 </div>
               </sc-if>
             </div>
@@ -2258,13 +1939,13 @@
           const v = this.renderValsBase();
           const LABEL = { route: 'Выбор модели', think: 'Рассуждение', src: 'Поиск по источникам', answer: 'Ответ' };
           const NOW = { route: 'Выбираю модель…', think: 'Рассуждаю…', src: 'Ищу в источниках…', web: 'Ищу в интернете…', page: 'Читаю страницу…', answer: 'Пишу ответ…' };
-          const TINT = {
-            route: ['var(--fill)', 'var(--muted)'],
-            think: ['var(--accent-tint)', 'var(--accent-ink)'],
-            src: ['var(--cite-tint)', 'var(--cite)'],
-            web: ['var(--info-tint)', 'var(--info)'],
-            page: ['var(--info-tint)', 'var(--info)'],
-            answer: ['var(--success-tint)', 'var(--success)']
+          const TONE = {
+            route: 'tone-route',
+            think: 'tone-think',
+            src: 'tone-book',
+            web: 'tone-web',
+            page: 'tone-web',
+            answer: 'tone-answer'
           };
           const kindOf = (s) => s.k === 'web' ? (s.title === 'fetch_page' ? 'page' : 'web') : s.k;
           const BAR = {
@@ -2286,8 +1967,8 @@
               return {
                 ...s,
                 label: k === 'web' ? 'Поиск в интернете' : k === 'page' ? 'Чтение страницы' : k === 'route' ? 'Выбор модели · ' + s.title.replace('Auto → ', '') : LABEL[k],
-                ibg: s.live ? 'var(--accent-tint)' : TINT[k][0],
-                ifg: TINT[k][1],
+                tone: TONE[k],
+                liveCls: s.live ? 'is-live' : '',
                 tip: s.k === 'src' || s.k === 'web' ? 'Инструмент ' + s.title : LABEL[k] || 'Шаг',
                 i_route: k === 'route', i_think: k === 'think', i_src: k === 'src', i_web: k === 'web', i_page: k === 'page', i_answer: k === 'answer'
               };
@@ -2295,7 +1976,7 @@
             const live = steps.find((s) => s.isLive);
             const seen = [];
             m.steps.forEach((s) => { const k = kindOf(s); if (!seen.includes(k) && k !== 'route') seen.push(k); });
-            const kindDots = seen.map((k) => ({ bg: TINT[k][0], fg: TINT[k][1], i_route: k === 'route', i_think: k === 'think', i_src: k === 'src', i_web: k === 'web', i_page: k === 'page', i_answer: k === 'answer' }));
+            const kindDots = seen.map((k) => ({ tone: TONE[k], i_route: k === 'route', i_think: k === 'think', i_src: k === 'src', i_web: k === 'web', i_page: k === 'page', i_answer: k === 'answer' }));
             const parts = m.blockMeta.split(' · ');
             return {
               ...m, steps, kindDots,
@@ -2318,8 +1999,8 @@
           const extraMods = [].concat(!autoM && depth !== v.cp.depth ? ['глубина'] : [], ctx !== v.cp.ctx ? ['история'] : []);
           const mods = (v.cpModified ? v.cpState.replace('Изменено в этом чате: ', '').split(', ') : []).concat(extraMods);
           const attachedAll = [
-            { name: 'Методичка кафедры.pdf', ext: 'PDF', tint: 'var(--danger-tint)', hue: 'var(--danger)', meta: '42 стр. · добавлен в 13:52', lib: false },
-            { name: 'Мой список литературы.docx', ext: 'DOC', tint: 'var(--info-tint)', hue: 'var(--info)', meta: '3 стр. · добавлен в 14:01', lib: false }
+            { name: 'Методичка кафедры.pdf', ext: 'PDF', tone: 'tone-pdf', meta: '42 стр. · добавлен в 13:52', lib: false },
+            { name: 'Мой список литературы.docx', ext: 'DOC', tone: 'tone-doc', meta: '3 стр. · добавлен в 14:01', lib: false }
           ];
           const gone = st.unattached || {};
           const savedLib = st.savedLib || {};
@@ -2366,13 +2047,13 @@
                 pick: () => this.setState({ model: c.id, lastManual: c.id, modelOpen: false })
               }))),
             modelLabel: isAutoM ? 'Auto' : curM.name.replace('Claude ', ''),
-            modelFg: isAutoM ? 'var(--accent-ink)' : 'var(--ink)',
+            modelAutoCls: isAutoM ? 'is-auto' : '',
             toggleModel: () => this.setState({ modelOpen: !st.modelOpen, pickOpen: false, presetMenu: null }),
             ...(() => {
               const G = (id) => ((v.groups || []).find((g) => g.id === id) || { all: [] }).all || [];
               const lib = !!v.modeLib;
               const toC = (fn) => () => { fn(); if (lib) this.setState({ srcMode: 'custom' }); };
-              const EXT = { pdf: ['PDF', 'var(--danger-tint)', 'var(--danger)'], docx: ['DOC', 'var(--info-tint)', 'var(--info)'], xlsx: ['XLS', 'var(--csv-tint)', 'var(--csv)'], md: ['MD', 'var(--fill)', 'var(--muted)'] };
+              const EXT = { pdf: ['PDF', 'tone-pdf'], docx: ['DOC', 'tone-doc'], xlsx: ['XLS', 'tone-xls'], md: ['MD', 'tone-neutral'] };
               const row = (it, x) => {
                 const on = !lib && !!it.on, imp = !lib && !it.on && !!it.implied;
                 const via = (it.sub || '').replace(/^через /, '').split(', ').filter(Boolean);
@@ -2384,13 +2065,13 @@
                   cls: on ? 'is-on' : '',
                   pick: toC(it.pick),
                   meta: x.meta || '',
-                  nameFg: x.nameFg || 'var(--ink)'
+                  titleCls: x.titleCls || ''
                 };
               };
               const secs = [
-                { title: 'Области', items: G('sc').map((it) => row(it, { name: it.label, nameFg: 'var(--cite)', meta: String(it.count), lead: it.label[0], tint: 'var(--cite-tint)', hue: 'var(--cite)' })) },
-                { title: 'Теги', items: G('tg').map((it) => row(it, { name: it.label, nameFg: 'var(--tag)', lead: '#', tint: 'var(--accent-tint)', hue: 'var(--tag)' })) },
-                { title: 'Документы', items: G('dc').map((it) => { const e = EXT[(it.label.split('.').pop() || '').toLowerCase()] || ['DOC', 'var(--fill)', 'var(--muted)']; return row(it, { name: it.label.replace(/\.[a-z]+$/, ''), lead: e[0], tint: e[1], hue: e[2] }); }) }
+                { title: 'Области', items: G('sc').map((it) => row(it, { name: it.label, titleCls: 'is-scope', meta: String(it.count), lead: it.label[0], tone: 'tone-cite' })) },
+                { title: 'Теги', items: G('tg').map((it) => row(it, { name: it.label, titleCls: 'is-tag', lead: '#', tone: 'tone-tag' })) },
+                { title: 'Документы', items: G('dc').map((it) => { const e = EXT[(it.label.split('.').pop() || '').toLowerCase()] || ['DOC', 'tone-neutral']; return row(it, { name: it.label.replace(/\.[a-z]+$/, ''), lead: e[0], tone: e[1] }); }) }
               ].filter((x) => x.items.length);
               const all = G('sc').concat(G('tg'), G('dc')), nSel = all.filter((it) => it.on).length;
               const reach = G('dc').filter((it) => it.on || it.implied).length;
@@ -2450,7 +2131,6 @@
             ctxOpts: CTX.map(([id, l], i) => ({ l, tip: id === 'сжатие истории' ? 'Старые сообщения пересказываются кратко' : 'Видны только последние сообщения', on: id === ctx, cls: (id === ctx ? 'is-on ' : '') + 'tip ' + (i === 0 ? 'tip-br' : 'tip-bl'), pick: () => this.setState({ ctxMode: id }) })),
             ctxHint: ctx === 'сжатие истории' ? 'Старые сообщения пересказываются кратко, важное не теряется.' : 'Модель видит только последние сообщения, ранние отбрасываются.',
             fineOpen: !!st.fine,
-            fineRot: st.fine ? 90 : 0,
             toggleFine: () => this.setState({ fine: !st.fine }),
             fineSummary: '· ' + fineTemp + ' · ' + fineMaxTok,
             fineFields,
@@ -2534,8 +2214,6 @@
             const live = !!s.live, key = id + ':' + i, open = st.openStep === key;
             return {
               ...s, ...KIND[s.k], isLive: live, isDone: !live,
-              ibg: KIND[s.k].bg, ifg: KIND[s.k].fg,
-              ring: live ? '0 0 0 2px var(--surface), 0 0 0 3.5px ' + KIND[s.k].fg : 'none',
               open, toggle: () => this.setState({ openStep: open ? null : key })
             };
           });
@@ -2589,12 +2267,12 @@
                 isP: true, isCode: false, isQuote: false, caret: !!b.caret,
                 parts: b.p.map((x) => typeof x === 'string' ? { isText: true, isCite: false, t: x } : {
                   isText: false, isCite: true, n: x[1], name: srcOf(x[0]).name, web: !!srcOf(x[0]).web, doc: !srcOf(x[0]).web,
-                  logoBg: srcOf(x[0]).web ? 'var(--info-tint)' : 'var(--cite-tint)', logoFg: srcOf(x[0]).web ? 'var(--info)' : 'var(--cite)',
+                  logoTone: srcOf(x[0]).web ? 'tone-info' : 'tone-cite',
                   qPre: srcOf(x[0]).qPre, qHit: srcOf(x[0]).qHit, qPost: srcOf(x[0]).qPost,
                   open: () => this.setState({ mapFor: id })
                 })
               }),
-              hasSources: true, sources: srcFit.shown, srcMore: srcFit.more, srcWrap: srcFit.more && srcFit.more.open ? 'wrap' : 'nowrap',
+              hasSources: true, sources: srcFit.shown, srcMore: srcFit.more, srcCls: srcFit.more && srcFit.more.open ? '' : 'is-nowrap',
               hasFollow: follow.length > 0, follow,
               infoOpen: !!infoOpen[id] && !!a.info, infoCls: infoOpen[id] ? 'is-on' : '',
               toggleInfo: () => this.setState({ infoOpen: { ...infoOpen, [id]: !infoOpen[id] } }),
@@ -2637,10 +2315,8 @@
               i = best + bm.length;
             }
             return out.map(([x, m]) => ({
-              t: x, bg: m ? 'var(--cite-tint)' : 'transparent', fg: m ? 'var(--cite)' : 'var(--ink)',
-              rad: m ? 'var(--radius-pill)' : '0', pad: m ? '0 var(--space-2)' : '0',
-              h: m ? 'var(--tile-24)' : 'auto', disp: m ? 'inline-flex' : 'inline',
-              va: m ? 'top' : 'baseline', mg: m ? '0 var(--space-0.5)' : '0'
+              t: x,
+              cls: m ? 'composer-tok is-source' : ''
             }));
           })();
           const SCOPES = [
@@ -2683,9 +2359,9 @@
             { id: 'haiku', name: 'Claude Haiku 5.5', short: 'Haiku 5.5', desc: 'Быстрые короткие ответы' }
           ];
           const PRESETS = [
-            { id: 'p6', name: 'Универсальный', role: 'Отвечает по источникам и вебу', init: 'У', hue: 'var(--ink)', tint: 'var(--hover)', cat: 'Общие', model: 'auto', temp: '0.5', topP: '1.0', topK: '—', maxTok: 'авто', seed: '—', depth: 'средняя', ctx: 'сжатие истории', tools: ['search_sources', 'web_search', 'fetch_page', 'cite'], prompt: 'Ты помогаешь студенту и исследователю.' },
-            { id: 'p1', name: 'Аналитик литературы', role: 'Обзор и библиография', init: 'А', hue: 'var(--accent-ink)', tint: 'var(--accent-tint)', cat: 'Исследование', model: 'auto', temp: '0.4', topP: '0.95', topK: '40', maxTok: '8000', seed: '—', depth: 'средняя', ctx: 'сжатие истории', tools: ['search_sources'], prompt: 'Ты — аналитик научной литературы.' },
-            { id: 'p2', name: 'Методолог', role: 'Проектирует исследование с автором', init: 'М', hue: 'var(--tag)', tint: 'var(--tag-tint)', cat: 'Исследование', model: 'opus', temp: '0.5', topP: '1.0', topK: '—', maxTok: 'авто', seed: '—', depth: 'высокая', ctx: 'сжатие истории', tools: ['search_sources'], prompt: 'Ты — методолог.' }
+            { id: 'p6', name: 'Универсальный', role: 'Отвечает по источникам и вебу', init: 'У', tone: 'tone-neutral', cat: 'Общие', model: 'auto', temp: '0.5', topP: '1.0', topK: '—', maxTok: 'авто', seed: '—', depth: 'средняя', ctx: 'сжатие истории', tools: ['search_sources', 'web_search', 'fetch_page', 'cite'], prompt: 'Ты помогаешь студенту и исследователю.' },
+            { id: 'p1', name: 'Аналитик литературы', role: 'Обзор и библиография', init: 'А', tone: 'tone-accent', cat: 'Исследование', model: 'auto', temp: '0.4', topP: '0.95', topK: '40', maxTok: '8000', seed: '—', depth: 'средняя', ctx: 'сжатие истории', tools: ['search_sources'], prompt: 'Ты — аналитик научной литературы.' },
+            { id: 'p2', name: 'Методолог', role: 'Проектирует исследование с автором', init: 'М', tone: 'tone-tag', cat: 'Исследование', model: 'opus', temp: '0.5', topP: '1.0', topK: '—', maxTok: 'авто', seed: '—', depth: 'высокая', ctx: 'сжатие истории', tools: ['search_sources'], prompt: 'Ты — методолог.' }
           ];
           const cp = PRESETS.find((p) => p.id === (st.chatPreset || 'p6'));
           const cpParams = [['Температура', cp.temp], ['Top-p', cp.topP], ['Top-k', cp.topK], ['Макс. токенов', cp.maxTok], ['Seed', cp.seed]].map(([l, v]) => ({ l, v }));

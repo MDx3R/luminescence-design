@@ -15,88 +15,242 @@
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
         />
         <style>
-          body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--ink);
-            font-family: Inter, system-ui, sans-serif;
-            font-size: 16px;
-            line-height: 1.5;
-          }
           a {
             color: var(--accent-ink);
           }
           button {
             font-family: inherit;
           }
-          .prof-shell {
-            position: relative;
-            outline: none;
-            display: flex;
-            width: 1440px;
-            height: 900px;
-            overflow: hidden;
-            background: var(--bg);
-            color: var(--ink);
-          }
-          .prof-rail {
-            flex: 0 0 var(--rail-w);
-            height: 900px;
-            box-sizing: border-box;
-            padding: var(--space-2\.5) 0;
-            border-right: 1px solid var(--line);
-            border-radius: 0;
-          }
-          .prof-logo {
-            width: var(--icon-sm);
-            height: var(--icon-sm);
-            border-radius: var(--radius-pill);
-            background: var(--accent);
-            box-shadow: var(--shadow-logo);
-          }
-          .prof-acct-pop {
-            position: absolute;
-            z-index: 80;
-            left: 42px;
-            bottom: 0;
-            width: var(--popover-w);
-          }
-          .prof-main {
-            position: relative;
-            flex: 1 1 0;
-            min-width: 0;
-            height: 900px;
-            overflow: hidden;
-            background: var(--bg);
-          }
           .prof-cols {
-            max-width: 1200px;
-            height: 900px;
+            max-width: var(--profile-w);
             box-sizing: border-box;
             margin: 0 auto;
-            padding: 0 var(--space-10);
+            padding: var(--space-6) var(--space-10);
             display: grid;
-            grid-template-columns: 272px minmax(0, 1fr);
-            gap: 56px;
+            grid-template-columns: var(--profile-side-w) minmax(0, 1fr);
+            gap: var(--space-14);
+            align-items: start;
           }
           .prof-aside {
             display: flex;
             flex-direction: column;
-            padding-top: var(--space-6);
+            gap: var(--space-4);
           }
-          .prof-scroll {
-            min-width: 0;
-            height: 900px;
-            overflow-y: auto;
-            box-sizing: border-box;
-            padding: var(--space-6) 0;
+          .prof-avatar-box {
+            position: relative;
+            width: var(--avatar-lg);
+            height: var(--avatar-lg);
+          }
+          .prof-avatar-tile {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: inherit;
+            font-weight: var(--weight-semibold);
+            flex: 0 0 auto;
+            line-height: var(--leading-none);
+            border-radius: var(--radius-pill);
+            background: var(--av-bg, var(--accent-tint));
+            color: var(--av-fg, var(--accent-ink));
+          }
+          .prof-avatar-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit;
+            display: block;
+          }
+          .prof-avatar-tile-md {
+            width: var(--tile-24);
+            height: var(--tile-24);
+            font-size: var(--text-tile-sm);
+          }
+          .prof-avatar-tile-md .prof-avatar-emoji {
+            font-size: var(--text-base);
+          }
+          .prof-avatar-tile-lg {
+            width: var(--row-h);
+            height: var(--row-h);
+            font-size: var(--text-mono);
+          }
+          .prof-avatar-tile-lg .prof-avatar-emoji {
+            font-size: var(--text-xl);
+          }
+          .prof-avatar-lg {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: inherit;
+            font-weight: var(--weight-semibold);
+            flex: 0 0 auto;
+            width: var(--avatar-lg);
+            height: var(--avatar-lg);
+            border-radius: var(--radius-pill);
+            border: 0;
+            padding: 0;
+            overflow: hidden;
+            font-size: var(--text-2xl);
+            line-height: var(--leading-tight);
+            background: var(--av-bg, var(--accent-tint));
+            color: var(--av-fg, var(--accent-ink));
+            cursor: pointer;
+          }
+          .prof-avatar-lg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit;
+            display: block;
+          }
+          .prof-avatar-edit {
+            position: absolute;
+            right: calc(var(--space-0\.5) * -1);
+            bottom: calc(var(--space-0\.5) * -1);
+            width: var(--seg-h);
+            height: var(--seg-h);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border-radius: var(--radius-pill);
+            background: var(--surface);
+            border: 1px solid var(--line-strong);
+            color: var(--muted);
+            cursor: pointer;
+          }
+          .prof-avatar-edit:hover {
+            background: var(--hover);
+            color: var(--ink);
+          }
+          .prof-avatar-edit:focus-visible {
+            outline: var(--focus-ring) solid var(--accent);
+            outline-offset: var(--focus-ring);
+          }
+          .prof-icon-picker {
+            position: absolute;
+            z-index: 75;
+            left: 0;
+            top: calc(var(--avatar-lg) + var(--space-2));
+          }
+          .prof-photo-row {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2\.5);
+          }
+          .prof-photo-thumb {
+            width: var(--space-10);
+            height: var(--space-10);
+            border-radius: var(--radius-pill);
+            object-fit: cover;
+            margin-right: auto;
+          }
+          .prof-identity {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2\.5);
+          }
+          .prof-name-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-0\.5);
+          }
+          .prof-name-row {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+            height: var(--row-h);
+          }
+          .prof-name {
+            margin: 0;
+            font-size: var(--text-2xl);
+            font-weight: var(--weight-semibold);
+            letter-spacing: -0.01em;
+            line-height: var(--leading-tight);
+          }
+          .prof-name-input {
+            flex: 0 1 auto;
+            field-sizing: content;
+            min-width: var(--space-10);
+            max-width: calc(var(--profile-side-w) - var(--space-10));
+            height: var(--row-h);
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            outline: none;
+            font: inherit;
+            font-size: var(--text-2xl);
+            font-weight: var(--weight-semibold);
+            line-height: var(--leading-tight);
+            letter-spacing: -0.01em;
+            color: var(--ink);
+            caret-color: var(--accent);
+          }
+          .prof-email {
+            color: var(--subtle);
+          }
+          .prof-since {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-size: var(--text-xs);
+            line-height: var(--leading-snug);
+            color: var(--subtle);
+          }
+          .prof-usage {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2\.5);
+          }
+          .prof-usage-row {
+            display: flex;
+            align-items: baseline;
+            gap: var(--space-1\.5);
+            font-size: var(--text-sm);
+            line-height: var(--leading-ui);
+          }
+          .prof-usage-label {
+            flex: 1 1 0;
+            color: var(--ink-body);
+          }
+          .prof-usage-val {
+            color: var(--subtle);
+            font-variant-numeric: tabular-nums;
+          }
+          .prof-renew {
+            font-size: var(--text-xs);
+            line-height: var(--leading-snug);
+            color: var(--subtle);
+          }
+          .prof-up-btn {
+            justify-content: center;
+          }
+          .prof-section {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
           }
           .prof-hcap {
-            font-size: 12px;
-            line-height: 1.35;
-            font-weight: 500;
+            font-size: var(--text-xs);
+            line-height: var(--leading-snug);
+            font-weight: var(--weight-medium);
             color: var(--subtle);
-            margin-bottom: var(--space-2);
+          }
+          .prof-hcap-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-2);
+          }
+          .prof-hcap-meta {
+            font-weight: var(--weight-regular);
+          }
+          .prof-settings-list {
+            display: flex;
+            flex-direction: column;
           }
           .prof-srow {
             display: flex;
@@ -107,24 +261,65 @@
           .prof-srow > .lab {
             flex: 1 1 0;
             min-width: 0;
-            font-size: 16px;
+            font-size: var(--text-base);
           }
-          .prof-kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: var(--space-2\.5);
+          .prof-sel-btn {
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-1);
+            height: var(--seg-h);
+            padding: 0 var(--space-1\.5);
+            border-radius: var(--radius-pill);
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--ink-body);
+            font: inherit;
+            font-size: var(--text-xs);
+            line-height: var(--leading-snug);
+            font-weight: var(--weight-medium);
+            cursor: pointer;
           }
-          .prof-charts-top {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) 232px;
-            gap: var(--space-2\.5);
-            margin-top: var(--space-2\.5);
+          .prof-sel-btn:hover {
+            background: var(--hover);
           }
-          .prof-charts-bot {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: var(--space-2\.5);
-            margin-top: var(--space-2\.5);
+          .prof-sel-btn:active {
+            background: var(--selected);
+          }
+          .prof-sel-btn:focus-visible {
+            outline: var(--focus-ring) solid var(--accent);
+            outline-offset: var(--focus-ring);
+          }
+          .prof-sel-pop {
+            position: absolute;
+            z-index: 75;
+            right: 0;
+            top: var(--control-md);
+            width: var(--popover-w);
+          }
+          .prof-inline-icon {
+            display: inline-flex;
+          }
+          .prof-content {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-6);
+          }
+          .prof-chart-axis {
+            text-align: left;
+          }
+          .prof-tick-label {
+            position: absolute;
+            left: 0;
+            bottom: var(--y, 0%);
+            transform: translateY(50%);
+          }
+          .prof-hcols {
+            position: absolute;
+            inset: 0;
+            display: flex;
           }
           .hcol {
             position: relative;
@@ -142,27 +337,51 @@
             width: 1px;
             background: var(--line-check);
           }
-          .prof-backdrop {
-            position: absolute;
-            inset: 0;
-            z-index: 70;
-            background: var(--tooltip-kbd-bg);
+          .prof-chart-x {
+            flex: 1 1 0;
+            min-width: 0;
+            white-space: nowrap;
+            text-align: center;
+            overflow: visible;
           }
           .prof-modal {
-            position: absolute;
-            z-index: 71;
-            left: calc((100% - var(--panel-w)) / 2);
-            top: 50%;
-            transform: translate(-50%, -50%);
-            max-height: 820px;
-            padding: 0;
+            --inset: var(--space-4);
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-palette);
             overflow: hidden;
           }
           .prof-modal-wide {
-            width: 1040px;
+            width: var(--modal-wide-w);
           }
           .prof-modal-narrow {
-            width: 400px;
+            width: var(--comment-w);
+          }
+          .prof-modal-hd {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            height: var(--tile-52);
+            padding: 0 var(--space-2) 0 var(--space-5);
+          }
+          .prof-modal-hd.is-pay {
+            padding-left: var(--space-3);
+          }
+          .prof-modal-title {
+            flex: 1 1 0;
+          }
+          .prof-bill-seg {
+            width: calc(var(--popover-w) + var(--space-2));
+          }
+          .prof-plans-body {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+            padding: var(--space-1) var(--space-5) var(--space-5);
           }
           .prof-plans-grid {
             display: grid;
@@ -174,266 +393,443 @@
             flex-direction: column;
             gap: var(--space-4);
             padding: var(--space-5) var(--space-4) var(--space-4);
-            min-height: 320px;
+            min-height: calc(var(--space-10) * 8);
             box-sizing: border-box;
           }
           .prof-plan-on {
             border-color: var(--ink);
             box-shadow: 0 0 0 1px var(--ink);
           }
-          .prof-toast {
-            position: absolute;
-            bottom: var(--space-6);
-            transform: translateX(-50%);
-            z-index: 90;
+          .prof-plan-head {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-1);
+          }
+          .prof-plan-name {
+            font-size: var(--text-sm);
+            font-weight: var(--weight-semibold);
+          }
+          .prof-plan-yours {
+            font-size: var(--text-xs);
+            font-weight: var(--weight-medium);
+            color: var(--muted);
+          }
+          .prof-plan-price {
+            display: flex;
+            align-items: baseline;
+            gap: var(--space-1\.5);
+            font-size: var(--text-lg);
+            font-weight: var(--weight-semibold);
+            letter-spacing: -0.01em;
+            line-height: var(--leading-snug);
+            font-variant-numeric: tabular-nums;
             white-space: nowrap;
+          }
+          .prof-plan-was {
+            font-size: var(--text-sm);
+            font-weight: var(--weight-medium);
+            color: var(--muted);
+            text-decoration: line-through;
+          }
+          .prof-plan-sub {
+            font-size: var(--text-xs);
+            color: var(--subtle);
+          }
+          .prof-plan-feats {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2\.5);
+            flex: 1 1 auto;
+          }
+          .prof-plan-feat {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-1\.5);
+            font-size: var(--text-sm);
+            color: var(--ink-body);
+            line-height: var(--leading-ui);
+          }
+          .prof-plan-feat svg {
+            flex: 0 0 var(--icon-md);
+          }
+          .prof-plan-cta {
+            width: 100%;
+          }
+          .prof-cancel-wrap {
+            text-align: center;
+          }
+          .prof-pay-body {
+            box-sizing: border-box;
+            padding: var(--space-1) var(--space-6) var(--space-6);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+          }
+          .prof-pay-lines {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+          }
+          .prof-pay-row {
+            display: flex;
+            gap: var(--space-3);
+            font-size: var(--text-base);
+          }
+          .prof-pay-label {
+            flex: 1 1 0;
+            color: var(--ink-body);
+          }
+          .prof-pay-val {
+            font-variant-numeric: tabular-nums;
+          }
+          .prof-pay-total {
+            display: flex;
+            gap: var(--space-3);
+            font-size: var(--text-base);
+            font-weight: var(--weight-semibold);
+            color: var(--ink);
+          }
+          .prof-pay-btn {
+            width: 100%;
           }
         </style>
       </helmet>
-      <div class="prof-shell" onKeyDown="{{onKey}}" tabindex="-1">
+      <div class="app-shell" onKeyDown="{{onKey}}" tabindex="-1">
         <!-- ТУЛБАР -->
-        <nav class="rail prof-rail" aria-label="Основные разделы">
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Главная"
-            aria-label="Главная"
-            aria-pressed="false"
-            style="margin-bottom: var(--space-2)"
-          >
-            <span class="prof-logo"></span>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Папки и чаты"
-            aria-label="Папки и чаты"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-              />
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Мои агенты"
-            aria-label="Мои агенты"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-              <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Библиотека агентов"
-            aria-label="Библиотека агентов"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect width="7" height="7" x="3" y="3" rx="1"></rect>
-              <rect width="7" height="7" x="14" y="3" rx="1"></rect>
-              <rect width="7" height="7" x="14" y="14" rx="1"></rect>
-              <rect width="7" height="7" x="3" y="14" rx="1"></rect>
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Источники"
-            aria-label="Источники"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 7v14"></path>
-              <path
-                d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-              ></path>
-            </svg>
-          </button>
-          <div style="flex: 1 1 0"></div>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Настройки"
-            aria-label="Настройки"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
-              ></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-          </button>
-          <span style="position: relative; display: inline-flex"
-            ><button
+        <nav class="rail app-rail" aria-label="Основные разделы">
+          <div class="rail-brand">
+            <button
               type="button"
-              onClick="{{toggleAcct}}"
-              class="icon-btn icon-btn-toolbar is-on tip tip-r"
-              data-tip="Аккаунт"
-              aria-label="Аккаунт"
-              aria-haspopup="menu"
-              aria-expanded="{{acctOpen}}"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Главная"
+              aria-label="Главная"
+              aria-pressed="false"
             >
-              <span
-                class="tile tile-md"
+              <span class="rail-logo"></span>
+            </button>
+          </div>
+          <div class="rail-nav">
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Папки и чаты"
+              aria-label="Папки и чаты"
+              aria-pressed="false"
+            >
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
                 aria-hidden="true"
-                style="border-radius: var(--radius-pill); overflow: hidden; background: {{me.tint}}; color: {{me.hue}}"
-                ><sc-if value="{{me.isLetter}}" hint-placeholder-val="{{ false }}"
-                  >{{me.init}}</sc-if
-                ><sc-if value="{{me.isGlyph}}" hint-placeholder-val="{{ true }}"
-                  ><svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
+              >
+                <path
+                  d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Мои агенты"
+              aria-label="Мои агенты"
+              aria-pressed="false"
+            >
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Библиотека агентов"
+              aria-label="Библиотека агентов"
+              aria-pressed="false"
+            >
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+                <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+                <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+                <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Источники"
+              aria-label="Источники"
+              aria-pressed="false"
+            >
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 7v14"></path>
+                <path
+                  d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                ></path>
+              </svg>
+            </button>
+          </div>
+          <div class="rail-foot">
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Настройки"
+              aria-label="Настройки"
+              aria-pressed="false"
+            >
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+                ></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+            <span class="pop-anchor">
+              <button
+                type="button"
+                onClick="{{toggleAcct}}"
+                class="icon-btn icon-btn-toolbar is-on tip tip-r"
+                data-tip="Аккаунт"
+                aria-label="Аккаунт"
+                aria-haspopup="menu"
+                aria-expanded="{{acctOpen}}"
+              >
+                <span
+                  class="prof-avatar-tile prof-avatar-tile-md"
+                  aria-hidden="true"
+                  style="--av-bg: {{me.tint}}; --av-fg: {{me.hue}}"
+                >
+                  <sc-if value="{{me.isLetter}}" hint-placeholder-val="{{ false }}"
+                    >{{me.init}}</sc-if
                   >
-                    <path d="{{me.gd}}"></path></svg></sc-if
-                ><sc-if value="{{me.isEmoji}}" hint-placeholder-val="{{ false }}"
-                  ><span style="font-size: 14px; line-height: 1">{{me.emo}}</span></sc-if
-                ><sc-if value="{{me.isPhoto}}" hint-placeholder-val="{{ false }}"
-                  ><img
-                    src="{{me.photoSrc}}"
-                    alt=""
-                    style="width: 100%; height: 100%; object-fit: cover" /></sc-if
-              ></span></button
-            ><sc-if value="{{acctOpen}}" hint-placeholder-val="{{ false }}"
-              ><div onClick="{{toggleAcct}}" style="position: fixed; inset: 0; z-index: 79"></div>
-              <div class="pop menu prof-acct-pop" role="menu" aria-label="Аккаунт">
-                <div class="menu-account-head">
-                  <span
-                    class="tile"
-                    aria-hidden="true"
-                    style="width: var(--control-md); height: var(--control-md); border-radius: var(--radius-pill); overflow: hidden; font-size: 16px; background: {{me.tint}}; color: {{me.hue}}"
-                    ><sc-if value="{{me.isLetter}}" hint-placeholder-val="{{ false }}"
-                      >{{me.init}}</sc-if
-                    ><sc-if value="{{me.isGlyph}}" hint-placeholder-val="{{ true }}"
-                      ><svg
+                  <sc-if value="{{me.isGlyph}}" hint-placeholder-val="{{ true }}">
+                    <svg
+                      class="icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-16)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="{{me.gd}}"></path>
+                    </svg>
+                  </sc-if>
+                  <sc-if value="{{me.isEmoji}}" hint-placeholder-val="{{ false }}">
+                    <span class="prof-avatar-emoji">{{me.emo}}</span>
+                  </sc-if>
+                  <sc-if value="{{me.isPhoto}}" hint-placeholder-val="{{ false }}">
+                    <img src="{{me.photoSrc}}" alt="" />
+                  </sc-if>
+                </span>
+              </button>
+              <sc-if value="{{acctOpen}}" hint-placeholder-val="{{ false }}">
+                <div class="pop-backdrop" onClick="{{toggleAcct}}"></div>
+                <div class="pop menu rail-acct-pop" role="menu" aria-label="Аккаунт">
+                  <div class="menu-account-head">
+                    <span
+                      class="prof-avatar-tile prof-avatar-tile-lg"
+                      aria-hidden="true"
+                      style="--av-bg: {{me.tint}}; --av-fg: {{me.hue}}"
+                    >
+                      <sc-if value="{{me.isLetter}}" hint-placeholder-val="{{ false }}"
+                        >{{me.init}}</sc-if
+                      >
+                      <sc-if value="{{me.isGlyph}}" hint-placeholder-val="{{ true }}">
+                        <svg
+                          class="icon"
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-18)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="{{me.gd}}"></path>
+                        </svg>
+                      </sc-if>
+                      <sc-if value="{{me.isEmoji}}" hint-placeholder-val="{{ false }}">
+                        <span class="prof-avatar-emoji">{{me.emo}}</span>
+                      </sc-if>
+                      <sc-if value="{{me.isPhoto}}" hint-placeholder-val="{{ false }}">
+                        <img src="{{me.photoSrc}}" alt="" />
+                      </sc-if>
+                    </span>
+                    <span class="row-stack">
+                      <span class="menu-account-name">{{acctName}}</span>
+                      <span class="row-sub truncate">dmitry@example.com</span>
+                    </span>
+                    <span class="{{acctPlanCls}}">{{acctPlan}}</span>
+                  </div>
+                  <button type="button" onClick="{{acctProfile}}" class="row" role="menuitem">
+                    <svg
+                      class="icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-16)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="8.5" r="3.5"></circle>
+                      <path d="M5 19.5a7 7 0 0 1 14 0"></path>
+                    </svg>
+                    <span class="row-title">Профиль</span>
+                  </button>
+                  <sc-if value="{{acctCanUp}}" hint-placeholder-val="{{ true }}">
+                    <button type="button" onClick="{{acctUpgrade}}" class="row" role="menuitem">
+                      <svg
                         class="icon"
-                        width="18"
-                        height="18"
+                        width="16"
+                        height="16"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="var(--stroke-18)"
+                        stroke-width="var(--stroke-16)"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
                       >
-                        <path d="{{me.gd}}"></path></svg></sc-if
-                    ><sc-if value="{{me.isEmoji}}" hint-placeholder-val="{{ false }}"
-                      ><span style="font-size: 18px; line-height: 1">{{me.emo}}</span></sc-if
-                    ><sc-if value="{{me.isPhoto}}" hint-placeholder-val="{{ false }}"
-                      ><img
-                        src="{{me.photoSrc}}"
-                        alt=""
-                        style="width: 100%; height: 100%; object-fit: cover" /></sc-if></span
-                  ><span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column"
-                    ><span style="font-size: 16px; font-weight: 500">{{acctName}}</span
-                    ><span
-                      class="truncate"
-                      style="font-size: 12px; line-height: 1.35; color: var(--subtle)"
-                      >dmitry@example.com</span
-                    ></span
-                  ><span
-                    class="chip"
-                    style="
-                      height: var(--status);
-                      padding: 0 var(--space-2);
-                      background: var(--fill);
-                      color: var(--muted);
-                      font-size: 11px;
-                    "
-                    >{{acctPlan}}</span
-                  >
+                        <path
+                          d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"
+                        ></path>
+                      </svg>
+                      <span class="row-title">Улучшить тариф</span>
+                    </button>
+                  </sc-if>
+                  <hr class="divider" />
+                  <button type="button" onClick="{{acctLogout}}" class="row" role="menuitem">
+                    <svg
+                      class="icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-16)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M14 4h3.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14"></path>
+                      <path d="M10 8l-4 4 4 4"></path>
+                      <path d="M6 12h9"></path>
+                    </svg>
+                    <span class="row-title">Выйти</span>
+                  </button>
                 </div>
-                <button type="button" onClick="{{acctProfile}}" class="row" role="menuitem">
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
+              </sc-if>
+            </span>
+          </div>
+        </nav>
+
+        <!-- ПРОФИЛЬ: одна страница — кто вы, лимиты и общие настройки слева, статистика и активность справа -->
+        <main class="app-main is-bg" aria-label="Профиль">
+          <div class="main-scroll">
+            <div class="prof-cols">
+              <aside class="prof-aside" aria-label="Профиль">
+                <div class="prof-avatar-box">
+                  <button
+                    type="button"
+                    onClick="{{changePhoto}}"
+                    aria-label="Сменить аватар"
+                    aria-haspopup="dialog"
+                    aria-expanded="{{mp.open}}"
+                    class="prof-avatar-lg"
+                    style="--av-bg: {{me.tint}}; --av-fg: {{me.hue}}"
                   >
-                    <circle cx="12" cy="8.5" r="3.5"></circle>
-                    <path d="M5 19.5a7 7 0 0 1 14 0"></path></svg
-                  ><span class="row-title">Профиль</span></button
-                ><sc-if value="{{acctCanUp}}" hint-placeholder-val="{{ true }}"
-                  ><button type="button" onClick="{{acctUpgrade}}" class="row" role="menuitem">
+                    <sc-if value="{{me.isLetter}}" hint-placeholder-val="{{ false }}"
+                      >{{me.init}}</sc-if
+                    >
+                    <sc-if value="{{me.isGlyph}}" hint-placeholder-val="{{ true }}">
+                      <svg
+                        width="36"
+                        height="36"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="var(--stroke-24)"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="{{me.gd}}"></path>
+                      </svg>
+                    </sc-if>
+                    <sc-if value="{{me.isEmoji}}" hint-placeholder-val="{{ false }}">
+                      <span>{{me.emo}}</span>
+                    </sc-if>
+                    <sc-if value="{{me.isPhoto}}" hint-placeholder-val="{{ false }}">
+                      <img src="{{me.photoSrc}}" alt="" />
+                    </sc-if>
+                  </button>
+                  <button
+                    type="button"
+                    onClick="{{changePhoto}}"
+                    class="tip tip-r prof-avatar-edit"
+                    data-tip="Сменить аватар"
+                    aria-label="Сменить аватар"
+                  >
                     <svg
                       class="icon"
                       width="16"
@@ -447,731 +843,258 @@
                       aria-hidden="true"
                     >
                       <path
-                        d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"
-                      ></path></svg
-                    ><span class="row-title">Улучшить тариф</span>
-                  </button></sc-if
-                >
-                <hr class="divider" />
-                <button type="button" onClick="{{acctLogout}}" class="row" role="menuitem">
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M14 4h3.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14"></path>
-                    <path d="M10 8l-4 4 4 4"></path>
-                    <path d="M6 12h9"></path></svg
-                  ><span class="row-title">Выйти</span>
-                </button>
-              </div></sc-if
-            ></span
-          >
-        </nav>
-
-        <!-- ПРОФИЛЬ: одна страница — кто вы, лимиты и общие настройки слева, статистика и активность справа -->
-        <main class="prof-main" aria-label="Профиль">
-          <div class="prof-cols">
-            <aside class="prof-aside" aria-label="Профиль">
-              <div style="position: relative; width: 80px; height: 80px">
-                <button
-                  type="button"
-                  onClick="{{changePhoto}}"
-                  aria-label="Сменить аватар"
-                  aria-haspopup="dialog"
-                  aria-expanded="{{mp.open}}"
-                  class="tile"
-                  style="width: 80px; height: 80px; border-radius: var(--radius-pill); border: 0; padding: 0; overflow: hidden; font-size: 32px; background: {{me.tint}}; color: {{me.hue}}; cursor: pointer"
-                >
-                  <sc-if value="{{me.isLetter}}" hint-placeholder-val="{{ false }}"
-                    >{{me.init}}</sc-if
-                  ><sc-if value="{{me.isGlyph}}" hint-placeholder-val="{{ true }}"
-                    ><svg
-                      width="36"
-                      height="36"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="var(--stroke-24)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="{{me.gd}}"></path></svg></sc-if
-                  ><sc-if value="{{me.isEmoji}}" hint-placeholder-val="{{ false }}"
-                    ><span style="font-size: 40px; line-height: 1">{{me.emo}}</span></sc-if
-                  ><sc-if value="{{me.isPhoto}}" hint-placeholder-val="{{ false }}"
-                    ><img
-                      src="{{me.photoSrc}}"
-                      alt=""
-                      style="width: 100%; height: 100%; object-fit: cover"
-                  /></sc-if></button
-                ><button
-                  type="button"
-                  onClick="{{changePhoto}}"
-                  class="icon-btn icon-btn-sm tip tip-r"
-                  data-tip="Сменить аватар"
-                  aria-label="Сменить аватар"
-                  style="
-                    position: absolute;
-                    right: -2px;
-                    bottom: -2px;
-                    border-radius: var(--radius-pill);
-                    background: var(--surface);
-                    border: 1px solid var(--line-strong);
-                  "
-                >
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.3-2h6l1.3 2h1.2A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"
-                    ></path>
-                    <circle cx="12" cy="12.5" r="3.2"></circle>
-                  </svg></button
-                ><sc-if value="{{mp.open}}" hint-placeholder-val="{{ false }}"
-                  ><div onClick="{{mp.close}}" style="position: fixed; inset: 0; z-index: 44"></div>
-                  <div
-                    role="dialog"
-                    aria-label="Иконка"
-                    class="pop icon-picker"
-                    style="position: absolute; z-index: 45; left: 0; top: 88px"
-                  >
-                    <div class="seg text" role="tablist">
-                      <sc-for list="{{mp.modes}}" as="m" hint-placeholder-count="3"
-                        ><button
-                          type="button"
-                          onClick="{{m.pick}}"
-                          class="{{m.cls}}"
-                          role="tab"
-                          aria-selected="{{m.on}}"
-                        >
-                          {{m.l}}
-                        </button></sc-for
-                      >
-                    </div>
-                    <sc-if value="{{mp.mLetter}}" hint-placeholder-val="{{ false }}"
-                      ><input
-                        class="field-control"
-                        value="{{mp.letters}}"
-                        onChange="{{mp.onLetters}}"
-                        maxlength="2"
-                        aria-label="Одна или две буквы" /></sc-if
-                    ><sc-if value="{{mp.mGlyph}}" hint-placeholder-val="{{ true }}"
-                      ><div class="icon-picker-grid" role="radiogroup" aria-label="Знак">
-                        <sc-for list="{{mp.glyphs}}" as="gx" hint-placeholder-count="24"
-                          ><button
+                        d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.3-2h6l1.3 2h1.2A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"
+                      ></path>
+                      <circle cx="12" cy="12.5" r="3.2"></circle>
+                    </svg>
+                  </button>
+                  <sc-if value="{{mp.open}}" hint-placeholder-val="{{ false }}">
+                    <div class="pop-backdrop" onClick="{{mp.close}}"></div>
+                    <div role="dialog" aria-label="Иконка" class="pop icon-picker prof-icon-picker">
+                      <div class="seg text" role="tablist">
+                        <sc-for list="{{mp.modes}}" as="m" hint-placeholder-count="3">
+                          <button
                             type="button"
-                            onClick="{{gx.pick}}"
-                            class="{{gx.cls}} tip tip-t"
-                            data-tip="{{gx.l}}"
-                            role="radio"
-                            aria-checked="{{gx.on}}"
-                            aria-label="{{gx.l}}"
+                            onClick="{{m.pick}}"
+                            class="{{m.cls}}"
+                            role="tab"
+                            aria-selected="{{m.on}}"
                           >
+                            {{m.l}}
+                          </button>
+                        </sc-for>
+                      </div>
+                      <sc-if value="{{mp.mLetter}}" hint-placeholder-val="{{ false }}">
+                        <input
+                          class="field-control"
+                          value="{{mp.letters}}"
+                          onChange="{{mp.onLetters}}"
+                          maxlength="2"
+                          aria-label="Одна или две буквы"
+                        />
+                      </sc-if>
+                      <sc-if value="{{mp.mGlyph}}" hint-placeholder-val="{{ true }}">
+                        <div class="icon-picker-grid" role="radiogroup" aria-label="Знак">
+                          <sc-for list="{{mp.glyphs}}" as="gx" hint-placeholder-count="24">
+                            <button
+                              type="button"
+                              onClick="{{gx.pick}}"
+                              class="{{gx.cls}} tip tip-t"
+                              data-tip="{{gx.l}}"
+                              role="radio"
+                              aria-checked="{{gx.on}}"
+                              aria-label="{{gx.l}}"
+                            >
+                              <svg
+                                class="icon"
+                                width="18"
+                                height="18"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="var(--stroke-18)"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <path d="{{gx.gd}}"></path>
+                              </svg>
+                            </button>
+                          </sc-for>
+                        </div>
+                      </sc-if>
+                      <sc-if value="{{mp.mEmoji}}" hint-placeholder-val="{{ false }}">
+                        <div class="icon-picker-grid" role="radiogroup" aria-label="Эмодзи">
+                          <sc-for list="{{mp.emojis}}" as="ex" hint-placeholder-count="24">
+                            <button
+                              type="button"
+                              onClick="{{ex.pick}}"
+                              class="{{ex.cls}}"
+                              role="radio"
+                              aria-checked="{{ex.on}}"
+                              aria-label="{{ex.e}}"
+                            >
+                              {{ex.e}}
+                            </button>
+                          </sc-for>
+                        </div>
+                      </sc-if>
+                      <sc-if value="{{mp.mPhoto}}" hint-placeholder-val="{{ false }}">
+                        <sc-if value="{{mp.noPhoto}}" hint-placeholder-val="{{ true }}">
+                          <button type="button" onClick="{{mp.upload}}" class="ipk-drop">
                             <svg
                               class="icon"
                               width="18"
                               height="18"
                               viewBox="0 0 24 24"
                               fill="none"
-                              stroke="currentColor"
+                              stroke="var(--muted)"
                               stroke-width="var(--stroke-18)"
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
                             >
-                              <path d="{{gx.gd}}"></path>
-                            </svg></button
-                        ></sc-for></div></sc-if
-                    ><sc-if value="{{mp.mEmoji}}" hint-placeholder-val="{{ false }}"
-                      ><div class="icon-picker-grid" role="radiogroup" aria-label="Эмодзи">
-                        <sc-for list="{{mp.emojis}}" as="ex" hint-placeholder-count="24"
-                          ><button
-                            type="button"
-                            onClick="{{ex.pick}}"
-                            class="{{ex.cls}}"
-                            role="radio"
-                            aria-checked="{{ex.on}}"
-                            aria-label="{{ex.e}}"
-                            style="font-size: 17px; line-height: 1"
-                          >
-                            {{ex.e}}
-                          </button></sc-for
-                        >
-                      </div></sc-if
-                    ><sc-if value="{{mp.mPhoto}}" hint-placeholder-val="{{ false }}"
-                      ><sc-if value="{{mp.noPhoto}}" hint-placeholder-val="{{ true }}"
-                        ><button
+                              <path d="M12 16V4M7 9l5-5 5 5"></path>
+                              <path
+                                d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"
+                              ></path>
+                            </svg>
+                            <span class="ipk-drop-stack">
+                              <span class="ipk-drop-title">Загрузить фото</span>
+                              <span class="ipk-drop-sub">или перетащите сюда · JPG, PNG</span>
+                            </span>
+                          </button>
+                        </sc-if>
+                        <sc-if value="{{mp.hasPhoto}}" hint-placeholder-val="{{ false }}">
+                          <div class="prof-photo-row">
+                            <img src="{{mp.photoSrc}}" alt="" class="prof-photo-thumb" />
+                            <button
+                              type="button"
+                              onClick="{{mp.upload}}"
+                              class="btn btn-line btn-sm"
+                            >
+                              Заменить
+                            </button>
+                            <button
+                              type="button"
+                              onClick="{{mp.removePhoto}}"
+                              class="btn btn-danger btn-sm"
+                            >
+                              Убрать
+                            </button>
+                          </div>
+                        </sc-if>
+                      </sc-if>
+                      <sc-if value="{{mp.showHues}}" hint-placeholder-val="{{ true }}">
+                        <hr class="divider" />
+                        <div class="icon-picker-hues" role="radiogroup" aria-label="Цвет">
+                          <sc-for list="{{mp.hues}}" as="h" hint-placeholder-count="8">
+                            <button
+                              type="button"
+                              onClick="{{h.pick}}"
+                              class="{{h.cls}}"
+                              role="radio"
+                              aria-checked="{{h.on}}"
+                              aria-label="{{h.l}}"
+                            ></button>
+                          </sc-for>
+                        </div>
+                      </sc-if>
+                    </div>
+                  </sc-if>
+                </div>
+
+                <div class="prof-identity">
+                  <div class="prof-name-group">
+                    <div class="prof-name-row">
+                      <sc-if value="{{nameView}}" hint-placeholder-val="{{ true }}">
+                        <h1 class="prof-name">{{name}}</h1>
+                        <button
                           type="button"
-                          onClick="{{mp.upload}}"
-                          style="
-                            display: flex;
-                            align-items: center;
-                            gap: var(--space-2\.5);
-                            width: 100%;
-                            padding: var(--space-3);
-                            box-sizing: border-box;
-                            border: 1.5px dashed var(--line-control);
-                            border-radius: var(--radius-md);
-                            background: var(--bg);
-                            color: var(--ink);
-                            font: inherit;
-                            font-size: 14px;
-                            line-height: 1.4;
-                            cursor: pointer;
-                            text-align: left;
-                          "
+                          onClick="{{editName}}"
+                          class="icon-btn icon-btn-sm tip tip-t"
+                          data-tip="Изменить имя"
+                          aria-label="Изменить имя"
                         >
                           <svg
                             class="icon"
-                            width="18"
-                            height="18"
+                            width="16"
+                            height="16"
                             viewBox="0 0 24 24"
                             fill="none"
-                            stroke="var(--muted)"
-                            stroke-width="var(--stroke-18)"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-16)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
                           >
-                            <path d="M12 16V4M7 9l5-5 5 5"></path>
-                            <path
-                              d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"
-                            ></path></svg
-                          ><span style="display: flex; flex-direction: column"
-                            ><span>Загрузить фото</span
-                            ><span style="font-size: 12px; line-height: 1.35; color: var(--subtle)"
-                              >или перетащите сюда · JPG, PNG</span
-                            ></span
-                          >
-                        </button></sc-if
-                      ><sc-if value="{{mp.hasPhoto}}" hint-placeholder-val="{{ false }}"
-                        ><div style="display: flex; align-items: center; gap: var(--space-2\.5)">
-                          <img
-                            src="{{mp.photoSrc}}"
-                            alt=""
-                            style="
-                              width: var(--palette-row-h);
-                              height: var(--palette-row-h);
-                              border-radius: var(--radius-pill);
-                              object-fit: cover;
-                            "
-                          /><span style="flex: 1 1 0"></span
-                          ><button
-                            type="button"
-                            onClick="{{mp.upload}}"
-                            class="btn btn-line btn-sm"
-                          >
-                            Заменить</button
-                          ><button
-                            type="button"
-                            onClick="{{mp.removePhoto}}"
-                            class="btn btn-danger btn-sm"
-                          >
-                            Убрать
-                          </button>
-                        </div></sc-if
-                      ></sc-if
-                    ><sc-if value="{{mp.showHues}}" hint-placeholder-val="{{ true }}"
-                      ><hr class="divider" />
-                      <div class="icon-picker-hues" role="radiogroup" aria-label="Цвет">
-                        <sc-for list="{{mp.hues}}" as="h" hint-placeholder-count="8"
-                          ><button
-                            type="button"
-                            onClick="{{h.pick}}"
-                            class="{{h.cls}}"
-                            role="radio"
-                            aria-checked="{{h.on}}"
-                            aria-label="{{h.l}}"
-                            style="background: {{h.c}}"
-                          ></button
-                        ></sc-for></div
-                    ></sc-if></div
-                ></sc-if>
-              </div>
-              <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: var(--space-1);
-                  height: var(--row-h);
-                  margin-top: var(--space-4);
-                "
-              >
-                <sc-if value="{{nameView}}" hint-placeholder-val="{{ true }}"
-                  ><h1
-                    style="
-                      margin: 0;
-                      font-size: 26px;
-                      font-weight: 600;
-                      letter-spacing: -0.01em;
-                      line-height: 1.25;
-                    "
-                  >
-                    {{name}}
-                  </h1>
-                  <button
-                    type="button"
-                    onClick="{{editName}}"
-                    class="icon-btn icon-btn-sm tip tip-t"
-                    data-tip="Изменить имя"
-                    aria-label="Изменить имя"
-                  >
-                    <svg
-                      class="icon"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="var(--stroke-16)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"></path>
-                    </svg></button></sc-if
-                ><sc-if value="{{nameEdit}}" hint-placeholder-val="{{ false }}"
-                  ><input
-                    value="{{draftName}}"
-                    onChange="{{onName}}"
-                    onKeyDown="{{onNameKey}}"
-                    autofocus="true"
-                    aria-label="Имя"
-                    style="
-                      flex: 0 1 auto;
-                      field-sizing: content;
-                      min-width: var(--palette-row-h);
-                      max-width: 230px;
-                      height: var(--row-h);
-                      margin: 0;
-                      padding: 0;
-                      border: 0;
-                      background: transparent;
-                      outline: none;
-                      font: inherit;
-                      font-size: 26px;
-                      font-weight: 600;
-                      line-height: 1.25;
-                      letter-spacing: -0.01em;
-                      color: var(--ink);
-                      caret-color: var(--accent);
-                    " /><button
-                    type="button"
-                    onClick="{{saveName}}"
-                    disabled="{{cantSave}}"
-                    class="icon-btn icon-btn-sm tip tip-t"
-                    data-tip="Сохранить · Enter"
-                    aria-label="Сохранить"
-                    style="color: var(--accent-ink)"
-                  >
-                    <svg
-                      class="icon"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="var(--stroke-16)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m5 12 4.5 4.5L19 7"></path>
-                    </svg></button
-                ></sc-if>
-              </div>
-              <div style="margin-top: var(--space-0\.5); color: var(--subtle)">
-                dmitry@example.com
-              </div>
-              <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: var(--space-2);
-                  margin-top: var(--space-2\.5);
-                  font-size: 12px;
-                  line-height: 1.35;
-                  color: var(--subtle);
-                "
-              >
-                <span
-                  class="chip"
-                  style="height: var(--status); padding: 0 var(--space-2\.5); background: {{planBg}}; color: {{planFg}}; font-size: 12px"
-                  >{{planName}}</span
-                >С нами с октября 2025
-              </div>
-              <div
-                style="
-                  margin-top: var(--space-4);
-                  display: flex;
-                  flex-direction: column;
-                  gap: var(--space-2\.5);
-                "
-              >
-                <sc-for list="{{usage}}" as="u" hint-placeholder-count="3"
-                  ><div>
-                    <div
-                      style="
-                        display: flex;
-                        align-items: baseline;
-                        gap: var(--space-1\.5);
-                        font-size: 14px;
-                        line-height: 1.4;
-                      "
-                    >
-                      <span style="flex: 1 1 0; color: var(--ink-body)">{{u.l}}</span
-                      ><span style="color: var(--subtle); font-variant-numeric: tabular-nums"
-                        >{{u.v}}</span
-                      >
-                    </div>
-                    <div class="chart-track">
-                      <span
-                        class="chart-track-fill"
-                        style="width: {{u.pct}}; background: {{u.color}}"
-                      ></span>
-                    </div></div
-                ></sc-for>
-                <div style="font-size: 12px; line-height: 1.35; color: var(--subtle)">
-                  {{renew}}
-                </div>
-                <button
-                  type="button"
-                  onClick="{{openUp}}"
-                  class="{{upCls}}"
-                  style="justify-content: center"
-                >
-                  {{upLabel}}
-                </button>
-              </div>
-              <hr class="divider" style="margin: var(--space-5) 0 var(--toast-pad-x)" />
-              <div class="prof-hcap">Общие</div>
-              <sc-for list="{{sels}}" as="s" hint-placeholder-count="4"
-                ><div class="prof-srow">
-                  <span class="lab">{{s.label}}</span
-                  ><span style="position: relative"
-                    ><button
-                      type="button"
-                      onClick="{{s.toggle}}"
-                      class="btn btn-quiet btn-sm"
-                      aria-haspopup="listbox"
-                      aria-expanded="{{s.open}}"
-                      style="color: var(--ink-body); padding: 0 var(--space-1\.5)"
-                    >
-                      <sc-if value="{{s.auto}}" hint-placeholder-val="{{ false }}"
-                        ><span style="display: inline-flex"
-                          ><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                            <defs>
-                              <radialGradient id="qa-p">
-                                <stop
-                                  offset="0"
-                                  stop-color="var(--accent-glow)"
-                                  stop-opacity=".55"
-                                ></stop>
-                                <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
-                              </radialGradient>
-                            </defs>
-                            <circle cx="12" cy="12" r="11" fill="url(#qa-p)"></circle>
-                            <path
-                              d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                              fill="var(--accent)"
-                              stroke="var(--accent)"
-                              stroke-width="var(--stroke-16)"
-                              stroke-linejoin="round"
-                            ></path>
-                            <circle
-                              cx="12.3"
-                              cy="11.8"
-                              r="3.2"
-                              fill="var(--accent)"
-                            ></circle></svg></span></sc-if
-                      >{{s.value}}<svg
-                        class="icon"
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="var(--subtle)"
-                        stroke-width="var(--stroke-12)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="m6 9 6 6 6-6"></path>
-                      </svg></button
-                    ><sc-if value="{{s.open}}" hint-placeholder-val="{{ false }}"
-                      ><div
-                        onClick="{{closeSel}}"
-                        style="position: fixed; inset: 0; z-index: 39"
-                      ></div>
-                      <div
-                        class="pop menu"
-                        role="listbox"
-                        aria-label="{{s.label}}"
-                        style="
-                          position: absolute;
-                          z-index: 41;
-                          right: 0;
-                          top: var(--control-md);
-                          width: 220px;
-                        "
-                      >
-                        <sc-for list="{{s.opts}}" as="o" hint-placeholder-count="2"
-                          ><button
-                            type="button"
-                            onClick="{{o.pick}}"
-                            class="row"
-                            role="option"
-                            aria-selected="{{o.on}}"
-                          >
-                            <span class="row-title">{{o.l}}</span
-                            ><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"
-                              ><span class="picker-check"
-                                ><svg
-                                  class="icon"
-                                  width="16"
-                                  height="16"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  stroke-width="var(--stroke-16)"
-                                  stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  aria-hidden="true"
-                                >
-                                  <path d="m5 12 4.5 4.5L19 7"></path></svg></span
-                            ></sc-if></button
-                        ></sc-for></div></sc-if
-                  ></span></div></sc-for
-              ><sc-for list="{{sws}}" as="w" hint-placeholder-count="2"
-                ><div class="prof-srow">
-                  <span class="lab">{{w.label}}</span
-                  ><button
-                    type="button"
-                    onClick="{{w.toggle}}"
-                    class="switch-row"
-                    role="switch"
-                    aria-checked="{{w.on}}"
-                    aria-label="{{w.label}}"
-                  >
-                    <span class="{{w.cls}}"></span>
-                  </button></div
-              ></sc-for>
-            </aside>
-            <div class="prof-scroll">
-              <section aria-label="Активность">
-                <div class="prof-hcap" style="display: flex">
-                  <span style="flex: 1 1 0">Активность</span
-                  ><span style="font-weight: 400">{{actSum}}</span>
-                </div>
-                <div class="act-card" style="width: 100%">
-                  <div class="act-body" style="justify-content: center">
-                    <div class="act-days">
-                      <span>Пн</span><span></span><span>Ср</span><span></span><span>Пт</span
-                      ><span></span><span></span>
-                    </div>
-                    <div>
-                      <div class="act-months">
-                        <sc-for list="{{months}}" as="m" hint-placeholder-count="52"
-                          ><span>{{m}}</span></sc-for
-                        >
-                      </div>
-                      <div class="act-grid" role="img" aria-label="Активность за год">
-                        <sc-for list="{{cells}}" as="c" hint-placeholder-count="20"
-                          ><span class="{{c.cls}}" data-tip="{{c.tip}}"></span
-                        ></sc-for>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="act-legend">
-                    <span class="act-legend-label">Меньше</span><span class="act-cell is-l0"></span
-                    ><span class="act-cell is-l1"></span><span class="act-cell is-l2"></span
-                    ><span class="act-cell is-l3"></span><span class="act-cell is-l4"></span
-                    ><span class="act-legend-label">Больше</span>
-                  </div>
-                </div>
-              </section>
-              <div style="height: var(--space-6)"></div>
-              <section aria-label="Статистика">
-                <div class="prof-hcap" style="display: flex; align-items: center">
-                  <span style="flex: 1 1 0">Статистика</span>
-                  <div
-                    class="seg text"
-                    role="tablist"
-                    style="width: 196px; margin: calc(var(--space-1) * -1) 0"
-                  >
-                    <sc-for list="{{periods}}" as="p" hint-placeholder-count="2"
-                      ><button
-                        type="button"
-                        onClick="{{p.pick}}"
-                        class="{{p.cls}}"
-                        role="tab"
-                        aria-selected="{{p.on}}"
-                      >
-                        {{p.l}}
-                      </button></sc-for
-                    >
-                  </div>
-                </div>
-                <div class="chart-kpis">
-                  <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"
-                    ><div class="chart-card chart-kpi">
-                      <div class="chart-kpi-label">{{k.l}}</div>
-                      <div class="chart-kpi-val"><strong>{{k.v}}</strong><span>{{k.d}}</span></div>
-                      <svg class="chart-spark" viewBox="0 0 160.5 24" aria-hidden="true">
-                        <path d="{{k.area}}" fill="var(--accent-tint)"></path>
-                        <path
-                          d="{{k.line}}"
-                          fill="none"
-                          stroke="var(--accent)"
-                          stroke-width="1.5"
-                          stroke-linejoin="round"
-                          stroke-linecap="round"
-                        ></path>
-                      </svg></div
-                  ></sc-for>
-                </div>
-                <div class="prof-charts-top">
-                  <div class="chart-card">
-                    <div class="chart-head"><strong>Токены</strong><span>{{tokTotal}}</span></div>
-                    <div class="chart-legend">
-                      <sc-for list="{{series}}" as="s" hint-placeholder-count="5"
-                        ><span class="chart-lg-item"
-                          ><span class="chart-swatch" style="--c: {{s.c}}"></span>{{s.n}}</span
-                        ></sc-for
-                      >
-                    </div>
-                    <div class="chart-fig">
-                      <div class="chart-axis" style="text-align: left">
-                        <sc-for list="{{ticks}}" as="t" hint-placeholder-count="3"
-                          ><span
-                            style="position: absolute; left: 0; bottom: {{t.y}}; transform: translateY(50%)"
-                            >{{t.l}}</span
-                          ></sc-for
-                        >
-                      </div>
-                      <div class="chart-plot">
-                        <div class="chart-grid" style="border: 0">
-                          <sc-for list="{{ticks}}" as="t" hint-placeholder-count="3"
-                            ><div
-                              style="position: absolute; left: 0; right: 0; bottom: {{t.y}}; height: 1px; background: {{t.c}}; transform: translateY(50%)"
-                            ></div></sc-for
-                          ><svg viewBox="0 0 458 140" aria-hidden="true">
-                            <path
-                              d="{{ln.p4}}"
-                              fill="none"
-                              stroke="var(--line-check)"
-                              stroke-width="1.75"
-                              stroke-linejoin="round"
-                              stroke-linecap="round"
-                            ></path>
-                            <path
-                              d="{{ln.p3}}"
-                              fill="none"
-                              stroke="var(--chart-6)"
-                              stroke-width="2"
-                              stroke-linejoin="round"
-                              stroke-linecap="round"
-                            ></path>
-                            <path
-                              d="{{ln.p2}}"
-                              fill="none"
-                              stroke="var(--chart-5)"
-                              stroke-width="2"
-                              stroke-linejoin="round"
-                              stroke-linecap="round"
-                            ></path>
-                            <path
-                              d="{{ln.p1}}"
-                              fill="none"
-                              stroke="var(--chart-4)"
-                              stroke-width="2"
-                              stroke-linejoin="round"
-                              stroke-linecap="round"
-                            ></path>
-                            <path
-                              d="{{ln.p0}}"
-                              fill="none"
-                              stroke="var(--chart-1)"
-                              stroke-width="2"
-                              stroke-linejoin="round"
-                              stroke-linecap="round"
-                            ></path>
+                            <path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"></path>
                           </svg>
-                          <div style="position: absolute; inset: 0; display: flex">
-                            <sc-for list="{{hcols}}" as="b" hint-placeholder-count="30"
-                              ><div class="hcol tip tip-t" data-tip="{{b.tip}}"></div
-                            ></sc-for>
-                          </div>
-                        </div>
-                        <div class="chart-xs">
-                          <sc-for list="{{hcols}}" as="b" hint-placeholder-count="30"
-                            ><span
-                              style="
-                                flex: 1 1 0;
-                                min-width: 0;
-                                white-space: nowrap;
-                                text-align: center;
-                                overflow: visible;
-                              "
-                              >{{b.x}}</span
-                            ></sc-for
+                        </button>
+                      </sc-if>
+                      <sc-if value="{{nameEdit}}" hint-placeholder-val="{{ false }}">
+                        <input
+                          class="prof-name-input"
+                          value="{{draftName}}"
+                          onChange="{{onName}}"
+                          onKeyDown="{{onNameKey}}"
+                          autofocus="true"
+                          aria-label="Имя"
+                        />
+                        <button
+                          type="button"
+                          onClick="{{saveName}}"
+                          disabled="{{cantSave}}"
+                          class="icon-btn icon-btn-sm tip tip-t"
+                          data-tip="Сохранить · Enter"
+                          aria-label="Сохранить"
+                        >
+                          <svg
+                            class="icon"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="var(--accent-ink)"
+                            stroke-width="var(--stroke-16)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
                           >
-                        </div>
-                      </div>
+                            <path d="m5 12 4.5 4.5L19 7"></path>
+                          </svg>
+                        </button>
+                      </sc-if>
                     </div>
+                    <div class="prof-email">dmitry@example.com</div>
                   </div>
-                  <div class="chart-card">
-                    <div class="chart-head"><strong>По агентам</strong></div>
-                    <div class="chart-bars">
-                      <sc-for list="{{byPreset}}" as="p" hint-placeholder-count="5"
-                        ><div class="chart-bar-item">
-                          <div class="chart-bar-row">
-                            <span class="chart-swatch" style="--c: {{p.c}}"></span
-                            ><span class="chart-bar-name">{{p.n}}</span
-                            ><span class="chart-bar-val">{{p.v}}</span>
-                          </div>
-                          <div class="chart-track">
-                            <span
-                              class="chart-track-fill"
-                              style="width: {{p.pct}}; background: {{p.c}}"
-                            ></span>
-                          </div></div
-                      ></sc-for>
-                    </div>
+                  <div class="prof-since">
+                    <span class="{{planChipCls}}">{{planName}}</span>С нами с октября 2025
                   </div>
                 </div>
-                <div class="prof-charts-bot">
-                  <div class="chart-card">
-                    <div class="chart-head">
-                      <strong>По моделям</strong><span>{{tokTotal}}</span>
+
+                <div class="prof-usage">
+                  <sc-for list="{{usage}}" as="u" hint-placeholder-count="3">
+                    <div>
+                      <div class="prof-usage-row">
+                        <span class="prof-usage-label">{{u.l}}</span>
+                        <span class="prof-usage-val">{{u.v}}</span>
+                      </div>
+                      <div class="chart-track">
+                        <span
+                          class="chart-track-fill"
+                          style="--w: {{u.pct}}; --c: {{u.color}}"
+                        ></span>
+                      </div>
                     </div>
-                    <div class="chart-bars">
-                      <sc-for list="{{byModel}}" as="m" hint-placeholder-count="3"
-                        ><div class="chart-bar-item">
-                          <div class="chart-bar-row">
-                            <sc-if value="{{m.auto}}" hint-placeholder-val="{{ false }}"
-                              ><span style="display: inline-flex"
-                                ><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                  </sc-for>
+                  <div class="prof-renew">{{renew}}</div>
+                  <button type="button" onClick="{{openUp}}" class="{{upCls}} prof-up-btn">
+                    {{upLabel}}
+                  </button>
+                </div>
+
+                <hr class="divider" />
+
+                <div class="prof-section">
+                  <div class="prof-hcap">Общие</div>
+                  <div class="prof-settings-list">
+                    <sc-for list="{{sels}}" as="s" hint-placeholder-count="4">
+                      <div class="prof-srow">
+                        <span class="lab">{{s.label}}</span>
+                        <span class="pop-anchor">
+                          <button
+                            type="button"
+                            onClick="{{s.toggle}}"
+                            class="prof-sel-btn"
+                            aria-haspopup="listbox"
+                            aria-expanded="{{s.open}}"
+                          >
+                            <sc-if value="{{s.auto}}" hint-placeholder-val="{{ false }}">
+                              <span class="prof-inline-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                                   <defs>
-                                    <radialGradient id="qa-m">
+                                    <radialGradient id="qa-p">
                                       <stop
                                         offset="0"
                                         stop-color="var(--accent-glow)"
@@ -1184,7 +1107,7 @@
                                       ></stop>
                                     </radialGradient>
                                   </defs>
-                                  <circle cx="12" cy="12" r="11" fill="url(#qa-m)"></circle>
+                                  <circle cx="12" cy="12" r="11" fill="url(#qa-p)"></circle>
                                   <path
                                     d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
                                     fill="var(--accent)"
@@ -1192,160 +1115,466 @@
                                     stroke-width="var(--stroke-16)"
                                     stroke-linejoin="round"
                                   ></path>
-                                  <circle
-                                    cx="12.3"
-                                    cy="11.8"
-                                    r="3.2"
-                                    fill="var(--accent)"
-                                  ></circle></svg></span></sc-if
-                            ><span class="chart-bar-name" style="color: {{m.fg}}">{{m.n}}</span
-                            ><span class="chart-bar-val">{{m.v}}</span>
-                          </div>
-                          <sc-if value="{{m.plain}}" hint-placeholder-val="{{ true }}"
-                            ><div class="chart-track">
-                              <span
-                                class="chart-track-fill"
-                                style="width: {{m.pct}}; background: var(--chart-2)"
-                              ></span></div
-                          ></sc-if>
-                          <sc-if value="{{m.auto}}" hint-placeholder-val="{{ false }}"
-                            ><div
-                              style="display: flex; gap: var(--space-0\.5); height: var(--space-1); margin-top: var(--space-1); width: {{m.pct}}"
+                                  <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle>
+                                </svg>
+                              </span>
+                            </sc-if>
+                            {{s.value}}
+                            <svg
+                              class="icon"
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="var(--subtle)"
+                              stroke-width="var(--stroke-12)"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
                             >
-                              <sc-for list="{{m.split}}" as="x" hint-placeholder-count="4"
-                                ><span
-                                  class="tip tip-t"
-                                  data-tip="{{x.tip}}"
-                                  style="display: block; height: var(--space-1); flex: {{x.flex}} 1 0; min-width: 2px; border-radius: var(--space-0\.5); background: {{x.c}}"
-                                ></span
-                              ></sc-for>
-                            </div>
+                              <path d="m6 9 6 6 6-6"></path>
+                            </svg>
+                          </button>
+                          <sc-if value="{{s.open}}" hint-placeholder-val="{{ false }}">
+                            <div class="pop-backdrop" onClick="{{closeSel}}"></div>
                             <div
-                              style="
-                                margin-top: var(--menu-pad);
-                                font-size: 12px;
-                                line-height: 1.35;
-                                color: var(--subtle);
-                              "
+                              class="pop menu prof-sel-pop"
+                              role="listbox"
+                              aria-label="{{s.label}}"
                             >
-                              {{m.cap}}
-                            </div></sc-if
-                          >
-                        </div></sc-for
-                      >
-                    </div>
-                  </div>
-                  <div class="chart-card">
-                    <div class="chart-head">
-                      <strong>Запуски агентов</strong><span>{{runTotal}}</span>
-                    </div>
-                    <div
-                      style="
-                        display: flex;
-                        height: var(--space-1\.5);
-                        gap: var(--space-0\.5);
-                        margin-top: var(--toast-pad-x);
-                      "
-                    >
-                      <sc-for list="{{runParts}}" as="r" hint-placeholder-count="3"
-                        ><span
-                          style="display: block; height: var(--space-1\.5); width: {{r.pct}}; border-radius: var(--space-0\.5); background: {{r.c}}"
-                        ></span
-                      ></sc-for>
-                    </div>
-                    <div
-                      class="chart-legend"
-                      style="margin-top: var(--space-2); color: var(--ink-body)"
-                    >
-                      <sc-for list="{{runParts}}" as="r" hint-placeholder-count="3"
-                        ><span class="chart-lg-item"
-                          ><sc-if value="{{r.ok}}" hint-placeholder-val="{{ true }}"
-                            ><svg
-                              class="icon"
-                              width="12"
-                              height="12"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="var(--csv)"
-                              stroke-width="var(--stroke-12)"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="m5 12 4.5 4.5L19 7"></path></svg></sc-if
-                          ><sc-if value="{{r.err}}" hint-placeholder-val="{{ false }}"
-                            ><svg
-                              class="icon"
-                              width="12"
-                              height="12"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="var(--danger)"
-                              stroke-width="var(--stroke-12)"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <circle cx="12" cy="12" r="8.5"></circle>
-                              <path d="M12 8v4.5"></path>
-                              <path d="M12 16h.01"></path></svg></sc-if
-                          ><sc-if value="{{r.stop}}" hint-placeholder-val="{{ false }}"
-                            ><span
-                              class="chart-swatch"
-                              style="margin: 0 var(--space-0\.5); --c: var(--faint)"
-                            ></span></sc-if
-                          >{{r.n}}
-                          <span style="color: var(--subtle); font-variant-numeric: tabular-nums"
-                            >{{r.v}}</span
-                          ></span
-                        ></sc-for
-                      >
-                    </div>
-                    <hr class="divider" style="margin: var(--toast-pad-x) 0 var(--space-1\.5)" />
-                    <sc-for list="{{runFacts}}" as="f" hint-placeholder-count="3"
-                      ><div
-                        style="
-                          display: flex;
-                          align-items: baseline;
-                          gap: var(--space-2);
-                          height: var(--space-6);
-                          font-size: 14px;
-                        "
-                      >
-                        <span style="flex: 0 0 auto; color: var(--subtle)">{{f.l}}</span
-                        ><span
-                          class="truncate"
-                          style="flex: 1 1 0; text-align: right; font-variant-numeric: tabular-nums"
-                          >{{f.v}}</span
+                              <sc-for list="{{s.opts}}" as="o" hint-placeholder-count="2">
+                                <button
+                                  type="button"
+                                  onClick="{{o.pick}}"
+                                  class="row"
+                                  role="option"
+                                  aria-selected="{{o.on}}"
+                                >
+                                  <span class="row-title">{{o.l}}</span>
+                                  <sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}">
+                                    <span class="picker-check">
+                                      <svg
+                                        class="icon"
+                                        width="16"
+                                        height="16"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="var(--stroke-16)"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                      >
+                                        <path d="m5 12 4.5 4.5L19 7"></path>
+                                      </svg>
+                                    </span>
+                                  </sc-if>
+                                </button>
+                              </sc-for>
+                            </div>
+                          </sc-if>
+                        </span>
+                      </div>
+                    </sc-for>
+                    <sc-for list="{{sws}}" as="w" hint-placeholder-count="2">
+                      <div class="prof-srow">
+                        <span class="lab">{{w.label}}</span>
+                        <button
+                          type="button"
+                          onClick="{{w.toggle}}"
+                          class="switch-row"
+                          role="switch"
+                          aria-checked="{{w.on}}"
+                          aria-label="{{w.label}}"
                         >
-                      </div></sc-for
-                    >
+                          <span class="{{w.cls}}"></span>
+                        </button>
+                      </div>
+                    </sc-for>
                   </div>
                 </div>
-              </section>
+              </aside>
+
+              <div class="prof-content">
+                <section class="prof-section" aria-label="Активность">
+                  <div class="prof-hcap prof-hcap-row">
+                    <span>Активность</span>
+                    <span class="prof-hcap-meta">{{actSum}}</span>
+                  </div>
+                  <div class="act-card act-card-full">
+                    <div class="act-body">
+                      <div class="act-days">
+                        <span>Пн</span><span></span><span>Ср</span><span></span><span>Пт</span
+                        ><span></span><span></span>
+                      </div>
+                      <div>
+                        <div class="act-months">
+                          <sc-for list="{{months}}" as="m" hint-placeholder-count="52">
+                            <span>{{m}}</span>
+                          </sc-for>
+                        </div>
+                        <div class="act-grid" role="img" aria-label="Активность за год">
+                          <sc-for list="{{cells}}" as="c" hint-placeholder-count="20">
+                            <span class="{{c.cls}}" data-tip="{{c.tip}}"></span>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="act-legend">
+                      <span class="act-legend-label">Меньше</span>
+                      <span class="act-cell is-l0"></span>
+                      <span class="act-cell is-l1"></span>
+                      <span class="act-cell is-l2"></span>
+                      <span class="act-cell is-l3"></span>
+                      <span class="act-cell is-l4"></span>
+                      <span class="act-legend-label">Больше</span>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="prof-section" aria-label="Статистика">
+                  <div class="prof-hcap prof-hcap-row">
+                    <span>Статистика</span>
+                    <div class="seg is-auto" role="tablist">
+                      <sc-for list="{{periods}}" as="p" hint-placeholder-count="2">
+                        <button
+                          type="button"
+                          onClick="{{p.pick}}"
+                          class="{{p.cls}}"
+                          role="tab"
+                          aria-selected="{{p.on}}"
+                        >
+                          {{p.l}}
+                        </button>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <div class="chart-stack">
+                    <div class="chart-kpis">
+                      <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+                        <div class="chart-card chart-kpi">
+                          <div class="chart-kpi-label">{{k.l}}</div>
+                          <div class="chart-kpi-val">
+                            <strong>{{k.v}}</strong><span>{{k.d}}</span>
+                          </div>
+                          <svg class="chart-spark" viewBox="0 0 160.5 24" aria-hidden="true">
+                            <path d="{{k.area}}" fill="var(--accent-tint)"></path>
+                            <path
+                              d="{{k.line}}"
+                              fill="none"
+                              stroke="var(--accent)"
+                              stroke-width="1.5"
+                              stroke-linejoin="round"
+                              stroke-linecap="round"
+                            ></path>
+                          </svg>
+                        </div>
+                      </sc-for>
+                    </div>
+
+                    <div class="chart-pair">
+                      <div class="chart-card">
+                        <div class="chart-head">
+                          <strong>Токены</strong><span>{{tokTotal}}</span>
+                        </div>
+                        <div class="chart-legend">
+                          <sc-for list="{{series}}" as="s" hint-placeholder-count="5">
+                            <span class="chart-lg-item">
+                              <span class="chart-swatch" style="--c: {{s.c}}"></span>{{s.n}}
+                            </span>
+                          </sc-for>
+                        </div>
+                        <div class="chart-fig">
+                          <div class="chart-axis prof-chart-axis">
+                            <sc-for list="{{ticks}}" as="t" hint-placeholder-count="3">
+                              <span class="prof-tick-label" style="--y: {{t.y}}">{{t.l}}</span>
+                            </sc-for>
+                          </div>
+                          <div class="chart-plot">
+                            <div class="chart-grid">
+                              <div class="chart-grid-mid" aria-hidden="true"></div>
+                              <svg viewBox="0 0 458 140" aria-hidden="true">
+                                <path
+                                  d="{{ln.p4}}"
+                                  fill="none"
+                                  stroke="var(--line-check)"
+                                  stroke-width="1.75"
+                                  stroke-linejoin="round"
+                                  stroke-linecap="round"
+                                ></path>
+                                <path
+                                  d="{{ln.p3}}"
+                                  fill="none"
+                                  stroke="var(--chart-6)"
+                                  stroke-width="2"
+                                  stroke-linejoin="round"
+                                  stroke-linecap="round"
+                                ></path>
+                                <path
+                                  d="{{ln.p2}}"
+                                  fill="none"
+                                  stroke="var(--chart-5)"
+                                  stroke-width="2"
+                                  stroke-linejoin="round"
+                                  stroke-linecap="round"
+                                ></path>
+                                <path
+                                  d="{{ln.p1}}"
+                                  fill="none"
+                                  stroke="var(--chart-4)"
+                                  stroke-width="2"
+                                  stroke-linejoin="round"
+                                  stroke-linecap="round"
+                                ></path>
+                                <path
+                                  d="{{ln.p0}}"
+                                  fill="none"
+                                  stroke="var(--chart-1)"
+                                  stroke-width="2"
+                                  stroke-linejoin="round"
+                                  stroke-linecap="round"
+                                ></path>
+                              </svg>
+                              <div class="prof-hcols">
+                                <sc-for list="{{hcols}}" as="b" hint-placeholder-count="30">
+                                  <div class="hcol tip tip-t" data-tip="{{b.tip}}"></div>
+                                </sc-for>
+                              </div>
+                            </div>
+                            <div class="chart-xs">
+                              <sc-for list="{{hcols}}" as="b" hint-placeholder-count="30">
+                                <span class="prof-chart-x">{{b.x}}</span>
+                              </sc-for>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="chart-card">
+                        <div class="chart-head"><strong>По агентам</strong></div>
+                        <div class="chart-bars">
+                          <sc-for list="{{byPreset}}" as="p" hint-placeholder-count="5">
+                            <div class="chart-bar-item">
+                              <div class="chart-bar-row">
+                                <span class="chart-swatch" style="--c: {{p.c}}"></span>
+                                <span class="chart-bar-name">{{p.n}}</span>
+                                <span class="chart-bar-val">{{p.v}}</span>
+                              </div>
+                              <div class="chart-track">
+                                <span
+                                  class="chart-track-fill"
+                                  style="--w: {{p.pct}}; --c: {{p.c}}"
+                                ></span>
+                              </div>
+                            </div>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="chart-two">
+                      <div class="chart-card">
+                        <div class="chart-head">
+                          <strong>По моделям</strong><span>{{tokTotal}}</span>
+                        </div>
+                        <div class="chart-bars">
+                          <sc-for list="{{byModel}}" as="m" hint-placeholder-count="3">
+                            <div class="chart-bar-item">
+                              <div class="chart-bar-row">
+                                <sc-if value="{{m.auto}}" hint-placeholder-val="{{ false }}">
+                                  <svg
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                  >
+                                    <defs>
+                                      <radialGradient id="qa-m">
+                                        <stop
+                                          offset="0"
+                                          stop-color="var(--accent-glow)"
+                                          stop-opacity=".55"
+                                        ></stop>
+                                        <stop
+                                          offset="1"
+                                          stop-color="var(--accent)"
+                                          stop-opacity="0"
+                                        ></stop>
+                                      </radialGradient>
+                                    </defs>
+                                    <circle cx="12" cy="12" r="11" fill="url(#qa-m)"></circle>
+                                    <path
+                                      d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
+                                      fill="var(--accent)"
+                                      stroke="var(--accent)"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linejoin="round"
+                                    ></path>
+                                    <circle
+                                      cx="12.3"
+                                      cy="11.8"
+                                      r="3.2"
+                                      fill="var(--accent)"
+                                    ></circle>
+                                  </svg>
+                                </sc-if>
+                                <span class="{{m.nameCls}}">{{m.n}}</span>
+                                <span class="chart-bar-val">{{m.v}}</span>
+                              </div>
+                              <sc-if value="{{m.plain}}" hint-placeholder-val="{{ true }}">
+                                <div class="chart-track">
+                                  <span
+                                    class="chart-track-fill"
+                                    style="--w: {{m.pct}}; --c: var(--chart-2)"
+                                  ></span>
+                                </div>
+                              </sc-if>
+                              <sc-if value="{{m.auto}}" hint-placeholder-val="{{ false }}">
+                                <div class="chart-split" style="--w: {{m.pct}}">
+                                  <sc-for list="{{m.split}}" as="x" hint-placeholder-count="4">
+                                    <span
+                                      class="tip tip-t"
+                                      data-tip="{{x.tip}}"
+                                      style="--f: {{x.flex}}; --c: {{x.c}}"
+                                    ></span>
+                                  </sc-for>
+                                </div>
+                                <div class="chart-capline">{{m.cap}}</div>
+                              </sc-if>
+                            </div>
+                          </sc-for>
+                        </div>
+                      </div>
+
+                      <div class="chart-card">
+                        <div class="chart-head">
+                          <strong>Запуски агентов</strong><span>{{runTotal}}</span>
+                        </div>
+                        <div class="chart-run">
+                          <sc-for list="{{runParts}}" as="r" hint-placeholder-count="3">
+                            <span style="--w: {{r.pct}}; --c: {{r.c}}"></span>
+                          </sc-for>
+                        </div>
+                        <div class="chart-run-lg">
+                          <sc-for list="{{runParts}}" as="r" hint-placeholder-count="3">
+                            <sc-if value="{{r.ok}}" hint-placeholder-val="{{ true }}">
+                              <span>
+                                <svg
+                                  class="icon is-ok"
+                                  width="12"
+                                  height="12"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="var(--stroke-12)"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  aria-hidden="true"
+                                >
+                                  <path d="m5 12 4.5 4.5L19 7"></path>
+                                </svg>
+                                {{r.n}} <em>{{r.v}}</em>
+                              </span>
+                            </sc-if>
+                            <sc-if value="{{r.err}}" hint-placeholder-val="{{ false }}">
+                              <span>
+                                <svg
+                                  class="icon is-err"
+                                  width="12"
+                                  height="12"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="var(--stroke-12)"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  aria-hidden="true"
+                                >
+                                  <circle cx="12" cy="12" r="8.5"></circle>
+                                  <path d="M12 8v4.5"></path>
+                                  <path d="M12 16h.01"></path>
+                                </svg>
+                                {{r.n}} <em>{{r.v}}</em>
+                              </span>
+                            </sc-if>
+                            <sc-if value="{{r.stop}}" hint-placeholder-val="{{ false }}">
+                              <span class="chart-stop-item">{{r.n}} <em>{{r.v}}</em></span>
+                            </sc-if>
+                          </sc-for>
+                        </div>
+                        <div class="chart-rule"></div>
+                        <sc-for list="{{runFacts}}" as="f" hint-placeholder-count="3">
+                          <div class="chart-fact">
+                            <span>{{f.l}}</span>
+                            <b>{{f.v}}</b>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
             </div>
           </div>
         </main>
+
         <sc-if value="{{upOpen}}" hint-placeholder-val="{{ false }}">
-          <div onClick="{{closeUp}}" class="prof-backdrop"></div>
-          <div role="dialog" aria-modal="true" aria-label="Тарифы" class="{{upBox}}">
+          <div onClick="{{closeUp}}" class="dialog-backdrop">
             <div
-              style="
-                display: flex;
-                align-items: center;
-                gap: var(--space-2);
-                height: var(--tile-52);
-                padding: 0 var(--space-2) 0 var(--space-5);
-              "
+              role="dialog"
+              aria-modal="true"
+              aria-label="Тарифы"
+              class="{{upBox}}"
+              onClick="{{stopProp}}"
             >
-              <sc-if value="{{stepPay}}" hint-placeholder-val="{{ false }}"
-                ><button
+              <div class="{{upHdCls}}">
+                <sc-if value="{{stepPay}}" hint-placeholder-val="{{ false }}">
+                  <button
+                    type="button"
+                    onClick="{{backUp}}"
+                    class="icon-btn tip tip-b"
+                    data-tip="Назад"
+                    aria-label="Назад"
+                  >
+                    <svg
+                      class="icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-16)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M19 12H5"></path>
+                      <path d="m11 6-6 6 6 6"></path>
+                    </svg>
+                  </button>
+                </sc-if>
+                <span class="dialog-title prof-modal-title">{{upTitle}}</span>
+                <sc-if value="{{stepPlans}}" hint-placeholder-val="{{ true }}">
+                  <div class="seg text prof-bill-seg" role="tablist" aria-label="Период оплаты">
+                    <sc-for list="{{bills}}" as="b" hint-placeholder-count="2">
+                      <button
+                        type="button"
+                        onClick="{{b.pick}}"
+                        class="{{b.cls}}"
+                        role="tab"
+                        aria-selected="{{b.on}}"
+                      >
+                        {{b.l}}
+                      </button>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <button
                   type="button"
-                  onClick="{{backUp}}"
+                  onClick="{{closeUp}}"
                   class="icon-btn tip tip-b"
-                  data-tip="Назад"
-                  aria-label="Назад"
-                  style="margin-left: calc(var(--space-2\.5) * -1)"
+                  data-tip="Закрыть · Esc"
+                  aria-label="Закрыть"
                 >
                   <svg
                     class="icon"
@@ -1359,36 +1588,146 @@
                     stroke-linejoin="round"
                     aria-hidden="true"
                   >
-                    <path d="M19 12H5"></path>
-                    <path d="m11 6-6 6 6 6"></path>
-                  </svg></button></sc-if
-              ><span class="dialog-title" style="flex: 1 1 0">{{upTitle}}</span
-              ><sc-if value="{{stepPlans}}" hint-placeholder-val="{{ true }}"
-                ><div
-                  class="seg text"
-                  role="tablist"
-                  aria-label="Период оплаты"
-                  style="width: 248px"
-                >
-                  <sc-for list="{{bills}}" as="b" hint-placeholder-count="2"
-                    ><button
-                      type="button"
-                      onClick="{{b.pick}}"
-                      class="{{b.cls}}"
-                      role="tab"
-                      aria-selected="{{b.on}}"
-                    >
-                      {{b.l}}
-                    </button></sc-for
-                  >
-                </div></sc-if
-              ><button
-                type="button"
-                onClick="{{closeUp}}"
-                class="icon-btn tip tip-b"
-                data-tip="Закрыть · Esc"
-                aria-label="Закрыть"
-              >
+                    <path d="M7 7l10 10M17 7 7 17"></path>
+                  </svg>
+                </button>
+              </div>
+              <sc-if value="{{stepPlans}}" hint-placeholder-val="{{ true }}">
+                <div class="prof-plans-body">
+                  <div class="prof-plans-grid">
+                    <sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
+                      <div class="{{p.cls}}">
+                        <div class="prof-plan-head">
+                          <span class="prof-plan-name">{{p.name}}</span>
+                          <sc-if value="{{p.yours}}" hint-placeholder-val="{{ false }}">
+                            <div class="prof-plan-yours">Ваш тариф</div>
+                          </sc-if>
+                          <sc-if value="{{p.priced}}" hint-placeholder-val="{{ true }}">
+                            <div class="prof-plan-price">
+                              <sc-if value="{{p.struck}}" hint-placeholder-val="{{ false }}">
+                                <span class="prof-plan-was">{{p.was}}</span>
+                              </sc-if>
+                              {{p.now}}
+                            </div>
+                            <div class="prof-plan-sub">{{p.per}}</div>
+                          </sc-if>
+                          <sc-if value="{{p.org}}" hint-placeholder-val="{{ false }}">
+                            <div class="prof-plan-sub">Для организаций</div>
+                          </sc-if>
+                        </div>
+                        <div class="prof-plan-feats">
+                          <sc-for list="{{p.feats}}" as="f" hint-placeholder-count="4">
+                            <div class="prof-plan-feat">
+                              <svg
+                                class="icon"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="var(--accent)"
+                                stroke-width="var(--stroke-16)"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <path d="m5 12 4.5 4.5L19 7"></path>
+                              </svg>
+                              <span>{{f}}</span>
+                            </div>
+                          </sc-for>
+                        </div>
+                        <div>
+                          <sc-if value="{{p.ink}}" hint-placeholder-val="{{ false }}">
+                            <button
+                              type="button"
+                              onClick="{{p.buy}}"
+                              class="btn btn-fill prof-plan-cta"
+                            >
+                              {{p.cta}}
+                            </button>
+                          </sc-if>
+                          <sc-if value="{{p.line}}" hint-placeholder-val="{{ false }}">
+                            <button
+                              type="button"
+                              onClick="{{p.buy}}"
+                              class="btn btn-line prof-plan-cta"
+                            >
+                              {{p.cta}}
+                            </button>
+                          </sc-if>
+                          <sc-if value="{{p.lead}}" hint-placeholder-val="{{ false }}">
+                            <button
+                              type="button"
+                              onClick="{{p.ask}}"
+                              class="btn btn-line prof-plan-cta"
+                            >
+                              Оставить заявку
+                            </button>
+                          </sc-if>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <sc-if value="{{isPaid}}" hint-placeholder-val="{{ false }}">
+                    <div class="prof-cancel-wrap">
+                      <button type="button" onClick="{{cancelSub}}" class="btn btn-quiet btn-sm">
+                        Отменить подписку
+                      </button>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-if>
+              <sc-if value="{{stepPay}}" hint-placeholder-val="{{ false }}">
+                <div class="prof-pay-body">
+                  <div class="seg text" role="tablist" aria-label="Период оплаты">
+                    <sc-for list="{{bills}}" as="b" hint-placeholder-count="2">
+                      <button
+                        type="button"
+                        onClick="{{b.pick}}"
+                        class="{{b.cls}}"
+                        role="tab"
+                        aria-selected="{{b.on}}"
+                      >
+                        {{b.l}}
+                      </button>
+                    </sc-for>
+                  </div>
+                  <div class="prof-pay-lines">
+                    <sc-if value="{{payYear}}" hint-placeholder-val="{{ false }}">
+                      <div class="prof-pay-row">
+                        <span class="prof-pay-label">{{payName}} · год</span>
+                        <span class="prof-pay-val">{{payList}}</span>
+                      </div>
+                      <div class="prof-pay-row">
+                        <span class="prof-pay-label">Скидка −20%</span>
+                        <span class="prof-pay-val">{{paySaveText}}</span>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{payMonthOn}}" hint-placeholder-val="{{ true }}">
+                      <div class="prof-pay-row">
+                        <span class="prof-pay-label">{{payName}} · месяц</span>
+                        <span class="prof-pay-val">{{payMonth}}</span>
+                      </div>
+                    </sc-if>
+                    <hr class="divider" />
+                    <div class="prof-pay-total">
+                      <span class="prof-pay-label">Итого сегодня</span>
+                      <span class="prof-pay-val">{{payTotal}}</span>
+                    </div>
+                  </div>
+                  <button type="button" onClick="{{pay}}" class="btn btn-fill prof-pay-btn">
+                    Перейти к оплате
+                  </button>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+          <div class="toast screen-toast" role="status">
+            <sc-if value="{{toastOk}}" hint-placeholder-val="{{ true }}">
+              <span class="ok">
                 <svg
                   class="icon"
                   width="16"
@@ -1401,227 +1740,13 @@
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M7 7l10 10M17 7 7 17"></path>
+                  <path d="M20 6 9 17l-5-5"></path>
                 </svg>
-              </button>
-            </div>
-            <sc-if value="{{stepPlans}}" hint-placeholder-val="{{ true }}"
-              ><div style="padding: var(--space-1) var(--space-5) var(--space-5)">
-                <div class="prof-plans-grid">
-                  <sc-for list="{{plans}}" as="p" hint-placeholder-count="3"
-                    ><div class="{{p.cls}}">
-                      <div>
-                        <span style="font-size: 14px; font-weight: 600">{{p.name}}</span
-                        ><sc-if value="{{p.yours}}" hint-placeholder-val="{{ false }}"
-                          ><div
-                            style="
-                              margin-top: var(--space-1);
-                              font-size: 12px;
-                              font-weight: 500;
-                              color: var(--muted);
-                            "
-                          >
-                            Ваш тариф
-                          </div></sc-if
-                        ><sc-if value="{{p.priced}}" hint-placeholder-val="{{ true }}"
-                          ><div
-                            style="
-                              margin-top: var(--space-2);
-                              font-size: 22px;
-                              font-weight: 600;
-                              letter-spacing: -0.02em;
-                              line-height: 1.2;
-                              font-variant-numeric: tabular-nums;
-                              white-space: nowrap;
-                            "
-                          >
-                            <sc-if value="{{p.struck}}" hint-placeholder-val="{{ false }}"
-                              ><span
-                                style="
-                                  margin-right: var(--space-1\.5);
-                                  font-size: 14px;
-                                  font-weight: 500;
-                                  color: var(--muted);
-                                  text-decoration: line-through;
-                                "
-                                >{{p.was}}</span
-                              ></sc-if
-                            >{{p.now}}
-                          </div>
-                          <div style="font-size: 12px; color: var(--subtle)">{{p.per}}</div></sc-if
-                        ><sc-if value="{{p.org}}" hint-placeholder-val="{{ false }}"
-                          ><div style="font-size: 12px; color: var(--subtle)">
-                            Для организаций
-                          </div></sc-if
-                        >
-                      </div>
-                      <div
-                        style="
-                          display: flex;
-                          flex-direction: column;
-                          gap: var(--space-2\.5);
-                          flex: 1 1 auto;
-                        "
-                      >
-                        <sc-for list="{{p.feats}}" as="f" hint-placeholder-count="4"
-                          ><div
-                            style="
-                              display: flex;
-                              align-items: flex-start;
-                              gap: var(--space-1\.5);
-                              font-size: 14px;
-                              color: var(--ink-body);
-                              line-height: 1.4;
-                            "
-                          >
-                            <svg
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="var(--accent)"
-                              stroke-width="var(--stroke-16)"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                              style="flex: 0 0 14px; margin-top: var(--space-0\.5)"
-                            >
-                              <path d="m5 12 4.5 4.5L19 7"></path></svg
-                            ><span>{{f}}</span>
-                          </div></sc-for
-                        >
-                      </div>
-                      <div>
-                        <sc-if value="{{p.ink}}" hint-placeholder-val="{{ false }}"
-                          ><button
-                            type="button"
-                            onClick="{{p.buy}}"
-                            class="btn btn-fill"
-                            style="width: 100%; height: var(--control-md)"
-                          >
-                            {{p.cta}}
-                          </button></sc-if
-                        ><sc-if value="{{p.line}}" hint-placeholder-val="{{ false }}"
-                          ><button
-                            type="button"
-                            onClick="{{p.buy}}"
-                            class="btn btn-line"
-                            style="width: 100%; height: var(--control-md)"
-                          >
-                            {{p.cta}}
-                          </button></sc-if
-                        ><sc-if value="{{p.lead}}" hint-placeholder-val="{{ false }}"
-                          ><button
-                            type="button"
-                            onClick="{{p.ask}}"
-                            class="btn btn-line"
-                            style="width: 100%; height: var(--control-md)"
-                          >
-                            Оставить заявку
-                          </button></sc-if
-                        >
-                      </div>
-                    </div></sc-for
-                  >
-                </div>
-                <sc-if value="{{isPaid}}" hint-placeholder-val="{{ false }}"
-                  ><div style="margin-top: var(--toast-pad-x); text-align: center">
-                    <button
-                      type="button"
-                      onClick="{{cancelSub}}"
-                      class="btn btn-quiet btn-sm"
-                      style="color: var(--subtle)"
-                    >
-                      Отменить подписку
-                    </button>
-                  </div></sc-if
-                >
-              </div></sc-if
-            ><sc-if value="{{stepPay}}" hint-placeholder-val="{{ false }}"
-              ><div
-                style="
-                  box-sizing: border-box;
-                  padding: var(--space-1) var(--space-6) var(--space-6);
-                  display: flex;
-                  flex-direction: column;
-                  gap: var(--toast-pad-x);
-                "
-              >
-                <div class="seg text" role="tablist" aria-label="Период оплаты">
-                  <sc-for list="{{bills}}" as="b" hint-placeholder-count="2"
-                    ><button
-                      type="button"
-                      onClick="{{b.pick}}"
-                      class="{{b.cls}}"
-                      role="tab"
-                      aria-selected="{{b.on}}"
-                    >
-                      {{b.l}}
-                    </button></sc-for
-                  >
-                </div>
-                <div style="display: flex; flex-direction: column; gap: var(--space-2)">
-                  <sc-if value="{{payYear}}" hint-placeholder-val="{{ false }}"
-                    ><div style="display: flex; gap: var(--space-3); font-size: 16px">
-                      <span style="flex: 1 1 0; color: var(--ink-body)">{{payName}} · год</span
-                      ><span style="font-variant-numeric: tabular-nums">{{payList}}</span>
-                    </div>
-                    <div style="display: flex; gap: var(--space-3); font-size: 16px">
-                      <span style="flex: 1 1 0; color: var(--ink-body)">Скидка −20%</span
-                      ><span style="font-variant-numeric: tabular-nums">{{paySaveText}}</span>
-                    </div></sc-if
-                  ><sc-if value="{{payMonthOn}}" hint-placeholder-val="{{ true }}"
-                    ><div style="display: flex; gap: var(--space-3); font-size: 16px">
-                      <span style="flex: 1 1 0; color: var(--ink-body)">{{payName}} · месяц</span
-                      ><span style="font-variant-numeric: tabular-nums">{{payMonth}}</span>
-                    </div></sc-if
-                  >
-                  <hr class="divider" />
-                  <div
-                    style="
-                      display: flex;
-                      gap: var(--space-3);
-                      font-size: 16px;
-                      font-weight: 600;
-                      color: var(--ink);
-                    "
-                  >
-                    <span style="flex: 1 1 0">Итого сегодня</span
-                    ><span style="font-variant-numeric: tabular-nums">{{payTotal}}</span>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick="{{pay}}"
-                  class="btn btn-fill"
-                  style="width: 100%; font-size: 16px"
-                >
-                  Перейти к оплате
-                </button>
-              </div></sc-if
-            >
-          </div>
-        </sc-if>
-        <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
-          <div class="toast prof-toast" role="status" style="left: {{toastX}}px">
-            <sc-if value="{{toastOk}}" hint-placeholder-val="{{ true }}"
-              ><span class="ok"
-                ><svg
-                  class="icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M20 6 9 17l-5-5"></path></svg></span></sc-if
-            ><sc-if value="{{toastBad}}" hint-placeholder-val="{{ false }}"
-              ><span class="no"
-                ><svg
+              </span>
+            </sc-if>
+            <sc-if value="{{toastBad}}" hint-placeholder-val="{{ false }}">
+              <span class="no">
+                <svg
                   class="icon"
                   width="16"
                   height="16"
@@ -1634,12 +1759,16 @@
                   aria-hidden="true"
                 >
                   <path d="M18 6 6 18"></path>
-                  <path d="m6 6 12 12"></path></svg></span></sc-if
-            >{{toast}}<sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}"
-              ><button type="button" onClick="{{undo}}" class="btn btn-quiet btn-sm">
+                  <path d="m6 6 12 12"></path>
+                </svg>
+              </span>
+            </sc-if>
+            {{toast}}
+            <sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}">
+              <button type="button" onClick="{{undo}}" class="btn btn-quiet btn-sm">
                 Отменить
-              </button></sc-if
-            >
+              </button>
+            </sc-if>
           </div>
         </sc-if>
       </div>
@@ -1676,7 +1805,7 @@
       const IC_HUES = [['var(--accent)', 'var(--accent-tint)', 'Индиго', 'tone-accent'], ['var(--teal)', 'var(--teal-tint)', 'Бирюзовый', 'tone-teal'], ['var(--csv)', 'var(--csv-tint)', 'Зелёный', 'tone-csv'], ['var(--amber)', 'var(--amber-tint)', 'Янтарный', 'tone-amber'],
         ['var(--danger)', 'var(--danger-tint)', 'Терракота', 'tone-danger'], ['var(--rose)', 'var(--rose-tint)', 'Малиновый', 'tone-rose'], ['var(--tag)', 'var(--tag-tint)', 'Фиолетовый', 'tone-tag'], ['var(--slate)', 'var(--slate-tint)', 'Графит', 'tone-slate']];
       const IC_EMOJI = ['📚', '🧪', '🧠', '✍️', '📊', '🔍', '🎓', '⚖️', '🧭', '💡', '🛠️', '🌍', '📝', '🗂️', '🎯', '🔬', '🤖', '🦉', '🌱', '⭐', '🚀', '🎨', '🧩', '☕'];
-      const IC_PHOTO = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9D6E3"/><stop offset="1" stop-color="#8FA4B8"/></linearGradient></defs><rect width="80" height="80" fill="url(#g)"/><circle cx="40" cy="32" r="14" fill="#F2D6C2"/><path d="M14 80c2-16 13-24 26-24s24 8 26 24z" fill="#3D4F63"/><path d="M26 30c0-10 6-16 14-16s14 6 14 15c-4-5-9-7-14-7s-10 3-14 8z" fill="#5A4636"/></svg>');
+      const IC_PHOTO = 'ds/luminescence/assets/Avatars/sample-user.svg';
       const icInit = (name) => { const w = String(name || '?').trim().split(/\s+/); return ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase().slice(0, 1); };
       const iconVals = (ic, name) => {
         const k = ic.k || 'letter', H = IC_HUES[ic.h || 0] || IC_HUES[0], t = (ic.t || icInit(name)).slice(0, 2);
@@ -1836,7 +1965,7 @@
             changePhoto: () => this.setState({ mpOpen: !st.mpOpen }),
             me: iconVals(st.me, st.name),
             mp: iconPicker(st.me, (x) => this.setState({ me: { ...this.state.me, ...x } }), { name: st.name, photo: true, open: st.mpOpen, setOpen: (v) => this.setState({ mpOpen: v }) }),
-            planName: P.name, planBg: st.plan === 'free' ? 'var(--fill)' : 'var(--accent-tint)', planFg: st.plan === 'free' ? 'var(--muted)' : 'var(--accent-ink)',
+            planName: P.name, planChipCls: st.plan === 'free' ? 'chip-plan' : 'chip-plan is-paid', acctPlanCls: st.plan === 'free' ? 'chip-plan' : 'chip-plan is-paid',
             sels: SELS.map((s) => ({ label: s.label, value: st.sel[s.k], auto: st.sel[s.k] === 'Auto', open: st.openSel === s.k,
               toggle: () => this.setState({ openSel: st.openSel === s.k ? null : s.k }),
               opts: s.opts.map((o) => ({ l: o, on: o === st.sel[s.k], pick: () => this.setState({ sel: { ...st.sel, [s.k]: o }, openSel: null }) })) })),
@@ -1863,15 +1992,11 @@
                   const ser = SERIES.map((s, si) => sm(B.map((b) => b.parts[si])));
                   const ymax = niceMax(Math.max(...ser.flat()));
                   const pt = (i, v) => [(i + 0.5) / n * 458, 140 - v / ymax * 140];
-                  // smooth curve through points (Catmull-Rom → Bézier, tension 1/6)
-                  const curve = (vals) => { const P = vals.map((v, i) => pt(i, v)); let d = 'M' + P[0][0].toFixed(1) + ' ' + P[0][1].toFixed(1);
-                    for (let i = 0; i < n - 1; i++) { const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(n - 1, i + 2)];
-                      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, Math.min(140, p1[1] + (p2[1] - p0[1]) / 6)], c2 = [p2[0] - (p3[0] - p1[0]) / 6, Math.min(140, p2[1] - (p3[1] - p1[1]) / 6)];
-                      d += ' C' + [c1, c2, p2].map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' '); }
-                    return d; };
+                  // broken-line polyline through points
+                  const poly = (vals) => { const P = vals.map((v, i) => pt(i, v)); return 'M' + P.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L'); };
                   return {
-                    ln: Object.fromEntries(ser.map((v, i) => ['p' + i, curve(v)])),
-                    ticks: [0, 0.5, 1].map((f) => ({ y: Math.round(f * 140) + 'px', l: f === 0 ? '0' : (ymax * f >= 1e6 ? String(+(ymax * f / 1e6).toFixed(2)).replace('.', ',') + ' млн' : Math.round(ymax * f / 1000) + ' тыс.'), c: f === 0 ? 'var(--line-control)' : 'var(--fill)' })),
+                    ln: Object.fromEntries(ser.map((v, i) => ['p' + i, poly(v)])),
+                    ticks: [0, 0.5, 1].map((f) => ({ y: Math.round(f * 100) + '%', l: f === 0 ? '0' : (ymax * f >= 1e6 ? String(+(ymax * f / 1e6).toFixed(2)).replace('.', ',') + ' млн' : Math.round(ymax * f / 1000) + ' тыс.'), c: f === 0 ? 'var(--line-control)' : 'var(--fill)' })),
                     hcols: B.map((b, i) => { const lead = b.parts.indexOf(Math.max(...b.parts)); return { x: b.x, tip: b.date + ' · ' + fmtT(b.tot) + ' · больше всего ' + SERIES[lead].n }; })
                   };
                 })(),
@@ -1879,13 +2004,13 @@
                   const M = [{ n: 'Auto', s: 0.66, auto: true }, { n: 'Claude Opus 5.5 · вручную', s: 0.23 }, { n: 'Claude Haiku 5.5 · вручную', s: 0.11 }];
                   // what Auto picked: top 3 models by name, the rest folds into «другие»
                   const AUTO = [['Sonnet', 0.62, 'var(--chart-1)'], ['Haiku', 0.22, 'var(--chart-3)'], ['Opus', 0.06, 'var(--chart-deep)'], ['другие', 0.10, 'var(--line-check)']];
-                  return M.map((m) => ({ n: m.n, auto: !!m.auto, plain: !m.auto, fg: m.auto ? 'var(--accent-ink)' : 'var(--ink)', v: fmtT(Math.round(tot * m.s)), pct: Math.round(m.s / M[0].s * 100) + '%',
+                  return M.map((m) => ({ n: m.n, auto: !!m.auto, plain: !m.auto, nameCls: m.auto ? 'chart-bar-name is-auto' : 'chart-bar-name', v: fmtT(Math.round(tot * m.s)), pct: Math.round(m.s / M[0].s * 100) + '%',
                     split: AUTO.map(([n, p, c]) => ({ c, flex: Math.round(p * 100), tip: n[0].toUpperCase() + n.slice(1) + ' · ' + Math.round(p * 100) + '% · ' + fmtT(Math.round(tot * m.s * p)) })),
                     cap: AUTO.map(([n, p]) => n + ' ' + Math.round(p * 100) + '%').join(' · ') }));
                 })(),
                 ...(() => {
                   const all = sum(runs), ok = Math.round(all * 0.84), err = Math.round(all * 0.07), stop = all - ok - err;
-                  const pc = (v) => 'calc(' + (v / all * 100).toFixed(1) + '% - 2px)';
+                  const pc = (v) => (v / all * 100).toFixed(1) + '%';
                   return {
                     runTotal: all + ' ' + word(all, 'запуск', 'запуска', 'запусков') + (st.period === 'd' ? ' за 30 дней' : ' за 12 месяцев'),
                     runParts: [['Завершено', ok, 'var(--chart-7)', 'ok'], ['С ошибкой', err, 'var(--chart-8)', 'err'], ['Остановлено', stop, 'var(--line-check)', 'stop']].map(([n, v, c, k]) => ({ n, v: String(v), c, pct: pc(v), ok: k === 'ok', err: k === 'err', stop: k === 'stop' })),
@@ -1900,9 +2025,10 @@
             bills: [['month', 'Месяц'], ['year', 'Годовая · −20%']].map(([k, l]) => ({ l, on: st.bill === k, cls: st.bill === k ? 'is-on' : '', pick: () => this.setState({ bill: k }) })),
             isPaid: st.plan === 'plus' || st.plan === 'pro',
             upLabel: st.plan === 'free' ? 'Улучшить тариф' : 'Управлять подпиской', upCls: st.plan === 'free' ? 'btn btn-fill' : 'btn btn-line',
-            openUp: () => this.setState({ up: 'plans' }), closeUp: () => this.setState({ up: null, payFor: null }),
+            openUp: () => this.setState({ up: 'plans' }), closeUp: () => this.setState({ up: null, payFor: null }), stopProp: (e) => e.stopPropagation(),
             upOpen: !!st.up, stepPlans: st.up === 'plans', stepPay: st.up === 'pay', backUp: () => this.setState({ up: 'plans' }),
-            upBox: st.up === 'pay' ? 'dialog prof-modal prof-modal-narrow' : 'dialog prof-modal prof-modal-wide',
+            upBox: 'dialog-modal prof-modal ' + (st.up === 'pay' ? 'prof-modal-narrow' : 'prof-modal-wide'),
+            upHdCls: 'prof-modal-hd' + (st.up === 'pay' ? ' is-pay' : ''),
             upTitle: st.up === 'pay' && pay ? 'Оформление ' + pay.name : 'Тарифы',
             cancelSub: () => { const prev = st.plan; this.setState({ plan: 'free', up: null }); this.flash('Подписка отменена, Free с 1 декабря', () => this.setState({ plan: prev })); },
             usage: [usageRow('Сообщения', usedNow[0], L[0]), usageRow('Запуски агентов', usedNow[1], L[1]), usageRow('Источники', usedNow[2], L[2], 'ГБ')],
@@ -1929,7 +2055,7 @@
             payMonth: pay && pay.m ? rub(pay.m) : '',
             payTotal: pay ? rub(year ? payYearN : pay.m) : '',
             pay: () => { const k = st.payFor; this.setState({ payFor: null, up: null, plan: k }); this.flash('Подписка ' + PLANS.find((p) => p.k === k).name + ' оформлена'); },
-            toastOn: !!st.toast, toast: st.toast || '', toastOk: !!st.toast && !this.undoFn, toastBad: !!st.toast && !!this.undoFn, toastUndo: !!this.undoFn, toastX: 744, undo: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); },
+            toastOn: !!st.toast, toast: st.toast || '', toastOk: !!st.toast && !this.undoFn, toastBad: !!st.toast && !!this.undoFn, toastUndo: !!this.undoFn, undo: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); },
             notes: [
               { t: 'Одна страница, меню у аватара', d: 'Слева — кто вы, лимиты и общие настройки; справа сначала спокойная активность, потом статистика. Аватар внизу тулбара открывает меню: Профиль, Улучшить тариф, Выйти — поэтому на странице нет одинокой кнопки «Выйти».' },
               { t: 'Подписка не навязывается', d: 'На странице только лимиты и одна кнопка «Улучшить тариф». Тарифы — ряд из четырёх карточек во всплывающем окне: Free, Plus, Pro и Enterprise. Выделена Pro, текущий план подписан «Ваш тариф». Год даёт ровно −20 % и показывает зачёркнутую цену месяца. Plus и Pro открывают узкое оформление с чёрной кнопкой «Перейти к оплате»; у Enterprise — «Оставить заявку», без цены и без оплаты.' },

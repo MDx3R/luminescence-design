@@ -15,109 +15,612 @@
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
         />
         <style>
-          body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--ink);
-            font-family: Inter, system-ui, sans-serif;
-            font-size: 16px;
-            line-height: 1.5;
-          }
-          a {
-            color: var(--accent-ink);
-          }
-          button {
-            font-family: inherit;
-          }
-          .lib-shell {
-            position: relative;
-            outline: none;
-            display: flex;
-            width: 1440px;
-            height: 900px;
-            overflow: hidden;
-            background: var(--bg);
-            color: var(--ink);
-          }
-          .lib-rail {
-            flex: 0 0 var(--rail-w);
-            height: 900px;
-            box-sizing: border-box;
-            padding: var(--space-2\.5) 0;
-            border-right: 1px solid var(--line);
-            border-radius: 0;
-          }
-          .lib-logo {
-            width: var(--icon-sm);
-            height: var(--icon-sm);
-            border-radius: var(--radius-pill);
-            background: var(--accent);
-            box-shadow: var(--shadow-logo);
-          }
-          .lib-main {
-            position: relative;
-            flex: 1 1 0;
-            min-width: 0;
-            height: 900px;
-            overflow-y: auto;
-            background: var(--bg);
-          }
           .lib-col {
-            max-width: 1120px;
+            max-width: var(--catalog-w);
             margin: 0 auto;
-            padding: var(--space-8) var(--rail-w) var(--space-10);
+            padding: var(--space-8) var(--space-12) var(--space-10);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-5);
+          }
+          .lib-head {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+          }
+          .lib-title {
+            flex: 1 1 0;
+            margin: 0;
+            font-size: var(--text-2xl);
+            line-height: var(--leading-tight);
+            font-weight: var(--weight-semibold);
+            letter-spacing: -0.01em;
+          }
+          .lib-controls {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+          }
+          .lib-filters {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+          }
+          .lib-search {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: 0 var(--space-3);
+            flex: 0 1 var(--chat-panel-w);
+            height: var(--row-h);
+            border-radius: var(--radius-card);
+            border: 1px solid var(--line-control);
+            background: var(--surface);
+          }
+          .lib-search > svg {
+            flex: none;
+            color: var(--subtle);
+          }
+          .lib-search-input {
+            flex: 1;
+            min-width: 0;
+            border: 0;
+            outline: none;
+            background: transparent;
+            font: inherit;
+            font-size: var(--text-base);
+            color: var(--ink);
+          }
+          .lib-search-input::placeholder {
+            color: var(--faint);
+          }
+          .lib-search-clear {
+            width: var(--seg-h);
+            height: var(--seg-h);
+            border: 0;
+            border-radius: var(--radius-pill);
+            background: var(--hover);
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            flex: none;
+            cursor: pointer;
+          }
+          .lib-search-clear:hover {
+            color: var(--ink);
+          }
+          .lib-search-clear:focus-visible {
+            outline: var(--focus-ring) solid var(--accent);
+            outline-offset: var(--focus-ring);
+          }
+          .lib-tabs {
+            flex: 0 0 auto;
+            width: calc(var(--sidebar-w) + var(--space-12));
+          }
+          .lib-tab-count {
+            opacity: 0.6;
+          }
+          .lib-sort {
+            position: relative;
+            margin-left: auto;
+          }
+          .lib-sort-btn {
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-1);
+            height: var(--control-md);
+            padding: 0 var(--space-2\.5);
+            border-radius: var(--radius-pill);
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--muted);
+            font: inherit;
+            font-size: var(--text-xs);
+            line-height: var(--leading-snug);
+            font-weight: var(--weight-medium);
+            cursor: pointer;
+          }
+          .lib-sort-btn:hover {
+            background: var(--hover);
+          }
+          .lib-sort-btn:focus-visible {
+            outline: var(--focus-ring) solid var(--accent);
+            outline-offset: var(--focus-ring);
+          }
+          .lib-sort-menu {
+            right: 0;
+            top: calc(var(--control-md) + var(--space-1\.5));
+            width: calc(var(--popover-w) - var(--space-10));
+          }
+          .lib-cats {
+            display: flex;
+            gap: var(--space-1\.5);
+            flex-wrap: wrap;
+            align-items: center;
+          }
+          .lib-cat-chip {
+            height: var(--seg-h);
+            padding: 0 var(--space-3);
+            border: 0;
+            cursor: pointer;
+            background: var(--fill);
+            color: var(--muted);
+          }
+          .lib-cat-chip.is-more {
+            padding: 0 var(--space-2) 0 var(--space-3);
+            gap: var(--space-1);
+          }
+          .lib-cat-chip.is-on {
+            background: var(--ink);
+            color: var(--on-ink);
+          }
+          .lib-cat-count {
+            opacity: 0.6;
+          }
+          .lib-more-pop {
+            position: absolute;
+            z-index: 71;
+            left: 0;
+            top: var(--control-lg);
+          }
+          .lib-cat-opt.is-off {
+            color: var(--faint);
           }
           .lib-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: var(--space-4);
-            margin-top: var(--space-6);
+          }
+          .lib-tile-tinted {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            padding: 0;
+            font-family: inherit;
+            font-weight: var(--weight-semibold);
+            flex: 0 0 auto;
+            line-height: var(--leading-none);
+            background: var(--tint);
+            color: var(--hue);
+          }
+          .lib-tile-md {
+            width: var(--tile-24);
+            height: var(--tile-24);
+            border-radius: var(--radius-sm);
+            font-size: var(--text-tile-sm);
+          }
+          .lib-tile-lg {
+            width: var(--row-h);
+            height: var(--row-h);
+            border-radius: var(--radius-card);
+            font-size: var(--text-mono);
+          }
+          .lib-tile-xl {
+            width: var(--tile-52);
+            height: var(--tile-52);
+            border-radius: var(--radius-xl);
+            font-size: var(--text-xl);
+          }
+          .lib-official-badge {
+            display: inline-flex;
+            width: var(--spin-size);
+            height: var(--spin-size);
+            border-radius: var(--radius-pill);
+            background: var(--accent);
+            color: var(--on-ink);
+            align-items: center;
+            justify-content: center;
+          }
+          .lib-fresh-badge {
+            display: inline-flex;
+            align-items: center;
+            height: var(--status);
+            padding: 0 var(--space-2);
+            border-radius: var(--radius-pill);
+            background: var(--accent-tint);
+            color: var(--accent-ink);
+            font-size: var(--text-xs);
+            font-weight: var(--weight-medium);
+            line-height: var(--leading-none);
+            white-space: nowrap;
+            flex: 0 0 auto;
+          }
+          .lib-empty {
+            padding: var(--space-10) 0;
+            text-align: center;
+            font-size: var(--text-base);
+            line-height: var(--leading-normal);
+            color: var(--subtle);
+          }
+          .lib-empty-reset {
+            border: 0;
+            background: transparent;
+            font: inherit;
+            font-size: var(--text-sm);
+            line-height: var(--leading-ui);
+            color: var(--accent-ink);
+            padding: 0;
+            cursor: pointer;
+          }
+          .lib-empty-reset:hover {
+            text-decoration: underline;
+          }
+          .lib-empty-reset:focus-visible {
+            outline: var(--focus-ring) solid var(--accent);
+            outline-offset: var(--focus-ring);
           }
           .lib-page {
-            padding: var(--space-5) max(var(--rail-w), calc((100% - var(--column-w)) / 2))
+            padding: var(--space-5) max(var(--space-12), calc((100% - var(--column-w)) / 2))
               var(--space-10);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
           }
-          .lib-kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: var(--space-2\.5);
+          .lib-page-bar {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
           }
-          .lib-charts-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: var(--space-2\.5);
-            margin-top: var(--space-2\.5);
+          .lib-back-btn {
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-1);
+            height: var(--seg-h);
+            padding: 0 var(--space-2\.5);
+            border-radius: var(--radius-pill);
+            border: 1px solid transparent;
+            background: transparent;
+            margin-left: calc(var(--space-2) * -1);
+            color: var(--muted);
+            font: inherit;
+            font-size: var(--text-xs);
+            line-height: var(--leading-snug);
+            font-weight: var(--weight-medium);
+            cursor: pointer;
           }
-          .lib-backdrop {
-            position: absolute;
-            inset: 0;
-            z-index: 70;
-            background: var(--tooltip-kbd-bg);
+          .lib-back-btn:hover {
+            background: var(--hover);
           }
-          .lib-modal {
+          .lib-back-btn:focus-visible {
+            outline: var(--focus-ring) solid var(--accent);
+            outline-offset: var(--focus-ring);
+          }
+          .lib-page-actions {
+            margin-left: auto;
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: var(--space-1\.5);
+          }
+          .lib-add-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1\.5);
+          }
+          .lib-added-btn {
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-1);
+            height: var(--seg-h);
+            padding: 0 var(--space-2\.5);
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--line-strong);
+            background: var(--surface);
+            color: var(--success);
+            font: inherit;
+            font-size: var(--text-xs);
+            line-height: var(--leading-snug);
+            font-weight: var(--weight-medium);
+            cursor: pointer;
+          }
+          .lib-added-btn:hover {
+            background: var(--hover);
+          }
+          .lib-added-btn:focus-visible {
+            outline: var(--focus-ring) solid var(--accent);
+            outline-offset: var(--focus-ring);
+          }
+          .lib-add-menu {
             position: absolute;
             z-index: 71;
-            left: calc((100% - var(--panel-w)) / 2);
-            top: 50%;
-            transform: translate(-50%, -50%);
-            width: calc(var(--dialog-w) + var(--sidebar-w));
-            max-height: 820px;
+            right: 0;
+            top: calc(var(--row-h) + var(--space-0\.5));
+            white-space: normal;
+          }
+          .lib-add-row {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            border: 0;
+            background: transparent;
+            text-align: left;
+            font: inherit;
+            color: var(--ink);
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            padding: var(--space-1\.5) var(--space-2);
+            gap: var(--space-2\.5);
+          }
+          .lib-add-row:hover {
+            background: var(--hover);
+          }
+          .lib-add-row-title {
+            display: block;
+            font-size: var(--text-base);
+            line-height: var(--leading-ui);
+            font-weight: var(--weight-medium);
+            color: var(--ink);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+          .lib-add-note {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-1\.5) var(--space-2) var(--space-2);
+            font-size: var(--text-xs);
+            line-height: var(--leading-snug);
+            color: var(--subtle);
+          }
+          .lib-hero-body {
+            flex: 1 1 0;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-1);
+          }
+          .lib-hero-title {
+            margin: 0;
+            font-size: var(--text-base);
+            font-weight: var(--weight-semibold);
+            letter-spacing: -0.01em;
+            line-height: var(--leading-ui);
+          }
+          .lib-hero-desc {
+            margin: 0;
+            font-size: var(--text-base);
+            line-height: var(--leading-relaxed);
+            color: var(--muted);
+          }
+          .lib-hero-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1\.5);
+            flex-wrap: wrap;
+            font-size: var(--text-sm);
+            line-height: var(--leading-ui);
+            color: var(--subtle);
+          }
+          .lib-hero-author {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+          }
+          .lib-meta-dot {
+            width: var(--space-0\.5);
+            height: var(--space-0\.5);
+            border-radius: var(--radius-pill);
+            background: var(--line-check);
+          }
+          .lib-upd-card {
+            padding: var(--space-3);
+            border: 1px solid var(--auto-border);
+            border-radius: var(--radius-lg);
+            background: var(--auto-surface);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2\.5);
+          }
+          .lib-upd-head {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+          }
+          .lib-upd-title {
+            flex: 1 1 0;
+            font-size: var(--text-base);
+            font-weight: var(--weight-semibold);
+            line-height: var(--leading-ui);
+            color: var(--ink);
+          }
+          .lib-upd-note {
+            font-size: var(--text-base);
+            line-height: var(--leading-relaxed);
+            color: var(--ink-body);
+          }
+          .lib-upd-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+          }
+          .lib-upd-later {
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-1);
+            height: var(--seg-h);
+            padding: 0 var(--space-2\.5);
+            border-radius: var(--radius-pill);
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--muted);
+            font: inherit;
+            font-size: var(--text-xs);
+            line-height: var(--leading-snug);
+            font-weight: var(--weight-medium);
+            cursor: pointer;
+          }
+          .lib-upd-later:hover {
+            background: var(--hover);
+          }
+          .lib-upd-later:focus-visible {
+            outline: var(--focus-ring) solid var(--accent);
+            outline-offset: var(--focus-ring);
+          }
+          .lib-tab-pane {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-5);
+          }
+          .lib-sec {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+          }
+          .lib-sec-head {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+          }
+          .lib-sec-title {
+            flex: 1 1 0;
+            margin: 0;
+            font-size: var(--text-base);
+            font-weight: var(--weight-semibold);
+            line-height: var(--leading-ui);
+          }
+          .lib-sec-count {
+            font-size: var(--text-xs);
+            line-height: var(--leading-snug);
+            color: var(--faint);
+            font-variant-numeric: tabular-nums;
+          }
+          .lib-spec-card {
+            box-sizing: border-box;
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            min-width: 0;
             padding: 0;
             overflow: hidden;
           }
+          .lib-spec-row {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-2\.5) var(--space-4);
+          }
+          .lib-spec-label {
+            font-size: var(--text-base);
+          }
+          .lib-chart-axis {
+            text-align: right;
+          }
+          .lib-chart-tick {
+            position: absolute;
+            right: 0;
+            bottom: var(--y);
+            transform: translateY(50%);
+          }
+          .lib-chart-hcols {
+            position: absolute;
+            inset: 0;
+            display: flex;
+          }
+          .lib-chart-xlabel {
+            flex: 1 1 0;
+            min-width: 0;
+            white-space: nowrap;
+            text-align: center;
+            overflow: visible;
+          }
+          .lib-inline-icon {
+            display: inline-flex;
+          }
+          .lib-chart-split {
+            display: flex;
+            gap: var(--space-0\.5);
+            height: var(--space-1);
+            margin-top: var(--space-1);
+            width: var(--w, 100%);
+          }
+          .lib-chart-split-seg {
+            display: block;
+            height: var(--space-1);
+            flex: var(--f, 1) 1 0;
+            min-width: var(--space-0\.5);
+            border-radius: var(--space-0\.5);
+            background: var(--c, var(--chart-1));
+          }
+          .lib-prompt-card {
+            box-sizing: border-box;
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            padding: var(--space-3) var(--space-4);
+            min-width: 0;
+            font-size: var(--text-base);
+            line-height: var(--leading-relaxed);
+            color: var(--ink-body);
+            white-space: pre-wrap;
+          }
+          .lib-prompt-hidden {
+            box-sizing: border-box;
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            padding: var(--space-3) var(--space-4);
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: var(--space-2\.5);
+            font-size: var(--text-base);
+            color: var(--subtle);
+          }
+          .lib-kv-row {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            min-height: var(--palette-row-h);
+            padding: var(--space-2) var(--space-4);
+          }
+          .lib-kv-key {
+            flex: 0 0 calc(var(--space-10) * 4);
+            color: var(--subtle);
+            font-size: var(--text-base);
+          }
+          .lib-kv-val {
+            flex: 1 1 0;
+            min-width: 0;
+            font-size: var(--text-base);
+            color: var(--ink);
+          }
+          .lib-model-val {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1\.5);
+            font-weight: var(--weight-medium);
+            color: var(--ink);
+          }
+          .lib-model-val.is-auto {
+            color: var(--accent-ink);
+          }
+          .lib-tool-name {
+            font-size: var(--text-base);
+            color: var(--ink);
+          }
           .lib-toast {
             position: absolute;
+            left: calc(var(--rail-w) + (100% - var(--rail-w)) / 2);
             bottom: var(--space-6);
             transform: translateX(-50%);
             z-index: 90;
             white-space: nowrap;
-          }
-          .num {
-            font-variant-numeric: tabular-nums;
-          }
-          .fade {
-            -webkit-mask-image: linear-gradient(var(--ink) 60%, transparent);
-            mask-image: linear-gradient(var(--ink) 60%, transparent);
           }
           .hcol {
             position: relative;
@@ -137,171 +640,164 @@
           }
         </style>
       </helmet>
-      <div class="lib-shell" onKeyDown="{{onKey}}" tabindex="-1">
+      <div class="app-shell" onKeyDown="{{onKey}}" tabindex="-1">
         <!-- ТУЛБАР -->
-        <nav class="rail lib-rail" aria-label="Основные разделы">
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Главная"
-            aria-label="Главная"
-            aria-pressed="false"
-            style="margin-bottom: var(--space-2)"
-          >
-            <span class="lib-logo"></span>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Папки и чаты"
-            aria-label="Папки и чаты"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+        <nav class="rail app-rail" aria-label="Основные разделы">
+          <div class="rail-brand">
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Главная"
+              aria-label="Главная"
+              aria-pressed="false"
             >
-              <path
-                d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-              />
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Мои агенты"
-            aria-label="Мои агенты"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+              <span class="rail-logo"></span>
+            </button>
+          </div>
+          <div class="rail-nav">
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Папки и чаты"
+              aria-label="Папки и чаты"
+              aria-pressed="false"
             >
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-              <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar is-on tip tip-r"
-            data-tip="Библиотека агентов"
-            aria-label="Библиотека агентов"
-            aria-pressed="true"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Мои агенты"
+              aria-label="Мои агенты"
+              aria-pressed="false"
             >
-              <rect width="7" height="7" x="3" y="3" rx="1"></rect>
-              <rect width="7" height="7" x="14" y="3" rx="1"></rect>
-              <rect width="7" height="7" x="14" y="14" rx="1"></rect>
-              <rect width="7" height="7" x="3" y="14" rx="1"></rect>
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Источники"
-            aria-label="Источники"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar is-on tip tip-r"
+              data-tip="Библиотека агентов"
+              aria-label="Библиотека агентов"
+              aria-pressed="true"
             >
-              <path d="M12 7v14"></path>
-              <path
-                d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-              ></path>
-            </svg>
-          </button>
-          <div style="flex: 1 1 0"></div>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Настройки"
-            aria-label="Настройки"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+                <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+                <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+                <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Источники"
+              aria-label="Источники"
+              aria-pressed="false"
             >
-              <path
-                d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
-              ></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Аккаунт"
-            aria-label="Аккаунт"
-          >
-            <span class="tile tile-md rail-avatar">Д</span>
-          </button>
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 7v14"></path>
+                <path
+                  d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                ></path>
+              </svg>
+            </button>
+          </div>
+          <div class="rail-foot">
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Настройки"
+              aria-label="Настройки"
+              aria-pressed="false"
+            >
+              <svg
+                class="icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="var(--stroke-18)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+                ></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn icon-btn-toolbar tip tip-r"
+              data-tip="Аккаунт"
+              aria-label="Аккаунт"
+            >
+              <span class="tile tile-sm rail-avatar">Д</span>
+            </button>
+          </div>
         </nav>
 
         <!-- БИБЛИОТЕКА: на весь экран, без левой панели -->
-        <main class="lib-main" aria-label="Библиотека">
+        <main class="app-main is-bg main-scroll" aria-label="Библиотека">
           <sc-if value="{{catalog}}" hint-placeholder-val="{{ true }}"
             ><div class="lib-col">
-              <div style="display: flex; align-items: center; gap: var(--space-3)">
-                <h1
-                  style="
-                    flex: 1 1 0;
-                    margin: 0;
-                    font-size: 26px;
-                    line-height: 1.25;
-                    font-weight: 600;
-                    letter-spacing: -0.01em;
-                  "
-                >
-                  Библиотека агентов
-                </h1>
+              <div class="lib-head">
+                <h1 class="lib-title">Библиотека агентов</h1>
                 <button type="button" onClick="{{newPreset}}" class="btn btn-fill">
                   <svg
                     class="icon"
@@ -319,96 +815,9 @@
                   >Новый агент
                 </button>
               </div>
-              <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: var(--space-3);
-                  margin-top: var(--space-5);
-                "
-              >
-                <div
-                  class="picker-search"
-                  style="
-                    flex: 0 1 var(--chat-panel-w);
-                    height: var(--row-h);
-                    border-radius: var(--radius-card);
-                    border: 1px solid var(--line-control);
-                    background: var(--surface);
-                  "
-                >
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="11" cy="11" r="6"></circle>
-                    <path d="m20 20-4-4"></path></svg
-                  ><input
-                    class="picker-search-input"
-                    value="{{q}}"
-                    onChange="{{onQ}}"
-                    placeholder="Название, задача или автор"
-                    aria-label="Поиск в библиотеке"
-                  /><sc-if value="{{hasQ}}" hint-placeholder-val="{{ false }}"
-                    ><button
-                      type="button"
-                      onClick="{{clearQ}}"
-                      class="icon-btn icon-btn-sm tip tip-bl"
-                      data-tip="Очистить"
-                      aria-label="Очистить"
-                      style="border-radius: var(--radius-pill); background: var(--hover)"
-                    >
-                      <svg
-                        class="icon"
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-12)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M7 7l10 10M17 7 7 17"></path>
-                      </svg></button
-                  ></sc-if>
-                </div>
-                <div class="seg" role="tablist" style="flex: 0 0 auto; width: 330px">
-                  <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"
-                    ><button
-                      type="button"
-                      onClick="{{t.pick}}"
-                      class="{{t.cls}}"
-                      role="tab"
-                      aria-selected="{{t.on}}"
-                    >
-                      {{t.l}}<span
-                        class="num"
-                        style="margin-left: var(--space-1\.5); color: var(--faint)"
-                        >{{t.n}}</span
-                      >
-                    </button></sc-for
-                  >
-                </div>
-                <div style="flex: 1 1 0"></div>
-                <div style="position: relative">
-                  <button
-                    type="button"
-                    onClick="{{toggleSort}}"
-                    aria-haspopup="listbox"
-                    aria-expanded="{{sortOpen}}"
-                    class="btn btn-quiet btn-sm"
-                    style="height: var(--control-md); color: var(--muted)"
-                  >
+              <div class="lib-controls">
+                <div class="lib-filters">
+                  <div class="lib-search">
                     <svg
                       class="icon"
                       width="16"
@@ -421,98 +830,76 @@
                       stroke-linejoin="round"
                       aria-hidden="true"
                     >
-                      <path d="M7 5v14"></path>
-                      <path d="m4 16 3 3 3-3"></path>
-                      <path d="M17 19V5"></path>
-                      <path d="m14 8 3-3 3 3"></path></svg
-                    >{{sortLabel}}<svg
-                      class="icon"
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="var(--stroke-12)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m6 9 6 6 6-6"></path>
-                    </svg></button
-                  ><sc-if value="{{sortOpen}}" hint-placeholder-val="{{ false }}"
-                    ><div
-                      onClick="{{toggleSort}}"
-                      style="position: fixed; inset: 0; z-index: 39"
-                    ></div>
-                    <div
-                      class="pop menu"
-                      role="listbox"
-                      style="
-                        right: 0;
-                        top: calc(var(--control-md) + var(--space-1\.5));
-                        width: 200px;
-                      "
-                    >
-                      <sc-for list="{{sorts}}" as="s" hint-placeholder-count="3"
-                        ><button
-                          type="button"
-                          onClick="{{s.pick}}"
-                          class="row"
-                          role="option"
-                          aria-selected="{{s.on}}"
+                      <circle cx="11" cy="11" r="6"></circle>
+                      <path d="m20 20-4-4"></path></svg
+                    ><input
+                      class="lib-search-input"
+                      value="{{q}}"
+                      onChange="{{onQ}}"
+                      placeholder="Название, задача или автор"
+                      aria-label="Поиск в библиотеке"
+                    /><sc-if value="{{hasQ}}" hint-placeholder-val="{{ false }}"
+                      ><button
+                        type="button"
+                        onClick="{{clearQ}}"
+                        class="tip tip-bl lib-search-clear"
+                        data-tip="Очистить"
+                        aria-label="Очистить"
+                      >
+                        <svg
+                          class="icon"
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-12)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
                         >
-                          <span class="row-title">{{s.l}}</span
-                          ><sc-if value="{{s.on}}" hint-placeholder-val="{{ false }}"
-                            ><span class="picker-check"
-                              ><svg
-                                class="icon"
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="var(--stroke-16)"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <path d="m5 12 4.5 4.5L19 7"></path></svg></span
-                          ></sc-if></button
-                      ></sc-for></div
-                  ></sc-if>
-                </div>
-              </div>
-              <div
-                style="
-                  display: flex;
-                  gap: var(--space-1\.5);
-                  flex-wrap: wrap;
-                  align-items: center;
-                  margin-top: var(--toast-pad-x);
-                "
-              >
-                <sc-for list="{{cats}}" as="c" hint-placeholder-count="5"
-                  ><button
-                    type="button"
-                    onClick="{{c.pick}}"
-                    class="{{c.cls}}"
-                    style="height: var(--seg-h); padding: 0 var(--space-3); border: 0; cursor: pointer; background: {{c.bg}}; color: {{c.fg}}"
-                  >
-                    {{c.l}}<span class="num" style="margin-left: var(--space-1\.5); opacity: 0.6"
-                      >{{c.n}}</span
+                          <path d="M7 7l10 10M17 7 7 17"></path>
+                        </svg></button
+                    ></sc-if>
+                  </div>
+                  <div class="seg lib-tabs" role="tablist">
+                    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"
+                      ><button
+                        type="button"
+                        onClick="{{t.pick}}"
+                        class="{{t.cls}}"
+                        role="tab"
+                        aria-selected="{{t.on}}"
+                      >
+                        {{t.l}}<span class="num lib-tab-count">{{t.n}}</span>
+                      </button></sc-for
                     >
-                  </button></sc-for
-                ><sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}"
-                  ><div style="position: relative">
+                  </div>
+                  <div class="lib-sort">
                     <button
                       type="button"
-                      onClick="{{toggleMore}}"
+                      onClick="{{toggleSort}}"
                       aria-haspopup="listbox"
-                      aria-expanded="{{moreOpen}}"
-                      class="{{moreCls}}"
-                      style="height: var(--seg-h); padding: 0 var(--space-2) 0 var(--space-3); border: 0; cursor: pointer; gap: var(--space-1); background: {{moreBg}}; color: {{moreFg}}"
+                      aria-expanded="{{sortOpen}}"
+                      class="lib-sort-btn"
                     >
-                      {{moreLabel}}<svg
+                      <svg
+                        class="icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="var(--stroke-16)"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M7 5v14"></path>
+                        <path d="m4 16 3 3 3-3"></path>
+                        <path d="M17 19V5"></path>
+                        <path d="m14 8 3-3 3 3"></path></svg
+                      >{{sortLabel}}<svg
                         class="icon"
                         width="12"
                         height="12"
@@ -526,79 +913,132 @@
                       >
                         <path d="m6 9 6 6 6-6"></path>
                       </svg></button
-                    ><sc-if value="{{moreOpen}}" hint-placeholder-val="{{ false }}"
-                      ><div
+                    ><sc-if value="{{sortOpen}}" hint-placeholder-val="{{ false }}"
+                      ><div class="pop-backdrop" onClick="{{toggleSort}}"></div>
+                      <div class="pop menu lib-sort-menu" role="listbox">
+                        <sc-for list="{{sorts}}" as="s" hint-placeholder-count="3"
+                          ><button
+                            type="button"
+                            onClick="{{s.pick}}"
+                            class="row"
+                            role="option"
+                            aria-selected="{{s.on}}"
+                          >
+                            <span class="row-title">{{s.l}}</span
+                            ><sc-if value="{{s.on}}" hint-placeholder-val="{{ false }}"
+                              ><span class="picker-check"
+                                ><svg
+                                  class="icon"
+                                  width="16"
+                                  height="16"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="var(--stroke-16)"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  aria-hidden="true"
+                                >
+                                  <path d="m5 12 4.5 4.5L19 7"></path></svg></span
+                            ></sc-if></button
+                        ></sc-for></div
+                    ></sc-if>
+                  </div>
+                </div>
+                <div class="lib-cats">
+                  <sc-for list="{{cats}}" as="c" hint-placeholder-count="5"
+                    ><button type="button" onClick="{{c.pick}}" class="{{c.cls}}">
+                      {{c.l}}<span class="num lib-cat-count">{{c.n}}</span>
+                    </button></sc-for
+                  ><sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}"
+                    ><div class="pop-anchor">
+                      <button
+                        type="button"
                         onClick="{{toggleMore}}"
-                        style="position: fixed; inset: 0; z-index: 39"
-                      ></div>
-                      <div
-                        class="pop picker"
-                        role="listbox"
-                        style="position: absolute; z-index: 41; left: 0; top: var(--control-lg)"
+                        aria-haspopup="listbox"
+                        aria-expanded="{{moreOpen}}"
+                        class="{{moreCls}}"
                       >
-                        <div class="picker-search">
-                          <svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <circle cx="11" cy="11" r="6"></circle>
-                            <path d="m20 20-4-4"></path></svg
-                          ><input
-                            class="picker-search-input"
-                            value="{{mq}}"
-                            onChange="{{onMq}}"
-                            autofocus="true"
-                            placeholder="Найти категорию"
-                            aria-label="Найти категорию"
-                          />
-                        </div>
-                        <div class="picker-body" style="max-height: 300px; overflow-y: auto">
-                          <sc-for list="{{mgroups}}" as="g" hint-placeholder-count="2"
-                            ><div class="picker-group">{{g.title}}</div>
-                            <sc-for list="{{g.items}}" as="o" hint-placeholder-count="3"
-                              ><button
-                                type="button"
-                                onClick="{{o.pick}}"
-                                class="row"
-                                role="option"
-                                aria-selected="{{o.on}}"
-                                disabled="{{o.off}}"
-                                style="color: {{o.color}}"
-                              >
-                                <span style="flex: 1 1 0">{{o.l}}</span
-                                ><span class="row-meta num">{{o.n}}</span
-                                ><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"
-                                  ><span class="picker-check"
-                                    ><svg
-                                      class="icon"
-                                      width="16"
-                                      height="16"
-                                      viewBox="0 0 24 24"
-                                      fill="none"
-                                      stroke="currentColor"
-                                      stroke-width="var(--stroke-16)"
-                                      stroke-linecap="round"
-                                      stroke-linejoin="round"
-                                      aria-hidden="true"
-                                    >
-                                      <path d="m5 12 4.5 4.5L19 7"></path></svg></span
-                                ></sc-if></button></sc-for></sc-for
-                          ><sc-if value="{{mnone}}" hint-placeholder-val="{{ false }}"
-                            ><div class="picker-empty">Такой категории нет</div></sc-if
-                          >
-                        </div>
-                      </div></sc-if
-                    >
-                  </div></sc-if
-                >
+                        {{moreLabel}}<svg
+                          class="icon"
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-12)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m6 9 6 6 6-6"></path>
+                        </svg></button
+                      ><sc-if value="{{moreOpen}}" hint-placeholder-val="{{ false }}"
+                        ><div class="pop-backdrop" onClick="{{toggleMore}}"></div>
+                        <div class="pop picker lib-more-pop" role="listbox">
+                          <div class="picker-search">
+                            <svg
+                              class="icon"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="var(--stroke-16)"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <circle cx="11" cy="11" r="6"></circle>
+                              <path d="m20 20-4-4"></path></svg
+                            ><input
+                              class="picker-search-input"
+                              value="{{mq}}"
+                              onChange="{{onMq}}"
+                              autofocus="true"
+                              placeholder="Найти категорию"
+                              aria-label="Найти категорию"
+                            />
+                          </div>
+                          <div class="picker-body is-scroll">
+                            <sc-for list="{{mgroups}}" as="g" hint-placeholder-count="2"
+                              ><div class="picker-group">{{g.title}}</div>
+                              <sc-for list="{{g.items}}" as="o" hint-placeholder-count="3"
+                                ><button
+                                  type="button"
+                                  onClick="{{o.pick}}"
+                                  class="{{o.cls}}"
+                                  role="option"
+                                  aria-selected="{{o.on}}"
+                                  disabled="{{o.off}}"
+                                >
+                                  <span class="row-title">{{o.l}}</span
+                                  ><span class="row-meta num">{{o.n}}</span
+                                  ><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"
+                                    ><span class="picker-check"
+                                      ><svg
+                                        class="icon"
+                                        width="16"
+                                        height="16"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="var(--stroke-16)"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                      >
+                                        <path d="m5 12 4.5 4.5L19 7"></path></svg></span
+                                  ></sc-if></button></sc-for></sc-for
+                            ><sc-if value="{{mnone}}" hint-placeholder-val="{{ false }}"
+                              ><div class="picker-empty">Такой категории нет</div></sc-if
+                            >
+                          </div>
+                        </div></sc-if
+                      >
+                    </div></sc-if
+                  >
+                </div>
               </div>
               <div class="lib-grid">
                 <sc-for list="{{cards}}" as="it" hint-placeholder-count="6">
@@ -607,13 +1047,9 @@
                     onClick="{{it.open}}"
                     class="agent-card"
                     aria-label="{{it.name}}"
-                    style="cursor: pointer"
                   >
                     <div class="agent-top">
-                      <span
-                        class="tile tile-lg"
-                        aria-hidden="true"
-                        style="overflow: hidden; background: {{it.ic.tint}}; color: {{it.ic.hue}}"
+                      <span class="tile tile-lg {{it.tone}}" aria-hidden="true"
                         ><sc-if value="{{it.ic.isLetter}}" hint-placeholder-val="{{ false }}"
                           >{{it.ic.init}}</sc-if
                         ><sc-if value="{{it.ic.isGlyph}}" hint-placeholder-val="{{ true }}"
@@ -631,12 +1067,9 @@
                           >
                             <path d="{{it.ic.gd}}"></path></svg></sc-if
                         ><sc-if value="{{it.ic.isEmoji}}" hint-placeholder-val="{{ false }}"
-                          ><span style="font-size: 18px; line-height: 1">{{it.ic.emo}}</span></sc-if
+                          ><span class="tile-emoji">{{it.ic.emo}}</span></sc-if
                         ><sc-if value="{{it.ic.isPhoto}}" hint-placeholder-val="{{ false }}"
-                          ><img
-                            src="{{it.ic.photoSrc}}"
-                            alt=""
-                            style="width: 100%; height: 100%; object-fit: cover" /></sc-if></span
+                          ><img src="{{it.ic.photoSrc}}" alt="" /></sc-if></span
                       ><span class="agent-id"
                         ><span class="agent-name">{{it.name}}</span
                         ><span class="agent-by"
@@ -644,19 +1077,10 @@
                             value="{{it.official}}"
                             hint-placeholder-val="{{ false }}"
                             ><span
-                              class="tip tip-b"
+                              class="tip tip-b lib-official-badge"
                               data-tip="Шаблон Luminescence"
-                              style="
-                                display: inline-flex;
-                                width: var(--spin-size);
-                                height: var(--spin-size);
-                                border-radius: var(--radius-pill);
-                                background: var(--accent);
-                                color: var(--on-ink);
-                                align-items: center;
-                                justify-content: center;
-                              "
                               ><svg
+                                class="icon"
                                 width="10"
                                 height="10"
                                 viewBox="0 0 24 24"
@@ -673,12 +1097,13 @@
                       ><sc-if value="{{it.mine}}" hint-placeholder-val="{{ false }}"
                         ><span class="chip agent-badge"
                           ><svg
-                            width="10"
-                            height="10"
+                            class="icon"
+                            width="12"
+                            height="12"
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="var(--stroke-10)"
+                            stroke-width="var(--stroke-12)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -693,12 +1118,13 @@
                       ><sc-if value="{{it.added}}" hint-placeholder-val="{{ false }}"
                         ><span class="chip agent-badge tip tip-bl" data-tip="{{it.addedTip}}"
                           ><svg
-                            width="10"
-                            height="10"
+                            class="icon"
+                            width="12"
+                            height="12"
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="var(--stroke-10)"
+                            stroke-width="var(--stroke-12)"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             aria-hidden="true"
@@ -710,7 +1136,7 @@
                     </div>
                     <p class="agent-role">{{it.desc}}</p>
                     <div class="agent-meta">
-                      <span class="agent-meta-item" style="color: {{it.mColor}}"
+                      <span class="{{it.mCls}}"
                         ><sc-if value="{{it.auto}}" hint-placeholder-val="{{ true }}"
                           ><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                             <defs>
@@ -773,19 +1199,8 @@
                             d="M15.5 8.5V6.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2"
                           ></path></svg
                         >{{it.copies}}</span
-                      ><span style="flex: 1 1 0"></span
                       ><sc-if value="{{it.fresh}}" hint-placeholder-val="{{ false }}"
-                        ><span
-                          class="chip tip tip-t"
-                          data-tip="{{it.freshTip}}"
-                          style="
-                            height: var(--status);
-                            padding: 0 var(--space-2);
-                            background: var(--accent-tint);
-                            color: var(--accent-ink);
-                            font-size: 11px;
-                            flex: 0 0 auto;
-                          "
+                        ><span class="tip tip-t lib-fresh-badge" data-tip="{{it.freshTip}}"
                           >новая версия</span
                         ></sc-if
                       ><span class="agent-go"
@@ -808,22 +1223,9 @@
                 </sc-for>
               </div>
               <sc-if value="{{none}}" hint-placeholder-val="{{ false }}"
-                ><div
-                  style="
-                    padding: var(--space-10) 0;
-                    text-align: center;
-                    font-size: 16px;
-                    line-height: 1.5;
-                    color: var(--subtle);
-                  "
-                >
+                ><div class="lib-empty">
                   Ничего не нашлось.
-                  <button
-                    type="button"
-                    onClick="{{reset}}"
-                    class="btn btn-quiet"
-                    style="color: var(--accent-ink); padding: 0"
-                  >
+                  <button type="button" onClick="{{reset}}" class="lib-empty-reset">
                     Сбросить фильтры
                   </button>
                 </div></sc-if
@@ -832,13 +1234,12 @@
           >
           <sc-if value="{{onPage}}" hint-placeholder-val="{{ false }}"
             ><div class="lib-page">
-              <div style="display: flex; align-items: center; gap: var(--space-2)">
+              <div class="lib-page-bar">
                 <button
                   type="button"
                   onClick="{{closePv}}"
-                  class="btn btn-quiet btn-sm tip tip-br"
+                  class="tip tip-br lib-back-btn"
                   data-tip="Назад · Esc"
-                  style="margin-left: calc(var(--space-2) * -1); color: var(--muted)"
                 >
                   <svg
                     class="icon"
@@ -856,10 +1257,7 @@
                     <path d="m11 6-6 6 6 6"></path></svg
                   >Библиотека
                 </button>
-                <div style="flex: 1 1 0"></div>
-                <div
-                  style="flex: 0 0 auto; display: flex; align-items: center; gap: var(--space-1\.5)"
-                >
+                <div class="lib-page-actions">
                   <button
                     type="button"
                     onClick="{{copyLink}}"
@@ -929,14 +1327,7 @@
                       >
                         <path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"></path>
                       </svg></button></sc-if
-                  ><span
-                    style="
-                      position: relative;
-                      display: inline-flex;
-                      align-items: center;
-                      margin-left: var(--space-1);
-                      gap: var(--space-1\.5);
-                    "
+                  ><span class="lib-add-wrap"
                     ><sc-if value="{{add.notAdded}}" hint-placeholder-val="{{ true }}"
                       ><button
                         type="button"
@@ -978,9 +1369,8 @@
                         onClick="{{add.toggle}}"
                         aria-haspopup="menu"
                         aria-expanded="{{add.open}}"
-                        class="btn btn-line btn-sm tip tip-b"
+                        class="tip tip-b lib-added-btn"
                         data-tip="Добавить ещё куда-то"
-                        style="color: var(--success)"
                       >
                         <svg
                           class="icon"
@@ -1028,23 +1418,8 @@
                         >Начать чат
                       </button></sc-if
                     ><sc-if value="{{add.open}}" hint-placeholder-val="{{ false }}"
-                      ><div
-                        onClick="{{add.close}}"
-                        style="position: fixed; inset: 0; z-index: 39"
-                      ></div>
-                      <div
-                        class="pop menu"
-                        role="menu"
-                        aria-label="Куда добавить"
-                        style="
-                          position: absolute;
-                          z-index: 41;
-                          right: 0;
-                          top: calc(var(--row-h) + var(--space-0\.5));
-                          width: calc(var(--sidebar-w) + var(--space-8));
-                          white-space: normal;
-                        "
-                      >
+                      ><div onClick="{{add.close}}" class="pop-backdrop"></div>
+                      <div class="pop menu lib-add-menu" role="menu" aria-label="Куда добавить">
                         <div class="sidebar-section">Куда добавить</div>
                         <sc-for list="{{add.rows}}" as="ar" hint-placeholder-count="4"
                           ><sc-if value="{{ar.isLbl}}" hint-placeholder-val="{{ false }}"
@@ -1054,15 +1429,11 @@
                               type="button"
                               onClick="{{ar.pick}}"
                               role="menuitem"
-                              class="row"
-                              style="
-                                padding: var(--space-1\.5) var(--space-2);
-                                gap: var(--space-2\.5);
-                              "
+                              class="lib-add-row"
                             >
                               <span
-                                class="tile tile-md"
-                                style="background: {{ar.tint}}; color: {{ar.hue}}"
+                                class="lib-tile-tinted lib-tile-md"
+                                style="--tint: {{ar.tint}}; --hue: {{ar.hue}}"
                                 ><sc-if value="{{ar.isMine}}" hint-placeholder-val="{{ false }}"
                                   ><svg
                                     class="icon"
@@ -1085,24 +1456,14 @@
                                   >{{ar.init}}</sc-if
                                 ></span
                               ><span class="row-stack"
-                                ><span class="row-title" style="font-weight: 500">{{ar.l}}</span
+                                ><span class="lib-add-row-title">{{ar.l}}</span
                                 ><span class="row-sub">{{ar.sub}}</span></span
                               >
                             </button></sc-if
                           ></sc-for
                         >
                         <hr class="divider" />
-                        <div
-                          style="
-                            display: flex;
-                            align-items: center;
-                            gap: var(--space-2);
-                            padding: var(--space-1\.5) var(--space-2) var(--space-2);
-                            font-size: 12px;
-                            line-height: 1.35;
-                            color: var(--subtle);
-                          "
-                        >
+                        <div class="lib-add-note">
                           <svg
                             class="icon"
                             width="16"
@@ -1126,93 +1487,43 @@
                   >
                 </div>
               </div>
-              <div
-                style="
-                  display: flex;
-                  gap: var(--space-4);
-                  align-items: flex-start;
-                  margin-top: var(--space-4);
-                "
-              >
+              <div class="agent-hero">
                 <span
-                  class="tile tile-xl"
+                  class="lib-tile-tinted lib-tile-xl"
                   aria-hidden="true"
-                  style="overflow: hidden; background: {{pv.ic.tint}}; color: {{pv.ic.hue}}"
+                  style="--tint: {{pv.ic.tint}}; --hue: {{pv.ic.hue}}"
                   ><sc-if value="{{pv.ic.isLetter}}" hint-placeholder-val="{{ false }}"
                     >{{pv.ic.init}}</sc-if
                   ><sc-if value="{{pv.ic.isGlyph}}" hint-placeholder-val="{{ true }}"
                     ><svg
-                      width="28"
-                      height="28"
+                      class="icon"
+                      width="26"
+                      height="26"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="var(--stroke-18)"
+                      stroke-width="var(--stroke-24)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
                     >
                       <path d="{{pv.ic.gd}}"></path></svg></sc-if
                   ><sc-if value="{{pv.ic.isEmoji}}" hint-placeholder-val="{{ false }}"
-                    ><span style="font-size: 28px; line-height: 1">{{pv.ic.emo}}</span></sc-if
+                    ><span class="tile-emoji">{{pv.ic.emo}}</span></sc-if
                   ><sc-if value="{{pv.ic.isPhoto}}" hint-placeholder-val="{{ false }}"
-                    ><img
-                      src="{{pv.ic.photoSrc}}"
-                      alt=""
-                      style="width: 100%; height: 100%; object-fit: cover" /></sc-if
+                    ><img src="{{pv.ic.photoSrc}}" alt="" /></sc-if
                 ></span>
-                <div
-                  style="
-                    flex: 1 1 0;
-                    min-width: 0;
-                    display: flex;
-                    flex-direction: column;
-                    gap: var(--space-1);
-                  "
-                >
-                  <h1
-                    style="
-                      margin: 0;
-                      font-size: 16px;
-                      font-weight: 600;
-                      letter-spacing: -0.01em;
-                      line-height: 1.4;
-                    "
-                  >
-                    {{pv.name}}
-                  </h1>
-                  <p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted)">
-                    {{pv.desc}}
-                  </p>
-                  <span
-                    style="
-                      display: flex;
-                      align-items: center;
-                      gap: var(--space-1\.5);
-                      flex-wrap: wrap;
-                      margin-top: var(--space-1);
-                      font-size: 14px;
-                      line-height: 1.4;
-                      color: var(--subtle);
-                    "
-                    ><span style="display: inline-flex; align-items: center; gap: var(--menu-pad)"
+                <div class="lib-hero-body">
+                  <h1 class="lib-hero-title">{{pv.name}}</h1>
+                  <p class="lib-hero-desc">{{pv.desc}}</p>
+                  <span class="lib-hero-meta"
+                    ><span class="lib-hero-author"
                       >{{pv.author}}<sc-if
                         value="{{pv.official}}"
                         hint-placeholder-val="{{ false }}"
-                        ><span
-                          class="tip tip-b"
-                          data-tip="Шаблон Luminescence"
-                          style="
-                            display: inline-flex;
-                            width: var(--spin-size);
-                            height: var(--spin-size);
-                            border-radius: var(--radius-pill);
-                            background: var(--accent);
-                            color: var(--on-ink);
-                            align-items: center;
-                            justify-content: center;
-                          "
+                        ><span class="tip tip-b lib-official-badge" data-tip="Шаблон Luminescence"
                           ><svg
+                            class="icon"
                             width="10"
                             height="10"
                             viewBox="0 0 24 24"
@@ -1224,45 +1535,18 @@
                             aria-hidden="true"
                           >
                             <path d="m5 12 4.5 4.5L19 7"></path></svg></span></sc-if></span
-                    ><span
-                      style="
-                        width: 3px;
-                        height: 3px;
-                        border-radius: var(--radius-pill);
-                        background: var(--line-check);
-                      "
+                    ><span class="lib-meta-dot" aria-hidden="true"></span>{{pv.cat}}<span
+                      class="lib-meta-dot"
+                      aria-hidden="true"
                     ></span
-                    >{{pv.cat}}<span
-                      style="
-                        width: 3px;
-                        height: 3px;
-                        border-radius: var(--radius-pill);
-                        background: var(--line-check);
-                      "
-                    ></span
-                    >{{pv.copies}}<span
-                      style="
-                        width: 3px;
-                        height: 3px;
-                        border-radius: var(--radius-pill);
-                        background: var(--line-check);
-                      "
-                    ></span
+                    >{{pv.copies}}<span class="lib-meta-dot" aria-hidden="true"></span
                     >{{pv.ver}}</span
                   >
                 </div>
               </div>
               <sc-if value="{{upd.on}}" hint-placeholder-val="{{ false }}"
-                ><div
-                  class="panel-auto-card"
-                  style="
-                    display: flex;
-                    flex-direction: column;
-                    gap: var(--space-2\.5);
-                    margin-top: var(--space-4);
-                  "
-                >
-                  <div style="display: flex; align-items: center; gap: var(--space-2)">
+                ><div class="lib-upd-card">
+                  <div class="lib-upd-head">
                     <svg
                       class="icon"
                       width="16"
@@ -1277,35 +1561,19 @@
                     >
                       <path d="M20 12a8 8 0 1 1-2.4-5.7"></path>
                       <path d="M20 4.5v4h-4"></path></svg
-                    ><span
-                      style="
-                        flex: 1 1 0;
-                        font-size: 16px;
-                        font-weight: 600;
-                        line-height: 1.4;
-                        color: var(--ink);
-                      "
-                      >{{upd.title}}</span
-                    >
+                    ><span class="lib-upd-title">{{upd.title}}</span>
                   </div>
-                  <span style="font-size: 16px; line-height: 1.6; color: var(--ink-body)"
-                    >{{upd.note}}</span
-                  >
-                  <div style="display: flex; align-items: center; gap: var(--space-3)">
+                  <span class="lib-upd-note">{{upd.note}}</span>
+                  <div class="lib-upd-actions">
                     <button type="button" onClick="{{upd.go}}" class="btn btn-fill">
                       {{upd.goLabel}}</button
-                    ><button
-                      type="button"
-                      onClick="{{upd.later}}"
-                      class="btn btn-quiet btn-sm"
-                      style="color: var(--muted)"
-                    >
+                    ><button type="button" onClick="{{upd.later}}" class="lib-upd-later">
                       Не сейчас
                     </button>
                   </div>
                 </div></sc-if
               >
-              <div class="seg text" role="tablist" style="margin-top: var(--space-5)">
+              <div class="seg text" role="tablist">
                 <sc-for list="{{ltabs}}" as="t" hint-placeholder-count="4"
                   ><button
                     type="button"
@@ -1319,611 +1587,449 @@
                 >
               </div>
               <sc-if value="{{ltab_over}}" hint-placeholder-val="{{ true }}"
-                ><div style="padding-top: var(--space-4)">
-                  <div
-                    style="
-                      margin: 0 0 var(--space-2);
-                      font-size: 16px;
-                      font-weight: 600;
-                      line-height: 1.4;
-                    "
-                  >
-                    Что получит ваша копия
-                  </div>
-                  <div
-                    class="chart-card"
-                    style="padding: 0; overflow: hidden; margin-bottom: var(--space-6)"
-                  >
-                    <div
-                      style="
-                        display: flex;
-                        align-items: center;
-                        gap: var(--space-3);
-                        min-height: var(--tile-52);
-                        padding: var(--space-2) var(--toast-pad-x);
-                      "
-                    >
-                      <span
-                        class="tile tile-md"
-                        style="background: var(--rail); color: var(--muted)"
-                        ><svg
-                          class="icon"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M7 3.5h7.5L19 8v12.5H7z"></path>
-                          <path d="M14 3.5V8h5M10 12h6M10 15.5h6"></path></svg></span
-                      ><span class="row-stack"
-                        ><span style="font-size: 16px">Инструкция</span
-                        ><span class="row-sub">{{pv.getInstr}}</span></span
-                      >
-                    </div>
-                    <hr class="divider" />
-                    <div
-                      style="
-                        display: flex;
-                        align-items: center;
-                        gap: var(--space-3);
-                        min-height: var(--tile-52);
-                        padding: var(--space-2) var(--toast-pad-x);
-                      "
-                    >
-                      <span
-                        class="tile tile-md"
-                        style="background: var(--rail); color: var(--muted)"
-                        ><svg
-                          class="icon"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M5 7h9M18 7h1M5 17h3M12 17h7"></path>
-                          <circle cx="16" cy="7" r="2"></circle>
-                          <circle cx="10" cy="17" r="2"></circle></svg></span
-                      ><span class="row-stack"
-                        ><span style="font-size: 16px">Модель и права</span
-                        ><span class="row-sub">{{pv.getRights}}</span></span
-                      >
-                    </div>
-                    <hr class="divider" />
-                    <div
-                      style="
-                        display: flex;
-                        align-items: center;
-                        gap: var(--space-3);
-                        min-height: var(--tile-52);
-                        padding: var(--space-2) var(--toast-pad-x);
-                      "
-                    >
-                      <span
-                        class="tile tile-md"
-                        style="background: var(--rail); color: var(--muted)"
-                        ><svg
-                          class="icon"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"
-                          ></path>
-                          <path d="M12 6.5v14"></path></svg></span
-                      ><span class="row-stack"
-                        ><span style="font-size: 16px">Знания</span
-                        ><span class="row-sub">{{pv.getKnow}}</span></span
-                      >
-                    </div>
-                    <hr class="divider" />
-                    <div
-                      style="
-                        display: flex;
-                        align-items: center;
-                        gap: var(--space-3);
-                        min-height: var(--tile-52);
-                        padding: var(--space-2) var(--toast-pad-x);
-                      "
-                    >
-                      <span
-                        class="tile tile-md"
-                        style="background: var(--rail); color: var(--muted)"
-                        ><svg
-                          class="icon"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M12 4.5a4 4 0 0 0-4 4c-1.9.3-3.5 2-3.5 4a4 4 0 0 0 2.5 3.7A3.5 3.5 0 0 0 12 19.5a3.5 3.5 0 0 0 5-3.3 4 4 0 0 0 2.5-3.7c0-2-1.6-3.7-3.5-4a4 4 0 0 0-4-4z"
-                          ></path>
-                          <path d="M12 4.5v15"></path></svg></span
-                      ><span class="row-stack"
-                        ><span style="font-size: 16px">Память</span
-                        ><span class="row-sub"
-                          >Начнётся с нуля и будет своей в каждой папке</span
-                        ></span
-                      >
-                    </div>
-                  </div>
-                  <div
-                    style="
-                      display: flex;
-                      align-items: center;
-                      gap: var(--space-2);
-                      margin-bottom: var(--space-2\.5);
-                    "
-                  >
-                    <span style="flex: 1 1 0; font-size: 16px; font-weight: 600; line-height: 1.4"
-                      >Использование</span
-                    >
-                    <div class="seg text" role="tablist" style="width: 184px">
-                      <sc-for list="{{lst.periods}}" as="p" hint-placeholder-count="2"
-                        ><button
-                          type="button"
-                          onClick="{{p.pick}}"
-                          class="{{p.cls}}"
-                          role="tab"
-                          aria-selected="{{p.on}}"
-                        >
-                          {{p.l}}
-                        </button></sc-for
-                      >
-                    </div>
-                  </div>
-                  <div class="chart-kpis">
-                    <sc-for list="{{lst.kpis}}" as="k" hint-placeholder-count="4"
-                      ><div class="chart-card chart-kpi">
-                        <div class="chart-kpi-label">{{k.l}}</div>
-                        <div class="chart-kpi-val">
-                          <strong>{{k.v}}</strong><span>{{k.d}}</span>
-                        </div>
-                      </div></sc-for
-                    >
-                  </div>
-                  <div class="chart-card" style="margin-top: var(--space-2\.5)">
-                    <div class="chart-head">
-                      <strong>Токены</strong><span>{{lst.tokTotal}}</span>
-                    </div>
-                    <div class="chart-fig">
-                      <div class="chart-axis" style="text-align: right">
-                        <sc-for list="{{lst.ticks}}" as="t" hint-placeholder-count="3"
-                          ><span
-                            style="position: absolute; right: 0; bottom: {{t.y}}; transform: translateY(50%)"
-                            >{{t.l}}</span
-                          ></sc-for
+                ><div class="lib-tab-pane">
+                  <div class="lib-sec">
+                    <h2 class="lib-sec-title">Что получит ваша копия</h2>
+                    <div class="lib-spec-card">
+                      <div class="lib-spec-row">
+                        <span class="tile tile-md tone-rail"
+                          ><svg
+                            class="icon"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-16)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M7 3.5h7.5L19 8v12.5H7z"></path>
+                            <path d="M14 3.5V8h5M10 12h6M10 15.5h6"></path></svg></span
+                        ><span class="row-stack"
+                          ><span class="lib-spec-label">Инструкция</span
+                          ><span class="row-sub">{{pv.getInstr}}</span></span
                         >
                       </div>
-                      <div class="chart-plot">
-                        <sc-for list="{{lst.ticks}}" as="t" hint-placeholder-count="3"
-                          ><div
-                            style="position: absolute; left: 0; right: 0; bottom: {{t.y}}; height: 1px; background: {{t.c}}"
-                          ></div
-                        ></sc-for>
-                        <div class="chart-grid" style="border: 0">
-                          <svg viewBox="0 0 628 120" aria-hidden="true">
-                            <path d="{{lst.area}}" fill="{{lst.tint}}" opacity="0.7"></path>
+                      <hr class="divider" />
+                      <div class="lib-spec-row">
+                        <span class="tile tile-md tone-rail"
+                          ><svg
+                            class="icon"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-16)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M5 7h9M18 7h1M5 17h3M12 17h7"></path>
+                            <circle cx="16" cy="7" r="2"></circle>
+                            <circle cx="10" cy="17" r="2"></circle></svg></span
+                        ><span class="row-stack"
+                          ><span class="lib-spec-label">Модель и права</span
+                          ><span class="row-sub">{{pv.getRights}}</span></span
+                        >
+                      </div>
+                      <hr class="divider" />
+                      <div class="lib-spec-row">
+                        <span class="tile tile-md tone-rail"
+                          ><svg
+                            class="icon"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-16)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
                             <path
-                              d="{{lst.line}}"
-                              fill="none"
-                              stroke="{{lst.hue}}"
-                              stroke-width="2"
-                              stroke-linejoin="round"
-                              stroke-linecap="round"
+                              d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"
                             ></path>
-                          </svg>
-                          <div style="position: absolute; inset: 0; display: flex">
-                            <sc-for list="{{lst.hcols}}" as="b" hint-placeholder-count="30"
-                              ><div class="hcol tip tip-t" data-tip="{{b.tip}}"></div
-                            ></sc-for>
+                            <path d="M12 6.5v14"></path></svg></span
+                        ><span class="row-stack"
+                          ><span class="lib-spec-label">Знания</span
+                          ><span class="row-sub">{{pv.getKnow}}</span></span
+                        >
+                      </div>
+                      <hr class="divider" />
+                      <div class="lib-spec-row">
+                        <span class="tile tile-md tone-rail"
+                          ><svg
+                            class="icon"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-16)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M12 4.5a4 4 0 0 0-4 4c-1.9.3-3.5 2-3.5 4a4 4 0 0 0 2.5 3.7A3.5 3.5 0 0 0 12 19.5a3.5 3.5 0 0 0 5-3.3 4 4 0 0 0 2.5-3.7c0-2-1.6-3.7-3.5-4a4 4 0 0 0-4-4z"
+                            ></path>
+                            <path d="M12 4.5v15"></path></svg></span
+                        ><span class="row-stack"
+                          ><span class="lib-spec-label">Память</span
+                          ><span class="row-sub"
+                            >Начнётся с нуля и будет своей в каждой папке</span
+                          ></span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chart-stack">
+                    <div class="chart-hcap">
+                      <span>Использование</span>
+                      <div class="seg is-auto" role="tablist">
+                        <sc-for list="{{lst.periods}}" as="p" hint-placeholder-count="2"
+                          ><button
+                            type="button"
+                            onClick="{{p.pick}}"
+                            class="{{p.cls}}"
+                            role="tab"
+                            aria-selected="{{p.on}}"
+                          >
+                            {{p.l}}
+                          </button></sc-for
+                        >
+                      </div>
+                    </div>
+                    <div class="chart-kpis">
+                      <sc-for list="{{lst.kpis}}" as="k" hint-placeholder-count="4"
+                        ><div class="chart-card chart-kpi">
+                          <div class="chart-kpi-label">{{k.l}}</div>
+                          <div class="chart-kpi-val">
+                            <strong>{{k.v}}</strong><span>{{k.d}}</span>
                           </div>
-                        </div>
-                        <div class="chart-xs">
-                          <sc-for list="{{lst.hcols}}" as="b" hint-placeholder-count="30"
-                            ><span
-                              style="
-                                flex: 1 1 0;
-                                min-width: 0;
-                                white-space: nowrap;
-                                text-align: center;
-                                overflow: visible;
-                              "
-                              >{{b.x}}</span
+                        </div></sc-for
+                      >
+                    </div>
+                    <div class="chart-card">
+                      <div class="chart-head">
+                        <strong>Токены</strong><span>{{lst.tokTotal}}</span>
+                      </div>
+                      <div class="chart-fig">
+                        <div class="chart-axis lib-chart-axis">
+                          <sc-for list="{{lst.ticks}}" as="t" hint-placeholder-count="3"
+                            ><span class="lib-chart-tick" style="--y: {{t.y}}"
+                              >{{t.l}}</span
                             ></sc-for
                           >
                         </div>
+                        <div class="chart-plot">
+                          <div class="chart-grid">
+                            <div class="chart-grid-mid" aria-hidden="true"></div>
+                            <svg viewBox="0 0 628 120" aria-hidden="true">
+                              <path d="{{lst.area}}" fill="{{lst.tint}}" opacity="0.7"></path>
+                              <path
+                                d="{{lst.line}}"
+                                fill="none"
+                                stroke="{{lst.hue}}"
+                                stroke-width="var(--stroke-16)"
+                                stroke-linejoin="round"
+                                stroke-linecap="round"
+                              ></path>
+                            </svg>
+                            <div class="lib-chart-hcols">
+                              <sc-for list="{{lst.hcols}}" as="b" hint-placeholder-count="30"
+                                ><div class="hcol tip tip-t" data-tip="{{b.tip}}"></div
+                              ></sc-for>
+                            </div>
+                          </div>
+                          <div class="chart-xs">
+                            <sc-for list="{{lst.hcols}}" as="b" hint-placeholder-count="30"
+                              ><span class="lib-chart-xlabel">{{b.x}}</span></sc-for
+                            >
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <div class="lib-charts-grid">
-                    <div class="chart-card">
-                      <div class="chart-head"><strong>По моделям</strong></div>
-                      <div class="chart-bars">
-                        <sc-for list="{{lst.models}}" as="m" hint-placeholder-count="2"
-                          ><div class="chart-bar-item">
-                            <div class="chart-bar-row">
+                    <div class="chart-two">
+                      <div class="chart-card">
+                        <div class="chart-head"><strong>По моделям</strong></div>
+                        <div class="chart-bars">
+                          <sc-for list="{{lst.models}}" as="m" hint-placeholder-count="2"
+                            ><div class="chart-bar-item">
+                              <div class="chart-bar-row">
+                                <sc-if value="{{m.auto}}" hint-placeholder-val="{{ false }}"
+                                  ><span class="lib-inline-icon"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      aria-hidden="true"
+                                    >
+                                      <defs>
+                                        <radialGradient id="qa-as">
+                                          <stop
+                                            offset="0"
+                                            stop-color="var(--accent-glow)"
+                                            stop-opacity=".55"
+                                          ></stop>
+                                          <stop
+                                            offset="1"
+                                            stop-color="var(--accent)"
+                                            stop-opacity="0"
+                                          ></stop>
+                                        </radialGradient>
+                                      </defs>
+                                      <circle cx="12" cy="12" r="11" fill="url(#qa-as)"></circle>
+                                      <path
+                                        d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
+                                        fill="var(--accent)"
+                                        stroke="var(--accent)"
+                                        stroke-width="var(--stroke-16)"
+                                        stroke-linejoin="round"
+                                      ></path>
+                                      <circle
+                                        cx="12.3"
+                                        cy="11.8"
+                                        r="3.2"
+                                        fill="var(--accent)"
+                                      ></circle></svg></span></sc-if
+                                ><span class="{{m.nameCls}}">{{m.n}}</span
+                                ><span class="chart-bar-val">{{m.v}}</span>
+                              </div>
+                              <sc-if value="{{m.plain}}" hint-placeholder-val="{{ true }}"
+                                ><div class="chart-track">
+                                  <span
+                                    class="chart-track-fill"
+                                    style="--w: {{m.pct}}; --c: var(--chart-2)"
+                                  ></span></div
+                              ></sc-if>
                               <sc-if value="{{m.auto}}" hint-placeholder-val="{{ false }}"
-                                ><span style="display: inline-flex"
-                                  ><svg
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 24 24"
-                                    aria-hidden="true"
-                                  >
-                                    <defs>
-                                      <radialGradient id="qa-as">
-                                        <stop
-                                          offset="0"
-                                          stop-color="var(--accent-glow)"
-                                          stop-opacity=".55"
-                                        ></stop>
-                                        <stop
-                                          offset="1"
-                                          stop-color="var(--accent)"
-                                          stop-opacity="0"
-                                        ></stop>
-                                      </radialGradient>
-                                    </defs>
-                                    <circle cx="12" cy="12" r="11" fill="url(#qa-as)"></circle>
-                                    <path
-                                      d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                                      fill="var(--accent)"
-                                      stroke="var(--accent)"
-                                      stroke-width="var(--stroke-16)"
-                                      stroke-linejoin="round"
-                                    ></path>
-                                    <circle
-                                      cx="12.3"
-                                      cy="11.8"
-                                      r="3.2"
-                                      fill="var(--accent)"
-                                    ></circle></svg></span></sc-if
-                              ><span class="chart-bar-name" style="color: {{m.fg}}">{{m.n}}</span
-                              ><span class="chart-bar-val">{{m.v}}</span>
-                            </div>
-                            <sc-if value="{{m.plain}}" hint-placeholder-val="{{ true }}"
-                              ><div class="chart-track">
+                                ><div class="lib-chart-split" style="--w: {{m.pct}}">
+                                  <sc-for list="{{m.split}}" as="s" hint-placeholder-count="4"
+                                    ><span
+                                      class="tip tip-t lib-chart-split-seg"
+                                      data-tip="{{s.tip}}"
+                                      style="--f: {{s.flex}}; --c: {{s.c}}"
+                                    ></span
+                                  ></sc-for>
+                                </div>
+                                <div class="chart-capline">{{m.cap}}</div></sc-if
+                              >
+                            </div></sc-for
+                          >
+                        </div>
+                      </div>
+                      <div class="chart-card">
+                        <div class="chart-head"><strong>Вызовы инструментов</strong></div>
+                        <div class="chart-bars">
+                          <sc-for list="{{lst.tools}}" as="t" hint-placeholder-count="3"
+                            ><div class="chart-bar-item">
+                              <div class="chart-bar-row">
+                                <span class="chart-bar-name">{{t.n}}</span
+                                ><span class="chart-bar-val">{{t.v}}</span>
+                              </div>
+                              <div class="chart-track">
                                 <span
                                   class="chart-track-fill"
-                                  style="width: {{m.pct}}; background: var(--chart-2)"
-                                ></span></div
-                            ></sc-if>
-                            <sc-if value="{{m.auto}}" hint-placeholder-val="{{ false }}"
-                              ><div
-                                style="display: flex; gap: var(--space-0\.5); height: var(--space-1); margin-top: var(--space-1); width: {{m.pct}}"
-                              >
-                                <sc-for list="{{m.split}}" as="s" hint-placeholder-count="4"
-                                  ><span
-                                    class="tip tip-t"
-                                    data-tip="{{s.tip}}"
-                                    style="display: block; height: var(--space-1); flex: {{s.flex}} 1 0; min-width: 2px; border-radius: var(--space-0\.5); background: {{s.c}}"
-                                  ></span
-                                ></sc-for>
-                              </div>
-                              <div
-                                style="
-                                  margin-top: var(--menu-pad);
-                                  font-size: 12px;
-                                  line-height: 1.35;
-                                  color: var(--subtle);
-                                "
-                              >
-                                {{m.cap}}
-                              </div></sc-if
-                            >
-                          </div></sc-for
-                        >
-                      </div>
-                    </div>
-                    <div class="chart-card">
-                      <div class="chart-head"><strong>Вызовы инструментов</strong></div>
-                      <div class="chart-bars">
-                        <sc-for list="{{lst.tools}}" as="t" hint-placeholder-count="3"
-                          ><div class="chart-bar-item">
-                            <div class="chart-bar-row">
-                              <span class="chart-bar-name">{{t.n}}</span
-                              ><span class="chart-bar-val">{{t.v}}</span>
-                            </div>
-                            <div class="chart-track">
-                              <span
-                                class="chart-track-fill"
-                                style="width: {{t.pct}}; background: var(--chart-2)"
-                              ></span>
-                            </div></div
-                        ></sc-for>
+                                  style="--w: {{t.pct}}; --c: var(--chart-2)"
+                                ></span>
+                              </div></div
+                          ></sc-for>
+                        </div>
                       </div>
                     </div>
                   </div></div
               ></sc-if>
               <sc-if value="{{ltab_setup}}" hint-placeholder-val="{{ false }}"
-                ><div style="padding-top: var(--space-4)">
-                  <div
-                    style="
-                      margin: 0 0 var(--space-2);
-                      font-size: 16px;
-                      font-weight: 600;
-                      line-height: 1.4;
-                    "
-                  >
-                    Инструкция
+                ><div class="lib-tab-pane">
+                  <div class="lib-sec">
+                    <h2 class="lib-sec-title">Инструкция</h2>
+                    <sc-if value="{{pv.showPrompt}}" hint-placeholder-val="{{ true }}"
+                      ><div class="lib-prompt-card">{{pv.prompt}}</div></sc-if
+                    ><sc-if value="{{pv.hidden}}" hint-placeholder-val="{{ false }}"
+                      ><div class="lib-prompt-hidden">
+                        <svg
+                          class="icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect>
+                          <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg
+                        >Автор скрыл инструкцию — в копии она тоже будет скрыта
+                      </div></sc-if
+                    >
                   </div>
-                  <sc-if value="{{pv.showPrompt}}" hint-placeholder-val="{{ true }}"
-                    ><div
-                      class="chart-card"
-                      style="
-                        font-size: 16px;
-                        line-height: 1.6;
-                        color: var(--ink-body);
-                        white-space: pre-wrap;
-                      "
-                    >
-                      {{pv.prompt}}
-                    </div></sc-if
-                  ><sc-if value="{{pv.hidden}}" hint-placeholder-val="{{ false }}"
-                    ><div
-                      class="chart-card"
-                      style="
-                        display: flex;
-                        align-items: center;
-                        gap: var(--space-2\.5);
-                        font-size: 16px;
-                        color: var(--subtle);
-                      "
-                    >
-                      <svg
-                        class="icon"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-16)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect>
-                        <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg
-                      >Автор скрыл инструкцию — в копии она тоже будет скрыта
-                    </div></sc-if
-                  >
-                  <div
-                    style="
-                      margin: var(--space-5) 0 var(--space-2);
-                      font-size: 16px;
-                      font-weight: 600;
-                      line-height: 1.4;
-                    "
-                  >
-                    Модель
+                  <div class="lib-sec">
+                    <h2 class="lib-sec-title">Модель</h2>
+                    <div class="lib-spec-card">
+                      <div class="lib-kv-row">
+                        <span class="lib-kv-key">Модель</span
+                        ><span class="lib-kv-val"
+                          ><span class="{{pv.modelCls}}"
+                            ><sc-if value="{{pv.auto}}" hint-placeholder-val="{{ true }}"
+                              ><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                                <defs>
+                                  <radialGradient id="qa-lp">
+                                    <stop
+                                      offset="0"
+                                      stop-color="var(--accent-glow)"
+                                      stop-opacity=".55"
+                                    ></stop>
+                                    <stop
+                                      offset="1"
+                                      stop-color="var(--accent)"
+                                      stop-opacity="0"
+                                    ></stop>
+                                  </radialGradient>
+                                </defs>
+                                <circle cx="12" cy="12" r="11" fill="url(#qa-lp)"></circle>
+                                <path
+                                  d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
+                                  fill="var(--accent)"
+                                  stroke="var(--accent)"
+                                  stroke-width="var(--stroke-16)"
+                                  stroke-linejoin="round"
+                                ></path>
+                                <circle
+                                  cx="12.3"
+                                  cy="11.8"
+                                  r="3.2"
+                                  fill="var(--accent)"
+                                ></circle></svg></sc-if
+                            >{{pv.model}}</span
+                          ></span
+                        >
+                      </div>
+                      <hr class="divider" />
+                      <div class="lib-kv-row">
+                        <span class="lib-kv-key">Глубина рассуждений</span
+                        ><span class="lib-kv-val">{{pv.depth}}</span>
+                      </div>
+                      <hr class="divider" />
+                      <div class="lib-kv-row">
+                        <span class="lib-kv-key">Длинная история</span
+                        ><span class="lib-kv-val">{{pv.hist}}</span>
+                      </div>
+                    </div>
                   </div>
-                  <div class="chart-card" style="padding: 0">
-                    <div
-                      class="row"
-                      style="
-                        min-height: var(--palette-row-h);
-                        padding-inline: var(--toast-pad-x);
-                        cursor: default;
-                      "
-                    >
-                      <span style="flex: 0 0 160px; color: var(--subtle); font-size: 16px"
-                        >Модель</span
-                      ><span style="flex: 1 1 0; min-width: 0; font-size: 16px"
-                        ><span
-                          style="display: inline-flex; align-items: center; gap: var(--space-1\.5); font-weight: 500; color: {{pv.mColor}}"
-                          ><sc-if value="{{pv.auto}}" hint-placeholder-val="{{ true }}"
-                            ><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                              <defs>
-                                <radialGradient id="qa-lp">
-                                  <stop
-                                    offset="0"
-                                    stop-color="var(--accent-glow)"
-                                    stop-opacity=".55"
-                                  ></stop>
-                                  <stop
-                                    offset="1"
-                                    stop-color="var(--accent)"
-                                    stop-opacity="0"
-                                  ></stop>
-                                </radialGradient>
-                              </defs>
-                              <circle cx="12" cy="12" r="11" fill="url(#qa-lp)"></circle>
-                              <path
-                                d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                                fill="var(--accent)"
-                                stroke="var(--accent)"
+                  <div class="lib-sec">
+                    <div class="lib-sec-head">
+                      <h2 class="lib-sec-title">Инструменты</h2>
+                      <span class="lib-sec-count">{{pv.toolsN}}</span>
+                    </div>
+                    <div class="lib-spec-card">
+                      <sc-for list="{{pv.tools}}" as="t" hint-placeholder-count="4"
+                        ><div class="lib-kv-row">
+                          <span class="tile tile-md tone-rail"
+                            ><sc-if value="{{t.t_search}}" hint-placeholder-val="{{ true }}"
+                              ><svg
+                                class="icon"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
                                 stroke-width="var(--stroke-16)"
+                                stroke-linecap="round"
                                 stroke-linejoin="round"
-                              ></path>
-                              <circle
-                                cx="12.3"
-                                cy="11.8"
-                                r="3.2"
-                                fill="var(--accent)"
-                              ></circle></svg></sc-if
-                          >{{pv.model}}</span
-                        ></span
+                                aria-hidden="true"
+                              >
+                                <circle cx="11" cy="11" r="6"></circle>
+                                <path d="m20 20-4-4"></path></svg></sc-if
+                            ><sc-if value="{{t.t_globe}}" hint-placeholder-val="{{ false }}"
+                              ><svg
+                                class="icon"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="var(--stroke-16)"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <circle cx="12" cy="12" r="8.5"></circle>
+                                <path d="M3.5 12h17"></path>
+                                <path
+                                  d="M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5s1.1-6 3.5-8.5z"
+                                ></path></svg></sc-if
+                            ><sc-if value="{{t.t_folder}}" hint-placeholder-val="{{ false }}"
+                              ><svg
+                                class="icon"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="var(--stroke-16)"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <path
+                                  d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+                                /></svg></sc-if
+                            ><sc-if value="{{t.t_edit}}" hint-placeholder-val="{{ false }}"
+                              ><svg
+                                class="icon"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="var(--stroke-16)"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"></path></svg></sc-if
+                            ><sc-if value="{{t.t_code}}" hint-placeholder-val="{{ false }}"
+                              ><svg
+                                class="icon"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="var(--stroke-16)"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <path d="m8 8-4 4 4 4"></path>
+                                <path d="m16 8 4 4-4 4"></path></svg></sc-if
+                            ><sc-if value="{{t.t_ask}}" hint-placeholder-val="{{ false }}"
+                              ><svg
+                                class="icon"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="var(--stroke-16)"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <path
+                                  d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+                                /></svg></sc-if></span
+                          ><span class="lib-tool-name">{{t.name}}</span>
+                        </div></sc-for
                       >
                     </div>
-                    <hr class="divider" />
-                    <div
-                      class="row"
-                      style="
-                        min-height: var(--palette-row-h);
-                        padding-inline: var(--toast-pad-x);
-                        cursor: default;
-                      "
-                    >
-                      <span style="flex: 0 0 160px; color: var(--subtle); font-size: 16px"
-                        >Глубина рассуждений</span
-                      ><span style="flex: 1 1 0; min-width: 0; font-size: 16px; color: var(--ink)"
-                        >{{pv.depth}}</span
-                      >
-                    </div>
-                    <hr class="divider" />
-                    <div
-                      class="row"
-                      style="
-                        min-height: var(--palette-row-h);
-                        padding-inline: var(--toast-pad-x);
-                        cursor: default;
-                      "
-                    >
-                      <span style="flex: 0 0 160px; color: var(--subtle); font-size: 16px"
-                        >Длинная история</span
-                      ><span style="flex: 1 1 0; min-width: 0; font-size: 16px; color: var(--ink)"
-                        >{{pv.hist}}</span
-                      >
-                    </div>
-                  </div>
-                  <div
-                    style="
-                      display: flex;
-                      align-items: baseline;
-                      margin: var(--space-5) 0 var(--space-2);
-                    "
-                  >
-                    <span style="flex: 1 1 0; font-size: 16px; font-weight: 600; line-height: 1.4"
-                      >Инструменты</span
-                    ><span
-                      class="num"
-                      style="font-size: 12px; line-height: 1.35; color: var(--faint)"
-                      >{{pv.toolsN}}</span
-                    >
-                  </div>
-                  <div class="chart-card" style="padding: 0">
-                    <sc-for list="{{pv.tools}}" as="t" hint-placeholder-count="4"
-                      ><div
-                        class="row"
-                        style="
-                          min-height: var(--palette-row-h);
-                          padding-inline: var(--toast-pad-x);
-                          cursor: default;
-                        "
-                      >
-                        <span
-                          class="tile tile-md"
-                          style="background: var(--rail); color: var(--muted)"
-                          ><sc-if value="{{t.t_search}}" hint-placeholder-val="{{ true }}"
-                            ><svg
-                              class="icon"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="var(--stroke-16)"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <circle cx="11" cy="11" r="6"></circle>
-                              <path d="m20 20-4-4"></path></svg></sc-if
-                          ><sc-if value="{{t.t_globe}}" hint-placeholder-val="{{ false }}"
-                            ><svg
-                              class="icon"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="var(--stroke-16)"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <circle cx="12" cy="12" r="8.5"></circle>
-                              <path d="M3.5 12h17"></path>
-                              <path
-                                d="M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5s1.1-6 3.5-8.5z"
-                              ></path></svg></sc-if
-                          ><sc-if value="{{t.t_folder}}" hint-placeholder-val="{{ false }}"
-                            ><svg
-                              class="icon"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="var(--stroke-16)"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path
-                                d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-                              /></svg></sc-if
-                          ><sc-if value="{{t.t_edit}}" hint-placeholder-val="{{ false }}"
-                            ><svg
-                              class="icon"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="var(--stroke-16)"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"></path></svg></sc-if
-                          ><sc-if value="{{t.t_code}}" hint-placeholder-val="{{ false }}"
-                            ><svg
-                              class="icon"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="var(--stroke-16)"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="m8 8-4 4 4 4"></path>
-                              <path d="m16 8 4 4-4 4"></path></svg></sc-if
-                          ><sc-if value="{{t.t_ask}}" hint-placeholder-val="{{ false }}"
-                            ><svg
-                              class="icon"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="var(--stroke-16)"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path
-                                d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-                              /></svg></sc-if></span
-                        ><span style="font-size: 16px; color: var(--ink)">{{t.name}}</span>
-                      </div></sc-for
-                    >
                   </div>
                 </div></sc-if
               >
@@ -1933,118 +2039,122 @@
 
         <!-- Обновление агента из библиотеки -->
         <sc-if value="{{umOpen}}" hint-placeholder-val="{{ false }}">
-          <div onClick="{{um.close}}" class="lib-backdrop"></div>
-          <div
-            class="pop dialog publish-update lib-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-label="{{um.title}}"
-          >
-            <div class="publish-hd">
-              <div class="publish-hd-main">
-                <h3 class="dialog-title">{{um.title}}</h3>
-                <div class="dialog-sub">{{um.sub}}</div>
-              </div>
-              <button
-                type="button"
-                onClick="{{um.close}}"
-                class="icon-btn icon-btn-sm tip tip-bl"
-                data-tip="Закрыть · Esc"
-                aria-label="Закрыть"
-              >
-                <svg
-                  class="icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
+          <div class="dialog-backdrop">
+            <div onClick="{{um.close}}" class="pop-backdrop"></div>
+            <div
+              class="pop dialog publish-update dialog-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-label="{{um.title}}"
+            >
+              <div class="publish-hd">
+                <div class="publish-hd-main">
+                  <h3 class="dialog-title">{{um.title}}</h3>
+                  <div class="dialog-sub">{{um.sub}}</div>
+                </div>
+                <button
+                  type="button"
+                  onClick="{{um.close}}"
+                  class="icon-btn icon-btn-sm tip tip-bl"
+                  data-tip="Закрыть · Esc"
+                  aria-label="Закрыть"
                 >
-                  <path d="M18 6 6 18" />
-                  <path d="m6 6 12 12" />
-                </svg>
-              </button>
-            </div>
-            <div class="publish-pad">
-              <div class="publish-banner">
-                <span>{{um.note}}</span>
+                  <svg
+                    class="icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                </button>
               </div>
-              <div class="publish-section">
-                <div class="publish-lbl">Что изменится</div>
-                <div class="dialog-upd-list">
-                  <div class="dialog-upd-row">
-                    <div class="dialog-upd-main">
-                      <div class="publish-upd-title">Инструкция</div>
-                      <div class="dialog-sub">Сверка выводов с задачами из введения</div>
+              <div class="publish-pad">
+                <div class="publish-banner">
+                  <span>{{um.note}}</span>
+                </div>
+                <div class="publish-section">
+                  <div class="publish-lbl">Что изменится</div>
+                  <div class="dialog-upd-list">
+                    <div class="dialog-upd-row">
+                      <div class="dialog-upd-main">
+                        <div class="publish-upd-title">Инструкция</div>
+                        <div class="dialog-sub">Сверка выводов с задачами из введения</div>
+                      </div>
                     </div>
-                  </div>
-                  <div class="dialog-upd-row">
-                    <div class="dialog-upd-main">
-                      <div class="publish-upd-title">Права</div>
-                      <div class="dialog-sub">Создание документов</div>
+                    <div class="dialog-upd-row">
+                      <div class="dialog-upd-main">
+                        <div class="publish-upd-title">Права</div>
+                        <div class="dialog-sub">Создание документов</div>
+                      </div>
+                      <span class="publish-pills">
+                        <span class="publish-pill">Нельзя</span>
+                        <svg
+                          class="icon"
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-12)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                        <span class="publish-pill is-new">Спросит</span>
+                      </span>
                     </div>
-                    <span class="publish-pills">
-                      <span class="publish-pill">Нельзя</span>
-                      <svg
-                        class="icon"
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-12)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14M13 6l6 6-6 6" />
-                      </svg>
-                      <span class="publish-pill is-new">Спросит</span>
-                    </span>
-                  </div>
-                  <div class="dialog-upd-row">
-                    <div class="dialog-upd-main">
-                      <div class="publish-upd-title">Знания</div>
-                      <div class="dialog-sub">Требования к ВКР</div>
+                    <div class="dialog-upd-row">
+                      <div class="dialog-upd-main">
+                        <div class="publish-upd-title">Знания</div>
+                        <div class="dialog-sub">Требования к ВКР</div>
+                      </div>
+                      <span class="publish-pills">
+                        <span class="publish-pill is-new">+4 док.</span>
+                      </span>
                     </div>
-                    <span class="publish-pills">
-                      <span class="publish-pill is-new">+4 док.</span>
-                    </span>
                   </div>
                 </div>
+                <span class="publish-ft-note">
+                  <svg
+                    class="icon"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-12)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="5" y="11" width="14" height="9" rx="2" />
+                    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                  </svg>
+                  Память, папки и ваши чаты не меняются
+                </span>
               </div>
-              <span class="publish-ft-note">
-                <svg
-                  class="icon"
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-12)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="5" y="11" width="14" height="9" rx="2" />
-                  <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-                </svg>
-                Память, папки и ваши чаты не меняются
-              </span>
-            </div>
-            <div class="publish-ft">
-              <button type="button" onClick="{{um.close}}" class="btn btn-line">Отмена</button>
-              <button type="button" onClick="{{um.go}}" class="btn btn-fill">{{um.goLabel}}</button>
+              <div class="publish-ft">
+                <button type="button" onClick="{{um.close}}" class="btn btn-line">Отмена</button>
+                <button type="button" onClick="{{um.go}}" class="btn btn-fill">
+                  {{um.goLabel}}
+                </button>
+              </div>
             </div>
           </div>
         </sc-if>
 
         <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
-          <div class="toast lib-toast" role="status" style="left: {{toastX}}px">
+          <div class="toast lib-toast" role="status">
             {{toast}}<sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}"
               ><button type="button" onClick="{{undo}}" class="btn btn-quiet btn-sm">
                 Отменить
@@ -2095,7 +2205,7 @@
           ticks: [0, 0.5, 1].map((f) => ({ y: Math.round(f * 120) + 'px', l: f === 0 ? '0' : asT(ymax * f), c: f === 0 ? 'var(--line-control)' : 'var(--fill)' })),
           hcols: B.map((b) => ({ x: b.x, tip: b.date + ' · ' + asT(Math.round(b.v)) + ' токенов' })),
           models: o.models.map(([nm, s]) => { const auto = nm === 'Auto';
-            return { n: nm, auto, plain: !auto, fg: auto ? 'var(--accent-ink)' : 'var(--ink)', v: asT(Math.round(tot * s)), pct: Math.round(s / top * 100) + '%',
+            return { n: nm, auto, plain: !auto, nameCls: 'chart-bar-name' + (auto ? ' is-auto' : ''), v: asT(Math.round(tot * s)), pct: Math.round(s / top * 100) + '%',
               split: AUTO.map(([m, p, c]) => ({ c, flex: Math.round(p * 100), tip: m[0].toUpperCase() + m.slice(1) + ' · ' + Math.round(p * 100) + '% · ' + asT(Math.round(tot * s * p)) })),
               cap: AUTO.map(([m, p]) => m + ' ' + Math.round(p * 100) + '%').join(' · ') }; }),
           tools: o.tools.map(([nm, s]) => { const v = Math.round(tot / 900 * s); return { n: nm, v: asN(v) + ' ' + (v % 10 === 1 && v % 100 !== 11 ? 'вызов' : v % 10 >= 2 && v % 10 <= 4 && (v % 100 < 12 || v % 100 > 14) ? 'вызова' : 'вызовов'), pct: Math.round(s / toolMax * 100) + '%' }; })
@@ -2189,25 +2299,11 @@
       const IC_HUES = [['var(--accent)', 'var(--accent-tint)', 'Индиго'], ['var(--teal)', 'var(--teal-tint)', 'Бирюзовый'], ['var(--csv)', 'var(--csv-tint)', 'Зелёный'], ['var(--amber)', 'var(--amber-tint)', 'Янтарный'],
         ['var(--danger)', 'var(--danger-tint)', 'Терракота'], ['var(--rose)', 'var(--rose-tint)', 'Малиновый'], ['var(--tag)', 'var(--tag-tint)', 'Фиолетовый'], ['var(--slate)', 'var(--slate-tint)', 'Графит']];
       const IC_EMOJI = ['📚', '🧪', '🧠', '✍️', '📊', '🔍', '🎓', '⚖️', '🧭', '💡', '🛠️', '🌍', '📝', '🗂️', '🎯', '🔬', '🤖', '🦉', '🌱', '⭐', '🚀', '🎨', '🧩', '☕'];
-      const IC_PHOTO = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9D6E3"/><stop offset="1" stop-color="#8FA4B8"/></linearGradient></defs><rect width="80" height="80" fill="url(#g)"/><circle cx="40" cy="32" r="14" fill="#F2D6C2"/><path d="M14 80c2-16 13-24 26-24s24 8 26 24z" fill="#3D4F63"/><path d="M26 30c0-10 6-16 14-16s14 6 14 15c-4-5-9-7-14-7s-10 3-14 8z" fill="#5A4636"/></svg>');
       const icInit = (name) => { const w = String(name || '?').trim().split(/\s+/); return ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase().slice(0, 1); };
       const iconVals = (ic, name) => {
         const k = ic.k || 'letter', H = IC_HUES[ic.h || 0] || IC_HUES[0], t = (ic.t || icInit(name)).slice(0, 2);
-        return { tint: H[1], hue: H[0], init: t, gd: (IC_GLYPHS[ic.g] || IC_GLYPHS.book)[1], emo: ic.e || '📚', photoSrc: IC_PHOTO,
-          isLetter: k === 'letter', isGlyph: k === 'glyph', isEmoji: k === 'emoji', isPhoto: k === 'photo' && !!ic.photo };
-      };
-      const iconPicker = (ic, apply, o) => {
-        const k = ic.k || 'letter';
-        const MODES = [['letter', 'Буква'], ['glyph', 'Знак'], ['emoji', 'Эмодзи']].concat(o.photo ? [['photo', 'Фото']] : []);
-        return { open: !!o.open, toggle: () => o.setOpen(!o.open), close: () => o.setOpen(false),
-          modes: MODES.map(([m, l]) => ({ l, on: k === m, cls: k === m ? 'is-on' : '', pick: () => apply({ k: m }) })),
-          mLetter: k === 'letter', mGlyph: k === 'glyph', mEmoji: k === 'emoji', mPhoto: k === 'photo', showHues: k !== 'photo',
-          letters: ic.t || icInit(o.name), onLetters: (e) => apply({ t: e.target.value.slice(0, 2) }),
-          glyphs: Object.keys(IC_GLYPHS).map((g) => ({ l: IC_GLYPHS[g][0], gd: IC_GLYPHS[g][1], on: ic.g === g, cls: 'ipk-gl' + (ic.g === g ? ' gl-on' : ''), pick: () => apply({ k: 'glyph', g }) })),
-          emojis: IC_EMOJI.map((e) => ({ e, on: ic.e === e, cls: 'ipk-gl' + (ic.e === e ? ' gl-on' : ''), pick: () => apply({ k: 'emoji', e }) })),
-          hues: IC_HUES.map((h, i) => ({ c: h[0], l: h[2], on: (ic.h || 0) === i, cls: 'ipk-hue' + ((ic.h || 0) === i ? ' hue-on' : ''), pick: () => apply({ h: i }) })),
-          hasPhoto: !!ic.photo, noPhoto: !ic.photo, photoSrc: IC_PHOTO,
-          upload: () => apply({ k: 'photo', photo: true }), removePhoto: () => apply({ k: 'letter', photo: false }) };
+        return { tint: H[1], hue: H[0], init: t, gd: (IC_GLYPHS[ic.g] || IC_GLYPHS.book)[1], emo: ic.e || '📚', photoSrc: '',
+          isLetter: k === 'letter', isGlyph: k === 'glyph', isEmoji: k === 'emoji', isPhoto: false };
       };
 
       // Изменения новой версии «Научного руководителя» (демо). def — отмечено ли по умолчанию.
@@ -2235,11 +2331,10 @@
             toggle: () => set({ pick: { ...pick, [c.k]: !on } }),
             hasFromTo: !!c.from, from: c.from || '', to: c.to || '',
             hasDiff: !!c.diff, open: isOpen, expandL: isOpen ? 'Скрыть' : 'Что изменилось', expand: () => set({ open: { ...open, [c.k]: !isOpen } }),
-            diff: (c.diff || []).map(([k, t]) => ({ t, st: k === 'del' ? 'color: var(--diff-del); background: var(--diff-del-tint); text-decoration: line-through; border-radius: var(--radius-xs); padding: 1px var(--space-1)' : k === 'add' ? 'color: var(--diff-add); background: var(--success-tint); border-radius: var(--radius-xs); padding: 1px var(--space-1)' : '' })),
             warn: conflict && on, warnText: 'Вы меняли инструкцию — ваши правки заменятся',
             keep: conflict && !on, keepText: 'Останется ваша инструкция' }; });
         return { umOpen: !!U, um: {
-          title: 'Обновить «' + o.name + '»', sub: 'Новая версия от ' + UPD_NOTE.by + ' · 3 нояб.', note: UPD_NOTE.t, noteBy: UPD_NOTE.by, rows, total: String(total), allLabel: allOn ? 'Снять все' : 'Выбрать все',
+          title: 'Обновить «' + o.name + '»', sub: 'Новая версия от ' + UPD_NOTE.by, note: UPD_NOTE.t, noteBy: UPD_NOTE.by, rows, total: String(total), allLabel: allOn ? 'Снять все' : 'Выбрать все',
           all: () => set({ pick: Object.fromEntries(changes.map((c) => [c.k, !allOn])) }),
           cant: false, op: 1, goLabel: 'Обновить',
           close: () => host.setState({ um: null }),
@@ -2251,15 +2346,6 @@
       const LIB_G = { l1: 'cap', l2: 'book', l3: 'chart', l4: 'pen', l5: 'sparkle', l6: 'target', l7: 'pen', l8: 'talk', l9: 'code', l10: 'shield', l11: 'cap', l12: 'shield', l13: 'lang', l14: 'law', l15: 'chart', l16: 'star', l17: 'code', l18: 'rocket' };
       const LIB_KNOW = { l2: ['Обзоры RAG', 6], l6: ['Требования ВАК', 3], l12: ['ГОСТ Р 7.0.100', 2] };
       const FOLDERS = [['ml', 'ML-курсовая', 'М', 0, 14], ['dp', 'Диплом', 'Д', 2, 31], ['st', 'Статьи', 'С', 6, 9]];
-      const AL_NOTES = [
-        { t: 'Библиотека агентов', d: 'Пресеты стали агентами, поэтому и библиотека — агентов. Шаблоны, сообщество и ваши опубликованные, как раньше.' },
-        { t: 'Добавить — главное действие', d: 'Агент добавляется в «Мои агенты» (во всех папках) или в одну папку. Чат начинается уже там, где агент живёт: в папке, с её документами.' },
-        { t: 'Попробовать без папки', d: 'Иконка чата рядом открывает пробный чат «Без папки», где агент — оркестратор. Ничего не добавляется.' },
-        { t: 'Что получит копия', d: 'Тот же список, что видит автор при публикации: инструкция (всегда открыта), модель и права — по умолчанию, знания — приложенные автором, память — с нуля.' },
-        { t: 'Обновления — предложением', d: 'Новая версия автора не ставится сама: у добавивших на странице агента баннер «Вышла новая версия». На карточке две разные метки: «у вас» — агент уже добавлен (как «ваш» у своих), «новая версия» — автор недавно обновил агента, видна всем.' },
-        { t: 'Обновление — по выбору', d: '«Обновить» открывает окно со списком изменений автора: инструкция (с разницей), права, модель, знания, описание. Каждое можно взять или пропустить. Если вы меняли инструкцию, по умолчанию она остаётся вашей. Память, папки и чаты не трогаются никогда.' },
-        { t: 'Общая статистика', d: 'Вкладка «Обзор» ниже — использование по всем пользователям: люди, чаты, сообщения, копии и токены.' }
-      ].map((n, i) => ({ ...n, n: i + 1 }));
 
       class Component extends DCLogic {
         constructor(props) { super(props); this.state = { tab: 'tpl', cat: 'Все', q: '', sort: 'pop', sortOpen: false, moreOpen: false, mq: '', full: false, ltab: 'over', aper: 'd', toast: null, pv: 'l1', added: { l1: { where: 'mine', ver: 2, edited: true }, l7: { where: 'ml', ver: 1 } }, addOpen: false, updKeep: 'mine', updLater: {} }; }
@@ -2275,18 +2361,33 @@
           const used = SYS_CATS.flatMap((g) => g[1]).filter((c) => cnt(c) > 0).sort((a, b) => cnt(b) - cnt(a));
           const top = used.slice(0, TOP), hasMore = used.length > TOP, hiddenOn = st.cat !== 'Все' && !top.includes(st.cat);
           const pickCat = (c) => this.setState({ cat: c, moreOpen: false, mq: '' });
-          const cats = [{ l: 'Все', n: String(inTab.length), cls: 'chip' + (st.cat === 'Все' ? ' is-on' : ''), bg: st.cat === 'Все' ? 'var(--ink)' : 'var(--fill)', fg: st.cat === 'Все' ? 'var(--on-ink)' : 'var(--muted)', pick: () => pickCat('Все') }]
-            .concat(top.map((c) => ({ l: c, n: String(cnt(c)), cls: 'chip' + (st.cat === c ? ' is-on' : ''), bg: st.cat === c ? 'var(--ink)' : 'var(--fill)', fg: st.cat === c ? 'var(--on-ink)' : 'var(--muted)', pick: () => pickCat(st.cat === c ? 'Все' : c) })));
+          const cats = [{ l: 'Все', n: String(inTab.length), cls: 'chip lib-cat-chip' + (st.cat === 'Все' ? ' is-on' : ''), pick: () => pickCat('Все') }]
+            .concat(top.map((c) => ({ l: c, n: String(cnt(c)), cls: 'chip lib-cat-chip' + (st.cat === c ? ' is-on' : ''), pick: () => pickCat(st.cat === c ? 'Все' : c) })));
           const mq = st.mq.trim().toLowerCase();
           const mgroups = SYS_CATS.map(([t, cs]) => ({ title: t, items: cs.filter((c) => !mq || c.toLowerCase().includes(mq))
-            .map((c) => { const n = cnt(c); return { l: c, n: n ? String(n) : '', on: st.cat === c, off: !n, color: n ? 'var(--ink)' : 'var(--faint)', pick: () => n && pickCat(c) }; }) })).filter((g) => g.items.length);
+            .map((c) => { const n = cnt(c); return { l: c, n: n ? String(n) : '', on: st.cat === c, off: !n, cls: 'row lib-cat-opt' + (!n ? ' is-off' : ''), pick: () => n && pickCat(c) }; }) })).filter((g) => g.items.length);
           const AD = st.added || {}, curV = (x) => (x.id === 'l1' ? 3 : x.copies % 4 + 1);
           const FRESH = { l1: '3 нояб.', l4: '1 нояб.', l9: '2 нояб.' };
-          const cards = items.map((x) => ({ ic: iconVals({ k: 'glyph', g: LIB_G[x.id] || 'star', h: x.h }, x.name), added: !!AD[x.id],
+          const TONE_MAP = {
+            'var(--accent-tint)': 'tone-accent',
+            'var(--teal-tint)': 'tone-teal',
+            'var(--csv-tint)': 'tone-csv',
+            'var(--amber-tint)': 'tone-amber',
+            'var(--danger-tint)': 'tone-danger',
+            'var(--rose-tint)': 'tone-rose',
+            'var(--tag-tint)': 'tone-tag',
+            'var(--slate-tint)': 'tone-slate',
+            'var(--wait-tint)': 'tone-wait',
+            'var(--success-tint)': 'tone-success',
+            'var(--info-tint)': 'tone-info',
+            'var(--hover)': 'tone-neutral',
+            'var(--fill)': 'tone-neutral',
+          };
+          const cards = items.map((x) => { const ic = iconVals({ k: 'glyph', g: LIB_G[x.id] || 'star', h: x.h }, x.name); return ({ ic, tone: TONE_MAP[ic.tint] || 'tone-neutral', added: !!AD[x.id],
             addedTip: AD[x.id] ? (AD[x.id].where === 'mine' ? 'В Моих агентах' : 'В папке «' + ((FOLDERS.find((f) => f[0] === AD[x.id].where) || [])[1] || '') + '»') : '',
             fresh: !!FRESH[x.id], freshTip: FRESH[x.id] ? 'Автор обновил ' + FRESH[x.id] : '', name: x.name, init: x.name[0], hue: HUES[x.h][0], tint: HUES[x.h][1], author: x.author, official: !!x.official, mine: !!x.mine, desc: x.desc,
-            auto: x.model === 'Auto', model: x.model, mColor: x.model === 'Auto' ? 'var(--accent-ink)' : 'var(--muted)', toolsN: String(x.tools.length), toolsTip: x.tools.map((t) => TN[t]).join(', '),
-            copies: fmt(x.copies), open: () => this.setState({ pv: x.id, full: false, ltab: 'over' }) }));
+            auto: x.model === 'Auto', model: x.model, mCls: 'agent-meta-item' + (x.model === 'Auto' ? ' is-auto' : ''), toolsN: String(x.tools.length), toolsTip: x.tools.map((t) => TN[t]).join(', '),
+            copies: fmt(x.copies), open: () => this.setState({ pv: x.id, full: false, ltab: 'over' }) }); });
           const P = LIB.find((x) => x.id === st.pv);
           const KN = P ? LIB_KNOW[P.id] : null;
           const pv = P ? { ic: iconVals({ k: 'glyph', g: LIB_G[P.id] || 'star', h: P.h }, P.name),
@@ -2295,9 +2396,8 @@
             getKnow: KN ? 'Автор приложил «' + KN[0] + '» · ' + KN[1] + ' док. Плюс документы папки, куда добавите' : 'Автор ничего не приложил: агент работает с документами папки, куда добавите',
             name: P.name, init: P.name[0], hue: HUES[P.h][0], tint: HUES[P.h][1], author: P.author, official: !!P.official, cat: P.cat, copies: fmt(P.copies) + ' ' + word(P.copies), desc: P.desc,
             starters: P.starters.map((t) => ({ t, go: () => { this.setState({ pv: null }); this.flash('Новый чат с «' + P.name + '» · «' + t + '»'); } })),
-            showPrompt: !P.hidden, hidden: !!P.hidden, prompt: P.prompt || '', maxH: st.full ? 'none' : '132px', fadeCls: st.full || (P.prompt || '').length < 220 ? '' : 'fade',
-            promptBtn: (P.prompt || '').length < 220 ? '' : st.full ? 'Свернуть' : 'Показать полностью',
-            auto: P.model === 'Auto', model: P.model, mColor: P.model === 'Auto' ? 'var(--accent-ink)' : 'var(--ink)', depth: P.depth, hist: 'Сжимать',
+            showPrompt: !P.hidden, hidden: !!P.hidden, prompt: P.prompt || '',
+            auto: P.model === 'Auto', model: P.model, modelCls: 'lib-model-val' + (P.model === 'Auto' ? ' is-auto' : ''), depth: P.depth, hist: 'Сжимать',
             tools: P.tools.map((k) => ({ name: TN[k], ...Object.fromEntries(Object.keys(TN).map((x) => ['t_' + x, x === k])) })),
             ver: P.date + ' окт.', mine: !!P.mine, notMine: !P.mine, toolsN: P.tools.length + ' из 6',
             facts: [['Пользуются', fmt(Math.round(P.copies * 2.6))], ['Чатов за месяц', fmt(Math.round(P.copies * 4.1))], ['Копий', fmt(P.copies)]].map(([l, v]) => ({ l, v })) } : {};
@@ -2310,7 +2410,7 @@
             q: st.q, onQ: (e) => this.setState({ q: e.target.value }), hasQ: !!st.q, clearQ: () => this.setState({ q: '' }),
             tabs: TABS.map(([k, l]) => ({ l, n: String(LIB.filter((x) => x.tab === k).length), on: st.tab === k, cls: st.tab === k ? 'is-on' : '', pick: () => this.setState({ tab: k, cat: 'Все' }) })),
             cats, hasMore, moreOpen: st.moreOpen, toggleMore: () => this.setState({ moreOpen: !st.moreOpen, mq: '' }),
-            moreLabel: hiddenOn ? st.cat : 'Ещё ' + (used.length - top.length), moreCls: 'chip' + (hiddenOn ? ' is-on' : ''), moreBg: hiddenOn ? 'var(--ink)' : 'var(--fill)', moreFg: hiddenOn ? 'var(--on-ink)' : 'var(--muted)',
+            moreLabel: hiddenOn ? st.cat : 'Ещё ' + (used.length - top.length), moreCls: 'chip lib-cat-chip is-more' + (hiddenOn ? ' is-on' : ''),
             mq: st.mq, onMq: (e) => this.setState({ mq: e.target.value }), mgroups, mnone: mgroups.length === 0,
             sortOpen: st.sortOpen, toggleSort: () => this.setState({ sortOpen: !st.sortOpen }), sortLabel: SORTS.find((s) => s[0] === st.sort)[1],
             sorts: SORTS.map(([k, l]) => ({ l, on: st.sort === k, pick: () => this.setState({ sort: k, sortOpen: false }) })),
@@ -2345,8 +2445,7 @@
             })(),
             openEditor: () => { this.setState({ pv: null }); this.flash('Откроется страница вашего агента'); },
             startChat: () => { const n = P.name; this.setState({ pv: null }); this.flash('Новый чат с «' + n + '»'); },
-            toastOn: !!st.toast, toast: st.toast || '', toastUndo: !!this.undoFn, toastX: 744, undo: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); },
-            notes: AL_NOTES
+            toastOn: !!st.toast, toast: st.toast || '', toastUndo: !!this.undoFn, undo: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); }
           };
         }
       }
