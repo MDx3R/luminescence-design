@@ -301,7 +301,8 @@
                       <strong>Универсальный</strong>
                       <span class="tip tip-b" data-tip="{{m.modelTip}}">{{m.model}}</span>
                       <sc-if value="{{m.done}}" hint-placeholder-val="{{ true }}">
-                        <span class="msg-when">· {{m.when}}</span>
+                        <span class="msg-when">·</span>
+                        <span class="msg-when">{{m.when}}</span>
                       </sc-if>
                     </div>
 
@@ -1759,122 +1760,128 @@
             <div class="panel-body">
               <!-- Модель -->
               <sc-if value="{{tabModel}}" hint-placeholder-val="{{ true }}">
-                <div class="model-auto-card">
-                  <span class="tile tile-md qa" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                      <defs>
-                        <radialGradient id="chat-auto-g" cx="50%" cy="50%" r="50%">
-                          <stop offset="0" stop-color="var(--accent-glow)" stop-opacity="0.55" />
-                          <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
-                        </radialGradient>
-                      </defs>
-                      <circle cx="12" cy="12" r="11" fill="url(#chat-auto-g)" />
-                      <path
-                        d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                        fill="var(--accent)"
-                        stroke="var(--accent)"
-                        stroke-width="var(--stroke-16)"
-                        stroke-linejoin="round"
-                      />
-                      <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)" />
-                    </svg>
-                  </span>
-                  <span class="row-stack">
-                    <span class="row-title model-picker-auto">Режим Auto</span>
-                    <span class="row-sub">{{autoDesc}}</span>
-                  </span>
+                <div class="model-config is-panel">
+                  <div class="model-auto-card">
+                    <span class="tile tile-md qa" aria-hidden="true">
+                      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                        <defs>
+                          <radialGradient id="chat-auto-g" cx="50%" cy="50%" r="50%">
+                            <stop offset="0" stop-color="var(--accent-glow)" stop-opacity="0.55" />
+                            <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
+                          </radialGradient>
+                        </defs>
+                        <circle cx="12" cy="12" r="11" fill="url(#chat-auto-g)" />
+                        <path
+                          d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
+                          fill="var(--accent)"
+                          stroke="var(--accent)"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linejoin="round"
+                        />
+                        <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)" />
+                      </svg>
+                    </span>
+                    <span class="row-stack">
+                      <span class="row-title model-picker-auto">Auto</span>
+                      <span class="row-sub">{{autoDesc}}</span>
+                    </span>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked="{{autoOn}}"
+                      onClick="{{toggleAuto}}"
+                      class="switch {{autoSwCls}}"
+                      aria-label="Auto"
+                    ></button>
+                  </div>
+
+                  <div class="model-config-grid">
+                    <div class="model-config-field">
+                      <span class="model-config-label">Глубина рассуждений</span>
+                      <div class="seg text" role="group" aria-label="Глубина рассуждений">
+                        <sc-for list="{{depthOpts}}" as="dp" hint-placeholder-count="4">
+                          <button
+                            type="button"
+                            onClick="{{dp.pick}}"
+                            disabled="{{dp.dis}}"
+                            class="{{dp.cls}}"
+                          >
+                            {{dp.l}}
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+
+                    <div class="model-config-field">
+                      <span class="model-config-label">Длинная история</span>
+                      <div class="seg text" role="group" aria-label="Длинная история">
+                        <sc-for list="{{ctxOpts}}" as="cx" hint-placeholder-count="2">
+                          <button
+                            type="button"
+                            onClick="{{cx.pick}}"
+                            class="{{cx.cls}}"
+                            data-tip="{{cx.tip}}"
+                          >
+                            {{cx.l}}
+                          </button>
+                        </sc-for>
+                      </div>
+                      <span class="field-hint">{{ctxHint}}</span>
+                    </div>
+                  </div>
+
                   <button
                     type="button"
-                    role="switch"
-                    aria-checked="{{autoOn}}"
-                    onClick="{{toggleAuto}}"
-                    class="switch {{autoSwCls}}"
-                    aria-label="Режим Auto"
-                  ></button>
-                </div>
-
-                <div class="model-config-field">
-                  <span class="model-config-label">Глубина рассуждений</span>
-                  <div class="seg text" role="group" aria-label="Глубина рассуждений">
-                    <sc-for list="{{depthOpts}}" as="dp" hint-placeholder-count="4">
-                      <button
-                        type="button"
-                        onClick="{{dp.pick}}"
-                        disabled="{{dp.dis}}"
-                        class="{{dp.cls}}"
-                      >
-                        {{dp.l}}
-                      </button>
-                    </sc-for>
-                  </div>
-                </div>
-
-                <div class="model-config-field">
-                  <span class="model-config-label">Длинная история</span>
-                  <div class="seg text" role="group" aria-label="Длинная история">
-                    <sc-for list="{{ctxOpts}}" as="cx" hint-placeholder-count="2">
-                      <button
-                        type="button"
-                        onClick="{{cx.pick}}"
-                        class="{{cx.cls}}"
-                        data-tip="{{cx.tip}}"
-                      >
-                        {{cx.l}}
-                      </button>
-                    </sc-for>
-                  </div>
-                  <span class="field-hint">{{ctxHint}}</span>
-                </div>
-
-                <div class="divider"></div>
-
-                <button
-                  type="button"
-                  onClick="{{toggleFine}}"
-                  aria-expanded="{{fineOpen}}"
-                  class="model-gen-toggle"
-                >
-                  <svg
-                    class="icon"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-12)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
+                    onClick="{{toggleFine}}"
+                    aria-expanded="{{fineOpen}}"
+                    class="model-config-disc"
                   >
-                    <path d="m9 6 6 6-6 6" />
-                  </svg>
-                  <span>Параметры генерации</span>
-                  <span class="model-gen-summary">{{fineSummary}}</span>
-                </button>
-                <sc-if value="{{fineOpen}}" hint-placeholder-val="{{ false }}">
-                  <div class="model-gen-body">
-                    <div class="model-gen-grid">
-                      <sc-for list="{{fineFields}}" as="f" hint-placeholder-count="3">
-                        <label class="field">
-                          <span class="field-label">{{f.l}}</span>
-                          <input
-                            class="field-control num"
-                            value="{{f.v}}"
-                            onChange="{{f.on}}"
-                            aria-label="{{f.l}}"
-                          />
-                        </label>
-                      </sc-for>
-                    </div>
-                    <sc-if value="{{fineDirty}}" hint-placeholder-val="{{ false }}">
-                      <div class="model-gen-actions">
-                        <button type="button" onClick="{{resetFine}}" class="btn btn-sm btn-quiet">
-                          Сбросить
-                        </button>
+                    <svg
+                      class="icon"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-12)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m9 6 6 6-6 6" />
+                    </svg>
+                    <span>Параметры генерации</span>
+                    <span class="model-gen-summary">{{fineSummary}}</span>
+                  </button>
+                  <sc-if value="{{fineOpen}}" hint-placeholder-val="{{ false }}">
+                    <div class="model-gen-body">
+                      <div class="model-gen-grid">
+                        <sc-for list="{{fineFields}}" as="f" hint-placeholder-count="3">
+                          <label class="field">
+                            <span class="field-label">{{f.l}}</span>
+                            <input
+                              class="field-control num"
+                              value="{{f.v}}"
+                              onChange="{{f.on}}"
+                              aria-label="{{f.l}}"
+                            />
+                          </label>
+                        </sc-for>
                       </div>
-                    </sc-if>
-                  </div>
-                </sc-if>
+                      <sc-if value="{{fineDirty}}" hint-placeholder-val="{{ false }}">
+                        <div class="model-gen-actions">
+                          <button
+                            type="button"
+                            onClick="{{resetFine}}"
+                            class="btn btn-sm btn-quiet"
+                          >
+                            Сбросить
+                          </button>
+                        </div>
+                      </sc-if>
+                    </div>
+                  </sc-if>
+                </div>
               </sc-if>
 
               <!-- Знания -->

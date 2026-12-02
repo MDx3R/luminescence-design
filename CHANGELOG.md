@@ -2,6 +2,14 @@
 
 Перечень изменений дизайн системы и макетов Luminescence.
 
+## 2026-12-02
+
+- **DS Components (`TextInput`, `Textarea`, `ModelConfig`), Right Panel Parity & Component Polish:**
+  - **Tokens & New Components:** Added `textarea-max-h: 252px` to `design-system/project/tokens.json`; added canonical `TextInput` (`idle`, `hover`, `focus`, `disabled`, `error`, `inline`), `Textarea` (`idle`, `hover`, `focus`, `disabled`, `error`, `auto-grow`, `overflow-scroll` with `field-sizing: content` and `max-height: var(--textarea-max-h)`), and `ModelConfig` (`auto-on`, `manual`, `params-open`, `panel`) components in `design-system/project/components/`, `bundle.css`, `README.md`, and `.agents/rules/architecture-and-taxonomy.md`.
+  - **Right Panel, Table, Diff & Gutter Parity (`Edits.dc.html` ↔ `ChatPanel.dc.html`):** Fixed `.ed-panel` width to `var(--chat-panel-w)` (`380px`), unified `.panel-lead-chip` and single-line `.composer-sum` (`"2 файла"`), fixed `.msg-user.msg-compact` width, and aligned `.ed-doc-ul > .ed-chg > .gut` to the editor's left border; restored `cls` diff line colors in `ChatPanel.dc.html` `editsOf`, fixed `workTone: workIc.tone` on the working-agent `.tile-xs`, and migrated both interactive tables to `.tbl` + `.tbl-scroll`.
+  - **`Agents.dc.html` ↔ `MyAgents.dc.html` Parity:** Unified `.textarea.is-tall` (`field-sizing: content` + `max-height: var(--textarea-max-h)`), `.text-input.is-inline`, and centralized `.agent-meta-bar`, `.agent-hues`, `.agent-cat-btn` in `bundle.css`.
+  - **DS Polish (`Composer`, `Message`, `Comment`, `SourcePicker`):** Set uniform `min-height: var(--control-sm)` (`30px`) on `.composer-band .row` and `.composer-rsum`, fixed `.composer-compact` single-line `.composer-bar`, enabled full-row hover including accept/reject buttons in `.composer-files .row`, made expanded agent rows clickable (`<button class="row">`), removed background from `.msg-book.is-work` in `Message/saving`, aligned `.msg-elbow` in `saving`/`saved`, split `"· <time>"` into separate elements in `Comment`/`Message`/`ChatDS`/`ChatPanel`/`Edits`, removed `.row.is-on` background on rows containing checkboxes/switches/radios, updated `Message/generation-info` to render the full `.msg-info` panel (`720px` column width) with baseline-aligned `.msg-info-head`, and regenerated all `shots/components/` and `shots/artboards/` snapshots in Docker.
+
 ## 2026-12-01.2
 
 - **Full DS ↔ Artboard Parity Gate (`scripts/parity.mjs` / `npm run parity:ci`), 47 New Tokens, & 12-Artboard Refactor:**

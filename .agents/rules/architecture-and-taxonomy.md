@@ -63,10 +63,12 @@ The design system consists of the canonical components below (with `FolderPicker
 38. `StatusIndicator`
 39. `Switch`
 40. `Tabs`
-41. `Tile`
-42. `Toast`
-43. `Tooltip`
-44. `WorkspaceHeader`
+41. `Textarea`
+42. `TextInput`
+43. `Tile`
+44. `Toast`
+45. `Tooltip`
+46. `WorkspaceHeader`
 
 ## Retired / Forbidden Folders
 

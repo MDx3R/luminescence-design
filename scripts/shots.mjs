@@ -185,13 +185,19 @@ function fitWidth(name, id, shot, slots) {
   if (name === "ListRow") return id === "more-toggle" ? 0 : slots.sidebar;
   if (name === "Message") {
     if (id === "compact") return tokenPx("chat-panel-w");
-    if (["writing", "ready", "steps-open", "handoff", "error"].includes(id)) return slots.column;
+    if (["writing", "ready", "steps-open", "handoff", "error", "generation-info"].includes(id))
+      return slots.column;
     return 0;
   }
   if (name === "Composer") {
     return id === "panel" || id === "compact" ? tokenPx("chat-panel-w") : slots.column;
   }
   if (name === "FileEdits" || name === "Ask" || name === "Permission") return slots.column;
+  if (name === "ModelConfig") {
+    return id === "panel" ? tokenPx("panel-w") - tokenPx("space-4") * 2 : slots.column;
+  }
+  if (name === "ModelConfig")
+    return id === "panel" ? tokenPx("panel-w") - tokenPx("space-4") * 2 : slots.column;
   const grows = shot.wide - shot.narrow > 24;
   const stretches = shot.percent || shot.fr || shot.spacer || shot.child;
   if (!grows || !stretches) return shot.percent || shot.fr ? shot.wide : 0;

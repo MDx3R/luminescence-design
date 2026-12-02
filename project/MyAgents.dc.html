@@ -19,16 +19,6 @@
             width: 1440px;
             height: 900px;
           }
-          .ma-side-scroll {
-            flex: 1 1 0;
-            min-height: 0;
-            overflow-x: hidden;
-            overflow-y: auto;
-            padding: var(--space-2) var(--space-2) var(--space-5);
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-0\.5);
-          }
           .ma-side-pop {
             position: absolute;
             left: var(--space-2);
@@ -155,17 +145,6 @@
           .ma-card-label.is-tag {
             color: var(--tag);
           }
-          .ma-card-input {
-            flex: 1 1 0;
-            min-width: 0;
-            height: var(--palette-row-h);
-            border: 0;
-            outline: none;
-            background: transparent;
-            font: inherit;
-            font-size: var(--text-base);
-            color: var(--ink);
-          }
           .ma-card-empty {
             padding: var(--space-4) var(--space-3);
             font-size: var(--text-base);
@@ -237,30 +216,6 @@
             .ma-pulse {
               animation: none;
             }
-          }
-          .ma-zone {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: var(--space-2);
-            height: var(--row-h);
-            padding: 0 var(--space-2);
-            border-radius: var(--radius-sm);
-            border: 0;
-            background: transparent;
-            color: var(--ink);
-            cursor: pointer;
-            text-align: left;
-            font-size: var(--text-sm);
-            line-height: var(--leading-ui);
-            font-weight: var(--weight-medium);
-          }
-          .ma-zone:hover {
-            background: var(--hover);
-          }
-          .ma-zone.is-on,
-          .ma-zone.is-on:hover {
-            background: var(--selected);
           }
           .ma-delegated {
             padding-left: var(--space-3);
@@ -391,11 +346,6 @@
             flex-direction: column;
             gap: var(--space-2\.5);
           }
-          .ma-agent-hues {
-            display: flex;
-            align-items: center;
-            gap: var(--space-2);
-          }
           .ma-agent-identity {
             flex: 1 1 0;
             min-width: 0;
@@ -444,10 +394,6 @@
             color: var(--subtle);
             resize: none;
             field-sizing: content;
-          }
-          .ma-instr-ta {
-            min-height: calc(var(--textarea-min-h) * 2);
-            resize: vertical;
           }
           .ma-instr-skel {
             display: flex;
@@ -988,30 +934,30 @@
                 </button>
               </sc-for>
             </div>
-            <div data-side-scroll class="ma-side-scroll">
-              <div class="sidebar-pane-head">
-                <span class="sidebar-title">{{sb.paneTitle}}</span>
-                <button
-                  class="icon-btn icon-btn-sm"
-                  type="button"
-                  onClick="{{sb.paneAdd}}"
-                  aria-label="{{sb.paneAddLabel}}"
+            <div class="sidebar-pane-head">
+              <span class="sidebar-title">{{sb.paneTitle}}</span>
+              <button
+                class="icon-btn icon-btn-sm"
+                type="button"
+                onClick="{{sb.paneAdd}}"
+                aria-label="{{sb.paneAddLabel}}"
+              >
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  aria-hidden="true"
                 >
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 5v14M5 12h14"></path>
-                  </svg>
-                </button>
-              </div>
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </button>
+            </div>
+            <div data-side-scroll class="sidebar-scroll sidebar-list">
               <sc-for list="{{sb.sections}}" as="sc" hint-placeholder-count="2">
                 <sc-if value="{{sc.show}}" hint-placeholder-val="{{ true }}">
                   <sc-for list="{{sc.groups}}" as="gp" hint-placeholder-count="2">
@@ -2280,21 +2226,21 @@
                   >
                     <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
                     <path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg></span
-                ><span class="wh-name-text">Глава 1. Обзор литературы.md</span></span
-              >
-              <span class="tip tip-b wh-status" data-tip="Сохранено" aria-label="Сохранено"
-                ><svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m5 12 4.5 4.5L19 7"></path></svg
+                ><span class="wh-name-text">Глава 1. Обзор литературы.md</span>
+                <span class="tip tip-b wh-status" data-tip="Сохранено" aria-label="Сохранено"
+                  ><svg
+                    class="icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4.5 4.5L19 7"></path></svg></span
               ></span>
 
               <div class="seg" role="radiogroup" aria-label="Вид">
@@ -3796,49 +3742,51 @@
               ><span class="wh-path"
                 ><span class="wh-scope">{{agp.section}}</span
                 ><span class="wh-sep" aria-hidden="true">/</span
-                ><span class="tile tile-xs {{agp.ic.tone}}" aria-hidden="true"
-                  ><sc-if value="{{agp.ic.isLetter}}" hint-placeholder-val="{{ false }}"
-                    >{{agp.ic.init}}</sc-if
-                  ><sc-if value="{{agp.ic.isGlyph}}" hint-placeholder-val="{{ true }}"
+                ><span class="wh-name"
+                  ><span class="tile tile-xs {{agp.ic.tone}}" aria-hidden="true"
+                    ><sc-if value="{{agp.ic.isLetter}}" hint-placeholder-val="{{ false }}"
+                      >{{agp.ic.init}}</sc-if
+                    ><sc-if value="{{agp.ic.isGlyph}}" hint-placeholder-val="{{ true }}"
+                      ><svg
+                        class="icon"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="var(--stroke-12)"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="{{agp.ic.gd}}"></path></svg></sc-if
+                    ><sc-if value="{{agp.ic.isEmoji}}" hint-placeholder-val="{{ false }}"
+                      ><span class="tile-emoji">{{agp.ic.emo}}</span></sc-if
+                    ><sc-if value="{{agp.ic.isPhoto}}" hint-placeholder-val="{{ false }}"
+                      ><img src="{{agp.ic.photoSrc}}" alt="" /></sc-if></span
+                  ><span class="wh-name-text">{{agp.name}}</span></span
+                ><sc-if value="{{agp.clean}}" hint-placeholder-val="{{ true }}"
+                  ><span class="tip tip-b wh-status" data-tip="Сохранено" aria-label="Сохранено"
                     ><svg
                       class="icon"
-                      width="12"
-                      height="12"
+                      width="16"
+                      height="16"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="var(--stroke-12)"
+                      stroke-width="var(--stroke-16)"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
                     >
-                      <path d="{{agp.ic.gd}}"></path></svg></sc-if
-                  ><sc-if value="{{agp.ic.isEmoji}}" hint-placeholder-val="{{ false }}"
-                    ><span class="tile-emoji">{{agp.ic.emo}}</span></sc-if
-                  ><sc-if value="{{agp.ic.isPhoto}}" hint-placeholder-val="{{ false }}"
-                    ><img src="{{agp.ic.photoSrc}}" alt="" /></sc-if></span
-                ><span class="wh-name-text">{{agp.name}}</span></span
-              ><sc-if value="{{agp.clean}}" hint-placeholder-val="{{ true }}"
-                ><span class="tip tip-b wh-status" data-tip="Сохранено" aria-label="Сохранено"
-                  ><svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m5 12 4.5 4.5L19 7"></path></svg></span></sc-if
-              ><sc-if value="{{agp.dirty}}" hint-placeholder-val="{{ false }}"
-                ><span
-                  class="tip tip-b wh-status"
-                  data-tip="Есть несохранённые правки"
-                  aria-label="Есть несохранённые правки"
-                  ><span class="status-dot is-accent"></span></span
-              ></sc-if>
+                      <path d="m5 12 4.5 4.5L19 7"></path></svg></span></sc-if
+                ><sc-if value="{{agp.dirty}}" hint-placeholder-val="{{ false }}"
+                  ><span
+                    class="tip tip-b wh-status"
+                    data-tip="Есть несохранённые правки"
+                    aria-label="Есть несохранённые правки"
+                    ><span class="status-dot is-accent"></span></span></sc-if
+              ></span>
 
               <sc-if value="{{sv.show}}" hint-placeholder-val="{{ true }}"
                 ><button
@@ -4113,7 +4061,7 @@
                   </div>
                 </div>
                 <div class="agent-meta-bar">
-                  <div class="icon-picker-hues" role="radiogroup" aria-label="Цвет">
+                  <div class="agent-hues" role="radiogroup" aria-label="Цвет">
                     <sc-for list="{{agp.hues}}" as="h" hint-placeholder-count="8"
                       ><button
                         type="button"
@@ -4132,7 +4080,7 @@
                       onClick="{{agp.cp.toggle}}"
                       aria-haspopup="listbox"
                       aria-expanded="{{agp.cp.open}}"
-                      class="island-chip filter-chip"
+                      class="agent-cat-btn"
                     >
                       <svg
                         width="16"
@@ -4270,7 +4218,7 @@
                         ><button
                           type="button"
                           onClick="{{agp.aiInstr}}"
-                          class="btn btn-sm btn-quiet tip tip-bl"
+                          class="agent-ai-btn tip tip-bl"
                           data-tip="Переписать яснее, не меняя смысла"
                         >
                           <svg
@@ -4305,7 +4253,7 @@
                       </div>
                       <sc-if value="{{agp.instrIdle}}" hint-placeholder-val="{{ true }}">
                         <textarea
-                          class="field-control ma-instr-ta"
+                          class="textarea is-tall"
                           value="{{agp.instr}}"
                           onChange="{{agp.onInstr}}"
                           aria-label="Инструкция агенту"
@@ -4323,151 +4271,157 @@
                       <div class="agent-section-head">
                         <span class="agent-section-title">Модель</span>
                       </div>
-                      <div class="{{agp.autoCls}} settings-row">
-                        <sc-if value="{{agp.auto}}" hint-placeholder-val="{{ true }}"
-                          ><span class="row-stack"
-                            ><span class="agent-meta-item is-auto"
-                              ><span class="tile tile-sm tone-accent"
-                                ><svg
-                                  class="icon"
-                                  width="16"
-                                  height="16"
+                      <div class="model-config">
+                        <div class="{{agp.autoCls}}">
+                          <sc-if value="{{agp.auto}}" hint-placeholder-val="{{ true }}"
+                            ><span class="tile tile-md qa" aria-hidden="true"
+                              ><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                                <defs>
+                                  <radialGradient id="qa-ag2" cx="50%" cy="50%" r="50%">
+                                    <stop
+                                      offset="0"
+                                      stop-color="var(--accent-glow)"
+                                      stop-opacity=".55"
+                                    ></stop>
+                                    <stop
+                                      offset="1"
+                                      stop-color="var(--accent)"
+                                      stop-opacity="0"
+                                    ></stop>
+                                  </radialGradient>
+                                </defs>
+                                <circle cx="12" cy="12" r="11" fill="url(#qa-ag2)"></circle>
+                                <path
+                                  d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
+                                  fill="var(--accent)"
+                                  stroke="var(--accent)"
                                   stroke-width="var(--stroke-16)"
-                                  viewBox="0 0 24 24"
-                                  aria-hidden="true"
-                                >
-                                  <defs>
-                                    <radialGradient id="qa-ag2">
-                                      <stop
-                                        offset="0"
-                                        stop-color="var(--accent-glow)"
-                                        stop-opacity=".55"
-                                      ></stop>
-                                      <stop
-                                        offset="1"
-                                        stop-color="var(--accent)"
-                                        stop-opacity="0"
-                                      ></stop>
-                                    </radialGradient>
-                                  </defs>
-                                  <circle cx="12" cy="12" r="11" fill="url(#qa-ag2)"></circle>
-                                  <path
-                                    d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                                    fill="var(--accent)"
-                                    stroke="var(--accent)"
-                                    stroke-width="var(--stroke-14)"
-                                    stroke-linejoin="round"
-                                  ></path>
-                                  <circle
-                                    cx="12.3"
-                                    cy="11.8"
-                                    r="3.2"
-                                    fill="var(--accent)"
-                                  ></circle></svg></span
-                              >Auto</span
-                            ><span class="row-sub">Модель подбирается под каждый запрос</span></span
-                          ></sc-if
-                        ><sc-if value="{{agp.manual}}" hint-placeholder-val="{{ false }}"
-                          ><span class="row-title"
-                            ><span class="tile tile-md tone-danger">A</span
-                            ><span class="row-stack"
-                              ><span class="row-title is-medium"
-                                >Claude Sonnet 5.5<svg
-                                  width="12"
-                                  height="12"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="var(--subtle)"
-                                  stroke-width="var(--stroke-12)"
-                                  stroke-linecap="round"
                                   stroke-linejoin="round"
-                                  aria-hidden="true"
+                                ></path>
+                                <circle
+                                  cx="12.3"
+                                  cy="11.8"
+                                  r="3.2"
+                                  fill="var(--accent)"
+                                ></circle></svg></span
+                            ><span class="row-stack"
+                              ><span class="row-title model-picker-auto">Auto</span
+                              ><span class="row-sub"
+                                >Модель подбирается под каждый запрос</span
+                              ></span
+                            ></sc-if
+                          ><sc-if value="{{agp.manual}}" hint-placeholder-val="{{ false }}"
+                            ><button
+                              type="button"
+                              class="model-select-btn"
+                              aria-haspopup="menu"
+                              aria-expanded="false"
+                            >
+                              <span class="tile tile-md tone-danger" aria-hidden="true">A</span
+                              ><span class="row-stack"
+                                ><span class="row-title"
+                                  >Claude Sonnet 5.5<svg
+                                    class="icon"
+                                    width="12"
+                                    height="12"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="var(--stroke-12)"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                  >
+                                    <path d="m6 9 6 6 6-6"></path></svg></span
+                                ><span class="row-sub">Anthropic · 1M · баланс · $</span></span
+                              >
+                            </button></sc-if
+                          ><span class="tip tip-bl pop-anchor" data-tip="{{agp.autoTip}}"
+                            ><button
+                              type="button"
+                              onClick="{{agp.toggleAuto}}"
+                              role="switch"
+                              aria-checked="{{agp.auto}}"
+                              aria-label="Auto"
+                              class="{{agp.swCls}}"
+                            ></button
+                          ></span>
+                        </div>
+                        <div class="model-config-grid">
+                          <div class="model-config-field">
+                            <span class="model-config-label">Глубина рассуждений</span>
+                            <div
+                              class="seg text"
+                              role="radiogroup"
+                              aria-label="Глубина рассуждений"
+                            >
+                              <sc-for list="{{agp.depth}}" as="d" hint-placeholder-count="4"
+                                ><button
+                                  type="button"
+                                  onClick="{{d.pick}}"
+                                  class="{{d.cls}}"
+                                  role="radio"
+                                  aria-checked="{{d.on}}"
+                                  aria-disabled="{{d.off}}"
+                                  title="{{d.tip}}"
                                 >
-                                  <path d="m6 9 6 6 6-6"></path></svg></span
-                              ><span class="row-sub">Anthropic · 1M · баланс · $$</span></span
-                            ></span
-                          ></sc-if
-                        ><span class="tip tip-bl pop-anchor" data-tip="{{agp.autoTip}}"
-                          ><button
-                            type="button"
-                            onClick="{{agp.toggleAuto}}"
-                            role="switch"
-                            aria-checked="{{agp.auto}}"
-                            aria-label="Auto"
-                            class="{{agp.swCls}}"
-                          ></button
-                        ></span>
-                      </div>
-                      <div class="model-config-grid">
-                        <div class="model-config-field">
-                          <span class="model-config-label">Глубина рассуждений</span>
-                          <div class="seg text" role="radiogroup" aria-label="Глубина рассуждений">
-                            <sc-for list="{{agp.depth}}" as="d" hint-placeholder-count="4"
-                              ><button
-                                type="button"
-                                onClick="{{d.pick}}"
-                                class="{{d.cls}}"
-                                role="radio"
-                                aria-checked="{{d.on}}"
-                                aria-disabled="{{d.off}}"
-                                title="{{d.tip}}"
+                                  {{d.l}}
+                                </button></sc-for
                               >
-                                {{d.l}}
-                              </button></sc-for
-                            >
+                            </div>
+                          </div>
+                          <div class="model-config-field">
+                            <span class="model-config-label">Длинная история</span>
+                            <div class="seg text" role="radiogroup" aria-label="Длинная история">
+                              <sc-for list="{{agp.histMode}}" as="d" hint-placeholder-count="2"
+                                ><button
+                                  type="button"
+                                  onClick="{{d.pick}}"
+                                  class="{{d.cls}}"
+                                  title="{{d.tip}}"
+                                  role="radio"
+                                  aria-checked="{{d.on}}"
+                                >
+                                  {{d.l}}
+                                </button></sc-for
+                              >
+                            </div>
                           </div>
                         </div>
-                        <div class="model-config-field">
-                          <span class="model-config-label">Длинная история</span>
-                          <div class="seg text" role="radiogroup" aria-label="Длинная история">
-                            <sc-for list="{{agp.histMode}}" as="d" hint-placeholder-count="2"
-                              ><button
-                                type="button"
-                                onClick="{{d.pick}}"
-                                class="{{d.cls}}"
-                                title="{{d.tip}}"
-                                role="radio"
-                                aria-checked="{{d.on}}"
-                              >
-                                {{d.l}}
-                              </button></sc-for
-                            >
-                          </div>
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick="{{agp.toggleFine}}"
-                        aria-expanded="{{agp.fineOpen}}"
-                        class="model-gen-toggle"
-                      >
-                        <svg
-                          class="icon"
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-12)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
+                        <button
+                          type="button"
+                          onClick="{{agp.toggleFine}}"
+                          aria-expanded="{{agp.fineOpen}}"
+                          class="model-config-disc"
                         >
-                          <path d="m9 6 6 6-6 6"></path></svg
-                        >Параметры генерации
-                      </button>
-                      <sc-if value="{{agp.fineOpen}}" hint-placeholder-val="{{ false }}"
-                        ><div class="model-gen-grid">
-                          <sc-for list="{{agp.fine}}" as="f" hint-placeholder-count="6"
-                            ><label class="field"
-                              ><span class="field-label">{{f.l}}</span
-                              ><input
-                                class="field-control num"
-                                value="{{f.v}}"
-                                onChange="{{f.on}}"
-                                aria-label="{{f.l}}" /></label
-                          ></sc-for></div
-                      ></sc-if>
+                          <svg
+                            class="icon"
+                            width="12"
+                            height="12"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-12)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 6 6 6-6 6"></path></svg
+                          >Параметры генерации
+                        </button>
+                        <sc-if value="{{agp.fineOpen}}" hint-placeholder-val="{{ false }}"
+                          ><div class="model-gen-grid">
+                            <sc-for list="{{agp.fine}}" as="f" hint-placeholder-count="6"
+                              ><label class="field"
+                                ><span class="field-label">{{f.l}}</span
+                                ><input
+                                  class="field-control num"
+                                  value="{{f.v}}"
+                                  onChange="{{f.on}}"
+                                  aria-label="{{f.l}}" /></label
+                            ></sc-for></div
+                        ></sc-if>
+                      </div>
                     </section></div
                 ></sc-if>
                 <sc-if value="{{agt_know}}" hint-placeholder-val="{{ false }}"
@@ -4645,7 +4599,7 @@
                         >
                           <path d="M12 5v14M5 12h14"></path></svg
                         ><input
-                          class="field-control"
+                          class="text-input is-inline"
                           value="{{agp.memDraft}}"
                           onChange="{{agp.onMemDraft}}"
                           onKeyDown="{{agp.onMemKey}}"
@@ -6667,7 +6621,7 @@
               <div class="field">
                 <span class="field-label">Что он делает</span
                 ><textarea
-                  class="field-control ma-instr-ta"
+                  class="textarea is-tall"
                   aria-label="Например: проверяет оформление глав по ГОСТ и методичке кафедры"
                   value="{{cr.role}}"
                   onChange="{{cr.onRole}}"
@@ -6746,6 +6700,7 @@
                   ><sc-if value="{{cr.aiDone}}" hint-placeholder-val="{{ false }}"
                     ><span class="wh-status"
                       ><svg
+                        class="icon"
                         width="16"
                         height="16"
                         viewBox="0 0 24 24"
@@ -6771,7 +6726,7 @@
                       onClick="{{cr.cp.toggle}}"
                       aria-haspopup="listbox"
                       aria-expanded="{{cr.cp.open}}"
-                      class="chip filter-chip"
+                      class="agent-cat-btn"
                     >
                       <svg
                         width="16"
@@ -7166,7 +7121,7 @@
               <div class="field">
                 <span class="field-label">Что нового</span
                 ><textarea
-                  class="field-control ma-instr-ta"
+                  class="textarea is-tall"
                   aria-label="Коротко, что поменялось в агенте"
                   value="{{pu.note}}"
                   onChange="{{pu.onNote}}"
@@ -7688,7 +7643,7 @@
             { id: 'agents', name: 'Агенты', agent: true, chat: false, doc: false },
             { id: 'chats', name: 'Чаты', agent: false, chat: true, doc: false },
             { id: 'docs', name: 'Документы', agent: false, chat: false, doc: true }
-          ].map((z) => ({ ...z, pressed: zone === z.id ? 'true' : 'false', cls: zone === z.id ? 'ma-zone is-on' : 'ma-zone', pick: () => set({ zone: z.id, menu: null, sw: false, fs: false }) }));
+          ].map((z) => ({ ...z, pressed: zone === z.id ? 'true' : 'false', cls: zone === z.id ? 'row is-on' : 'row', pick: () => set({ zone: z.id, menu: null, sw: false, fs: false }) }));
 
           // Переключатель папок
           const q = st.swQ.trim().toLowerCase();
@@ -8619,7 +8574,7 @@
             onName: (e) => this.side.setState({ names: { ...st.sb.names, ['ag:' + a.id]: e.target.value } }), onRole: (e) => ed({ role: e.target.value }, false),
             instr: a.instr, len: a.instr.length + ' симв.', instrIdle: !st.agBusy, instrBusy: !!st.agBusy, onInstr: (e) => ed({ instr: e.target.value }),
             aiInstr: () => { this.setState({ agBusy: true }); setTimeout(() => { this.setState({ agBusy: false }); ed({ instr: a.instr.replace('Ты помогаешь', 'Ты — помощник') }); this.agFlash('Инструкция переписана · Ctrl + Z — вернуть'); }, 1300); },
-            auto: a.auto, manual: !a.auto, autoCls: 'model-auto-card' + (a.auto ? ' is-on' : ''), swCls: a.auto ? 'switch is-on' : 'switch', autoTip: a.auto ? 'Выключить и выбрать модель' : 'Включить умный выбор',
+            auto: a.auto, manual: !a.auto, autoCls: a.auto ? 'model-auto-card' : 'model-manual-card', swCls: a.auto ? 'switch is-on' : 'switch', autoTip: a.auto ? 'Выключить и выбрать модель' : 'Включить умный выбор',
             toggleAuto: () => ed({ auto: !a.auto }),
             // «Автоматически»: глубину подбирает сам Auto; при модели Auto выбор заблокирован на нём
             depth: (() => { const cur = a.auto ? 'auto' : (a.depth || 'auto');

@@ -395,11 +395,6 @@
             font-weight: var(--weight-medium);
             color: var(--accent-ink);
           }
-          .ag-fine-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: var(--space-3);
-          }
           .ag-perm-seg {
             flex: 0 0 calc(var(--popover-w) - var(--space-6));
           }
@@ -2012,24 +2007,23 @@
                       <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
                       <path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg></span
                   ><span class="wh-name-text">Глава 1. Обзор литературы.md</span></span
-                ></span
-              >
-              <span
-                class="wh-status status-done tip tip-b"
-                data-tip="Сохранено"
-                aria-label="Сохранено"
-                ><svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
                 >
-                  <path d="m5 12 4.5 4.5L19 7"></path></svg
+                <span
+                  class="wh-status is-done tip tip-b"
+                  data-tip="Сохранено"
+                  aria-label="Сохранено"
+                  ><svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4.5 4.5L19 7"></path></svg></span
               ></span>
               <div role="radiogroup" aria-label="Вид" class="seg">
                 <button
@@ -3544,7 +3538,7 @@
                   ><span class="wh-name-text">{{agp.name}}</span></span
                 ><sc-if value="{{agp.clean}}" hint-placeholder-val="{{ true }}"
                   ><span
-                    class="wh-status status-done tip tip-b"
+                    class="wh-status is-done tip tip-b"
                     data-tip="Сохранено"
                     aria-label="Сохранено"
                     ><svg
@@ -3984,149 +3978,157 @@
                       <div class="ag-section-head">
                         <span class="ag-section-title">Модель</span>
                       </div>
-                      <div class="{{agp.autoCls}}">
-                        <sc-if value="{{agp.auto}}" hint-placeholder-val="{{ true }}"
-                          ><span class="row-stack"
-                            ><span class="ag-auto-badge"
-                              ><span class="tile tile-sm tone-accent"
-                                ><svg
-                                  class="icon"
-                                  width="16"
-                                  height="16"
+                      <div class="model-config">
+                        <div class="{{agp.autoCls}}">
+                          <sc-if value="{{agp.auto}}" hint-placeholder-val="{{ true }}"
+                            ><span class="tile tile-md qa" aria-hidden="true"
+                              ><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                                <defs>
+                                  <radialGradient id="qa-ag2" cx="50%" cy="50%" r="50%">
+                                    <stop
+                                      offset="0"
+                                      stop-color="var(--accent-glow)"
+                                      stop-opacity=".55"
+                                    ></stop>
+                                    <stop
+                                      offset="1"
+                                      stop-color="var(--accent)"
+                                      stop-opacity="0"
+                                    ></stop>
+                                  </radialGradient>
+                                </defs>
+                                <circle cx="12" cy="12" r="11" fill="url(#qa-ag2)"></circle>
+                                <path
+                                  d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
+                                  fill="var(--accent)"
+                                  stroke="var(--accent)"
                                   stroke-width="var(--stroke-16)"
-                                  viewBox="0 0 24 24"
-                                  aria-hidden="true"
-                                >
-                                  <defs>
-                                    <radialGradient id="qa-ag2">
-                                      <stop
-                                        offset="0"
-                                        stop-color="var(--accent-glow)"
-                                        stop-opacity=".55"
-                                      ></stop>
-                                      <stop
-                                        offset="1"
-                                        stop-color="var(--accent)"
-                                        stop-opacity="0"
-                                      ></stop>
-                                    </radialGradient>
-                                  </defs>
-                                  <circle cx="12" cy="12" r="11" fill="url(#qa-ag2)"></circle>
-                                  <path
-                                    d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                                    fill="var(--accent)"
-                                    stroke="var(--accent)"
-                                    stroke-width="var(--stroke-16)"
+                                  stroke-linejoin="round"
+                                ></path>
+                                <circle
+                                  cx="12.3"
+                                  cy="11.8"
+                                  r="3.2"
+                                  fill="var(--accent)"
+                                ></circle></svg></span
+                            ><span class="row-stack"
+                              ><span class="row-title model-picker-auto">Auto</span
+                              ><span class="row-sub"
+                                >Модель подбирается под каждый запрос</span
+                              ></span
+                            ></sc-if
+                          ><sc-if value="{{agp.manual}}" hint-placeholder-val="{{ false }}"
+                            ><button
+                              type="button"
+                              class="model-select-btn"
+                              aria-haspopup="menu"
+                              aria-expanded="false"
+                            >
+                              <span class="tile tile-md tone-danger" aria-hidden="true">A</span
+                              ><span class="row-stack"
+                                ><span class="row-title"
+                                  >Claude Sonnet 5.5<svg
+                                    class="icon"
+                                    width="12"
+                                    height="12"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="var(--stroke-12)"
+                                    stroke-linecap="round"
                                     stroke-linejoin="round"
-                                  ></path>
-                                  <circle
-                                    cx="12.3"
-                                    cy="11.8"
-                                    r="3.2"
-                                    fill="var(--accent)"
-                                  ></circle></svg></span
-                              >Auto</span
-                            ><span class="row-sub">Модель подбирается под каждый запрос</span></span
-                          ></sc-if
-                        ><sc-if value="{{agp.manual}}" hint-placeholder-val="{{ false }}"
-                          ><span class="tile tile-md tone-amber">A</span
-                          ><span class="row-stack"
-                            ><span class="row-title"
-                              >Claude Sonnet 5.5<svg
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="var(--subtle)"
-                                stroke-width="var(--stroke-12)"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
+                                    aria-hidden="true"
+                                  >
+                                    <path d="m6 9 6 6 6-6"></path></svg></span
+                                ><span class="row-sub">Anthropic · 1M · баланс · $</span></span
                               >
-                                <path d="m6 9 6 6 6-6"></path></svg></span
-                            ><span class="row-sub">Anthropic · 1M · баланс · $$</span></span
-                          ></sc-if
-                        ><span class="tip tip-bl pop-anchor" data-tip="{{agp.autoTip}}"
-                          ><button
-                            type="button"
-                            onClick="{{agp.toggleAuto}}"
-                            role="switch"
-                            aria-checked="{{agp.auto}}"
-                            aria-label="Auto"
-                            class="{{agp.swCls}}"
-                          ></button
-                        ></span>
-                      </div>
-                      <div class="model-config-grid">
-                        <div class="model-config-field">
-                          <span class="model-config-label">Глубина рассуждений</span>
-                          <div class="seg text" role="radiogroup" aria-label="Глубина рассуждений">
-                            <sc-for list="{{agp.depth}}" as="d" hint-placeholder-count="4"
-                              ><button
-                                type="button"
-                                onClick="{{d.pick}}"
-                                class="{{d.cls}}"
-                                role="radio"
-                                aria-checked="{{d.on}}"
-                                disabled="{{d.off}}"
-                                title="{{d.tip}}"
-                              >
-                                {{d.l}}
-                              </button></sc-for
+                            </button></sc-if
+                          ><span class="tip tip-bl pop-anchor" data-tip="{{agp.autoTip}}"
+                            ><button
+                              type="button"
+                              onClick="{{agp.toggleAuto}}"
+                              role="switch"
+                              aria-checked="{{agp.auto}}"
+                              aria-label="Auto"
+                              class="{{agp.swCls}}"
+                            ></button
+                          ></span>
+                        </div>
+                        <div class="model-config-grid">
+                          <div class="model-config-field">
+                            <span class="model-config-label">Глубина рассуждений</span>
+                            <div
+                              class="seg text"
+                              role="radiogroup"
+                              aria-label="Глубина рассуждений"
                             >
+                              <sc-for list="{{agp.depth}}" as="d" hint-placeholder-count="4"
+                                ><button
+                                  type="button"
+                                  onClick="{{d.pick}}"
+                                  class="{{d.cls}}"
+                                  role="radio"
+                                  aria-checked="{{d.on}}"
+                                  disabled="{{d.off}}"
+                                  title="{{d.tip}}"
+                                >
+                                  {{d.l}}
+                                </button></sc-for
+                              >
+                            </div>
+                          </div>
+                          <div class="model-config-field">
+                            <span class="model-config-label">Длинная история</span>
+                            <div class="seg text" role="radiogroup" aria-label="Длинная история">
+                              <sc-for list="{{agp.histMode}}" as="d" hint-placeholder-count="2"
+                                ><button
+                                  type="button"
+                                  onClick="{{d.pick}}"
+                                  class="{{d.cls}}"
+                                  title="{{d.tip}}"
+                                  role="radio"
+                                  aria-checked="{{d.on}}"
+                                >
+                                  {{d.l}}
+                                </button></sc-for
+                              >
+                            </div>
                           </div>
                         </div>
-                        <div class="model-config-field">
-                          <span class="model-config-label">Длинная история</span>
-                          <div class="seg text" role="radiogroup" aria-label="Длинная история">
-                            <sc-for list="{{agp.histMode}}" as="d" hint-placeholder-count="2"
-                              ><button
-                                type="button"
-                                onClick="{{d.pick}}"
-                                class="{{d.cls}}"
-                                title="{{d.tip}}"
-                                role="radio"
-                                aria-checked="{{d.on}}"
-                              >
-                                {{d.l}}
-                              </button></sc-for
-                            >
-                          </div>
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick="{{agp.toggleFine}}"
-                        aria-expanded="{{agp.fineOpen}}"
-                        class="model-gen-toggle"
-                      >
-                        <svg
-                          class="icon"
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-12)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
+                        <button
+                          type="button"
+                          onClick="{{agp.toggleFine}}"
+                          aria-expanded="{{agp.fineOpen}}"
+                          class="model-config-disc"
                         >
-                          <path d="m9 6 6 6-6 6"></path></svg
-                        >Параметры генерации
-                      </button>
-                      <sc-if value="{{agp.fineOpen}}" hint-placeholder-val="{{ false }}"
-                        ><div class="ag-fine-grid">
-                          <sc-for list="{{agp.fine}}" as="f" hint-placeholder-count="6"
-                            ><label class="field"
-                              ><span class="field-label">{{f.l}}</span
-                              ><input
-                                class="field-control num"
-                                value="{{f.v}}"
-                                onChange="{{f.on}}"
-                                aria-label="{{f.l}}" /></label
-                          ></sc-for></div
-                      ></sc-if>
+                          <svg
+                            class="icon"
+                            width="12"
+                            height="12"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-12)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 6 6 6-6 6"></path></svg
+                          >Параметры генерации
+                        </button>
+                        <sc-if value="{{agp.fineOpen}}" hint-placeholder-val="{{ false }}"
+                          ><div class="model-gen-grid">
+                            <sc-for list="{{agp.fine}}" as="f" hint-placeholder-count="6"
+                              ><label class="field"
+                                ><span class="field-label">{{f.l}}</span
+                                ><input
+                                  class="field-control num"
+                                  value="{{f.v}}"
+                                  onChange="{{f.on}}"
+                                  aria-label="{{f.l}}" /></label
+                            ></sc-for></div
+                        ></sc-if>
+                      </div>
                     </section></div
                 ></sc-if>
                 <sc-if value="{{agt_know}}" hint-placeholder-val="{{ false }}"
@@ -7189,7 +7191,7 @@
             onName: (e) => this.side.setState({ names: { ...st.sb.names, ['ag:' + a.id]: e.target.value } }), onRole: (e) => ed({ role: e.target.value }, false),
             instr: a.instr, len: a.instr.length + ' симв.', instrIdle: !st.agBusy, instrBusy: !!st.agBusy, onInstr: (e) => ed({ instr: e.target.value }),
             aiInstr: () => { this.setState({ agBusy: true }); setTimeout(() => { this.setState({ agBusy: false }); ed({ instr: a.instr.replace('Ты помогаешь', 'Ты — помощник') }); this.agFlash('Инструкция переписана · Ctrl + Z — вернуть'); }, 1300); },
-            auto: a.auto, manual: !a.auto, autoCls: 'model-auto-card' + (a.auto ? ' is-on' : ''), swCls: a.auto ? 'switch is-on' : 'switch', autoTip: a.auto ? 'Выключить и выбрать модель' : 'Включить умный выбор',
+            auto: a.auto, manual: !a.auto, autoCls: a.auto ? 'model-auto-card' : 'model-manual-card', swCls: a.auto ? 'switch is-on' : 'switch', autoTip: a.auto ? 'Выключить и выбрать модель' : 'Включить умный выбор',
             toggleAuto: () => ed({ auto: !a.auto }),
             // «Автоматически»: глубину подбирает сам Auto; при модели Auto выбор заблокирован на нём
             depth: (() => { const cur = a.auto ? 'auto' : (a.depth || 'auto');

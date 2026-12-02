@@ -1,0 +1,101 @@
+<!-- @dsCard group="Поиск и ввод" height=760 -->
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Textarea</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../bundle.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: var(--space-5) var(--space-6);
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: var(--text-base);
+        line-height: var(--leading-normal);
+      }
+      .showcase-w-320 {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        width: 320px;
+      }
+      .showcase-cap {
+        margin: 0 0 var(--space-1\.5);
+        font-size: var(--text-xs);
+        line-height: var(--leading-snug);
+        color: var(--subtle);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="showcase-w-320">
+      <section>
+        <p class="showcase-cap">Покой</p>
+        <div data-shot="idle">
+          <textarea class="textarea" placeholder="Опишите роль и задачи агента"></textarea>
+        </div>
+      </section>
+      <section>
+        <p class="showcase-cap">Наведение</p>
+        <div data-shot="hover">
+          <textarea class="textarea is-hover" placeholder="Опишите роль и задачи агента"></textarea>
+        </div>
+      </section>
+      <section>
+        <p class="showcase-cap">Фокус</p>
+        <div data-shot="focus">
+          <textarea class="textarea is-focus">
+Проверять ссылки на источники и даты публикаций.</textarea
+          >
+        </div>
+      </section>
+      <section>
+        <p class="showcase-cap">Отключено</p>
+        <div data-shot="disabled">
+          <textarea class="textarea" disabled>
+Системная инструкция заблокирована для редактирования.</textarea
+          >
+        </div>
+      </section>
+      <section>
+        <p class="showcase-cap">Ошибка</p>
+        <div data-shot="error">
+          <textarea class="textarea is-error">Укажите хотя бы один критерий проверки.</textarea>
+        </div>
+      </section>
+      <section>
+        <p class="showcase-cap">Авторост</p>
+        <div data-shot="auto-grow">
+          <textarea class="textarea">
+1. Выдели ключевые тезисы по каждой статье и отдели факты от оценок.
+2. Сверь числовые показатели и даты публикаций с первоисточниками.
+3. Собери краткую сводку расхождений и отметь спорные формулировки для редактора.
+4. Сохрани ссылки в формате цитирования проекта.</textarea
+          >
+        </div>
+      </section>
+      <section>
+        <p class="showcase-cap">Прокрутка при переполнении</p>
+        <div data-shot="overflow-scroll">
+          <textarea class="textarea">
+1. Проанализируй загруженные источники и сформируй структуру отчёта по разделам исследования.
+2. Проверь каждое утверждение на наличие подтверждающей цитаты из базы знаний папки.
+3. При обнаружении противоречий между отчётами за разные годы выпиши обе версии с указанием даты.
+4. Отметь пробелы в данных, где не хватает первичных измерений или методологии выборки.
+5. Сравни метрики удержания, стоимости привлечения и окупаемости в единой таблице.
+6. Подготовь короткие выводы для руководства без технического жаргона.
+7. Проверь единообразие терминов, сокращений и единиц измерения по всему тексту документа.
+8. Не добавляй внешние ссылки и не домысливай отсутствующие значения показателей.
+9. При сомнениях в трактовке формулировки вынеси вопрос в список уточнений перед финальной правкой.</textarea
+          >
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

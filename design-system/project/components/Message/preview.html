@@ -207,7 +207,8 @@
               <span class="tile tile-sm tone-folder" aria-hidden="true">У</span>
               <strong>Универсальный</strong>
               <span>Sonnet 5.5</span>
-              <span class="msg-when">· 14:02</span>
+              <span class="msg-when">·</span>
+              <span class="msg-when">14:02</span>
             </div>
             <div class="msg-trace">
               <button class="msg-trace-btn" type="button" aria-expanded="false">
@@ -434,7 +435,9 @@
                     </svg>
                   </span>
                   <div class="msg-step-txt">
-                    <span class="msg-step-lab">Выбор модели · Sonnet 5.5</span>
+                    <button class="msg-step-btn" type="button" aria-expanded="false">
+                      <span class="msg-step-lab">Выбор модели · Sonnet 5.5</span>
+                    </button>
                     <span class="msg-step-sub"
                       >Нужны поиск по источникам и оформление по стандарту</span
                     >
@@ -461,7 +464,9 @@
                     </svg>
                   </span>
                   <div class="msg-step-txt">
-                    <span class="msg-step-lab">Поиск по источникам</span>
+                    <button class="msg-step-btn" type="button" aria-expanded="false">
+                      <span class="msg-step-lab">Поиск по источникам</span>
+                    </button>
                     <span class="msg-step-sub">«электронный ресурс» → 3 фрагмента</span>
                   </div>
                   <span class="msg-step-dur">1,2 с</span>
@@ -485,7 +490,9 @@
                     </svg>
                   </span>
                   <div class="msg-step-txt">
-                    <span class="msg-step-lab">Ответ</span>
+                    <button class="msg-step-btn" type="button" aria-expanded="false">
+                      <span class="msg-step-lab">Ответ</span>
+                    </button>
                     <span class="msg-step-sub">1 240 токенов текста · 5 ссылок</span>
                   </div>
                   <span class="msg-step-dur">6,9 с</span>
@@ -747,7 +754,162 @@
                   <path d="M3 3v5h5" />
                 </svg>
               </button>
-              <span class="msg-gen">Sonnet 5.5 · 4,2 с</span>
+              <button
+                class="icon-btn icon-btn-sm is-on"
+                type="button"
+                aria-expanded="true"
+                aria-label="Сведения о генерации"
+              >
+                <svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="8.5" />
+                  <path d="M12 11v5" />
+                  <path d="M12 8h.01" />
+                </svg>
+              </button>
+            </div>
+            <div class="msg-info" role="region" aria-label="Сведения о генерации">
+              <div class="msg-info-head">
+                <span class="msg-info-title">Сведения о генерации</span>
+                <span class="truncate msg-info-headline">
+                  Auto → Claude Sonnet 5.5 · 2 итерации модели
+                </span>
+                <button class="icon-btn icon-btn-sm" type="button" aria-label="Закрыть сведения">
+                  <svg
+                    class="icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="var(--stroke-16)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 7l10 10M17 7 7 17" />
+                  </svg>
+                </button>
+              </div>
+              <div class="msg-info-kpis">
+                <div class="msg-info-kpi">
+                  <span class="msg-info-kpi-k">Токены</span>
+                  <span class="num msg-info-kpi-v">20,1 тыс.</span>
+                  <span class="truncate msg-info-kpi-sub">18,4 тыс. вход · 1,7 тыс. выход</span>
+                </div>
+                <div class="msg-info-kpi">
+                  <span class="msg-info-kpi-k">Инструменты</span>
+                  <span class="num msg-info-kpi-v">3 вызова</span>
+                  <span class="truncate msg-info-kpi-sub">0 ошибок</span>
+                </div>
+                <div class="msg-info-kpi">
+                  <span class="msg-info-kpi-k">Источники</span>
+                  <span class="num msg-info-kpi-v">5 из 6</span>
+                  <span class="truncate msg-info-kpi-sub">процитировано</span>
+                </div>
+                <div class="msg-info-kpi">
+                  <span class="msg-info-kpi-k">Стоимость</span>
+                  <span class="num msg-info-kpi-v">2,1 ₽</span>
+                  <span class="truncate msg-info-kpi-sub">0,3 ₽ экономии</span>
+                </div>
+              </div>
+              <div class="msg-info-split">
+                <div class="msg-info-side">
+                  <div class="msg-info-side-head">
+                    <span class="msg-info-side-label">Вход</span>
+                    <span class="num msg-info-side-total">18 400 токенов</span>
+                  </div>
+                  <div
+                    class="msg-info-bar"
+                    role="img"
+                    aria-label="Результаты инструментов 10 640, Фрагменты источников 3 900, Системный промпт 2 150, Описание инструментов 1 450, Служебная разметка шагов 200, Ваше сообщение 60"
+                  >
+                    <span class="msg-info-bar-part" style="--w: 57.8%; --c: var(--info)"></span>
+                    <span class="msg-info-bar-part" style="--w: 21.2%; --c: var(--accent)"></span>
+                    <span class="msg-info-bar-part" style="--w: 11.7%; --c: var(--muted)"></span>
+                    <span class="msg-info-bar-part" style="--w: 7.9%; --c: var(--faint)"></span>
+                    <span
+                      class="msg-info-bar-part"
+                      style="--w: 1.1%; --c: var(--line-control)"
+                    ></span>
+                    <span class="msg-info-bar-part" style="--w: 0.6%; --c: var(--wait)"></span>
+                  </div>
+                  <div class="msg-info-legend">
+                    <div class="msg-info-legend-row">
+                      <span class="msg-info-swatch" style="--c: var(--info)"></span>
+                      <span class="truncate msg-info-legend-label">Результаты инструментов</span>
+                      <span class="num msg-info-legend-val">10 640</span>
+                    </div>
+                    <div class="msg-info-legend-row">
+                      <span class="msg-info-swatch" style="--c: var(--accent)"></span>
+                      <span class="truncate msg-info-legend-label">Фрагменты источников</span>
+                      <span class="num msg-info-legend-val">3 900</span>
+                    </div>
+                    <div class="msg-info-legend-row">
+                      <span class="msg-info-swatch" style="--c: var(--muted)"></span>
+                      <span class="truncate msg-info-legend-label">Системный промпт</span>
+                      <span class="num msg-info-legend-val">2 150</span>
+                    </div>
+                    <div class="msg-info-legend-row">
+                      <span class="msg-info-swatch" style="--c: var(--faint)"></span>
+                      <span class="truncate msg-info-legend-label">Описание инструментов</span>
+                      <span class="num msg-info-legend-val">1 450</span>
+                    </div>
+                    <div class="msg-info-legend-row">
+                      <span class="msg-info-swatch" style="--c: var(--line-control)"></span>
+                      <span class="truncate msg-info-legend-label">Служебная разметка шагов</span>
+                      <span class="num msg-info-legend-val">200</span>
+                    </div>
+                    <div class="msg-info-legend-row">
+                      <span class="msg-info-swatch" style="--c: var(--wait)"></span>
+                      <span class="truncate msg-info-legend-label">Ваше сообщение</span>
+                      <span class="num msg-info-legend-val">60</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="msg-info-side">
+                  <div class="msg-info-side-head">
+                    <span class="msg-info-side-label">Выход</span>
+                    <span class="num msg-info-side-total">1 740 токенов</span>
+                  </div>
+                  <div
+                    class="msg-info-bar"
+                    role="img"
+                    aria-label="Текст ответа 1 240, Рассуждения 410, Аргументы вызовов 90"
+                  >
+                    <span class="msg-info-bar-part" style="--w: 71.3%; --c: var(--success)"></span>
+                    <span class="msg-info-bar-part" style="--w: 23.6%; --c: var(--accent)"></span>
+                    <span class="msg-info-bar-part" style="--w: 5.2%; --c: var(--info)"></span>
+                  </div>
+                  <div class="msg-info-legend">
+                    <div class="msg-info-legend-row">
+                      <span class="msg-info-swatch" style="--c: var(--success)"></span>
+                      <span class="truncate msg-info-legend-label">Текст ответа</span>
+                      <span class="num msg-info-legend-val">1 240</span>
+                    </div>
+                    <div class="msg-info-legend-row">
+                      <span class="msg-info-swatch" style="--c: var(--accent)"></span>
+                      <span class="truncate msg-info-legend-label">Рассуждения</span>
+                      <span class="num msg-info-legend-val">410</span>
+                    </div>
+                    <div class="msg-info-legend-row">
+                      <span class="msg-info-swatch" style="--c: var(--info)"></span>
+                      <span class="truncate msg-info-legend-label">Аргументы вызовов</span>
+                      <span class="num msg-info-legend-val">90</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </article>
         </div>

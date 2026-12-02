@@ -104,9 +104,9 @@ Inter для всего интерфейса и документа, JetBrains Mo
 - Пустое состояние — одно предложение и одно действие, как в голосе текста.
 - Граф — холст в духе Langflow/n8n; утверждённый вид графа не меняется.
 
-Канонические компоненты в `design-system/project/components/` (43):
+Канонические компоненты в `design-system/project/components/` (45):
 
-- **Примитивы:** `Icon`, `Tile`, `Chip`, `Kbd`, `StatusIndicator`, `Toast`, `Tooltip`, `Button`, `IconButton`, `Checkbox`, `Radio`, `Switch`, `Field`, `SegmentedControl`, `Tabs`, `ListRow`.
+- **Примитивы:** `Icon`, `Tile`, `Chip`, `Kbd`, `StatusIndicator`, `Toast`, `Tooltip`, `Button`, `IconButton`, `Checkbox`, `Radio`, `Switch`, `Field`, `TextInput`, `Textarea`, `SegmentedControl`, `Tabs`, `ListRow`.
 - **Поповеры и модальные окна:** `Menu`, `FolderPicker`, `AgentPicker`, `SourcePicker`, `ModelPicker`, `IconPicker`, `Dialog`, `CommandPalette`, `Participants`.
 - **Каркас и островки:** `Rail`, `Sidebar`, `WorkspaceHeader`, `Panel`, `Island`, `EditingIsland`, `ReviewIsland`.
 - **Контентные композиты:** `Composer`, `Message`, `Citation`, `FileEdits`, `Ask`, `Permission`, `Document`, `Comment`, `AgentCard`, `Chart`, `Activity`.

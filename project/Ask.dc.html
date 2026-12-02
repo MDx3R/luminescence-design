@@ -227,16 +227,16 @@
                 </svg>
                 <span class="wh-name-text">Обзор литературы по RAG</span>
               </span>
+              <sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
+                <span
+                  class="wh-status tip tip-b"
+                  data-tip="Ждёт вашего ответа"
+                  aria-label="Ждёт вашего ответа"
+                >
+                  <span class="status-dot is-wait" aria-hidden="true"></span>
+                </span>
+              </sc-if>
             </span>
-            <sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
-              <span
-                class="wh-status tip tip-b"
-                data-tip="Ждёт вашего ответа"
-                aria-label="Ждёт вашего ответа"
-              >
-                <span class="status-dot is-wait" aria-hidden="true"></span>
-              </span>
-            </sc-if>
             <button
               type="button"
               class="icon-btn tip tip-bl"

@@ -106,73 +106,83 @@
           </div>
           <div class="panel-body">
             <div class="panel-section-title">Модель в этом чате</div>
-            <div class="model-auto-card">
-              <span class="tile tile-md qa" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                  <defs>
-                    <radialGradient id="pa-g-1" cx="50%" cy="50%" r="50%">
-                      <stop offset="0" stop-color="var(--accent-glow)" stop-opacity="0.55" />
-                      <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
-                    </radialGradient>
-                  </defs>
-                  <circle cx="12" cy="12" r="11" fill="url(#pa-g-1)" />
-                  <path
-                    d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                    fill="var(--accent)"
-                    stroke="var(--accent)"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linejoin="round"
-                  />
-                  <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)" />
+            <div class="model-config is-panel">
+              <div class="model-auto-card">
+                <span class="tile tile-md qa" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="pa-g-1" cx="50%" cy="50%" r="50%">
+                        <stop offset="0" stop-color="var(--accent-glow)" stop-opacity="0.55" />
+                        <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <circle cx="12" cy="12" r="11" fill="url(#pa-g-1)" />
+                    <path
+                      d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
+                      fill="var(--accent)"
+                      stroke="var(--accent)"
+                      stroke-width="var(--stroke-16)"
+                      stroke-linejoin="round"
+                    />
+                    <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)" />
+                  </svg>
+                </span>
+                <span class="row-stack">
+                  <span class="row-title model-picker-auto">Auto</span>
+                  <span class="row-sub">Модель подбирается под каждый запрос</span>
+                </span>
+                <button
+                  class="switch is-on"
+                  type="button"
+                  role="switch"
+                  aria-checked="true"
+                  aria-label="Auto"
+                ></button>
+              </div>
+              <div class="model-config-grid">
+                <div class="model-config-field">
+                  <span class="model-config-label">Глубина рассуждений</span>
+                  <div class="seg text" role="radiogroup" aria-label="Глубина рассуждений">
+                    <button class="is-on" type="button" role="radio" aria-checked="true">
+                      Гибкая
+                    </button>
+                    <button type="button" role="radio" aria-checked="false" disabled>Низкая</button>
+                    <button type="button" role="radio" aria-checked="false" disabled>
+                      Средняя
+                    </button>
+                    <button type="button" role="radio" aria-checked="false" disabled>
+                      Высокая
+                    </button>
+                  </div>
+                </div>
+                <div class="model-config-field">
+                  <span class="model-config-label">Длинная история</span>
+                  <div class="seg text" role="radiogroup" aria-label="Длинная история">
+                    <button class="is-on" type="button" role="radio" aria-checked="true">
+                      Сжимать
+                    </button>
+                    <button type="button" role="radio" aria-checked="false">Окно</button>
+                  </div>
+                </div>
+              </div>
+              <button class="model-config-disc" type="button" aria-expanded="false">
+                <svg
+                  class="icon"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="var(--stroke-12)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 18 6-6-6-6" />
                 </svg>
-              </span>
-              <span class="row-stack">
-                <span class="row-title model-picker-auto">Auto</span>
-                <span class="row-sub">Модель подбирается под каждый запрос</span>
-              </span>
-              <button
-                class="switch is-on"
-                type="button"
-                role="switch"
-                aria-checked="true"
-                aria-label="Auto"
-              ></button>
+                Параметры генерации
+              </button>
             </div>
-            <div class="model-config-field">
-              <span class="model-config-label">Глубина рассуждений</span>
-              <div class="seg text" role="radiogroup" aria-label="Глубина рассуждений">
-                <button class="is-on" type="button" role="radio" aria-checked="true">Гибкая</button>
-                <button type="button" role="radio" aria-checked="false" disabled>Низкая</button>
-                <button type="button" role="radio" aria-checked="false" disabled>Средняя</button>
-                <button type="button" role="radio" aria-checked="false" disabled>Высокая</button>
-              </div>
-            </div>
-            <div class="model-config-field">
-              <span class="model-config-label">Длинная история</span>
-              <div class="seg text" role="radiogroup" aria-label="Длинная история">
-                <button class="is-on" type="button" role="radio" aria-checked="true">
-                  Сжимать
-                </button>
-                <button type="button" role="radio" aria-checked="false">Окно</button>
-              </div>
-            </div>
-            <button class="model-gen-toggle" type="button" aria-expanded="false">
-              <svg
-                class="icon"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-12)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-              Параметры генерации
-            </button>
           </div>
         </aside>
       </div>
@@ -232,10 +242,16 @@
                 <path d="M21 13v1a4 4 0 0 1-4 4H3" />
               </svg>
             </button>
-            <span class="wh-avatars" aria-label="Участники: Редактор и Научный руководитель">
-              <span class="tile tile-xs tone-info" aria-hidden="true">Р</span>
-              <span class="tile tile-xs tone-accent" aria-hidden="true">Н</span>
-            </span>
+            <button
+              class="wh-avatars-btn"
+              type="button"
+              aria-label="Участники: Редактор и Научный руководитель"
+            >
+              <span class="wh-avatars">
+                <span class="tile tile-xs tone-info" aria-hidden="true">Р</span>
+                <span class="tile tile-xs tone-accent" aria-hidden="true">Н</span>
+              </span>
+            </button>
             <button class="icon-btn icon-btn-sm" type="button" aria-label="Развернуть">
               <svg
                 class="icon"

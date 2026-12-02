@@ -924,18 +924,416 @@
                 >
               </div>
             </div>
-            <div class="sidebar-scroll">
-              <sc-if value="{{zoneAreas}}" hint-placeholder-val="{{ false }}"
-                ><div class="sidebar-pane-head">
-                  <span>Области</span
-                  ><span class="src-head-actions"
+            <sc-if value="{{zoneAreas}}" hint-placeholder-val="{{ false }}">
+              <div class="sidebar-pane-head">
+                <span>Области</span
+                ><span class="src-head-actions"
+                  ><button
+                    type="button"
+                    onClick="{{toggleAreaSort}}"
+                    class="icon-btn icon-btn-sm rail-nav-btn tip tip-b"
+                    data-tip="Сортировка"
+                    aria-label="Сортировка"
+                    aria-expanded="{{areaSortOpen}}"
+                  >
+                    <svg
+                      class="icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-16)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m21 16-4 4-4-4"></path>
+                      <path d="M17 20V4"></path>
+                      <path d="m3 8 4-4 4 4"></path>
+                      <path d="M7 4v16"></path></svg
+                    ><sc-if value="{{areaSortDot}}" hint-placeholder-val="{{ false }}"
+                      ><span class="src-btn-dot"></span
+                    ></sc-if></button
+                  ><button
+                    type="button"
+                    onClick="{{newArea}}"
+                    class="icon-btn icon-btn-sm tip tip-bl"
+                    data-tip="Новая область"
+                    aria-label="Новая область"
+                  >
+                    <svg
+                      class="icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-16)"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 5v14M5 12h14"></path>
+                    </svg></button
+                  ><sc-if value="{{areaSortOpen}}" hint-placeholder-val="{{ false }}"
+                    ><div onClick="{{closeZSort}}" class="pop-backdrop"></div>
+                    <div
+                      class="pop menu src-zsort-menu"
+                      role="menu"
+                      aria-label="Сортировка областей"
+                    >
+                      <button onClick="{{sortAreasName}}" class="row {{areaNameCls}}" type="button">
+                        <svg
+                          class="icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m3 16 4 4 4-4"></path>
+                          <path d="M7 20V4"></path>
+                          <path d="M20 8h-5"></path>
+                          <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10"></path>
+                          <path d="M15 14h5l-5 6h5"></path></svg
+                        ><span class="row-title">По имени</span
+                        ><sc-if value="{{areaByName}}" hint-placeholder-val="{{ true }}"
+                          ><svg
+                            class="icon"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-16)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m5 12 5 5L20 7"></path></svg
+                        ></sc-if></button
+                      ><button
+                        onClick="{{sortAreasCount}}"
+                        class="row {{areaCountCls}}"
+                        type="button"
+                      >
+                        <svg
+                          class="icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m3 16 4 4 4-4"></path>
+                          <path d="M7 20V4"></path>
+                          <path d="M17 10V4h-2"></path>
+                          <path d="M15 10h4"></path>
+                          <rect x="15" y="14" width="4" height="6" ry="2"></rect></svg
+                        ><span class="row-title">По количеству</span
+                        ><sc-if value="{{areaByCount}}" hint-placeholder-val="{{ false }}"
+                          ><svg
+                            class="icon"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-16)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m5 12 5 5L20 7"></path></svg
+                        ></sc-if>
+                      </button></div></sc-if
+                ></span>
+              </div>
+            </sc-if>
+            <sc-if value="{{zoneTags}}" hint-placeholder-val="{{ false }}">
+              <div class="sidebar-pane-head">
+                <span>Теги</span
+                ><span class="src-head-actions"
+                  ><button
+                    type="button"
+                    onClick="{{toggleTagSort}}"
+                    class="icon-btn icon-btn-sm rail-nav-btn tip tip-b"
+                    data-tip="Сортировка"
+                    aria-label="Сортировка"
+                    aria-expanded="{{tagSortOpen}}"
+                  >
+                    <svg
+                      class="icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-16)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m21 16-4 4-4-4"></path>
+                      <path d="M17 20V4"></path>
+                      <path d="m3 8 4-4 4 4"></path>
+                      <path d="M7 4v16"></path></svg
+                    ><sc-if value="{{tagSortDot}}" hint-placeholder-val="{{ false }}"
+                      ><span class="src-btn-dot"></span
+                    ></sc-if></button
+                  ><button
+                    type="button"
+                    onClick="{{newTag}}"
+                    class="icon-btn icon-btn-sm tip tip-bl"
+                    data-tip="Новый тег"
+                    aria-label="Новый тег"
+                  >
+                    <svg
+                      class="icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-16)"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 5v14M5 12h14"></path>
+                    </svg></button
+                  ><sc-if value="{{tagSortOpen}}" hint-placeholder-val="{{ false }}"
+                    ><div onClick="{{closeZSort}}" class="pop-backdrop"></div>
+                    <div class="pop menu src-zsort-menu" role="menu" aria-label="Сортировка тегов">
+                      <button onClick="{{sortTagsName}}" class="row {{tagNameCls}}" type="button">
+                        <svg
+                          class="icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m3 16 4 4 4-4"></path>
+                          <path d="M7 20V4"></path>
+                          <path d="M20 8h-5"></path>
+                          <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10"></path>
+                          <path d="M15 14h5l-5 6h5"></path></svg
+                        ><span class="row-title">По имени</span
+                        ><sc-if value="{{tagByName}}" hint-placeholder-val="{{ true }}"
+                          ><svg
+                            class="icon"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-16)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m5 12 5 5L20 7"></path></svg
+                        ></sc-if></button
+                      ><button
+                        onClick="{{sortTagsCount}}"
+                        class="row {{tagCountCls}}"
+                        type="button"
+                      >
+                        <svg
+                          class="icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m3 16 4 4 4-4"></path>
+                          <path d="M7 20V4"></path>
+                          <path d="M17 10V4h-2"></path>
+                          <path d="M15 10h4"></path>
+                          <rect x="15" y="14" width="4" height="6" ry="2"></rect></svg
+                        ><span class="row-title">По количеству</span
+                        ><sc-if value="{{tagByCount}}" hint-placeholder-val="{{ false }}"
+                          ><svg
+                            class="icon"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-16)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m5 12 5 5L20 7"></path></svg
+                        ></sc-if>
+                      </button></div></sc-if
+                ></span>
+              </div>
+            </sc-if>
+            <sc-if value="{{zoneBases}}" hint-placeholder-val="{{ false }}">
+              <div class="sidebar-pane-head">
+                <span>Базы знаний</span
+                ><span class="src-head-actions"
+                  ><button
+                    type="button"
+                    onClick="{{toggleBaseSort}}"
+                    class="icon-btn icon-btn-sm rail-nav-btn tip tip-b"
+                    data-tip="Сортировка"
+                    aria-label="Сортировка"
+                    aria-expanded="{{baseSortOpen}}"
+                  >
+                    <svg
+                      class="icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-16)"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m21 16-4 4-4-4"></path>
+                      <path d="M17 20V4"></path>
+                      <path d="m3 8 4-4 4 4"></path>
+                      <path d="M7 4v16"></path></svg
+                    ><sc-if value="{{baseSortDot}}" hint-placeholder-val="{{ false }}"
+                      ><span class="src-btn-dot"></span
+                    ></sc-if></button
+                  ><button
+                    type="button"
+                    onClick="{{newBase}}"
+                    class="icon-btn icon-btn-sm tip tip-bl"
+                    data-tip="Новая база"
+                    aria-label="Новая база"
+                  >
+                    <svg
+                      class="icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-16)"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 5v14M5 12h14"></path>
+                    </svg></button
+                  ><sc-if value="{{baseSortOpen}}" hint-placeholder-val="{{ false }}"
+                    ><div onClick="{{closeZSort}}" class="pop-backdrop"></div>
+                    <div class="pop menu src-zsort-menu" role="menu" aria-label="Сортировка баз">
+                      <button onClick="{{sortBasesName}}" class="row {{baseNameCls}}" type="button">
+                        <svg
+                          class="icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m3 16 4 4 4-4"></path>
+                          <path d="M7 20V4"></path>
+                          <path d="M20 8h-5"></path>
+                          <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10"></path>
+                          <path d="M15 14h5l-5 6h5"></path></svg
+                        ><span class="row-title">По имени</span
+                        ><sc-if value="{{baseByName}}" hint-placeholder-val="{{ true }}"
+                          ><svg
+                            class="icon"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-16)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m5 12 5 5L20 7"></path></svg
+                        ></sc-if></button
+                      ><button
+                        onClick="{{sortBasesCount}}"
+                        class="row {{baseCountCls}}"
+                        type="button"
+                      >
+                        <svg
+                          class="icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="var(--stroke-16)"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m3 16 4 4 4-4"></path>
+                          <path d="M7 20V4"></path>
+                          <path d="M17 10V4h-2"></path>
+                          <path d="M15 10h4"></path>
+                          <rect x="15" y="14" width="4" height="6" ry="2"></rect></svg
+                        ><span class="row-title">По количеству</span
+                        ><sc-if value="{{baseByCount}}" hint-placeholder-val="{{ false }}"
+                          ><svg
+                            class="icon"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-16)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m5 12 5 5L20 7"></path></svg
+                        ></sc-if>
+                      </button></div></sc-if
+                ></span>
+              </div>
+            </sc-if>
+            <sc-if value="{{zoneSrc}}" hint-placeholder-val="{{ true }}">
+              <div class="sidebar-pane-head">
+                <span>{{paneTitle}}</span
+                ><span class="src-head-actions"
+                  ><sc-if value="{{hasFilter}}" hint-placeholder-val="{{ false }}"
+                    ><button type="button" onClick="{{clearFilter}}" class="btn btn-quiet btn-sm">
+                      Сбросить
+                    </button></sc-if
+                  ><span class="pop-anchor"
                     ><button
                       type="button"
-                      onClick="{{toggleAreaSort}}"
-                      class="icon-btn icon-btn-sm rail-nav-btn tip tip-b"
-                      data-tip="Сортировка"
-                      aria-label="Сортировка"
-                      aria-expanded="{{areaSortOpen}}"
+                      onClick="{{toggleFilt}}"
+                      class="icon-btn icon-btn-sm rail-nav-btn tip tip-b {{filtCls}}"
+                      data-tip="Фильтр"
+                      aria-label="Фильтр"
+                      aria-expanded="{{filtOpen}}"
                     >
                       <svg
                         class="icon"
@@ -949,66 +1347,20 @@
                         stroke-linejoin="round"
                         aria-hidden="true"
                       >
-                        <path d="m21 16-4 4-4-4"></path>
-                        <path d="M17 20V4"></path>
-                        <path d="m3 8 4-4 4 4"></path>
-                        <path d="M7 4v16"></path></svg
-                      ><sc-if value="{{areaSortDot}}" hint-placeholder-val="{{ false }}"
+                        <path d="M4 5h16l-6.2 7.4V19l-3.6 1.6v-8.2z"></path></svg
+                      ><sc-if value="{{filtDot}}" hint-placeholder-val="{{ false }}"
                         ><span class="src-btn-dot"></span
                       ></sc-if></button
-                    ><button
-                      type="button"
-                      onClick="{{newArea}}"
-                      class="icon-btn icon-btn-sm tip tip-bl"
-                      data-tip="Новая область"
-                      aria-label="Новая область"
-                    >
-                      <svg
-                        class="icon"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-16)"
-                        stroke-linecap="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M12 5v14M5 12h14"></path>
-                      </svg></button
-                    ><sc-if value="{{areaSortOpen}}" hint-placeholder-val="{{ false }}"
-                      ><div onClick="{{closeZSort}}" class="pop-backdrop"></div>
+                    ><sc-if value="{{filtOpen}}" hint-placeholder-val="{{ false }}">
+                      <div onClick="{{closeFilt}}" class="pop-backdrop"></div>
                       <div
-                        class="pop menu src-zsort-menu"
+                        class="pop menu src-filt-menu"
                         role="menu"
-                        aria-label="Сортировка областей"
+                        aria-label="Фильтр источников"
                       >
-                        <button
-                          onClick="{{sortAreasName}}"
-                          class="row {{areaNameCls}}"
-                          type="button"
-                        >
-                          <svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="m3 16 4 4 4-4"></path>
-                            <path d="M7 20V4"></path>
-                            <path d="M20 8h-5"></path>
-                            <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10"></path>
-                            <path d="M15 14h5l-5 6h5"></path></svg
-                          ><span class="row-title">По имени</span
-                          ><sc-if value="{{areaByName}}" hint-placeholder-val="{{ true }}"
-                            ><svg
-                              class="icon"
+                        <div class="src-frow">
+                          <div class="row">
+                            <svg
                               width="16"
                               height="16"
                               viewBox="0 0 24 24"
@@ -1018,35 +1370,252 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
-                            >
-                              <path d="m5 12 5 5L20 7"></path></svg
-                          ></sc-if></button
-                        ><button
-                          onClick="{{sortAreasCount}}"
-                          class="row {{areaCountCls}}"
-                          type="button"
-                        >
-                          <svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="m3 16 4 4 4-4"></path>
-                            <path d="M7 20V4"></path>
-                            <path d="M17 10V4h-2"></path>
-                            <path d="M15 10h4"></path>
-                            <rect x="15" y="14" width="4" height="6" ry="2"></rect></svg
-                          ><span class="row-title">По количеству</span
-                          ><sc-if value="{{areaByCount}}" hint-placeholder-val="{{ false }}"
-                            ><svg
                               class="icon"
+                            >
+                              <path d="m21 16-4 4-4-4"></path>
+                              <path d="M17 20V4"></path>
+                              <path d="m3 8 4-4 4 4"></path>
+                              <path d="M7 4v16"></path></svg
+                            ><span class="row-title">Сортировка</span
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="var(--stroke-12)"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              class="icon"
+                            >
+                              <path d="m9 18 6-6-6-6"></path>
+                            </svg>
+                          </div>
+                          <div class="src-fly">
+                            <div class="pop menu" role="menu" aria-label="Сортировка">
+                              <sc-for list="{{filtSort}}" as="row" hint-placeholder-count="3"
+                                ><button
+                                  onClick="{{row.pick}}"
+                                  class="row {{row.cls}}"
+                                  type="button"
+                                  aria-pressed="{{row.pressed}}"
+                                >
+                                  <sc-if value="{{row.clock}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <circle cx="12" cy="12" r="10"></circle>
+                                      <path d="M12 6v6l4 2"></path></svg></sc-if
+                                  ><sc-if value="{{row.alpha}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path d="m3 16 4 4 4-4"></path>
+                                      <path d="M7 20V4"></path>
+                                      <path d="M20 8h-5"></path>
+                                      <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10"></path>
+                                      <path d="M15 14h5l-5 6h5"></path></svg></sc-if
+                                  ><sc-if value="{{row.alert}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <circle cx="12" cy="12" r="10"></circle>
+                                      <line x1="12" x2="12" y1="8" y2="12"></line>
+                                      <line x1="12" x2="12.01" y1="16" y2="16"></line></svg></sc-if
+                                  ><sc-if value="{{row.layers}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path
+                                        d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+                                      ></path>
+                                      <path
+                                        d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+                                      ></path>
+                                      <path
+                                        d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+                                      ></path></svg></sc-if
+                                  ><sc-if value="{{row.file}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path
+                                        d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+                                      ></path>
+                                      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path></svg></sc-if
+                                  ><sc-if value="{{row.globe}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <circle cx="12" cy="12" r="10"></circle>
+                                      <path
+                                        d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"
+                                      ></path>
+                                      <path d="M2 12h20"></path></svg></sc-if
+                                  ><sc-if value="{{row.chat}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path
+                                        d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+                                      /></svg></sc-if
+                                  ><sc-if value="{{row.doc}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path
+                                        d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+                                      ></path>
+                                      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+                                      <path d="M10 9H8"></path>
+                                      <path d="M16 13H8"></path>
+                                      <path d="M16 17H8"></path></svg></sc-if
+                                  ><sc-if value="{{row.bad}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <circle cx="12" cy="12" r="10"></circle>
+                                      <path d="m15 9-6 6"></path>
+                                      <path d="m9 9 6 6"></path></svg></sc-if
+                                  ><sc-if value="{{row.book}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path d="M12 5v16"></path>
+                                      <path
+                                        d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"
+                                      ></path></svg></sc-if
+                                  ><sc-if value="{{row.bell}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
+                                      <path
+                                        d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"
+                                      ></path></svg></sc-if
+                                  ><span class="row-title">{{row.l}}</span
+                                  ><sc-if value="{{row.on}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      class="icon"
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                    >
+                                      <path d="m5 12 5 5L20 7"></path></svg
+                                  ></sc-if></button
+                              ></sc-for>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="src-frow">
+                          <div class="row">
+                            <svg
                               width="16"
                               height="16"
                               viewBox="0 0 24 24"
@@ -1056,12 +1625,494 @@
                               stroke-linecap="round"
                               stroke-linejoin="round"
                               aria-hidden="true"
+                              class="icon"
                             >
-                              <path d="m5 12 5 5L20 7"></path></svg
-                          ></sc-if>
-                        </button></div></sc-if
-                  ></span>
-                </div>
+                              <path
+                                d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+                              ></path>
+                              <circle cx="12" cy="12" r="3"></circle></svg
+                            ><span class="row-title">Показать</span
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="var(--stroke-12)"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              class="icon"
+                            >
+                              <path d="m9 18 6-6-6-6"></path>
+                            </svg>
+                          </div>
+                          <div class="src-fly">
+                            <div class="pop menu" role="menu" aria-label="Показать">
+                              <div class="sidebar-section">Тип</div>
+                              <sc-for list="{{filtKind}}" as="row" hint-placeholder-count="5"
+                                ><button
+                                  onClick="{{row.pick}}"
+                                  class="row {{row.cls}}"
+                                  type="button"
+                                  aria-pressed="{{row.pressed}}"
+                                >
+                                  <sc-if value="{{row.clock}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <circle cx="12" cy="12" r="10"></circle>
+                                      <path d="M12 6v6l4 2"></path></svg></sc-if
+                                  ><sc-if value="{{row.alpha}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path d="m3 16 4 4 4-4"></path>
+                                      <path d="M7 20V4"></path>
+                                      <path d="M20 8h-5"></path>
+                                      <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10"></path>
+                                      <path d="M15 14h5l-5 6h5"></path></svg></sc-if
+                                  ><sc-if value="{{row.alert}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <circle cx="12" cy="12" r="10"></circle>
+                                      <line x1="12" x2="12" y1="8" y2="12"></line>
+                                      <line x1="12" x2="12.01" y1="16" y2="16"></line></svg></sc-if
+                                  ><sc-if value="{{row.layers}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path
+                                        d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+                                      ></path>
+                                      <path
+                                        d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+                                      ></path>
+                                      <path
+                                        d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+                                      ></path></svg></sc-if
+                                  ><sc-if value="{{row.file}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path
+                                        d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+                                      ></path>
+                                      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path></svg></sc-if
+                                  ><sc-if value="{{row.globe}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <circle cx="12" cy="12" r="10"></circle>
+                                      <path
+                                        d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"
+                                      ></path>
+                                      <path d="M2 12h20"></path></svg></sc-if
+                                  ><sc-if value="{{row.chat}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path
+                                        d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+                                      /></svg></sc-if
+                                  ><sc-if value="{{row.doc}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path
+                                        d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+                                      ></path>
+                                      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+                                      <path d="M10 9H8"></path>
+                                      <path d="M16 13H8"></path>
+                                      <path d="M16 17H8"></path></svg></sc-if
+                                  ><sc-if value="{{row.bad}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <circle cx="12" cy="12" r="10"></circle>
+                                      <path d="m15 9-6 6"></path>
+                                      <path d="m9 9 6 6"></path></svg></sc-if
+                                  ><sc-if value="{{row.book}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path d="M12 5v16"></path>
+                                      <path
+                                        d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"
+                                      ></path></svg></sc-if
+                                  ><sc-if value="{{row.bell}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
+                                      <path
+                                        d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"
+                                      ></path></svg></sc-if
+                                  ><span class="row-title">{{row.l}}</span
+                                  ><sc-if value="{{row.on}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      class="icon"
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                    >
+                                      <path d="m5 12 5 5L20 7"></path></svg
+                                  ></sc-if></button
+                              ></sc-for>
+                              <div class="divider"></div>
+                              <div class="sidebar-section">Статус</div>
+                              <sc-for list="{{filtStat}}" as="row" hint-placeholder-count="3"
+                                ><button
+                                  onClick="{{row.pick}}"
+                                  class="row {{row.cls}}"
+                                  type="button"
+                                  aria-pressed="{{row.pressed}}"
+                                >
+                                  <sc-if value="{{row.clock}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <circle cx="12" cy="12" r="10"></circle>
+                                      <path d="M12 6v6l4 2"></path></svg></sc-if
+                                  ><sc-if value="{{row.alpha}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path d="m3 16 4 4 4-4"></path>
+                                      <path d="M7 20V4"></path>
+                                      <path d="M20 8h-5"></path>
+                                      <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10"></path>
+                                      <path d="M15 14h5l-5 6h5"></path></svg></sc-if
+                                  ><sc-if value="{{row.alert}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <circle cx="12" cy="12" r="10"></circle>
+                                      <line x1="12" x2="12" y1="8" y2="12"></line>
+                                      <line x1="12" x2="12.01" y1="16" y2="16"></line></svg></sc-if
+                                  ><sc-if value="{{row.layers}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path
+                                        d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+                                      ></path>
+                                      <path
+                                        d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+                                      ></path>
+                                      <path
+                                        d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+                                      ></path></svg></sc-if
+                                  ><sc-if value="{{row.file}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path
+                                        d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+                                      ></path>
+                                      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path></svg></sc-if
+                                  ><sc-if value="{{row.globe}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <circle cx="12" cy="12" r="10"></circle>
+                                      <path
+                                        d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"
+                                      ></path>
+                                      <path d="M2 12h20"></path></svg></sc-if
+                                  ><sc-if value="{{row.chat}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path
+                                        d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+                                      /></svg></sc-if
+                                  ><sc-if value="{{row.doc}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path
+                                        d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+                                      ></path>
+                                      <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+                                      <path d="M10 9H8"></path>
+                                      <path d="M16 13H8"></path>
+                                      <path d="M16 17H8"></path></svg></sc-if
+                                  ><sc-if value="{{row.bad}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <circle cx="12" cy="12" r="10"></circle>
+                                      <path d="m15 9-6 6"></path>
+                                      <path d="m9 9 6 6"></path></svg></sc-if
+                                  ><sc-if value="{{row.book}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path d="M12 5v16"></path>
+                                      <path
+                                        d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"
+                                      ></path></svg></sc-if
+                                  ><sc-if value="{{row.bell}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                      class="icon"
+                                    >
+                                      <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
+                                      <path
+                                        d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"
+                                      ></path></svg></sc-if
+                                  ><span class="row-title">{{row.l}}</span
+                                  ><sc-if value="{{row.on}}" hint-placeholder-val="{{ false }}"
+                                    ><svg
+                                      class="icon"
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="var(--stroke-16)"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      aria-hidden="true"
+                                    >
+                                      <path d="m5 12 5 5L20 7"></path></svg
+                                  ></sc-if></button
+                              ></sc-for>
+                            </div>
+                          </div>
+                        </div>
+                      </div> </sc-if></span
+                  ><button
+                    type="button"
+                    onClick="{{openUpload}}"
+                    class="icon-btn icon-btn-sm tip tip-bl"
+                    data-tip="Добавить источник · Ctrl + U"
+                    aria-label="Добавить источник"
+                  >
+                    <svg
+                      class="icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="var(--stroke-16)"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 5v14M5 12h14"></path>
+                    </svg></button
+                ></span>
+              </div>
+            </sc-if>
+            <div class="sidebar-scroll">
+              <sc-if value="{{zoneAreas}}" hint-placeholder-val="{{ false }}">
                 <sc-if value="{{addingArea}}" hint-placeholder-val="{{ false }}"
                   ><div class="src-row-edit">
                     <span class="ico-md"
@@ -1132,139 +2183,7 @@
                   ></sc-if>
                 </sc-for>
               </sc-if>
-              <sc-if value="{{zoneTags}}" hint-placeholder-val="{{ false }}"
-                ><div class="sidebar-pane-head">
-                  <span>Теги</span
-                  ><span class="src-head-actions"
-                    ><button
-                      type="button"
-                      onClick="{{toggleTagSort}}"
-                      class="icon-btn icon-btn-sm rail-nav-btn tip tip-b"
-                      data-tip="Сортировка"
-                      aria-label="Сортировка"
-                      aria-expanded="{{tagSortOpen}}"
-                    >
-                      <svg
-                        class="icon"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-16)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="m21 16-4 4-4-4"></path>
-                        <path d="M17 20V4"></path>
-                        <path d="m3 8 4-4 4 4"></path>
-                        <path d="M7 4v16"></path></svg
-                      ><sc-if value="{{tagSortDot}}" hint-placeholder-val="{{ false }}"
-                        ><span class="src-btn-dot"></span
-                      ></sc-if></button
-                    ><button
-                      type="button"
-                      onClick="{{newTag}}"
-                      class="icon-btn icon-btn-sm tip tip-bl"
-                      data-tip="Новый тег"
-                      aria-label="Новый тег"
-                    >
-                      <svg
-                        class="icon"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-16)"
-                        stroke-linecap="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M12 5v14M5 12h14"></path>
-                      </svg></button
-                    ><sc-if value="{{tagSortOpen}}" hint-placeholder-val="{{ false }}"
-                      ><div onClick="{{closeZSort}}" class="pop-backdrop"></div>
-                      <div
-                        class="pop menu src-zsort-menu"
-                        role="menu"
-                        aria-label="Сортировка тегов"
-                      >
-                        <button onClick="{{sortTagsName}}" class="row {{tagNameCls}}" type="button">
-                          <svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="m3 16 4 4 4-4"></path>
-                            <path d="M7 20V4"></path>
-                            <path d="M20 8h-5"></path>
-                            <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10"></path>
-                            <path d="M15 14h5l-5 6h5"></path></svg
-                          ><span class="row-title">По имени</span
-                          ><sc-if value="{{tagByName}}" hint-placeholder-val="{{ true }}"
-                            ><svg
-                              class="icon"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="var(--stroke-16)"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="m5 12 5 5L20 7"></path></svg
-                          ></sc-if></button
-                        ><button
-                          onClick="{{sortTagsCount}}"
-                          class="row {{tagCountCls}}"
-                          type="button"
-                        >
-                          <svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="m3 16 4 4 4-4"></path>
-                            <path d="M7 20V4"></path>
-                            <path d="M17 10V4h-2"></path>
-                            <path d="M15 10h4"></path>
-                            <rect x="15" y="14" width="4" height="6" ry="2"></rect></svg
-                          ><span class="row-title">По количеству</span
-                          ><sc-if value="{{tagByCount}}" hint-placeholder-val="{{ false }}"
-                            ><svg
-                              class="icon"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="var(--stroke-16)"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="m5 12 5 5L20 7"></path></svg
-                          ></sc-if>
-                        </button></div></sc-if
-                  ></span>
-                </div>
+              <sc-if value="{{zoneTags}}" hint-placeholder-val="{{ false }}">
                 <sc-if value="{{addingTag}}" hint-placeholder-val="{{ false }}"
                   ><div class="src-row-edit is-tag">
                     <span class="src-tag-hash">#</span
@@ -1344,139 +2263,7 @@
                   ></sc-if>
                 </sc-for>
               </sc-if>
-              <sc-if value="{{zoneBases}}" hint-placeholder-val="{{ false }}"
-                ><div class="sidebar-pane-head">
-                  <span>Базы знаний</span
-                  ><span class="src-head-actions"
-                    ><button
-                      type="button"
-                      onClick="{{toggleBaseSort}}"
-                      class="icon-btn icon-btn-sm rail-nav-btn tip tip-b"
-                      data-tip="Сортировка"
-                      aria-label="Сортировка"
-                      aria-expanded="{{baseSortOpen}}"
-                    >
-                      <svg
-                        class="icon"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-16)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="m21 16-4 4-4-4"></path>
-                        <path d="M17 20V4"></path>
-                        <path d="m3 8 4-4 4 4"></path>
-                        <path d="M7 4v16"></path></svg
-                      ><sc-if value="{{baseSortDot}}" hint-placeholder-val="{{ false }}"
-                        ><span class="src-btn-dot"></span
-                      ></sc-if></button
-                    ><button
-                      type="button"
-                      onClick="{{newBase}}"
-                      class="icon-btn icon-btn-sm tip tip-bl"
-                      data-tip="Новая база"
-                      aria-label="Новая база"
-                    >
-                      <svg
-                        class="icon"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-16)"
-                        stroke-linecap="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M12 5v14M5 12h14"></path>
-                      </svg></button
-                    ><sc-if value="{{baseSortOpen}}" hint-placeholder-val="{{ false }}"
-                      ><div onClick="{{closeZSort}}" class="pop-backdrop"></div>
-                      <div class="pop menu src-zsort-menu" role="menu" aria-label="Сортировка баз">
-                        <button
-                          onClick="{{sortBasesName}}"
-                          class="row {{baseNameCls}}"
-                          type="button"
-                        >
-                          <svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="m3 16 4 4 4-4"></path>
-                            <path d="M7 20V4"></path>
-                            <path d="M20 8h-5"></path>
-                            <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10"></path>
-                            <path d="M15 14h5l-5 6h5"></path></svg
-                          ><span class="row-title">По имени</span
-                          ><sc-if value="{{baseByName}}" hint-placeholder-val="{{ true }}"
-                            ><svg
-                              class="icon"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="var(--stroke-16)"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="m5 12 5 5L20 7"></path></svg
-                          ></sc-if></button
-                        ><button
-                          onClick="{{sortBasesCount}}"
-                          class="row {{baseCountCls}}"
-                          type="button"
-                        >
-                          <svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="m3 16 4 4 4-4"></path>
-                            <path d="M7 20V4"></path>
-                            <path d="M17 10V4h-2"></path>
-                            <path d="M15 10h4"></path>
-                            <rect x="15" y="14" width="4" height="6" ry="2"></rect></svg
-                          ><span class="row-title">По количеству</span
-                          ><sc-if value="{{baseByCount}}" hint-placeholder-val="{{ false }}"
-                            ><svg
-                              class="icon"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="var(--stroke-16)"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="m5 12 5 5L20 7"></path></svg
-                          ></sc-if>
-                        </button></div></sc-if
-                  ></span>
-                </div>
+              <sc-if value="{{zoneBases}}" hint-placeholder-val="{{ false }}">
                 <sc-if value="{{addingBase}}" hint-placeholder-val="{{ false }}"
                   ><div class="src-row-edit">
                     <span class="ico-md"
@@ -1589,819 +2376,7 @@
                   ></sc-if>
                 </sc-for>
               </sc-if>
-              <sc-if value="{{zoneSrc}}" hint-placeholder-val="{{ true }}"
-                ><div class="sidebar-pane-head">
-                  <span>{{paneTitle}}</span
-                  ><span class="src-head-actions"
-                    ><sc-if value="{{hasFilter}}" hint-placeholder-val="{{ false }}"
-                      ><button type="button" onClick="{{clearFilter}}" class="btn btn-quiet btn-sm">
-                        Сбросить
-                      </button></sc-if
-                    ><span class="pop-anchor"
-                      ><button
-                        type="button"
-                        onClick="{{toggleFilt}}"
-                        class="icon-btn icon-btn-sm rail-nav-btn tip tip-b {{filtCls}}"
-                        data-tip="Фильтр"
-                        aria-label="Фильтр"
-                        aria-expanded="{{filtOpen}}"
-                      >
-                        <svg
-                          class="icon"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M4 5h16l-6.2 7.4V19l-3.6 1.6v-8.2z"></path></svg
-                        ><sc-if value="{{filtDot}}" hint-placeholder-val="{{ false }}"
-                          ><span class="src-btn-dot"></span
-                        ></sc-if></button
-                      ><sc-if value="{{filtOpen}}" hint-placeholder-val="{{ false }}">
-                        <div onClick="{{closeFilt}}" class="pop-backdrop"></div>
-                        <div
-                          class="pop menu src-filt-menu"
-                          role="menu"
-                          aria-label="Фильтр источников"
-                        >
-                          <div class="src-frow">
-                            <div class="row">
-                              <svg
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="var(--stroke-16)"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                                class="icon"
-                              >
-                                <path d="m21 16-4 4-4-4"></path>
-                                <path d="M17 20V4"></path>
-                                <path d="m3 8 4-4 4 4"></path>
-                                <path d="M7 4v16"></path></svg
-                              ><span class="row-title">Сортировка</span
-                              ><svg
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="var(--stroke-12)"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                                class="icon"
-                              >
-                                <path d="m9 18 6-6-6-6"></path>
-                              </svg>
-                            </div>
-                            <div class="src-fly">
-                              <div class="pop menu" role="menu" aria-label="Сортировка">
-                                <sc-for list="{{filtSort}}" as="row" hint-placeholder-count="3"
-                                  ><button
-                                    onClick="{{row.pick}}"
-                                    class="row {{row.cls}}"
-                                    type="button"
-                                    aria-pressed="{{row.pressed}}"
-                                  >
-                                    <sc-if value="{{row.clock}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path d="M12 6v6l4 2"></path></svg></sc-if
-                                    ><sc-if value="{{row.alpha}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path d="m3 16 4 4 4-4"></path>
-                                        <path d="M7 20V4"></path>
-                                        <path d="M20 8h-5"></path>
-                                        <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10"></path>
-                                        <path d="M15 14h5l-5 6h5"></path></svg></sc-if
-                                    ><sc-if value="{{row.alert}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <line x1="12" x2="12" y1="8" y2="12"></line>
-                                        <line
-                                          x1="12"
-                                          x2="12.01"
-                                          y1="16"
-                                          y2="16"
-                                        ></line></svg></sc-if
-                                    ><sc-if
-                                      value="{{row.layers}}"
-                                      hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path
-                                          d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
-                                        ></path>
-                                        <path
-                                          d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
-                                        ></path>
-                                        <path
-                                          d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
-                                        ></path></svg></sc-if
-                                    ><sc-if value="{{row.file}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path
-                                          d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
-                                        ></path>
-                                        <path d="M14 2v5a1 1 0 0 0 1 1h5"></path></svg></sc-if
-                                    ><sc-if value="{{row.globe}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path
-                                          d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"
-                                        ></path>
-                                        <path d="M2 12h20"></path></svg></sc-if
-                                    ><sc-if value="{{row.chat}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path
-                                          d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-                                        /></svg></sc-if
-                                    ><sc-if value="{{row.doc}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path
-                                          d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
-                                        ></path>
-                                        <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
-                                        <path d="M10 9H8"></path>
-                                        <path d="M16 13H8"></path>
-                                        <path d="M16 17H8"></path></svg></sc-if
-                                    ><sc-if value="{{row.bad}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path d="m15 9-6 6"></path>
-                                        <path d="m9 9 6 6"></path></svg></sc-if
-                                    ><sc-if value="{{row.book}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path d="M12 5v16"></path>
-                                        <path
-                                          d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"
-                                        ></path></svg></sc-if
-                                    ><sc-if value="{{row.bell}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
-                                        <path
-                                          d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"
-                                        ></path></svg></sc-if
-                                    ><span class="row-title">{{row.l}}</span
-                                    ><sc-if value="{{row.on}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        class="icon"
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                      >
-                                        <path d="m5 12 5 5L20 7"></path></svg
-                                    ></sc-if></button
-                                ></sc-for>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="src-frow">
-                            <div class="row">
-                              <svg
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="var(--stroke-16)"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                                class="icon"
-                              >
-                                <path
-                                  d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
-                                ></path>
-                                <circle cx="12" cy="12" r="3"></circle></svg
-                              ><span class="row-title">Показать</span
-                              ><svg
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="var(--stroke-12)"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                                class="icon"
-                              >
-                                <path d="m9 18 6-6-6-6"></path>
-                              </svg>
-                            </div>
-                            <div class="src-fly">
-                              <div class="pop menu" role="menu" aria-label="Показать">
-                                <div class="sidebar-section">Тип</div>
-                                <sc-for list="{{filtKind}}" as="row" hint-placeholder-count="5"
-                                  ><button
-                                    onClick="{{row.pick}}"
-                                    class="row {{row.cls}}"
-                                    type="button"
-                                    aria-pressed="{{row.pressed}}"
-                                  >
-                                    <sc-if value="{{row.clock}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path d="M12 6v6l4 2"></path></svg></sc-if
-                                    ><sc-if value="{{row.alpha}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path d="m3 16 4 4 4-4"></path>
-                                        <path d="M7 20V4"></path>
-                                        <path d="M20 8h-5"></path>
-                                        <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10"></path>
-                                        <path d="M15 14h5l-5 6h5"></path></svg></sc-if
-                                    ><sc-if value="{{row.alert}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <line x1="12" x2="12" y1="8" y2="12"></line>
-                                        <line
-                                          x1="12"
-                                          x2="12.01"
-                                          y1="16"
-                                          y2="16"
-                                        ></line></svg></sc-if
-                                    ><sc-if
-                                      value="{{row.layers}}"
-                                      hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path
-                                          d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
-                                        ></path>
-                                        <path
-                                          d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
-                                        ></path>
-                                        <path
-                                          d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
-                                        ></path></svg></sc-if
-                                    ><sc-if value="{{row.file}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path
-                                          d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
-                                        ></path>
-                                        <path d="M14 2v5a1 1 0 0 0 1 1h5"></path></svg></sc-if
-                                    ><sc-if value="{{row.globe}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path
-                                          d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"
-                                        ></path>
-                                        <path d="M2 12h20"></path></svg></sc-if
-                                    ><sc-if value="{{row.chat}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path
-                                          d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-                                        /></svg></sc-if
-                                    ><sc-if value="{{row.doc}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path
-                                          d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
-                                        ></path>
-                                        <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
-                                        <path d="M10 9H8"></path>
-                                        <path d="M16 13H8"></path>
-                                        <path d="M16 17H8"></path></svg></sc-if
-                                    ><sc-if value="{{row.bad}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path d="m15 9-6 6"></path>
-                                        <path d="m9 9 6 6"></path></svg></sc-if
-                                    ><sc-if value="{{row.book}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path d="M12 5v16"></path>
-                                        <path
-                                          d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"
-                                        ></path></svg></sc-if
-                                    ><sc-if value="{{row.bell}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
-                                        <path
-                                          d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"
-                                        ></path></svg></sc-if
-                                    ><span class="row-title">{{row.l}}</span
-                                    ><sc-if value="{{row.on}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        class="icon"
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                      >
-                                        <path d="m5 12 5 5L20 7"></path></svg
-                                    ></sc-if></button
-                                ></sc-for>
-                                <div class="divider"></div>
-                                <div class="sidebar-section">Статус</div>
-                                <sc-for list="{{filtStat}}" as="row" hint-placeholder-count="3"
-                                  ><button
-                                    onClick="{{row.pick}}"
-                                    class="row {{row.cls}}"
-                                    type="button"
-                                    aria-pressed="{{row.pressed}}"
-                                  >
-                                    <sc-if value="{{row.clock}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path d="M12 6v6l4 2"></path></svg></sc-if
-                                    ><sc-if value="{{row.alpha}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path d="m3 16 4 4 4-4"></path>
-                                        <path d="M7 20V4"></path>
-                                        <path d="M20 8h-5"></path>
-                                        <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10"></path>
-                                        <path d="M15 14h5l-5 6h5"></path></svg></sc-if
-                                    ><sc-if value="{{row.alert}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <line x1="12" x2="12" y1="8" y2="12"></line>
-                                        <line
-                                          x1="12"
-                                          x2="12.01"
-                                          y1="16"
-                                          y2="16"
-                                        ></line></svg></sc-if
-                                    ><sc-if
-                                      value="{{row.layers}}"
-                                      hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path
-                                          d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
-                                        ></path>
-                                        <path
-                                          d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
-                                        ></path>
-                                        <path
-                                          d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
-                                        ></path></svg></sc-if
-                                    ><sc-if value="{{row.file}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path
-                                          d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
-                                        ></path>
-                                        <path d="M14 2v5a1 1 0 0 0 1 1h5"></path></svg></sc-if
-                                    ><sc-if value="{{row.globe}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path
-                                          d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"
-                                        ></path>
-                                        <path d="M2 12h20"></path></svg></sc-if
-                                    ><sc-if value="{{row.chat}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path
-                                          d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-                                        /></svg></sc-if
-                                    ><sc-if value="{{row.doc}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path
-                                          d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
-                                        ></path>
-                                        <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
-                                        <path d="M10 9H8"></path>
-                                        <path d="M16 13H8"></path>
-                                        <path d="M16 17H8"></path></svg></sc-if
-                                    ><sc-if value="{{row.bad}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path d="m15 9-6 6"></path>
-                                        <path d="m9 9 6 6"></path></svg></sc-if
-                                    ><sc-if value="{{row.book}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path d="M12 5v16"></path>
-                                        <path
-                                          d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"
-                                        ></path></svg></sc-if
-                                    ><sc-if value="{{row.bell}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                        class="icon"
-                                      >
-                                        <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
-                                        <path
-                                          d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"
-                                        ></path></svg></sc-if
-                                    ><span class="row-title">{{row.l}}</span
-                                    ><sc-if value="{{row.on}}" hint-placeholder-val="{{ false }}"
-                                      ><svg
-                                        class="icon"
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                      >
-                                        <path d="m5 12 5 5L20 7"></path></svg
-                                    ></sc-if></button
-                                ></sc-for>
-                              </div>
-                            </div>
-                          </div>
-                        </div> </sc-if></span
-                    ><button
-                      type="button"
-                      onClick="{{openUpload}}"
-                      class="icon-btn icon-btn-sm tip tip-bl"
-                      data-tip="Добавить источник · Ctrl + U"
-                      aria-label="Добавить источник"
-                    >
-                      <svg
-                        class="icon"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-16)"
-                        stroke-linecap="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M12 5v14M5 12h14"></path>
-                      </svg></button
-                  ></span>
-                </div>
+              <sc-if value="{{zoneSrc}}" hint-placeholder-val="{{ true }}">
                 <sc-for list="{{list}}" as="it" hint-placeholder-count="8">
                   <div class="src-irow {{it.mark}}" onContextMenu="{{it.ctx}}">
                     <button type="button" onClick="{{it.open}}" class="row src-src-row {{it.cls}}">
@@ -2992,24 +2967,23 @@
                       <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
                       <path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg></sc-if></span
                 ><span class="wh-name-text">{{cur.name}}</span></span
-              ></span
-            ><span
-              class="wh-status tip tip-b"
-              data-tip="Все правки сохранены"
-              aria-label="Сохранено"
-              ><svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="var(--csv)"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m5 12 4.5 4.5L19 7"></path></svg
+              ><span
+                class="wh-status tip tip-b"
+                data-tip="Все правки сохранены"
+                aria-label="Сохранено"
+                ><svg
+                  class="icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--csv)"
+                  stroke-width="var(--stroke-16)"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m5 12 4.5 4.5L19 7"></path></svg></span
             ></span>
             <div class="seg" role="radiogroup" aria-label="Вид">
               <button
