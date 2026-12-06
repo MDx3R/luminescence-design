@@ -73,5 +73,10 @@ The design system consists of the canonical components below (with `FolderPicker
 ## Retired / Forbidden Folders
 
 - **Retired private-case folders (MUST NOT exist):** `AccountMenu`, `TocPopover`, `Popover`, `FolderSettings`, `FolderChatPanel`.
+
+## Boundary (DS vs Screens)
+
+- **DS (`design-system/project/components/`):** All 46 canonical DS components, exported on `window.Luminescence` (`bundle.js`) + `bundle.css` and covered by `shots/components/`.
+- **Screens (`project/<Screen>.dc.html`, `"page": "screens"`):** 12 target 1440×900 screens mounting DS components via `<x-import component-from-global-scope="Luminescence.*" dc-props="{{...}}">` and covered by `shots/artboards/`.
 - **Forbidden screen-specific folders (MUST NOT be created):** `AgentTabs`, `AgentPublishDialog`, `ProfilePlanDialog`, `HomeComposer`, `SourceViewer`, or any other single-screen composition.
 - **Forbidden non-existent legend shots:** Documentation/legend grids such as `Message/step-icons` MUST NOT exist as `[data-shot]` items.

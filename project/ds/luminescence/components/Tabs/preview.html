@@ -34,42 +34,49 @@
   </head>
   <body>
     <div class="showcase-col">
-      <div data-shot="tabs">
-        <div class="tabs" role="tablist" aria-label="Раздел">
-          <button type="button" class="tab is-on" role="tab" aria-selected="true">Обзор</button>
-          <button type="button" class="tab is-hover" role="tab" aria-selected="false">
-            Инструкции
-          </button>
-          <button type="button" class="tab" role="tab" aria-selected="false">Источники</button>
-          <button type="button" class="tab is-focus" role="tab" aria-selected="false">
-            Доступ
-          </button>
-          <button type="button" class="tab" role="tab" aria-selected="false" disabled>Архив</button>
-        </div>
-      </div>
+      <div data-shot="tabs"></div>
       <div class="showcase-row">
-        <div data-shot="hover">
-          <div class="tabs" role="tablist" aria-label="Состояние наведения">
-            <button type="button" class="tab is-hover" role="tab" aria-selected="false">
-              Инструкции
-            </button>
-          </div>
-        </div>
-        <div data-shot="focus">
-          <div class="tabs" role="tablist" aria-label="Состояние фокуса">
-            <button type="button" class="tab is-focus" role="tab" aria-selected="false">
-              Доступ
-            </button>
-          </div>
-        </div>
-        <div data-shot="disabled">
-          <div class="tabs" role="tablist" aria-label="Отключённая вкладка">
-            <button type="button" class="tab" role="tab" aria-selected="false" disabled>
-              Архив
-            </button>
-          </div>
-        </div>
+        <div data-shot="hover"></div>
+        <div data-shot="focus"></div>
+        <div data-shot="disabled"></div>
       </div>
     </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var shots = {
+          tabs: {
+            ariaLabel: "Раздел",
+            value: "overview",
+            items: [
+              { id: "overview", label: "Обзор" },
+              { id: "instructions", label: "Инструкции", hover: true },
+              { id: "sources", label: "Источники" },
+              { id: "access", label: "Доступ", focus: true },
+              { id: "archive", label: "Архив", disabled: true },
+            ],
+          },
+          hover: {
+            ariaLabel: "Состояние наведения",
+            items: [{ id: "instructions", label: "Инструкции", hover: true }],
+          },
+          focus: {
+            ariaLabel: "Состояние фокуса",
+            items: [{ id: "access", label: "Доступ", focus: true }],
+          },
+          disabled: {
+            ariaLabel: "Отключённая вкладка",
+            items: [{ id: "archive", label: "Архив", disabled: true }],
+          },
+        };
+        Object.keys(shots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (!el) return;
+          RD.createRoot(el).render(h(L.Tabs, shots[id]));
+        });
+      })();
+    </script>
   </body>
 </html>

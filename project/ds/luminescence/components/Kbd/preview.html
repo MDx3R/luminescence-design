@@ -29,8 +29,24 @@
   </head>
   <body>
     <div class="showcase-row">
-      <div data-shot="single"><kbd class="kbd">Esc</kbd></div>
-      <div data-shot="combo"><kbd class="kbd">Ctrl + K</kbd></div>
+      <div data-shot="single"></div>
+      <div data-shot="combo"></div>
     </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var shots = {
+          single: "Esc",
+          combo: "Ctrl + K",
+        };
+        Object.keys(shots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (!el) return;
+          RD.createRoot(el).render(h(L.Kbd, null, shots[id]));
+        });
+      })();
+    </script>
   </body>
 </html>

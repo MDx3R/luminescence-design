@@ -37,61 +37,36 @@
     <div class="showcase-stack">
       <section>
         <p class="showcase-cap">Индекс</p>
-        <div data-shot="badge">
-          <button class="cite-badge" type="button">1</button>
-        </div>
+        <div data-shot="badge"></div>
       </section>
       <section>
         <p class="showcase-cap">Карточка источника</p>
-        <div data-shot="card">
-          <div class="pop cite-card">
-            <div class="cite-top">
-              <span class="cite-badge">1</span>
-              <button class="cite-link" type="button">
-                <span class="cite-title">Что такое RAG — сохранённая страница</span>
-                <span class="tile tile-sm tone-info cite-logo" aria-hidden="true">
-                  <svg
-                    class="icon cite-mark"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-12)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 7v14" />
-                    <path
-                      d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-                    />
-                  </svg>
-                  <svg
-                    class="icon cite-go"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-12)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 7h10v10" />
-                    <path d="M7 17 17 7" />
-                  </svg>
-                </span>
-              </button>
-            </div>
-            <p class="cite-quote">
-              RAG <mark>заметно снижает</mark> долю выдуманных фактов по сравнению с ответами без
-              поиска.
-            </p>
-          </div>
-        </div>
+        <div data-shot="card"></div>
       </section>
     </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var shots = {
+          badge: { mode: "badge", index: 1 },
+          card: {
+            mode: "card",
+            tone: "info",
+            title: "Что такое RAG — сохранённая страница",
+            quote: [
+              "RAG ",
+              h("mark", null, "заметно снижает"),
+              " долю выдуманных фактов по сравнению с ответами без поиска.",
+            ],
+          },
+        };
+        Object.keys(shots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (el) RD.createRoot(el).render(h(L.Citation, shots[id]));
+        });
+      })();
+    </script>
   </body>
 </html>

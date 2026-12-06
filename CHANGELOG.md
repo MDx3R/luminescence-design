@@ -2,6 +2,14 @@
 
 Перечень изменений дизайн системы и макетов Luminescence.
 
+## 2026-12-05
+
+- **Native DS Component Architecture (`bundle.js` + `<x-import>`):**
+  - **Design System React 18 Bundle (`design-system/project/components/bundle.js`, `components/lib/`, & `index.d.ts`):** Implemented `window.Luminescence` exporting all 46 canonical components + 105 embedded SVG icons from `assets/Icons/*.svg` on top of `bundle.css` and `tokens.json`; added local React 18 UMD bundles in `design-system/project/components/lib/` and updated `design-system/project/design-system.json` & `README.md`.
+  - **Surgical `bundle.css` & `preview.html` Updates:** Added standalone `button.switch` interactive states, generalized `.row.is-danger`/`.is-locked`, added `.island-chip.is-on`/`:disabled`, `.island-btn.is-on`, and `.panel-chat-switch-text.is-placeholder`. Migrated all 46 `components/*/preview.html` files to mount via `window.Luminescence.*`, adding missing artboard-used shots (`StatusIndicator/dot-*`, `Button/danger-fill`, `IconButton/sm`, `IconPicker/photo`).
+  - **12 Interactive Artboards Migrated In-Place:** Updated `Home`, `Ask`, `Confirm`, `ChatDS`, `Profile`, `AgentLibrary`, `Sources`, `Agents`, `MyAgents`, `AgentPublish`, `Edits`, and `ChatPanel` to link `bundle.js`, mount DS components via `<x-import component-from-global-scope="Luminescence.*" dc-props="{{...}}">`, and drop duplicated DS markup/CSS while preserving 100% of original mock data, `DCLogic` state, and layout parity.
+  - **Rules & Snapshot Runner:** Updated `.agents/rules/*.md`, `AGENTS.md`, and `scripts/shots.mjs` (local React 18 + `bundle.js` injection in `shootComponents`, `"shared"` page exclusion in `shootArtboards`/`layoutSlots`).
+
 ## 2026-12-02
 
 - **DS Components (`TextInput`, `Textarea`, `ModelConfig`), Right Panel Parity & Component Polish:**

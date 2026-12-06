@@ -29,12 +29,24 @@
   </head>
   <body>
     <div class="showcase-row">
-      <div data-shot="text">
-        <span class="tooltip">Комментарий</span>
-      </div>
-      <div data-shot="shortcut">
-        <span class="tooltip">Новый чат <kbd>Ctrl + N</kbd></span>
-      </div>
+      <div data-shot="text"></div>
+      <div data-shot="shortcut"></div>
     </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var shots = {
+          text: { text: "Комментарий" },
+          shortcut: { text: "Новый чат ", shortcut: "Ctrl + N" },
+        };
+        Object.keys(shots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (!el) return;
+          RD.createRoot(el).render(h(L.Tooltip, shots[id]));
+        });
+      })();
+    </script>
   </body>
 </html>

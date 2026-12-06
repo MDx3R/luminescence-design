@@ -108,7 +108,8 @@ function componentNames() {
 function shotIds(html, name) {
   const ids = [];
   const seen = new Set();
-  for (const match of html.matchAll(/data-shot="([^"]*)"/g)) {
+  const markup = html.replace(/<script\b[\s\S]*?<\/script>/gi, "");
+  for (const match of markup.matchAll(/data-shot="([^"]*)"/g)) {
     const id = match[1];
     if (!SHOT_ID.test(id))
       throw new Error(`${name}: data-shot="${id}" должно быть из латиницы, цифр и дефиса`);
@@ -159,7 +160,7 @@ function layoutSlots() {
   const widths = [
     ...new Set(
       Object.values(canvas.boards)
-        .filter((board) => board.is_interactive !== false)
+        .filter((board) => board.is_interactive !== false && board.page !== "shared")
         .map((board) => board.w),
     ),
   ];
@@ -230,6 +231,21 @@ async function shootComponents(browser) {
   const written = new Set();
   const centeringErrors = [];
   try {
+    const vendorDir = path.join(
+      root,
+      ".agents",
+      "skills",
+      "claude-design-system",
+      "scripts",
+      "editor",
+      "artifact-type",
+      "vendor",
+    );
+    const reactJs = readFileSync(path.join(vendorDir, "react.production.min.js"), "utf8");
+    const reactDomJs = readFileSync(path.join(vendorDir, "react-dom.production.min.js"), "utf8");
+    const bundleJsPath = path.join(systemRoot, "components", "bundle.js");
+    const bundleJs = existsSync(bundleJsPath) ? readFileSync(bundleJsPath, "utf8") : "";
+    await page.addInitScript({ content: `${reactJs}\n${reactDomJs}\n${bundleJs}` });
     await routeOfflineFonts(page);
     await page.route("http://shots.local/**", (route) => {
       const rel = decodeURIComponent(new URL(route.request().url()).pathname).replace(/^\/+/, "");
@@ -244,6 +260,15 @@ async function shootComponents(browser) {
       await page.goto(`http://shots.local/components/${name}/preview.html`, {
         waitUntil: "load",
       });
+      await page
+        .waitForFunction(
+          () => {
+            const shots = [...document.querySelectorAll("[data-shot]")];
+            return shots.length > 0 && shots.every((el) => el.children.length === 1);
+          },
+          { timeout: 10000 },
+        )
+        .catch(() => {});
       await page.addStyleTag({ content: css });
       if (bundleCss) await page.addStyleTag({ content: bundleCss });
       await page.evaluate((fontsCss) => {
@@ -443,7 +468,7 @@ async function shootArtboards(browser) {
   const canvas = JSON.parse(readFileSync(path.join(root, "project", "canvas.json"), "utf8"));
   const url = serverUrl(path.join(root, ".artifact-server.json"));
   const boards = Object.entries(canvas.boards)
-    .filter(([, board]) => board.is_interactive !== false)
+    .filter(([, board]) => board.is_interactive !== false && board.page !== "shared")
     .sort(([a], [b]) => a.localeCompare(b));
   const files = [];
   for (const [file, board] of boards) {

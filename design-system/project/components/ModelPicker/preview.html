@@ -29,453 +29,177 @@
   </head>
   <body>
     <div class="showcase-grid">
-      <div data-shot="quick-menu">
-        <div class="pop model-picker" role="menu" aria-label="Модель ответа">
-          <div class="model-picker-list">
-            <button class="row is-on" type="button" role="menuitemradio" aria-checked="true">
-              <span class="tile tile-md qa" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                  <defs>
-                    <radialGradient id="qa-g-1" cx="50%" cy="50%" r="50%">
-                      <stop offset="0" stop-color="var(--accent-glow)" stop-opacity="0.55" />
-                      <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
-                    </radialGradient>
-                  </defs>
-                  <circle cx="12" cy="12" r="11" fill="url(#qa-g-1)" />
-                  <path
-                    d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                    fill="var(--accent)"
-                    stroke="var(--accent)"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linejoin="round"
-                  />
-                  <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)" />
-                </svg>
-              </span>
-              <span class="row-stack">
-                <span class="row-title model-picker-auto">Auto</span>
-                <span class="row-sub">Модель подбирается под каждый запрос</span>
-              </span>
-              <svg
-                class="icon picker-check"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-            </button>
-            <hr class="divider" />
-            <button class="row" type="button" role="menuitemradio" aria-checked="false">
-              <span class="tile tile-md tone-danger" aria-hidden="true">A</span>
-              <span class="row-stack">
-                <span class="row-title">Claude Opus 5.5</span>
-                <span class="row-sub">Anthropic · 1M · медленнее · $$$</span>
-              </span>
-            </button>
-            <button class="row" type="button" role="menuitemradio" aria-checked="false">
-              <span class="tile tile-md tone-danger" aria-hidden="true">A</span>
-              <span class="row-stack">
-                <span class="row-title">Claude Sonnet 5.5</span>
-                <span class="row-sub">Anthropic · 1M · баланс · $$</span>
-              </span>
-            </button>
-            <button class="row" type="button" role="menuitemradio" aria-checked="false">
-              <span class="tile tile-md tone-success" aria-hidden="true">O</span>
-              <span class="row-stack">
-                <span class="row-title">GPT-5</span>
-                <span class="row-sub">OpenAI · 400K · $$$</span>
-              </span>
-            </button>
-            <button class="row" type="button" role="menuitem">
-              <span class="tile tile-md tone-folder" aria-hidden="true">
-                <svg
-                  class="icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect width="7" height="7" x="3" y="3" rx="1" />
-                  <rect width="7" height="7" x="14" y="3" rx="1" />
-                  <rect width="7" height="7" x="14" y="14" rx="1" />
-                  <rect width="7" height="7" x="3" y="14" rx="1" />
-                </svg>
-              </span>
-              <span class="row-stack">
-                <span class="row-title">Все модели</span>
-                <span class="row-sub">Каталог: 11 моделей</span>
-              </span>
-              <svg
-                class="icon"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-12)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-            <hr class="divider" />
-            <button
-              class="row row-foot is-on"
-              type="button"
-              role="menuitemcheckbox"
-              aria-checked="true"
-            >
-              <span class="row-title">Расширенное мышление</span>
-              <span class="switch" aria-hidden="true"></span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div data-shot="catalog">
-        <div class="pop model-picker is-catalog" role="listbox" aria-label="Каталог моделей">
-          <div class="picker-search">
-            <button class="icon-btn icon-btn-sm" type="button" aria-label="Назад">
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m15 18-6-6 6-6" />
-              </svg>
-            </button>
-            <input placeholder="Модель или провайдер…" aria-label="Поиск модели" />
-          </div>
-          <div class="model-picker-chips">
-            <button class="model-filter-chip is-on" type="button">Все</button>
-            <button class="model-filter-chip" type="button">Рассуждения</button>
-            <button class="model-filter-chip" type="button">Быстрые</button>
-          </div>
-          <div class="model-picker-list">
-            <div class="model-picker-group">Недавние</div>
-            <button class="row" type="button" role="option" aria-selected="false">
-              <span class="tile tile-md tone-danger" aria-hidden="true">A</span>
-              <span class="row-stack">
-                <span class="row-title">Claude Opus 5.5</span>
-                <span class="row-sub">1M · медленнее · $$$</span>
-              </span>
-              <span class="model-tag is-reason">рассуждения</span>
-            </button>
-            <button class="row" type="button" role="option" aria-selected="false">
-              <span class="tile tile-md tone-danger" aria-hidden="true">A</span>
-              <span class="row-stack">
-                <span class="row-title">Claude Sonnet 5.5</span>
-                <span class="row-sub">1M · баланс · $$</span>
-              </span>
-            </button>
-            <button class="row" type="button" role="option" aria-selected="false">
-              <span class="tile tile-md tone-success" aria-hidden="true">O</span>
-              <span class="row-stack">
-                <span class="row-title">GPT-5</span>
-                <span class="row-sub">400K · $$$</span>
-              </span>
-              <span class="model-tag is-reason">рассуждения</span>
-            </button>
-            <div class="model-picker-group">Anthropic</div>
-            <button class="row" type="button" role="option" aria-selected="false">
-              <span class="tile tile-md tone-danger" aria-hidden="true">A</span>
-              <span class="row-stack">
-                <span class="row-title">Claude Opus 5.5</span>
-                <span class="row-sub">1M · медленнее · $$$</span>
-              </span>
-              <span class="model-tag is-reason">рассуждения</span>
-            </button>
-            <button class="row" type="button" role="option" aria-selected="false">
-              <span class="tile tile-md tone-danger" aria-hidden="true">A</span>
-              <span class="row-stack">
-                <span class="row-title">Claude Sonnet 5.5</span>
-                <span class="row-sub">1M · баланс · $$</span>
-              </span>
-            </button>
-            <button class="row" type="button" role="option" aria-selected="false">
-              <span class="tile tile-md tone-danger" aria-hidden="true">A</span>
-              <span class="row-stack">
-                <span class="row-title">Claude Haiku 5.5</span>
-                <span class="row-sub">200K · быстрая · $</span>
-              </span>
-              <span class="model-tag is-fast">быстрая</span>
-            </button>
-            <button class="model-more" type="button">Показать больше</button>
-            <hr class="divider" />
-            <button class="row row-foot" type="button">
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M10 5H3" />
-                <path d="M12 19H3" />
-                <path d="M14 3v4" />
-                <path d="M16 17v4" />
-                <path d="M21 12h-9" />
-                <path d="M21 19h-5" />
-                <path d="M21 5h-7" />
-                <path d="M8 10v4" />
-                <path d="M8 12H3" />
-              </svg>
-              <span class="row-title">Настроить модель</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div data-shot="sonnet-selected">
-        <div
-          class="pop model-picker"
-          role="menu"
-          aria-label="Модель ответа, выбрана Claude Sonnet 5.5"
-        >
-          <div class="model-picker-list">
-            <button class="row" type="button" role="menuitemradio" aria-checked="false">
-              <span class="tile tile-md qa" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                  <defs>
-                    <radialGradient id="qa-g-2" cx="50%" cy="50%" r="50%">
-                      <stop offset="0" stop-color="var(--accent-glow)" stop-opacity="0.55" />
-                      <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
-                    </radialGradient>
-                  </defs>
-                  <circle cx="12" cy="12" r="11" fill="url(#qa-g-2)" />
-                  <path
-                    d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                    fill="var(--accent)"
-                    stroke="var(--accent)"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linejoin="round"
-                  />
-                  <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)" />
-                </svg>
-              </span>
-              <span class="row-stack">
-                <span class="row-title model-picker-auto">Auto</span>
-                <span class="row-sub">Модель подбирается под каждый запрос</span>
-              </span>
-            </button>
-            <hr class="divider" />
-            <button class="row" type="button" role="menuitemradio" aria-checked="false">
-              <span class="tile tile-md tone-danger" aria-hidden="true">A</span>
-              <span class="row-stack">
-                <span class="row-title">Claude Opus 5.5</span>
-                <span class="row-sub">Anthropic · 1M · медленнее · $$$</span>
-              </span>
-            </button>
-            <button class="row is-on" type="button" role="menuitemradio" aria-checked="true">
-              <span class="tile tile-md tone-danger" aria-hidden="true">A</span>
-              <span class="row-stack">
-                <span class="row-title">Claude Sonnet 5.5</span>
-                <span class="row-sub">Anthropic · 1M · баланс · $$</span>
-              </span>
-              <svg
-                class="icon picker-check"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-            </button>
-            <button class="row" type="button" role="menuitemradio" aria-checked="false">
-              <span class="tile tile-md tone-success" aria-hidden="true">O</span>
-              <span class="row-stack">
-                <span class="row-title">GPT-5</span>
-                <span class="row-sub">OpenAI · 400K · $$$</span>
-              </span>
-            </button>
-            <button class="row" type="button" role="menuitem">
-              <span class="tile tile-md tone-folder" aria-hidden="true">
-                <svg
-                  class="icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect width="7" height="7" x="3" y="3" rx="1" />
-                  <rect width="7" height="7" x="14" y="3" rx="1" />
-                  <rect width="7" height="7" x="14" y="14" rx="1" />
-                  <rect width="7" height="7" x="3" y="14" rx="1" />
-                </svg>
-              </span>
-              <span class="row-stack">
-                <span class="row-title">Все модели</span>
-                <span class="row-sub">Каталог: 11 моделей</span>
-              </span>
-              <svg
-                class="icon"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-12)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-            <hr class="divider" />
-            <button
-              class="row row-foot is-on"
-              type="button"
-              role="menuitemcheckbox"
-              aria-checked="true"
-            >
-              <span class="row-title">Расширенное мышление</span>
-              <span class="switch" aria-hidden="true"></span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div data-shot="catalog-query">
-        <div
-          class="pop model-picker is-catalog"
-          role="listbox"
-          aria-label="Каталог моделей, запрос sonnet, выбрана Claude Sonnet 5.5"
-        >
-          <div class="picker-search">
-            <svg
-              class="icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m21 21-4.34-4.34" />
-              <circle cx="11" cy="11" r="8" />
-            </svg>
-            <input value="sonnet" aria-label="Поиск модели" />
-          </div>
-          <div class="model-picker-chips">
-            <button class="model-filter-chip is-on" type="button">Все</button>
-            <button class="model-filter-chip" type="button">Рассуждения</button>
-            <button class="model-filter-chip" type="button">Быстрые</button>
-          </div>
-          <div class="model-picker-list">
-            <div class="model-picker-group">Недавние</div>
-            <button class="row is-on" type="button" role="option" aria-selected="true">
-              <span class="tile tile-md tone-danger" aria-hidden="true">A</span>
-              <span class="row-stack">
-                <span class="row-title">Claude Sonnet 5.5</span>
-                <span class="row-sub">1M · баланс · $$</span>
-              </span>
-              <svg
-                class="icon picker-check"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-            </button>
-            <div class="model-picker-group">Anthropic</div>
-            <button class="row is-on" type="button" role="option" aria-selected="true">
-              <span class="tile tile-md tone-danger" aria-hidden="true">A</span>
-              <span class="row-stack">
-                <span class="row-title">Claude Sonnet 5.5</span>
-                <span class="row-sub">1M · баланс · $$</span>
-              </span>
-              <svg
-                class="icon picker-check"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-            </button>
-            <hr class="divider" />
-            <button class="row row-foot" type="button">
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M10 5H3" />
-                <path d="M12 19H3" />
-                <path d="M14 3v4" />
-                <path d="M16 17v4" />
-                <path d="M21 12h-9" />
-                <path d="M21 19h-5" />
-                <path d="M21 5h-7" />
-                <path d="M8 10v4" />
-                <path d="M8 12H3" />
-              </svg>
-              <span class="row-title">Настроить модель</span>
-            </button>
-          </div>
-        </div>
-      </div>
+      <div data-shot="quick-menu"></div>
+      <div data-shot="catalog"></div>
+      <div data-shot="sonnet-selected"></div>
+      <div data-shot="catalog-query"></div>
     </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var noop = function () {};
+        function tile(tone, letter) {
+          return h(L.Tile, { size: "md", tone: tone }, letter);
+        }
+        var autoTile = h(L.Tile, { size: "md", className: "qa", icon: "quick-actions" });
+        var quickModels = [
+          {
+            id: "opus",
+            tile: tile("danger", "A"),
+            name: "Claude Opus 5.5",
+            sub: "Anthropic · 1M · медленнее · $$$",
+          },
+          {
+            id: "sonnet",
+            tile: tile("danger", "A"),
+            name: "Claude Sonnet 5.5",
+            sub: "Anthropic · 1M · баланс · $$",
+          },
+          {
+            id: "gpt5",
+            tile: tile("success", "O"),
+            name: "GPT-5",
+            sub: "OpenAI · 400K · $$$",
+          },
+        ];
+        var catalogFilters = [
+          { id: "all", label: "Все", active: true },
+          { id: "reason", label: "Рассуждения" },
+          { id: "fast", label: "Быстрые" },
+        ];
+        var shots = {
+          "quick-menu": {
+            ariaLabel: "Модель ответа",
+            autoOption: {
+              name: "Auto",
+              sub: "Модель подбирается под каждый запрос",
+              selected: true,
+              tile: autoTile,
+            },
+            models: quickModels,
+            allModelsAction: { label: "Все модели", onClick: noop },
+            thinkingToggle: { label: "Расширенное мышление", checked: true, onChange: noop },
+          },
+          catalog: {
+            mode: "catalog",
+            ariaLabel: "Каталог моделей",
+            onBack: noop,
+            onQueryChange: noop,
+            filters: catalogFilters,
+            groups: [
+              {
+                title: "Недавние",
+                items: [
+                  {
+                    id: "r-opus",
+                    tile: tile("danger", "A"),
+                    name: "Claude Opus 5.5",
+                    sub: "1M · медленнее · $$$",
+                    tag: { label: "рассуждения", tone: "reason" },
+                  },
+                  {
+                    id: "r-sonnet",
+                    tile: tile("danger", "A"),
+                    name: "Claude Sonnet 5.5",
+                    sub: "1M · баланс · $$",
+                  },
+                  {
+                    id: "r-gpt5",
+                    tile: tile("success", "O"),
+                    name: "GPT-5",
+                    sub: "400K · $$$",
+                    tag: { label: "рассуждения", tone: "reason" },
+                  },
+                ],
+              },
+              {
+                title: "Anthropic",
+                items: [
+                  {
+                    id: "a-opus",
+                    tile: tile("danger", "A"),
+                    name: "Claude Opus 5.5",
+                    sub: "1M · медленнее · $$$",
+                    tag: { label: "рассуждения", tone: "reason" },
+                  },
+                  {
+                    id: "a-sonnet",
+                    tile: tile("danger", "A"),
+                    name: "Claude Sonnet 5.5",
+                    sub: "1M · баланс · $$",
+                  },
+                  {
+                    id: "a-haiku",
+                    tile: tile("danger", "A"),
+                    name: "Claude Haiku 5.5",
+                    sub: "200K · быстрая · $",
+                    tag: { label: "быстрая", tone: "fast" },
+                  },
+                ],
+              },
+            ],
+            moreAction: { label: "Показать больше", onClick: noop },
+            configureAction: { label: "Настроить модель", onClick: noop },
+          },
+          "sonnet-selected": {
+            ariaLabel: "Модель ответа, выбрана Claude Sonnet 5.5",
+            autoOption: {
+              name: "Auto",
+              sub: "Модель подбирается под каждый запрос",
+              selected: false,
+              tile: autoTile,
+            },
+            models: [
+              quickModels[0],
+              Object.assign({}, quickModels[1], { selected: true }),
+              quickModels[2],
+            ],
+            allModelsAction: { label: "Все модели", onClick: noop },
+            thinkingToggle: { label: "Расширенное мышление", checked: true, onChange: noop },
+          },
+          "catalog-query": {
+            mode: "catalog",
+            ariaLabel: "Каталог моделей, запрос sonnet, выбрана Claude Sonnet 5.5",
+            query: "sonnet",
+            onQueryChange: noop,
+            filters: catalogFilters,
+            groups: [
+              {
+                title: "Недавние",
+                items: [
+                  {
+                    id: "q-r-sonnet",
+                    tile: tile("danger", "A"),
+                    name: "Claude Sonnet 5.5",
+                    sub: "1M · баланс · $$",
+                    selected: true,
+                  },
+                ],
+              },
+              {
+                title: "Anthropic",
+                items: [
+                  {
+                    id: "q-a-sonnet",
+                    tile: tile("danger", "A"),
+                    name: "Claude Sonnet 5.5",
+                    sub: "1M · баланс · $$",
+                    selected: true,
+                  },
+                ],
+              },
+            ],
+            configureAction: { label: "Настроить модель", onClick: noop },
+          },
+        };
+        Object.keys(shots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (!el) return;
+          RD.createRoot(el).render(h(L.ModelPicker, shots[id]));
+        });
+      })();
+    </script>
   </body>
 </html>

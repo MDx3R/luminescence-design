@@ -39,72 +39,34 @@
   <body>
     <div class="showcase-row">
       <div class="showcase-item">
-        <div data-shot="sm">
-          <span class="ico-sm">
-            <svg
-              class="icon"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-12)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m9 18 6-6-6-6" />
-            </svg>
-          </span>
-        </div>
+        <div data-shot="sm"></div>
         <span class="showcase-cap">sm (12)</span>
       </div>
       <div class="showcase-item">
-        <div data-shot="md">
-          <span class="ico-md">
-            <svg
-              class="icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-              />
-            </svg>
-          </span>
-        </div>
+        <div data-shot="md"></div>
         <span class="showcase-cap">md (16)</span>
       </div>
       <div class="showcase-item">
-        <div data-shot="lg">
-          <span class="ico-lg">
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-              />
-            </svg>
-          </span>
-        </div>
+        <div data-shot="lg"></div>
         <span class="showcase-cap">lg (18)</span>
       </div>
     </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var shots = {
+          sm: { size: "sm", name: "chevron-right", wrapped: true },
+          md: { size: "md", name: "folder", wrapped: true },
+          lg: { size: "lg", name: "folder", wrapped: true },
+        };
+        Object.keys(shots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (!el) return;
+          RD.createRoot(el).render(h(L.Icon, shots[id]));
+        });
+      })();
+    </script>
   </body>
 </html>

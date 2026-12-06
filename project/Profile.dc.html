@@ -5,6 +5,7 @@
     <title>Профиль</title>
     <script src="./support.js"></script>
     <link rel="stylesheet" href="ds/luminescence/components/bundle.css" />
+    <script src="ds/luminescence/components/bundle.js"></script>
   </head>
   <body>
     <x-dc>
@@ -496,292 +497,10 @@
       </helmet>
       <div class="app-shell" onKeyDown="{{onKey}}" tabindex="-1">
         <!-- ТУЛБАР -->
-        <nav class="rail app-rail" aria-label="Основные разделы">
-          <div class="rail-brand">
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Главная"
-              aria-label="Главная"
-              aria-pressed="false"
-            >
-              <span class="rail-logo"></span>
-            </button>
-          </div>
-          <div class="rail-nav">
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Папки и чаты"
-              aria-label="Папки и чаты"
-              aria-pressed="false"
-            >
-              <svg
-                class="icon"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-18)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-                />
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Мои агенты"
-              aria-label="Мои агенты"
-              aria-pressed="false"
-            >
-              <svg
-                class="icon"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-18)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Библиотека агентов"
-              aria-label="Библиотека агентов"
-              aria-pressed="false"
-            >
-              <svg
-                class="icon"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-18)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <rect width="7" height="7" x="3" y="3" rx="1"></rect>
-                <rect width="7" height="7" x="14" y="3" rx="1"></rect>
-                <rect width="7" height="7" x="14" y="14" rx="1"></rect>
-                <rect width="7" height="7" x="3" y="14" rx="1"></rect>
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Источники"
-              aria-label="Источники"
-              aria-pressed="false"
-            >
-              <svg
-                class="icon"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-18)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 7v14"></path>
-                <path
-                  d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-                ></path>
-              </svg>
-            </button>
-          </div>
-          <div class="rail-foot">
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Настройки"
-              aria-label="Настройки"
-              aria-pressed="false"
-            >
-              <svg
-                class="icon"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-18)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
-                ></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-            </button>
-            <span class="pop-anchor">
-              <button
-                type="button"
-                onClick="{{toggleAcct}}"
-                class="icon-btn icon-btn-toolbar is-on tip tip-r"
-                data-tip="Аккаунт"
-                aria-label="Аккаунт"
-                aria-haspopup="menu"
-                aria-expanded="{{acctOpen}}"
-              >
-                <span
-                  class="prof-avatar-tile prof-avatar-tile-md"
-                  aria-hidden="true"
-                  style="--av-bg: {{me.tint}}; --av-fg: {{me.hue}}"
-                >
-                  <sc-if value="{{me.isLetter}}" hint-placeholder-val="{{ false }}"
-                    >{{me.init}}</sc-if
-                  >
-                  <sc-if value="{{me.isGlyph}}" hint-placeholder-val="{{ true }}">
-                    <svg
-                      class="icon"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="var(--stroke-16)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="{{me.gd}}"></path>
-                    </svg>
-                  </sc-if>
-                  <sc-if value="{{me.isEmoji}}" hint-placeholder-val="{{ false }}">
-                    <span class="prof-avatar-emoji">{{me.emo}}</span>
-                  </sc-if>
-                  <sc-if value="{{me.isPhoto}}" hint-placeholder-val="{{ false }}">
-                    <img src="{{me.photoSrc}}" alt="" />
-                  </sc-if>
-                </span>
-              </button>
-              <sc-if value="{{acctOpen}}" hint-placeholder-val="{{ false }}">
-                <div class="pop-backdrop" onClick="{{toggleAcct}}"></div>
-                <div class="pop menu rail-acct-pop" role="menu" aria-label="Аккаунт">
-                  <div class="menu-account-head">
-                    <span
-                      class="prof-avatar-tile prof-avatar-tile-lg"
-                      aria-hidden="true"
-                      style="--av-bg: {{me.tint}}; --av-fg: {{me.hue}}"
-                    >
-                      <sc-if value="{{me.isLetter}}" hint-placeholder-val="{{ false }}"
-                        >{{me.init}}</sc-if
-                      >
-                      <sc-if value="{{me.isGlyph}}" hint-placeholder-val="{{ true }}">
-                        <svg
-                          class="icon"
-                          width="18"
-                          height="18"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-18)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="{{me.gd}}"></path>
-                        </svg>
-                      </sc-if>
-                      <sc-if value="{{me.isEmoji}}" hint-placeholder-val="{{ false }}">
-                        <span class="prof-avatar-emoji">{{me.emo}}</span>
-                      </sc-if>
-                      <sc-if value="{{me.isPhoto}}" hint-placeholder-val="{{ false }}">
-                        <img src="{{me.photoSrc}}" alt="" />
-                      </sc-if>
-                    </span>
-                    <span class="row-stack">
-                      <span class="menu-account-name">{{acctName}}</span>
-                      <span class="row-sub truncate">dmitry@example.com</span>
-                    </span>
-                    <span class="{{acctPlanCls}}">{{acctPlan}}</span>
-                  </div>
-                  <button type="button" onClick="{{acctProfile}}" class="row" role="menuitem">
-                    <svg
-                      class="icon"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="var(--stroke-16)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <circle cx="12" cy="8.5" r="3.5"></circle>
-                      <path d="M5 19.5a7 7 0 0 1 14 0"></path>
-                    </svg>
-                    <span class="row-title">Профиль</span>
-                  </button>
-                  <sc-if value="{{acctCanUp}}" hint-placeholder-val="{{ true }}">
-                    <button type="button" onClick="{{acctUpgrade}}" class="row" role="menuitem">
-                      <svg
-                        class="icon"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-16)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"
-                        ></path>
-                      </svg>
-                      <span class="row-title">Улучшить тариф</span>
-                    </button>
-                  </sc-if>
-                  <hr class="divider" />
-                  <button type="button" onClick="{{acctLogout}}" class="row" role="menuitem">
-                    <svg
-                      class="icon"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="var(--stroke-16)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M14 4h3.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14"></path>
-                      <path d="M10 8l-4 4 4 4"></path>
-                      <path d="M6 12h9"></path>
-                    </svg>
-                    <span class="row-title">Выйти</span>
-                  </button>
-                </div>
-              </sc-if>
-            </span>
-          </div>
-        </nav>
+        <x-import
+          component-from-global-scope="Luminescence.Rail"
+          dc-props="{{railProps}}"
+        ></x-import>
 
         <!-- ПРОФИЛЬ: одна страница — кто вы, лимиты и общие настройки слева, статистика и активность справа -->
         <main class="app-main is-bg" aria-label="Профиль">
@@ -850,137 +569,10 @@
                   </button>
                   <sc-if value="{{mp.open}}" hint-placeholder-val="{{ false }}">
                     <div class="pop-backdrop" onClick="{{mp.close}}"></div>
-                    <div role="dialog" aria-label="Иконка" class="pop icon-picker prof-icon-picker">
-                      <div class="seg text" role="tablist">
-                        <sc-for list="{{mp.modes}}" as="m" hint-placeholder-count="3">
-                          <button
-                            type="button"
-                            onClick="{{m.pick}}"
-                            class="{{m.cls}}"
-                            role="tab"
-                            aria-selected="{{m.on}}"
-                          >
-                            {{m.l}}
-                          </button>
-                        </sc-for>
-                      </div>
-                      <sc-if value="{{mp.mLetter}}" hint-placeholder-val="{{ false }}">
-                        <input
-                          class="field-control"
-                          value="{{mp.letters}}"
-                          onChange="{{mp.onLetters}}"
-                          maxlength="2"
-                          aria-label="Одна или две буквы"
-                        />
-                      </sc-if>
-                      <sc-if value="{{mp.mGlyph}}" hint-placeholder-val="{{ true }}">
-                        <div class="icon-picker-grid" role="radiogroup" aria-label="Знак">
-                          <sc-for list="{{mp.glyphs}}" as="gx" hint-placeholder-count="24">
-                            <button
-                              type="button"
-                              onClick="{{gx.pick}}"
-                              class="{{gx.cls}} tip tip-t"
-                              data-tip="{{gx.l}}"
-                              role="radio"
-                              aria-checked="{{gx.on}}"
-                              aria-label="{{gx.l}}"
-                            >
-                              <svg
-                                class="icon"
-                                width="18"
-                                height="18"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="var(--stroke-18)"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <path d="{{gx.gd}}"></path>
-                              </svg>
-                            </button>
-                          </sc-for>
-                        </div>
-                      </sc-if>
-                      <sc-if value="{{mp.mEmoji}}" hint-placeholder-val="{{ false }}">
-                        <div class="icon-picker-grid" role="radiogroup" aria-label="Эмодзи">
-                          <sc-for list="{{mp.emojis}}" as="ex" hint-placeholder-count="24">
-                            <button
-                              type="button"
-                              onClick="{{ex.pick}}"
-                              class="{{ex.cls}}"
-                              role="radio"
-                              aria-checked="{{ex.on}}"
-                              aria-label="{{ex.e}}"
-                            >
-                              {{ex.e}}
-                            </button>
-                          </sc-for>
-                        </div>
-                      </sc-if>
-                      <sc-if value="{{mp.mPhoto}}" hint-placeholder-val="{{ false }}">
-                        <sc-if value="{{mp.noPhoto}}" hint-placeholder-val="{{ true }}">
-                          <button type="button" onClick="{{mp.upload}}" class="ipk-drop">
-                            <svg
-                              class="icon"
-                              width="18"
-                              height="18"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="var(--muted)"
-                              stroke-width="var(--stroke-18)"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="M12 16V4M7 9l5-5 5 5"></path>
-                              <path
-                                d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"
-                              ></path>
-                            </svg>
-                            <span class="ipk-drop-stack">
-                              <span class="ipk-drop-title">Загрузить фото</span>
-                              <span class="ipk-drop-sub">или перетащите сюда · JPG, PNG</span>
-                            </span>
-                          </button>
-                        </sc-if>
-                        <sc-if value="{{mp.hasPhoto}}" hint-placeholder-val="{{ false }}">
-                          <div class="prof-photo-row">
-                            <img src="{{mp.photoSrc}}" alt="" class="prof-photo-thumb" />
-                            <button
-                              type="button"
-                              onClick="{{mp.upload}}"
-                              class="btn btn-line btn-sm"
-                            >
-                              Заменить
-                            </button>
-                            <button
-                              type="button"
-                              onClick="{{mp.removePhoto}}"
-                              class="btn btn-danger btn-sm"
-                            >
-                              Убрать
-                            </button>
-                          </div>
-                        </sc-if>
-                      </sc-if>
-                      <sc-if value="{{mp.showHues}}" hint-placeholder-val="{{ true }}">
-                        <hr class="divider" />
-                        <div class="icon-picker-hues" role="radiogroup" aria-label="Цвет">
-                          <sc-for list="{{mp.hues}}" as="h" hint-placeholder-count="8">
-                            <button
-                              type="button"
-                              onClick="{{h.pick}}"
-                              class="{{h.cls}}"
-                              role="radio"
-                              aria-checked="{{h.on}}"
-                              aria-label="{{h.l}}"
-                            ></button>
-                          </sc-for>
-                        </div>
-                      </sc-if>
-                    </div>
+                    <x-import
+                      component-from-global-scope="Luminescence.IconPicker"
+                      dc-props="{{mpIconPickerProps}}"
+                    ></x-import>
                   </sc-if>
                 </div>
 
@@ -989,28 +581,10 @@
                     <div class="prof-name-row">
                       <sc-if value="{{nameView}}" hint-placeholder-val="{{ true }}">
                         <h1 class="prof-name">{{name}}</h1>
-                        <button
-                          type="button"
-                          onClick="{{editName}}"
-                          class="icon-btn icon-btn-sm tip tip-t"
-                          data-tip="Изменить имя"
-                          aria-label="Изменить имя"
-                        >
-                          <svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"></path>
-                          </svg>
-                        </button>
+                        <x-import
+                          component-from-global-scope="Luminescence.IconButton"
+                          dc-props="{{editNameBtnProps}}"
+                        ></x-import>
                       </sc-if>
                       <sc-if value="{{nameEdit}}" hint-placeholder-val="{{ false }}">
                         <input
@@ -1021,35 +595,20 @@
                           autofocus="true"
                           aria-label="Имя"
                         />
-                        <button
-                          type="button"
-                          onClick="{{saveName}}"
-                          disabled="{{cantSave}}"
-                          class="icon-btn icon-btn-sm tip tip-t"
-                          data-tip="Сохранить · Enter"
-                          aria-label="Сохранить"
-                        >
-                          <svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="var(--accent-ink)"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="m5 12 4.5 4.5L19 7"></path>
-                          </svg>
-                        </button>
+                        <x-import
+                          component-from-global-scope="Luminescence.IconButton"
+                          dc-props="{{saveNameBtnProps}}"
+                        ></x-import>
                       </sc-if>
                     </div>
                     <div class="prof-email">dmitry@example.com</div>
                   </div>
                   <div class="prof-since">
-                    <span class="{{planChipCls}}">{{planName}}</span>С нами с октября 2025
+                    <x-import
+                      component-from-global-scope="Luminescence.Chip"
+                      dc-props="{{planChipProps}}"
+                    ></x-import
+                    >С нами с октября 2025
                   </div>
                 </div>
 
@@ -1069,9 +628,10 @@
                     </div>
                   </sc-for>
                   <div class="prof-renew">{{renew}}</div>
-                  <button type="button" onClick="{{openUp}}" class="{{upCls}} prof-up-btn">
-                    {{upLabel}}
-                  </button>
+                  <x-import
+                    component-from-global-scope="Luminescence.Button"
+                    dc-props="{{upBtnProps}}"
+                  ></x-import>
                 </div>
 
                 <hr class="divider" />
@@ -1136,42 +696,10 @@
                             </svg>
                           </button>
                           <sc-if value="{{s.open}}" hint-placeholder-val="{{ false }}">
-                            <div class="pop-backdrop" onClick="{{closeSel}}"></div>
-                            <div
-                              class="pop menu prof-sel-pop"
-                              role="listbox"
-                              aria-label="{{s.label}}"
-                            >
-                              <sc-for list="{{s.opts}}" as="o" hint-placeholder-count="2">
-                                <button
-                                  type="button"
-                                  onClick="{{o.pick}}"
-                                  class="row"
-                                  role="option"
-                                  aria-selected="{{o.on}}"
-                                >
-                                  <span class="row-title">{{o.l}}</span>
-                                  <sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}">
-                                    <span class="picker-check">
-                                      <svg
-                                        class="icon"
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                      >
-                                        <path d="m5 12 4.5 4.5L19 7"></path>
-                                      </svg>
-                                    </span>
-                                  </sc-if>
-                                </button>
-                              </sc-for>
-                            </div>
+                            <x-import
+                              component-from-global-scope="Luminescence.Menu"
+                              dc-props="{{s.menuProps}}"
+                            ></x-import>
                           </sc-if>
                         </span>
                       </div>
@@ -1179,16 +707,10 @@
                     <sc-for list="{{sws}}" as="w" hint-placeholder-count="2">
                       <div class="prof-srow">
                         <span class="lab">{{w.label}}</span>
-                        <button
-                          type="button"
-                          onClick="{{w.toggle}}"
-                          class="switch-row"
-                          role="switch"
-                          aria-checked="{{w.on}}"
-                          aria-label="{{w.label}}"
-                        >
-                          <span class="{{w.cls}}"></span>
-                        </button>
+                        <x-import
+                          component-from-global-scope="Luminescence.Switch"
+                          dc-props="{{w.switchProps}}"
+                        ></x-import>
                       </div>
                     </sc-for>
                   </div>
@@ -1201,317 +723,50 @@
                     <span>Активность</span>
                     <span class="prof-hcap-meta">{{actSum}}</span>
                   </div>
-                  <div class="act-card act-card-full">
-                    <div class="act-body">
-                      <div class="act-days">
-                        <span>Пн</span><span></span><span>Ср</span><span></span><span>Пт</span
-                        ><span></span><span></span>
-                      </div>
-                      <div>
-                        <div class="act-months">
-                          <sc-for list="{{months}}" as="m" hint-placeholder-count="52">
-                            <span>{{m}}</span>
-                          </sc-for>
-                        </div>
-                        <div class="act-grid" role="img" aria-label="Активность за год">
-                          <sc-for list="{{cells}}" as="c" hint-placeholder-count="20">
-                            <span class="{{c.cls}}" data-tip="{{c.tip}}"></span>
-                          </sc-for>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="act-legend">
-                      <span class="act-legend-label">Меньше</span>
-                      <span class="act-cell is-l0"></span>
-                      <span class="act-cell is-l1"></span>
-                      <span class="act-cell is-l2"></span>
-                      <span class="act-cell is-l3"></span>
-                      <span class="act-cell is-l4"></span>
-                      <span class="act-legend-label">Больше</span>
-                    </div>
-                  </div>
+                  <x-import
+                    component-from-global-scope="Luminescence.Activity"
+                    dc-props="{{activityProps}}"
+                  ></x-import>
                 </section>
 
                 <section class="prof-section" aria-label="Статистика">
                   <div class="prof-hcap prof-hcap-row">
                     <span>Статистика</span>
-                    <div class="seg is-auto" role="tablist">
-                      <sc-for list="{{periods}}" as="p" hint-placeholder-count="2">
-                        <button
-                          type="button"
-                          onClick="{{p.pick}}"
-                          class="{{p.cls}}"
-                          role="tab"
-                          aria-selected="{{p.on}}"
-                        >
-                          {{p.l}}
-                        </button>
-                      </sc-for>
-                    </div>
+                    <x-import
+                      component-from-global-scope="Luminescence.SegmentedControl"
+                      dc-props="{{periodSegProps}}"
+                    ></x-import>
                   </div>
-                  <div class="chart-stack">
+                  <x-import component-from-global-scope="Luminescence.Chart">
                     <div class="chart-kpis">
                       <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
-                        <div class="chart-card chart-kpi">
-                          <div class="chart-kpi-label">{{k.l}}</div>
-                          <div class="chart-kpi-val">
-                            <strong>{{k.v}}</strong><span>{{k.d}}</span>
-                          </div>
-                          <svg class="chart-spark" viewBox="0 0 160.5 24" aria-hidden="true">
-                            <path d="{{k.area}}" fill="var(--accent-tint)"></path>
-                            <path
-                              d="{{k.line}}"
-                              fill="none"
-                              stroke="var(--accent)"
-                              stroke-width="1.5"
-                              stroke-linejoin="round"
-                              stroke-linecap="round"
-                            ></path>
-                          </svg>
-                        </div>
+                        <x-import
+                          component-from-global-scope="Luminescence.Chart.Kpi"
+                          dc-props="{{k.kpiProps}}"
+                        ></x-import>
                       </sc-for>
                     </div>
-
                     <div class="chart-pair">
-                      <div class="chart-card">
-                        <div class="chart-head">
-                          <strong>Токены</strong><span>{{tokTotal}}</span>
-                        </div>
-                        <div class="chart-legend">
-                          <sc-for list="{{series}}" as="s" hint-placeholder-count="5">
-                            <span class="chart-lg-item">
-                              <span class="chart-swatch" style="--c: {{s.c}}"></span>{{s.n}}
-                            </span>
-                          </sc-for>
-                        </div>
-                        <div class="chart-fig">
-                          <div class="chart-axis prof-chart-axis">
-                            <sc-for list="{{ticks}}" as="t" hint-placeholder-count="3">
-                              <span class="prof-tick-label" style="--y: {{t.y}}">{{t.l}}</span>
-                            </sc-for>
-                          </div>
-                          <div class="chart-plot">
-                            <div class="chart-grid">
-                              <div class="chart-grid-mid" aria-hidden="true"></div>
-                              <svg viewBox="0 0 458 140" aria-hidden="true">
-                                <path
-                                  d="{{ln.p4}}"
-                                  fill="none"
-                                  stroke="var(--line-check)"
-                                  stroke-width="1.75"
-                                  stroke-linejoin="round"
-                                  stroke-linecap="round"
-                                ></path>
-                                <path
-                                  d="{{ln.p3}}"
-                                  fill="none"
-                                  stroke="var(--chart-6)"
-                                  stroke-width="2"
-                                  stroke-linejoin="round"
-                                  stroke-linecap="round"
-                                ></path>
-                                <path
-                                  d="{{ln.p2}}"
-                                  fill="none"
-                                  stroke="var(--chart-5)"
-                                  stroke-width="2"
-                                  stroke-linejoin="round"
-                                  stroke-linecap="round"
-                                ></path>
-                                <path
-                                  d="{{ln.p1}}"
-                                  fill="none"
-                                  stroke="var(--chart-4)"
-                                  stroke-width="2"
-                                  stroke-linejoin="round"
-                                  stroke-linecap="round"
-                                ></path>
-                                <path
-                                  d="{{ln.p0}}"
-                                  fill="none"
-                                  stroke="var(--chart-1)"
-                                  stroke-width="2"
-                                  stroke-linejoin="round"
-                                  stroke-linecap="round"
-                                ></path>
-                              </svg>
-                              <div class="prof-hcols">
-                                <sc-for list="{{hcols}}" as="b" hint-placeholder-count="30">
-                                  <div class="hcol tip tip-t" data-tip="{{b.tip}}"></div>
-                                </sc-for>
-                              </div>
-                            </div>
-                            <div class="chart-xs">
-                              <sc-for list="{{hcols}}" as="b" hint-placeholder-count="30">
-                                <span class="prof-chart-x">{{b.x}}</span>
-                              </sc-for>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="chart-card">
-                        <div class="chart-head"><strong>По агентам</strong></div>
-                        <div class="chart-bars">
-                          <sc-for list="{{byPreset}}" as="p" hint-placeholder-count="5">
-                            <div class="chart-bar-item">
-                              <div class="chart-bar-row">
-                                <span class="chart-swatch" style="--c: {{p.c}}"></span>
-                                <span class="chart-bar-name">{{p.n}}</span>
-                                <span class="chart-bar-val">{{p.v}}</span>
-                              </div>
-                              <div class="chart-track">
-                                <span
-                                  class="chart-track-fill"
-                                  style="--w: {{p.pct}}; --c: {{p.c}}"
-                                ></span>
-                              </div>
-                            </div>
-                          </sc-for>
-                        </div>
-                      </div>
+                      <x-import
+                        component-from-global-scope="Luminescence.Chart.Card"
+                        dc-props="{{tokCardProps}}"
+                      ></x-import>
+                      <x-import
+                        component-from-global-scope="Luminescence.Chart.Card"
+                        dc-props="{{byPresetCardProps}}"
+                      ></x-import>
                     </div>
-
                     <div class="chart-two">
-                      <div class="chart-card">
-                        <div class="chart-head">
-                          <strong>По моделям</strong><span>{{tokTotal}}</span>
-                        </div>
-                        <div class="chart-bars">
-                          <sc-for list="{{byModel}}" as="m" hint-placeholder-count="3">
-                            <div class="chart-bar-item">
-                              <div class="chart-bar-row">
-                                <sc-if value="{{m.auto}}" hint-placeholder-val="{{ false }}">
-                                  <svg
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 24 24"
-                                    aria-hidden="true"
-                                  >
-                                    <defs>
-                                      <radialGradient id="qa-m">
-                                        <stop
-                                          offset="0"
-                                          stop-color="var(--accent-glow)"
-                                          stop-opacity=".55"
-                                        ></stop>
-                                        <stop
-                                          offset="1"
-                                          stop-color="var(--accent)"
-                                          stop-opacity="0"
-                                        ></stop>
-                                      </radialGradient>
-                                    </defs>
-                                    <circle cx="12" cy="12" r="11" fill="url(#qa-m)"></circle>
-                                    <path
-                                      d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                                      fill="var(--accent)"
-                                      stroke="var(--accent)"
-                                      stroke-width="var(--stroke-16)"
-                                      stroke-linejoin="round"
-                                    ></path>
-                                    <circle
-                                      cx="12.3"
-                                      cy="11.8"
-                                      r="3.2"
-                                      fill="var(--accent)"
-                                    ></circle>
-                                  </svg>
-                                </sc-if>
-                                <span class="{{m.nameCls}}">{{m.n}}</span>
-                                <span class="chart-bar-val">{{m.v}}</span>
-                              </div>
-                              <sc-if value="{{m.plain}}" hint-placeholder-val="{{ true }}">
-                                <div class="chart-track">
-                                  <span
-                                    class="chart-track-fill"
-                                    style="--w: {{m.pct}}; --c: var(--chart-2)"
-                                  ></span>
-                                </div>
-                              </sc-if>
-                              <sc-if value="{{m.auto}}" hint-placeholder-val="{{ false }}">
-                                <div class="chart-split" style="--w: {{m.pct}}">
-                                  <sc-for list="{{m.split}}" as="x" hint-placeholder-count="4">
-                                    <span
-                                      class="tip tip-t"
-                                      data-tip="{{x.tip}}"
-                                      style="--f: {{x.flex}}; --c: {{x.c}}"
-                                    ></span>
-                                  </sc-for>
-                                </div>
-                                <div class="chart-capline">{{m.cap}}</div>
-                              </sc-if>
-                            </div>
-                          </sc-for>
-                        </div>
-                      </div>
-
-                      <div class="chart-card">
-                        <div class="chart-head">
-                          <strong>Запуски агентов</strong><span>{{runTotal}}</span>
-                        </div>
-                        <div class="chart-run">
-                          <sc-for list="{{runParts}}" as="r" hint-placeholder-count="3">
-                            <span style="--w: {{r.pct}}; --c: {{r.c}}"></span>
-                          </sc-for>
-                        </div>
-                        <div class="chart-run-lg">
-                          <sc-for list="{{runParts}}" as="r" hint-placeholder-count="3">
-                            <sc-if value="{{r.ok}}" hint-placeholder-val="{{ true }}">
-                              <span>
-                                <svg
-                                  class="icon is-ok"
-                                  width="12"
-                                  height="12"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  stroke-width="var(--stroke-12)"
-                                  stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  aria-hidden="true"
-                                >
-                                  <path d="m5 12 4.5 4.5L19 7"></path>
-                                </svg>
-                                {{r.n}} <em>{{r.v}}</em>
-                              </span>
-                            </sc-if>
-                            <sc-if value="{{r.err}}" hint-placeholder-val="{{ false }}">
-                              <span>
-                                <svg
-                                  class="icon is-err"
-                                  width="12"
-                                  height="12"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  stroke-width="var(--stroke-12)"
-                                  stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  aria-hidden="true"
-                                >
-                                  <circle cx="12" cy="12" r="8.5"></circle>
-                                  <path d="M12 8v4.5"></path>
-                                  <path d="M12 16h.01"></path>
-                                </svg>
-                                {{r.n}} <em>{{r.v}}</em>
-                              </span>
-                            </sc-if>
-                            <sc-if value="{{r.stop}}" hint-placeholder-val="{{ false }}">
-                              <span class="chart-stop-item">{{r.n}} <em>{{r.v}}</em></span>
-                            </sc-if>
-                          </sc-for>
-                        </div>
-                        <div class="chart-rule"></div>
-                        <sc-for list="{{runFacts}}" as="f" hint-placeholder-count="3">
-                          <div class="chart-fact">
-                            <span>{{f.l}}</span>
-                            <b>{{f.v}}</b>
-                          </div>
-                        </sc-for>
-                      </div>
+                      <x-import
+                        component-from-global-scope="Luminescence.Chart.Card"
+                        dc-props="{{byModelCardProps}}"
+                      ></x-import>
+                      <x-import
+                        component-from-global-scope="Luminescence.Chart.Card"
+                        dc-props="{{runsCardProps}}"
+                      ></x-import>
                     </div>
-                  </div>
+                  </x-import>
                 </section>
               </div>
             </div>
@@ -1519,257 +774,17 @@
         </main>
 
         <sc-if value="{{upOpen}}" hint-placeholder-val="{{ false }}">
-          <div onClick="{{closeUp}}" class="dialog-backdrop">
-            <div
-              role="dialog"
-              aria-modal="true"
-              aria-label="Тарифы"
-              class="{{upBox}}"
-              onClick="{{stopProp}}"
-            >
-              <div class="{{upHdCls}}">
-                <sc-if value="{{stepPay}}" hint-placeholder-val="{{ false }}">
-                  <button
-                    type="button"
-                    onClick="{{backUp}}"
-                    class="icon-btn tip tip-b"
-                    data-tip="Назад"
-                    aria-label="Назад"
-                  >
-                    <svg
-                      class="icon"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="var(--stroke-16)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M19 12H5"></path>
-                      <path d="m11 6-6 6 6 6"></path>
-                    </svg>
-                  </button>
-                </sc-if>
-                <span class="dialog-title prof-modal-title">{{upTitle}}</span>
-                <sc-if value="{{stepPlans}}" hint-placeholder-val="{{ true }}">
-                  <div class="seg text prof-bill-seg" role="tablist" aria-label="Период оплаты">
-                    <sc-for list="{{bills}}" as="b" hint-placeholder-count="2">
-                      <button
-                        type="button"
-                        onClick="{{b.pick}}"
-                        class="{{b.cls}}"
-                        role="tab"
-                        aria-selected="{{b.on}}"
-                      >
-                        {{b.l}}
-                      </button>
-                    </sc-for>
-                  </div>
-                </sc-if>
-                <button
-                  type="button"
-                  onClick="{{closeUp}}"
-                  class="icon-btn tip tip-b"
-                  data-tip="Закрыть · Esc"
-                  aria-label="Закрыть"
-                >
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 7l10 10M17 7 7 17"></path>
-                  </svg>
-                </button>
-              </div>
-              <sc-if value="{{stepPlans}}" hint-placeholder-val="{{ true }}">
-                <div class="prof-plans-body">
-                  <div class="prof-plans-grid">
-                    <sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
-                      <div class="{{p.cls}}">
-                        <div class="prof-plan-head">
-                          <span class="prof-plan-name">{{p.name}}</span>
-                          <sc-if value="{{p.yours}}" hint-placeholder-val="{{ false }}">
-                            <div class="prof-plan-yours">Ваш тариф</div>
-                          </sc-if>
-                          <sc-if value="{{p.priced}}" hint-placeholder-val="{{ true }}">
-                            <div class="prof-plan-price">
-                              <sc-if value="{{p.struck}}" hint-placeholder-val="{{ false }}">
-                                <span class="prof-plan-was">{{p.was}}</span>
-                              </sc-if>
-                              {{p.now}}
-                            </div>
-                            <div class="prof-plan-sub">{{p.per}}</div>
-                          </sc-if>
-                          <sc-if value="{{p.org}}" hint-placeholder-val="{{ false }}">
-                            <div class="prof-plan-sub">Для организаций</div>
-                          </sc-if>
-                        </div>
-                        <div class="prof-plan-feats">
-                          <sc-for list="{{p.feats}}" as="f" hint-placeholder-count="4">
-                            <div class="prof-plan-feat">
-                              <svg
-                                class="icon"
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="var(--accent)"
-                                stroke-width="var(--stroke-16)"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <path d="m5 12 4.5 4.5L19 7"></path>
-                              </svg>
-                              <span>{{f}}</span>
-                            </div>
-                          </sc-for>
-                        </div>
-                        <div>
-                          <sc-if value="{{p.ink}}" hint-placeholder-val="{{ false }}">
-                            <button
-                              type="button"
-                              onClick="{{p.buy}}"
-                              class="btn btn-fill prof-plan-cta"
-                            >
-                              {{p.cta}}
-                            </button>
-                          </sc-if>
-                          <sc-if value="{{p.line}}" hint-placeholder-val="{{ false }}">
-                            <button
-                              type="button"
-                              onClick="{{p.buy}}"
-                              class="btn btn-line prof-plan-cta"
-                            >
-                              {{p.cta}}
-                            </button>
-                          </sc-if>
-                          <sc-if value="{{p.lead}}" hint-placeholder-val="{{ false }}">
-                            <button
-                              type="button"
-                              onClick="{{p.ask}}"
-                              class="btn btn-line prof-plan-cta"
-                            >
-                              Оставить заявку
-                            </button>
-                          </sc-if>
-                        </div>
-                      </div>
-                    </sc-for>
-                  </div>
-                  <sc-if value="{{isPaid}}" hint-placeholder-val="{{ false }}">
-                    <div class="prof-cancel-wrap">
-                      <button type="button" onClick="{{cancelSub}}" class="btn btn-quiet btn-sm">
-                        Отменить подписку
-                      </button>
-                    </div>
-                  </sc-if>
-                </div>
-              </sc-if>
-              <sc-if value="{{stepPay}}" hint-placeholder-val="{{ false }}">
-                <div class="prof-pay-body">
-                  <div class="seg text" role="tablist" aria-label="Период оплаты">
-                    <sc-for list="{{bills}}" as="b" hint-placeholder-count="2">
-                      <button
-                        type="button"
-                        onClick="{{b.pick}}"
-                        class="{{b.cls}}"
-                        role="tab"
-                        aria-selected="{{b.on}}"
-                      >
-                        {{b.l}}
-                      </button>
-                    </sc-for>
-                  </div>
-                  <div class="prof-pay-lines">
-                    <sc-if value="{{payYear}}" hint-placeholder-val="{{ false }}">
-                      <div class="prof-pay-row">
-                        <span class="prof-pay-label">{{payName}} · год</span>
-                        <span class="prof-pay-val">{{payList}}</span>
-                      </div>
-                      <div class="prof-pay-row">
-                        <span class="prof-pay-label">Скидка −20%</span>
-                        <span class="prof-pay-val">{{paySaveText}}</span>
-                      </div>
-                    </sc-if>
-                    <sc-if value="{{payMonthOn}}" hint-placeholder-val="{{ true }}">
-                      <div class="prof-pay-row">
-                        <span class="prof-pay-label">{{payName}} · месяц</span>
-                        <span class="prof-pay-val">{{payMonth}}</span>
-                      </div>
-                    </sc-if>
-                    <hr class="divider" />
-                    <div class="prof-pay-total">
-                      <span class="prof-pay-label">Итого сегодня</span>
-                      <span class="prof-pay-val">{{payTotal}}</span>
-                    </div>
-                  </div>
-                  <button type="button" onClick="{{pay}}" class="btn btn-fill prof-pay-btn">
-                    Перейти к оплате
-                  </button>
-                </div>
-              </sc-if>
-            </div>
-          </div>
+          <x-import
+            component-from-global-scope="Luminescence.Dialog"
+            dc-props="{{upDialogProps}}"
+          ></x-import>
         </sc-if>
 
         <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
-          <div class="toast screen-toast" role="status">
-            <sc-if value="{{toastOk}}" hint-placeholder-val="{{ true }}">
-              <span class="ok">
-                <svg
-                  class="icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M20 6 9 17l-5-5"></path>
-                </svg>
-              </span>
-            </sc-if>
-            <sc-if value="{{toastBad}}" hint-placeholder-val="{{ false }}">
-              <span class="no">
-                <svg
-                  class="icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M18 6 6 18"></path>
-                  <path d="m6 6 12 12"></path>
-                </svg>
-              </span>
-            </sc-if>
-            {{toast}}
-            <sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}">
-              <button type="button" onClick="{{undo}}" class="btn btn-quiet btn-sm">
-                Отменить
-              </button>
-            </sc-if>
-          </div>
+          <x-import
+            component-from-global-scope="Luminescence.Toast"
+            dc-props="{{toastProps}}"
+          ></x-import>
         </sc-if>
       </div>
     </x-dc>
@@ -1925,6 +940,9 @@
 
         renderVals() {
           const st = this.state;
+          const R = window.React;
+          const h = R.createElement;
+          const L = window.Luminescence;
           const save = () => { const n = st.draftName.trim(); if (!n) return; this.setState({ name: n, editing: false }); this.flash('Имя изменено'); };
           const cancel = () => this.setState({ editing: false });
           const P = PLANS.find((p) => p.k === st.plan);
@@ -1941,7 +959,7 @@
             if (p.agents !== cur.agents) lines.push(p.agents ? 'Параллельные агенты' : 'Без параллельных агентов');
             return lines.length ? lines : own(p);
           };
-          const L = LIMITS[st.plan];
+          const L_LIM = LIMITS[st.plan];
           const used = [1284, 8, 0.6];
           const usageRow = (l, u, lim, unit) => {
             const pct = Math.min(100, Math.round(u / lim * 100));
@@ -1954,26 +972,303 @@
           const payListN = pay && pay.m ? pay.m * 12 : 0;
           const paySaveN = pay && pay.m ? pay.m * 12 - disc(pay.m) * 12 : 0;
           const payYearN = pay && pay.m ? disc(pay.m) * 12 : 0;
+          const me = iconVals(st.me, st.name);
+          const mp = iconPicker(st.me, (x) => this.setState({ me: { ...this.state.me, ...x } }), { name: st.name, photo: true, open: st.mpOpen, setOpen: (v) => this.setState({ mpOpen: v }) });
+
+          const avatarTile = (sz, iconPx) => h(
+            'span',
+            {
+              className: 'prof-avatar-tile prof-avatar-tile-' + sz,
+              'aria-hidden': 'true',
+              style: { '--av-bg': me.tint, '--av-fg': me.hue }
+            },
+            me.isLetter ? me.init : null,
+            me.isGlyph ? h('svg', { className: 'icon', width: iconPx, height: iconPx, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 'var(--stroke-' + iconPx + ')', strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' }, h('path', { d: me.gd })) : null,
+            me.isEmoji ? h('span', { className: 'prof-avatar-emoji' }, me.emo) : null,
+            me.isPhoto ? h('img', { src: me.photoSrc, alt: '' }) : null
+          );
+
+          const acctItems = [
+            { id: 'profile', icon: 'circle-user', title: 'Профиль', onClick: () => this.setState({ acct: false }) }
+          ];
+          if (st.plan === 'free') {
+            acctItems.push({ id: 'upgrade', icon: 'sparkles', title: 'Улучшить тариф', onClick: () => this.setState({ acct: false, up: 'plans' }) });
+          }
+          acctItems.push({ type: 'divider' });
+          acctItems.push({ id: 'logout', icon: 'log-out', title: 'Выйти', onClick: () => { this.setState({ acct: false }); this.flash('Вы вышли из аккаунта'); } });
+
+          const railProps = {
+            shell: true,
+            ariaLabel: 'Основные разделы',
+            brand: h(L.IconButton, { size: 'toolbar', label: 'Главная', tip: 'Главная', tipPos: 'r', 'aria-pressed': 'false' }, h('span', { className: 'rail-logo', 'aria-hidden': 'true' })),
+            footer: [
+              h(L.IconButton, { key: 'settings', size: 'toolbar', icon: 'settings', label: 'Настройки', tip: 'Настройки', tipPos: 'r', 'aria-pressed': 'false' }),
+              h('span', { key: 'acct', className: 'pop-anchor' },
+                h(L.IconButton, {
+                  size: 'toolbar',
+                  active: true,
+                  label: 'Аккаунт',
+                  tip: 'Аккаунт',
+                  tipPos: 'r',
+                  'aria-haspopup': 'menu',
+                  'aria-expanded': String(st.acct),
+                  onClick: () => this.setState({ acct: !st.acct })
+                }, avatarTile('md', 16)),
+                st.acct ? h(L.Menu, {
+                  backdrop: true,
+                  onClose: () => this.setState({ acct: false }),
+                  className: 'rail-acct-pop',
+                  ariaLabel: 'Аккаунт',
+                  account: {
+                    avatar: avatarTile('lg', 18),
+                    name: st.name,
+                    email: 'dmitry@example.com',
+                    plan: P.name,
+                    paid: st.plan !== 'free'
+                  },
+                  items: acctItems
+                }) : null
+              )
+            ],
+            children: [
+              h(L.IconButton, { key: 'folders', size: 'toolbar', icon: 'folder', label: 'Папки и чаты', tip: 'Папки и чаты', tipPos: 'r', 'aria-pressed': 'false' }),
+              h(L.IconButton, { key: 'agents', size: 'toolbar', icon: 'agents', label: 'Мои агенты', tip: 'Мои агенты', tipPos: 'r', 'aria-pressed': 'false' }),
+              h(L.IconButton, { key: 'lib', size: 'toolbar', icon: 'layout-grid', label: 'Библиотека агентов', tip: 'Библиотека агентов', tipPos: 'r', 'aria-pressed': 'false' }),
+              h(L.IconButton, { key: 'src', size: 'toolbar', icon: 'sources', label: 'Источники', tip: 'Источники', tipPos: 'r', 'aria-pressed': 'false' })
+            ]
+          };
+
+          const toneOf = (t) => String(t || 'tone-accent').replace(/^tone-/, '');
+          const mpIconPickerProps = {
+            className: 'prof-icon-picker',
+            mode: mp.mLetter ? 'letter' : mp.mGlyph ? 'glyph' : mp.mEmoji ? 'emoji' : 'photo',
+            onModeChange: (m) => this.setState({ me: { ...this.state.me, k: m } }),
+            letter: mp.letters,
+            onLetterChange: (val, e) => mp.onLetters(e || { target: { value: val } }),
+            glyphs: Object.keys(IC_GLYPHS).map((g) => ({
+              name: g === 'book' ? 'book' : g === 'shield' ? 'shield-check' : g === 'compass' ? 'compass' : g === 'flask' ? 'flask-conical' : g === 'pen' ? 'pencil' : g === 'chart' ? 'chart-column' : g === 'globe' ? 'globe' : g === 'code' ? 'code' : g === 'lang' ? 'languages' : g === 'target' ? 'target' : g === 'bulb' ? 'lightbulb' : g === 'talk' ? 'comment' : g === 'sigma' ? 'sigma' : g === 'star' ? 'star' : g === 'calendar' ? 'calendar' : g === 'people' ? 'agents' : g === 'leaf' ? 'leaf' : g === 'music' ? 'music' : g === 'law' ? 'scale' : g === 'heart' ? 'heart' : g === 'cap' ? 'graduation-cap' : g === 'rocket' ? 'rocket' : g === 'folder' ? 'folder' : 'sparkles',
+              label: IC_GLYPHS[g][0],
+              tip: IC_GLYPHS[g][0]
+            })),
+            onGlyphSelect: (name) => {
+              const map = { book: 'book', 'shield-check': 'shield', compass: 'compass', 'flask-conical': 'flask', pencil: 'pen', 'chart-column': 'chart', globe: 'globe', code: 'code', languages: 'lang', target: 'target', lightbulb: 'bulb', comment: 'talk', sigma: 'sigma', star: 'star', calendar: 'calendar', agents: 'people', leaf: 'leaf', music: 'music', scale: 'law', heart: 'heart', 'graduation-cap': 'cap', rocket: 'rocket', folder: 'folder', sparkles: 'spark' };
+              const k = map[name];
+              const l = k && IC_GLYPHS[k] ? IC_GLYPHS[k][0] : null;
+              const found = l && mp.glyphs.find((x) => x.l === l);
+              if (found) found.pick();
+            },
+            emojis: IC_EMOJI,
+            selectedEmoji: me.emo,
+            onEmojiSelect: (em) => { const found = mp.emojis.find((x) => x.e === em); if (found) found.pick(); },
+            photoSrc: mp.hasPhoto ? mp.photoSrc : undefined,
+            onPhotoUpload: mp.upload,
+            onPhotoRemove: mp.removePhoto,
+            showHues: mp.showHues,
+            hues: IC_HUES.map((x) => toneOf(x[3])),
+            selectedHue: toneOf((IC_HUES[st.me.h || 0] || IC_HUES[0])[3]),
+            onHueSelect: (hue) => { const idx = IC_HUES.findIndex((x) => toneOf(x[3]) === hue); if (idx >= 0 && mp.hues[idx]) mp.hues[idx].pick(); }
+          };
+          const editNameBtnProps = { size: 'sm', icon: 'pencil', tip: 'Изменить имя', tipPos: 't', label: 'Изменить имя', onClick: () => this.setState({ editing: true, draftName: st.name }) };
+          const saveNameBtnProps = {
+            size: 'sm',
+            tip: 'Сохранить · Enter',
+            tipPos: 't',
+            label: 'Сохранить',
+            disabled: !st.draftName.trim(),
+            onClick: save,
+            children: h(L.Icon, { name: 'check', size: 'md', style: { color: 'var(--accent-ink)' } })
+          };
+          const planChipProps = { variant: 'plan', paid: st.plan !== 'free', children: P.name };
+          const upBtnProps = {
+            variant: st.plan === 'free' ? 'fill' : 'line',
+            className: 'prof-up-btn',
+            onClick: () => this.setState({ up: 'plans' }),
+            children: st.plan === 'free' ? 'Улучшить тариф' : 'Управлять подпиской'
+          };
+
+          const billsSegOpts = [
+            { value: 'month', label: 'Месяц' },
+            { value: 'year', label: 'Годовая · −20%' }
+          ];
+          const plansData = PLANS.map((p) => {
+            const cur = p.k === st.plan;
+            const priced = !p.org;
+            const struck = priced && year && p.m > 0;
+            return {
+              k: p.k,
+              name: p.name, yours: cur, priced, org: !!p.org, struck,
+              was: struck ? rub(p.m) : '',
+              now: !priced ? '' : (p.m === 0 ? '0 ₽' : rub(year ? disc(p.m) : p.m)),
+              per: p.m === 0 ? 'навсегда' : 'в месяц',
+              feats: cur ? own(p) : versus(p, P),
+              cls: 'chart-card prof-plan' + (p.k === 'pro' ? ' prof-plan-on' : ''),
+              ink: !cur && p.k === 'pro', line: !cur && p.k === 'plus', lead: !cur && !!p.org,
+              cta: p.k === 'pro' ? 'Перейти на Pro' : 'Перейти на Plus',
+              buy: () => this.setState({ payFor: p.k, up: 'pay' }),
+              ask: () => this.flash('Заявка оставлена')
+            };
+          });
+
+          const plansBody = h('div', { className: 'prof-plans-body' },
+            h('div', { className: 'prof-plans-grid' },
+              plansData.map((p) => h('div', { key: p.k, className: p.cls },
+                h('div', { className: 'prof-plan-head' },
+                  h('span', { className: 'prof-plan-name' }, p.name),
+                  p.yours ? h('div', { className: 'prof-plan-yours' }, 'Ваш тариф') : null,
+                  p.priced ? h(R.Fragment, null,
+                    h('div', { className: 'prof-plan-price' },
+                      p.struck ? h('span', { className: 'prof-plan-was' }, p.was) : null,
+                      p.now
+                    ),
+                    h('div', { className: 'prof-plan-sub' }, p.per)
+                  ) : null,
+                  p.org ? h('div', { className: 'prof-plan-sub' }, 'Для организаций') : null
+                ),
+                h('div', { className: 'prof-plan-feats' },
+                  p.feats.map((f, fi) => h('div', { key: fi, className: 'prof-plan-feat' },
+                    h(L.Icon, { name: 'check', size: 'md', style: { color: 'var(--accent)' } }),
+                    h('span', null, f)
+                  ))
+                ),
+                h('div', null,
+                  p.ink ? h(L.Button, { variant: 'fill', className: 'prof-plan-cta', onClick: p.buy }, p.cta) : null,
+                  p.line ? h(L.Button, { variant: 'line', className: 'prof-plan-cta', onClick: p.buy }, p.cta) : null,
+                  p.lead ? h(L.Button, { variant: 'line', className: 'prof-plan-cta', onClick: p.ask }, 'Оставить заявку') : null
+                )
+              ))
+            ),
+            (st.plan === 'plus' || st.plan === 'pro') ? h('div', { className: 'prof-cancel-wrap' },
+              h(L.Button, {
+                variant: 'quiet',
+                size: 'sm',
+                onClick: () => { const prev = st.plan; this.setState({ plan: 'free', up: null }); this.flash('Подписка отменена, Free с 1 декабря', () => this.setState({ plan: prev })); }
+              }, 'Отменить подписку')
+            ) : null
+          );
+
+          const payBody = pay ? h('div', { className: 'prof-pay-body' },
+            h(L.SegmentedControl, {
+              variant: 'text',
+              ariaLabel: 'Период оплаты',
+              value: st.bill,
+              onChange: (v) => this.setState({ bill: v }),
+              options: billsSegOpts
+            }),
+            h('div', { className: 'prof-pay-lines' },
+              year ? h(R.Fragment, null,
+                h('div', { className: 'prof-pay-row' },
+                  h('span', { className: 'prof-pay-label' }, pay.name + ' · год'),
+                  h('span', { className: 'prof-pay-val' }, rub(payListN))
+                ),
+                h('div', { className: 'prof-pay-row' },
+                  h('span', { className: 'prof-pay-label' }, 'Скидка −20%'),
+                  h('span', { className: 'prof-pay-val' }, '−' + rub(paySaveN))
+                )
+              ) : h('div', { className: 'prof-pay-row' },
+                h('span', { className: 'prof-pay-label' }, pay.name + ' · месяц'),
+                h('span', { className: 'prof-pay-val' }, pay.m ? rub(pay.m) : '')
+              ),
+              h('hr', { className: 'divider' }),
+              h('div', { className: 'prof-pay-total' },
+                h('span', { className: 'prof-pay-label' }, 'Итого сегодня'),
+                h('span', { className: 'prof-pay-val' }, rub(year ? payYearN : pay.m))
+              )
+            ),
+            h(L.Button, {
+              variant: 'fill',
+              className: 'prof-pay-btn',
+              onClick: () => { const k = st.payFor; this.setState({ payFor: null, up: null, plan: k }); this.flash('Подписка ' + PLANS.find((p) => p.k === k).name + ' оформлена'); }
+            }, 'Перейти к оплате')
+          ) : null;
+
+          const upDialogProps = {
+            open: !!st.up,
+            onClose: () => this.setState({ up: null, payFor: null }),
+            ariaLabel: 'Тарифы',
+            className: 'prof-modal ' + (st.up === 'pay' ? 'prof-modal-narrow' : 'prof-modal-wide'),
+            title: st.up === 'pay' && pay ? 'Оформление ' + pay.name : 'Тарифы',
+            onBack: st.up === 'pay' ? () => this.setState({ up: 'plans' }) : undefined,
+            headerExtra: st.up === 'plans' ? h(L.SegmentedControl, {
+              variant: 'text',
+              className: 'prof-bill-seg',
+              ariaLabel: 'Период оплаты',
+              value: st.bill,
+              onChange: (v) => this.setState({ bill: v }),
+              options: billsSegOpts
+            }) : null,
+            closable: true,
+            children: st.up === 'pay' ? payBody : plansBody
+          };
+
+          const toastProps = {
+            className: 'screen-toast',
+            tone: this.undoFn ? 'no' : 'ok',
+            actionLabel: this.undoFn ? 'Отменить' : undefined,
+            onAction: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); },
+            children: st.toast || ''
+          };
+
           return {
+            railProps,
+            mpIconPickerProps,
+            editNameBtnProps,
+            saveNameBtnProps,
+            planChipProps,
+            upBtnProps,
+            upDialogProps,
+            toastProps,
+            activityProps: {
+              full: true,
+              days: ['Пн', '', 'Ср', '', 'Пт', '', ''],
+              months: MONTH_ROW,
+              ariaLabel: 'Активность за год',
+              lessLabel: 'Меньше',
+              moreLabel: 'Больше',
+              cells: CELLS.map((c) => ({ level: lvl(c.n), tip: c.date + ' · ' + (c.n ? c.n + ' ' + word(c.n, 'действие', 'действия', 'действий') : 'нет активности') }))
+            },
+            periodSegProps: {
+              autoWidth: true,
+              value: st.period,
+              onChange: (v) => this.setState({ period: v }),
+              options: [{ value: 'd', label: '30 дней' }, { value: 'm', label: '12 месяцев' }]
+            },
             onKey: (e) => { if (e.key === 'Escape') this.setState({ openSel: null, up: null, payFor: null, editing: false, acct: false }); },
             init: st.name.trim()[0] || 'Д', name: st.name,
             nameView: !st.editing, nameEdit: st.editing,
-            editName: () => this.setState({ editing: true, draftName: st.name }),
             draftName: st.draftName, onName: (e) => this.setState({ draftName: e.target.value }),
             onNameKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); save(); } if (e.key === 'Escape') { e.stopPropagation(); cancel(); } },
-            saveName: save, cancelName: cancel, cantSave: !st.draftName.trim(),
             changePhoto: () => this.setState({ mpOpen: !st.mpOpen }),
-            me: iconVals(st.me, st.name),
-            mp: iconPicker(st.me, (x) => this.setState({ me: { ...this.state.me, ...x } }), { name: st.name, photo: true, open: st.mpOpen, setOpen: (v) => this.setState({ mpOpen: v }) }),
-            planName: P.name, planChipCls: st.plan === 'free' ? 'chip-plan' : 'chip-plan is-paid', acctPlanCls: st.plan === 'free' ? 'chip-plan' : 'chip-plan is-paid',
-            sels: SELS.map((s) => ({ label: s.label, value: st.sel[s.k], auto: st.sel[s.k] === 'Auto', open: st.openSel === s.k,
+            me,
+            mp,
+            sels: SELS.map((s) => ({
+              label: s.label,
+              value: st.sel[s.k],
+              auto: st.sel[s.k] === 'Auto',
+              open: st.openSel === s.k,
               toggle: () => this.setState({ openSel: st.openSel === s.k ? null : s.k }),
-              opts: s.opts.map((o) => ({ l: o, on: o === st.sel[s.k], pick: () => this.setState({ sel: { ...st.sel, [s.k]: o }, openSel: null }) })) })),
-            closeSel: () => this.setState({ openSel: null }),
-            sws: SWS.map((w) => ({ label: w.label, on: st.sw[w.k], cls: 'switch' + (st.sw[w.k] ? ' is-on' : ''), toggle: () => this.setState({ sw: { ...st.sw, [w.k]: !st.sw[w.k] } }) })),
-            acctOpen: st.acct, toggleAcct: () => this.setState({ acct: !st.acct }), acctInit: st.name.trim()[0] || 'Д', acctName: st.name, acctPlan: P.name, acctCanUp: st.plan === 'free',
-            acctProfile: () => this.setState({ acct: false }), acctUpgrade: () => this.setState({ acct: false, up: 'plans' }), acctLogout: () => { this.setState({ acct: false }); this.flash('Вы вышли из аккаунта'); },
-            periods: [['d', '30 дней'], ['m', '12 месяцев']].map(([k, l]) => ({ l, on: st.period === k, cls: st.period === k ? 'is-on' : '', pick: () => this.setState({ period: k }) })),
+              menuProps: {
+                role: 'listbox',
+                backdrop: true,
+                onClose: () => this.setState({ openSel: null }),
+                className: 'prof-sel-pop',
+                ariaLabel: s.label,
+                items: s.opts.map((o) => ({
+                  id: o,
+                  title: o,
+                  selected: o === st.sel[s.k],
+                  active: o === st.sel[s.k],
+                  onClick: () => this.setState({ sel: { ...st.sel, [s.k]: o }, openSel: null })
+                }))
+              }
+            })),
+            sws: SWS.map((w) => ({
+              label: w.label,
+              switchProps: {
+                checked: st.sw[w.k],
+                ariaLabel: w.label,
+                onChange: () => this.setState({ sw: { ...st.sw, [w.k]: !st.sw[w.k] } })
+              }
+            })),
             ...(() => {
               const B = BUCKETS[st.period], tot = B.reduce((a, b) => a + b.tot, 0);
               const toks = B.map((b) => b.tot), lines = toks.map((t, i) => Math.round(t / 46 * (0.8 + ((i * 37) % 10) / 25)));
@@ -1982,80 +1277,120 @@
               const per = st.period === 'd' ? 'к прошлым 30 дням' : 'к прошлому году';
               const totals = SERIES.map((s, si) => sum(B.map((b) => b.parts[si])));
               const top = Math.max(...totals);
+              const kpisList = [['Токены', fmtT(tot), '+18%', toks], ['Сгенерировано строк', fmtN(sum(lines)), '+9%', lines], ['Сообщения', fmtN(sum(msgs)), '+4%', msgs], ['Запуски агентов', fmtN(sum(runs)), '+31%', runs]]
+                .map(([l, v, d, s]) => {
+                  const sp = spark(s);
+                  return {
+                    l, v, d, ...sp, tip: d + ' ' + per,
+                    kpiProps: {
+                      label: l,
+                      value: [h('strong', { key: 'v' }, v), h('span', { key: 'd' }, d)],
+                      sparkline: h(
+                        'svg',
+                        { className: 'chart-spark', viewBox: '0 0 160.5 24', 'aria-hidden': 'true' },
+                        h('path', { d: sp.area, fill: 'var(--accent-tint)' }),
+                        h('path', { d: sp.line, fill: 'none', stroke: 'var(--accent)', strokeWidth: '1.5', strokeLinejoin: 'round', strokeLinecap: 'round' })
+                      )
+                    }
+                  };
+                });
+              const tokTotal = fmtT(tot) + (st.period === 'd' ? ' за 30 дней' : ' за 12 месяцев');
+              const series = SERIES.map((s) => ({ n: s.n, c: s.c }));
+              const nB = B.length, sm = (arr) => nB <= 12 ? arr : arr.map((v, i) => { const w = arr.slice(Math.max(0, i - 3), i + 4); return w.reduce((a, x) => a + x, 0) / w.length; });
+              const ser = SERIES.map((s, si) => sm(B.map((b) => b.parts[si])));
+              const ymax = niceMax(Math.max(...ser.flat()));
+              const pt = (i, v) => [(i + 0.5) / nB * 458, 140 - v / ymax * 140];
+              const poly = (vals) => { const P = vals.map((v, i) => pt(i, v)); return 'M' + P.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L'); };
+              const ln = Object.fromEntries(ser.map((v, i) => ['p' + i, poly(v)]));
+              const ticks = [0, 0.5, 1].map((f) => ({ y: Math.round(f * 100) + '%', l: f === 0 ? '0' : (ymax * f >= 1e6 ? String(+(ymax * f / 1e6).toFixed(2)).replace('.', ',') + ' млн' : Math.round(ymax * f / 1000) + ' тыс.'), c: f === 0 ? 'var(--line-control)' : 'var(--fill)' }));
+              const hcols = B.map((b) => { const lead = b.parts.indexOf(Math.max(...b.parts)); return { x: b.x, tip: b.date + ' · ' + fmtT(b.tot) + ' · больше всего ' + SERIES[lead].n }; });
+              const M = [{ n: 'Auto', s: 0.66, auto: true }, { n: 'Claude Opus 5.5 · вручную', s: 0.23 }, { n: 'Claude Haiku 5.5 · вручную', s: 0.11 }];
+              const AUTO = [['Sonnet', 0.62, 'var(--chart-1)'], ['Haiku', 0.22, 'var(--chart-3)'], ['Opus', 0.06, 'var(--chart-deep)'], ['другие', 0.10, 'var(--line-check)']];
+              const byModel = M.map((m) => ({
+                n: m.n, auto: !!m.auto, plain: !m.auto, v: fmtT(Math.round(tot * m.s)), pct: Math.round(m.s / M[0].s * 100) + '%',
+                split: AUTO.map(([n, p, c]) => ({ c, flex: Math.round(p * 100), tip: n[0].toUpperCase() + n.slice(1) + ' · ' + Math.round(p * 100) + '% · ' + fmtT(Math.round(tot * m.s * p)) })),
+                cap: AUTO.map(([n, p]) => n + ' ' + Math.round(p * 100) + '%').join(' · ')
+              }));
+              const all = sum(runs), ok = Math.round(all * 0.84), err = Math.round(all * 0.07), stop = all - ok - err;
+              const pc = (v) => (v / all * 100).toFixed(1) + '%';
+              const runTotal = all + ' ' + word(all, 'запуск', 'запуска', 'запусков') + (st.period === 'd' ? ' за 30 дней' : ' за 12 месяцев');
+              const runParts = [['Завершено', ok, 'var(--chart-7)', 'ok'], ['С ошибкой', err, 'var(--chart-8)', 'err'], ['Остановлено', stop, 'var(--line-check)', 'stop']].map(([n, v, c, k]) => ({ n, v: String(v), c, pct: pc(v), ok: k === 'ok', err: k === 'err', stop: k === 'stop' }));
+              const runFacts = [['Среднее время', st.period === 'd' ? '4 мин 20 с' : '5 мин 05 с'], ['Токенов на запуск', fmtT(Math.round(tot / all))], ['Запусков в день', (all / (st.period === 'd' ? 30 : 365)).toFixed(1).replace('.', ',')]].map(([l, v]) => ({ l, v }));
+              const byPreset = SERIES.map((s, si) => ({ n: s.n, c: s.c, v: fmtT(totals[si]), pct: Math.round(totals[si] / top * 100) + '%' }));
               return {
-                kpis: [['Токены', fmtT(tot), '+18%', toks], ['Сгенерировано строк', fmtN(sum(lines)), '+9%', lines], ['Сообщения', fmtN(sum(msgs)), '+4%', msgs], ['Запуски агентов', fmtN(sum(runs)), '+31%', runs]]
-                  .map(([l, v, d, s]) => ({ l, v, d, ...spark(s), tip: d + ' ' + per })),
-                tokTotal: fmtT(tot) + (st.period === 'd' ? ' за 30 дней' : ' за 12 месяцев'),
-                series: SERIES.map((s) => ({ n: s.n, c: s.c })),
-                ...(() => {
-                  const n = B.length, sm = (arr) => n <= 12 ? arr : arr.map((v, i) => { const w = arr.slice(Math.max(0, i - 3), i + 4); return w.reduce((a, x) => a + x, 0) / w.length; }); // days: 7-day rolling average, so weekends don't zig-zag
-                  const ser = SERIES.map((s, si) => sm(B.map((b) => b.parts[si])));
-                  const ymax = niceMax(Math.max(...ser.flat()));
-                  const pt = (i, v) => [(i + 0.5) / n * 458, 140 - v / ymax * 140];
-                  // broken-line polyline through points
-                  const poly = (vals) => { const P = vals.map((v, i) => pt(i, v)); return 'M' + P.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L'); };
-                  return {
-                    ln: Object.fromEntries(ser.map((v, i) => ['p' + i, poly(v)])),
-                    ticks: [0, 0.5, 1].map((f) => ({ y: Math.round(f * 100) + '%', l: f === 0 ? '0' : (ymax * f >= 1e6 ? String(+(ymax * f / 1e6).toFixed(2)).replace('.', ',') + ' млн' : Math.round(ymax * f / 1000) + ' тыс.'), c: f === 0 ? 'var(--line-control)' : 'var(--fill)' })),
-                    hcols: B.map((b, i) => { const lead = b.parts.indexOf(Math.max(...b.parts)); return { x: b.x, tip: b.date + ' · ' + fmtT(b.tot) + ' · больше всего ' + SERIES[lead].n }; })
-                  };
-                })(),
-                byModel: (() => {
-                  const M = [{ n: 'Auto', s: 0.66, auto: true }, { n: 'Claude Opus 5.5 · вручную', s: 0.23 }, { n: 'Claude Haiku 5.5 · вручную', s: 0.11 }];
-                  // what Auto picked: top 3 models by name, the rest folds into «другие»
-                  const AUTO = [['Sonnet', 0.62, 'var(--chart-1)'], ['Haiku', 0.22, 'var(--chart-3)'], ['Opus', 0.06, 'var(--chart-deep)'], ['другие', 0.10, 'var(--line-check)']];
-                  return M.map((m) => ({ n: m.n, auto: !!m.auto, plain: !m.auto, nameCls: m.auto ? 'chart-bar-name is-auto' : 'chart-bar-name', v: fmtT(Math.round(tot * m.s)), pct: Math.round(m.s / M[0].s * 100) + '%',
-                    split: AUTO.map(([n, p, c]) => ({ c, flex: Math.round(p * 100), tip: n[0].toUpperCase() + n.slice(1) + ' · ' + Math.round(p * 100) + '% · ' + fmtT(Math.round(tot * m.s * p)) })),
-                    cap: AUTO.map(([n, p]) => n + ' ' + Math.round(p * 100) + '%').join(' · ') }));
-                })(),
-                ...(() => {
-                  const all = sum(runs), ok = Math.round(all * 0.84), err = Math.round(all * 0.07), stop = all - ok - err;
-                  const pc = (v) => (v / all * 100).toFixed(1) + '%';
-                  return {
-                    runTotal: all + ' ' + word(all, 'запуск', 'запуска', 'запусков') + (st.period === 'd' ? ' за 30 дней' : ' за 12 месяцев'),
-                    runParts: [['Завершено', ok, 'var(--chart-7)', 'ok'], ['С ошибкой', err, 'var(--chart-8)', 'err'], ['Остановлено', stop, 'var(--line-check)', 'stop']].map(([n, v, c, k]) => ({ n, v: String(v), c, pct: pc(v), ok: k === 'ok', err: k === 'err', stop: k === 'stop' })),
-                    runFacts: [['Среднее время', st.period === 'd' ? '4 мин 20 с' : '5 мин 05 с'], ['Токенов на запуск', fmtT(Math.round(tot / all))], ['Запусков в день', (all / (st.period === 'd' ? 30 : 365)).toFixed(1).replace('.', ',')]].map(([l, v]) => ({ l, v }))
-                  };
-                })(),
-                byPreset: SERIES.map((s, si) => ({ n: s.n, c: s.c, v: fmtT(totals[si]), pct: Math.round(totals[si] / top * 100) + '%' }))
+                kpis: kpisList,
+                tokCardProps: {
+                  title: 'Токены',
+                  headerRight: tokTotal,
+                  children: [
+                    h('div', { key: 'lg', className: 'chart-legend' }, series.map((s, i) => h('span', { key: i, className: 'chart-lg-item' }, h('span', { className: 'chart-swatch', style: { '--c': s.c } }), s.n))),
+                    h(
+                      'div',
+                      { key: 'fig', className: 'chart-fig' },
+                      h('div', { className: 'chart-axis prof-chart-axis' }, ticks.map((t, i) => h('span', { key: i, className: 'prof-tick-label', style: { '--y': t.y } }, t.l))),
+                      h(
+                        'div',
+                        { className: 'chart-plot' },
+                        h(
+                          'div',
+                          { className: 'chart-grid' },
+                          h('div', { className: 'chart-grid-mid', 'aria-hidden': 'true' }),
+                          h(
+                            'svg',
+                            { viewBox: '0 0 458 140', 'aria-hidden': 'true' },
+                            h('path', { d: ln.p4, fill: 'none', stroke: 'var(--line-check)', strokeWidth: '1.75', strokeLinejoin: 'round', strokeLinecap: 'round' }),
+                            h('path', { d: ln.p3, fill: 'none', stroke: 'var(--chart-6)', strokeWidth: '2', strokeLinejoin: 'round', strokeLinecap: 'round' }),
+                            h('path', { d: ln.p2, fill: 'none', stroke: 'var(--chart-5)', strokeWidth: '2', strokeLinejoin: 'round', strokeLinecap: 'round' }),
+                            h('path', { d: ln.p1, fill: 'none', stroke: 'var(--chart-4)', strokeWidth: '2', strokeLinejoin: 'round', strokeLinecap: 'round' }),
+                            h('path', { d: ln.p0, fill: 'none', stroke: 'var(--chart-1)', strokeWidth: '2', strokeLinejoin: 'round', strokeLinecap: 'round' })
+                          ),
+                          h('div', { className: 'prof-hcols' }, hcols.map((b, i) => h('div', { key: i, className: 'hcol tip tip-t', 'data-tip': b.tip })))
+                        ),
+                        h('div', { className: 'chart-xs' }, hcols.map((b, i) => h('span', { key: i, className: 'prof-chart-x' }, b.x)))
+                      )
+                    )
+                  ]
+                },
+                byPresetCardProps: {
+                  title: 'По агентам',
+                  children: h(L.Chart.Bars, { items: byPreset.map((p) => ({ name: p.n, swatch: p.c, value: p.v, pct: p.pct, color: p.c })) })
+                },
+                byModelCardProps: {
+                  title: 'По моделям',
+                  headerRight: tokTotal,
+                  children: h(L.Chart.Bars, {
+                    items: byModel.map((m) => ({
+                      name: m.n,
+                      value: m.v,
+                      auto: !!m.auto,
+                      pct: m.pct,
+                      split: m.auto ? m.split.map((x) => ({ flex: x.flex, color: x.c, tip: x.tip })) : null,
+                      cap: m.auto ? m.cap : null
+                    }))
+                  })
+                },
+                runsCardProps: {
+                  title: 'Запуски агентов',
+                  headerRight: runTotal,
+                  children: [
+                    h('div', { key: 'run', className: 'chart-run' }, runParts.map((r, i) => h('span', { key: i, style: { '--w': r.pct, '--c': r.c } }))),
+                    h('div', { key: 'lg', className: 'chart-run-lg' }, runParts.map((r, i) => r.ok
+                      ? h('span', { key: i }, h(L.Icon, { name: 'check', size: 12, className: 'is-ok' }), ' ', r.n, ' ', h('em', null, r.v))
+                      : r.err
+                        ? h('span', { key: i }, h(L.Icon, { name: 'alert-circle', size: 12, className: 'is-err' }), ' ', r.n, ' ', h('em', null, r.v))
+                        : h('span', { key: i, className: 'chart-stop-item' }, r.n, ' ', h('em', null, r.v))
+                    )),
+                    h('div', { key: 'rule', className: 'chart-rule' }),
+                    ...runFacts.map((f, i) => h('div', { key: 'f-' + i, className: 'chart-fact' }, h('span', null, f.l), h('b', null, f.v)))
+                  ]
+                }
               };
             })(),
-            cells: CELLS.map((c) => ({ cls: 'act-cell tip tip-t is-l' + lvl(c.n), tip: c.date + ' · ' + (c.n ? c.n + ' ' + word(c.n, 'действие', 'действия', 'действий') : 'нет активности') })),
-            months: MONTH_ROW, actSum: (() => { const n = CELLS.reduce((a, c) => a + c.n, 0); return n + ' ' + word(n, 'действие', 'действия', 'действий') + ' за год'; })(),
-            bills: [['month', 'Месяц'], ['year', 'Годовая · −20%']].map(([k, l]) => ({ l, on: st.bill === k, cls: st.bill === k ? 'is-on' : '', pick: () => this.setState({ bill: k }) })),
-            isPaid: st.plan === 'plus' || st.plan === 'pro',
-            upLabel: st.plan === 'free' ? 'Улучшить тариф' : 'Управлять подпиской', upCls: st.plan === 'free' ? 'btn btn-fill' : 'btn btn-line',
-            openUp: () => this.setState({ up: 'plans' }), closeUp: () => this.setState({ up: null, payFor: null }), stopProp: (e) => e.stopPropagation(),
-            upOpen: !!st.up, stepPlans: st.up === 'plans', stepPay: st.up === 'pay', backUp: () => this.setState({ up: 'plans' }),
-            upBox: 'dialog-modal prof-modal ' + (st.up === 'pay' ? 'prof-modal-narrow' : 'prof-modal-wide'),
-            upHdCls: 'prof-modal-hd' + (st.up === 'pay' ? ' is-pay' : ''),
-            upTitle: st.up === 'pay' && pay ? 'Оформление ' + pay.name : 'Тарифы',
-            cancelSub: () => { const prev = st.plan; this.setState({ plan: 'free', up: null }); this.flash('Подписка отменена, Free с 1 декабря', () => this.setState({ plan: prev })); },
-            usage: [usageRow('Сообщения', usedNow[0], L[0]), usageRow('Запуски агентов', usedNow[1], L[1]), usageRow('Источники', usedNow[2], L[2], 'ГБ')],
+            actSum: (() => { const n = CELLS.reduce((a, c) => a + c.n, 0); return n + ' ' + word(n, 'действие', 'действия', 'действий') + ' за год'; })(),
+            upOpen: !!st.up,
+            usage: [usageRow('Сообщения', usedNow[0], L_LIM[0]), usageRow('Запуски агентов', usedNow[1], L_LIM[1]), usageRow('Источники', usedNow[2], L_LIM[2], 'ГБ')],
             renew: st.plan === 'free' ? 'Лимиты обновятся 1 декабря' : (P.org ? 'Договор с организацией' : 'Следующее списание 3 декабря · ' + rub(P.m) + ' в месяц'),
-            plans: PLANS.map((p) => {
-              const cur = p.k === st.plan;
-              const priced = !p.org;
-              const struck = priced && year && p.m > 0;
-              return {
-                name: p.name, yours: cur, priced, org: !!p.org, struck,
-                was: struck ? rub(p.m) : '',
-                now: !priced ? '' : (p.m === 0 ? '0 ₽' : rub(year ? disc(p.m) : p.m)),
-                per: p.m === 0 ? 'навсегда' : 'в месяц',
-                feats: cur ? own(p) : versus(p, P),
-                cls: 'chart-card prof-plan' + (p.k === 'pro' ? ' prof-plan-on' : ''),
-                ink: !cur && p.k === 'pro', line: !cur && p.k === 'plus', lead: !cur && !!p.org,
-                cta: p.k === 'pro' ? 'Перейти на Pro' : 'Перейти на Plus',
-                buy: () => this.setState({ payFor: p.k, up: 'pay' }),
-                ask: () => this.flash('Заявка оставлена')
-              };
-            }),
-            payYear: year, payMonthOn: !year, payName: pay ? pay.name : '',
-            payList: pay ? rub(payListN) : '', paySaveText: pay ? '−' + rub(paySaveN) : '',
-            payMonth: pay && pay.m ? rub(pay.m) : '',
-            payTotal: pay ? rub(year ? payYearN : pay.m) : '',
-            pay: () => { const k = st.payFor; this.setState({ payFor: null, up: null, plan: k }); this.flash('Подписка ' + PLANS.find((p) => p.k === k).name + ' оформлена'); },
-            toastOn: !!st.toast, toast: st.toast || '', toastOk: !!st.toast && !this.undoFn, toastBad: !!st.toast && !!this.undoFn, toastUndo: !!this.undoFn, undo: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); },
+            toastOn: !!st.toast,
             notes: [
               { t: 'Одна страница, меню у аватара', d: 'Слева — кто вы, лимиты и общие настройки; справа сначала спокойная активность, потом статистика. Аватар внизу тулбара открывает меню: Профиль, Улучшить тариф, Выйти — поэтому на странице нет одинокой кнопки «Выйти».' },
               { t: 'Подписка не навязывается', d: 'На странице только лимиты и одна кнопка «Улучшить тариф». Тарифы — ряд из четырёх карточек во всплывающем окне: Free, Plus, Pro и Enterprise. Выделена Pro, текущий план подписан «Ваш тариф». Год даёт ровно −20 % и показывает зачёркнутую цену месяца. Plus и Pro открывают узкое оформление с чёрной кнопкой «Перейти к оплате»; у Enterprise — «Оставить заявку», без цены и без оплаты.' },

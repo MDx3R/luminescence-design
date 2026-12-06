@@ -6,6 +6,9 @@
 }
 
 /* === Base & Scrollbars === */
+.sc-host-x {
+  display: contents;
+}
 *::-webkit-scrollbar {
   width: var(--scrollbar-w);
   height: var(--scrollbar-w);
@@ -836,29 +839,35 @@ kbd,
   right: var(--space-0\.5);
 }
 .switch-row:hover:not(.is-on):not(:has(:checked)):not(:has(:disabled)) .switch,
-.switch-row.is-hover:not(.is-on) .switch {
+.switch-row.is-hover:not(.is-on) .switch,
+button.switch:hover:not(.is-on):not(:disabled) {
   background: var(--line-control);
 }
 .switch-row:active:not(.is-on):not(:has(:checked)):not(:has(:disabled)) .switch,
-.switch-row.is-pressed:not(.is-on) .switch {
+.switch-row.is-pressed:not(.is-on) .switch,
+button.switch:active:not(.is-on):not(:disabled) {
   background: var(--scroll);
 }
 .switch-row:has(:checked):hover:not(:has(:disabled)) .switch,
-.switch-row.is-on.is-hover .switch {
+.switch-row.is-on.is-hover .switch,
+button.switch.is-on:hover:not(:disabled) {
   background: var(--accent-ink);
 }
 .switch-row:has(:checked):active:not(:has(:disabled)) .switch,
-.switch-row.is-on.is-pressed .switch {
+.switch-row.is-on.is-pressed .switch,
+button.switch.is-on:active:not(:disabled) {
   background: var(--accent-ink);
   opacity: 0.9;
 }
 .switch-row:has(:focus-visible) .switch,
-.switch-row.is-focus .switch {
+.switch-row.is-focus .switch,
+button.switch:focus-visible {
   outline: var(--focus-ring) solid var(--accent);
   outline-offset: var(--focus-ring);
 }
 .switch-row:has(:disabled),
-.switch-row.is-disabled {
+.switch-row.is-disabled,
+button.switch:disabled {
   opacity: 0.45;
   cursor: default;
 }
@@ -1190,6 +1199,9 @@ select.field-control {
 .menu .divider {
   margin: var(--space-1) 0;
 }
+.row.is-danger,
+.row.is-danger > .icon,
+.row.is-danger .row-title,
 .menu .row.is-danger,
 .menu .row.is-danger > .icon,
 .menu .row.is-danger .row-title {
@@ -1553,9 +1565,11 @@ select.field-control {
   gap: var(--space-2\.5);
   border-radius: var(--radius-md);
 }
+.row.is-locked,
 .source-picker-body .row.is-locked {
   cursor: default;
 }
+.row.is-locked:hover,
 .source-picker-body .row.is-locked:hover {
   background: transparent;
 }
@@ -2829,6 +2843,10 @@ select.field-control {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.panel-chat-switch-text.is-placeholder {
+  color: var(--subtle);
+  font-weight: var(--weight-regular);
+}
 .panel-chat .msg-assistant {
   display: flex;
   flex-direction: column;
@@ -2881,8 +2899,14 @@ select.field-control {
   line-height: var(--leading-ui);
   cursor: pointer;
 }
-.island-chip:hover {
+.island-chip:hover,
+.island-chip.is-on {
   background: var(--hover);
+}
+.island-chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
 }
 .island-chip.is-tile {
   padding-left: var(--menu-pad);
@@ -2936,7 +2960,8 @@ select.field-control {
   gap: var(--space-1);
   cursor: pointer;
 }
-.island-btn:hover {
+.island-btn:hover,
+.island-btn.is-on {
   background: var(--hover);
 }
 .island-btn.is-bold {
@@ -3918,6 +3943,16 @@ p .cite-badge {
 }
 .composer-compact .composer-chip {
   white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+}
+.composer-compact .composer-chip > span:not(.tile) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.composer-compact .composer-chip > svg,
+.composer-compact .composer-chip > .tile {
+  flex: none;
 }
 .composer-band {
   display: flex;
@@ -5659,11 +5694,6 @@ button {
   line-height: var(--leading-ui);
   color: var(--subtle);
 }
-.model-gen-summary {
-  color: var(--subtle);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-regular);
-}
 .model-gen-body {
   display: flex;
   flex-direction: column;
@@ -5787,6 +5817,31 @@ button {
   font-weight: var(--weight-medium);
   line-height: var(--leading-ui);
   color: var(--ink);
+}
+.know-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+.know-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2\.5);
+  padding: var(--space-2\.5) var(--space-3);
+  min-height: var(--row-h);
+  box-sizing: border-box;
+}
+.know-row + .know-row {
+  border-top: 1px solid var(--fill);
+}
+.know-row-x {
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+.know-row:hover .know-row-x,
+.know-row:focus-within .know-row-x {
+  opacity: 1;
 }
 .agent-ai-btn {
   box-sizing: border-box;

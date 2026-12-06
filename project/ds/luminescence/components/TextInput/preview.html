@@ -37,40 +37,48 @@
     <div class="showcase-w-320">
       <section>
         <p class="showcase-cap">Покой</p>
-        <div data-shot="idle">
-          <input class="text-input" placeholder="Введите название папки" />
-        </div>
+        <div data-shot="idle"></div>
       </section>
       <section>
         <p class="showcase-cap">Наведение</p>
-        <div data-shot="hover">
-          <input class="text-input is-hover" placeholder="Введите название папки" />
-        </div>
+        <div data-shot="hover"></div>
       </section>
       <section>
         <p class="showcase-cap">Фокус</p>
-        <div data-shot="focus">
-          <input class="text-input is-focus" value="Обзор литературы" />
-        </div>
+        <div data-shot="focus"></div>
       </section>
       <section>
         <p class="showcase-cap">Отключено</p>
-        <div data-shot="disabled">
-          <input class="text-input" value="Только чтение" disabled />
-        </div>
+        <div data-shot="disabled"></div>
       </section>
       <section>
         <p class="showcase-cap">Ошибка</p>
-        <div data-shot="error">
-          <input class="text-input is-error" value="Неверный адрес" />
-        </div>
+        <div data-shot="error"></div>
       </section>
       <section>
         <p class="showcase-cap">Встроенное поле</p>
-        <div data-shot="inline">
-          <input class="text-input is-inline" placeholder="Новая область" />
-        </div>
+        <div data-shot="inline"></div>
       </section>
     </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var shots = {
+          idle: { placeholder: "Введите название папки" },
+          hover: { hover: true, placeholder: "Введите название папки" },
+          focus: { focus: true, defaultValue: "Обзор литературы" },
+          disabled: { defaultValue: "Только чтение", disabled: true },
+          error: { error: true, defaultValue: "Неверный адрес" },
+          inline: { inline: true, placeholder: "Новая область" },
+        };
+        Object.keys(shots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (!el) return;
+          RD.createRoot(el).render(h(L.TextInput, shots[id]));
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -38,269 +38,90 @@
     <div class="showcase-stack">
       <section>
         <p class="showcase-cap">Один вариант · несколько вопросов</p>
-        <div data-shot="single-choice">
-          <div class="dialog ask-card" role="group" aria-label="Вопрос агента">
-            <div class="ask-head">
-              <span class="ask-lead">
-                <span class="ask-wait" aria-hidden="true"></span>
-                <span class="ask-meta">Вопрос агента</span>
-              </span>
-              <div class="ask-pager">
-                <button
-                  class="icon-btn icon-btn-sm"
-                  type="button"
-                  aria-label="Предыдущий вопрос"
-                  disabled
-                >
-                  <svg
-                    class="icon"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-12)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m15 18-6-6 6-6" />
-                  </svg>
-                </button>
-                <span class="ask-meta">1 из 2</span>
-                <button class="icon-btn icon-btn-sm" type="button" aria-label="Следующий вопрос">
-                  <svg
-                    class="icon"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-12)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m9 18 6-6-6-6" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div class="ask-body">
-              <div class="ask-q">
-                За какой период брать публикации для обзора, если методичка уже задаёт рамку первой
-                главы?
-              </div>
-              <div class="ask-opts" role="listbox" aria-label="За какой период брать публикации?">
-                <button class="ask-opt is-on" type="button" role="option" aria-selected="true">
-                  <span class="ask-num" aria-hidden="true">1</span>
-                  <span class="ask-opt-body">
-                    Последние 3 года<span class="chip chip-mention ask-rec">рекомендую</span>
-                    <span class="ask-opt-sub">2023–2026: RAG быстро меняется</span>
-                  </span>
-                </button>
-                <button class="ask-opt" type="button" role="option" aria-selected="false">
-                  <span class="ask-num" aria-hidden="true">2</span>
-                  <span class="ask-opt-body">
-                    Последние 5 лет
-                    <span class="ask-opt-sub">2021–2026</span>
-                  </span>
-                </button>
-                <button class="ask-opt" type="button" role="option" aria-selected="false">
-                  <span class="ask-num" aria-hidden="true">3</span>
-                  <span class="ask-opt-body">
-                    Без ограничений по году, вместе с первыми работами 2020 года и более ранними
-                    обзорами
-                    <span class="ask-opt-sub"
-                      >если в главе нужна история метода, а не только свежие статьи</span
-                    >
-                  </span>
-                </button>
-              </div>
-            </div>
-            <div class="ask-foot">
-              <div class="ask-mine">
-                <span class="ask-pen" aria-hidden="true">
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
-                    />
-                    <path d="m15 5 4 4" />
-                  </svg>
-                </span>
-                <textarea
-                  class="ask-input"
-                  rows="1"
-                  placeholder="Свой вариант…"
-                  aria-label="Свой вариант"
-                ></textarea>
-              </div>
-              <div class="ask-acts">
-                <button class="btn btn-quiet" type="button">Пропустить</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div data-shot="single-choice"></div>
       </section>
 
       <section>
         <p class="showcase-cap">Несколько галочек</p>
-        <div data-shot="multi-choice">
-          <div class="dialog ask-card" role="group" aria-label="Вопрос агента">
-            <div class="ask-head">
-              <span class="ask-lead">
-                <span class="ask-wait" aria-hidden="true"></span>
-                <span class="ask-meta">Вопрос агента</span>
-              </span>
-              <div class="ask-pager">
-                <button class="icon-btn icon-btn-sm" type="button" aria-label="Предыдущий вопрос">
-                  <svg
-                    class="icon"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-12)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m15 18-6-6 6-6" />
-                  </svg>
-                </button>
-                <span class="ask-meta">2 из 2</span>
-                <button
-                  class="icon-btn icon-btn-sm"
-                  type="button"
-                  aria-label="Следующий вопрос"
-                  disabled
-                >
-                  <svg
-                    class="icon"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-12)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m9 18 6-6-6-6" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div class="ask-body">
-              <div class="ask-q">Где искать публикации?</div>
-              <div
-                class="ask-opts"
-                role="listbox"
-                aria-multiselectable="true"
-                aria-label="Где искать публикации?"
-              >
-                <button class="ask-opt is-on" type="button" role="option" aria-selected="true">
-                  <span class="checkbox is-on" aria-hidden="true">
-                    <span class="cb">
-                      <svg
-                        class="icon"
-                        width="10"
-                        height="10"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-10)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      >
-                        <path d="M20 6 9 17l-5-5" />
-                      </svg>
-                    </span>
-                  </span>
-                  <span class="ask-opt-body">
-                    Источники папки
-                    <span class="ask-opt-sub">ML-курсовая · 12 документов</span>
-                  </span>
-                </button>
-                <button class="ask-opt is-on" type="button" role="option" aria-selected="true">
-                  <span class="checkbox is-on" aria-hidden="true">
-                    <span class="cb">
-                      <svg
-                        class="icon"
-                        width="10"
-                        height="10"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-10)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      >
-                        <path d="M20 6 9 17l-5-5" />
-                      </svg>
-                    </span>
-                  </span>
-                  <span class="ask-opt-body">
-                    Интернет
-                    <span class="ask-opt-sub">arXiv, Google Scholar, eLibrary</span>
-                  </span>
-                </button>
-                <button class="ask-opt" type="button" role="option" aria-selected="false">
-                  <span class="checkbox" aria-hidden="true"><span class="cb"></span></span>
-                  <span class="ask-opt-body">
-                    Только рецензируемые статьи, без препринтов и без пересказов, у которых нет
-                    ссылки на сам обзор
-                    <span class="ask-opt-sub"
-                      >arXiv остаётся в поиске, но не попадает в список источников</span
-                    >
-                  </span>
-                </button>
-              </div>
-            </div>
-            <div class="ask-foot is-filled">
-              <div class="ask-mine">
-                <span class="ask-pen" aria-hidden="true">
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
-                    />
-                    <path d="m15 5 4 4" />
-                  </svg>
-                </span>
-                <textarea class="ask-input" rows="2" aria-label="Свой вариант">
-Брать и классические обзоры до 2020 года, если они задают метод, а свежие статьи ограничить 2023–2026, как в рекомендации</textarea
-                >
-              </div>
-              <div class="ask-acts">
-                <button class="btn btn-quiet" type="button">Пропустить</button>
-                <button class="btn btn-fill" type="button">Ответить</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div data-shot="multi-choice"></div>
       </section>
     </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var noop = function () {};
+        var shots = {
+          "single-choice": {
+            step: 1,
+            total: 2,
+            onPrev: noop,
+            onNext: noop,
+            question:
+              "За какой период брать публикации для обзора, если методичка уже задаёт рамку первой главы?",
+            options: [
+              {
+                label: "Последние 3 года",
+                sub: "2023–2026: RAG быстро меняется",
+                recommended: true,
+                selected: true,
+                onSelect: noop,
+              },
+              {
+                label: "Последние 5 лет",
+                sub: "2021–2026",
+                onSelect: noop,
+              },
+              {
+                label:
+                  "Без ограничений по году, вместе с первыми работами 2020 года и более ранними обзорами",
+                sub: "если в главе нужна история метода, а не только свежие статьи",
+                onSelect: noop,
+              },
+            ],
+            customPlaceholder: "Свой вариант…",
+            onSkip: noop,
+          },
+          "multi-choice": {
+            multi: true,
+            step: 2,
+            total: 2,
+            onPrev: noop,
+            onNext: noop,
+            question: "Где искать публикации?",
+            options: [
+              {
+                label: "Источники папки",
+                sub: "ML-курсовая · 12 документов",
+                selected: true,
+                onSelect: noop,
+              },
+              {
+                label: "Интернет",
+                sub: "arXiv, Google Scholar, eLibrary",
+                selected: true,
+                onSelect: noop,
+              },
+              {
+                label:
+                  "Только рецензируемые статьи, без препринтов и без пересказов, у которых нет ссылки на сам обзор",
+                sub: "arXiv остаётся в поиске, но не попадает в список источников",
+                onSelect: noop,
+              },
+            ],
+            customValue:
+              "Брать и классические обзоры до 2020 года, если они задают метод, а свежие статьи ограничить 2023–2026, как в рекомендации",
+            onCustomChange: noop,
+            onSkip: noop,
+            onSubmit: noop,
+          },
+        };
+        Object.keys(shots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (el) RD.createRoot(el).render(h(L.Ask, shots[id]));
+        });
+      })();
+    </script>
   </body>
 </html>
