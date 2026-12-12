@@ -29,49 +29,28 @@
   </head>
   <body>
     <div class="showcase-row">
-      <div data-shot="chat-created">
-        <div class="toast" role="status">
-          <span class="ok">
-            <svg
-              class="icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5" />
-            </svg>
-          </span>
-          Чат создан в «Статья в журнал»
-        </div>
-      </div>
-      <div data-shot="document-deleted">
-        <div class="toast" role="status">
-          <span class="no">
-            <svg
-              class="icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
-          </span>
-          Документ удалён<button type="button" class="toast-action">Отменить</button>
-        </div>
-      </div>
+      <div data-shot="chat-created"></div>
+      <div data-shot="document-deleted"></div>
     </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var shots = {
+          "chat-created": [{ tone: "ok" }, "Чат создан в «Статья в журнал»"],
+          "document-deleted": [
+            { tone: "no", actionLabel: "Отменить", onAction: function () {} },
+            "Документ удалён",
+          ],
+        };
+        Object.keys(shots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (!el) return;
+          var spec = shots[id];
+          RD.createRoot(el).render(h(L.Toast, spec[0], spec[1]));
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -5,6 +5,7 @@
     <title>Вопрос агента</title>
     <script src="./support.js"></script>
     <link rel="stylesheet" href="ds/luminescence/components/bundle.css" />
+    <script src="ds/luminescence/components/bundle.js"></script>
   </head>
   <body>
     <x-dc>
@@ -32,675 +33,81 @@
         </style>
       </helmet>
       <div onKeyDown="{{onKey}}" tabindex="-1" class="app-shell">
-        <!-- ТУЛБАР -->
-        <nav class="rail app-rail" aria-label="Основные разделы">
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Главная"
-            aria-label="Главная"
-            aria-pressed="false"
-          >
-            <span class="rail-logo" aria-hidden="true"></span>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Папки и чаты"
-            aria-label="Папки и чаты"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-              />
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Мои агенты"
-            aria-label="Мои агенты"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-              <path d="M16 3.128a4 4 0 0 1 0 7.744" />
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-              <circle cx="9" cy="7" r="4" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Библиотека агентов"
-            aria-label="Библиотека агентов"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect width="7" height="7" x="3" y="3" rx="1" />
-              <rect width="7" height="7" x="14" y="3" rx="1" />
-              <rect width="7" height="7" x="14" y="14" rx="1" />
-              <rect width="7" height="7" x="3" y="14" rx="1" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="icon-btn icon-btn-toolbar tip tip-r"
-            data-tip="Источники"
-            aria-label="Источники"
-            aria-pressed="false"
-          >
-            <svg
-              class="icon"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-18)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 7v14" />
-              <path
-                d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-              />
-            </svg>
-          </button>
-          <div class="rail-foot">
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Настройки"
-              aria-label="Настройки"
-              aria-pressed="false"
-            >
-              <svg
-                class="icon"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-18)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
-                />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Аккаунт"
-              aria-label="Аккаунт"
-            >
-              <span class="tile tile-sm rail-avatar" aria-hidden="true">Д</span>
-            </button>
-          </div>
-        </nav>
+        <x-import
+          component-from-global-scope="Luminescence.Rail"
+          dc-props="{{railProps}}"
+        ></x-import>
 
         <main class="app-main is-bg" aria-label="Чат">
-          <header class="wh">
-            <button
-              type="button"
-              onClick="{{toggleSide}}"
-              class="icon-btn tip tip-br"
-              data-tip="{{sideTip}}"
-              aria-label="{{sideTip}}"
-              aria-pressed="{{sideOpen}}"
-            >
-              <svg
-                class="icon"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-18)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <rect width="18" height="18" x="3" y="3" rx="2" />
-                <path d="M9 3v18" />
-              </svg>
-            </button>
-            <span class="wh-path">
-              <span class="wh-scope">ML-курсовая</span>
-              <span class="wh-sep" aria-hidden="true">/</span>
-              <span class="wh-name">
-                <svg
-                  class="icon"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-18)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-                  />
-                </svg>
-                <span class="wh-name-text">Обзор литературы по RAG</span>
-              </span>
-            </span>
-            <sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
-              <span
-                class="wh-status tip tip-b"
-                data-tip="Ждёт вашего ответа"
-                aria-label="Ждёт вашего ответа"
-              >
-                <span class="status-dot is-wait" aria-hidden="true"></span>
-              </span>
-            </sc-if>
-            <button
-              type="button"
-              class="icon-btn tip tip-bl"
-              data-tip="Показать панель"
-              aria-label="Показать панель"
-              aria-pressed="false"
-            >
-              <svg
-                class="icon"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-18)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <rect width="18" height="18" x="3" y="3" rx="2" />
-                <path d="M15 3v18" />
-              </svg>
-            </button>
-          </header>
+          <x-import
+            component-from-global-scope="Luminescence.WorkspaceHeader"
+            dc-props="{{headerProps}}"
+          ></x-import>
 
           <div class="chat-scroll">
             <div class="chat-col">
-              <div class="msg msg-user">Собери обзор литературы по RAG для первой главы</div>
+              <x-import component-from-global-scope="Luminescence.Message" role="user">
+                Собери обзор литературы по RAG для первой главы
+              </x-import>
 
-              <div class="msg msg-assistant">
-                <div class="msg-head">
-                  <span class="tile tile-sm tone-folder" aria-hidden="true">У</span>
-                  <strong>Универсальный</strong>
-                  <span>Sonnet 5.5 · сейчас</span>
-                </div>
-                <div class="msg-trace">
-                  <button type="button" class="msg-trace-btn" aria-expanded="false">
-                    <span class="msg-chev" aria-hidden="true">
-                      <svg
-                        class="icon"
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-12)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      >
-                        <path d="m9 6 6 6-6 6" />
-                      </svg>
-                    </span>
-                    <span class="msg-trace-label">Рассуждения и действия</span>
-                    <span class="msg-trace-meta">2 шага · 3,1 с</span>
-                  </button>
-                </div>
-                <div class="msg-body">
-                  <p>Прежде чем искать, уточню две вещи — от них зависит, что попадёт в обзор.</p>
-                </div>
-              </div>
+              <x-import
+                component-from-global-scope="Luminescence.Message"
+                role="assistant"
+                dc-props="{{introMsgProps}}"
+              >
+                <p>Прежде чем искать, уточню две вещи — от них зависит, что попадёт в обзор.</p>
+              </x-import>
 
-              <!-- Ответ на вопросы -->
               <sc-if value="{{answered}}" hint-placeholder-val="{{ false }}">
-                <div class="msg msg-user msg-answers" role="group" aria-label="Ваши ответы">
-                  <sc-for list="{{ansRows}}" as="a" hint-placeholder-count="2">
-                    <div class="msg-ans">
-                      <span class="msg-ans-q">{{a.q}}</span>
-                      <sc-if value="{{a.given}}" hint-placeholder-val="{{ true }}">
-                        <span class="msg-ans-a">{{a.v}}</span>
-                      </sc-if>
-                      <sc-if value="{{a.skipped}}" hint-placeholder-val="{{ false }}">
-                        <span class="msg-ans-a is-skip">Пропущено · решит агент</span>
-                      </sc-if>
-                      <button
-                        type="button"
-                        onClick="{{a.edit}}"
-                        class="icon-btn icon-btn-sm msg-ans-edit tip tip-l"
-                        data-tip="Изменить ответ"
-                        aria-label="Изменить ответ"
-                      >
-                        <svg
-                          class="icon"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
-                          />
-                          <path d="m15 5 4 4" />
-                        </svg>
-                      </button>
-                    </div>
-                  </sc-for>
-                </div>
+                <x-import
+                  component-from-global-scope="Luminescence.Message"
+                  dc-props="{{answeredMsgProps}}"
+                ></x-import>
               </sc-if>
 
               <sc-if value="{{working}}" hint-placeholder-val="{{ false }}">
-                <div class="msg msg-assistant">
-                  <div class="msg-head">
-                    <span class="tile tile-sm tone-folder" aria-hidden="true">У</span>
-                    <strong>Универсальный</strong>
-                    <span>Sonnet 5.5</span>
-                  </div>
-                  <div class="msg-trace">
-                    <button type="button" class="msg-trace-btn">
-                      <span class="spin" aria-hidden="true"></span>
-                      <span class="msg-trace-label">{{workTxt}}</span>
-                    </button>
-                  </div>
-                </div>
+                <x-import
+                  component-from-global-scope="Luminescence.Message"
+                  dc-props="{{workMsgProps}}"
+                ></x-import>
               </sc-if>
 
               <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
-                <div class="msg msg-assistant">
-                  <div class="msg-head">
-                    <span class="tile tile-sm tone-folder" aria-hidden="true">У</span>
-                    <strong>Универсальный</strong>
-                    <span>Sonnet 5.5 · сейчас</span>
-                  </div>
-                  <div class="msg-body">
-                    <p>{{doneTxt}}</p>
-                  </div>
-                </div>
+                <x-import
+                  component-from-global-scope="Luminescence.Message"
+                  dc-props="{{doneMsgProps}}"
+                >
+                  <p>{{doneTxt}}</p>
+                </x-import>
               </sc-if>
             </div>
           </div>
 
           <div class="chat-dock">
             <div class="chat-dock-inner">
-              <!-- ВОПРОС АССИСТЕНТА -->
               <sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
-                <div class="dialog ask-card" role="group" aria-label="Вопрос агента">
-                  <div class="ask-head">
-                    <span class="ask-lead">
-                      <span class="ask-wait" aria-hidden="true"></span>
-                      <span class="ask-meta">Вопрос агента</span>
-                    </span>
-                    <sc-if value="{{many}}" hint-placeholder-val="{{ true }}">
-                      <div class="ask-pager">
-                        <button
-                          onClick="{{prev}}"
-                          disabled="{{noPrev}}"
-                          class="{{prevCls}}"
-                          type="button"
-                          data-tip="Предыдущий вопрос"
-                          aria-label="Предыдущий вопрос"
-                        >
-                          <svg
-                            class="icon"
-                            width="12"
-                            height="12"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-12)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="m15 18-6-6 6-6" />
-                          </svg>
-                        </button>
-                        <span class="ask-meta">{{stepTxt}}</span>
-                        <button
-                          onClick="{{next}}"
-                          disabled="{{noNext}}"
-                          class="{{nextCls}}"
-                          type="button"
-                          data-tip="Следующий вопрос"
-                          aria-label="Следующий вопрос"
-                        >
-                          <svg
-                            class="icon"
-                            width="12"
-                            height="12"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-12)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="m9 18 6-6-6-6" />
-                          </svg>
-                        </button>
-                      </div>
-                    </sc-if>
-                  </div>
-                  <div class="ask-body">
-                    <div class="ask-q">{{q}}</div>
-                    <div
-                      class="ask-opts"
-                      role="listbox"
-                      aria-label="{{q}}"
-                      aria-multiselectable="{{multi}}"
-                    >
-                      <sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
-                        <button
-                          onClick="{{o.pick}}"
-                          class="{{o.cls}}"
-                          type="button"
-                          role="option"
-                          aria-selected="{{o.on}}"
-                        >
-                          <sc-if value="{{o.single}}" hint-placeholder-val="{{ true }}">
-                            <span class="ask-num" aria-hidden="true">{{o.n}}</span>
-                          </sc-if>
-                          <sc-if value="{{o.multi}}" hint-placeholder-val="{{ false }}">
-                            <span class="checkbox {{o.cbCls}}" aria-hidden="true">
-                              <span class="cb">
-                                <svg
-                                  class="icon"
-                                  width="10"
-                                  height="10"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  stroke-width="var(--stroke-10)"
-                                  stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  aria-hidden="true"
-                                >
-                                  <path d="M20 6 9 17l-5-5" />
-                                </svg>
-                              </span>
-                            </span>
-                          </sc-if>
-                          <span class="ask-opt-body">
-                            <span>{{o.l}}</span>
-                            <sc-if value="{{o.rec}}" hint-placeholder-val="{{ false }}">
-                              <span class="chip chip-mention ask-rec">рекомендую</span>
-                            </sc-if>
-                            <sc-if value="{{o.hasSub}}" hint-placeholder-val="{{ true }}">
-                              <span class="ask-opt-sub">{{o.s}}</span>
-                            </sc-if>
-                          </span>
-                        </button>
-                      </sc-for>
-                    </div>
-                  </div>
-                  <div class="{{footCls}}">
-                    <div class="ask-mine">
-                      <span class="ask-pen" aria-hidden="true">
-                        <svg
-                          class="icon"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        >
-                          <path
-                            d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
-                          />
-                          <path d="m15 5 4 4" />
-                        </svg>
-                      </span>
-                      <textarea
-                        rows="1"
-                        value="{{custom}}"
-                        onChange="{{onCustom}}"
-                        onKeyDown="{{onCustomKey}}"
-                        placeholder="Свой вариант…"
-                        aria-label="Свой вариант"
-                        class="ask-input"
-                      ></textarea>
-                    </div>
-                    <div class="ask-acts">
-                      <button onClick="{{skip}}" class="btn btn-quiet" type="button">
-                        Пропустить
-                      </button>
-                      <sc-if value="{{multi}}" hint-placeholder-val="{{ false }}">
-                        <button
-                          onClick="{{submit}}"
-                          disabled="{{noSel}}"
-                          class="btn btn-fill"
-                          type="button"
-                        >
-                          Ответить
-                        </button>
-                      </sc-if>
-                    </div>
-                  </div>
-                </div>
+                <x-import
+                  component-from-global-scope="Luminescence.Ask"
+                  dc-props="{{askProps}}"
+                ></x-import>
               </sc-if>
 
               <sc-if value="{{free}}" hint-placeholder-val="{{ false }}">
-                <div class="composer">
-                  <label class="composer-field">
-                    <span class="sr-only">Сообщение агенту</span>
-                    <textarea
-                      rows="2"
-                      placeholder="Спросите что-нибудь… # — документ или источник"
-                    ></textarea>
-                  </label>
-                  <div class="composer-bar">
-                    <button
-                      type="button"
-                      class="icon-btn icon-btn-sm tip tip-t"
-                      data-tip="Прикрепить документ или файл"
-                      aria-label="Прикрепить документ или файл"
-                    >
-                      <svg
-                        class="icon"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-16)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="m20 11.5-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"
-                        />
-                      </svg>
-                    </button>
-                    <button type="button" class="composer-chip">
-                      <svg
-                        class="icon composer-book"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-16)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"
-                        />
-                        <path d="M12 6.5v14" />
-                      </svg>
-                      <span>Все источники</span>
-                      <svg
-                        class="icon"
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-12)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="m6 9 6 6 6-6" />
-                      </svg>
-                    </button>
-                    <span class="composer-right">
-                      <button type="button" class="composer-chip is-muted">
-                        <span class="tile tile-xs tone-accent" aria-hidden="true">У</span>
-                        <span>Универсальный</span>
-                        <svg
-                          class="icon"
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-12)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="m6 9 6 6 6-6" />
-                        </svg>
-                      </button>
-                      <span class="divider-v" aria-hidden="true"></span>
-                      <button type="button" class="composer-chip is-auto">
-                        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                          <path
-                            d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                            fill="currentColor"
-                          />
-                        </svg>
-                        <span>Auto</span>
-                        <svg
-                          class="icon"
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-12)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="m6 9 6 6 6-6" />
-                        </svg>
-                      </button>
-                      <button
-                        type="button"
-                        class="icon-btn icon-btn-sm tip tip-t"
-                        data-tip="Голосовой ввод"
-                        aria-label="Голосовой ввод"
-                      >
-                        <svg
-                          class="icon"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M12 19v3" />
-                          <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                          <rect x="9" y="2" width="6" height="13" rx="3" />
-                        </svg>
-                      </button>
-                      <button
-                        type="button"
-                        class="composer-send tip tip-t"
-                        data-tip="Отправить · Enter"
-                        aria-label="Отправить"
-                      >
-                        <svg
-                          class="icon"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M12 19V5M6 11l6-6 6 6" />
-                        </svg>
-                      </button>
-                    </span>
-                  </div>
-                </div>
+                <x-import
+                  component-from-global-scope="Luminescence.Composer"
+                  dc-props="{{composerProps}}"
+                ></x-import>
               </sc-if>
             </div>
           </div>
-
-          <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
-            <div class="toast screen-toast" role="status">
-              <span>{{toast}}</span>
-            </div>
-          </sc-if>
         </main>
+
+        <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+          <x-import
+            component-from-global-scope="Luminescence.Toast"
+            dc-props="{{toastProps}}"
+          ></x-import>
+        </sc-if>
       </div>
     </x-dc>
     <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
@@ -717,92 +124,15 @@
       const SKIP = '—';
       const INIT = () => ({ step: 0, ans: {}, sel: { src: [0, 1] }, custom: { period: '', src: '' }, phase: 'ask', edited: false, toast: null });
 
-      function armAskFoot() {
-        var foot = document.querySelector('.ask-card .ask-foot');
-        if (!foot) return;
-        var field = foot.querySelector('textarea');
-        var acts = foot.querySelector('.ask-acts');
-        var mine = foot.querySelector('.ask-mine');
-        if (!field || !acts || !mine) return;
-        if (foot._armed) {
-          if (!foot._gliding && field._sync) field._sync(false);
-          return;
-        }
-        foot._armed = true;
-        var root = getComputedStyle(document.documentElement);
-        var dur = parseFloat(root.getPropertyValue('--duration-base')) || 200;
-        var bez = (root.getPropertyValue('--ease-standard').match(/[\d.]+/g) || ['0.2', '0', '0', '1']).map(Number);
-        var x1 = bez[0], y1 = bez[1], x2 = bez[2], y2 = bez[3];
-        var job = 0;
-        function grow() {
-          field.style.height = 'auto';
-          field.style.height = field.scrollHeight + 'px';
-        }
-        function ease(t) {
-          var u = t;
-          for (var i = 0; i < 5; i++) {
-            var a = 1 - u, x = 3 * a * a * u * x1 + 3 * a * u * u * x2 + u * u * u, dxdt = 3 * a * a * x1 + 6 * a * u * (x2 - x1) + 3 * u * u * (1 - x2);
-            if (Math.abs(x - t) < 0.001) break;
-            u = Math.min(1, Math.max(0, u - (x - t) / (dxdt || 1)));
-          }
-          var b = 1 - u;
-          return 3 * b * b * u * y1 + 3 * b * u * u * y2 + u * u * u;
-        }
-        function release() {
-          foot._gliding = false;
-          foot.style.height = '';
-          foot.style.overflow = '';
-          acts.style.transform = '';
-        }
-        function glide(dx, dy, h0, h1) {
-          cancelAnimationFrame(job);
-          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            release();
-            return;
-          }
-          foot._gliding = true;
-          acts.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
-          foot.style.overflow = 'hidden';
-          foot.style.height = Math.round(h0) + 'px';
-          var t0 = performance.now();
-          function frame(now) {
-            var t = Math.min(1, (now - t0) / dur);
-            var k = ease(t);
-            if (t < 1) {
-              acts.style.transform = 'translate(' + Math.round(dx * (1 - k)) + 'px,' + Math.round(dy * (1 - k)) + 'px)';
-              foot.style.height = Math.round(h0 + (h1 - h0) * k) + 'px';
-              job = requestAnimationFrame(frame);
-            } else release();
-          }
-          job = requestAnimationFrame(frame);
-        }
-        function sync(animate) {
-          var filled = field.value.trim().length > 0;
-          if (foot.classList.contains('is-filled') === filled) { grow(); return; }
-          cancelAnimationFrame(job);
-          release();
-          var h0 = foot.getBoundingClientRect().height;
-          var first = animate ? acts.getBoundingClientRect() : null;
-          foot.classList.toggle('is-filled', filled);
-          grow();
-          var h1 = foot.getBoundingClientRect().height;
-          if (!first) return;
-          var last = acts.getBoundingClientRect();
-          glide(Math.round(first.left - last.left), Math.round(first.top - last.top), h0, h1);
-        }
-        field._sync = sync;
-        field.addEventListener('input', function () { sync(true); });
-        sync(false);
-      }
-
       class Component extends DCLogic {
         constructor(p) { super(p); this.state = { ...INIT(), sideOpen: false }; }
-        componentDidMount() { armAskFoot(); }
-        componentDidUpdate() { armAskFoot(); }
         flash(t, undo) { this.setState({ toast: t }); this.undoFn = undo || null; clearTimeout(this.tt); this.tt = setTimeout(() => { this.undoFn = null; this.setState({ toast: null }); }, undo ? 6000 : 2600); }
 
         renderVals() {
           const st = this.state, q = QS[st.step], k = q.k;
+          const R = window.React;
+          const h = R.createElement;
+          const L = window.Luminescence;
           const finish = (ans) => {
             this.setState({ ans, phase: 'work' });
             clearTimeout(this.wt); this.wt = setTimeout(() => this.setState({ phase: 'done' }), 1800);
@@ -823,37 +153,160 @@
           };
           const period = st.ans.period || '';
           const yrs = period === 'Последние 3 года' ? ' за 2023–2026' : period === 'Последние 5 лет' ? ' за 2021–2026' : '';
-          return {
-            toggleSide: () => this.setState({ sideOpen: !this.state.sideOpen }), sideOpen: this.state.sideOpen, sideTip: this.state.sideOpen ? 'Скрыть панель · Ctrl + \\' : 'Показать панель',
-            asking: st.phase === 'ask', free: st.phase !== 'ask', working: st.phase === 'work', done: st.phase === 'done',
-            answered: st.phase !== 'ask',
-            ansRows: QS.map((x, i) => { const v = st.ans[x.k] || '', sk = v === SKIP;
-              return { q: x.q, v, given: !sk, skipped: sk, edit: () => { clearTimeout(this.wt); this.setState({ phase: 'ask', step: i, edited: true }); } }; }),
-            workTxt: 'Ищу публикации' + yrs + '…',
-            doneTxt: (st.edited ? 'Пересобрал с новыми ответами. ' : '') + 'Нашёл 14 публикаций' + yrs + ' и собрал черновик обзора: три поколения RAG, метрики качества ответов и применение в вузах. Черновик — в документе «Глава 1. Обзор литературы».',
-            many: QS.length > 1, stepTxt: (st.step + 1) + ' из ' + QS.length,
-            noPrev: st.step === 0, prevCls: 'icon-btn icon-btn-sm tip tip-t',
-            noNext: !(st.step < QS.length - 1 && st.ans[k]), nextCls: 'icon-btn icon-btn-sm tip tip-t',
-            footCls: 'ask-foot' + (cust ? ' is-filled' : ''),
-            prev: () => { if (st.step > 0) this.setState({ step: st.step - 1 }); },
-            next: () => { if (st.step < QS.length - 1 && st.ans[k]) this.setState({ step: st.step + 1 }); },
-            q: q.q, multi: q.multi,
-            opts: q.opts.map((o, i) => {
-              const on = q.multi ? sel.includes(i) : st.ans[k] === o.l;
-              return { ...o, n: i + 1, single: !q.multi, multi: q.multi, rec: !!o.rec, hasSub: !!o.s, on, cls: 'ask-opt' + (on ? ' is-on' : ''), cbCls: on ? 'is-on' : '', pick: () => pick(i) };
+          const sideTip = this.state.sideOpen ? 'Скрыть панель · Ctrl + \\' : 'Показать панель';
+          const asking = st.phase === 'ask';
+
+          const railProps = {
+            shell: true,
+            ariaLabel: 'Основные разделы',
+            children: [
+              h(L.IconButton, { key: 'home', size: 'toolbar', label: 'Главная', tip: 'Главная', tipPos: 'r', 'aria-pressed': 'false' }, h('span', { className: 'rail-logo', 'aria-hidden': 'true' })),
+              h(L.IconButton, { key: 'folders', size: 'toolbar', icon: 'folder', label: 'Папки и чаты', tip: 'Папки и чаты', tipPos: 'r', 'aria-pressed': 'false' }),
+              h(L.IconButton, { key: 'agents', size: 'toolbar', icon: 'agents', label: 'Мои агенты', tip: 'Мои агенты', tipPos: 'r', 'aria-pressed': 'false' }),
+              h(L.IconButton, { key: 'lib', size: 'toolbar', icon: 'library', label: 'Библиотека агентов', tip: 'Библиотека агентов', tipPos: 'r', 'aria-pressed': 'false' }),
+              h(L.IconButton, { key: 'src', size: 'toolbar', icon: 'sources', label: 'Источники', tip: 'Источники', tipPos: 'r', 'aria-pressed': 'false' }),
+              h('div', { key: 'foot', className: 'rail-foot' },
+                h(L.IconButton, { size: 'toolbar', icon: 'settings', label: 'Настройки', tip: 'Настройки', tipPos: 'r', 'aria-pressed': 'false' }),
+                h(L.IconButton, { size: 'toolbar', label: 'Аккаунт', tip: 'Аккаунт', tipPos: 'r' }, h(L.Tile, { size: 'sm', className: 'rail-avatar', 'aria-hidden': 'true' }, 'Д'))
+              )
+            ]
+          };
+
+          const headerProps = {
+            leading: h(L.IconButton, {
+              icon: 'panel-left',
+              label: sideTip,
+              tip: sideTip,
+              tipPos: 'br',
+              'aria-pressed': String(this.state.sideOpen),
+              onClick: () => this.setState({ sideOpen: !this.state.sideOpen })
             }),
-            custom: st.custom[k] || '', hasCustom: !!cust,
-            onCustom: (e) => this.setState({ custom: { ...this.state.custom, [k]: e.target.value } }),
-            onCustomKey: (e) => {
+            scope: 'ML-курсовая',
+            icon: h(L.Icon, { name: 'chat', size: 'lg' }),
+            title: 'Обзор литературы по RAG',
+            status: asking ? { children: h(L.StatusIndicator, { status: 'dot-wait', decorative: true }), tip: 'Ждёт вашего ответа', label: 'Ждёт вашего ответа' } : null,
+            actions: h(L.IconButton, { icon: 'panel-right', label: 'Показать панель', tip: 'Показать панель', tipPos: 'bl', 'aria-pressed': 'false' })
+          };
+
+          const introMsgProps = {
+            head: {
+              tile: h(L.Tile, { size: 'sm', tone: 'folder', 'aria-hidden': 'true' }, 'У'),
+              name: 'Универсальный',
+              meta: 'Sonnet 5.5 · сейчас'
+            },
+            trace: {
+              label: 'Рассуждения и действия',
+              meta: '2 шага · 3,1 с',
+              open: false,
+              onToggle: () => {}
+            }
+          };
+
+          const answeredMsgProps = {
+            role: 'user',
+            className: 'msg-answers',
+            ariaLabel: 'Ваши ответы',
+            answers: QS.map((x, i) => {
+              const v = st.ans[x.k] || '', sk = v === SKIP;
+              return {
+                q: x.q,
+                a: sk ? SKIP : v,
+                skip: sk,
+                onEdit: () => { clearTimeout(this.wt); this.setState({ phase: 'ask', step: i, edited: true }); }
+              };
+            })
+          };
+
+          const workMsgProps = {
+            role: 'assistant',
+            head: {
+              tile: h(L.Tile, { size: 'sm', tone: 'folder', 'aria-hidden': 'true' }, 'У'),
+              name: 'Универсальный',
+              meta: 'Sonnet 5.5'
+            },
+            trace: {
+              interactive: false,
+              label: 'Ищу публикации' + yrs + '…'
+            }
+          };
+
+          const doneMsgProps = {
+            role: 'assistant',
+            head: {
+              tile: h(L.Tile, { size: 'sm', tone: 'folder', 'aria-hidden': 'true' }, 'У'),
+              name: 'Универсальный',
+              meta: 'Sonnet 5.5 · сейчас'
+            }
+          };
+
+          const askProps = {
+            label: 'Вопрос агента',
+            step: st.step + 1,
+            total: QS.length,
+            onPrev: () => { if (st.step > 0) this.setState({ step: st.step - 1 }); },
+            onNext: () => { if (st.step < QS.length - 1 && st.ans[k]) this.setState({ step: st.step + 1 }); },
+            question: q.q,
+            multi: q.multi,
+            options: q.opts.map((o, i) => ({
+              label: o.l,
+              sub: o.s,
+              recommended: !!o.rec,
+              selected: q.multi ? sel.includes(i) : st.ans[k] === o.l,
+              onSelect: () => pick(i)
+            })),
+            customValue: st.custom[k] || '',
+            customPlaceholder: 'Свой вариант…',
+            onCustomChange: (v) => this.setState({ custom: { ...this.state.custom, [k]: v } }),
+            onCustomKeyDown: (e) => {
               if (e.key !== 'Enter') return;
               e.preventDefault();
               const v = (e.target.value || '').trim();
               if (q.multi) { const parts = sel.map((i) => q.opts[i].l); if (v) parts.push(v); if (parts.length) answer(parts.join(', ')); }
               else if (v) answer(v);
             },
-            sendCustom: () => { if (q.multi) submitMulti(); else if (cust) answer(cust); },
-            skip: () => answer(SKIP),
-            submit: submitMulti, noSel: !sel.length && !cust,
+            onSkip: () => answer(SKIP),
+            onSubmit: q.multi ? submitMulti : undefined,
+            canSubmit: !!(sel.length || cust)
+          };
+
+          const composerProps = {
+            placeholder: 'Спросите что-нибудь… # — документ или источник',
+            leftActions: [
+              h(L.IconButton, { key: 'att', icon: 'paperclip', label: 'Прикрепить документ или файл', tip: 'Прикрепить документ или файл', tipPos: 't' }),
+              h('button', { key: 'src', type: 'button', className: 'composer-chip' }, h(L.Icon, { name: 'book', size: 'md', className: 'composer-book' }), 'Документы папки и 1 источник')
+            ],
+            rightActions: [
+              h('button', { key: 'model', type: 'button', className: 'composer-chip is-auto' }, 'Auto', h(L.Icon, { name: 'chevron-down', size: 'sm' })),
+              h(L.IconButton, { key: 'mic', icon: 'mic', label: 'Голосовой ввод', tip: 'Голосовой ввод', tipPos: 't' })
+            ],
+            onSend: () => {},
+            sendLabel: 'Отправить',
+            sendTip: 'Отправить · Enter'
+          };
+
+          const toastProps = {
+            className: 'screen-toast',
+            actionLabel: this.undoFn ? 'Отменить' : undefined,
+            onAction: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); },
+            children: st.toast || ''
+          };
+
+          return {
+            railProps,
+            headerProps,
+            introMsgProps,
+            answeredMsgProps,
+            workMsgProps,
+            doneMsgProps,
+            askProps,
+            composerProps,
+            toastProps,
+            asking,
+            free: st.phase !== 'ask',
+            working: st.phase === 'work',
+            done: st.phase === 'done',
+            answered: st.phase !== 'ask',
+            doneTxt: (st.edited ? 'Пересобрал с новыми ответами. ' : '') + 'Нашёл 14 публикаций' + yrs + ' и собрал черновик обзора: три поколения RAG, метрики качества ответов и применение в вузах. Черновик — в документе «Глава 1. Обзор литературы».',
             onKey: (e) => {
               if (st.phase !== 'ask') return;
               const tag = (e.target && e.target.tagName) || '';
@@ -862,7 +315,7 @@
               if (d >= 1 && d <= q.opts.length) { e.preventDefault(); pick(d - 1); }
               else if (e.key === 'Enter' && q.multi) { e.preventDefault(); submitMulti(); }
             },
-            toastOn: !!st.toast, toast: st.toast || '', toastUndo: !!this.undoFn, undo: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); }
+            toastOn: !!st.toast
           };
         }
       }

@@ -5,6 +5,7 @@
     <title>Библиотека агентов</title>
     <script src="./support.js"></script>
     <link rel="stylesheet" href="ds/luminescence/components/bundle.css" />
+    <script src="ds/luminescence/components/bundle.js"></script>
   </head>
   <body>
     <x-dc>
@@ -99,9 +100,6 @@
             flex: 0 0 auto;
             width: calc(var(--sidebar-w) + var(--space-12));
           }
-          .lib-tab-count {
-            opacity: 0.6;
-          }
           .lib-sort {
             position: relative;
             margin-left: auto;
@@ -194,12 +192,6 @@
             border-radius: var(--radius-sm);
             font-size: var(--text-tile-sm);
           }
-          .lib-tile-lg {
-            width: var(--row-h);
-            height: var(--row-h);
-            border-radius: var(--radius-card);
-            font-size: var(--text-mono);
-          }
           .lib-tile-xl {
             width: var(--tile-52);
             height: var(--tile-52);
@@ -215,20 +207,6 @@
             color: var(--on-ink);
             align-items: center;
             justify-content: center;
-          }
-          .lib-fresh-badge {
-            display: inline-flex;
-            align-items: center;
-            height: var(--status);
-            padding: 0 var(--space-2);
-            border-radius: var(--radius-pill);
-            background: var(--accent-tint);
-            color: var(--accent-ink);
-            font-size: var(--text-xs);
-            font-weight: var(--weight-medium);
-            line-height: var(--leading-none);
-            white-space: nowrap;
-            flex: 0 0 auto;
           }
           .lib-empty {
             padding: var(--space-10) 0;
@@ -537,24 +515,6 @@
             text-align: center;
             overflow: visible;
           }
-          .lib-inline-icon {
-            display: inline-flex;
-          }
-          .lib-chart-split {
-            display: flex;
-            gap: var(--space-0\.5);
-            height: var(--space-1);
-            margin-top: var(--space-1);
-            width: var(--w, 100%);
-          }
-          .lib-chart-split-seg {
-            display: block;
-            height: var(--space-1);
-            flex: var(--f, 1) 1 0;
-            min-width: var(--space-0\.5);
-            border-radius: var(--space-0\.5);
-            background: var(--c, var(--chart-1));
-          }
           .lib-prompt-card {
             box-sizing: border-box;
             width: 100%;
@@ -642,155 +602,10 @@
       </helmet>
       <div class="app-shell" onKeyDown="{{onKey}}" tabindex="-1">
         <!-- ТУЛБАР -->
-        <nav class="rail app-rail" aria-label="Основные разделы">
-          <div class="rail-brand">
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Главная"
-              aria-label="Главная"
-              aria-pressed="false"
-            >
-              <span class="rail-logo"></span>
-            </button>
-          </div>
-          <div class="rail-nav">
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Папки и чаты"
-              aria-label="Папки и чаты"
-              aria-pressed="false"
-            >
-              <svg
-                class="icon"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-18)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-                />
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Мои агенты"
-              aria-label="Мои агенты"
-              aria-pressed="false"
-            >
-              <svg
-                class="icon"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-18)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar is-on tip tip-r"
-              data-tip="Библиотека агентов"
-              aria-label="Библиотека агентов"
-              aria-pressed="true"
-            >
-              <svg
-                class="icon"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-18)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <rect width="7" height="7" x="3" y="3" rx="1"></rect>
-                <rect width="7" height="7" x="14" y="3" rx="1"></rect>
-                <rect width="7" height="7" x="14" y="14" rx="1"></rect>
-                <rect width="7" height="7" x="3" y="14" rx="1"></rect>
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Источники"
-              aria-label="Источники"
-              aria-pressed="false"
-            >
-              <svg
-                class="icon"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-18)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 7v14"></path>
-                <path
-                  d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-                ></path>
-              </svg>
-            </button>
-          </div>
-          <div class="rail-foot">
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Настройки"
-              aria-label="Настройки"
-              aria-pressed="false"
-            >
-              <svg
-                class="icon"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-18)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
-                ></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Аккаунт"
-              aria-label="Аккаунт"
-            >
-              <span class="tile tile-sm rail-avatar">Д</span>
-            </button>
-          </div>
-        </nav>
+        <x-import
+          component-from-global-scope="Luminescence.Rail"
+          dc-props="{{railProps}}"
+        ></x-import>
 
         <!-- БИБЛИОТЕКА: на весь экран, без левой панели -->
         <main class="app-main is-bg main-scroll" aria-label="Библиотека">
@@ -798,40 +613,18 @@
             ><div class="lib-col">
               <div class="lib-head">
                 <h1 class="lib-title">Библиотека агентов</h1>
-                <button type="button" onClick="{{newPreset}}" class="btn btn-fill">
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 5v14M5 12h14"></path></svg
-                  >Новый агент
-                </button>
+                <x-import
+                  component-from-global-scope="Luminescence.Button"
+                  dc-props="{{newPresetBtnProps}}"
+                ></x-import>
               </div>
               <div class="lib-controls">
                 <div class="lib-filters">
                   <div class="lib-search">
-                    <svg
-                      class="icon"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="var(--stroke-16)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <circle cx="11" cy="11" r="6"></circle>
-                      <path d="m20 20-4-4"></path></svg
+                    <x-import
+                      component-from-global-scope="Luminescence.Icon"
+                      dc-props="{{searchIconProps}}"
+                    ></x-import
                     ><input
                       class="lib-search-input"
                       value="{{q}}"
@@ -846,35 +639,16 @@
                         data-tip="Очистить"
                         aria-label="Очистить"
                       >
-                        <svg
-                          class="icon"
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-12)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M7 7l10 10M17 7 7 17"></path>
-                        </svg></button
+                        <x-import
+                          component-from-global-scope="Luminescence.Icon"
+                          dc-props="{{clearIconProps}}"
+                        ></x-import></button
                     ></sc-if>
                   </div>
-                  <div class="seg lib-tabs" role="tablist">
-                    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"
-                      ><button
-                        type="button"
-                        onClick="{{t.pick}}"
-                        class="{{t.cls}}"
-                        role="tab"
-                        aria-selected="{{t.on}}"
-                      >
-                        {{t.l}}<span class="num lib-tab-count">{{t.n}}</span>
-                      </button></sc-for
-                    >
-                  </div>
+                  <x-import
+                    component-from-global-scope="Luminescence.SegmentedControl"
+                    dc-props="{{tabsSegProps}}"
+                  ></x-import>
                   <div class="lib-sort">
                     <button
                       type="button"
@@ -883,65 +657,19 @@
                       aria-expanded="{{sortOpen}}"
                       class="lib-sort-btn"
                     >
-                      <svg
-                        class="icon"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-16)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M7 5v14"></path>
-                        <path d="m4 16 3 3 3-3"></path>
-                        <path d="M17 19V5"></path>
-                        <path d="m14 8 3-3 3 3"></path></svg
-                      >{{sortLabel}}<svg
-                        class="icon"
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-12)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="m6 9 6 6 6-6"></path>
-                      </svg></button
+                      <x-import
+                        component-from-global-scope="Luminescence.Icon"
+                        dc-props="{{sortIconProps}}"
+                      ></x-import
+                      >{{sortLabel}}<x-import
+                        component-from-global-scope="Luminescence.Icon"
+                        dc-props="{{chevronDownSmProps}}"
+                      ></x-import></button
                     ><sc-if value="{{sortOpen}}" hint-placeholder-val="{{ false }}"
-                      ><div class="pop-backdrop" onClick="{{toggleSort}}"></div>
-                      <div class="pop menu lib-sort-menu" role="listbox">
-                        <sc-for list="{{sorts}}" as="s" hint-placeholder-count="3"
-                          ><button
-                            type="button"
-                            onClick="{{s.pick}}"
-                            class="row"
-                            role="option"
-                            aria-selected="{{s.on}}"
-                          >
-                            <span class="row-title">{{s.l}}</span
-                            ><sc-if value="{{s.on}}" hint-placeholder-val="{{ false }}"
-                              ><span class="picker-check"
-                                ><svg
-                                  class="icon"
-                                  width="16"
-                                  height="16"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  stroke-width="var(--stroke-16)"
-                                  stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  aria-hidden="true"
-                                >
-                                  <path d="m5 12 4.5 4.5L19 7"></path></svg></span
-                            ></sc-if></button
-                        ></sc-for></div
+                      ><x-import
+                        component-from-global-scope="Luminescence.Menu"
+                        dc-props="{{sortMenuProps}}"
+                      ></x-import
                     ></sc-if>
                   </div>
                 </div>
@@ -959,38 +687,18 @@
                         aria-expanded="{{moreOpen}}"
                         class="{{moreCls}}"
                       >
-                        {{moreLabel}}<svg
-                          class="icon"
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-12)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="m6 9 6 6 6-6"></path>
-                        </svg></button
+                        {{moreLabel}}<x-import
+                          component-from-global-scope="Luminescence.Icon"
+                          dc-props="{{chevronDownSmProps}}"
+                        ></x-import></button
                       ><sc-if value="{{moreOpen}}" hint-placeholder-val="{{ false }}"
                         ><div class="pop-backdrop" onClick="{{toggleMore}}"></div>
                         <div class="pop picker lib-more-pop" role="listbox">
                           <div class="picker-search">
-                            <svg
-                              class="icon"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="var(--stroke-16)"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <circle cx="11" cy="11" r="6"></circle>
-                              <path d="m20 20-4-4"></path></svg
+                            <x-import
+                              component-from-global-scope="Luminescence.Icon"
+                              dc-props="{{searchIconProps}}"
+                            ></x-import
                             ><input
                               class="picker-search-input"
                               value="{{mq}}"
@@ -1016,19 +724,10 @@
                                   ><span class="row-meta num">{{o.n}}</span
                                   ><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"
                                     ><span class="picker-check"
-                                      ><svg
-                                        class="icon"
-                                        width="16"
-                                        height="16"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                      >
-                                        <path d="m5 12 4.5 4.5L19 7"></path></svg></span
+                                      ><x-import
+                                        component-from-global-scope="Luminescence.Icon"
+                                        dc-props="{{checkIconProps}}"
+                                      ></x-import></span
                                   ></sc-if></button></sc-for></sc-for
                             ><sc-if value="{{mnone}}" hint-placeholder-val="{{ false }}"
                               ><div class="picker-empty">Такой категории нет</div></sc-if
@@ -1042,184 +741,10 @@
               </div>
               <div class="lib-grid">
                 <sc-for list="{{cards}}" as="it" hint-placeholder-count="6">
-                  <button
-                    type="button"
-                    onClick="{{it.open}}"
-                    class="agent-card"
-                    aria-label="{{it.name}}"
-                  >
-                    <div class="agent-top">
-                      <span class="tile tile-lg {{it.tone}}" aria-hidden="true"
-                        ><sc-if value="{{it.ic.isLetter}}" hint-placeholder-val="{{ false }}"
-                          >{{it.ic.init}}</sc-if
-                        ><sc-if value="{{it.ic.isGlyph}}" hint-placeholder-val="{{ true }}"
-                          ><svg
-                            class="icon"
-                            width="18"
-                            height="18"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-18)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="{{it.ic.gd}}"></path></svg></sc-if
-                        ><sc-if value="{{it.ic.isEmoji}}" hint-placeholder-val="{{ false }}"
-                          ><span class="tile-emoji">{{it.ic.emo}}</span></sc-if
-                        ><sc-if value="{{it.ic.isPhoto}}" hint-placeholder-val="{{ false }}"
-                          ><img src="{{it.ic.photoSrc}}" alt="" /></sc-if></span
-                      ><span class="agent-id"
-                        ><span class="agent-name">{{it.name}}</span
-                        ><span class="agent-by"
-                          >{{it.author}}<sc-if
-                            value="{{it.official}}"
-                            hint-placeholder-val="{{ false }}"
-                            ><span
-                              class="tip tip-b lib-official-badge"
-                              data-tip="Шаблон Luminescence"
-                              ><svg
-                                class="icon"
-                                width="10"
-                                height="10"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="var(--stroke-10)"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <path
-                                  d="m5 12 4.5 4.5L19 7"
-                                ></path></svg></span></sc-if></span></span
-                      ><sc-if value="{{it.mine}}" hint-placeholder-val="{{ false }}"
-                        ><span class="chip agent-badge"
-                          ><svg
-                            class="icon"
-                            width="12"
-                            height="12"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-12)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <circle cx="12" cy="12" r="8.5"></circle>
-                            <path d="M3.5 12h17"></path>
-                            <path
-                              d="M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5s1.1-6 3.5-8.5z"
-                            ></path></svg
-                          >ваш</span
-                        ></sc-if
-                      ><sc-if value="{{it.added}}" hint-placeholder-val="{{ false }}"
-                        ><span class="chip agent-badge tip tip-bl" data-tip="{{it.addedTip}}"
-                          ><svg
-                            class="icon"
-                            width="12"
-                            height="12"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-12)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="m5 12 4.5 4.5L19 7"></path></svg
-                          >у вас</span
-                        ></sc-if
-                      >
-                    </div>
-                    <p class="agent-role">{{it.desc}}</p>
-                    <div class="agent-meta">
-                      <span class="{{it.mCls}}"
-                        ><sc-if value="{{it.auto}}" hint-placeholder-val="{{ true }}"
-                          ><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                            <defs>
-                              <radialGradient id="qa-lc">
-                                <stop
-                                  offset="0"
-                                  stop-color="var(--accent-glow)"
-                                  stop-opacity=".55"
-                                ></stop>
-                                <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
-                              </radialGradient>
-                            </defs>
-                            <circle cx="12" cy="12" r="11" fill="url(#qa-lc)"></circle>
-                            <path
-                              d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                              fill="var(--accent)"
-                              stroke="var(--accent)"
-                              stroke-width="var(--stroke-16)"
-                              stroke-linejoin="round"
-                            ></path>
-                            <circle
-                              cx="12.3"
-                              cy="11.8"
-                              r="3.2"
-                              fill="var(--accent)"
-                            ></circle></svg></sc-if
-                        >{{it.model}}</span
-                      ><span class="agent-meta-item tip tip-t" data-tip="{{it.toolsTip}}"
-                        ><svg
-                          class="icon"
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-12)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M14.5 5.5a4.5 4.5 0 0 0 4.9 6l-7.9 7.9a2.1 2.1 0 0 1-3-3l7.9-7.9a4.5 4.5 0 0 0-1.9-3z"
-                          ></path></svg
-                        >{{it.toolsN}}</span
-                      ><span class="agent-meta-item"
-                        ><svg
-                          class="icon"
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-12)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"></rect>
-                          <path
-                            d="M15.5 8.5V6.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2"
-                          ></path></svg
-                        >{{it.copies}}</span
-                      ><sc-if value="{{it.fresh}}" hint-placeholder-val="{{ false }}"
-                        ><span class="tip tip-t lib-fresh-badge" data-tip="{{it.freshTip}}"
-                          >новая версия</span
-                        ></sc-if
-                      ><span class="agent-go"
-                        >Открыть<svg
-                          class="icon"
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-12)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="m9 6 6 6-6 6"></path></svg
-                      ></span>
-                    </div>
-                  </button>
+                  <x-import
+                    component-from-global-scope="Luminescence.AgentCard"
+                    dc-props="{{it.cardProps}}"
+                  ></x-import>
                 </sc-for>
               </div>
               <sc-if value="{{none}}" hint-placeholder-val="{{ false }}"
@@ -1241,128 +766,33 @@
                   class="tip tip-br lib-back-btn"
                   data-tip="Назад · Esc"
                 >
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M19 12H5"></path>
-                    <path d="m11 6-6 6 6 6"></path></svg
+                  <x-import
+                    component-from-global-scope="Luminescence.Icon"
+                    dc-props="{{arrowLeftProps}}"
+                  ></x-import
                   >Библиотека
                 </button>
                 <div class="lib-page-actions">
-                  <button
-                    type="button"
-                    onClick="{{copyLink}}"
-                    class="icon-btn tip tip-b"
-                    data-tip="Скопировать ссылку"
-                    aria-label="Скопировать ссылку"
-                  >
-                    <svg
-                      class="icon"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="var(--stroke-16)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path>
-                      <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path>
-                    </svg></button
+                  <x-import
+                    component-from-global-scope="Luminescence.IconButton"
+                    dc-props="{{copyLinkBtnProps}}"
+                  ></x-import
                   ><sc-if value="{{add.notAdded}}" hint-placeholder-val="{{ true }}"
-                    ><button
-                      type="button"
-                      onClick="{{add.tryIt}}"
-                      class="icon-btn tip tip-b"
-                      data-tip="Попробовать в чате без папки"
-                      aria-label="Попробовать в чате без папки"
-                    >
-                      <svg
-                        class="icon"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-16)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-                        />
-                        <path d="M12 7.8v6.4M8.8 11h6.4"></path>
-                      </svg></button></sc-if
+                    ><x-import
+                      component-from-global-scope="Luminescence.IconButton"
+                      dc-props="{{tryItBtnProps}}"
+                    ></x-import></sc-if
                   ><sc-if value="{{pv.mine}}" hint-placeholder-val="{{ false }}"
-                    ><button
-                      type="button"
-                      onClick="{{openEditor}}"
-                      class="icon-btn tip tip-b"
-                      data-tip="Открыть вашего агента"
-                      aria-label="Открыть вашего агента"
-                    >
-                      <svg
-                        class="icon"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-16)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"></path>
-                      </svg></button></sc-if
+                    ><x-import
+                      component-from-global-scope="Luminescence.IconButton"
+                      dc-props="{{openEditorBtnProps}}"
+                    ></x-import></sc-if
                   ><span class="lib-add-wrap"
                     ><sc-if value="{{add.notAdded}}" hint-placeholder-val="{{ true }}"
-                      ><button
-                        type="button"
-                        onClick="{{add.toggle}}"
-                        aria-haspopup="menu"
-                        aria-expanded="{{add.open}}"
-                        class="btn btn-fill"
-                      >
-                        <svg
-                          class="icon"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M12 5v14M5 12h14"></path></svg
-                        >Добавить<svg
-                          class="icon"
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-12)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="m6 9 6 6 6-6"></path>
-                        </svg></button></sc-if
+                      ><x-import
+                        component-from-global-scope="Luminescence.Button"
+                        dc-props="{{addBtnProps}}"
+                      ></x-import></sc-if
                     ><sc-if value="{{add.added}}" hint-placeholder-val="{{ false }}"
                       ><button
                         type="button"
@@ -1372,51 +802,18 @@
                         class="tip tip-b lib-added-btn"
                         data-tip="Добавить ещё куда-то"
                       >
-                        <svg
-                          class="icon"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="m5 12 4.5 4.5L19 7"></path></svg
-                        >{{add.where}}<svg
-                          class="icon"
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-12)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="m6 9 6 6 6-6"></path>
-                        </svg></button
-                      ><button type="button" onClick="{{add.chat}}" class="btn btn-fill">
-                        <svg
-                          class="icon"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-                          /></svg
-                        >Начать чат
-                      </button></sc-if
+                        <x-import
+                          component-from-global-scope="Luminescence.Icon"
+                          dc-props="{{checkIconProps}}"
+                        ></x-import
+                        >{{add.where}}<x-import
+                          component-from-global-scope="Luminescence.Icon"
+                          dc-props="{{chevronDownSmProps}}"
+                        ></x-import></button
+                      ><x-import
+                        component-from-global-scope="Luminescence.Button"
+                        dc-props="{{startChatBtnProps}}"
+                      ></x-import></sc-if
                     ><sc-if value="{{add.open}}" hint-placeholder-val="{{ false }}"
                       ><div onClick="{{add.close}}" class="pop-backdrop"></div>
                       <div class="pop menu lib-add-menu" role="menu" aria-label="Куда добавить">
@@ -1435,23 +832,10 @@
                                 class="lib-tile-tinted lib-tile-md"
                                 style="--tint: {{ar.tint}}; --hue: {{ar.hue}}"
                                 ><sc-if value="{{ar.isMine}}" hint-placeholder-val="{{ false }}"
-                                  ><svg
-                                    class="icon"
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="var(--stroke-16)"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                  >
-                                    <path d="M18 21a8 8 0 0 0-16 0" />
-                                    <circle cx="10" cy="8" r="5" />
-                                    <path
-                                      d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"
-                                    /></svg></sc-if
+                                  ><x-import
+                                    component-from-global-scope="Luminescence.Icon"
+                                    dc-props="{{agentsIconProps}}"
+                                  ></x-import></sc-if
                                 ><sc-if value="{{ar.isFolder}}" hint-placeholder-val="{{ true }}"
                                   >{{ar.init}}</sc-if
                                 ></span
@@ -1522,19 +906,10 @@
                         value="{{pv.official}}"
                         hint-placeholder-val="{{ false }}"
                         ><span class="tip tip-b lib-official-badge" data-tip="Шаблон Luminescence"
-                          ><svg
-                            class="icon"
-                            width="10"
-                            height="10"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-10)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="m5 12 4.5 4.5L19 7"></path></svg></span></sc-if></span
+                          ><x-import
+                            component-from-global-scope="Luminescence.Icon"
+                            dc-props="{{checkXsProps}}"
+                          ></x-import></span></sc-if></span
                     ><span class="lib-meta-dot" aria-hidden="true"></span>{{pv.cat}}<span
                       class="lib-meta-dot"
                       aria-hidden="true"
@@ -1547,66 +922,38 @@
               <sc-if value="{{upd.on}}" hint-placeholder-val="{{ false }}"
                 ><div class="lib-upd-card">
                   <div class="lib-upd-head">
-                    <svg
-                      class="icon"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="var(--accent-ink)"
-                      stroke-width="var(--stroke-16)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M20 12a8 8 0 1 1-2.4-5.7"></path>
-                      <path d="M20 4.5v4h-4"></path></svg
+                    <x-import
+                      component-from-global-scope="Luminescence.Icon"
+                      dc-props="{{updIconProps}}"
+                    ></x-import
                     ><span class="lib-upd-title">{{upd.title}}</span>
                   </div>
                   <span class="lib-upd-note">{{upd.note}}</span>
                   <div class="lib-upd-actions">
-                    <button type="button" onClick="{{upd.go}}" class="btn btn-fill">
-                      {{upd.goLabel}}</button
+                    <x-import
+                      component-from-global-scope="Luminescence.Button"
+                      dc-props="{{updGoBtnProps}}"
+                    ></x-import
                     ><button type="button" onClick="{{upd.later}}" class="lib-upd-later">
                       Не сейчас
                     </button>
                   </div>
                 </div></sc-if
               >
-              <div class="seg text" role="tablist">
-                <sc-for list="{{ltabs}}" as="t" hint-placeholder-count="4"
-                  ><button
-                    type="button"
-                    onClick="{{t.pick}}"
-                    class="{{t.cls}}"
-                    role="tab"
-                    aria-selected="{{t.on}}"
-                  >
-                    {{t.l}}
-                  </button></sc-for
-                >
-              </div>
+              <x-import
+                component-from-global-scope="Luminescence.SegmentedControl"
+                dc-props="{{ltabsSegProps}}"
+              ></x-import>
               <sc-if value="{{ltab_over}}" hint-placeholder-val="{{ true }}"
                 ><div class="lib-tab-pane">
                   <div class="lib-sec">
                     <h2 class="lib-sec-title">Что получит ваша копия</h2>
                     <div class="lib-spec-card">
                       <div class="lib-spec-row">
-                        <span class="tile tile-md tone-rail"
-                          ><svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="M7 3.5h7.5L19 8v12.5H7z"></path>
-                            <path d="M14 3.5V8h5M10 12h6M10 15.5h6"></path></svg></span
+                        <x-import
+                          component-from-global-scope="Luminescence.Tile"
+                          dc-props="{{specInstrTileProps}}"
+                        ></x-import
                         ><span class="row-stack"
                           ><span class="lib-spec-label">Инструкция</span
                           ><span class="row-sub">{{pv.getInstr}}</span></span
@@ -1614,22 +961,10 @@
                       </div>
                       <hr class="divider" />
                       <div class="lib-spec-row">
-                        <span class="tile tile-md tone-rail"
-                          ><svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="M5 7h9M18 7h1M5 17h3M12 17h7"></path>
-                            <circle cx="16" cy="7" r="2"></circle>
-                            <circle cx="10" cy="17" r="2"></circle></svg></span
+                        <x-import
+                          component-from-global-scope="Luminescence.Tile"
+                          dc-props="{{specRightsTileProps}}"
+                        ></x-import
                         ><span class="row-stack"
                           ><span class="lib-spec-label">Модель и права</span
                           ><span class="row-sub">{{pv.getRights}}</span></span
@@ -1637,23 +972,10 @@
                       </div>
                       <hr class="divider" />
                       <div class="lib-spec-row">
-                        <span class="tile tile-md tone-rail"
-                          ><svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path
-                              d="M12 6.5C10.5 5 8.5 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3.5 0-5.5.5-7 2z"
-                            ></path>
-                            <path d="M12 6.5v14"></path></svg></span
+                        <x-import
+                          component-from-global-scope="Luminescence.Tile"
+                          dc-props="{{specKnowTileProps}}"
+                        ></x-import
                         ><span class="row-stack"
                           ><span class="lib-spec-label">Знания</span
                           ><span class="row-sub">{{pv.getKnow}}</span></span
@@ -1690,157 +1012,32 @@
                   <div class="chart-stack">
                     <div class="chart-hcap">
                       <span>Использование</span>
-                      <div class="seg is-auto" role="tablist">
-                        <sc-for list="{{lst.periods}}" as="p" hint-placeholder-count="2"
-                          ><button
-                            type="button"
-                            onClick="{{p.pick}}"
-                            class="{{p.cls}}"
-                            role="tab"
-                            aria-selected="{{p.on}}"
-                          >
-                            {{p.l}}
-                          </button></sc-for
-                        >
-                      </div>
+                      <x-import
+                        component-from-global-scope="Luminescence.SegmentedControl"
+                        dc-props="{{periodSegProps}}"
+                      ></x-import>
                     </div>
                     <div class="chart-kpis">
-                      <sc-for list="{{lst.kpis}}" as="k" hint-placeholder-count="4"
-                        ><div class="chart-card chart-kpi">
-                          <div class="chart-kpi-label">{{k.l}}</div>
-                          <div class="chart-kpi-val">
-                            <strong>{{k.v}}</strong><span>{{k.d}}</span>
-                          </div>
-                        </div></sc-for
-                      >
+                      <sc-for list="{{lst.kpis}}" as="k" hint-placeholder-count="4">
+                        <x-import
+                          component-from-global-scope="Luminescence.Chart.Kpi"
+                          dc-props="{{k.kpiProps}}"
+                        ></x-import>
+                      </sc-for>
                     </div>
-                    <div class="chart-card">
-                      <div class="chart-head">
-                        <strong>Токены</strong><span>{{lst.tokTotal}}</span>
-                      </div>
-                      <div class="chart-fig">
-                        <div class="chart-axis lib-chart-axis">
-                          <sc-for list="{{lst.ticks}}" as="t" hint-placeholder-count="3"
-                            ><span class="lib-chart-tick" style="--y: {{t.y}}"
-                              >{{t.l}}</span
-                            ></sc-for
-                          >
-                        </div>
-                        <div class="chart-plot">
-                          <div class="chart-grid">
-                            <div class="chart-grid-mid" aria-hidden="true"></div>
-                            <svg viewBox="0 0 628 120" aria-hidden="true">
-                              <path d="{{lst.area}}" fill="{{lst.tint}}" opacity="0.7"></path>
-                              <path
-                                d="{{lst.line}}"
-                                fill="none"
-                                stroke="{{lst.hue}}"
-                                stroke-width="var(--stroke-16)"
-                                stroke-linejoin="round"
-                                stroke-linecap="round"
-                              ></path>
-                            </svg>
-                            <div class="lib-chart-hcols">
-                              <sc-for list="{{lst.hcols}}" as="b" hint-placeholder-count="30"
-                                ><div class="hcol tip tip-t" data-tip="{{b.tip}}"></div
-                              ></sc-for>
-                            </div>
-                          </div>
-                          <div class="chart-xs">
-                            <sc-for list="{{lst.hcols}}" as="b" hint-placeholder-count="30"
-                              ><span class="lib-chart-xlabel">{{b.x}}</span></sc-for
-                            >
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                    <x-import
+                      component-from-global-scope="Luminescence.Chart.Card"
+                      dc-props="{{lst.tokCardProps}}"
+                    ></x-import>
                     <div class="chart-two">
-                      <div class="chart-card">
-                        <div class="chart-head"><strong>По моделям</strong></div>
-                        <div class="chart-bars">
-                          <sc-for list="{{lst.models}}" as="m" hint-placeholder-count="2"
-                            ><div class="chart-bar-item">
-                              <div class="chart-bar-row">
-                                <sc-if value="{{m.auto}}" hint-placeholder-val="{{ false }}"
-                                  ><span class="lib-inline-icon"
-                                    ><svg
-                                      width="16"
-                                      height="16"
-                                      viewBox="0 0 24 24"
-                                      aria-hidden="true"
-                                    >
-                                      <defs>
-                                        <radialGradient id="qa-as">
-                                          <stop
-                                            offset="0"
-                                            stop-color="var(--accent-glow)"
-                                            stop-opacity=".55"
-                                          ></stop>
-                                          <stop
-                                            offset="1"
-                                            stop-color="var(--accent)"
-                                            stop-opacity="0"
-                                          ></stop>
-                                        </radialGradient>
-                                      </defs>
-                                      <circle cx="12" cy="12" r="11" fill="url(#qa-as)"></circle>
-                                      <path
-                                        d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                                        fill="var(--accent)"
-                                        stroke="var(--accent)"
-                                        stroke-width="var(--stroke-16)"
-                                        stroke-linejoin="round"
-                                      ></path>
-                                      <circle
-                                        cx="12.3"
-                                        cy="11.8"
-                                        r="3.2"
-                                        fill="var(--accent)"
-                                      ></circle></svg></span></sc-if
-                                ><span class="{{m.nameCls}}">{{m.n}}</span
-                                ><span class="chart-bar-val">{{m.v}}</span>
-                              </div>
-                              <sc-if value="{{m.plain}}" hint-placeholder-val="{{ true }}"
-                                ><div class="chart-track">
-                                  <span
-                                    class="chart-track-fill"
-                                    style="--w: {{m.pct}}; --c: var(--chart-2)"
-                                  ></span></div
-                              ></sc-if>
-                              <sc-if value="{{m.auto}}" hint-placeholder-val="{{ false }}"
-                                ><div class="lib-chart-split" style="--w: {{m.pct}}">
-                                  <sc-for list="{{m.split}}" as="s" hint-placeholder-count="4"
-                                    ><span
-                                      class="tip tip-t lib-chart-split-seg"
-                                      data-tip="{{s.tip}}"
-                                      style="--f: {{s.flex}}; --c: {{s.c}}"
-                                    ></span
-                                  ></sc-for>
-                                </div>
-                                <div class="chart-capline">{{m.cap}}</div></sc-if
-                              >
-                            </div></sc-for
-                          >
-                        </div>
-                      </div>
-                      <div class="chart-card">
-                        <div class="chart-head"><strong>Вызовы инструментов</strong></div>
-                        <div class="chart-bars">
-                          <sc-for list="{{lst.tools}}" as="t" hint-placeholder-count="3"
-                            ><div class="chart-bar-item">
-                              <div class="chart-bar-row">
-                                <span class="chart-bar-name">{{t.n}}</span
-                                ><span class="chart-bar-val">{{t.v}}</span>
-                              </div>
-                              <div class="chart-track">
-                                <span
-                                  class="chart-track-fill"
-                                  style="--w: {{t.pct}}; --c: var(--chart-2)"
-                                ></span>
-                              </div></div
-                          ></sc-for>
-                        </div>
-                      </div>
+                      <x-import
+                        component-from-global-scope="Luminescence.Chart.Card"
+                        dc-props="{{lst.modelsCardProps}}"
+                      ></x-import>
+                      <x-import
+                        component-from-global-scope="Luminescence.Chart.Card"
+                        dc-props="{{lst.toolsCardProps}}"
+                      ></x-import>
                     </div>
                   </div></div
               ></sc-if>
@@ -1852,20 +1049,10 @@
                       ><div class="lib-prompt-card">{{pv.prompt}}</div></sc-if
                     ><sc-if value="{{pv.hidden}}" hint-placeholder-val="{{ false }}"
                       ><div class="lib-prompt-hidden">
-                        <svg
-                          class="icon"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect>
-                          <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg
+                        <x-import
+                          component-from-global-scope="Luminescence.Icon"
+                          dc-props="{{lockIconProps}}"
+                        ></x-import
                         >Автор скрыл инструкцию — в копии она тоже будет скрыта
                       </div></sc-if
                     >
@@ -1878,35 +1065,10 @@
                         ><span class="lib-kv-val"
                           ><span class="{{pv.modelCls}}"
                             ><sc-if value="{{pv.auto}}" hint-placeholder-val="{{ true }}"
-                              ><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                                <defs>
-                                  <radialGradient id="qa-lp">
-                                    <stop
-                                      offset="0"
-                                      stop-color="var(--accent-glow)"
-                                      stop-opacity=".55"
-                                    ></stop>
-                                    <stop
-                                      offset="1"
-                                      stop-color="var(--accent)"
-                                      stop-opacity="0"
-                                    ></stop>
-                                  </radialGradient>
-                                </defs>
-                                <circle cx="12" cy="12" r="11" fill="url(#qa-lp)"></circle>
-                                <path
-                                  d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                                  fill="var(--accent)"
-                                  stroke="var(--accent)"
-                                  stroke-width="var(--stroke-16)"
-                                  stroke-linejoin="round"
-                                ></path>
-                                <circle
-                                  cx="12.3"
-                                  cy="11.8"
-                                  r="3.2"
-                                  fill="var(--accent)"
-                                ></circle></svg></sc-if
+                              ><x-import
+                                component-from-global-scope="Luminescence.Icon"
+                                dc-props="{{autoSparkleProps}}"
+                              ></x-import></sc-if
                             >{{pv.model}}</span
                           ></span
                         >
@@ -1931,101 +1093,10 @@
                     <div class="lib-spec-card">
                       <sc-for list="{{pv.tools}}" as="t" hint-placeholder-count="4"
                         ><div class="lib-kv-row">
-                          <span class="tile tile-md tone-rail"
-                            ><sc-if value="{{t.t_search}}" hint-placeholder-val="{{ true }}"
-                              ><svg
-                                class="icon"
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="var(--stroke-16)"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <circle cx="11" cy="11" r="6"></circle>
-                                <path d="m20 20-4-4"></path></svg></sc-if
-                            ><sc-if value="{{t.t_globe}}" hint-placeholder-val="{{ false }}"
-                              ><svg
-                                class="icon"
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="var(--stroke-16)"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <circle cx="12" cy="12" r="8.5"></circle>
-                                <path d="M3.5 12h17"></path>
-                                <path
-                                  d="M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5s1.1-6 3.5-8.5z"
-                                ></path></svg></sc-if
-                            ><sc-if value="{{t.t_folder}}" hint-placeholder-val="{{ false }}"
-                              ><svg
-                                class="icon"
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="var(--stroke-16)"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <path
-                                  d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-                                /></svg></sc-if
-                            ><sc-if value="{{t.t_edit}}" hint-placeholder-val="{{ false }}"
-                              ><svg
-                                class="icon"
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="var(--stroke-16)"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"></path></svg></sc-if
-                            ><sc-if value="{{t.t_code}}" hint-placeholder-val="{{ false }}"
-                              ><svg
-                                class="icon"
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="var(--stroke-16)"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <path d="m8 8-4 4 4 4"></path>
-                                <path d="m16 8 4 4-4 4"></path></svg></sc-if
-                            ><sc-if value="{{t.t_ask}}" hint-placeholder-val="{{ false }}"
-                              ><svg
-                                class="icon"
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="var(--stroke-16)"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <path
-                                  d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-                                /></svg></sc-if></span
+                          <x-import
+                            component-from-global-scope="Luminescence.Tile"
+                            dc-props="{{t.tileProps}}"
+                          ></x-import
                           ><span class="lib-tool-name">{{t.name}}</span>
                         </div></sc-for
                       >
@@ -2039,128 +1110,17 @@
 
         <!-- Обновление агента из библиотеки -->
         <sc-if value="{{umOpen}}" hint-placeholder-val="{{ false }}">
-          <div class="dialog-backdrop">
-            <div onClick="{{um.close}}" class="pop-backdrop"></div>
-            <div
-              class="pop dialog publish-update dialog-modal"
-              role="dialog"
-              aria-modal="true"
-              aria-label="{{um.title}}"
-            >
-              <div class="publish-hd">
-                <div class="publish-hd-main">
-                  <h3 class="dialog-title">{{um.title}}</h3>
-                  <div class="dialog-sub">{{um.sub}}</div>
-                </div>
-                <button
-                  type="button"
-                  onClick="{{um.close}}"
-                  class="icon-btn icon-btn-sm tip tip-bl"
-                  data-tip="Закрыть · Esc"
-                  aria-label="Закрыть"
-                >
-                  <svg
-                    class="icon"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-16)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M18 6 6 18" />
-                    <path d="m6 6 12 12" />
-                  </svg>
-                </button>
-              </div>
-              <div class="publish-pad">
-                <div class="publish-banner">
-                  <span>{{um.note}}</span>
-                </div>
-                <div class="publish-section">
-                  <div class="publish-lbl">Что изменится</div>
-                  <div class="dialog-upd-list">
-                    <div class="dialog-upd-row">
-                      <div class="dialog-upd-main">
-                        <div class="publish-upd-title">Инструкция</div>
-                        <div class="dialog-sub">Сверка выводов с задачами из введения</div>
-                      </div>
-                    </div>
-                    <div class="dialog-upd-row">
-                      <div class="dialog-upd-main">
-                        <div class="publish-upd-title">Права</div>
-                        <div class="dialog-sub">Создание документов</div>
-                      </div>
-                      <span class="publish-pills">
-                        <span class="publish-pill">Нельзя</span>
-                        <svg
-                          class="icon"
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-12)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M5 12h14M13 6l6 6-6 6" />
-                        </svg>
-                        <span class="publish-pill is-new">Спросит</span>
-                      </span>
-                    </div>
-                    <div class="dialog-upd-row">
-                      <div class="dialog-upd-main">
-                        <div class="publish-upd-title">Знания</div>
-                        <div class="dialog-sub">Требования к ВКР</div>
-                      </div>
-                      <span class="publish-pills">
-                        <span class="publish-pill is-new">+4 док.</span>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <span class="publish-ft-note">
-                  <svg
-                    class="icon"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-12)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="5" y="11" width="14" height="9" rx="2" />
-                    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-                  </svg>
-                  Память, папки и ваши чаты не меняются
-                </span>
-              </div>
-              <div class="publish-ft">
-                <button type="button" onClick="{{um.close}}" class="btn btn-line">Отмена</button>
-                <button type="button" onClick="{{um.go}}" class="btn btn-fill">
-                  {{um.goLabel}}
-                </button>
-              </div>
-            </div>
-          </div>
+          <x-import
+            component-from-global-scope="Luminescence.Dialog"
+            dc-props="{{umDialogProps}}"
+          ></x-import>
         </sc-if>
 
         <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
-          <div class="toast lib-toast" role="status">
-            {{toast}}<sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}"
-              ><button type="button" onClick="{{undo}}" class="btn btn-quiet btn-sm">
-                Отменить
-              </button></sc-if
-            >
-          </div>
+          <x-import
+            component-from-global-scope="Luminescence.Toast"
+            dc-props="{{toastProps}}"
+          ></x-import>
         </sc-if>
       </div>
     </x-dc>
@@ -2353,6 +1313,9 @@
 
         renderVals() {
           const st = this.state;
+          const R = window.React;
+          const h = R.createElement;
+          const L = window.Luminescence;
           const q = st.q.trim().toLowerCase();
           const inTab = LIB.filter((x) => x.tab === st.tab);
           let items = inTab.filter((x) => (st.cat === 'Все' || x.cat === st.cat) && (!q || (x.name + ' ' + x.desc + ' ' + x.author).toLowerCase().includes(q)));
@@ -2383,11 +1346,51 @@
             'var(--hover)': 'tone-neutral',
             'var(--fill)': 'tone-neutral',
           };
-          const cards = items.map((x) => { const ic = iconVals({ k: 'glyph', g: LIB_G[x.id] || 'star', h: x.h }, x.name); return ({ ic, tone: TONE_MAP[ic.tint] || 'tone-neutral', added: !!AD[x.id],
-            addedTip: AD[x.id] ? (AD[x.id].where === 'mine' ? 'В Моих агентах' : 'В папке «' + ((FOLDERS.find((f) => f[0] === AD[x.id].where) || [])[1] || '') + '»') : '',
-            fresh: !!FRESH[x.id], freshTip: FRESH[x.id] ? 'Автор обновил ' + FRESH[x.id] : '', name: x.name, init: x.name[0], hue: HUES[x.h][0], tint: HUES[x.h][1], author: x.author, official: !!x.official, mine: !!x.mine, desc: x.desc,
-            auto: x.model === 'Auto', model: x.model, mCls: 'agent-meta-item' + (x.model === 'Auto' ? ' is-auto' : ''), toolsN: String(x.tools.length), toolsTip: x.tools.map((t) => TN[t]).join(', '),
-            copies: fmt(x.copies), open: () => this.setState({ pv: x.id, full: false, ltab: 'over' }) }); });
+          const TOOL_ICON_MAP = { search: 'search', globe: 'globe', folder: 'folder', edit: 'pencil', code: 'code', ask: 'chat' };
+          const cards = items.map((x) => {
+            const ic = iconVals({ k: 'glyph', g: LIB_G[x.id] || 'star', h: x.h }, x.name);
+            const tone = TONE_MAP[ic.tint] || 'tone-neutral';
+            const addedTip = AD[x.id] ? (AD[x.id].where === 'mine' ? 'В Моих агентах' : 'В папке «' + ((FOLDERS.find((f) => f[0] === AD[x.id].where) || [])[1] || '') + '»') : '';
+            const toolsTip = x.tools.map((t) => TN[t]).join(', ');
+            const openFn = () => this.setState({ pv: x.id, full: false, ltab: 'over' });
+            const avatar = h(
+              L.Tile,
+              { size: 'lg', tone, 'aria-hidden': 'true' },
+              h('svg', { className: 'icon', width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 'var(--stroke-18)', strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' }, h('path', { d: ic.gd }))
+            );
+            const badge = x.mine
+              ? { icon: h(L.Icon, { name: 'globe', size: 'sm', ariaHidden: 'true' }), label: 'ваш' }
+              : AD[x.id]
+                ? { icon: h(L.Icon, { name: 'check', size: 'sm', ariaHidden: 'true' }), label: 'у вас', tip: addedTip }
+                : undefined;
+            const modelEl = x.model === 'Auto'
+              ? h(R.Fragment, null, h(L.Icon, { name: 'quick-actions', size: 'md', ariaHidden: 'true' }), x.model)
+              : x.model;
+            return {
+              ic, tone, added: !!AD[x.id], addedTip, fresh: !!FRESH[x.id], freshTip: FRESH[x.id] ? 'Автор обновил ' + FRESH[x.id] : '',
+              name: x.name, init: x.name[0], hue: HUES[x.h][0], tint: HUES[x.h][1], author: x.author, official: !!x.official, mine: !!x.mine, desc: x.desc,
+              auto: x.model === 'Auto', model: x.model, mCls: 'agent-meta-item' + (x.model === 'Auto' ? ' is-auto' : ''), toolsN: String(x.tools.length), toolsTip,
+              copies: fmt(x.copies), open: openFn,
+              cardProps: {
+                as: 'button',
+                onClick: openFn,
+                ariaLabel: x.name,
+                avatar,
+                name: x.name,
+                author: x.author,
+                official: !!x.official,
+                badge,
+                role: x.desc,
+                model: modelEl,
+                isAuto: x.model === 'Auto',
+                toolsCount: String(x.tools.length),
+                toolsTip,
+                copiesCount: h(R.Fragment, null, h(L.Icon, { name: 'copy', size: 'sm', ariaHidden: 'true' }), fmt(x.copies)),
+                freshBadge: FRESH[x.id] ? 'новая версия' : undefined,
+                actionLabel: 'Открыть'
+              }
+            };
+          });
           const P = LIB.find((x) => x.id === st.pv);
           const KN = P ? LIB_KNOW[P.id] : null;
           const pv = P ? { ic: iconVals({ k: 'glyph', g: LIB_G[P.id] || 'star', h: P.h }, P.name),
@@ -2398,15 +1401,271 @@
             starters: P.starters.map((t) => ({ t, go: () => { this.setState({ pv: null }); this.flash('Новый чат с «' + P.name + '» · «' + t + '»'); } })),
             showPrompt: !P.hidden, hidden: !!P.hidden, prompt: P.prompt || '',
             auto: P.model === 'Auto', model: P.model, modelCls: 'lib-model-val' + (P.model === 'Auto' ? ' is-auto' : ''), depth: P.depth, hist: 'Сжимать',
-            tools: P.tools.map((k) => ({ name: TN[k], ...Object.fromEntries(Object.keys(TN).map((x) => ['t_' + x, x === k])) })),
+            tools: P.tools.map((k) => ({ name: TN[k], ...Object.fromEntries(Object.keys(TN).map((x) => ['t_' + x, x === k])), tileProps: { size: 'md', tone: 'rail', icon: TOOL_ICON_MAP[k] || 'search' } })),
             ver: P.date + ' окт.', mine: !!P.mine, notMine: !P.mine, toolsN: P.tools.length + ' из 6',
             facts: [['Пользуются', fmt(Math.round(P.copies * 2.6))], ['Чатов за месяц', fmt(Math.round(P.copies * 4.1))], ['Копий', fmt(P.copies)]].map(([l, v]) => ({ l, v })) } : {};
-          const lst = P ? assistStats({ seed: P.copies % 97 + 5, scale: P.copies * 190, period: st.aper, setPeriod: (v) => this.setState({ aper: v }), hue: HUES[P.h][0], tint: HUES[P.h][1], scope: 'все пользователи',
+          const rawLst = P ? assistStats({ seed: P.copies % 97 + 5, scale: P.copies * 190, period: st.aper, setPeriod: (v) => this.setState({ aper: v }), hue: HUES[P.h][0], tint: HUES[P.h][1], scope: 'все пользователи',
             kpis: [['Пользователей', Math.round(P.copies * 0.9), '+14%'], ['Чатов', Math.round(P.copies * 4.1), '+9%'], ['Сообщений', Math.round(P.copies * 52), '+11%'], ['Копий', Math.round(P.copies / 9.5), '+6%']],
             models: P.model === 'Auto' ? [['Auto', 0.86], ['Claude Opus 5.5 · вручную', 0.09], ['Claude Haiku 5.5 · вручную', 0.05]] : [[P.model, 0.78], ['Auto', 0.22]],
-            tools: P.tools.map((k, i) => [TN[k], [1, 0.62, 0.35, 0.2][i] || 0.15]) }) : {};
+            tools: P.tools.map((k, i) => [TN[k], [1, 0.62, 0.35, 0.2][i] || 0.15]) }) : null;
+          const lst = rawLst ? {
+            ...rawLst,
+            kpis: rawLst.kpis.map((k) => ({
+              ...k,
+              kpiProps: { label: k.l, value: [h('strong', { key: 'v' }, k.v), h('span', { key: 'd' }, k.d)] }
+            })),
+            tokCardProps: {
+              title: 'Токены',
+              headerRight: rawLst.tokTotal,
+              children: h(
+                'div',
+                { className: 'chart-fig' },
+                h(
+                  'div',
+                  { className: 'chart-axis lib-chart-axis' },
+                  (rawLst.ticks || []).map((t, i) =>
+                    h('span', { key: i, className: 'lib-chart-tick', style: { '--y': t.y } }, t.l)
+                  )
+                ),
+                h(
+                  'div',
+                  { className: 'chart-plot' },
+                  h(
+                    'div',
+                    { className: 'chart-grid' },
+                    h('div', { className: 'chart-grid-mid', 'aria-hidden': 'true' }),
+                    h(
+                      'svg',
+                      { viewBox: '0 0 628 120', 'aria-hidden': 'true' },
+                      h('path', { d: rawLst.area, fill: rawLst.tint, opacity: '0.7' }),
+                      h('path', {
+                        d: rawLst.line,
+                        fill: 'none',
+                        stroke: rawLst.hue,
+                        strokeWidth: 'var(--stroke-16)',
+                        strokeLinejoin: 'round',
+                        strokeLinecap: 'round'
+                      })
+                    ),
+                    h(
+                      'div',
+                      { className: 'lib-chart-hcols' },
+                      (rawLst.hcols || []).map((b, i) =>
+                        h('div', { key: i, className: 'hcol tip tip-t', 'data-tip': b.tip })
+                      )
+                    )
+                  ),
+                  h(
+                    'div',
+                    { className: 'chart-xs' },
+                    (rawLst.hcols || []).map((b, i) =>
+                      h('span', { key: i, className: 'lib-chart-xlabel' }, b.x)
+                    )
+                  )
+                )
+              )
+            },
+            modelsCardProps: {
+              title: 'По моделям',
+              children: h(L.Chart.Bars, {
+                items: (rawLst.models || []).map((m) => ({
+                  name: m.n,
+                  value: m.v,
+                  auto: !!m.auto,
+                  pct: m.pct,
+                  split: m.auto ? (m.split || []).map((s) => ({ flex: s.flex, color: s.c, tip: s.tip })) : null,
+                  cap: m.cap
+                }))
+              })
+            },
+            toolsCardProps: {
+              title: 'Вызовы инструментов',
+              children: h(L.Chart.Bars, {
+                items: (rawLst.tools || []).map((t) => ({ name: t.n, value: t.v, pct: t.pct }))
+              })
+            }
+          } : {};
+
+          const railProps = {
+            shell: true,
+            ariaLabel: 'Основные разделы',
+            brand: h(
+              L.IconButton,
+              { size: 'toolbar', label: 'Главная', tip: 'Главная', tipPos: 'r', 'aria-pressed': 'false' },
+              h('span', { className: 'rail-logo' })
+            ),
+            items: [
+              { id: 'folders', icon: 'folder', label: 'Папки и чаты' },
+              { id: 'agents', icon: 'agents', label: 'Мои агенты' },
+              { id: 'library', icon: 'layout-grid', label: 'Библиотека агентов', active: true },
+              { id: 'sources', icon: 'sources', label: 'Источники' }
+            ],
+            footer: [
+              h(L.IconButton, { key: 'settings', size: 'toolbar', icon: 'settings', label: 'Настройки', tip: 'Настройки', tipPos: 'r', 'aria-pressed': 'false' }),
+              h(
+                L.IconButton,
+                { key: 'acct', size: 'toolbar', label: 'Аккаунт', tip: 'Аккаунт', tipPos: 'r' },
+                h(L.Tile, { size: 'sm', className: 'rail-avatar', 'aria-hidden': 'true' }, 'Д')
+              )
+            ]
+          };
+
+          const newPreset = () => this.flash('Окно «Новый агент» — на доске «Агенты папки»');
+          const copyLink = () => this.flash('Ссылка скопирована');
+          const openEditor = () => { this.setState({ pv: null }); this.flash('Откроется страница вашего агента'); };
+
+          const pageState = (() => {
+            if (!P) return { add: {}, upd: {}, umOpen: false, addBtnProps: {}, startChatBtnProps: {}, tryItBtnProps: {}, updGoBtnProps: {}, umDialogProps: {} };
+            const A = AD[P.id], cv = curV(P), F = (k) => FOLDERS.find((f) => f[0] === k);
+            const whereL = (w) => w === 'mine' ? 'Мои агенты' : F(w)[1];
+            const put = (w) => { this.setState({ addOpen: false, added: { ...AD, [P.id]: { where: w, ver: cv } } });
+              this.flash(w === 'mine' ? '«' + P.name + '» в «Моих агентах» · доступен во всех папках' : '«' + P.name + '» добавлен в «' + F(w)[1] + '» · раздел «Агенты»'); };
+            const rows = [{ isRow: true, isLbl: false, isMine: true, isFolder: false, l: 'Мои агенты', sub: 'Во всех папках', tint: 'var(--accent-tint)', hue: 'var(--accent-ink)', pick: () => put('mine') },
+              { isLbl: true, isRow: false, l: 'Только в папке' }].concat(FOLDERS.map(([k, l, init, hIdx, n]) => ({ isRow: true, isLbl: false, isMine: false, isFolder: true, l, init,
+                sub: n + ' документов', tint: IC_HUES[hIdx][1], hue: IC_HUES[hIdx][0], pick: () => put(k) })));
+            const later = (st.updLater || {})[P.id], behind = !!A && A.ver < cv && !later;
+            const UM = updModal(this, { name: P.name, from: A ? A.ver : null, to: cv, edited: !!(A && A.edited), onApply: (n, t) => { this.setState({ added: { ...AD, [P.id]: { ...A, ver: cv } } }); this.flash(n === t ? 'Агент обновлён' : 'Агент обновлён · применено ' + n + ' из ' + t); } });
+            const addObj = { open: !!st.addOpen, toggle: () => this.setState({ addOpen: !st.addOpen }), close: () => this.setState({ addOpen: false }), rows,
+              notAdded: !A, added: !!A, where: A ? whereL(A.where) : '',
+              tryIt: () => this.flash('Пробный чат «Без папки» · оркестратор — «' + P.name + '»'),
+              chat: () => this.flash('Новый чат в «' + (A && A.where !== 'mine' ? whereL(A.where) : 'ML-курсовая') + '» · оркестратор — «' + P.name + '»') };
+            const umDialogProps = {
+              open: UM.umOpen,
+              variant: 'update',
+              closable: true,
+              title: UM.um.title,
+              subtitle: UM.um.sub,
+              onClose: UM.um.close,
+              footer: [
+                h(L.Button, { key: 'cancel', variant: 'line', onClick: UM.um.close }, 'Отмена'),
+                h(L.Button, { key: 'go', variant: 'fill', onClick: UM.um.go }, UM.um.goLabel)
+              ],
+              children: h(
+                'div',
+                { className: 'publish-pad' },
+                h('div', { className: 'publish-banner' }, h('span', null, UM.um.note)),
+                h(
+                  'div',
+                  { className: 'publish-section' },
+                  h('div', { className: 'publish-lbl' }, 'Что изменится'),
+                  h(
+                    'div',
+                    { className: 'dialog-upd-list' },
+                    h(
+                      'div',
+                      { className: 'dialog-upd-row' },
+                      h(
+                        'div',
+                        { className: 'dialog-upd-main' },
+                        h('div', { className: 'publish-upd-title' }, 'Инструкция'),
+                        h('div', { className: 'dialog-sub' }, 'Сверка выводов с задачами из введения')
+                      )
+                    ),
+                    h(
+                      'div',
+                      { className: 'dialog-upd-row' },
+                      h(
+                        'div',
+                        { className: 'dialog-upd-main' },
+                        h('div', { className: 'publish-upd-title' }, 'Права'),
+                        h('div', { className: 'dialog-sub' }, 'Создание документов')
+                      ),
+                      h(
+                        'span',
+                        { className: 'publish-pills' },
+                        h('span', { className: 'publish-pill' }, 'Нельзя'),
+                        h(L.Icon, { name: 'arrow-right', size: 'sm', ariaHidden: 'true' }),
+                        h('span', { className: 'publish-pill is-new' }, 'Спросит')
+                      )
+                    ),
+                    h(
+                      'div',
+                      { className: 'dialog-upd-row' },
+                      h(
+                        'div',
+                        { className: 'dialog-upd-main' },
+                        h('div', { className: 'publish-upd-title' }, 'Знания'),
+                        h('div', { className: 'dialog-sub' }, 'Требования к ВКР')
+                      ),
+                      h('span', { className: 'publish-pills' }, h('span', { className: 'publish-pill is-new' }, '+4 док.'))
+                    )
+                  )
+                ),
+                h(
+                  'span',
+                  { className: 'publish-ft-note' },
+                  h(L.Icon, { name: 'lock', size: 'sm', ariaHidden: 'true' }),
+                  'Память, папки и ваши чаты не меняются'
+                )
+              )
+            };
+            return { ...UM,
+              add: addObj,
+              addBtnProps: { variant: 'fill', icon: 'plus', ariaHaspopup: 'menu', ariaExpanded: String(addObj.open), onClick: addObj.toggle, children: ['Добавить', h(L.Icon, { key: 'ch', name: 'chevron-down', size: 'sm', ariaHidden: 'true' })] },
+              startChatBtnProps: { variant: 'fill', icon: 'chat', onClick: addObj.chat, children: 'Начать чат' },
+              tryItBtnProps: { icon: 'chat', label: 'Попробовать в чате без папки', tip: 'Попробовать в чате без папки', tipPos: 'b', onClick: addObj.tryIt },
+              upd: { on: behind, title: 'Вышла новая версия', edited: !!(A && A.edited),
+                note: UPD_NOTE.t,
+                goLabel: 'Обновить',
+                go: UM.um.start,
+                later: () => this.setState({ updLater: { ...(st.updLater || {}), [P.id]: true } }) },
+              updGoBtnProps: { variant: 'fill', onClick: UM.um.start, children: 'Обновить' },
+              umDialogProps
+            };
+          })();
+
+          const toastProps = {
+            className: 'lib-toast',
+            actionLabel: this.undoFn ? 'Отменить' : undefined,
+            onAction: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); },
+            children: st.toast || ''
+          };
+
           return {
             onKey: (e) => { if (e.key === 'Escape') this.setState({ pv: null, sortOpen: false, moreOpen: false }); },
+            railProps,
+            newPresetBtnProps: { variant: 'fill', icon: 'plus', onClick: newPreset, children: 'Новый агент' },
+            searchIconProps: { name: 'search', size: 'md', ariaHidden: 'true' },
+            clearIconProps: { name: 'close', size: 'sm', ariaHidden: 'true' },
+            sortIconProps: { name: 'arrow-up-down', size: 'md', ariaHidden: 'true' },
+            chevronDownSmProps: { name: 'chevron-down', size: 'sm', ariaHidden: 'true' },
+            checkIconProps: { name: 'check', size: 'md', ariaHidden: 'true' },
+            checkXsProps: { name: 'check', size: 'xs', ariaHidden: 'true' },
+            arrowLeftProps: { name: 'arrow-left', size: 'md', ariaHidden: 'true' },
+            agentsIconProps: { name: 'agents', size: 'md', ariaHidden: 'true' },
+            updIconProps: { name: 'rotate-cw', size: 'md', ariaHidden: 'true', style: { stroke: 'var(--accent-ink)' } },
+            lockIconProps: { name: 'lock', size: 'md', ariaHidden: 'true' },
+            autoSparkleProps: { name: 'quick-actions', size: 'md', ariaHidden: 'true' },
+            specInstrTileProps: { size: 'md', tone: 'rail', icon: 'file-text' },
+            specRightsTileProps: { size: 'md', tone: 'rail', icon: 'sliders-horizontal' },
+            specKnowTileProps: { size: 'md', tone: 'rail', icon: 'sources' },
+            copyLinkBtnProps: { icon: 'link', label: 'Скопировать ссылку', tip: 'Скопировать ссылку', tipPos: 'b', onClick: copyLink },
+            openEditorBtnProps: { icon: 'pencil', label: 'Открыть вашего агента', tip: 'Открыть вашего агента', tipPos: 'b', onClick: openEditor },
+            tabsSegProps: {
+              className: 'lib-tabs',
+              value: st.tab,
+              onChange: (v) => this.setState({ tab: v, cat: 'Все' }),
+              options: TABS.map(([k, l]) => ({ value: k, label: l, count: String(LIB.filter((x) => x.tab === k).length) }))
+            },
+            sortMenuProps: {
+              role: 'listbox',
+              className: 'lib-sort-menu',
+              backdrop: true,
+              onClose: () => this.setState({ sortOpen: false }),
+              items: SORTS.map(([k, l]) => ({ id: k, role: 'option', selected: st.sort === k, title: l, onClick: () => this.setState({ sort: k, sortOpen: false }) }))
+            },
+            ltabsSegProps: {
+              variant: 'text',
+              value: st.ltab,
+              onChange: (v) => this.setState({ ltab: v }),
+              options: [['over', 'Обзор'], ['setup', 'Инструкция и модель']].map(([k, l]) => ({ value: k, label: l }))
+            },
+            periodSegProps: {
+              autoWidth: true,
+              value: st.aper,
+              onChange: (v) => this.setState({ aper: v }),
+              options: [['d', '30 дней'], ['m', '12 месяцев']].map(([k, l]) => ({ value: k, label: l }))
+            },
             q: st.q, onQ: (e) => this.setState({ q: e.target.value }), hasQ: !!st.q, clearQ: () => this.setState({ q: '' }),
             tabs: TABS.map(([k, l]) => ({ l, n: String(LIB.filter((x) => x.tab === k).length), on: st.tab === k, cls: st.tab === k ? 'is-on' : '', pick: () => this.setState({ tab: k, cat: 'Все' }) })),
             cats, hasMore, moreOpen: st.moreOpen, toggleMore: () => this.setState({ moreOpen: !st.moreOpen, mq: '' }),
@@ -2415,37 +1674,16 @@
             sortOpen: st.sortOpen, toggleSort: () => this.setState({ sortOpen: !st.sortOpen }), sortLabel: SORTS.find((s) => s[0] === st.sort)[1],
             sorts: SORTS.map(([k, l]) => ({ l, on: st.sort === k, pick: () => this.setState({ sort: k, sortOpen: false }) })),
             cards, none: cards.length === 0, reset: () => this.setState({ q: '', cat: 'Все' }),
-            newPreset: () => this.flash('Окно «Новый агент» — на доске «Агенты папки»'),
+            newPreset,
             catalog: !P, onPage: !!P, pv, lst, closePv: () => this.setState({ pv: null }),
             ltabs: [['over', 'Обзор'], ['setup', 'Инструкция и модель']].map(([k, l]) => ({ l, on: st.ltab === k, cls: st.ltab === k ? 'is-on' : '', pick: () => this.setState({ ltab: k }) })),
             ltab_over: st.ltab === 'over', ltab_instr: st.ltab === 'instr', ltab_setup: st.ltab === 'setup', ltab_stats: st.ltab === 'stats', togglePrompt: () => this.setState({ full: !st.full }),
-            copyLink: () => this.flash('Ссылка скопирована'),
-            ...(() => {
-              if (!P) return { add: {}, upd: {}, umOpen: false };
-              const A = AD[P.id], cv = curV(P), F = (k) => FOLDERS.find((f) => f[0] === k);
-              const whereL = (w) => w === 'mine' ? 'Мои агенты' : F(w)[1];
-              const put = (w) => { this.setState({ addOpen: false, added: { ...AD, [P.id]: { where: w, ver: cv } } });
-                this.flash(w === 'mine' ? '«' + P.name + '» в «Моих агентах» · доступен во всех папках' : '«' + P.name + '» добавлен в «' + F(w)[1] + '» · раздел «Агенты»'); };
-              const rows = [{ isRow: true, isLbl: false, isMine: true, isFolder: false, l: 'Мои агенты', sub: 'Во всех папках', tint: 'var(--accent-tint)', hue: 'var(--accent-ink)', pick: () => put('mine') },
-                { isLbl: true, isRow: false, l: 'Только в папке' }].concat(FOLDERS.map(([k, l, init, h, n]) => ({ isRow: true, isLbl: false, isMine: false, isFolder: true, l, init,
-                  sub: n + ' документов', tint: IC_HUES[h][1], hue: IC_HUES[h][0], pick: () => put(k) })));
-              const later = (st.updLater || {})[P.id], behind = !!A && A.ver < cv && !later;
-              // «Обновить» — окно, где отмечают, какие изменения автора взять
-              const UM = updModal(this, { name: P.name, from: A ? A.ver : null, to: cv, edited: !!(A && A.edited), onApply: (n, t) => { this.setState({ added: { ...AD, [P.id]: { ...A, ver: cv } } }); this.flash(n === t ? 'Агент обновлён' : 'Агент обновлён · применено ' + n + ' из ' + t); } });
-              return { ...UM,
-                add: { open: !!st.addOpen, toggle: () => this.setState({ addOpen: !st.addOpen }), close: () => this.setState({ addOpen: false }), rows,
-                  notAdded: !A, added: !!A, where: A ? whereL(A.where) : '',
-                  tryIt: () => this.flash('Пробный чат «Без папки» · оркестратор — «' + P.name + '»'),
-                  chat: () => this.flash('Новый чат в «' + (A && A.where !== 'mine' ? whereL(A.where) : 'ML-курсовая') + '» · оркестратор — «' + P.name + '»') },
-                upd: { on: behind, title: 'Вышла новая версия', edited: !!(A && A.edited),
-                  note: UPD_NOTE.t,
-                  goLabel: 'Обновить',
-                  go: UM.um.start,
-                  later: () => this.setState({ updLater: { ...(st.updLater || {}), [P.id]: true } }) } };
-            })(),
-            openEditor: () => { this.setState({ pv: null }); this.flash('Откроется страница вашего агента'); },
+            copyLink,
+            ...pageState,
+            openEditor,
             startChat: () => { const n = P.name; this.setState({ pv: null }); this.flash('Новый чат с «' + n + '»'); },
-            toastOn: !!st.toast, toast: st.toast || '', toastUndo: !!this.undoFn, undo: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); }
+            toastOn: !!st.toast, toast: st.toast || '', toastUndo: !!this.undoFn, undo: () => { const f = this.undoFn; this.undoFn = null; this.setState({ toast: null }); if (f) f(); },
+            toastProps
           };
         }
       }

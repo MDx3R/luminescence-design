@@ -38,99 +38,71 @@
   <body>
     <div class="showcase-row">
       <div class="showcase-st">
-        <div data-shot="new">
-          <svg class="status" viewBox="0 0 30 30" aria-label="Новое">
-            <circle cx="15" cy="15" r="13" fill="var(--info-tint)"></circle>
-            <g
-              transform="translate(3 3)"
-              fill="none"
-              stroke="var(--info)"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-            >
-              <path d="M12 6v2.6M12 15.4v2.6M6 12h2.6M15.4 12h2.6"></path>
-              <path d="m7.2 7.2 1.8 1.8M15 15l1.8 1.8M16.8 7.2l-1.8 1.8M9 15l-1.8 1.8"></path>
-            </g>
-          </svg>
-        </div>
+        <div data-shot="new"></div>
         новое
       </div>
       <div class="showcase-st">
-        <div data-shot="waiting">
-          <svg class="status" viewBox="0 0 30 30" aria-label="Ждёт вас">
-            <circle cx="15" cy="15" r="13" fill="var(--wait-tint)"></circle>
-            <path
-              d="M9 9.2a3 3 0 1 1 4.4 2.6c-.8.5-1.4 1-1.4 2M12 17.4v.5"
-              transform="translate(3 3)"
-              fill="none"
-              stroke="var(--wait-ink)"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-            ></path>
-          </svg>
-        </div>
+        <div data-shot="waiting"></div>
         ждёт вас
       </div>
       <div class="showcase-st">
-        <div data-shot="working">
-          <span class="spin" role="status" aria-label="Работает"></span>
-        </div>
+        <div data-shot="working"></div>
         работает
       </div>
       <div class="showcase-st">
-        <div data-shot="done">
-          <svg
-            class="icon status-done"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="var(--stroke-16)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-label="Готово"
-          >
-            <path d="M20 6 9 17l-5-5" />
-          </svg>
-        </div>
+        <div data-shot="done"></div>
         готово
       </div>
       <div class="showcase-st">
-        <div data-shot="error">
-          <svg class="status" viewBox="0 0 30 30" aria-label="Ошибка">
-            <circle cx="15" cy="15" r="13" fill="var(--danger-tint)"></circle>
-            <path
-              d="M12 7.5v6.2M12 17.2v.6"
-              transform="translate(3 3)"
-              fill="none"
-              stroke="var(--danger)"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-            ></path>
-          </svg>
-        </div>
+        <div data-shot="error"></div>
         ошибка
       </div>
       <div class="showcase-st">
-        <div data-shot="paused">
-          <svg class="status" viewBox="0 0 30 30" aria-label="Пауза">
-            <circle cx="15" cy="15" r="13" fill="var(--fill)"></circle>
-            <path
-              d="M9 6v12M15 6v12"
-              transform="translate(3 3)"
-              fill="none"
-              stroke="var(--subtle)"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-            ></path>
-          </svg>
-        </div>
+        <div data-shot="paused"></div>
         пауза
       </div>
-      <div data-shot="time">
-        <span class="time">12:40</span>
+      <div data-shot="time"></div>
+      <div class="showcase-st">
+        <div data-shot="dot-wait"></div>
+        ожидание
+      </div>
+      <div class="showcase-st">
+        <div data-shot="dot-unread"></div>
+        непрочитано
+      </div>
+      <div class="showcase-st">
+        <div data-shot="dot-accent"></div>
+        акцент
+      </div>
+      <div class="showcase-st">
+        <div data-shot="dot-wait-ring"></div>
+        кольцо
       </div>
     </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var shots = {
+          new: { status: "new" },
+          waiting: { status: "waiting" },
+          working: { status: "working" },
+          done: { status: "done" },
+          error: { status: "error" },
+          paused: { status: "paused" },
+          time: { status: "time", time: "12:40" },
+          "dot-wait": { status: "dot-wait", decorative: true },
+          "dot-unread": { status: "dot-unread", decorative: true },
+          "dot-accent": { status: "dot-accent", decorative: true },
+          "dot-wait-ring": { status: "dot-wait-ring", decorative: true },
+        };
+        Object.keys(shots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (!el) return;
+          RD.createRoot(el).render(h(L.StatusIndicator, shots[id]));
+        });
+      })();
+    </script>
   </body>
 </html>

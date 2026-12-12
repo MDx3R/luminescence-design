@@ -29,37 +29,35 @@
   </head>
   <body>
     <div class="showcase-row">
-      <div data-shot="scope">
-        <span class="chip chip-scope">
-          <span class="tile tile-xs tone-success">С</span>Статья в журнал<button
-            class="chip-close"
-            type="button"
-            aria-label="Искать везде"
-          >
-            <svg
-              class="icon"
-              width="10"
-              height="10"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-10)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
-          </button>
-        </span>
-      </div>
-      <div data-shot="mention">
-        <span class="chip chip-mention">@Рецензент</span>
-      </div>
-      <div data-shot="tag">
-        <span class="chip chip-tag">#методология</span>
-      </div>
+      <div data-shot="scope"></div>
+      <div data-shot="mention"></div>
+      <div data-shot="tag"></div>
     </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var shots = {
+          scope: [
+            {
+              variant: "scope",
+              leading: h(L.Tile, { size: "xs", tone: "success" }, "С"),
+              onClose: function () {},
+              closeLabel: "Искать везде",
+            },
+            "Статья в журнал",
+          ],
+          mention: [{ variant: "mention" }, "@Рецензент"],
+          tag: [{ variant: "tag" }, "#методология"],
+        };
+        Object.keys(shots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (!el) return;
+          var spec = shots[id];
+          RD.createRoot(el).render(h(L.Chip, spec[0], spec[1]));
+        });
+      })();
+    </script>
   </body>
 </html>

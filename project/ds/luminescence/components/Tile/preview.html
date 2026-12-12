@@ -42,47 +42,51 @@
     <div class="showcase-list">
       <div class="showcase-row">
         <span class="showcase-cap">размеры</span>
-        <div data-shot="xs-accent"><span class="tile tile-xs tone-accent">В</span></div>
-        <div data-shot="sm-accent"><span class="tile tile-sm tone-accent">В</span></div>
-        <div data-shot="md-accent"><span class="tile tile-md tone-accent">В</span></div>
-        <div data-shot="lg-accent"><span class="tile tile-lg tone-accent">В</span></div>
-        <div data-shot="xl-accent"><span class="tile tile-xl tone-accent">В</span></div>
+        <div data-shot="xs-accent"></div>
+        <div data-shot="sm-accent"></div>
+        <div data-shot="md-accent"></div>
+        <div data-shot="lg-accent"></div>
+        <div data-shot="xl-accent"></div>
       </div>
       <div class="showcase-row">
         <span class="showcase-cap">тоны (md)</span>
-        <div data-shot="md-success"><span class="tile tile-md tone-success">С</span></div>
-        <div data-shot="md-info"><span class="tile tile-md tone-info">К</span></div>
-        <div data-shot="md-wait"><span class="tile tile-md tone-wait">М</span></div>
-        <div data-shot="md-folder">
-          <span class="tile tile-md tone-folder">
-            <svg
-              class="icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-              />
-            </svg>
-          </span>
-        </div>
-        <div data-shot="md-unread">
-          <span class="tile-wrap">
-            <span class="tile tile-md tone-info">Д</span>
-            <span class="tile-dot"></span>
-          </span>
-        </div>
-        <div data-shot="md-pdf"><span class="tile tile-md ext tone-pdf">PDF</span></div>
-        <div data-shot="md-doc"><span class="tile tile-md ext tone-doc">DOC</span></div>
-        <div data-shot="md-xls"><span class="tile tile-md ext tone-xls">XLS</span></div>
+        <div data-shot="md-success"></div>
+        <div data-shot="md-info"></div>
+        <div data-shot="md-wait"></div>
+        <div data-shot="md-folder"></div>
+        <div data-shot="md-unread"></div>
+        <div data-shot="md-pdf"></div>
+        <div data-shot="md-doc"></div>
+        <div data-shot="md-xls"></div>
       </div>
     </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var shots = {
+          "xs-accent": [{ size: "xs", tone: "accent" }, "В"],
+          "sm-accent": [{ size: "sm", tone: "accent" }, "В"],
+          "md-accent": [{ size: "md", tone: "accent" }, "В"],
+          "lg-accent": [{ size: "lg", tone: "accent" }, "В"],
+          "xl-accent": [{ size: "xl", tone: "accent" }, "В"],
+          "md-success": [{ size: "md", tone: "success" }, "С"],
+          "md-info": [{ size: "md", tone: "info" }, "К"],
+          "md-wait": [{ size: "md", tone: "wait" }, "М"],
+          "md-folder": [{ size: "md", tone: "folder", icon: "folder" }],
+          "md-unread": [{ size: "md", tone: "info", unread: true }, "Д"],
+          "md-pdf": [{ size: "md", tone: "pdf", ext: true }, "PDF"],
+          "md-doc": [{ size: "md", tone: "doc", ext: true }, "DOC"],
+          "md-xls": [{ size: "md", tone: "xls", ext: true }, "XLS"],
+        };
+        Object.keys(shots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (!el) return;
+          var spec = shots[id];
+          RD.createRoot(el).render(h(L.Tile, spec[0], spec[1]));
+        });
+      })();
+    </script>
   </body>
 </html>

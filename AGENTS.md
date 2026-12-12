@@ -8,7 +8,7 @@ Before creating or modifying any screen or component, read `design-system/projec
 
 - **Canvas (`project/`):** Edit artboards using `.agents/skills/claude-design/SKILL.md` — one screen artboard per `project/<Screen>.dc.html` file.
 - **Design System (`design-system/`):** Edit tokens, components, and previews using `.agents/skills/claude-design-system/SKILL.md`.
-- **Centralized Component Styles:** All shared component CSS lives in `design-system/project/components/bundle.css`. Component `preview.html` files and `project/*.dc.html` artboards MUST NOT duplicate component CSS rules.
+- **Centralized Component Styles & Bundle:** All shared component CSS lives in `design-system/project/components/bundle.css`, and all 46 canonical React 18 components are exported on `window.Luminescence` in `design-system/project/components/bundle.js` (with local React 18 UMD libraries in `design-system/project/components/lib/`). Artboards mount DS components via `<x-import component-from-global-scope="Luminescence.*" dc-props="{{...}}">`. Component `preview.html` files and `project/*.dc.html` artboards MUST NOT duplicate component CSS rules or DS HTML markup.
 - **Canvas Sync:** After any change to `design-system/`, sync the canvas copy with `make sync` (verified by `node .agents/skills/claude-design/scripts/artifact.mjs ds-sync . luminescence --check`). The canvas editor reads `project/ds/luminescence`, not `design-system/` directly.
 - **Formatting & Linting:** Prettier formats JS, JSON, CSS, and HTML (including `.dc.html`) with line width 100 (`make format` to write, `make lint` to check).
 - **Rule Enforcement:** Semantic rules in `.agents/rules/*.md` are enforced by **Author + Independent Reviewer** subagents (no heuristic audit scripts).

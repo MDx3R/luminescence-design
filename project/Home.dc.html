@@ -5,6 +5,7 @@
     <title>Главная</title>
     <script src="./support.js"></script>
     <link rel="stylesheet" href="ds/luminescence/components/bundle.css" />
+    <script src="ds/luminescence/components/bundle.js"></script>
   </head>
   <body>
     <x-dc>
@@ -70,24 +71,6 @@
             color: inherit;
             cursor: pointer;
           }
-          .home-news-close {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex: none;
-            width: var(--status);
-            height: var(--status);
-            padding: 0;
-            border: 0;
-            border-radius: var(--radius-pill);
-            background: transparent;
-            color: var(--muted);
-            cursor: pointer;
-          }
-          .home-news-close:hover {
-            background: var(--hover);
-            color: var(--ink);
-          }
           .home-hero {
             margin: 0;
             text-align: center;
@@ -107,10 +90,6 @@
             left: 0;
             top: calc(var(--control-sm) + var(--space-1));
             width: var(--popover-w);
-          }
-          .home-where-check {
-            display: inline-flex;
-            color: var(--accent-ink);
           }
           .home-section {
             display: flex;
@@ -148,236 +127,10 @@
       </helmet>
       <div class="app-shell" onKeyDown="{{onKey}}" tabindex="-1">
         <!-- ТУЛБАР -->
-        <nav class="rail app-rail" aria-label="Основные разделы">
-          <div class="rail-brand">
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar is-on tip tip-r"
-              data-tip="Главная"
-              aria-label="Главная"
-              aria-pressed="true"
-            >
-              <span class="rail-logo"></span>
-            </button>
-          </div>
-          <div class="rail-nav">
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Папки и чаты"
-              aria-label="Папки и чаты"
-              aria-pressed="false"
-            >
-              <svg
-                class="icon"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-18)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-                ></path>
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Мои агенты"
-              aria-label="Мои агенты"
-              aria-pressed="false"
-            >
-              <svg
-                class="icon"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-18)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Библиотека агентов"
-              aria-label="Библиотека агентов"
-              aria-pressed="false"
-            >
-              <svg
-                class="icon"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-18)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <rect width="7" height="7" x="3" y="3" rx="1"></rect>
-                <rect width="7" height="7" x="14" y="3" rx="1"></rect>
-                <rect width="7" height="7" x="14" y="14" rx="1"></rect>
-                <rect width="7" height="7" x="3" y="14" rx="1"></rect>
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Источники"
-              aria-label="Источники"
-              aria-pressed="false"
-            >
-              <svg
-                class="icon"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-18)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 7v14"></path>
-                <path
-                  d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-                ></path>
-              </svg>
-            </button>
-          </div>
-          <div class="rail-foot">
-            <button
-              type="button"
-              class="icon-btn icon-btn-toolbar tip tip-r"
-              data-tip="Настройки"
-              aria-label="Настройки"
-              aria-pressed="false"
-            >
-              <svg
-                class="icon"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-18)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
-                ></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-            </button>
-            <span class="pop-anchor">
-              <button
-                type="button"
-                onClick="{{toggleAcct}}"
-                class="icon-btn icon-btn-toolbar tip tip-r"
-                data-tip="Аккаунт"
-                aria-label="Аккаунт"
-                aria-haspopup="menu"
-                aria-expanded="{{acctOpen}}"
-              >
-                <span class="tile tile-sm rail-avatar" aria-hidden="true">{{acctInit}}</span>
-              </button>
-              <sc-if value="{{acctOpen}}" hint-placeholder-val="{{ false }}">
-                <div class="pop-backdrop" onClick="{{toggleAcct}}"></div>
-                <div class="pop menu rail-acct-pop" role="menu" aria-label="Аккаунт">
-                  <div class="menu-account-head">
-                    <span class="tile tile-lg tone-accent" aria-hidden="true">{{acctInit}}</span>
-                    <span class="row-stack">
-                      <span class="menu-account-name">{{acctName}}</span>
-                      <span class="row-sub truncate">dmitry@example.com</span>
-                    </span>
-                    <span class="chip-plan">{{acctPlan}}</span>
-                  </div>
-                  <button type="button" onClick="{{acctProfile}}" class="row" role="menuitem">
-                    <svg
-                      class="icon"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="var(--stroke-16)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <circle cx="12" cy="12" r="10"></circle>
-                      <circle cx="12" cy="10" r="3"></circle>
-                      <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"></path>
-                    </svg>
-                    <span class="row-title">Профиль</span>
-                  </button>
-                  <sc-if value="{{acctCanUp}}" hint-placeholder-val="{{ true }}">
-                    <button type="button" onClick="{{acctUpgrade}}" class="row" role="menuitem">
-                      <svg
-                        class="icon"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="var(--stroke-16)"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"
-                        ></path>
-                        <path d="M20 2v4"></path>
-                        <path d="M22 4h-4"></path>
-                        <circle cx="4" cy="20" r="2"></circle>
-                      </svg>
-                      <span class="row-title">Улучшить тариф</span>
-                    </button>
-                  </sc-if>
-                  <hr class="divider" />
-                  <button type="button" onClick="{{acctLogout}}" class="row" role="menuitem">
-                    <svg
-                      class="icon"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="var(--stroke-16)"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m16 17 5-5-5-5"></path>
-                      <path d="M21 12H9"></path>
-                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                    </svg>
-                    <span class="row-title">Выйти</span>
-                  </button>
-                </div>
-              </sc-if>
-            </span>
-          </div>
-        </nav>
+        <x-import
+          component-from-global-scope="Luminescence.Rail"
+          dc-props="{{railProps}}"
+        ></x-import>
 
         <!-- ГЛАВНАЯ -->
         <main class="app-main is-bg" aria-label="Главная">
@@ -388,359 +141,34 @@
                   <sc-if value="{{newsOn}}" hint-placeholder-val="{{ true }}">
                     <span class="home-news-pill">
                       <button type="button" onClick="{{readNews}}" class="home-news-btn">
-                        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                          <defs>
-                            <radialGradient id="qa-n">
-                              <stop
-                                offset="0"
-                                stop-color="var(--accent-glow)"
-                                stop-opacity=".55"
-                              ></stop>
-                              <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
-                            </radialGradient>
-                          </defs>
-                          <circle cx="12" cy="12" r="11" fill="url(#qa-n)"></circle>
-                          <path
-                            d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                            fill="var(--accent)"
-                            stroke="var(--accent)"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linejoin="round"
-                          ></path>
-                          <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle>
-                        </svg>
+                        <x-import
+                          component-from-global-scope="Luminescence.Icon"
+                          dc-props="{{newsIconProps}}"
+                        ></x-import>
                         Новое в 0.9: параллельные агенты в запуске графа
                       </button>
-                      <button
-                        type="button"
-                        onClick="{{hideNews}}"
-                        class="home-news-close tip tip-b"
-                        data-tip="Скрыть"
-                        aria-label="Скрыть"
-                      >
-                        <svg
-                          class="icon"
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-12)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M18 6 6 18"></path>
-                          <path d="m6 6 12 12"></path>
-                        </svg>
-                      </button>
+                      <x-import
+                        component-from-global-scope="Luminescence.IconButton"
+                        dc-props="{{newsCloseProps}}"
+                      ></x-import>
                     </span>
                   </sc-if>
                   <h1 class="home-hero">{{greet}}</h1>
                 </div>
 
                 <div class="home-compose">
-                  <div class="composer">
-                    <label class="composer-field">
-                      <span class="sr-only">Сообщение агенту</span>
-                      <textarea
-                        rows="2"
-                        value="{{draft}}"
-                        onChange="{{onDraft}}"
-                        onKeyDown="{{onDraftKey}}"
-                        autofocus="true"
-                        placeholder="С чего начнём? # — документ или источник"
-                      ></textarea>
-                    </label>
-                    <div class="composer-bar">
-                      <button
-                        type="button"
-                        class="icon-btn icon-btn-sm tip tip-t"
-                        data-tip="Прикрепить файл"
-                        aria-label="Прикрепить файл"
-                      >
-                        <svg
-                          class="icon"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"
-                          ></path>
-                        </svg>
-                      </button>
-                      <span class="pop-anchor">
-                        <button
-                          type="button"
-                          onClick="{{toggleWhere}}"
-                          aria-haspopup="listbox"
-                          aria-expanded="{{whereOpen}}"
-                          class="composer-chip tip tip-t"
-                          data-tip="Где создать чат"
-                        >
-                          <span class="tile tile-xs {{where.tone}}" aria-hidden="true"
-                            >{{where.init}}</span
-                          >
-                          {{where.name}}
-                          <svg
-                            class="icon"
-                            width="12"
-                            height="12"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-12)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="m6 9 6 6 6-6"></path>
-                          </svg>
-                        </button>
-                        <sc-if value="{{whereOpen}}" hint-placeholder-val="{{ false }}">
-                          <div class="pop-backdrop" onClick="{{toggleWhere}}"></div>
-                          <div
-                            class="pop menu home-where-pop"
-                            role="listbox"
-                            aria-label="Где создать чат"
-                          >
-                            <sc-for list="{{whereList}}" as="o" hint-placeholder-count="4">
-                              <button
-                                type="button"
-                                onClick="{{o.pick}}"
-                                class="row"
-                                role="option"
-                                aria-selected="{{o.on}}"
-                              >
-                                <span class="tile tile-xs {{o.tone}}" aria-hidden="true"
-                                  >{{o.init}}</span
-                                >
-                                <span class="row-title">{{o.name}}</span>
-                                <sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}">
-                                  <span class="home-where-check">
-                                    <svg
-                                      class="icon"
-                                      width="16"
-                                      height="16"
-                                      viewBox="0 0 24 24"
-                                      fill="none"
-                                      stroke="currentColor"
-                                      stroke-width="var(--stroke-16)"
-                                      stroke-linecap="round"
-                                      stroke-linejoin="round"
-                                      aria-hidden="true"
-                                    >
-                                      <path d="m5 12 4.5 4.5L19 7"></path>
-                                    </svg>
-                                  </span>
-                                </sc-if>
-                              </button>
-                            </sc-for>
-                          </div>
-                        </sc-if>
-                      </span>
-                      <button type="button" class="composer-chip tip tip-t" data-tip="Источники">
-                        <svg
-                          class="icon composer-book"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M12 7v14"></path>
-                          <path
-                            d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-                          ></path>
-                        </svg>
-                        Все источники
-                        <svg
-                          class="icon"
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-12)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="m6 9 6 6 6-6"></path>
-                        </svg>
-                      </button>
-                      <div class="composer-right">
-                        <button
-                          type="button"
-                          class="composer-chip tip tip-t"
-                          data-tip="Оркестратор"
-                        >
-                          <span class="tile tile-xs tone-accent" aria-hidden="true">У</span>
-                          Универсальный
-                          <svg
-                            class="icon"
-                            width="12"
-                            height="12"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-12)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="m6 9 6 6 6-6"></path>
-                          </svg>
-                        </button>
-                        <span class="divider-v" aria-hidden="true"></span>
-                        <button
-                          type="button"
-                          class="composer-chip is-auto tip tip-t"
-                          data-tip="Модель"
-                        >
-                          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                            <defs>
-                              <radialGradient id="qa-h">
-                                <stop
-                                  offset="0"
-                                  stop-color="var(--accent-glow)"
-                                  stop-opacity=".55"
-                                ></stop>
-                                <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
-                              </radialGradient>
-                            </defs>
-                            <circle cx="12" cy="12" r="11" fill="url(#qa-h)"></circle>
-                            <path
-                              d="M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z"
-                              fill="var(--accent)"
-                              stroke="var(--accent)"
-                              stroke-width="var(--stroke-16)"
-                              stroke-linejoin="round"
-                            ></path>
-                            <circle cx="12.3" cy="11.8" r="3.2" fill="var(--accent)"></circle>
-                          </svg>
-                          Auto
-                          <svg
-                            class="icon"
-                            width="12"
-                            height="12"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-12)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="m6 9 6 6 6-6"></path>
-                          </svg>
-                        </button>
-                        <button
-                          type="button"
-                          class="icon-btn icon-btn-sm tip tip-t"
-                          data-tip="Голосовой ввод"
-                          aria-label="Голосовой ввод"
-                        >
-                          <svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="M12 19v3"></path>
-                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                            <rect x="9" y="2" width="6" height="13" rx="3"></rect>
-                          </svg>
-                        </button>
-                        <button
-                          type="button"
-                          onClick="{{send}}"
-                          class="composer-send tip tip-t"
-                          data-tip="Отправить · Enter"
-                          aria-label="Отправить"
-                          disabled="{{cantSend}}"
-                        >
-                          <svg
-                            class="icon"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="m5 12 7-7 7 7"></path>
-                            <path d="M12 19V5"></path>
-                          </svg>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
+                  <x-import
+                    component-from-global-scope="Luminescence.Composer"
+                    dc-props="{{composerProps}}"
+                  ></x-import>
 
                   <sc-if value="{{hasWait}}" hint-placeholder-val="{{ true }}">
                     <div class="home-list" aria-label="Ждёт вас">
                       <sc-for list="{{waits}}" as="w" hint-placeholder-count="2">
-                        <button type="button" onClick="{{w.open}}" class="row">
-                          <sc-if value="{{w.isWait}}" hint-placeholder-val="{{ true }}">
-                            <svg
-                              class="status tip tip-t"
-                              viewBox="0 0 30 30"
-                              data-tip="Ждёт вас"
-                              aria-label="Ждёт вас"
-                            >
-                              <circle cx="15" cy="15" r="13" fill="var(--wait-tint)"></circle>
-                              <path
-                                d="M9 9.2a3 3 0 1 1 4.4 2.6c-.8.5-1.4 1-1.4 2M12 17.4v.5"
-                                transform="translate(3 3)"
-                                fill="none"
-                                stroke="var(--wait-ink)"
-                                stroke-width="var(--stroke-16)"
-                                stroke-linecap="round"
-                              ></path>
-                            </svg>
-                          </sc-if>
-                          <sc-if value="{{w.isErr}}" hint-placeholder-val="{{ false }}">
-                            <svg
-                              class="status tip tip-t"
-                              viewBox="0 0 30 30"
-                              data-tip="Ошибка"
-                              aria-label="Ошибка"
-                            >
-                              <circle cx="15" cy="15" r="13" fill="var(--danger-tint)"></circle>
-                              <path
-                                d="M12 7.5v6.2M12 17.2v.6"
-                                transform="translate(3 3)"
-                                fill="none"
-                                stroke="var(--danger)"
-                                stroke-width="var(--stroke-16)"
-                                stroke-linecap="round"
-                              ></path>
-                            </svg>
-                          </sc-if>
-                          <span class="row-title home-row-title">{{w.title}}</span>
-                          <span class="home-row-what">{{w.what}}</span>
-                          <span class="row-actions">{{w.cta}}</span>
-                        </button>
+                        <x-import
+                          component-from-global-scope="Luminescence.ListRow"
+                          dc-props="{{w.rowProps}}"
+                        ></x-import>
                       </sc-for>
                     </div>
                   </sc-if>
@@ -751,94 +179,10 @@
                 <h2 class="home-section-cap">Недавнее</h2>
                 <div class="home-list">
                   <sc-for list="{{recent}}" as="r" hint-placeholder-count="4">
-                    <button type="button" onClick="{{r.open}}" class="row">
-                      <sc-if value="{{r.kChat}}" hint-placeholder-val="{{ true }}">
-                        <svg
-                          class="icon"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-                          ></path>
-                        </svg>
-                      </sc-if>
-                      <sc-if value="{{r.kRun}}" hint-placeholder-val="{{ false }}">
-                        <svg
-                          class="icon"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-                          ></path>
-                        </svg>
-                      </sc-if>
-                      <sc-if value="{{r.kDoc}}" hint-placeholder-val="{{ false }}">
-                        <svg
-                          class="icon"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="var(--stroke-16)"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"
-                          ></path>
-                          <path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"></path>
-                        </svg>
-                      </sc-if>
-                      <span class="row-title home-row-title">{{r.title}}</span>
-                      <sc-if value="{{r.sWork}}" hint-placeholder-val="{{ false }}">
-                        <span
-                          class="spin tip tip-t"
-                          data-tip="Работает · шаг 3 из 5"
-                          aria-label="Работает"
-                        ></span>
-                      </sc-if>
-                      <sc-if value="{{r.sNew}}" hint-placeholder-val="{{ false }}">
-                        <svg
-                          class="status tip tip-t"
-                          viewBox="0 0 30 30"
-                          data-tip="Новый ответ"
-                          aria-label="Новое"
-                        >
-                          <circle cx="15" cy="15" r="13" fill="var(--info-tint)"></circle>
-                          <g
-                            transform="translate(3 3)"
-                            fill="none"
-                            stroke="var(--info)"
-                            stroke-width="var(--stroke-16)"
-                            stroke-linecap="round"
-                          >
-                            <path d="M12 6v2.6M12 15.4v2.6M6 12h2.6M15.4 12h2.6"></path>
-                            <path
-                              d="m7.2 7.2 1.8 1.8M15 15l1.8 1.8M16.8 7.2l-1.8 1.8M9 15l-1.8 1.8"
-                            ></path>
-                          </g>
-                        </svg>
-                      </sc-if>
-                      <span class="row-meta">{{r.folder}} · {{r.when}}</span>
-                    </button>
+                    <x-import
+                      component-from-global-scope="Luminescence.ListRow"
+                      dc-props="{{r.rowProps}}"
+                    ></x-import>
                   </sc-for>
                 </div>
               </section>
@@ -846,12 +190,10 @@
           </div>
         </main>
         <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
-          <div class="toast screen-toast" role="status">
-            {{toast}}
-            <sc-if value="{{toastUndo}}" hint-placeholder-val="{{ false }}">
-              <button type="button" onClick="{{undo}}" class="toast-action">Отменить</button>
-            </sc-if>
-          </div>
+          <x-import
+            component-from-global-scope="Luminescence.Toast"
+            dc-props="{{toastProps}}"
+          ></x-import>
         </sc-if>
       </div>
     </x-dc>
@@ -924,6 +266,9 @@
 
         renderVals() {
           const st = this.state;
+          const R = window.React;
+          const h = R.createElement;
+          const L = window.Luminescence;
           const fOf = (id) => (id === 'none' ? NONE : FOLDERS.find((f) => f.id === id));
           const W = fOf(st.where);
           const send = () => {
@@ -935,91 +280,316 @@
           const waits = WAITS.filter((w) => !st.done[w.id]).map((w) => ({
             ...w,
             isWait: !w.isErr,
-            open: () => {
-              this.setState({ done: { ...st.done, [w.id]: true } });
-              this.flash('Открыт «' + w.title.split(' · ')[0] + '»');
+            rowProps: {
+              as: 'button',
+              onClick: () => {
+                this.setState({ done: { ...st.done, [w.id]: true } });
+                this.flash('Открыт «' + w.title.split(' · ')[0] + '»');
+              },
+              leading: h(L.StatusIndicator, {
+                status: w.isErr ? 'error' : 'waiting',
+                tip: w.isErr ? 'Ошибка' : 'Ждёт вас',
+                tipPos: 't',
+                label: w.isErr ? 'Ошибка' : 'Ждёт вас'
+              }),
+              title: w.title,
+              titleClass: 'home-row-title',
+              trailing: h('span', { className: 'home-row-what' }, w.what),
+              actions: w.cta
             }
           }));
           const recent = RECENT.slice(0, 4).map((r) => {
             const f = fOf(r.f);
+            const statusEl =
+              r.s === 'work'
+                ? h(L.StatusIndicator, {
+                    status: 'working',
+                    tip: 'Работает · шаг 3 из 5',
+                    tipPos: 't',
+                    label: 'Работает'
+                  })
+                : r.s === 'new'
+                  ? h(L.StatusIndicator, {
+                      status: 'new',
+                      tip: 'Новый ответ',
+                      tipPos: 't',
+                      label: 'Новое'
+                    })
+                  : null;
             return {
               title: r.title,
               folder: f.name,
               when: r.when,
-              kChat: r.kind === 'chat',
-              kRun: r.kind === 'run',
-              kDoc: r.kind === 'doc',
-              sWork: r.s === 'work',
-              sNew: r.s === 'new',
-              open: () => this.flash('Открыт «' + r.title + '»')
+              rowProps: {
+                as: 'button',
+                onClick: () => this.flash('Открыт «' + r.title + '»'),
+                children: [
+                  h(L.Icon, {
+                    key: 'ico',
+                    name: r.kind === 'doc' ? 'document' : 'chat',
+                    size: 'md',
+                    ariaHidden: 'true'
+                  }),
+                  h('span', { key: 'title', className: 'row-title home-row-title' }, r.title),
+                  statusEl,
+                  h('span', { key: 'meta', className: 'row-meta' }, f.name + ' · ' + r.when)
+                ]
+              }
             };
           });
-          const h = 19;
-          return {
-            onKey: (e) => {
-              if (e.key === 'Escape') this.setState({ whereOpen: false, acct: false });
-            },
-            acctOpen: st.acct,
-            toggleAcct: () => this.setState({ acct: !st.acct }),
-            acctInit: 'Д',
-            acctName: 'Дмитрий',
-            acctPlan: 'Free',
-            acctCanUp: true,
-            acctProfile: () => {
-              this.setState({ acct: false });
-              this.flash('Открыт профиль');
-            },
-            acctUpgrade: () => {
-              this.setState({ acct: false });
-              this.flash('Открыты тарифы');
-            },
-            acctLogout: () => {
-              this.setState({ acct: false });
-              this.flash('Вы вышли из аккаунта');
-            },
-            greet:
-              h < 6
-                ? 'Доброй ночи, Дмитрий'
-                : h < 12
-                  ? 'Доброе утро, Дмитрий'
-                  : h < 18
-                    ? 'Добрый день, Дмитрий'
-                    : 'Добрый вечер, Дмитрий',
-            draft: st.draft,
-            onDraft: (e) => this.setState({ draft: e.target.value }),
-            onDraftKey: (e) => {
+          const hr = 19;
+
+          const railProps = {
+            shell: true,
+            ariaLabel: 'Основные разделы',
+            brand: h(
+              L.IconButton,
+              {
+                size: 'toolbar',
+                active: true,
+                label: 'Главная',
+                tip: 'Главная',
+                tipPos: 'r',
+                'aria-pressed': 'true'
+              },
+              h('span', { className: 'rail-logo' })
+            ),
+            items: [
+              { id: 'folders', icon: 'folder', label: 'Папки и чаты' },
+              { id: 'agents', icon: 'agents', label: 'Мои агенты' },
+              { id: 'library', icon: 'library', label: 'Библиотека агентов' },
+              { id: 'sources', icon: 'sources', label: 'Источники' }
+            ],
+            footer: [
+              h(L.IconButton, {
+                key: 'settings',
+                size: 'toolbar',
+                icon: 'settings',
+                label: 'Настройки',
+                tip: 'Настройки',
+                tipPos: 'r',
+                'aria-pressed': 'false'
+              }),
+              h(
+                'span',
+                { key: 'acct', className: 'pop-anchor' },
+                h(
+                  L.IconButton,
+                  {
+                    size: 'toolbar',
+                    label: 'Аккаунт',
+                    tip: 'Аккаунт',
+                    tipPos: 'r',
+                    'aria-haspopup': 'menu',
+                    'aria-expanded': String(st.acct),
+                    onClick: () => this.setState({ acct: !st.acct })
+                  },
+                  h(L.Tile, { size: 'sm', className: 'rail-avatar', 'aria-hidden': 'true' }, 'Д')
+                ),
+                st.acct
+                  ? h(L.Menu, {
+                      role: 'menu',
+                      ariaLabel: 'Аккаунт',
+                      className: 'rail-acct-pop',
+                      backdrop: true,
+                      onClose: () => this.setState({ acct: false }),
+                      account: {
+                        initials: 'Д',
+                        name: 'Дмитрий',
+                        email: 'dmitry@example.com',
+                        plan: 'Free'
+                      },
+                      items: [
+                        {
+                          id: 'profile',
+                          icon: 'circle-user',
+                          label: 'Профиль',
+                          onClick: () => {
+                            this.setState({ acct: false });
+                            this.flash('Открыт профиль');
+                          }
+                        },
+                        {
+                          id: 'upgrade',
+                          icon: 'sparkles',
+                          label: 'Улучшить тариф',
+                          onClick: () => {
+                            this.setState({ acct: false });
+                            this.flash('Открыты тарифы');
+                          }
+                        },
+                        { type: 'divider' },
+                        {
+                          id: 'logout',
+                          icon: 'log-out',
+                          label: 'Выйти',
+                          onClick: () => {
+                            this.setState({ acct: false });
+                            this.flash('Вы вышли из аккаунта');
+                          }
+                        }
+                      ]
+                    })
+                  : null
+              )
+            ]
+          };
+
+          const composerProps = {
+            rows: 2,
+            value: st.draft,
+            onChange: (v) => this.setState({ draft: v }),
+            onKeyDown: (e) => {
               if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
                 send();
               }
             },
-            send,
-            cantSend: !st.draft.trim(),
-            where: { name: W.name, init: W.name[0], tone: TONES[W.h] },
-            whereOpen: st.whereOpen,
-            toggleWhere: () => this.setState({ whereOpen: !st.whereOpen }),
-            whereList: [NONE, ...FOLDERS].map((f) => ({
-              name: f.name,
-              init: f.name[0],
-              tone: TONES[f.h],
-              on: f.id === st.where,
-              pick: () => this.setState({ where: f.id, whereOpen: false })
-            })),
-            hasWait: waits.length > 0,
-            waits,
-            recent,
-            newsOn: st.news,
-            hideNews: () => this.setState({ news: false }),
-            readNews: () => this.flash('Открыты заметки о выпуске 0.9'),
-            toastOn: !!st.toast,
-            toast: st.toast || '',
-            toastUndo: !!this.undoFn,
-            undo: () => {
+            autoFocus: true,
+            inputAriaLabel: 'Сообщение агенту',
+            placeholder: 'С чего начнём? # — документ или источник',
+            leftActions: [
+              h(L.IconButton, {
+                key: 'att',
+                icon: 'paperclip',
+                label: 'Прикрепить файл',
+                tip: 'Прикрепить файл',
+                tipPos: 't'
+              }),
+              h(
+                'span',
+                { key: 'where', className: 'pop-anchor' },
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    onClick: () => this.setState({ whereOpen: !st.whereOpen }),
+                    'aria-haspopup': 'listbox',
+                    'aria-expanded': String(st.whereOpen),
+                    className: 'composer-chip tip tip-t',
+                    'data-tip': 'Где создать чат'
+                  },
+                  h(L.Tile, { size: 'xs', tone: TONES[W.h], 'aria-hidden': 'true' }, W.name[0]),
+                  W.name,
+                  h(L.Icon, { name: 'chevron-down', size: 'sm' })
+                ),
+                st.whereOpen
+                  ? h(L.Menu, {
+                      role: 'listbox',
+                      ariaLabel: 'Где создать чат',
+                      className: 'home-where-pop',
+                      backdrop: true,
+                      onClose: () => this.setState({ whereOpen: false }),
+                      items: [NONE, ...FOLDERS].map((f) => ({
+                        id: f.id,
+                        role: 'option',
+                        selected: f.id === st.where,
+                        tile: h(
+                          L.Tile,
+                          { size: 'xs', tone: TONES[f.h], 'aria-hidden': 'true' },
+                          f.name[0]
+                        ),
+                        title: f.name,
+                        onClick: () => this.setState({ where: f.id, whereOpen: false })
+                      }))
+                    })
+                  : null
+              ),
+              h(
+                'button',
+                {
+                  key: 'src',
+                  type: 'button',
+                  className: 'composer-chip tip tip-t',
+                  'data-tip': 'Источники'
+                },
+                h(L.Icon, { name: 'sources', size: 'md', className: 'composer-book' }),
+                'Все источники',
+                h(L.Icon, { name: 'chevron-down', size: 'sm' })
+              )
+            ],
+            rightActions: [
+              h(
+                'button',
+                {
+                  key: 'orch',
+                  type: 'button',
+                  className: 'composer-chip tip tip-t',
+                  'data-tip': 'Оркестратор'
+                },
+                h(L.Tile, { size: 'xs', tone: 'accent', 'aria-hidden': 'true' }, 'У'),
+                'Универсальный',
+                h(L.Icon, { name: 'chevron-down', size: 'sm' })
+              ),
+              h('span', { key: 'div', className: 'divider-v', 'aria-hidden': 'true' }),
+              h(
+                'button',
+                {
+                  key: 'model',
+                  type: 'button',
+                  className: 'composer-chip is-auto tip tip-t',
+                  'data-tip': 'Модель'
+                },
+                h(L.Icon, { name: 'quick-actions', size: 'md' }),
+                'Auto',
+                h(L.Icon, { name: 'chevron-down', size: 'sm' })
+              ),
+              h(L.IconButton, {
+                key: 'mic',
+                icon: 'mic',
+                label: 'Голосовой ввод',
+                tip: 'Голосовой ввод',
+                tipPos: 't'
+              })
+            ],
+            onSend: send,
+            sendLabel: 'Отправить',
+            sendTip: 'Отправить · Enter',
+            sendDisabled: !st.draft.trim()
+          };
+
+          const toastProps = {
+            className: 'screen-toast',
+            actionLabel: this.undoFn ? 'Отменить' : undefined,
+            onAction: () => {
               const f = this.undoFn;
               this.undoFn = null;
               this.setState({ toast: null });
               if (f) f();
-            }
+            },
+            children: st.toast || ''
+          };
+
+          return {
+            onKey: (e) => {
+              if (e.key === 'Escape') this.setState({ whereOpen: false, acct: false });
+            },
+            railProps,
+            newsIconProps: { name: 'quick-actions', size: 'md', ariaHidden: 'true' },
+            newsCloseProps: {
+              size: 'sm',
+              icon: 'close',
+              label: 'Скрыть',
+              tip: 'Скрыть',
+              tipPos: 'b',
+              onClick: () => this.setState({ news: false })
+            },
+            composerProps,
+            greet:
+              hr < 6
+                ? 'Доброй ночи, Дмитрий'
+                : hr < 12
+                  ? 'Доброе утро, Дмитрий'
+                  : hr < 18
+                    ? 'Добрый день, Дмитрий'
+                    : 'Добрый вечер, Дмитрий',
+            hasWait: waits.length > 0,
+            waits,
+            recent,
+            newsOn: st.news,
+            readNews: () => this.flash('Открыты заметки о выпуске 0.9'),
+            toastOn: !!st.toast,
+            toastProps
           };
         }
       }

@@ -39,178 +39,257 @@
     <div class="showcase-views">
       <section>
         <p class="showcase-cap">Визуальный режим</p>
-        <div data-shot="visual">
-          <article class="doc">
-            <h1><span class="doc-lv">H1</span>Глава 1. Обзор литературы</h1>
-            <h2><span class="doc-lv">H2</span>1.1 Генерация с извлечением (RAG)</h2>
-            <p>
-              Большие языковые модели хорошо справляются с генерацией текста, но склонны к
-              <strong>фактическим ошибкам</strong>, когда отвечают <em>«по памяти»</em>
-              <button class="cite-badge" type="button">1</button>. Подход
-              <u>retrieval-augmented generation</u> <s>заменяет</s> дополняет модель поиском: перед
-              ответом <code class="doc-inl">retrieve</code> достаёт фрагменты и передаёт их вместе с
-              <a href="#q">вопросом</a> <button class="cite-badge" type="button">2</button>.
-            </p>
-            <p>
-              В образовательном контексте это особенно важно, потому что студентам нужны проверяемые
-              ответы со ссылками на конкретные источники, а не просто правдоподобный текст.
-              Исследования последних лет показывают, что RAG заметно снижает долю выдуманных фактов
-              по сравнению с ответами без поиска
-              <button class="cite-badge" type="button">3</button>.
-            </p>
-            <h2><span class="doc-lv">H2</span>1.2 Применение в высшем образовании</h2>
-            <p>Выделяют три основных сценария использования:</p>
-            <ul>
-              <li>ассистент по учебному курсу, отвечающий по материалам дисциплины;</li>
-              <li>
-                помощь в написании курсовых и выпускных работ
-                <button class="cite-badge" type="button">4</button>;
-              </li>
-              <li>проверка оформления по стандартам вуза и ГОСТ.</li>
-            </ul>
-            <p class="doc-tbl-cap">Таблица 1 — Сценарии и требования к источникам</p>
-            <table class="doc-tbl">
-              <thead>
-                <tr>
-                  <th>Сценарий</th>
-                  <th>Источники</th>
-                  <th>Как проверить</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Ассистент по курсу</td>
-                  <td>материалы дисциплины</td>
-                  <td>цитата из лекции</td>
-                </tr>
-                <tr>
-                  <td>Курсовые и ВКР</td>
-                  <td>обзоры, статьи</td>
-                  <td>ссылка на страницу</td>
-                </tr>
-                <tr>
-                  <td>Проверка оформления</td>
-                  <td>ГОСТ, методичка</td>
-                  <td>пункт стандарта</td>
-                </tr>
-              </tbody>
-            </table>
-            <p>
-              При этом остаются открытыми вопросы качества источников и академической честности.
-            </p>
-            <blockquote>
-              Студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто
-              правдоподобный текст.
-            </blockquote>
-            <hr />
-            <pre class="doc-block">retrieve(query, k=5)</pre>
-            <p>
-              Полноту на верхних позициях,
-              <span class="doc-mx"
-                ><span class="doc-mr">|</span><span class="doc-mi">Rel</span
-                ><span class="doc-mr"> ∩ </span><span class="doc-mi">Top</span
-                ><sub class="doc-mi">k</sub><span class="doc-mr">| / |</span
-                ><span class="doc-mi">Rel</span><span class="doc-mr">|</span></span
-              >, считают так:
-            </p>
-            <div
-              class="doc-eq"
-              role="math"
-              aria-label="Формула 1. Recall at k равно модуль пересечения Rel и Top k, делённый на модуль Rel"
-            >
-              <span class="doc-eq-body">
-                <span class="doc-mr">Recall@<span class="doc-mi">k</span></span>
-                <span class="doc-mr">=</span>
-                <span class="doc-frac">
-                  <span class="doc-frac-num"
-                    ><span class="doc-mr">|</span><span class="doc-mi">Rel</span
-                    ><span class="doc-mr"> ∩ </span><span class="doc-mi">Top</span
-                    ><sub class="doc-mi">k</sub><span class="doc-mr">|</span></span
-                  >
-                  <span class="doc-frac-den"
-                    ><span class="doc-mr">|</span><span class="doc-mi">Rel</span
-                    ><span class="doc-mr">|</span></span
-                  >
-                </span>
-              </span>
-              <span class="doc-eq-n">(1)</span>
-            </div>
-            <figure>
-              <div class="doc-img" role="img" aria-label="Схема извлечения фрагментов">
-                <svg
-                  class="icon"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-24)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
-                  <circle cx="9" cy="9" r="2" />
-                  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
-                </svg>
-              </div>
-              <figcaption>Схема извлечения фрагментов</figcaption>
-            </figure>
-          </article>
-        </div>
+        <div data-shot="visual"></div>
       </section>
 
       <section>
         <p class="showcase-cap">Исходный Markdown</p>
-        <div data-shot="markdown">
-          <pre class="doc-src">
-# Глава 1. Обзор литературы
-
-## 1.1 Генерация с извлечением (RAG)
-
-Большие языковые модели хорошо справляются с генерацией текста, но склонны к **фактическим ошибкам**, когда отвечают *«по памяти»* [1]. Подход &lt;u&gt;retrieval-augmented generation&lt;/u&gt; ~~заменяет~~ дополняет модель поиском: перед ответом `retrieve` достаёт фрагменты и передаёт их вместе с [вопросом](#q) [2].
-
-В образовательном контексте это особенно важно, потому что студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст. Исследования последних лет показывают, что RAG заметно снижает долю выдуманных фактов по сравнению с ответами без поиска [3].
-
-## 1.2 Применение в высшем образовании
-
-Выделяют три основных сценария использования:
-
-- ассистент по учебному курсу, отвечающий по материалам дисциплины;
-- помощь в написании курсовых и выпускных работ [4];
-- проверка оформления по стандартам вуза и ГОСТ.
-
-Таблица 1 — Сценарии и требования к источникам
-
-| Сценарий | Источники | Как проверить |
-|---|---|---|
-| Ассистент по курсу | материалы дисциплины | цитата из лекции |
-| Курсовые и ВКР | обзоры, статьи | ссылка на страницу |
-| Проверка оформления | ГОСТ, методичка | пункт стандарта |
-
-При этом остаются открытыми вопросы качества источников и академической честности
-
-&gt; Студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст.
-
----
-
-```
-retrieve(query, k=5)
-```
-
-Полноту на верхних позициях, $|Rel \cap Top_{k}| / |Rel|$, считают так:
-
-$$
-\mathrm{Recall@}k = \frac{|Rel \cap Top_{k}|}{|Rel|}
-$$
-
-![Схема извлечения фрагментов](scheme.png)
-
-[1]: source://Обзор методов машинного обучения.pdf#p12
-[2]: source://Систематический обзор RAG-систем.pdf#p3</pre
-          >
-        </div>
+        <div data-shot="markdown"></div>
       </section>
     </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+
+        var visualEl = document.querySelector('[data-shot="visual"]');
+        if (visualEl) {
+          RD.createRoot(visualEl).render(
+            h(
+              L.Document,
+              null,
+              h(L.Document.Heading, { level: 1 }, "Глава 1. Обзор литературы"),
+              h(L.Document.Heading, { level: 2 }, "1.1 Генерация с извлечением (RAG)"),
+              h(
+                "p",
+                null,
+                "Большие языковые модели хорошо справляются с генерацией текста, но склонны к ",
+                h("strong", null, "фактическим ошибкам"),
+                ", когда отвечают ",
+                h("em", null, "«по памяти»"),
+                " ",
+                h(L.Citation, { mode: "badge", index: 1 }),
+                ". Подход ",
+                h("u", null, "retrieval-augmented generation"),
+                " ",
+                h("s", null, "заменяет"),
+                " дополняет модель поиском: перед ответом ",
+                h("code", { className: "doc-inl" }, "retrieve"),
+                " достаёт фрагменты и передаёт их вместе с ",
+                h("a", { href: "#q" }, "вопросом"),
+                " ",
+                h(L.Citation, { mode: "badge", index: 2 }),
+                ".",
+              ),
+              h(
+                "p",
+                null,
+                "В образовательном контексте это особенно важно, потому что студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст. Исследования последних лет показывают, что RAG заметно снижает долю выдуманных фактов по сравнению с ответами без поиска ",
+                h(L.Citation, { mode: "badge", index: 3 }),
+                ".",
+              ),
+              h(L.Document.Heading, { level: 2 }, "1.2 Применение в высшем образовании"),
+              h("p", null, "Выделяют три основных сценария использования:"),
+              h(
+                "ul",
+                null,
+                h("li", null, "ассистент по учебному курсу, отвечающий по материалам дисциплины;"),
+                h(
+                  "li",
+                  null,
+                  "помощь в написании курсовых и выпускных работ ",
+                  h(L.Citation, { mode: "badge", index: 4 }),
+                  ";",
+                ),
+                h("li", null, "проверка оформления по стандартам вуза и ГОСТ."),
+              ),
+              h(
+                "p",
+                { className: "doc-tbl-cap" },
+                "Таблица 1 — Сценарии и требования к источникам",
+              ),
+              h(
+                "table",
+                { className: "doc-tbl" },
+                h(
+                  "thead",
+                  null,
+                  h(
+                    "tr",
+                    null,
+                    h("th", null, "Сценарий"),
+                    h("th", null, "Источники"),
+                    h("th", null, "Как проверить"),
+                  ),
+                ),
+                h(
+                  "tbody",
+                  null,
+                  h(
+                    "tr",
+                    null,
+                    h("td", null, "Ассистент по курсу"),
+                    h("td", null, "материалы дисциплины"),
+                    h("td", null, "цитата из лекции"),
+                  ),
+                  h(
+                    "tr",
+                    null,
+                    h("td", null, "Курсовые и ВКР"),
+                    h("td", null, "обзоры, статьи"),
+                    h("td", null, "ссылка на страницу"),
+                  ),
+                  h(
+                    "tr",
+                    null,
+                    h("td", null, "Проверка оформления"),
+                    h("td", null, "ГОСТ, методичка"),
+                    h("td", null, "пункт стандарта"),
+                  ),
+                ),
+              ),
+              h(
+                "p",
+                null,
+                "При этом остаются открытыми вопросы качества источников и академической честности.",
+              ),
+              h(
+                "blockquote",
+                null,
+                "Студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст.",
+              ),
+              h("hr", null),
+              h("pre", { className: "doc-block" }, "retrieve(query, k=5)"),
+              h(
+                "p",
+                null,
+                "Полноту на верхних позициях, ",
+                h(
+                  "span",
+                  { className: "doc-mx" },
+                  h("span", { className: "doc-mr" }, "|"),
+                  h("span", { className: "doc-mi" }, "Rel"),
+                  h("span", { className: "doc-mr" }, " ∩ "),
+                  h("span", { className: "doc-mi" }, "Top"),
+                  h("sub", { className: "doc-mi" }, "k"),
+                  h("span", { className: "doc-mr" }, "| / |"),
+                  h("span", { className: "doc-mi" }, "Rel"),
+                  h("span", { className: "doc-mr" }, "|"),
+                ),
+                ", считают так:",
+              ),
+              h(
+                "div",
+                {
+                  className: "doc-eq",
+                  role: "math",
+                  "aria-label":
+                    "Формула 1. Recall at k равно модуль пересечения Rel и Top k, делённый на модуль Rel",
+                },
+                h(
+                  "span",
+                  { className: "doc-eq-body" },
+                  h(
+                    "span",
+                    { className: "doc-mr" },
+                    "Recall@",
+                    h("span", { className: "doc-mi" }, "k"),
+                  ),
+                  h("span", { className: "doc-mr" }, "="),
+                  h(
+                    "span",
+                    { className: "doc-frac" },
+                    h(
+                      "span",
+                      { className: "doc-frac-num" },
+                      h("span", { className: "doc-mr" }, "|"),
+                      h("span", { className: "doc-mi" }, "Rel"),
+                      h("span", { className: "doc-mr" }, " ∩ "),
+                      h("span", { className: "doc-mi" }, "Top"),
+                      h("sub", { className: "doc-mi" }, "k"),
+                      h("span", { className: "doc-mr" }, "|"),
+                    ),
+                    h(
+                      "span",
+                      { className: "doc-frac-den" },
+                      h("span", { className: "doc-mr" }, "|"),
+                      h("span", { className: "doc-mi" }, "Rel"),
+                      h("span", { className: "doc-mr" }, "|"),
+                    ),
+                  ),
+                ),
+                h("span", { className: "doc-eq-n" }, "(1)"),
+              ),
+              h(
+                "figure",
+                null,
+                h(
+                  "div",
+                  {
+                    className: "doc-img",
+                    role: "img",
+                    "aria-label": "Схема извлечения фрагментов",
+                  },
+                  h(L.Icon, { name: "image", size: 24 }),
+                ),
+                h("figcaption", null, "Схема извлечения фрагментов"),
+              ),
+            ),
+          );
+        }
+
+        var mdEl = document.querySelector('[data-shot="markdown"]');
+        if (mdEl) {
+          var mdSource = [
+            "# Глава 1. Обзор литературы",
+            "",
+            "## 1.1 Генерация с извлечением (RAG)",
+            "",
+            "Большие языковые модели хорошо справляются с генерацией текста, но склонны к **фактическим ошибкам**, когда отвечают *«по памяти»* [1]. Подход <u>retrieval-augmented generation</u> ~~заменяет~~ дополняет модель поиском: перед ответом `retrieve` достаёт фрагменты и передаёт их вместе с [вопросом](#q) [2].",
+            "",
+            "В образовательном контексте это особенно важно, потому что студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст. Исследования последних лет показывают, что RAG заметно снижает долю выдуманных фактов по сравнению с ответами без поиска [3].",
+            "",
+            "## 1.2 Применение в высшем образовании",
+            "",
+            "Выделяют три основных сценария использования:",
+            "",
+            "- ассистент по учебному курсу, отвечающий по материалам дисциплины;",
+            "- помощь в написании курсовых и выпускных работ [4];",
+            "- проверка оформления по стандартам вуза и ГОСТ.",
+            "",
+            "Таблица 1 — Сценарии и требования к источникам",
+            "",
+            "| Сценарий | Источники | Как проверить |",
+            "|---|---|---|",
+            "| Ассистент по курсу | материалы дисциплины | цитата из лекции |",
+            "| Курсовые и ВКР | обзоры, статьи | ссылка на страницу |",
+            "| Проверка оформления | ГОСТ, методичка | пункт стандарта |",
+            "",
+            "При этом остаются открытыми вопросы качества источников и академической честности",
+            "",
+            "> Студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст.",
+            "",
+            "---",
+            "",
+            "```",
+            "retrieve(query, k=5)",
+            "```",
+            "",
+            "Полноту на верхних позициях, $|Rel \\cap Top_{k}| / |Rel|$, считают так:",
+            "",
+            "$$",
+            "\\mathrm{Recall@}k = \\frac{|Rel \\cap Top_{k}|}{|Rel|}",
+            "$$",
+            "",
+            "![Схема извлечения фрагментов](scheme.png)",
+            "",
+            "[1]: source://Обзор методов машинного обучения.pdf#p12",
+            "[2]: source://Систематический обзор RAG-систем.pdf#p3",
+          ].join("\n");
+          RD.createRoot(mdEl).render(h(L.Document, { mode: "markdown", source: mdSource }));
+        }
+      })();
+    </script>
   </body>
 </html>

@@ -104,14 +104,18 @@ Inter для всего интерфейса и документа, JetBrains Mo
 - Пустое состояние — одно предложение и одно действие, как в голосе текста.
 - Граф — холст в духе Langflow/n8n; утверждённый вид графа не меняется.
 
-Канонические компоненты в `design-system/project/components/` (43):
+Канонические компоненты в `design-system/project/components/` (46):
 
-- **Примитивы:** `Icon`, `Tile`, `Chip`, `Kbd`, `StatusIndicator`, `Toast`, `Tooltip`, `Button`, `IconButton`, `Checkbox`, `Radio`, `Switch`, `Field`, `SegmentedControl`, `Tabs`, `ListRow`.
+- **Примитивы:** `Icon`, `Tile`, `Chip`, `Kbd`, `StatusIndicator`, `Toast`, `Tooltip`, `Button`, `IconButton`, `Checkbox`, `Radio`, `Switch`, `Field`, `TextInput`, `Textarea`, `SegmentedControl`, `Tabs`, `ListRow`.
 - **Поповеры и модальные окна:** `Menu`, `FolderPicker`, `AgentPicker`, `SourcePicker`, `ModelPicker`, `IconPicker`, `Dialog`, `CommandPalette`, `Participants`.
 - **Каркас и островки:** `Rail`, `Sidebar`, `WorkspaceHeader`, `Panel`, `Island`, `EditingIsland`, `ReviewIsland`.
-- **Контентные композиты:** `Composer`, `Message`, `Citation`, `FileEdits`, `Ask`, `Permission`, `Document`, `Comment`, `AgentCard`, `Chart`, `Activity`.
+- **Контентные композиты:** `Composer`, `Message`, `Citation`, `FileEdits`, `Ask`, `Permission`, `Document`, `Comment`, `AgentCard`, `Chart`, `Activity`, `ModelConfig`.
 
 Окна публикации и обновления агента в коллекцию не входят.
+
+## Подключение на холсте (`window.Luminescence`)
+
+Компоненты экспортируются в `window.Luminescence` из `components/bundle.js` и требуют React 18 (предоставляется страницей). На каждом артборде после `./support.js` подключаются `ds/luminescence/components/bundle.css` и `ds/luminescence/components/bundle.js`, а компоненты монтируются через `<x-import component-from-global-scope="Luminescence.<Name>">`.
 
 ## Доступность
 

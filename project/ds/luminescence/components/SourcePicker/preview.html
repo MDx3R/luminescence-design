@@ -29,283 +29,116 @@
   </head>
   <body>
     <div class="showcase-grid">
-      <div data-shot="folder-sources">
-        <div class="pop source-picker" role="dialog" aria-label="Источники папки">
-          <div class="picker-search">
-            <svg
-              class="icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m21 21-4.34-4.34" />
-              <circle cx="11" cy="11" r="8" />
-            </svg>
-            <input placeholder="Источник, область или тег" aria-label="Поиск источника" />
-          </div>
-          <div class="source-picker-body">
-            <div class="row is-locked">
-              <span class="tile tile-sm tone-accent" aria-hidden="true">
-                <svg
-                  class="icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-                  />
-                </svg>
-              </span>
-              <span class="row-stack">
-                <span class="row-title">Документы папки</span>
-                <span class="row-sub">6 документов</span>
-              </span>
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-label="Снять нельзя"
-              >
-                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-            </div>
-            <hr class="divider" />
-            <button class="row" type="button">
-              <span class="tile tile-sm tone-info" aria-hidden="true">
-                <svg
-                  class="icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 7v14" />
-                  <path
-                    d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-                  />
-                </svg>
-              </span>
-              <span class="row-stack">
-                <span class="row-title">Вся библиотека</span>
-                <span class="row-sub">42 источника</span>
-              </span>
-            </button>
-            <hr class="divider" />
-            <div class="picker-group">Источники</div>
-            <label class="row is-on">
-              <input type="checkbox" class="sr-only" checked />
-              <span class="tile tile-sm ext tone-pdf" aria-hidden="true">PDF</span>
-              <span class="row-stack">
-                <span class="row-title">Систематический обзор RAG-систем.pdf</span>
-                <span class="row-sub">34 стр. · область: Нейросети</span>
-              </span>
-              <span class="checkbox is-on">
-                <span class="cb" aria-hidden="true">
-                  <svg
-                    class="icon"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="var(--stroke-12)"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                </span>
-              </span>
-            </label>
-            <label class="row">
-              <input type="checkbox" class="sr-only" />
-              <span class="tile tile-sm ext tone-doc" aria-hidden="true">DOC</span>
-              <span class="row-stack">
-                <span class="row-title">Методика оценки качества поиска.docx</span>
-                <span class="row-sub">12 стр.</span>
-              </span>
-              <span class="checkbox">
-                <span class="cb" aria-hidden="true"></span>
-              </span>
-            </label>
-            <label class="row is-hover">
-              <input type="checkbox" class="sr-only" />
-              <span class="tile tile-sm ext tone-xls" aria-hidden="true">XLS</span>
-              <span class="row-stack">
-                <span class="row-title">Результаты экспериментов.xlsx</span>
-                <span class="row-sub">4 листа</span>
-              </span>
-              <span class="checkbox">
-                <span class="cb" aria-hidden="true"></span>
-              </span>
-            </label>
-          </div>
-          <div class="source-picker-foot">
-            <span class="source-picker-foot-note">Выбрано: 1 источник + документы папки</span>
-            <button class="btn btn-fill btn-sm" type="button">Готово</button>
-          </div>
-        </div>
-      </div>
-
-      <div data-shot="chat-sources">
-        <div class="pop source-picker" role="dialog" aria-label="Источники чата">
-          <div class="picker-search">
-            <svg
-              class="icon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="var(--stroke-16)"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m21 21-4.34-4.34" />
-              <circle cx="11" cy="11" r="8" />
-            </svg>
-            <input placeholder="Источник, область или тег" aria-label="Поиск источника" />
-          </div>
-          <div class="source-picker-body">
-            <div class="seg" role="tablist" aria-label="Режим источников">
-              <button type="button" class="is-on" role="tab" aria-selected="true">
-                Вся библиотека
-              </button>
-              <button type="button" role="tab" aria-selected="false">Выбранные</button>
-            </div>
-            <hr class="divider" />
-            <div class="row is-locked">
-              <span class="tile tile-sm tone-accent" aria-hidden="true">
-                <svg
-                  class="icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
-                  />
-                </svg>
-              </span>
-              <span class="row-stack">
-                <span class="row-title">Документы папки</span>
-                <span class="row-sub">6 документов</span>
-              </span>
-              <svg
-                class="icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-label="Снять нельзя"
-              >
-                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-            </div>
-            <button class="row is-on" type="button">
-              <span class="tile tile-sm tone-info" aria-hidden="true">
-                <svg
-                  class="icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 7v14" />
-                  <path
-                    d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-                  />
-                </svg>
-              </span>
-              <span class="row-stack">
-                <span class="row-title">Вся библиотека</span>
-                <span class="row-sub">42 источника</span>
-              </span>
-              <svg
-                class="icon picker-check"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="var(--stroke-16)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-            </button>
-          </div>
-          <div class="source-picker-foot">
-            <span class="source-picker-foot-note">Поиск по всей библиотеке и папке</span>
-            <button class="btn btn-fill btn-sm" type="button">Готово</button>
-          </div>
-        </div>
-      </div>
-
-      <div data-shot="mention-list">
-        <div class="pop mention-list" role="listbox" aria-label="Источники">
-          <div class="picker-body">
-            <div class="picker-group">Источники</div>
-            <button class="row is-on" type="button" role="option" aria-selected="true">
-              <span class="mention-lead is-web">WEB</span>
-              <span class="row-title"><b>ГОСТ</b> Р 7.0.100-2018</span>
-              <span class="row-meta">Требования · #вуз/положения</span>
-            </button>
-            <button class="row" type="button" role="option" aria-selected="false">
-              <span class="mention-lead is-pdf">PDF</span>
-              <span class="row-title">Препринт arXiv 2409.01234</span>
-              <span class="row-meta">Теория · #препринт</span>
-            </button>
-          </div>
-          <div class="picker-kbd-foot">
-            <kbd class="kbd">Enter</kbd> вставить <kbd class="kbd">Esc</kbd> закрыть
-          </div>
-        </div>
-      </div>
+      <div data-shot="folder-sources"></div>
+      <div data-shot="chat-sources"></div>
+      <div data-shot="mention-list"></div>
     </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var noop = function () {};
+        var locked = [
+          {
+            tile: h(L.Tile, { size: "sm", tone: "accent", icon: "folder" }),
+            title: "Документы папки",
+            sub: "6 документов",
+            tip: "Снять нельзя",
+          },
+        ];
+        var shots = {
+          "folder-sources": {
+            ariaLabel: "Источники папки",
+            searchPlaceholder: "Источник, область или тег",
+            onQueryChange: noop,
+            lockedRows: locked,
+            allRow: { title: "Вся библиотека", sub: "42 источника", selected: false },
+            sections: [
+              {
+                title: "Источники",
+                items: [
+                  {
+                    id: "rag",
+                    tile: h(L.Tile, { size: "sm", tone: "pdf", ext: true }, "PDF"),
+                    name: "Систематический обзор RAG-систем.pdf",
+                    sub: "34 стр. · область: Нейросети",
+                    checked: true,
+                  },
+                  {
+                    id: "method",
+                    tile: h(L.Tile, { size: "sm", tone: "doc", ext: true }, "DOC"),
+                    name: "Методика оценки качества поиска.docx",
+                    sub: "12 стр.",
+                    checked: false,
+                  },
+                  {
+                    id: "exp",
+                    tile: h(L.Tile, { size: "sm", tone: "xls", ext: true }, "XLS"),
+                    name: "Результаты экспериментов.xlsx",
+                    sub: "4 листа",
+                    checked: false,
+                  },
+                ],
+              },
+            ],
+            footerNote: "Выбрано: 1 источник + документы папки",
+            onDone: noop,
+          },
+          "chat-sources": {
+            ariaLabel: "Источники чата",
+            searchPlaceholder: "Источник, область или тег",
+            onQueryChange: noop,
+            modeTabs: h(L.SegmentedControl, {
+              ariaLabel: "Режим источников",
+              value: "all",
+              options: [
+                { value: "all", label: "Вся библиотека" },
+                { value: "selected", label: "Выбранные" },
+              ],
+            }),
+            lockedRows: locked,
+            allRow: { title: "Вся библиотека", sub: "42 источника", selected: true },
+            sections: [],
+            footerNote: "Поиск по всей библиотеке и папке",
+            onDone: noop,
+          },
+          "mention-list": {
+            variant: "mention",
+            ariaLabel: "Источники",
+            sections: [
+              {
+                title: "Источники",
+                items: [
+                  {
+                    id: "gost",
+                    lead: "globe",
+                    leadTone: "web",
+                    name: h(window.React.Fragment, null, h("b", null, "ГОСТ"), " Р 7.0.100-2018"),
+                    meta: "Требования · #вуз/положения",
+                  },
+                  {
+                    id: "arxiv",
+                    lead: "file-text",
+                    leadTone: "pdf",
+                    name: "Препринт arXiv 2409.01234",
+                    meta: "Теория · #препринт",
+                  },
+                ],
+              },
+            ],
+            kbdHints: [
+              { key: "Enter", label: " вставить" },
+              { key: "Esc", label: " закрыть" },
+            ],
+          },
+        };
+        Object.keys(shots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (!el) return;
+          RD.createRoot(el).render(h(L.SourcePicker, shots[id]));
+        });
+      })();
+    </script>
   </body>
 </html>

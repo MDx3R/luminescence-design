@@ -1,0 +1,109 @@
+<!-- @dsCard group="Поиск и ввод" height=760 -->
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Textarea</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../bundle.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: var(--space-5) var(--space-6);
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: var(--text-base);
+        line-height: var(--leading-normal);
+      }
+      .showcase-w-320 {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        width: calc(var(--sidebar-w) + var(--space-10));
+      }
+      .showcase-cap {
+        margin: 0 0 var(--space-1\.5);
+        font-size: var(--text-xs);
+        line-height: var(--leading-snug);
+        color: var(--subtle);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="showcase-w-320">
+      <section>
+        <p class="showcase-cap">Покой</p>
+        <div data-shot="idle"></div>
+      </section>
+      <section>
+        <p class="showcase-cap">Наведение</p>
+        <div data-shot="hover"></div>
+      </section>
+      <section>
+        <p class="showcase-cap">Фокус</p>
+        <div data-shot="focus"></div>
+      </section>
+      <section>
+        <p class="showcase-cap">Отключено</p>
+        <div data-shot="disabled"></div>
+      </section>
+      <section>
+        <p class="showcase-cap">Ошибка</p>
+        <div data-shot="error"></div>
+      </section>
+      <section>
+        <p class="showcase-cap">Авторост</p>
+        <div data-shot="auto-grow"></div>
+      </section>
+      <section>
+        <p class="showcase-cap">Прокрутка при переполнении</p>
+        <div data-shot="overflow-scroll"></div>
+      </section>
+    </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var shots = {
+          idle: { placeholder: "Опишите роль и задачи агента" },
+          hover: { hover: true, placeholder: "Опишите роль и задачи агента" },
+          focus: { focus: true, defaultValue: "Проверять ссылки на источники и даты публикаций." },
+          disabled: {
+            disabled: true,
+            defaultValue: "Системная инструкция заблокирована для редактирования.",
+          },
+          error: { error: true, defaultValue: "Укажите хотя бы один критерий проверки." },
+          "auto-grow": {
+            defaultValue:
+              "1. Выдели ключевые тезисы по каждой статье и отдели факты от оценок.\n" +
+              "2. Сверь числовые показатели и даты публикаций с первоисточниками.\n" +
+              "3. Собери краткую сводку расхождений и отметь спорные формулировки для редактора.\n" +
+              "4. Сохрани ссылки в формате цитирования проекта.",
+          },
+          "overflow-scroll": {
+            defaultValue:
+              "1. Проанализируй загруженные источники и сформируй структуру отчёта по разделам исследования.\n" +
+              "2. Проверь каждое утверждение на наличие подтверждающей цитаты из базы знаний папки.\n" +
+              "3. При обнаружении противоречий между отчётами за разные годы выпиши обе версии с указанием даты.\n" +
+              "4. Отметь пробелы в данных, где не хватает первичных измерений или методологии выборки.\n" +
+              "5. Сравни метрики удержания, стоимости привлечения и окупаемости в единой таблице.\n" +
+              "6. Подготовь короткие выводы для руководства без технического жаргона.\n" +
+              "7. Проверь единообразие терминов, сокращений и единиц измерения по всему тексту документа.\n" +
+              "8. Не добавляй внешние ссылки и не домысливай отсутствующие значения показателей.\n" +
+              "9. При сомнениях в трактовке формулировки вынеси вопрос в список уточнений перед финальной правкой.",
+          },
+        };
+        Object.keys(shots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (!el) return;
+          RD.createRoot(el).render(h(L.Textarea, shots[id]));
+        });
+      })();
+    </script>
+  </body>
+</html>

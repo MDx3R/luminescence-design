@@ -50,75 +50,79 @@
       <span class="showcase-head">Отключено</span>
 
       <span class="showcase-cap">заливка</span>
-      <div data-shot="fill"><button class="btn btn-fill" type="button">Сохранить</button></div>
-      <div data-shot="fill-hover">
-        <button class="btn btn-fill is-hover" type="button">Сохранить</button>
-      </div>
-      <div data-shot="fill-pressed">
-        <button class="btn btn-fill is-pressed" type="button">Сохранить</button>
-      </div>
-      <div data-shot="fill-focus">
-        <button class="btn btn-fill is-focus" type="button">Сохранить</button>
-      </div>
-      <div data-shot="fill-disabled">
-        <button class="btn btn-fill" type="button" disabled>Сохранить</button>
-      </div>
+      <div data-shot="fill"></div>
+      <div data-shot="fill-hover"></div>
+      <div data-shot="fill-pressed"></div>
+      <div data-shot="fill-focus"></div>
+      <div data-shot="fill-disabled"></div>
 
       <span class="showcase-cap">контур</span>
-      <div data-shot="line"><button class="btn btn-line" type="button">Не сейчас</button></div>
-      <div data-shot="line-hover">
-        <button class="btn btn-line is-hover" type="button">Не сейчас</button>
-      </div>
-      <div data-shot="line-pressed">
-        <button class="btn btn-line is-pressed" type="button">Не сейчас</button>
-      </div>
-      <div data-shot="line-focus">
-        <button class="btn btn-line is-focus" type="button">Не сейчас</button>
-      </div>
-      <div data-shot="line-disabled">
-        <button class="btn btn-line" type="button" disabled>Не сейчас</button>
-      </div>
+      <div data-shot="line"></div>
+      <div data-shot="line-hover"></div>
+      <div data-shot="line-pressed"></div>
+      <div data-shot="line-focus"></div>
+      <div data-shot="line-disabled"></div>
 
       <span class="showcase-cap">тихая</span>
-      <div data-shot="quiet"><button class="btn btn-quiet" type="button">Отмена</button></div>
-      <div data-shot="quiet-hover">
-        <button class="btn btn-quiet is-hover" type="button">Отмена</button>
-      </div>
-      <div data-shot="quiet-pressed">
-        <button class="btn btn-quiet is-pressed" type="button">Отмена</button>
-      </div>
-      <div data-shot="quiet-focus">
-        <button class="btn btn-quiet is-focus" type="button">Отмена</button>
-      </div>
-      <div data-shot="quiet-disabled">
-        <button class="btn btn-quiet" type="button" disabled>Отмена</button>
-      </div>
+      <div data-shot="quiet"></div>
+      <div data-shot="quiet-hover"></div>
+      <div data-shot="quiet-pressed"></div>
+      <div data-shot="quiet-focus"></div>
+      <div data-shot="quiet-disabled"></div>
 
       <span class="showcase-cap">опасная</span>
-      <div data-shot="danger"><button class="btn btn-danger" type="button">Удалить</button></div>
-      <div data-shot="danger-hover">
-        <button class="btn btn-danger is-hover" type="button">Удалить</button>
-      </div>
-      <div data-shot="danger-pressed">
-        <button class="btn btn-danger is-pressed" type="button">Удалить</button>
-      </div>
-      <div data-shot="danger-focus">
-        <button class="btn btn-danger is-focus" type="button">Удалить</button>
-      </div>
-      <div data-shot="danger-disabled">
-        <button class="btn btn-danger" type="button" disabled>Удалить</button>
-      </div>
+      <div data-shot="danger"></div>
+      <div data-shot="danger-hover"></div>
+      <div data-shot="danger-pressed"></div>
+      <div data-shot="danger-focus"></div>
+      <div data-shot="danger-disabled"></div>
+
+      <span class="showcase-cap">опасная заливка</span>
+      <div data-shot="danger-fill"></div>
 
       <span class="showcase-cap">pill</span>
-      <div data-shot="pill-fill">
-        <button class="btn btn-fill btn-pill" type="button">Принять все</button>
-      </div>
-      <div data-shot="pill-line">
-        <button class="btn btn-line btn-pill" type="button">Отклонить</button>
-      </div>
-      <div data-shot="pill-quiet">
-        <button class="btn btn-quiet btn-pill" type="button">Отменить</button>
-      </div>
+      <div data-shot="pill-fill"></div>
+      <div data-shot="pill-line"></div>
+      <div data-shot="pill-quiet"></div>
     </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var shots = {
+          fill: [{ variant: "fill" }, "Сохранить"],
+          "fill-hover": [{ variant: "fill", hover: true }, "Сохранить"],
+          "fill-pressed": [{ variant: "fill", pressed: true }, "Сохранить"],
+          "fill-focus": [{ variant: "fill", focus: true }, "Сохранить"],
+          "fill-disabled": [{ variant: "fill", disabled: true }, "Сохранить"],
+          line: [{ variant: "line" }, "Не сейчас"],
+          "line-hover": [{ variant: "line", hover: true }, "Не сейчас"],
+          "line-pressed": [{ variant: "line", pressed: true }, "Не сейчас"],
+          "line-focus": [{ variant: "line", focus: true }, "Не сейчас"],
+          "line-disabled": [{ variant: "line", disabled: true }, "Не сейчас"],
+          quiet: [{ variant: "quiet" }, "Отмена"],
+          "quiet-hover": [{ variant: "quiet", hover: true }, "Отмена"],
+          "quiet-pressed": [{ variant: "quiet", pressed: true }, "Отмена"],
+          "quiet-focus": [{ variant: "quiet", focus: true }, "Отмена"],
+          "quiet-disabled": [{ variant: "quiet", disabled: true }, "Отмена"],
+          danger: [{ variant: "danger" }, "Удалить"],
+          "danger-hover": [{ variant: "danger", hover: true }, "Удалить"],
+          "danger-pressed": [{ variant: "danger", pressed: true }, "Удалить"],
+          "danger-focus": [{ variant: "danger", focus: true }, "Удалить"],
+          "danger-disabled": [{ variant: "danger", disabled: true }, "Удалить"],
+          "danger-fill": [{ variant: "danger-fill" }, "Удалить"],
+          "pill-fill": [{ variant: "fill", pill: true }, "Принять все"],
+          "pill-line": [{ variant: "line", pill: true }, "Отклонить"],
+          "pill-quiet": [{ variant: "quiet", pill: true }, "Отменить"],
+        };
+        Object.keys(shots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (!el) return;
+          var spec = shots[id];
+          RD.createRoot(el).render(h(L.Button, spec[0], spec[1]));
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -62,66 +62,20 @@
         <span class="showcase-head">Выкл</span>
         <span class="showcase-head">Вкл</span>
 
-        <div data-shot="off">
-          <label class="switch-row"
-            ><input type="checkbox" class="sr-only" /><span class="switch"></span>Пункт</label
-          >
-        </div>
-        <div data-shot="on">
-          <label class="switch-row is-on"
-            ><input type="checkbox" class="sr-only" checked /><span class="switch"></span
-            >Пункт</label
-          >
-        </div>
+        <div data-shot="off"></div>
+        <div data-shot="on"></div>
 
-        <div data-shot="hover">
-          <label class="switch-row is-hover"
-            ><input type="checkbox" class="sr-only" /><span class="switch"></span>Пункт</label
-          >
-        </div>
-        <div data-shot="on-hover">
-          <label class="switch-row is-on is-hover"
-            ><input type="checkbox" class="sr-only" checked /><span class="switch"></span
-            >Пункт</label
-          >
-        </div>
+        <div data-shot="hover"></div>
+        <div data-shot="on-hover"></div>
 
-        <div data-shot="pressed">
-          <label class="switch-row is-pressed"
-            ><input type="checkbox" class="sr-only" /><span class="switch"></span>Пункт</label
-          >
-        </div>
-        <div data-shot="on-pressed">
-          <label class="switch-row is-on is-pressed"
-            ><input type="checkbox" class="sr-only" checked /><span class="switch"></span
-            >Пункт</label
-          >
-        </div>
+        <div data-shot="pressed"></div>
+        <div data-shot="on-pressed"></div>
 
-        <div data-shot="focus">
-          <label class="switch-row is-focus"
-            ><input type="checkbox" class="sr-only" /><span class="switch"></span>Пункт</label
-          >
-        </div>
-        <div data-shot="on-focus">
-          <label class="switch-row is-on is-focus"
-            ><input type="checkbox" class="sr-only" checked /><span class="switch"></span
-            >Пункт</label
-          >
-        </div>
+        <div data-shot="focus"></div>
+        <div data-shot="on-focus"></div>
 
-        <div data-shot="disabled">
-          <label class="switch-row is-disabled"
-            ><input type="checkbox" class="sr-only" disabled /><span class="switch"></span
-            >Пункт</label
-          >
-        </div>
-        <div data-shot="on-disabled">
-          <label class="switch-row is-on is-disabled"
-            ><input type="checkbox" class="sr-only" checked disabled /><span class="switch"></span
-            >Пункт</label
-          >
-        </div>
+        <div data-shot="disabled"></div>
+        <div data-shot="on-disabled"></div>
       </div>
       <div class="showcase-names">
         <span class="showcase-head" aria-hidden="true"></span>
@@ -132,5 +86,29 @@
         <span class="showcase-state">Отключено</span>
       </div>
     </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var shots = {
+          off: { label: "Пункт" },
+          on: { checked: true, label: "Пункт" },
+          hover: { hover: true, label: "Пункт" },
+          "on-hover": { checked: true, hover: true, label: "Пункт" },
+          pressed: { pressed: true, label: "Пункт" },
+          "on-pressed": { checked: true, pressed: true, label: "Пункт" },
+          focus: { focus: true, label: "Пункт" },
+          "on-focus": { checked: true, focus: true, label: "Пункт" },
+          disabled: { disabled: true, label: "Пункт" },
+          "on-disabled": { checked: true, disabled: true, label: "Пункт" },
+        };
+        Object.keys(shots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (!el) return;
+          RD.createRoot(el).render(h(L.Switch, shots[id]));
+        });
+      })();
+    </script>
   </body>
 </html>

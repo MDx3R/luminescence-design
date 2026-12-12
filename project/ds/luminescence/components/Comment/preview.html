@@ -38,165 +38,79 @@
     <div class="showcase-stack">
       <section>
         <p class="showcase-cap">Заметка · пустая</p>
-        <div data-shot="note-empty">
-          <div class="pop comment-card" role="dialog" aria-label="Заметка к фрагменту">
-            <div class="comment-field">
-              <textarea
-                class="comment-input"
-                rows="2"
-                placeholder="Заметка к фрагменту. @ — позвать агента"
-                aria-label="Заметка к фрагменту"
-              ></textarea>
-            </div>
-            <div class="comment-foot">
-              <button
-                class="icon-btn comment-send is-note"
-                type="button"
-                aria-label="Сохранить заметку · Enter"
-              >
-                <svg
-                  class="icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m5 12 7-7 7 7" />
-                  <path d="M12 19V5" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
+        <div data-shot="note-empty"></div>
       </section>
 
       <section>
         <p class="showcase-cap">Заметка · с текстом</p>
-        <div data-shot="note-filled">
-          <div class="pop comment-card" role="dialog" aria-label="Заметка к фрагменту">
-            <div class="comment-field">
-              <textarea class="comment-input" rows="2" aria-label="Заметка к фрагменту">
-проверить, что ссылки ведут на обзор, а не на пересказ</textarea
-              >
-            </div>
-            <div class="comment-foot">
-              <button
-                class="icon-btn comment-send is-note"
-                type="button"
-                aria-label="Сохранить заметку · Enter"
-              >
-                <svg
-                  class="icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m5 12 7-7 7 7" />
-                  <path d="M12 19V5" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
+        <div data-shot="note-filled"></div>
       </section>
 
       <section>
         <p class="showcase-cap">Комментарии к фрагменту</p>
-        <div data-shot="thread">
-          <div
-            class="pop comment-card comment-thread"
-            role="dialog"
-            aria-label="Комментарии к фрагменту"
-          >
-            <div class="comment-msg">
-              <div class="comment-who">
-                <span class="tile tile-sm tone-folder" aria-hidden="true">Д</span>
-                <strong>Вы</strong>
-                <span class="time">· сейчас</span>
-              </div>
-              <p>
-                <span class="chip chip-mention">@Аналитик литературы</span> добавь пример из обзора
-              </p>
-            </div>
-            <div class="comment-msg">
-              <div class="comment-who">
-                <span class="tile tile-sm tone-wait" aria-hidden="true">А</span>
-                <strong>Аналитик литературы</strong>
-                <span class="time">· сейчас</span>
-              </div>
-              <p>Предложил правку прямо в тексте — примите или отклоните.</p>
-            </div>
-            <div class="comment-reply">
-              <textarea
-                class="comment-reply-input"
-                rows="1"
-                placeholder="Ответить…"
-                aria-label="Ответить"
-              ></textarea>
-              <button class="icon-btn comment-send" type="button" aria-label="Ответить · Enter">
-                <svg
-                  class="icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m5 12 7-7 7 7" />
-                  <path d="M12 19V5" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
+        <div data-shot="thread"></div>
       </section>
 
       <section>
         <p class="showcase-cap">Упоминание агента в поле</p>
-        <div data-shot="agent-mention">
-          <div class="pop comment-card" role="dialog" aria-label="Комментарий агенту">
-            <div class="comment-field">
-              <div class="comment-input">
-                <span class="chip chip-mention">@Аналитик литературы</span> уточни методологию
-              </div>
-            </div>
-            <div class="comment-foot">
-              <button class="icon-btn comment-send" type="button" aria-label="Отправить">
-                <svg
-                  class="icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="var(--stroke-16)"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m5 12 7-7 7 7" />
-                  <path d="M12 19V5" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
+        <div data-shot="agent-mention"></div>
       </section>
     </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var noop = function () {};
+        var shots = {
+          "note-empty": {
+            "aria-label": "Заметка к фрагменту",
+            multiline: true,
+            isNote: true,
+            placeholder: "Заметка к фрагменту. @ — позвать агента",
+            sendTip: "Сохранить заметку · Enter",
+            onSend: noop,
+          },
+          "note-filled": {
+            "aria-label": "Заметка к фрагменту",
+            multiline: true,
+            isNote: true,
+            value: "проверить, что ссылки ведут на обзор, а не на пересказ",
+            onChange: noop,
+            sendTip: "Сохранить заметку · Enter",
+            onSend: noop,
+          },
+          thread: {
+            mode: "thread",
+            "aria-label": "Комментарии к фрагменту",
+            messages: [
+              {
+                avatar: h(L.Tile, { size: "sm", tone: "folder" }, "Д"),
+                author: "Вы",
+                time: "сейчас",
+                mention: "@Аналитик литературы",
+                text: "добавь пример из обзора",
+              },
+              {
+                avatar: h(L.Tile, { size: "sm", tone: "wait" }, "А"),
+                author: "Аналитик литературы",
+                time: "сейчас",
+                text: "Предложил правку прямо в тексте — примите или отклоните.",
+              },
+            ],
+          },
+          "agent-mention": {
+            "aria-label": "Комментарий агенту",
+            mention: "@Аналитик литературы",
+            value: "уточни методологию",
+            onSend: noop,
+          },
+        };
+        Object.keys(shots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (el) RD.createRoot(el).render(h(L.Comment, shots[id]));
+        });
+      })();
+    </script>
   </body>
 </html>

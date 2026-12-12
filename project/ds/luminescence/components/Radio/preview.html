@@ -65,72 +65,21 @@
         <span class="showcase-head">Покой</span>
         <span class="showcase-head">Выбрано</span>
 
-        <div data-shot="idle">
-          <label class="radio"
-            ><input type="radio" name="demo" class="sr-only" /><span class="dot"></span
-            >Вариант</label
-          >
-        </div>
-        <div data-shot="selected">
-          <label class="radio is-on"
-            ><input type="radio" name="demo-on" class="sr-only" checked /><span class="dot"></span
-            >Вариант</label
-          >
-        </div>
+        <div data-shot="idle"></div>
+        <div data-shot="selected"></div>
 
-        <div data-shot="hover">
-          <label class="radio is-hover"
-            ><input type="radio" name="demo" class="sr-only" /><span class="dot"></span
-            >Вариант</label
-          >
-        </div>
-        <div data-shot="selected-hover">
-          <label class="radio is-on is-hover"
-            ><input type="radio" name="demo-hover" class="sr-only" checked /><span
-              class="dot"
-            ></span
-            >Вариант</label
-          >
-        </div>
+        <div data-shot="hover"></div>
+        <div data-shot="selected-hover"></div>
 
-        <div data-shot="pressed">
-          <label class="radio is-pressed"
-            ><input type="radio" name="demo" class="sr-only" /><span class="dot"></span
-            >Вариант</label
-          >
-        </div>
+        <div data-shot="pressed"></div>
 
         <div class="showcase-col-1">
-          <div data-shot="focus">
-            <label class="radio is-focus"
-              ><input type="radio" name="demo" class="sr-only" /><span class="dot"></span
-              >Вариант</label
-            >
-          </div>
+          <div data-shot="focus"></div>
         </div>
-        <div data-shot="selected-focus">
-          <label class="radio is-on is-focus"
-            ><input type="radio" name="demo-focus" class="sr-only" checked /><span
-              class="dot"
-            ></span
-            >Вариант</label
-          >
-        </div>
+        <div data-shot="selected-focus"></div>
 
-        <div data-shot="disabled">
-          <label class="radio is-disabled"
-            ><input type="radio" name="demo" class="sr-only" disabled /><span class="dot"></span
-            >Вариант</label
-          >
-        </div>
-        <div data-shot="selected-disabled">
-          <label class="radio is-on is-disabled"
-            ><input type="radio" name="demo-dis" class="sr-only" checked disabled /><span
-              class="dot"
-            ></span
-            >Вариант</label
-          >
-        </div>
+        <div data-shot="disabled"></div>
+        <div data-shot="selected-disabled"></div>
       </div>
       <div class="showcase-names">
         <span class="showcase-head" aria-hidden="true"></span>
@@ -141,5 +90,33 @@
         <span class="showcase-state">Отключено</span>
       </div>
     </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var shots = {
+          idle: { name: "demo", label: "Вариант" },
+          selected: { name: "demo-on", checked: true, label: "Вариант" },
+          hover: { name: "demo", hover: true, label: "Вариант" },
+          "selected-hover": { name: "demo-hover", checked: true, hover: true, label: "Вариант" },
+          pressed: { name: "demo", pressed: true, label: "Вариант" },
+          focus: { name: "demo", focus: true, label: "Вариант" },
+          "selected-focus": { name: "demo-focus", checked: true, focus: true, label: "Вариант" },
+          disabled: { name: "demo", disabled: true, label: "Вариант" },
+          "selected-disabled": {
+            name: "demo-dis",
+            checked: true,
+            disabled: true,
+            label: "Вариант",
+          },
+        };
+        Object.keys(shots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (!el) return;
+          RD.createRoot(el).render(h(L.Radio, shots[id]));
+        });
+      })();
+    </script>
   </body>
 </html>
