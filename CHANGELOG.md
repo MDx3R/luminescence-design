@@ -2,6 +2,10 @@
 
 Перечень изменений дизайн системы и макетов Luminescence.
 
+## 2026-12-12
+
+- **Sidebar top spacing fix (`bundle.css`):** Removed duplicate top padding on `.sidebar-scroll` (`padding-top: 0`, matching `.sidebar-list`) and tightened `.sidebar-group:first-child` (`padding-top: var(--space-1)`) to eliminate the oversized gap between the `Чаты` pane header and the first date group (`Сегодня` / `Закреплённые`); regenerated affected `shots/`.
+
 ## 2026-12-06
 
 - **DS Bundle Refactoring, Visual Bugfixes & Crutch Cleanup:**
