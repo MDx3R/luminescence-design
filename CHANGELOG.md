@@ -2,6 +2,21 @@
 
 Перечень изменений дизайн системы и макетов Luminescence.
 
+## 2026-12-06
+
+- **DS Bundle Refactoring, Visual Bugfixes & Crutch Cleanup:**
+  - **Tokens & Icons (`tokens.json`, `assets/Icons/minus.svg`, `bundle.js`):** Added `border-stroke` (`1.5px`), `duration-spin` (`900ms`), and `duration-pulse` (`1400ms`) tokens; added `assets/Icons/minus.svg` for `Checkbox/mixed*`; stripped 101 broken nested `<svg stroke-width="2">` prefixes in `bundle.js` `ICONS` so `stroke-width="var(--stroke-*)"` applies properly; replaced hardcoded `#hex` colors and duplicate `id="g"` gradients in `logo-dot` / `quick-actions`; added `14: "var(--stroke-14)"` to `STROKE_VAR`.
+  - **6 Confirmed Visual Bugfixes (`bundle.js`, `bundle.css`, `preview.html`):**
+    1. `AgentCard`: restored `pencil` icon for `toolsCount`, `copy` icon for `copiesCount`, and `.agent-verified` / `.agent-badge.is-fresh` classes.
+    2. `AgentPicker`: added `.picker-foot.is-stack` so `footerActions` stack vertically (`Библиотека агентов` / `Настройки чата`) without affecting `FolderPicker`.
+    3. `CommandPalette`: flattened `.palette-group` to a group-heading sibling inside `.palette-list` instead of a wrapping container, eliminating triple-stacked horizontal padding.
+    4. `Message` & `ModelConfig`: mapped trace step tones (`route`, `think`, `book`, `web`, `answer`) to default 12px icons (`route`, `lightbulb`, `book`, `globe`, `align-left`) and fixed double-rotated chevrons.
+    5. `Message/saving` & `Message/saved`: styled `.msg-fu-label` cleanly, added `status: "work" | "done"` `.msg-book` rendering in `Message`, and updated `Message/preview.html`.
+    6. `Permission`: switched note `<textarea>` from hardcoded `rows: 2` to dynamic `1`-row default matching `Ask`, and restored `hover: true` on the first file row in `Permission/preview.html` (`dangerous`).
+    7. `Composer` & `FileEdits`: restored `16px` `paperclip`/`mic` icon sizing in `Composer` (`IconButton` default `md` instead of `sm`) across `Composer/preview.html` and artboards; grouped `+-` diff stats (`.fe-stats`, `gap: var(--space-1\.5)`) and `✓ ×` row actions (`.fe-row-actions` / `.composer-row-actions`, `gap: var(--space-0\.5)`) into separate containers with dedicated gaps.
+  - **DS & Bundle Cleanup (`bundle.js`, `bundle.css`, `index.d.ts`, `preview.html`):** Fixed `Field` duplicate `pickDom` + added `.field-error` styling, fixed `IconPicker` hues + `TextInput` reuse, fixed `Panel.Knowledge` `"neutral"` tone, `RailItem` duplicate `rail-nav-btn`, `Chart.Split` `--f`/`--c` tokens, `index.d.ts` `Document.Paragraph`, and subcomponent `class` fallback; replaced retired `.check` in `:has(...)` with `.cb`, removed 59 dead CSS rules from `bundle.css`, and replaced 7 off-token showcase widths in 6 `preview.html` files.
+  - **Artboards & Snapshot Runner (`project/*.dc.html`, `canvas.json`, `scripts/shots.mjs`):** Added `"is_interactive": false` to `SourcesNotes.dc.html`; fixed `ChatDS.dc.html` `<sc-if value="{{settingsOpen}}">` wrapping `<main>`, `Edits.dc.html` malformed `--:` and unescaped `--space-0.5`, and `ChatPanel`/`Edits` nonexistent `--space-5\.5` -> `--space-14`; removed duplicated `armAskFoot()` hacks in `Ask`/`Confirm`, replaced inline Auto `<svg>` in `ChatDS`/`Confirm` with `L.Icon` (`quick-actions`), removed 228 dead CSS rules and 3 orphan classes (`.chat-empty-card`, `.ed-sel-hot`, `.doc-md`), and replaced off-token `1440px`/`900px`/`1.5px` literals; cleaned up `scripts/shots.mjs` (`tokens.json` caching, `tokenPx` profile constants, canonical `components/lib/` React UMD path, `<textarea>` preservation via `textContent`, removed duplicate `ModelConfig` check and `data-baoyu` hack).
+
 ## 2026-12-05
 
 - **Native DS Component Architecture (`bundle.js` + `<x-import>`):**

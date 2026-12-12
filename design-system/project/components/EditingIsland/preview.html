@@ -37,7 +37,7 @@
             h(
               L.EditingIsland.Button,
               { "aria-label": "Быстрые действия ИИ" },
-              h(L.Icon, { name: "quick-actions", size: 18 })
+              h(L.Icon, { name: "quick-actions", size: 18 }),
             ),
             h(L.EditingIsland.Button, { icon: "comment", "aria-label": "Комментарий" }),
             h(L.Island.Divider),
@@ -46,7 +46,7 @@
               L.EditingIsland.Button,
               { "aria-label": "Стиль" },
               "Тт",
-              h(L.Icon, { name: "chevron-down", size: 12 })
+              h(L.Icon, { name: "chevron-down", size: 12 }),
             ),
             h(L.Island.Divider),
             h(L.EditingIsland.Button, { format: "bold", "aria-label": "Жирный" }, "B"),
@@ -59,12 +59,16 @@
               L.EditingIsland.Button,
               { "aria-label": "Список" },
               h(L.Icon, { name: "list", size: 16 }),
-              h(L.Icon, { name: "chevron-down", size: 12 })
+              h(L.Icon, { name: "chevron-down", size: 12 }),
             ),
             h(L.Island.Divider),
             h(L.EditingIsland.Button, { icon: "link", "aria-label": "Ссылка" }),
-            h(L.EditingIsland.Button, { format: "cite", "aria-label": "Ссылка на источник" }, "[1]")
-          )
+            h(
+              L.EditingIsland.Button,
+              { format: "cite", "aria-label": "Ссылка на источник" },
+              "[1]",
+            ),
+          ),
         );
       })();
     </script>

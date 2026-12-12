@@ -22,11 +22,6 @@ const shotsRoot = path.join(root, "shots");
 const PAD = 16;
 const SHOT_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PROBE = 1680;
-// Сетка профиля: max-width 1200, поля 40, бок 272, зазор 56. Токенов у этих величин нет.
-const PROFILE_MAX = 1200;
-const PROFILE_PAD = 40;
-const PROFILE_SIDE = 272;
-const PROFILE_GAP = 56;
 const INLINE_FONTS_CSS = readFileSync(path.join(root, "scripts", "fonts.css"), "utf8").replace(
   /url\(\s*["']?\.\/([^)"']+)["']?\s*\)/g,
   (_, filename) => {
@@ -148,9 +143,13 @@ async function systemCss(browser) {
   }
 }
 
+let cachedTokens = null;
+
 function tokenPx(name) {
-  const tokens = readFileSync(path.join(systemRoot, "tokens.json"), "utf8");
-  const match = tokens.match(new RegExp(`"name": "${name}"\\s*,\\s*"value": "(\\d+)px"`));
+  if (!cachedTokens) {
+    cachedTokens = readFileSync(path.join(systemRoot, "tokens.json"), "utf8");
+  }
+  const match = cachedTokens.match(new RegExp(`"name": "${name}"\\s*,\\s*"value": "(\\d+)px"`));
   if (!match) throw new Error(`нет токена ${name}`);
   return Number(match[1]);
 }
@@ -170,7 +169,10 @@ function layoutSlots() {
   const sidebar = tokenPx("sidebar-w");
   const column = tokenPx("column-w");
   const profile =
-    Math.min(PROFILE_MAX, board - rail) - PROFILE_PAD * 2 - PROFILE_SIDE - PROFILE_GAP;
+    Math.min(tokenPx("profile-w"), board - rail) -
+    tokenPx("space-10") * 2 -
+    tokenPx("profile-side-w") -
+    tokenPx("space-14");
   return {
     bare: board - rail,
     sidebar,
@@ -197,8 +199,6 @@ function fitWidth(name, id, shot, slots) {
   if (name === "ModelConfig") {
     return id === "panel" ? tokenPx("panel-w") - tokenPx("space-4") * 2 : slots.column;
   }
-  if (name === "ModelConfig")
-    return id === "panel" ? tokenPx("panel-w") - tokenPx("space-4") * 2 : slots.column;
   const grows = shot.wide - shot.narrow > 24;
   const stretches = shot.percent || shot.fr || shot.spacer || shot.child;
   if (!grows || !stretches) return shot.percent || shot.fr ? shot.wide : 0;
@@ -231,18 +231,9 @@ async function shootComponents(browser) {
   const written = new Set();
   const centeringErrors = [];
   try {
-    const vendorDir = path.join(
-      root,
-      ".agents",
-      "skills",
-      "claude-design-system",
-      "scripts",
-      "editor",
-      "artifact-type",
-      "vendor",
-    );
-    const reactJs = readFileSync(path.join(vendorDir, "react.production.min.js"), "utf8");
-    const reactDomJs = readFileSync(path.join(vendorDir, "react-dom.production.min.js"), "utf8");
+    const libDir = path.join(systemRoot, "components", "lib");
+    const reactJs = readFileSync(path.join(libDir, "react.production.min.js"), "utf8");
+    const reactDomJs = readFileSync(path.join(libDir, "react-dom.production.min.js"), "utf8");
     const bundleJsPath = path.join(systemRoot, "components", "bundle.js");
     const bundleJs = existsSync(bundleJsPath) ? readFileSync(bundleJsPath, "utf8") : "";
     await page.addInitScript({ content: `${reactJs}\n${reactDomJs}\n${bundleJs}` });
@@ -396,9 +387,7 @@ async function shootComponents(browser) {
             stage.style.display = "none";
             stage.offsetHeight;
             stage.style.display = "inline-block";
-            for (const ta of stage.querySelectorAll(
-              "textarea.ask-input, textarea.ainp, textarea.alt",
-            )) {
+            for (const ta of stage.querySelectorAll("textarea.ask-input, textarea.perm-input")) {
               ta.style.height = "auto";
               ta.style.height = `${ta.scrollHeight}px`;
             }
@@ -515,11 +504,10 @@ async function shootArtboards(browser) {
       const snapshot = await frame.locator("html").evaluate((_el, fontsCss) => {
         const scrolls = [];
         for (const el of document.querySelectorAll("*")) {
-          if ([...el.attributes].some((attr) => attr.name.startsWith("data-baoyu"))) {
-            el.style.setProperty("display", "none", "important");
-          }
-          if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
+          if (el instanceof HTMLInputElement) {
             el.setAttribute("value", el.value);
+          } else if (el instanceof HTMLTextAreaElement) {
+            el.textContent = el.value;
           }
           if (el.scrollTop > 0) {
             el.setAttribute("data-shots-scroll", String(scrolls.length));

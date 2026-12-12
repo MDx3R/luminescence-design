@@ -78,7 +78,7 @@
               strokeWidth: 1.5,
               strokeLinejoin: "round",
               strokeLinecap: "round",
-            })
+            }),
           );
         }
 
@@ -119,9 +119,9 @@
                   label: "Запуски агентов",
                   value: [h("strong", { key: "v" }, "69"), h("span", { key: "d" }, "+31%")],
                   sparkline: spark(d4, d4 + " L160.5 24 L0 24 Z"),
-                })
-              )
-            )
+                }),
+              ),
+            ),
           );
         }
 
@@ -179,9 +179,9 @@
                         "span",
                         { key: i, className: "chart-lg-item" },
                         h("span", { className: "chart-swatch", style: { "--c": it.c } }),
-                        it.label
+                        it.label,
                       );
-                    })
+                    }),
                   ),
                   h(
                     "div",
@@ -191,7 +191,7 @@
                       { className: "chart-axis" },
                       h("span", null, "40 тыс."),
                       h("span", null, "20 тыс."),
-                      h("span", null, "0")
+                      h("span", null, "0"),
                     ),
                     h(
                       "div",
@@ -217,8 +217,8 @@
                               strokeLinejoin: "round",
                               strokeLinecap: "round",
                             });
-                          })
-                        )
+                          }),
+                        ),
                       ),
                       h(
                         "div",
@@ -226,10 +226,10 @@
                         h("span", null, "11 окт"),
                         h("span", null, "18 окт"),
                         h("span", null, "25 окт"),
-                        h("span", null, "1 ноя")
-                      )
-                    )
-                  )
+                        h("span", null, "1 ноя"),
+                      ),
+                    ),
+                  ),
                 ),
                 h(
                   L.Chart.Card,
@@ -242,10 +242,10 @@
                       { name: "Репетитор английского", value: "203 тыс.", pct: 22 },
                       { name: "Другие", value: "115 тыс.", pct: 13 },
                     ],
-                  })
-                )
-              )
-            )
+                  }),
+                ),
+              ),
+            ),
           );
         }
 
@@ -272,7 +272,7 @@
                         { className: "chart-bar-row" },
                         h(L.Icon, { name: "quick-actions", size: 16 }),
                         h("span", { className: "chart-bar-name is-auto" }, "Auto"),
-                        h("span", { className: "chart-bar-val" }, "1,49 млн")
+                        h("span", { className: "chart-bar-val" }, "1,49 млн"),
                       ),
                       h(L.Chart.Split, {
                         segments: [
@@ -285,16 +285,16 @@
                       h(
                         "div",
                         { className: "chart-capline" },
-                        "Sonnet 62% · Haiku 22% · Opus 6% · другие 10%"
-                      )
+                        "Sonnet 62% · Haiku 22% · Opus 6% · другие 10%",
+                      ),
                     ),
                     h(L.Chart.Bars, {
                       items: [
                         { name: "Claude Opus 5.5 · вручную", value: "521 тыс.", pct: 35 },
                         { name: "Claude Haiku 5.5 · вручную", value: "249 тыс.", pct: 17 },
                       ],
-                    })
-                  )
+                    }),
+                  ),
                 ),
                 h(
                   L.Chart.Card,
@@ -304,22 +304,49 @@
                     { className: "chart-run" },
                     h("span", { style: { "--w": "84.1%", "--c": "var(--chart-7)" } }),
                     h("span", { style: { "--w": "7.2%", "--c": "var(--chart-8)" } }),
-                    h("span", { style: { "--w": "8.7%", "--c": "var(--line-check)" } })
+                    h("span", { style: { "--w": "8.7%", "--c": "var(--line-check)" } }),
                   ),
                   h(
                     "div",
                     { className: "chart-run-lg" },
-                    h("span", null, h(L.Icon, { name: "check", size: 12, className: "is-ok" }), "Завершено ", h("em", null, "58")),
-                    h("span", null, h(L.Icon, { name: "circle-alert", size: 12, className: "is-err" }), "С ошибкой ", h("em", null, "5")),
-                    h("span", { className: "chart-stop-item" }, "Остановлено ", h("em", null, "6"))
+                    h(
+                      "span",
+                      null,
+                      h(L.Icon, { name: "check", size: 12, className: "is-ok" }),
+                      "Завершено ",
+                      h("em", null, "58"),
+                    ),
+                    h(
+                      "span",
+                      null,
+                      h(L.Icon, { name: "circle-alert", size: 12, className: "is-err" }),
+                      "С ошибкой ",
+                      h("em", null, "5"),
+                    ),
+                    h("span", { className: "chart-stop-item" }, "Остановлено ", h("em", null, "6")),
                   ),
                   h("div", { className: "chart-rule" }),
-                  h("div", { className: "chart-fact" }, h("span", null, "Среднее время"), h("b", null, "4 мин 20 с")),
-                  h("div", { className: "chart-fact" }, h("span", null, "Токенов на запуск"), h("b", null, "33 тыс.")),
-                  h("div", { className: "chart-fact" }, h("span", null, "Запусков в день"), h("b", null, "2,3"))
-                )
-              )
-            )
+                  h(
+                    "div",
+                    { className: "chart-fact" },
+                    h("span", null, "Среднее время"),
+                    h("b", null, "4 мин 20 с"),
+                  ),
+                  h(
+                    "div",
+                    { className: "chart-fact" },
+                    h("span", null, "Токенов на запуск"),
+                    h("b", null, "33 тыс."),
+                  ),
+                  h(
+                    "div",
+                    { className: "chart-fact" },
+                    h("span", null, "Запусков в день"),
+                    h("b", null, "2,3"),
+                  ),
+                ),
+              ),
+            ),
           );
         }
 
@@ -344,7 +371,7 @@
                   ],
                   value: "30d",
                   onChange: function () {},
-                })
+                }),
               ),
               h(
                 "div",
@@ -368,7 +395,7 @@
                   small: true,
                   label: "Копий",
                   value: [h("strong", { key: "v" }, "507"), h("span", { key: "d" }, "+6%")],
-                })
+                }),
               ),
               h(
                 L.Chart.Card,
@@ -384,7 +411,7 @@
                     { className: "chart-axis" },
                     h("span", null, "1,20 млн"),
                     h("span", null, "600 тыс."),
-                    h("span", null, "0")
+                    h("span", null, "0"),
                   ),
                   h(
                     "div",
@@ -412,8 +439,8 @@
                           strokeWidth: 2,
                           strokeLinejoin: "round",
                           strokeLinecap: "round",
-                        })
-                      )
+                        }),
+                      ),
                     ),
                     h(
                       "div",
@@ -421,10 +448,10 @@
                       h("span", null, "11 окт"),
                       h("span", null, "18 окт"),
                       h("span", null, "25 окт"),
-                      h("span", null, "1 ноя")
-                    )
-                  )
-                )
+                      h("span", null, "1 ноя"),
+                    ),
+                  ),
+                ),
               ),
               h(
                 "div",
@@ -443,7 +470,7 @@
                         { className: "chart-bar-row" },
                         h(L.Icon, { name: "quick-actions", size: 16 }),
                         h("span", { className: "chart-bar-name is-auto" }, "Auto"),
-                        h("span", { className: "chart-bar-val" }, "25,7 млн")
+                        h("span", { className: "chart-bar-val" }, "25,7 млн"),
                       ),
                       h(L.Chart.Split, {
                         segments: [
@@ -456,16 +483,16 @@
                       h(
                         "div",
                         { className: "chart-capline" },
-                        "Sonnet 62% · Haiku 24% · Opus 8% · другие 6%"
-                      )
+                        "Sonnet 62% · Haiku 24% · Opus 8% · другие 6%",
+                      ),
                     ),
                     h(L.Chart.Bars, {
                       items: [
                         { name: "Claude Opus 5.5 · вручную", value: "2,69 млн", pct: 10 },
                         { name: "Claude Haiku 5.5 · вручную", value: "1,50 млн", pct: 6 },
                       ],
-                    })
-                  )
+                    }),
+                  ),
                 ),
                 h(
                   L.Chart.Card,
@@ -476,10 +503,10 @@
                       { name: "Чтение документов папки", value: "20 624 вызова", pct: 62 },
                       { name: "Вопрос пользователю", value: "11 642 вызова", pct: 35 },
                     ],
-                  })
-                )
-              )
-            )
+                  }),
+                ),
+              ),
+            ),
           );
         }
       })();

@@ -22,25 +22,11 @@
           sc-if {
             display: contents;
           }
-          .ed-shell {
-            width: 1440px;
-            height: 900px;
-          }
-          .ed-side-empty {
-            padding: var(--space-1) var(--space-2) var(--space-1) var(--space-6);
-            font-size: var(--text-xs);
-            line-height: var(--leading-snug);
-            color: var(--faint);
-          }
           .ed-side-pop {
             position: absolute;
             left: var(--space-2);
             top: calc(var(--rail-w) - var(--space-1));
             z-index: 30;
-          }
-          .ed-banner-btn {
-            cursor: pointer;
-            text-align: left;
           }
           .ed-irow {
             position: relative;
@@ -95,13 +81,6 @@
             color: var(--subtle);
             transform: rotate(var(--rot, 0deg));
           }
-          .ed-wait-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-0\.5);
-            font-size: var(--text-2xs);
-            color: var(--wait-ink);
-          }
           .ed-ctx-menu {
             position: absolute;
             right: var(--space-1);
@@ -113,15 +92,6 @@
             position: relative;
             flex: 0 0 var(--chat-panel-w);
             width: var(--chat-panel-w);
-          }
-          .ed-panel-resize {
-            position: absolute;
-            left: calc(-1 * var(--space-0\.5));
-            top: 0;
-            bottom: 0;
-            width: var(--space-1\.5);
-            cursor: col-resize;
-            z-index: 5;
           }
           .ed-toc-pop {
             position: absolute;
@@ -161,10 +131,6 @@
             left: var(--left, 0);
             top: calc(100% + var(--space-1));
             z-index: 22;
-          }
-          .ed-doc-note-wrap {
-            position: relative;
-            display: inline-block;
           }
           .ed-doc-note-pin {
             position: absolute;
@@ -209,22 +175,6 @@
             transform: translateX(-50%);
             z-index: 30;
           }
-          .ed-composer-wrap {
-            flex: none;
-            position: relative;
-            padding: 0 var(--space-4) var(--space-4);
-          }
-          .ed-composer-inner {
-            position: relative;
-            width: min(100%, var(--column-w));
-            margin: 0 auto;
-          }
-          .ed-composer-pop {
-            position: absolute;
-            left: 0;
-            bottom: calc(100% + var(--space-2));
-            z-index: 30;
-          }
           .ed-panel-composer-wrap {
             position: relative;
             padding: var(--space-2\.5) var(--space-3) var(--space-3);
@@ -236,34 +186,12 @@
             bottom: calc(100% - var(--space-1));
             z-index: 30;
           }
-          .ed-palette {
-            position: absolute;
-            left: var(--comment-w);
-            top: calc(var(--space-12) * 2);
-            z-index: 41;
-          }
           .ed-toast {
             position: absolute;
             left: 50%;
             bottom: calc(var(--space-12) + var(--space-6));
             z-index: 50;
             transform: translateX(-50%);
-          }
-          .ed-backdrop {
-            position: absolute;
-            inset: 0;
-            z-index: 70;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: var(--space-4);
-            background: var(--backdrop);
-          }
-          .ed-dialog {
-            position: relative;
-            z-index: 71;
-            max-height: calc(100% - var(--space-8));
-            overflow-y: auto;
           }
           .ed-pane {
             display: flex;
@@ -285,9 +213,6 @@
             border-radius: var(--radius-lg);
             background: var(--surface);
             overflow: hidden;
-          }
-          .ed-card.is-off {
-            opacity: 0.55;
           }
           .ed-card-row {
             display: flex;
@@ -317,10 +242,6 @@
           }
           .ed-hd {
             cursor: pointer;
-          }
-          .ed-hd.is-cur {
-            background: var(--accent-tint);
-            color: var(--accent-ink);
           }
           .ed-agent-scroll {
             padding: var(--space-6) var(--space-4) calc(var(--space-12) * 2);
@@ -420,12 +341,6 @@
             top: calc(100% + var(--space-1\.5));
             z-index: 40;
           }
-          .ed-ttl {
-            flex: 1 1 0;
-            min-width: 0;
-            font-weight: var(--weight-medium);
-            color: var(--ink);
-          }
           .ed-skel-card {
             box-sizing: border-box;
             min-height: calc(var(--textarea-min-h) * 2);
@@ -446,99 +361,17 @@
           .ed-instr-ta {
             min-height: calc(var(--textarea-min-h) * 2);
           }
-          .ed-preset-wrap {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-2\.5);
-          }
-          .ed-who-wrap {
-            position: relative;
-            padding: var(--space-2) var(--space-4) var(--space-3);
-            border-bottom: 1px solid var(--fill);
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-2\.5);
-          }
-          .ed-who-label {
-            font-size: var(--text-xs);
-            font-weight: var(--weight-medium);
-            color: var(--subtle);
-          }
-          .ed-who-card {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-2);
-          }
-          .ed-who-head {
-            display: flex;
-            align-items: center;
-            gap: var(--space-2\.5);
-          }
-          .ed-who-note {
-            font-size: var(--text-xs);
-            line-height: var(--leading-ui);
-            color: var(--subtle);
-          }
-          .ed-who-pop {
-            position: absolute;
-            top: calc(100% + var(--space-1\.5));
-            right: 0;
-            z-index: 40;
-          }
           .ed-tbl-wrap {
             position: relative;
             display: flex;
             flex-direction: column;
             gap: var(--space-1\.5);
           }
-          .ed-tbl-mid {
-            position: absolute;
-            border: 0;
-            background: transparent;
-            padding: 0;
-            opacity: 0;
-            pointer-events: none;
-          }
-          .ed-tbl-row:hover .ed-tbl-mid,
-          .ed-tbl-mid:focus-visible {
-            opacity: 1;
-            pointer-events: auto;
-          }
           .ed-dyn-fg {
             color: var(--fg);
           }
-          .ed-dyn-text {
-            color: var(--fg);
-            font-family: var(--font, inherit);
-          }
-          .ed-cite-fg {
-            color: var(--cite);
-          }
-          .ed-tag-fg {
-            color: var(--tag);
-          }
           .ed-faint-fg {
             color: var(--faint);
-          }
-          .ed-pal-backdrop {
-            position: absolute;
-            inset: 0;
-            z-index: 40;
-            background: var(--backdrop);
-          }
-          .ed-pal-label {
-            flex: 1 1 0;
-            min-width: 0;
-          }
-          .ed-pal-list {
-            max-height: calc(var(--palette-row-h) * 11);
-            overflow-y: auto;
-          }
-          .ed-menu-backdrop {
-            position: absolute;
-            inset: 0;
-            z-index: 20;
           }
           .ed-cr-row {
             display: flex;
@@ -609,12 +442,6 @@
             font-size: var(--text-sm);
             cursor: pointer;
           }
-          .ed-cr-cat-pop {
-            z-index: 90;
-            left: 0;
-            bottom: var(--control-lg);
-            width: calc(var(--popover-w) + var(--space-5));
-          }
           .ed-cr-scroll {
             max-height: calc(var(--row-h) * 6);
             overflow-y: auto;
@@ -641,19 +468,6 @@
             line-height: var(--leading-snug);
             color: var(--faint);
           }
-          .ed-ag-icon-btn {
-            cursor: pointer;
-          }
-          .ed-ag-h1 {
-            margin: 0;
-            font-size: var(--text-base);
-            font-weight: var(--weight-semibold);
-            letter-spacing: -0.01em;
-            line-height: var(--leading-ui);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-          }
           .ed-ag-title-row {
             display: flex;
             align-items: center;
@@ -663,34 +477,13 @@
           .ed-ag-done-btn {
             color: var(--accent-ink);
           }
-          .ed-ag-role {
-            padding: var(--space-0\.5) 0;
-            font-size: var(--text-base);
-            line-height: var(--leading-normal);
-            color: var(--ink-body);
-          }
-          .ed-ag-id-wrap {
-            position: relative;
-            z-index: 6;
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-0\.5);
-          }
           .ed-ag-hues {
             display: flex;
             gap: var(--space-2);
           }
-          .ed-ag-cat-scroll {
-            max-height: calc(var(--row-h) * 8);
-            overflow-y: auto;
-            padding: var(--space-1);
-          }
           .ed-ag-skel-title {
             font-size: var(--text-base);
             color: var(--accent-ink);
-          }
-          .ed-ag-rot {
-            transform: rotate(var(--rot, 0deg));
           }
           .ed-ag-sub {
             font-size: var(--text-xs);
@@ -698,7 +491,7 @@
             color: var(--subtle);
           }
           .ed-mem-toggle-row {
-            min-height: calc(var(--control-lg) + var(--space-5\.5));
+            min-height: var(--space-14);
           }
           .ed-dyn-op {
             opacity: var(--op, 1);
@@ -707,38 +500,10 @@
             font-size: var(--text-base);
             line-height: var(--leading-normal);
           }
-          .ed-mem-input {
-            flex: 1 1 0;
-            min-width: 0;
-            height: var(--palette-row-h);
-            border: 0;
-            outline: none;
-            background: transparent;
-            font: inherit;
-            font-size: var(--text-base);
-            color: var(--ink);
-          }
-          .ed-ag-clear-mem {
-            align-self: flex-start;
-          }
-          .ed-perm-seg {
-            flex: 0 0 calc(var(--tile-52) * 4 + var(--space-2));
-          }
           .ed-ag-more-pop {
             right: calc(-1 * var(--space-1));
             bottom: var(--palette-row-h);
             width: var(--popover-w);
-          }
-          .ed-island-chip-disabled {
-            color: var(--faint);
-            cursor: default;
-          }
-          .ed-island-chip-disabled:hover {
-            background: transparent;
-          }
-          .ed-seg-btn[aria-disabled="true"] {
-            opacity: 0.45;
-            cursor: default;
           }
           .chat-panel-scroll {
             flex: 1 1 0;
@@ -750,10 +515,6 @@
             display: flex;
             flex-direction: column;
             gap: var(--space-4);
-          }
-          .ed-prev-btn {
-            flex: 0 0 auto;
-            opacity: var(--op, 1);
           }
           .ed-panel-who-pop {
             right: var(--space-2);
@@ -776,27 +537,9 @@
             width: auto;
             max-height: calc(var(--space-10) * 15);
           }
-          .ed-island-label {
-            max-width: calc(var(--space-12) * 3);
-          }
-          .ed-island-pop-center {
-            left: 50%;
-            transform: translateX(-50%);
-            bottom: calc(100% + var(--space-1\.5));
-          }
           .ed-island-pop-right {
             right: 0;
             bottom: calc(100% + var(--space-1\.5));
-          }
-          .ed-chat-pop {
-            left: var(--space-2);
-            right: var(--space-2);
-            top: calc(var(--control-lg) + var(--space-3));
-          }
-          .wh .ed-chat-pop {
-            left: var(--space-5);
-            right: auto;
-            width: var(--panel-w);
           }
           .ed-empty-name {
             font-size: var(--text-base);
@@ -808,11 +551,6 @@
             font-size: var(--text-sm);
             line-height: var(--leading-ui);
             color: var(--muted);
-          }
-          .ed-cite-pop {
-            display: block;
-            left: 0;
-            bottom: calc(100% + var(--space-1\.5));
           }
           .ed-agent-id {
             display: flex;
@@ -833,36 +571,9 @@
             z-index: 6;
             cursor: col-resize;
           }
-          .ed-src-via {
-            display: flex;
-            gap: var(--space-1);
-            font-size: var(--text-tile-sm);
-            line-height: var(--leading-ui);
-            white-space: nowrap;
-            overflow: hidden;
-          }
-          .ed-src-via-label {
-            color: var(--subtle);
-          }
           .ed-mention {
             font-weight: var(--weight-medium);
             color: var(--fg, var(--accent-ink));
-          }
-          .ed-quote-path {
-            display: block;
-            font-size: var(--text-xs);
-            color: var(--subtle);
-          }
-          .ed-quote-text {
-            display: block;
-          }
-          .ed-fe-rest {
-            padding: var(--space-0\.5) var(--space-2\.5) 0
-              calc(var(--space-2) + var(--space-2) + var(--space-1\.5));
-            font-family: var(--font-sans);
-            font-size: var(--text-xs);
-            line-height: var(--leading-snug);
-            color: var(--subtle);
           }
           .ed-skel-line.is-92 {
             --w: 92%;
@@ -977,9 +688,6 @@
             display: none;
             z-index: 20;
           }
-          .ed-cbar .island {
-            width: max-content;
-          }
           .ed-chg:hover .ed-cbar,
           .ed-chg-cur .ed-cbar {
             display: inline-block;
@@ -1003,13 +711,13 @@
             height: var(--space-5);
             display: flex;
             align-items: center;
-            gap: var(--space-0.5);
+            gap: var(--space-0\.5);
             overflow: hidden;
             color: var(--ink);
           }
           .ed-voice-bar {
-            width: var(--space-0.5);
-            flex: 0 0 var(--space-0.5);
+            width: var(--space-0\.5);
+            flex: 0 0 var(--space-0\.5);
             height: var(--h, var(--space-2));
             border-radius: var(--radius-xs);
             background: currentColor;
@@ -1027,28 +735,9 @@
             background: var(--success-tint);
             color: var(--diff-add);
           }
-          .ed-pop-picker {
-            position: absolute;
-            left: 50%;
-            bottom: calc(100% + var(--space-2));
-            transform: translateX(-50%);
-            width: var(--sidebar-w);
-          }
-          .ed-composer-voice {
-            display: flex;
-            align-items: center;
-            gap: var(--space-2);
-            padding: var(--space-3) var(--space-2);
-          }
-          .ed-composer-vtime {
-            font-size: var(--text-xs);
-            line-height: var(--leading-snug);
-            color: var(--subtle);
-            font-variant-numeric: tabular-nums;
-          }
         </style>
       </helmet>
-      <div onKeyDown="{{sb.onKey}}" tabindex="-1" class="app-shell ed-shell">
+      <div onKeyDown="{{sb.onKey}}" tabindex="-1" class="app-shell">
         <x-import
           component-from-global-scope="Luminescence.Rail"
           dc-props="{{railProps}}"
@@ -1099,7 +788,7 @@
                   <div class="ed-chg" onContextMenu="{{ctxInline}}">
                     <p class="ed-doc-p">
                       <sc-if value="{{selPlain}}" hint-placeholder-val="{{ false }}"
-                        ><span class="ed-sel-hot" onClick="{{openInline}}">{{selText}}</span></sc-if
+                        ><span onClick="{{openInline}}">{{selText}}</span></sc-if
                       >
                       <sc-if value="{{selMarked}}" hint-placeholder-val="{{ true }}"
                         ><span class="ed-hl">{{selText}}</span></sc-if
@@ -1182,11 +871,7 @@
                             style="--tbl-min-w: {{t2.minW}}"
                           >
                             <sc-for list="{{t2.rows}}" as="tr" hint-placeholder-count="3">
-                              <div
-                                class="tbl-line"
-                                role="row"
-                                style="--tbl-cols: {{tr.track}}; --: {{tr.minW}}"
-                              >
+                              <div class="tbl-line" role="row" style="--tbl-cols: {{tr.track}}">
                                 <sc-for list="{{tr.cells}}" as="td" hint-placeholder-count="3">
                                   <sc-if value="{{td.head}}" hint-placeholder-val="{{ false }}"
                                     ><div
@@ -1533,11 +1218,7 @@
                           style="--tbl-min-w: {{t1.minW}}"
                         >
                           <sc-for list="{{t1.rows}}" as="tr" hint-placeholder-count="3">
-                            <div
-                              class="tbl-line"
-                              role="row"
-                              style="--tbl-cols: {{tr.track}}; --: {{tr.minW}}"
-                            >
+                            <div class="tbl-line" role="row" style="--tbl-cols: {{tr.track}}">
                               <sc-for list="{{tr.cells}}" as="td" hint-placeholder-count="3">
                                 <sc-if value="{{td.head}}" hint-placeholder-val="{{ false }}"
                                   ><div
@@ -1838,7 +1519,7 @@
 
               <!-- Исходный Markdown -->
               <sc-if value="{{viewSource}}" hint-placeholder-val="{{ false }}">
-                <pre class="doc-md">{{mdSource}}</pre>
+                <pre>{{mdSource}}</pre>
               </sc-if>
             </div>
 
@@ -1893,14 +1574,31 @@
                         aria-haspopup="dialog"
                         aria-expanded="{{agp.ip.open}}"
                       >
-                        <sc-if value="{{agp.ic.isLetter}}" hint-placeholder-val="{{ false }}">{{agp.ic.init}}</sc-if>
+                        <sc-if value="{{agp.ic.isLetter}}" hint-placeholder-val="{{ false }}"
+                          >{{agp.ic.init}}</sc-if
+                        >
                         <sc-if value="{{agp.ic.isGlyph}}" hint-placeholder-val="{{ true }}">
-                          <svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--stroke-24)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <svg
+                            class="icon"
+                            width="26"
+                            height="26"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="var(--stroke-24)"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
                             <path d="{{agp.ic.gd}}"></path>
                           </svg>
                         </sc-if>
-                        <sc-if value="{{agp.ic.isEmoji}}" hint-placeholder-val="{{ false }}"><span class="tile-emoji">{{agp.ic.emo}}</span></sc-if>
-                        <sc-if value="{{agp.ic.isPhoto}}" hint-placeholder-val="{{ false }}"><img src="{{agp.ic.photoSrc}}" alt="" /></sc-if>
+                        <sc-if value="{{agp.ic.isEmoji}}" hint-placeholder-val="{{ false }}"
+                          ><span class="tile-emoji">{{agp.ic.emo}}</span></sc-if
+                        >
+                        <sc-if value="{{agp.ic.isPhoto}}" hint-placeholder-val="{{ false }}"
+                          ><img src="{{agp.ic.photoSrc}}" alt=""
+                        /></sc-if>
                       </button>
                       <sc-if value="{{agp.ip.open}}" hint-placeholder-val="{{ false }}">
                         <x-import
@@ -1927,7 +1625,13 @@
                             aria-label="Имя агента"
                             class="ed-agent-title-input"
                           />
-                          <button type="button" onClick="{{agp.doneId}}" class="btn btn-quiet btn-sm ed-ag-done-btn">Готово</button>
+                          <button
+                            type="button"
+                            onClick="{{agp.doneId}}"
+                            class="btn btn-quiet btn-sm ed-ag-done-btn"
+                          >
+                            Готово
+                          </button>
                         </div>
                         <textarea
                           rows="2"
@@ -1960,9 +1664,17 @@
                             aria-expanded="{{agp.cp.open}}"
                             class="ed-cr-cat-btn"
                           >
-                            <x-import component-from-global-scope="Luminescence.Icon" name="tag" size="16"></x-import>
+                            <x-import
+                              component-from-global-scope="Luminescence.Icon"
+                              name="tag"
+                              size="16"
+                            ></x-import>
                             <span>{{agp.cp.label}}</span>
-                            <x-import component-from-global-scope="Luminescence.Icon" name="chevron-down" size="12"></x-import>
+                            <x-import
+                              component-from-global-scope="Luminescence.Icon"
+                              name="chevron-down"
+                              size="12"
+                            ></x-import>
                           </button>
                           <sc-if value="{{agp.cp.open}}" hint-placeholder-val="{{ false }}">
                             <x-import
@@ -1991,7 +1703,8 @@
                           <x-import
                             component-from-global-scope="Luminescence.Button"
                             dc-props="{{agAiInstrBtnProps}}"
-                          >Улучшить с ИИ</x-import>
+                            >Улучшить с ИИ</x-import
+                          >
                         </div>
                         <sc-if value="{{agp.instrIdle}}" hint-placeholder-val="{{ true }}">
                           <x-import
@@ -2000,7 +1713,11 @@
                           ></x-import>
                         </sc-if>
                         <sc-if value="{{agp.instrBusy}}" hint-placeholder-val="{{ false }}">
-                          <div class="ed-skel-card" role="status" aria-label="Составляем инструкцию">
+                          <div
+                            class="ed-skel-card"
+                            role="status"
+                            aria-label="Составляем инструкцию"
+                          >
                             <span class="ed-ag-skel-title ed-pulse">Переписываем инструкцию…</span>
                             <span class="ed-skel-line is-92 ed-pulse"></span>
                             <span class="ed-skel-line is-78 ed-pulse"></span>
@@ -2029,20 +1746,36 @@
                           <x-import
                             component-from-global-scope="Luminescence.Button"
                             dc-props="{{agAddSrcBtnProps}}"
-                          >Добавить</x-import>
+                            >Добавить</x-import
+                          >
                         </div>
                         <div class="ed-card">
                           <div class="ed-card-row">
-                            <x-import component-from-global-scope="Luminescence.Icon" name="lock" size="16"></x-import>
+                            <x-import
+                              component-from-global-scope="Luminescence.Icon"
+                              name="lock"
+                              size="16"
+                            ></x-import>
                             <span class="row-title">Документы папки «ML-курсовая»</span>
                             <span class="row-meta">всегда</span>
                           </div>
                           <sc-for list="{{agp.srcs}}" as="sr" hint-placeholder-count="3">
                             <div class="ed-card-row">
-                              <span class="row-title ed-dyn-fg" style="--fg: {{sr.fg}}">{{sr.l}}</span>
+                              <span class="row-title ed-dyn-fg" style="--fg: {{sr.fg}}"
+                                >{{sr.l}}</span
+                              >
                               <span class="row-meta">{{sr.n}}</span>
-                              <button type="button" onClick="{{sr.remove}}" class="icon-btn icon-btn-sm" aria-label="Убрать {{sr.l}}">
-                                <x-import component-from-global-scope="Luminescence.Icon" name="close" size="16"></x-import>
+                              <button
+                                type="button"
+                                onClick="{{sr.remove}}"
+                                class="icon-btn icon-btn-sm"
+                                aria-label="Убрать {{sr.l}}"
+                              >
+                                <x-import
+                                  component-from-global-scope="Luminescence.Icon"
+                                  name="close"
+                                  size="16"
+                                ></x-import>
                               </button>
                             </div>
                           </sc-for>
@@ -2057,7 +1790,9 @@
                         <div class="ed-card-row ed-mem-toggle-row">
                           <span class="row-stack">
                             <span class="row-title">Память агента</span>
-                            <span class="row-sub">Запоминает важные факты из диалогов в этой папке</span>
+                            <span class="row-sub"
+                              >Запоминает важные факты из диалогов в этой папке</span
+                            >
                           </span>
                           <x-import
                             component-from-global-scope="Luminescence.Switch"
@@ -2077,14 +1812,27 @@
                                 <span class="ed-mem-text">{{m.t}}</span>
                                 <span class="ed-ag-sub">{{m.from}}</span>
                               </span>
-                              <button type="button" onClick="{{m.remove}}" class="icon-btn icon-btn-sm ed-mem-x" aria-label="Забыть">
-                                <x-import component-from-global-scope="Luminescence.Icon" name="close" size="16"></x-import>
+                              <button
+                                type="button"
+                                onClick="{{m.remove}}"
+                                class="icon-btn icon-btn-sm ed-mem-x"
+                                aria-label="Забыть"
+                              >
+                                <x-import
+                                  component-from-global-scope="Luminescence.Icon"
+                                  name="close"
+                                  size="16"
+                                ></x-import>
                               </button>
                             </div>
                           </sc-for>
                           <div class="ed-card-row">
                             <span class="ico-md" aria-hidden="true">
-                              <x-import component-from-global-scope="Luminescence.Icon" name="plus" size="16"></x-import>
+                              <x-import
+                                component-from-global-scope="Luminescence.Icon"
+                                name="plus"
+                                size="16"
+                              ></x-import>
                             </span>
                             <input
                               value="{{agp.memDraft}}"
@@ -2101,7 +1849,8 @@
                             <x-import
                               component-from-global-scope="Luminescence.Button"
                               dc-props="{{agClearMemBtnProps}}"
-                            >Очистить память</x-import>
+                              >Очистить память</x-import
+                            >
                           </div>
                         </sc-if>
                       </div>
@@ -2114,14 +1863,32 @@
                         <sc-for list="{{agp.perms}}" as="pr" hint-placeholder-count="5">
                           <div class="ed-card-row is-perm">
                             <span class="tile tile-md tone-rail" aria-hidden="true">
-                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--stroke-16)" stroke-linecap="round" stroke-linejoin="round">
+                              <svg
+                                class="icon"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="var(--stroke-16)"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              >
                                 <path d="{{pr.gd}}"></path>
                               </svg>
                             </span>
                             <span class="row-title">{{pr.name}}</span>
                             <div class="seg" role="radiogroup" aria-label="{{pr.name}}">
                               <sc-for list="{{pr.opts}}" as="o" hint-placeholder-count="3">
-                                <button type="button" onClick="{{o.pick}}" class="{{o.cls}}" role="radio" aria-checked="{{o.on}}">{{o.l}}</button>
+                                <button
+                                  type="button"
+                                  onClick="{{o.pick}}"
+                                  class="{{o.cls}}"
+                                  role="radio"
+                                  aria-checked="{{o.on}}"
+                                >
+                                  {{o.l}}
+                                </button>
                               </sc-for>
                             </div>
                           </div>
@@ -4202,7 +3969,7 @@
                 onKeyDown: out.onDraftKey,
                 placeholder: out.composerPh,
                 leftActions: [
-                  h(L.IconButton, { key: 'att', size: 'sm', icon: 'paperclip', label: 'Прикрепить документ папки или файл', tip: 'Прикрепить документ папки или файл', tipPos: 'tl' }),
+                  h(L.IconButton, { key: 'att', icon: 'paperclip', label: 'Прикрепить документ папки или файл', tip: 'Прикрепить документ папки или файл', tipPos: 'tl' }),
                   h('button', {
                     key: 'src',
                     type: 'button',
@@ -4224,7 +3991,7 @@
                     className: 'composer-chip is-muted tip tip-t ' + (out.lp.cls || ''),
                     'data-tip': out.chatAsstTip
                   }, renderTile(out.ca, 'xs'), h('span', null, out.ca.name), h(L.Icon, { name: 'chevron-down', size: 12 })),
-                  h(L.IconButton, { key: 'mic', size: 'sm', icon: 'mic', label: out.voiceTip, tip: out.voiceTip, tipPos: 't', active: !!out.voiceOn, onClick: out.toggleVoice })
+                  h(L.IconButton, { key: 'mic', icon: 'mic', label: out.voiceTip, tip: out.voiceTip, tipPos: 't', active: !!out.voiceOn, onClick: out.toggleVoice })
                 ],
                 onSend: out.send,
                 sendLabel: 'Отправить',

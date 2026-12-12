@@ -53,13 +53,13 @@
             children: h(
               "p",
               { className: "dialog-body" },
-              "Документы и чаты папки перенесутся в «Без папки». Источники в библиотеке останутся."
+              "Документы и чаты папки перенесутся в «Без папки». Источники в библиотеке останутся.",
             ),
             footer: h(
               F,
               null,
               h(L.Button, { variant: "quiet" }, "Отмена"),
-              h(L.Button, { variant: "danger-fill" }, "Удалить")
+              h(L.Button, { variant: "danger-fill" }, "Удалить"),
             ),
           },
           "folder-settings": {
@@ -74,7 +74,7 @@
                 { className: "folder-settings-top" },
                 h(L.Tile, { size: "md", tone: "accent" }, "M"),
                 h("span", { className: "folder-settings-name" }, "ML-курсовая"),
-                h(L.IconButton, { size: "sm", icon: "pencil", label: "Переименовать" })
+                h(L.IconButton, { size: "sm", icon: "pencil", label: "Переименовать" }),
               ),
               h(
                 "div",
@@ -86,7 +86,7 @@
                   h(
                     "span",
                     { className: "folder-settings-lead tone-cite", "aria-hidden": "true" },
-                    ico("sources", 16)
+                    ico("sources", 16),
                   ),
                   h(
                     "span",
@@ -97,14 +97,14 @@
                       { className: "row-sub" },
                       h("span", { className: "island-scope" }, "Теория"),
                       " ",
-                      h("span", { className: "island-tag" }, "#вуз/методички, #препринт")
-                    )
+                      h("span", { className: "island-tag" }, "#вуз/методички, #препринт"),
+                    ),
                   ),
                   h(
                     "span",
                     { className: "folder-settings-chev", "aria-hidden": "true" },
-                    ico("chevron-right", 12)
-                  )
+                    ico("chevron-right", 12),
+                  ),
                 ),
                 h(
                   "button",
@@ -112,19 +112,19 @@
                   h(
                     "span",
                     { className: "folder-settings-lead is-letter", "aria-hidden": "true" },
-                    "А"
+                    "А",
                   ),
                   h(
                     "span",
                     { className: "row-stack" },
                     h("span", { className: "row-title" }, "Оркестратор"),
-                    h("span", { className: "row-sub" }, "Аналитик литературы")
+                    h("span", { className: "row-sub" }, "Аналитик литературы"),
                   ),
                   h(
                     "span",
                     { className: "folder-settings-chev", "aria-hidden": "true" },
-                    ico("chevron-right", 12)
-                  )
+                    ico("chevron-right", 12),
+                  ),
                 ),
                 h(
                   "button",
@@ -137,7 +137,7 @@
                   h(
                     "span",
                     { className: "folder-settings-lead is-icon", "aria-hidden": "true" },
-                    ico("sparkles-dashed", 16)
+                    ico("sparkles-dashed", 16),
                   ),
                   h(
                     "span",
@@ -145,10 +145,10 @@
                     h(
                       "span",
                       { className: "row-title folder-settings-wrap" },
-                      "Автодополнение в документах"
-                    )
+                      "Автодополнение в документах",
+                    ),
                   ),
-                  h("span", { className: "switch is-on", "aria-hidden": "true" })
+                  h("span", { className: "switch is-on", "aria-hidden": "true" }),
                 ),
                 h("hr", { className: "divider folder-settings-sep" }),
                 h(
@@ -157,11 +157,11 @@
                   h(
                     "span",
                     { className: "folder-settings-lead is-icon", "aria-hidden": "true" },
-                    ico("trash-2", 16)
+                    ico("trash-2", 16),
                   ),
-                  h("span", { className: "row-title" }, "Удалить папку")
-                )
-              )
+                  h("span", { className: "row-title" }, "Удалить папку"),
+                ),
+              ),
             ),
           },
           "agent-publish": {
@@ -189,14 +189,14 @@
                       "span",
                       { className: "agent-id" },
                       h("span", { className: "agent-name" }, "Аналитик литературы"),
-                      h("span", { className: "agent-by" }, "Дмитрий К.")
+                      h("span", { className: "agent-by" }, "Дмитрий К."),
                     ),
-                    h("span", { className: "chip agent-badge" }, "ваш")
+                    h("span", { className: "chip agent-badge" }, "ваш"),
                   ),
                   h(
                     "p",
                     { className: "agent-role" },
-                    "Ищет и сравнивает статьи о RAG в образовании, ведёт таблицу обзора литературы."
+                    "Ищет и сравнивает статьи о RAG в образовании, ведёт таблицу обзора литературы.",
                   ),
                   h(
                     "div",
@@ -205,7 +205,7 @@
                       "span",
                       { className: "agent-meta-item model-picker-auto qa" },
                       ico("quick-actions", 16),
-                      " Auto"
+                      " Auto",
                     ),
                     h(
                       "span",
@@ -215,11 +215,11 @@
                           "Поиск по источникам, Интернет, Правка документов, Создание документов",
                       },
                       ico("pencil", 12),
-                      " 4"
+                      " 4",
                     ),
-                    h("span", { className: "agent-meta-item" }, ico("copy", 12), " 0")
-                  )
-                )
+                    h("span", { className: "agent-meta-item" }, ico("copy", 12), " 0"),
+                  ),
+                ),
               ),
               h(
                 "div",
@@ -228,7 +228,7 @@
                   "label",
                   { className: "publish-field-lbl", htmlFor: "publish-comment" },
                   "Комментарий к версии ",
-                  h("span", { className: "publish-opt" }, "необязательно")
+                  h("span", { className: "publish-opt" }, "необязательно"),
                 ),
                 h("textarea", {
                   id: "publish-comment",
@@ -237,20 +237,20 @@
                   placeholder: "Что нового или чем полезен агент — увидят при обновлении…",
                   defaultValue:
                     "Добавлена проверка источников по ГОСТ Р 7.0.100-2018 и сводная таблица методов.",
-                })
+                }),
               ),
               h(
                 "span",
                 { className: "publish-ft-note" },
                 ico("lock", 12),
-                " Память, документы папок и ваши чаты не публикуются"
-              )
+                " Память, документы папок и ваши чаты не публикуются",
+              ),
             ),
             footer: h(
               F,
               null,
               h(L.Button, { variant: "line" }, "Отмена"),
-              h(L.Button, { variant: "fill" }, "Опубликовать")
+              h(L.Button, { variant: "fill" }, "Опубликовать"),
             ),
           },
           "agent-update": {
@@ -270,8 +270,8 @@
                 h(
                   "span",
                   null,
-                  "Выводы теперь сверяются с задачами из введения. Агент может создавать документы, но сначала спросит. Приложены требования к ВКР."
-                )
+                  "Выводы теперь сверяются с задачами из введения. Агент может создавать документы, но сначала спросит. Приложены требования к ВКР.",
+                ),
               ),
               h(
                 "div",
@@ -287,8 +287,12 @@
                       "div",
                       { className: "dialog-upd-main" },
                       h("div", { className: "publish-upd-title" }, "Инструкция"),
-                      h("div", { className: "dialog-sub" }, "Сверка выводов с задачами из введения")
-                    )
+                      h(
+                        "div",
+                        { className: "dialog-sub" },
+                        "Сверка выводов с задачами из введения",
+                      ),
+                    ),
                   ),
                   h(
                     "div",
@@ -297,15 +301,15 @@
                       "div",
                       { className: "dialog-upd-main" },
                       h("div", { className: "publish-upd-title" }, "Права"),
-                      h("div", { className: "dialog-sub" }, "Создание документов")
+                      h("div", { className: "dialog-sub" }, "Создание документов"),
                     ),
                     h(
                       "span",
                       { className: "publish-pills" },
                       h("span", { className: "publish-pill" }, "Нельзя"),
                       ico("arrow-right", 12),
-                      h("span", { className: "publish-pill is-new" }, "Спросит")
-                    )
+                      h("span", { className: "publish-pill is-new" }, "Спросит"),
+                    ),
                   ),
                   h(
                     "div",
@@ -314,28 +318,28 @@
                       "div",
                       { className: "dialog-upd-main" },
                       h("div", { className: "publish-upd-title" }, "Знания"),
-                      h("div", { className: "dialog-sub" }, "Требования к ВКР")
+                      h("div", { className: "dialog-sub" }, "Требования к ВКР"),
                     ),
                     h(
                       "span",
                       { className: "publish-pills" },
-                      h("span", { className: "publish-pill is-new" }, "+4 док.")
-                    )
-                  )
-                )
+                      h("span", { className: "publish-pill is-new" }, "+4 док."),
+                    ),
+                  ),
+                ),
               ),
               h(
                 "span",
                 { className: "publish-ft-note" },
                 ico("lock", 12),
-                " Память, папки и ваши чаты не меняются"
-              )
+                " Память, папки и ваши чаты не меняются",
+              ),
             ),
             footer: h(
               F,
               null,
               h(L.Button, { variant: "line" }, "Отмена"),
-              h(L.Button, { variant: "fill" }, "Обновить")
+              h(L.Button, { variant: "fill" }, "Обновить"),
             ),
           },
         };

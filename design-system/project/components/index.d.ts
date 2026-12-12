@@ -221,7 +221,13 @@ export interface SegmentedControlProps extends CommonProps {
 }
 
 export interface TabsProps extends CommonProps {
-  items: Array<{ id: string; label: React.ReactNode; disabled?: boolean; active?: boolean; onClick?: React.MouseEventHandler<HTMLButtonElement> }>;
+  items: Array<{
+    id: string;
+    label: React.ReactNode;
+    disabled?: boolean;
+    active?: boolean;
+    onClick?: React.MouseEventHandler<HTMLButtonElement>;
+  }>;
   value?: string;
   onChange?: (id: string, item: unknown) => void;
 }
@@ -250,7 +256,12 @@ export const AgentCard: React.FC<any>;
 export const AgentPicker: React.FC<any>;
 export const Ask: React.FC<any>;
 export const Button: React.FC<ButtonProps>;
-export const Chart: React.FC<any> & { Card: React.FC<any>; Kpi: React.FC<any>; Bars: React.FC<any>; Split: React.FC<any> };
+export const Chart: React.FC<any> & {
+  Card: React.FC<any>;
+  Kpi: React.FC<any>;
+  Bars: React.FC<any>;
+  Split: React.FC<any>;
+};
 export const Checkbox: React.FC<CheckboxProps>;
 export const Chip: React.FC<ChipProps>;
 export const Citation: React.FC<any>;
@@ -258,7 +269,7 @@ export const CommandPalette: React.FC<any>;
 export const Comment: React.FC<any>;
 export const Composer: React.FC<any>;
 export const Dialog: React.FC<any>;
-export const Document: React.FC<any> & { Heading: React.FC<any> };
+export const Document: React.FC<any> & { Heading: React.FC<any>; Paragraph: React.FC<any> };
 export const EditingIsland: React.FC<any> & { Button: React.FC<any> };
 export const Field: React.FC<FieldProps>;
 export const FileEdits: React.FC<any>;
@@ -266,21 +277,42 @@ export const FolderPicker: React.FC<any>;
 export const Icon: React.FC<IconProps>;
 export const IconButton: React.FC<IconButtonProps>;
 export const IconPicker: React.FC<any>;
-export const Island: React.FC<any> & { Chip: React.FC<any>; Divider: React.FC<any>; Scope: React.FC<any>; Tag: React.FC<any> };
+export const Island: React.FC<any> & {
+  Chip: React.FC<any>;
+  Divider: React.FC<any>;
+  Scope: React.FC<any>;
+  Tag: React.FC<any>;
+};
 export const Kbd: React.FC<KbdProps>;
 export const ListRow: React.FC<ListRowProps>;
 export const Menu: React.FC<any>;
 export const Message: React.FC<any>;
 export const ModelConfig: React.FC<any>;
 export const ModelPicker: React.FC<any>;
-export const Panel: React.FC<any> & { Head: React.FC<any>; Body: React.FC<any>; Messages: React.FC<any>; ChatSwitch: React.FC<any>; Orchestrator: React.FC<any>; Knowledge: React.FC<any> };
+export const Panel: React.FC<any> & {
+  Head: React.FC<any>;
+  Body: React.FC<any>;
+  Messages: React.FC<any>;
+  ChatSwitch: React.FC<any>;
+  Orchestrator: React.FC<any>;
+  Knowledge: React.FC<any>;
+};
 export const Participants: React.FC<any>;
 export const Permission: React.FC<any>;
 export const Radio: React.FC<RadioProps>;
 export const Rail: React.FC<any> & { Item: React.FC<any> };
 export const ReviewIsland: React.FC<any>;
 export const SegmentedControl: React.FC<SegmentedControlProps>;
-export const Sidebar: React.FC<any> & { Head: React.FC<any>; FolderButton: React.FC<any>; Banner: React.FC<any>; Zones: React.FC<any>; PaneHead: React.FC<any>; Group: React.FC<any>; Empty: React.FC<any>; More: React.FC<any> };
+export const Sidebar: React.FC<any> & {
+  Head: React.FC<any>;
+  FolderButton: React.FC<any>;
+  Banner: React.FC<any>;
+  Zones: React.FC<any>;
+  PaneHead: React.FC<any>;
+  Group: React.FC<any>;
+  Empty: React.FC<any>;
+  More: React.FC<any>;
+};
 export const SourcePicker: React.FC<any>;
 export const StatusIndicator: React.FC<StatusIndicatorProps>;
 export const Switch: React.FC<SwitchProps>;
@@ -292,4 +324,8 @@ export const Toast: React.FC<ToastProps>;
 export const Tooltip: React.FC<TooltipProps>;
 export const WorkspaceHeader: React.FC<any>;
 export function cx(...args: any[]): string;
-export function tipProps(tip?: string, tipPos?: TipPos, baseClass?: string): { className?: string; "data-tip"?: string };
+export function tipProps(
+  tip?: string,
+  tipPos?: TipPos,
+  baseClass?: string,
+): { className?: string; "data-tip"?: string };

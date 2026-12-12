@@ -80,14 +80,14 @@
                 h("a", { href: "#q" }, "вопросом"),
                 " ",
                 h(L.Citation, { mode: "badge", index: 2 }),
-                "."
+                ".",
               ),
               h(
                 "p",
                 null,
                 "В образовательном контексте это особенно важно, потому что студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст. Исследования последних лет показывают, что RAG заметно снижает долю выдуманных фактов по сравнению с ответами без поиска ",
                 h(L.Citation, { mode: "badge", index: 3 }),
-                "."
+                ".",
               ),
               h(L.Document.Heading, { level: 2 }, "1.2 Применение в высшем образовании"),
               h("p", null, "Выделяют три основных сценария использования:"),
@@ -100,11 +100,15 @@
                   null,
                   "помощь в написании курсовых и выпускных работ ",
                   h(L.Citation, { mode: "badge", index: 4 }),
-                  ";"
+                  ";",
                 ),
-                h("li", null, "проверка оформления по стандартам вуза и ГОСТ.")
+                h("li", null, "проверка оформления по стандартам вуза и ГОСТ."),
               ),
-              h("p", { className: "doc-tbl-cap" }, "Таблица 1 — Сценарии и требования к источникам"),
+              h(
+                "p",
+                { className: "doc-tbl-cap" },
+                "Таблица 1 — Сценарии и требования к источникам",
+              ),
               h(
                 "table",
                 { className: "doc-tbl" },
@@ -116,8 +120,8 @@
                     null,
                     h("th", null, "Сценарий"),
                     h("th", null, "Источники"),
-                    h("th", null, "Как проверить")
-                  )
+                    h("th", null, "Как проверить"),
+                  ),
                 ),
                 h(
                   "tbody",
@@ -127,33 +131,33 @@
                     null,
                     h("td", null, "Ассистент по курсу"),
                     h("td", null, "материалы дисциплины"),
-                    h("td", null, "цитата из лекции")
+                    h("td", null, "цитата из лекции"),
                   ),
                   h(
                     "tr",
                     null,
                     h("td", null, "Курсовые и ВКР"),
                     h("td", null, "обзоры, статьи"),
-                    h("td", null, "ссылка на страницу")
+                    h("td", null, "ссылка на страницу"),
                   ),
                   h(
                     "tr",
                     null,
                     h("td", null, "Проверка оформления"),
                     h("td", null, "ГОСТ, методичка"),
-                    h("td", null, "пункт стандарта")
-                  )
-                )
+                    h("td", null, "пункт стандарта"),
+                  ),
+                ),
               ),
               h(
                 "p",
                 null,
-                "При этом остаются открытыми вопросы качества источников и академической честности."
+                "При этом остаются открытыми вопросы качества источников и академической честности.",
               ),
               h(
                 "blockquote",
                 null,
-                "Студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст."
+                "Студентам нужны проверяемые ответы со ссылками на конкретные источники, а не просто правдоподобный текст.",
               ),
               h("hr", null),
               h("pre", { className: "doc-block" }, "retrieve(query, k=5)"),
@@ -171,9 +175,9 @@
                   h("sub", { className: "doc-mi" }, "k"),
                   h("span", { className: "doc-mr" }, "| / |"),
                   h("span", { className: "doc-mi" }, "Rel"),
-                  h("span", { className: "doc-mr" }, "|")
+                  h("span", { className: "doc-mr" }, "|"),
                 ),
-                ", считают так:"
+                ", считают так:",
               ),
               h(
                 "div",
@@ -186,7 +190,12 @@
                 h(
                   "span",
                   { className: "doc-eq-body" },
-                  h("span", { className: "doc-mr" }, "Recall@", h("span", { className: "doc-mi" }, "k")),
+                  h(
+                    "span",
+                    { className: "doc-mr" },
+                    "Recall@",
+                    h("span", { className: "doc-mi" }, "k"),
+                  ),
                   h("span", { className: "doc-mr" }, "="),
                   h(
                     "span",
@@ -199,30 +208,34 @@
                       h("span", { className: "doc-mr" }, " ∩ "),
                       h("span", { className: "doc-mi" }, "Top"),
                       h("sub", { className: "doc-mi" }, "k"),
-                      h("span", { className: "doc-mr" }, "|")
+                      h("span", { className: "doc-mr" }, "|"),
                     ),
                     h(
                       "span",
                       { className: "doc-frac-den" },
                       h("span", { className: "doc-mr" }, "|"),
                       h("span", { className: "doc-mi" }, "Rel"),
-                      h("span", { className: "doc-mr" }, "|")
-                    )
-                  )
+                      h("span", { className: "doc-mr" }, "|"),
+                    ),
+                  ),
                 ),
-                h("span", { className: "doc-eq-n" }, "(1)")
+                h("span", { className: "doc-eq-n" }, "(1)"),
               ),
               h(
                 "figure",
                 null,
                 h(
                   "div",
-                  { className: "doc-img", role: "img", "aria-label": "Схема извлечения фрагментов" },
-                  h(L.Icon, { name: "image", size: 24 })
+                  {
+                    className: "doc-img",
+                    role: "img",
+                    "aria-label": "Схема извлечения фрагментов",
+                  },
+                  h(L.Icon, { name: "image", size: 24 }),
                 ),
-                h("figcaption", null, "Схема извлечения фрагментов")
-              )
-            )
+                h("figcaption", null, "Схема извлечения фрагментов"),
+              ),
+            ),
           );
         }
 

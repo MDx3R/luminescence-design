@@ -101,7 +101,6 @@
         function attachBtn() {
           return h(L.IconButton, {
             key: "attach",
-            size: "sm",
             icon: "paperclip",
             label: "Прикрепить файл",
             onClick: noop,
@@ -119,7 +118,7 @@
             },
             h(L.Icon, { name: "book", size: 16, className: "composer-book" }),
             "Все источники",
-            !muted ? h(L.Icon, { name: "chevron-down", size: 12 }) : null
+            !muted ? h(L.Icon, { name: "chevron-down", size: 12 }) : null,
           );
         }
 
@@ -129,7 +128,7 @@
             { key: "folder", className: "composer-chip", type: "button", onClick: noop },
             h(L.Tile, { size: "xs", tone: "accent" }, "M"),
             "ML-курсовая",
-            h(L.Icon, { name: "chevron-down", size: 12 })
+            h(L.Icon, { name: "chevron-down", size: 12 }),
           );
         }
 
@@ -146,7 +145,7 @@
               },
               h(L.Tile, { size: "xs", tone: "folder" }, "У"),
               o.compact ? h("span", { className: "truncate" }, "Универсальный") : "Универсальный",
-              h(L.Icon, { name: "chevron-down", size: 12 })
+              h(L.Icon, { name: "chevron-down", size: 12 }),
             ),
           ];
           if (!o.compact) {
@@ -157,19 +156,18 @@
                 { key: "auto", className: "composer-chip is-auto", type: "button", onClick: noop },
                 h(L.Icon, { name: "quick-actions", size: 16 }),
                 "Auto",
-                h(L.Icon, { name: "chevron-down", size: 12 })
-              )
+                h(L.Icon, { name: "chevron-down", size: 12 }),
+              ),
             );
           }
           if (o.mic !== false) {
             items.push(
               h(L.IconButton, {
                 key: "mic",
-                size: "sm",
                 icon: "mic",
                 label: "Голосовой ввод",
                 onClick: noop,
-              })
+              }),
             );
           }
           return items;
@@ -177,7 +175,9 @@
 
         function workingRow(tone, letter, name, task, asBtn) {
           var Tag = asBtn ? "button" : "div";
-          var props = asBtn ? { className: "row", type: "button", onClick: noop } : { className: "row" };
+          var props = asBtn
+            ? { className: "row", type: "button", onClick: noop }
+            : { className: "row" };
           return h(
             Tag,
             props,
@@ -186,9 +186,9 @@
               "span",
               { className: "composer-who" },
               h("span", { className: "composer-nm" }, name),
-              h("span", { className: "composer-task" }, task)
+              h("span", { className: "composer-task" }, task),
             ),
-            h("span", { className: "spin", "aria-label": "Работает" })
+            h("span", { className: "spin", "aria-label": "Работает" }),
           );
         }
 
@@ -236,7 +236,7 @@
                   strokeWidth: "var(--stroke-18)",
                   strokeLinecap: "round",
                   d: wavePath,
-                })
+                }),
               ),
             },
           },
@@ -249,8 +249,13 @@
             bands: [
               h(
                 "div",
-                { key: "w", className: "composer-band", role: "status", "aria-label": "Сейчас работают" },
-                workingRow("amber", "Н", "Нормоконтролёр", "проверяет список литературы", false)
+                {
+                  key: "w",
+                  className: "composer-band",
+                  role: "status",
+                  "aria-label": "Сейчас работают",
+                },
+                workingRow("amber", "Н", "Нормоконтролёр", "проверяет список литературы", false),
               ),
               h(
                 "div",
@@ -260,14 +265,19 @@
                   { className: "composer-rsum" },
                   h(
                     "button",
-                    { className: "composer-sum", type: "button", "aria-expanded": "false", onClick: noop },
+                    {
+                      className: "composer-sum",
+                      type: "button",
+                      "aria-expanded": "false",
+                      onClick: noop,
+                    },
                     h(L.Icon, { name: "chevron-right", size: 12 }),
                     h("span", { className: "composer-waitdot", "aria-hidden": "true" }),
-                    h("span", null, "2 файла")
+                    h("span", null, "2 файла"),
                   ),
                   h(L.Button, { variant: "quiet", size: "sm", onClick: noop }, "Отклонить все"),
-                  h(L.Button, { variant: "fill", size: "sm", onClick: noop }, "Принять все")
-                )
+                  h(L.Button, { variant: "fill", size: "sm", onClick: noop }, "Принять все"),
+                ),
               ),
             ],
           },
@@ -282,7 +292,7 @@
               "div",
               { className: "composer-band", role: "status", "aria-label": "Сейчас работают" },
               workingRow("accent", "Н", "Научный руководитель", "зовёт нормоконтролёра", false),
-              workingRow("amber", "Н", "Нормоконтролёр", "оформление по ГОСТ", false)
+              workingRow("amber", "Н", "Нормоконтролёр", "оформление по ГОСТ", false),
             ),
           },
           "many-agents": {
@@ -300,19 +310,24 @@
                 { className: "composer-rsum" },
                 h(
                   "button",
-                  { className: "composer-sum", type: "button", "aria-expanded": "false", onClick: noop },
+                  {
+                    className: "composer-sum",
+                    type: "button",
+                    "aria-expanded": "false",
+                    onClick: noop,
+                  },
                   h(L.Icon, { name: "chevron-right", size: 12 }),
                   h(
                     "span",
                     { className: "composer-faces", "aria-hidden": "true" },
                     h(L.Tile, { size: "xs", tone: "accent" }, "Н"),
                     h(L.Tile, { size: "xs", tone: "info" }, "М"),
-                    h(L.Tile, { size: "xs", tone: "amber" }, "А")
+                    h(L.Tile, { size: "xs", tone: "amber" }, "А"),
                   ),
-                  h("span", null, "5 агентов")
+                  h("span", null, "5 агентов"),
                 ),
-                h("span", { className: "spin", "aria-label": "Работает" })
-              )
+                h("span", { className: "spin", "aria-label": "Работает" }),
+              ),
             ),
           },
           "many-agents-open": {
@@ -330,20 +345,25 @@
                 { className: "composer-rsum" },
                 h(
                   "button",
-                  { className: "composer-sum", type: "button", "aria-expanded": "true", onClick: noop },
+                  {
+                    className: "composer-sum",
+                    type: "button",
+                    "aria-expanded": "true",
+                    onClick: noop,
+                  },
                   h(L.Icon, { name: "chevron-right", size: 12, className: "composer-chev-open" }),
                   h(
                     "span",
                     { className: "composer-faces", "aria-hidden": "true" },
                     h(L.Tile, { size: "xs", tone: "accent" }, "Н"),
                     h(L.Tile, { size: "xs", tone: "info" }, "М"),
-                    h(L.Tile, { size: "xs", tone: "amber" }, "А")
+                    h(L.Tile, { size: "xs", tone: "amber" }, "А"),
                   ),
-                  h("span", null, "5 агентов")
-                )
+                  h("span", null, "5 агентов"),
+                ),
               ),
               workingRow("accent", "Н", "Научный руководитель", "зовёт методолога", true),
-              workingRow("info", "М", "Методолог", "проверяет гипотезы", true)
+              workingRow("info", "М", "Методолог", "проверяет гипотезы", true),
             ),
           },
           "edits-open": {
@@ -361,13 +381,18 @@
                 { className: "composer-rsum" },
                 h(
                   "button",
-                  { className: "composer-sum", type: "button", "aria-expanded": "true", onClick: noop },
+                  {
+                    className: "composer-sum",
+                    type: "button",
+                    "aria-expanded": "true",
+                    onClick: noop,
+                  },
                   h(L.Icon, { name: "chevron-right", size: 12, className: "composer-chev-open" }),
                   h("span", { className: "composer-waitdot", "aria-hidden": "true" }),
-                  h("span", null, "2 файла")
+                  h("span", null, "2 файла"),
                 ),
                 h(L.Button, { variant: "quiet", size: "sm", onClick: noop }, "Отклонить все"),
-                h(L.Button, { variant: "fill", size: "sm", onClick: noop }, "Принять все")
+                h(L.Button, { variant: "fill", size: "sm", onClick: noop }, "Принять все"),
               ),
               h(
                 "div",
@@ -388,29 +413,37 @@
                         "span",
                         { className: "composer-diff" },
                         h("span", { className: "composer-diff-add" }, f.add),
-                        h("span", { className: "composer-diff-del" }, f.del)
-                      )
+                        h("span", { className: "composer-diff-del" }, f.del),
+                      ),
                     ),
-                    h(L.IconButton, {
-                      size: "sm",
-                      icon: "check",
-                      label: "Принять изменения в файле",
-                      onClick: noop,
-                    }),
-                    h(L.IconButton, {
-                      size: "sm",
-                      icon: "close",
-                      label: "Отклонить изменения в файле",
-                      onClick: noop,
-                    })
+                    h(
+                      "span",
+                      { className: "composer-row-actions" },
+                      h(L.IconButton, {
+                        size: "sm",
+                        icon: "check",
+                        label: "Принять изменения в файле",
+                        onClick: noop,
+                      }),
+                      h(L.IconButton, {
+                        size: "sm",
+                        icon: "close",
+                        label: "Отклонить изменения в файле",
+                        onClick: noop,
+                      }),
+                    ),
                   );
-                })
-              )
+                }),
+              ),
             ),
           },
           "source-selected": {
             draft: [
-              h("span", { key: "tok", className: "composer-tok is-source" }, "#ГОСТ Р 7.0.100-2018"),
+              h(
+                "span",
+                { key: "tok", className: "composer-tok is-source" },
+                "#ГОСТ Р 7.0.100-2018",
+              ),
               " проверь оформление ссылок",
             ],
             leftActions: [attachBtn(), sourcesChip(false)],

@@ -16,10 +16,6 @@
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
         />
         <style>
-          .ma-shell {
-            width: 1440px;
-            height: 900px;
-          }
           .ma-side-pop {
             position: absolute;
             left: var(--space-2);
@@ -61,12 +57,6 @@
             top: calc(var(--space-12) * 2);
             z-index: 41;
           }
-          .ma-pal-backdrop {
-            position: absolute;
-            inset: 0;
-            z-index: 40;
-            background: var(--backdrop);
-          }
           .ma-toast {
             position: absolute;
             left: 50%;
@@ -74,26 +64,11 @@
             z-index: 50;
             transform: translateX(-50%);
           }
-          .ma-backdrop {
-            position: absolute;
-            inset: 0;
-            z-index: 70;
-            background: var(--backdrop);
-          }
           sc-for {
             display: none;
           }
           sc-if {
             display: contents;
-          }
-          .ma-dialog {
-            position: absolute;
-            z-index: 71;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            max-height: calc(900px - var(--space-12));
-            overflow-y: auto;
           }
           .ma-card {
             border: 1px solid var(--line);
@@ -113,10 +88,6 @@
           .ma-card-row + .ma-card-row {
             border-top: 1px solid var(--fill);
           }
-          .ma-card-row.is-switch {
-            min-height: var(--space-14);
-            box-sizing: border-box;
-          }
           .ma-card-row.is-mem {
             align-items: flex-start;
             padding: var(--space-2\.5) var(--space-2) var(--space-2\.5) var(--space-3);
@@ -127,42 +98,10 @@
           .ma-card-row.is-perm {
             padding: var(--space-1\.5) var(--space-2) var(--space-1\.5) var(--space-3);
           }
-          .ma-card-stack {
-            flex: 1 1 0;
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-0\.5);
-          }
-          .ma-card-label {
-            flex: 1 1 0;
-            min-width: 0;
-            font-size: var(--text-base);
-            line-height: var(--leading-normal);
-          }
-          .ma-card-label.is-scope {
-            color: var(--cite);
-          }
-          .ma-card-label.is-tag {
-            color: var(--tag);
-          }
           .ma-card-empty {
             padding: var(--space-4) var(--space-3);
             font-size: var(--text-base);
             color: var(--subtle);
-          }
-          .ma-hd {
-            cursor: pointer;
-          }
-          .ma-hd.is-on {
-            background: var(--accent-tint);
-            color: var(--accent-ink);
-          }
-          .ma-hl {
-            background: var(--highlight);
-          }
-          .ma-irow {
-            position: relative;
           }
           .sidebar-irow > .row > :first-child {
             margin-left: calc(var(--indent, var(--space-2)) - var(--space-2));
@@ -206,13 +145,6 @@
             line-height: var(--leading-ui);
             font-weight: var(--weight-semibold);
           }
-          .picker-wait-count {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-1);
-            font-size: var(--text-xs);
-            color: var(--wait-ink);
-          }
           @media (prefers-reduced-motion: reduce) {
             .ma-pulse {
               animation: none;
@@ -221,12 +153,6 @@
           .ma-delegated {
             padding-left: var(--space-3);
             border-left: var(--focus-ring) solid var(--accent-glow);
-          }
-          .ma-island {
-            position: absolute;
-            left: var(--left, 0);
-            top: calc(-1 * (var(--space-12) + var(--space-0\.5)));
-            z-index: 20;
           }
           .ma-island-pop {
             left: var(--left, 0);
@@ -248,23 +174,6 @@
             transform: translateX(-50%);
             z-index: 30;
           }
-          .ma-island-up {
-            left: 50%;
-            bottom: calc(100% + var(--space-2));
-            transform: translateX(-50%);
-            width: calc(var(--sidebar-w) + var(--space-10));
-          }
-          .ma-island-up-r {
-            right: 0;
-            bottom: calc(100% + var(--space-2));
-            width: var(--popover-w);
-          }
-          .ma-island-src {
-            left: 0;
-            bottom: calc(100% + var(--space-2));
-            width: var(--chat-panel-w);
-            max-height: calc(var(--column-w) - var(--space-12) * 2);
-          }
           .ma-island-toast {
             position: absolute;
             left: 50%;
@@ -272,48 +181,10 @@
             transform: translateX(-50%);
             z-index: 35;
           }
-          .ma-scroll {
-            flex: 1 1 0;
-            min-height: 0;
-            overflow-y: auto;
-          }
           .ma-tbl-wrap {
             position: relative;
             margin: 0 calc(-1 * var(--space-3));
             padding: var(--space-3);
-          }
-          .ma-tbl-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: var(--text-base);
-            line-height: var(--leading-normal);
-          }
-          .ma-tbl-mid {
-            position: absolute;
-            z-index: 6;
-            width: var(--status);
-            height: var(--status);
-            box-sizing: border-box;
-            border-radius: var(--radius-pill);
-            border: 1px solid var(--line-control);
-            background: var(--surface);
-            color: var(--muted);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-            cursor: pointer;
-            box-shadow: var(--shadow-hairline);
-            opacity: 0;
-            transition: opacity var(--duration-fast) var(--ease-standard);
-          }
-          .ma-tbl:hover .ma-tbl-mid,
-          .ma-tbl-mid:focus-visible {
-            opacity: 1;
-          }
-          .ma-tbl-col {
-            top: calc(-1 * var(--space-2\.5));
-            transform: translateX(-50%);
           }
           .ma-tbl-col-start {
             left: 0;
@@ -321,19 +192,10 @@
           .ma-tbl-col-end {
             left: 100%;
           }
-          .ma-tbl-row {
-            left: calc(-1 * var(--space-2\.5));
-            bottom: calc(-1 * var(--space-2\.5));
-          }
           .ma-click-away {
             position: fixed;
             inset: 0;
             z-index: 39;
-          }
-          .ma-click-away-top {
-            position: fixed;
-            inset: 0;
-            z-index: 79;
           }
           .ma-wave-bar {
             width: var(--space-0\.5);
@@ -341,11 +203,6 @@
             border-radius: var(--radius-xs);
             background: currentColor;
             height: var(--h, var(--space-2));
-          }
-          .ma-sec-stack {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-2\.5);
           }
           .ma-agent-identity {
             flex: 1 1 0;
@@ -396,38 +253,8 @@
             resize: none;
             field-sizing: content;
           }
-          .ma-instr-skel {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-2\.5);
-            min-height: calc(var(--textarea-min-h) * 2);
-            padding: var(--space-3) var(--toast-pad-x);
-            border-radius: var(--radius-card);
-            border: 1px solid var(--ai-line);
-            background: var(--auto-surface);
-            box-sizing: border-box;
-          }
-          .ma-instr-skel-bar {
-            height: var(--space-3);
-            width: var(--w, 100%);
-            border-radius: var(--radius-xs);
-            background: var(--auto-border);
-          }
           .ma-perm-seg {
             flex: 0 0 calc(var(--popover-w) - var(--space-6));
-          }
-          .ma-panel-who {
-            display: flex;
-            align-items: center;
-            margin-left: auto;
-          }
-          .ma-src-via {
-            display: flex;
-            gap: var(--space-1);
-            font-size: var(--text-xs);
-            line-height: var(--leading-ui);
-            white-space: nowrap;
-            overflow: hidden;
           }
           .ma-agent-role-text {
             padding: var(--space-0\.5) 0;
@@ -435,139 +262,11 @@
             line-height: var(--leading-normal);
             color: var(--ink-body);
           }
-          .ma-fold-picker {
-            left: 0;
-            top: var(--control-lg);
-            width: calc(var(--sidebar-w) - var(--space-5));
-            padding: var(--space-1);
-          }
-          .ma-island-up-l {
-            left: calc(-1 * var(--space-1));
-            bottom: var(--palette-row-h);
-            width: var(--sidebar-w);
-            white-space: normal;
-          }
-          .ma-island-menu-body {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-0\.5);
-            padding: var(--space-2);
-          }
-          .ma-island-menu-link {
-            height: auto;
-            padding: var(--space-1\.5) var(--space-2);
-            align-items: flex-start;
-            color: var(--accent-ink);
-          }
-          .ma-island-up-r-sm {
-            right: calc(-1 * var(--space-1));
-            bottom: var(--palette-row-h);
-            width: var(--popover-w);
-            white-space: normal;
-          }
-          .ma-inline-diff-pop {
-            position: absolute;
-            left: 0;
-            top: calc(100% - var(--space-1));
-            z-index: 20;
-            width: var(--comment-w);
-            padding: var(--space-1\.5);
-          }
           .ma-warn {
             color: var(--amber);
           }
-          .ma-msg-quote {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-0\.5);
-            padding: var(--space-0\.5) 0 var(--space-0\.5) var(--space-2\.5);
-            border-left: var(--focus-ring) solid var(--check-via-line);
-          }
-          .ma-msg-quote-path {
-            font-family: var(--font-mono);
-            font-size: var(--text-2xs);
-            color: var(--muted);
-          }
-          .ma-handoff-row {
-            display: flex;
-            align-items: center;
-            gap: var(--space-2);
-            padding: var(--space-1\.5) var(--space-2\.5);
-          }
-          .ma-handoff-st-done {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-1);
-            font-size: var(--text-xs);
-            line-height: var(--leading-snug);
-            color: var(--success);
-          }
-          .ma-handoff-st-busy {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-1\.5);
-            font-size: var(--text-xs);
-            line-height: var(--leading-snug);
-            color: var(--muted);
-          }
-          .ma-fe-more {
-            padding: var(--space-0\.5) var(--space-2\.5) 0 var(--space-6);
-            color: var(--subtle);
-          }
-          .ma-composer-chip {
-            max-width: calc(var(--popover-w) - var(--space-10));
-            min-width: 0;
-            padding: 0 var(--space-2) 0 var(--space-1\.5);
-          }
-          .ma-composer-bar-label {
-            padding: 0 var(--space-2);
-            color: var(--muted);
-          }
-          .ma-ai-status {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-1\.5);
-            font-size: var(--text-sm);
-            color: var(--accent-ink);
-          }
-          .ma-ai-done {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-1\.5);
-            font-size: var(--text-sm);
-            color: var(--success);
-          }
-          .ma-preset-card {
-            border: 1px solid var(--line);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-          }
-          .ma-preset-empty {
-            padding: var(--space-3) var(--space-2\.5);
-            font-size: var(--text-sm);
-            color: var(--subtle);
-          }
-          .ma-ai-btn {
-            height: var(--seg-h);
-            padding: 0 var(--space-2) 0 var(--space-1);
-            color: var(--accent-ink);
-            font-size: var(--text-sm);
-          }
-          .ma-pal-chip {
-            padding: 0 var(--space-1);
-          }
-          .ma-rot {
-            display: inline-flex;
-            transform: rotate(var(--rot, 0deg));
-          }
           .ma-rot-sec {
             transform: rotate(var(--rot, 0deg));
-          }
-          .ma-doc-lv {
-            position: absolute;
-            right: 100%;
-            top: var(--space-1);
-            margin-right: var(--space-2);
           }
           .ma-island-pos {
             position: absolute;
@@ -616,7 +315,7 @@
           }
         </style>
       </helmet>
-      <div onKeyDown="{{sb.onKey}}" class="app-shell ma-shell">
+      <div onKeyDown="{{sb.onKey}}" class="app-shell">
         <!-- ТУЛБАР: повторный клик по активному разделу сворачивает панель (как activity bar в VS Code) -->
         <x-import
           component-from-global-scope="Luminescence.Rail"

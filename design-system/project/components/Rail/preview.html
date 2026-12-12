@@ -41,10 +41,20 @@
           states: h(
             L.Rail,
             { ariaLabel: "Разделы" },
-            h(L.IconButton, { size: "toolbar", active: true, icon: "folder", label: "Папки и чаты" }),
-            h(L.IconButton, { size: "toolbar", hover: true, icon: "circle-user", label: "Мои агенты" }),
+            h(L.IconButton, {
+              size: "toolbar",
+              active: true,
+              icon: "folder",
+              label: "Папки и чаты",
+            }),
+            h(L.IconButton, {
+              size: "toolbar",
+              hover: true,
+              icon: "circle-user",
+              label: "Мои агенты",
+            }),
             h(L.IconButton, { size: "toolbar", icon: "book", label: "Библиотека" }),
-            h(L.IconButton, { size: "toolbar", focus: true, icon: "sources", label: "Источники" })
+            h(L.IconButton, { size: "toolbar", focus: true, icon: "sources", label: "Источники" }),
           ),
           bottom: h(
             L.Rail,
@@ -53,14 +63,14 @@
               L.IconButton,
               { size: "toolbar", className: "rail-nav-btn", label: "Папки и чаты" },
               h(L.Icon, { name: "folder", size: 18 }),
-              h("span", { className: "rail-dot", "aria-hidden": "true" })
+              h("span", { className: "rail-dot", "aria-hidden": "true" }),
             ),
             h(L.IconButton, { size: "toolbar", icon: "settings", label: "Настройки" }),
             h(
               L.IconButton,
               { size: "toolbar", label: "Аккаунт" },
-              h(L.Tile, { size: "sm", className: "rail-avatar", "aria-hidden": "true" }, "Д")
-            )
+              h(L.Tile, { size: "sm", className: "rail-avatar", "aria-hidden": "true" }, "Д"),
+            ),
           ),
         };
         Object.keys(shots).forEach(function (id) {

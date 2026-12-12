@@ -116,7 +116,11 @@
         var noop = function () {};
 
         function kdot(tone, iconName) {
-          return h("span", { key: tone, className: "msg-kdot tone-" + tone }, h(L.Icon, { name: iconName, size: 12 }));
+          return h(
+            "span",
+            { key: tone, className: "msg-kdot tone-" + tone },
+            h(L.Icon, { name: iconName, size: 12 }),
+          );
         }
 
         function headObj(tone, letter, name, meta) {
@@ -166,7 +170,11 @@
               working: true,
               label: "Пишу ответ…",
               meta: "4 шага",
-              dots: [kdot("think", "lightbulb"), kdot("web", "globe"), kdot("answer", "align-left")],
+              dots: [
+                kdot("think", "lightbulb"),
+                kdot("web", "globe"),
+                kdot("answer", "align-left"),
+              ],
               onToggle: noop,
             },
             children: h(
@@ -174,7 +182,7 @@
               null,
               "Тогда ссылайтесь на опубликованную версию: статья Lewis et al. вышла в трудах NeurIPS 2020 ",
               h(L.Citation, { mode: "badge", index: 1 }),
-              h("span", { className: "msg-caret", "aria-hidden": "true" })
+              h("span", { className: "msg-caret", "aria-hidden": "true" }),
             ),
           },
           ready: {
@@ -199,12 +207,12 @@
                 h(L.Citation, { mode: "badge", index: 2 }),
                 ". Препринт оформляют как электронный ресурс: в конце «Текст : электронный», перед этим URL и дата обращения ",
                 h(L.Citation, { mode: "badge", index: 1 }),
-                "."
+                ".",
               ),
               h(
                 "pre",
                 { key: "code", className: "msg-code" },
-                "Lewis, P. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks : preprint. — arXiv:2005.11401. — Текст : электронный."
+                "Lewis, P. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks : preprint. — arXiv:2005.11401. — Текст : электронный.",
               ),
             ],
             sources: [
@@ -226,9 +234,27 @@
               },
             ],
             actions: [
-              h(L.IconButton, { key: "copy", size: "sm", icon: "copy", label: "Копировать", onClick: noop }),
-              h(L.IconButton, { key: "retry", size: "sm", icon: "rotate-cw", label: "Ответить заново", onClick: noop }),
-              h(L.IconButton, { key: "info", size: "sm", icon: "info", label: "Сведения о генерации", onClick: noop }),
+              h(L.IconButton, {
+                key: "copy",
+                size: "sm",
+                icon: "copy",
+                label: "Копировать",
+                onClick: noop,
+              }),
+              h(L.IconButton, {
+                key: "retry",
+                size: "sm",
+                icon: "rotate-cw",
+                label: "Ответить заново",
+                onClick: noop,
+              }),
+              h(L.IconButton, {
+                key: "info",
+                size: "sm",
+                icon: "info",
+                label: "Сведения о генерации",
+                onClick: noop,
+              }),
             ],
           },
           "steps-open": {
@@ -280,10 +306,15 @@
                   h(
                     "span",
                     { className: "msg-handoff-task" },
-                    "Проверить библиографические ссылки по ГОСТ Р 7.0.5"
-                  )
+                    "Проверить библиографические ссылки по ГОСТ Р 7.0.5",
+                  ),
                 ),
-                h("span", { className: "msg-handoff-st is-done" }, h(L.Icon, { name: "check", size: 12 }), "ответил")
+                h(
+                  "span",
+                  { className: "msg-handoff-st is-done" },
+                  h(L.Icon, { name: "check", size: 12 }),
+                  "ответил",
+                ),
               ),
               h(
                 "div",
@@ -293,15 +324,19 @@
                   "span",
                   { className: "msg-handoff-txt" },
                   h("span", { className: "msg-handoff-name" }, "Позвал: Аналитик таблиц"),
-                  h("span", { className: "msg-handoff-task" }, "Сверить числа в таблице 1 с исходным CSV")
+                  h(
+                    "span",
+                    { className: "msg-handoff-task" },
+                    "Сверить числа в таблице 1 с исходным CSV",
+                  ),
                 ),
                 h(
                   "span",
                   { className: "msg-handoff-st is-busy" },
                   h("span", { className: "spin", "aria-hidden": "true" }),
-                  "работает"
-                )
-              )
+                  "работает",
+                ),
+              ),
             ),
             generationInfo: h(
               L.Message,
@@ -310,7 +345,11 @@
                 delegated: true,
                 head: headObj("wait", "Н", "Нормоконтролёр", "позвал Редактор папки"),
               },
-              h("p", null, "Найдено 2 несоответствия в списке литературы; исправления подготовлены.")
+              h(
+                "p",
+                null,
+                "Найдено 2 несоответствия в списке литературы; исправления подготовлены.",
+              ),
             ),
           },
           error: {
@@ -330,9 +369,14 @@
               null,
               "Проверил оформление: ссылку на arXiv нужно дополнить датой обращения ",
               h(L.Citation, { mode: "badge", index: 1 }),
-              "."
+              ".",
             ),
-            actions: h(L.IconButton, { size: "sm", icon: "copy", label: "Копировать", onClick: noop }),
+            actions: h(L.IconButton, {
+              size: "sm",
+              icon: "copy",
+              label: "Копировать",
+              onClick: noop,
+            }),
           },
           "permission-result": {
             role: "assistant",
@@ -341,11 +385,13 @@
           },
           saving: {
             role: "assistant",
-            followUps: [{ label: "В работе", onClick: noop }],
+            followUpsAriaLabel: "Сохранение в работе",
+            followUps: [{ status: "work", label: "В работе" }],
           },
           saved: {
             role: "assistant",
-            followUps: [{ label: "Сохранено в источники · Теория", saved: true, onClick: noop, onSave: noop }],
+            followUpsAriaLabel: "Источник сохранён",
+            followUps: [{ status: "done", label: "Сохранено в источники · Теория", onClick: noop }],
           },
           "generation-info": {
             role: "assistant",
@@ -354,12 +400,31 @@
               null,
               "Препринт оформляют как электронный ресурс ",
               h(L.Citation, { mode: "badge", index: 1 }),
-              "."
+              ".",
             ),
             actions: [
-              h(L.IconButton, { key: "copy", size: "sm", icon: "copy", label: "Копировать", onClick: noop }),
-              h(L.IconButton, { key: "retry", size: "sm", icon: "rotate-cw", label: "Повторить", onClick: noop }),
-              h(L.IconButton, { key: "info", size: "sm", icon: "info", active: true, label: "Сведения о генерации", onClick: noop }),
+              h(L.IconButton, {
+                key: "copy",
+                size: "sm",
+                icon: "copy",
+                label: "Копировать",
+                onClick: noop,
+              }),
+              h(L.IconButton, {
+                key: "retry",
+                size: "sm",
+                icon: "rotate-cw",
+                label: "Повторить",
+                onClick: noop,
+              }),
+              h(L.IconButton, {
+                key: "info",
+                size: "sm",
+                icon: "info",
+                active: true,
+                label: "Сведения о генерации",
+                onClick: noop,
+              }),
             ],
             generationInfo: h(
               "div",
@@ -371,9 +436,14 @@
                 h(
                   "span",
                   { className: "truncate msg-info-headline" },
-                  "Auto → Claude Sonnet 5.5 · 2 итерации модели"
+                  "Auto → Claude Sonnet 5.5 · 2 итерации модели",
                 ),
-                h(L.IconButton, { size: "sm", icon: "close", label: "Закрыть сведения", onClick: noop })
+                h(L.IconButton, {
+                  size: "sm",
+                  icon: "close",
+                  label: "Закрыть сведения",
+                  onClick: noop,
+                }),
               ),
               h(
                 "div",
@@ -389,9 +459,9 @@
                     { key: i, className: "msg-info-kpi" },
                     h("span", { className: "msg-info-kpi-k" }, kpi.k),
                     h("span", { className: "num msg-info-kpi-v" }, kpi.v),
-                    h("span", { className: "truncate msg-info-kpi-sub" }, kpi.s)
+                    h("span", { className: "truncate msg-info-kpi-sub" }, kpi.s),
                   );
-                })
+                }),
               ),
               h(
                 "div",
@@ -402,11 +472,31 @@
                     total: "18 400 токенов",
                     aria: "Результаты инструментов 10 640, Фрагменты источников 3 900, Системный промпт 2 150, Описание инструментов 1 450, Служебная разметка шагов 200, Ваше сообщение 60",
                     rows: [
-                      { w: "57.8%", c: "var(--info)", label: "Результаты инструментов", val: "10 640" },
-                      { w: "21.2%", c: "var(--accent)", label: "Фрагменты источников", val: "3 900" },
+                      {
+                        w: "57.8%",
+                        c: "var(--info)",
+                        label: "Результаты инструментов",
+                        val: "10 640",
+                      },
+                      {
+                        w: "21.2%",
+                        c: "var(--accent)",
+                        label: "Фрагменты источников",
+                        val: "3 900",
+                      },
                       { w: "11.7%", c: "var(--muted)", label: "Системный промпт", val: "2 150" },
-                      { w: "7.9%", c: "var(--faint)", label: "Описание инструментов", val: "1 450" },
-                      { w: "1.1%", c: "var(--line-control)", label: "Служебная разметка шагов", val: "200" },
+                      {
+                        w: "7.9%",
+                        c: "var(--faint)",
+                        label: "Описание инструментов",
+                        val: "1 450",
+                      },
+                      {
+                        w: "1.1%",
+                        c: "var(--line-control)",
+                        label: "Служебная разметка шагов",
+                        val: "200",
+                      },
                       { w: "0.6%", c: "var(--wait)", label: "Ваше сообщение", val: "60" },
                     ],
                   },
@@ -428,14 +518,18 @@
                       "div",
                       { className: "msg-info-side-head" },
                       h("span", { className: "msg-info-side-label" }, side.label),
-                      h("span", { className: "num msg-info-side-total" }, side.total)
+                      h("span", { className: "num msg-info-side-total" }, side.total),
                     ),
                     h(
                       "div",
                       { className: "msg-info-bar", role: "img", "aria-label": side.aria },
                       side.rows.map(function (r, ri) {
-                        return h("span", { key: ri, className: "msg-info-bar-part", style: { "--w": r.w, "--c": r.c } });
-                      })
+                        return h("span", {
+                          key: ri,
+                          className: "msg-info-bar-part",
+                          style: { "--w": r.w, "--c": r.c },
+                        });
+                      }),
                     ),
                     h(
                       "div",
@@ -446,13 +540,13 @@
                           { key: ri, className: "msg-info-legend-row" },
                           h("span", { className: "msg-info-swatch", style: { "--c": r.c } }),
                           h("span", { className: "truncate msg-info-legend-label" }, r.label),
-                          h("span", { className: "num msg-info-legend-val" }, r.val)
+                          h("span", { className: "num msg-info-legend-val" }, r.val),
                         );
-                      })
-                    )
+                      }),
+                    ),
                   );
-                })
-              )
+                }),
+              ),
             ),
           },
         };

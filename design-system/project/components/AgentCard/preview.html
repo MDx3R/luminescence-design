@@ -20,7 +20,7 @@
         line-height: var(--leading-normal);
       }
       .showcase-col {
-        width: 320px;
+        width: calc(var(--sidebar-w) + var(--space-10));
         max-width: 100%;
       }
     </style>
@@ -54,7 +54,7 @@
               copiesCount: 12,
               actionLabel: "Открыть",
               onAction: function () {},
-            })
+            }),
           );
         }
       })();

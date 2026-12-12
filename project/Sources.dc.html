@@ -16,10 +16,6 @@
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
         />
         <style>
-          .src-shell {
-            width: 1440px;
-            height: 900px;
-          }
           .src-head-actions {
             position: relative;
             display: flex;
@@ -306,10 +302,6 @@
             transform: translateX(-50%);
             white-space: nowrap;
           }
-          .src-island-ver.is-old {
-            color: var(--accent-ink);
-            background: var(--accent-tint);
-          }
           .src-island-pop {
             position: absolute;
             left: 50%;
@@ -345,13 +337,6 @@
             display: flex;
             flex-direction: column;
             gap: var(--space-0\.5);
-          }
-          .src-ver-lead {
-            flex: 1 1 0;
-            min-width: 0;
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-2);
           }
           .src-ver-num {
             flex: 0 0 auto;
@@ -407,9 +392,6 @@
             padding: 0 var(--space-5) var(--space-3);
             flex: 0 0 auto;
           }
-          .src-modal-tabs .seg {
-            width: var(--popover-w);
-          }
           .src-modal-body {
             flex: 0 1 auto;
             min-height: 0;
@@ -434,7 +416,7 @@
             gap: var(--space-2);
             height: calc(var(--tile-52) * 2 + var(--space-2));
             padding: var(--space-4);
-            border: 1.5px dashed var(--line-control);
+            border: var(--border-stroke) dashed var(--line-control);
             border-radius: var(--radius-lg);
             background: var(--bg);
             text-align: center;
@@ -601,7 +583,7 @@
           }
         </style>
       </helmet>
-      <div onKeyDown="{{onKey}}" tabindex="-1" class="app-shell src-shell">
+      <div onKeyDown="{{onKey}}" tabindex="-1" class="app-shell">
         <x-import
           component-from-global-scope="Luminescence.Rail"
           dc-props="{{railProps}}"

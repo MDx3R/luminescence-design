@@ -75,7 +75,7 @@
                 h("span", { className: "sidebar-title" }, "ML-курсовая"),
                 h(L.Icon, { name: "chevron-down", size: 12 }),
                 h(L.IconButton, { icon: "sliders-horizontal", label: "Настройки папки" }),
-                h(L.IconButton, { icon: "search", label: "Поиск" })
+                h(L.IconButton, { icon: "search", label: "Поиск" }),
               ),
               banner: h(L.Sidebar.Banner, {
                 icon: h(L.StatusIndicator, { status: "working", decorative: true }),
@@ -86,7 +86,7 @@
                 { role: "tablist", "aria-label": "Зоны папки" },
                 zoneTab("agents", "Агенты", false),
                 zoneTab("chat", "Чаты", true),
-                zoneTab("document", "Документы", false)
+                zoneTab("document", "Документы", false),
               ),
             },
             h("hr", { className: "divider" }),
@@ -97,8 +97,8 @@
               h(
                 L.IconButton,
                 { size: "sm", label: "Новый чат" },
-                h(L.Icon, { name: "plus", size: 16 })
-              )
+                h(L.Icon, { name: "plus", size: 16 }),
+              ),
             ),
             h(
               "div",
@@ -111,7 +111,7 @@
                   active: true,
                   title: "Обзор источников",
                   trailing: h(L.StatusIndicator, { status: "working", label: "Работает" }),
-                })
+                }),
               ),
               h("div", { className: "sidebar-group" }, "Сегодня"),
               h(
@@ -121,26 +121,18 @@
                 h(
                   "button",
                   { className: "picker-pin", type: "button", "aria-label": "Закрепить" },
-                  h(L.Icon, { name: "pin", size: 16 })
+                  h(L.Icon, { name: "pin", size: 16 }),
                 ),
                 h(
                   "button",
                   { className: "picker-dots", type: "button", "aria-label": "Действия" },
-                  h(L.Icon, { name: "ellipsis", size: 16 })
-                )
+                  h(L.Icon, { name: "ellipsis", size: 16 }),
+                ),
               ),
-              h(
-                "div",
-                { className: "picker-frow" },
-                h(L.ListRow, { title: "План введения" })
-              ),
-              h(
-                "div",
-                { className: "picker-frow" },
-                h(L.ListRow, { title: "Сравнение метрик" })
-              ),
-              h("button", { className: "sidebar-more", type: "button" }, "Ещё 4")
-            )
+              h("div", { className: "picker-frow" }, h(L.ListRow, { title: "План введения" })),
+              h("div", { className: "picker-frow" }, h(L.ListRow, { title: "Сравнение метрик" })),
+              h("button", { className: "sidebar-more", type: "button" }, "Ещё 4"),
+            ),
           ),
           "folder-documents": h(
             L.Sidebar,
@@ -152,14 +144,14 @@
                 h(L.Tile, { size: "sm", tone: "accent", "aria-hidden": "true" }, "M"),
                 h("span", { className: "sidebar-title" }, "ML-курсовая"),
                 h(L.Icon, { name: "chevron-down", size: 12 }),
-                h(L.IconButton, { icon: "search", label: "Поиск" })
+                h(L.IconButton, { icon: "search", label: "Поиск" }),
               ),
               zones: h(
                 L.Sidebar.Zones,
                 { role: "tablist", "aria-label": "Зоны папки" },
                 zoneTab("agents", "Агенты", false),
                 zoneTab("chat", "Чаты", false),
-                zoneTab("document", "Документы", true)
+                zoneTab("document", "Документы", true),
               ),
             },
             h("hr", { className: "divider" }),
@@ -170,8 +162,8 @@
               h(
                 L.IconButton,
                 { size: "sm", label: "Новый документ" },
-                h(L.Icon, { name: "plus", size: 16 })
-              )
+                h(L.Icon, { name: "plus", size: 16 }),
+              ),
             ),
             h(
               "div",
@@ -179,8 +171,8 @@
               h("div", { className: "sidebar-group" }, "Главы"),
               docRow("Глава 1. Обзор литературы.md", true),
               docRow("Глава 2. Методология.md", false),
-              docRow("Заключение.md", false)
-            )
+              docRow("Заключение.md", false),
+            ),
           ),
           "loose-chats": h(
             L.Sidebar,
@@ -192,11 +184,11 @@
                 h(
                   "span",
                   { className: "picker-loose", "aria-hidden": "true" },
-                  h(L.Icon, { name: "chat", size: 12 })
+                  h(L.Icon, { name: "chat", size: 12 }),
                 ),
                 h("span", { className: "sidebar-title" }, "Без папки"),
                 h(L.Icon, { name: "chevron-down", size: 12 }),
-                h(L.IconButton, { icon: "plus", label: "Новый чат" })
+                h(L.IconButton, { icon: "plus", label: "Новый чат" }),
               ),
             },
             h(
@@ -206,8 +198,8 @@
               h(L.ListRow, { active: true, title: "Как оформить список литературы" }),
               h("div", { className: "sidebar-group" }, "Сегодня"),
               h(L.ListRow, { title: "Перевод аннотации на английский" }),
-              h(L.ListRow, { title: "Подбор формулы для F1-меры" })
-            )
+              h(L.ListRow, { title: "Подбор формулы для F1-меры" }),
+            ),
           ),
           sources: h(
             L.Sidebar,
@@ -217,7 +209,7 @@
                 L.Sidebar.Head,
                 null,
                 h("span", { className: "sidebar-title" }, "Источники"),
-                h(L.IconButton, { icon: "search", label: "Поиск" })
+                h(L.IconButton, { icon: "search", label: "Поиск" }),
               ),
               zones: h(
                 L.Sidebar.Zones,
@@ -225,7 +217,7 @@
                 zoneTab("sources", "Области", true),
                 zoneTab("tag", "Теги", false),
                 zoneTab("database", "Базы знаний", false),
-                zoneTab("document", "Все источники", false)
+                zoneTab("document", "Все источники", false),
               ),
             },
             h("hr", { className: "divider" }),
@@ -236,16 +228,16 @@
               h(
                 L.IconButton,
                 { size: "sm", label: "Новая область" },
-                h(L.Icon, { name: "plus", size: 16 })
-              )
+                h(L.Icon, { name: "plus", size: 16 }),
+              ),
             ),
             h(
               "div",
               { className: "sidebar-list" },
               h(L.ListRow, { active: true, title: "Теория", meta: "14" }),
               h(L.ListRow, { title: "Методика и ГОСТы", meta: "9" }),
-              h(L.ListRow, { title: "Эксперименты", meta: "19" })
-            )
+              h(L.ListRow, { title: "Эксперименты", meta: "19" }),
+            ),
           ),
           "my-agents": h(
             L.Sidebar,
@@ -256,7 +248,7 @@
                 null,
                 h("span", { className: "sidebar-title" }, "Мои агенты"),
                 h(L.IconButton, { icon: "search", label: "Поиск" }),
-                h(L.IconButton, { icon: "plus", label: "Создать агента" })
+                h(L.IconButton, { icon: "plus", label: "Создать агента" }),
               ),
               segmented: h(
                 "div",
@@ -271,7 +263,7 @@
                     { value: "own", icon: "circle-user", ariaLabel: "Свои агенты" },
                     { value: "lib", icon: "sources", ariaLabel: "Из библиотеки" },
                   ],
-                })
+                }),
               ),
               footer: h(L.ListRow, {
                 leading: h(L.Icon, { name: "layout-grid", size: 16 }),
@@ -295,8 +287,8 @@
               h(L.ListRow, {
                 leading: h(L.Tile, { size: "sm", tone: "success", "aria-hidden": "true" }, "К"),
                 title: "Нормоконтролёр",
-              })
-            )
+              }),
+            ),
           ),
         };
 

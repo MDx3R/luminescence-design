@@ -56,9 +56,9 @@
               "span",
               { className: "wh-name" },
               iconEl,
-              h("span", { className: "wh-name-text" }, title)
+              h("span", { className: "wh-name-text" }, title),
             ),
-            statusEl || null
+            statusEl || null,
           );
         }
 
@@ -82,7 +82,11 @@
               "Главы",
               h(L.Icon, { name: "document", size: 18 }),
               "Глава 1. Обзор литературы.md",
-              h("span", { className: "wh-status", title: "Сохранено" }, h(L.Icon, { name: "check", size: 16 }))
+              h(
+                "span",
+                { className: "wh-status", title: "Сохранено" },
+                h(L.Icon, { name: "check", size: 16 }),
+              ),
             ),
             actions: [
               viewSeg(),
@@ -96,13 +100,16 @@
             path: makePath(
               "ML-курсовая",
               h(L.Icon, { name: "chat", size: 18 }),
-              "Обзор источников"
+              "Обзор источников",
             ),
             avatars: h(
               "span",
-              { className: "wh-avatars", "aria-label": "Участники: Редактор и Научный руководитель" },
+              {
+                className: "wh-avatars",
+                "aria-label": "Участники: Редактор и Научный руководитель",
+              },
               h(L.Tile, { size: "xs", tone: "info", "aria-hidden": "true" }, "Р"),
-              h(L.Tile, { size: "xs", tone: "accent", "aria-hidden": "true" }, "Н")
+              h(L.Tile, { size: "xs", tone: "accent", "aria-hidden": "true" }, "Н"),
             ),
             actions: h(L.IconButton, { icon: "panel-right", label: "Настройки чата" }),
           }),
@@ -112,7 +119,7 @@
             path: makePath(
               "Без папки",
               h(L.Icon, { name: "chat", size: 18 }),
-              "Как оформить список литературы"
+              "Как оформить список литературы",
             ),
             actions: h(L.IconButton, { icon: "panel-right", label: "Настройки чата" }),
           }),
@@ -123,7 +130,11 @@
               "Источники",
               h(L.Icon, { name: "document", size: 18 }),
               "Систематический обзор RAG-систем.pdf",
-              h("span", { className: "wh-status", title: "Все правки сохранены" }, h(L.Icon, { name: "check", size: 16 }))
+              h(
+                "span",
+                { className: "wh-status", title: "Все правки сохранены" },
+                h(L.Icon, { name: "check", size: 16 }),
+              ),
             ),
             actions: [
               viewSeg(),
@@ -137,7 +148,11 @@
               "ML-курсовая",
               h(L.Icon, { name: "chat", size: 18 }),
               "Обзор литературы по RAG",
-              h("span", { className: "wh-status", "aria-label": "Ждёт вашего ответа" }, h(L.StatusIndicator, { status: "dot-wait", decorative: true }))
+              h(
+                "span",
+                { className: "wh-status", "aria-label": "Ждёт вашего ответа" },
+                h(L.StatusIndicator, { status: "dot-wait", decorative: true }),
+              ),
             ),
             actions: h(L.IconButton, { icon: "panel-right", label: "Настройки чата" }),
           }),
@@ -148,7 +163,11 @@
               "Мои агенты",
               h(L.Tile, { size: "xs", tone: "accent", "aria-hidden": "true" }, "А"),
               "Аналитик литературы",
-              h("span", { className: "wh-status", title: "Сохранено" }, h(L.Icon, { name: "check", size: 16 }))
+              h(
+                "span",
+                { className: "wh-status", title: "Сохранено" },
+                h(L.Icon, { name: "check", size: 16 }),
+              ),
             ),
             actions: h(L.IconButton, { icon: "ellipsis-vertical", label: "Ещё" }),
           }),

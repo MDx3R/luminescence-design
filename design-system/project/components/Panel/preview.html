@@ -50,8 +50,8 @@
               h(
                 L.IconButton,
                 { size: "sm", label: "Скрыть панель" },
-                h(L.Icon, { name: "close", size: 16 })
-              )
+                h(L.Icon, { name: "close", size: 16 }),
+              ),
             ),
             h(L.Panel.Orchestrator, {
               tile: h(L.Tile, {
@@ -93,8 +93,8 @@
                 historyValue: "compress",
                 paramsOpen: false,
                 params: [],
-              })
-            )
+              }),
+            ),
           ),
           "folder-chat": h(
             L.Panel,
@@ -107,12 +107,12 @@
                 { className: "panel-chat-switch", type: "button" },
                 h(L.Icon, { name: "chat", size: 16 }),
                 h("span", { className: "panel-chat-switch-text" }, "Обзор источников"),
-                h(L.Icon, { name: "chevron-down", size: 12 })
+                h(L.Icon, { name: "chevron-down", size: 12 }),
               ),
               h(
                 L.IconButton,
                 { size: "sm", label: "Сменить чат" },
-                h(L.Icon, { name: "arrow-right-left", size: 16 })
+                h(L.Icon, { name: "arrow-right-left", size: 16 }),
               ),
               h(
                 "button",
@@ -125,19 +125,19 @@
                   "span",
                   { className: "wh-avatars" },
                   h(L.Tile, { size: "xs", tone: "info", "aria-hidden": "true" }, "Р"),
-                  h(L.Tile, { size: "xs", tone: "accent", "aria-hidden": "true" }, "Н")
-                )
+                  h(L.Tile, { size: "xs", tone: "accent", "aria-hidden": "true" }, "Н"),
+                ),
               ),
               h(
                 L.IconButton,
                 { size: "sm", label: "Развернуть" },
-                h(L.Icon, { name: "maximize-2", size: 16 })
+                h(L.Icon, { name: "maximize-2", size: 16 }),
               ),
               h(
                 L.IconButton,
                 { size: "sm", label: "Скрыть панель" },
-                h(L.Icon, { name: "panel-right", size: 16 })
-              )
+                h(L.Icon, { name: "panel-right", size: 16 }),
+              ),
             ),
             h(
               L.Panel.Messages,
@@ -145,7 +145,7 @@
               h(
                 L.Message,
                 { role: "user", compact: true },
-                "Проверь, хватает ли источников в разделе про RAG."
+                "Проверь, хватает ли источников в разделе про RAG.",
               ),
               h(
                 L.Message,
@@ -161,12 +161,12 @@
                     h(
                       L.IconButton,
                       { key: "copy", size: "sm", label: "Копировать" },
-                      h(L.Icon, { name: "copy", size: 16 })
+                      h(L.Icon, { name: "copy", size: 16 }),
                     ),
                     h(
                       L.IconButton,
                       { key: "retry", size: "sm", label: "Повторить" },
-                      h(L.Icon, { name: "rotate-cw", size: 16 })
+                      h(L.Icon, { name: "rotate-cw", size: 16 }),
                     ),
                   ],
                 },
@@ -175,9 +175,9 @@
                   null,
                   "Добавил ссылку на систематический обзор ",
                   h("button", { className: "cite-badge", type: "button" }, "1"),
-                  " и уточнил формулировку."
-                )
-              )
+                  " и уточнил формулировку.",
+                ),
+              ),
             ),
             h(L.Composer, {
               rows: 2,
@@ -187,23 +187,23 @@
                 h(
                   L.IconButton,
                   { key: "attach", size: "sm", label: "Прикрепить" },
-                  h(L.Icon, { name: "paperclip", size: 16 })
+                  h(L.Icon, { name: "paperclip", size: 16 }),
                 ),
                 h(
                   "button",
                   { key: "src", className: "composer-chip is-muted", type: "button" },
                   h(L.Icon, { name: "sources", size: 16 }),
-                  "Все источники"
+                  "Все источники",
                 ),
               ],
               rightActions: h(
                 "button",
                 { className: "composer-chip", type: "button" },
                 "Sonnet 5.5",
-                h(L.Icon, { name: "chevron-down", size: 12 })
+                h(L.Icon, { name: "chevron-down", size: 12 }),
               ),
               onSend: function () {},
-            })
+            }),
           ),
         };
 

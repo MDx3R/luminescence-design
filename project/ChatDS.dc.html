@@ -10,8 +10,11 @@
   <body>
     <x-dc>
       <helmet>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        />
         <style>
           html,
           body {
@@ -61,21 +64,26 @@
       </helmet>
       <div class="app-shell">
         <!-- ТУЛБАР -->
-        <x-import component-from-global-scope="Luminescence.Rail" dc-props="{{railProps}}"></x-import>
+        <x-import
+          component-from-global-scope="Luminescence.Rail"
+          dc-props="{{railProps}}"
+        ></x-import>
 
-        
-
-        <!-- ПРАВАЯ ПАНЕЛЬ: настройки чата -->
-        <sc-if value="{{settingsOpen}}" hint-placeholder-val="{{ true }}">
-          <main class="app-main is-bg">
+        <main class="app-main is-bg">
           <!-- Шапка чата -->
-          <x-import component-from-global-scope="Luminescence.WorkspaceHeader" dc-props="{{headerProps}}"></x-import>
+          <x-import
+            component-from-global-scope="Luminescence.WorkspaceHeader"
+            dc-props="{{headerProps}}"
+          ></x-import>
 
           <!-- Лента сообщений -->
           <div class="chat-scroll">
             <div class="chat-col">
               <sc-for list="{{msgs}}" as="m" hint-placeholder-count="4">
-                <x-import component-from-global-scope="Luminescence.Message" dc-props="{{m.msgProps}}"></x-import>
+                <x-import
+                  component-from-global-scope="Luminescence.Message"
+                  dc-props="{{m.msgProps}}"
+                ></x-import>
               </sc-for>
             </div>
           </div>
@@ -85,28 +93,50 @@
             <div class="chat-dock-inner">
               <!-- «#» упоминание источника -->
               <sc-if value="{{hashOpen}}" hint-placeholder-val="{{ false }}">
-                <x-import component-from-global-scope="Luminescence.SourcePicker" dc-props="{{hashPickerProps}}"></x-import>
+                <x-import
+                  component-from-global-scope="Luminescence.SourcePicker"
+                  dc-props="{{hashPickerProps}}"
+                ></x-import>
               </sc-if>
 
-              <x-import component-from-global-scope="Luminescence.Composer" dc-props="{{composerProps}}"></x-import>
+              <x-import
+                component-from-global-scope="Luminescence.Composer"
+                dc-props="{{composerProps}}"
+              ></x-import>
 
               <!-- Выбор источников (в поле ввода) -->
               <sc-if value="{{pickInComposer}}" hint-placeholder-val="{{ false }}">
-                <x-import component-from-global-scope="Luminescence.SourcePicker" dc-props="{{sourcePickerProps}}"></x-import>
+                <x-import
+                  component-from-global-scope="Luminescence.SourcePicker"
+                  dc-props="{{sourcePickerProps}}"
+                ></x-import>
               </sc-if>
 
               <!-- Выбор оркестратора (в поле ввода) -->
               <sc-if value="{{presetMenuC}}" hint-placeholder-val="{{ false }}">
-                <x-import component-from-global-scope="Luminescence.AgentPicker" dc-props="{{agentPickerProps}}"></x-import>
+                <x-import
+                  component-from-global-scope="Luminescence.AgentPicker"
+                  dc-props="{{agentPickerProps}}"
+                ></x-import>
               </sc-if>
 
               <!-- Выбор модели (в поле ввода) -->
               <sc-if value="{{modelOpen}}" hint-placeholder-val="{{ false }}">
-                <x-import component-from-global-scope="Luminescence.ModelPicker" dc-props="{{modelPickerProps}}"></x-import>
+                <x-import
+                  component-from-global-scope="Luminescence.ModelPicker"
+                  dc-props="{{modelPickerProps}}"
+                ></x-import>
               </sc-if>
             </div>
           </div>
-        </main><x-import component-from-global-scope="Luminescence.Panel" dc-props="{{panelProps}}"></x-import>
+        </main>
+
+        <!-- ПРАВАЯ ПАНЕЛЬ: настройки чата -->
+        <sc-if value="{{settingsOpen}}" hint-placeholder-val="{{ true }}">
+          <x-import
+            component-from-global-scope="Luminescence.Panel"
+            dc-props="{{panelProps}}"
+          ></x-import>
         </sc-if>
       </div>
     </x-dc>
@@ -617,7 +647,7 @@
             placeholder: 'Напишите сообщение или # для источника…',
             mirrorSegments: v.draftSegs.map((sg) => ({ type: sg.cls ? 'source' : undefined, text: sg.t })),
             leftActions: [
-              h(L.IconButton, { key: 'att', size: 'sm', icon: 'paperclip', label: 'Прикрепить файл', tip: 'Прикрепить файл', tipPos: 't' }),
+              h(L.IconButton, { key: 'att', icon: 'paperclip', label: 'Прикрепить файл', tip: 'Прикрепить файл', tipPos: 't' }),
               h(
                 'button',
                 {
@@ -660,12 +690,12 @@
                   'data-tip': 'Выбрать модель'
                 },
                 v.isAuto
-                  ? h('svg', { width: 16, height: 16, viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d: 'M14.2 2.7Q13.9 10.7 20.2 12.9Q13.4 13.7 8.9 20.1Q10.2 12.8 5.4 9.8Q11.0 9.6 14.2 2.7Z', fill: 'currentColor' }))
+                  ? h(L.Icon, { name: 'quick-actions', size: 'md' })
                   : null,
                 h('span', null, v.modelLabel),
                 h(L.Icon, { name: 'chevron-down', size: 12 })
               ),
-              h(L.IconButton, { key: 'voice', size: 'sm', icon: 'mic', label: v.voiceTip, tip: v.voiceTip, tipPos: 't', active: !!v.voiceOn, onClick: v.toggleVoice })
+              h(L.IconButton, { key: 'voice', icon: 'mic', label: v.voiceTip, tip: v.voiceTip, tipPos: 't', active: !!v.voiceOn, onClick: v.toggleVoice })
             ],
             onSend: () => {},
             sendLabel: 'Отправить',
