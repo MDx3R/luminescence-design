@@ -2302,27 +2302,16 @@
           const railProps = {
             shell: true,
             ariaLabel: 'Основные разделы',
-            children: [
-              h(L.IconButton, { key: 'home', size: 'toolbar', label: 'Главная', tip: 'Главная', tipPos: 'r', 'aria-pressed': 'false' }, h('span', { className: 'rail-logo', 'aria-hidden': 'true' })),
-              h(L.IconButton, {
-                key: 'folders',
-                size: 'toolbar',
-                icon: sb.sideOpen ? 'folder-open' : 'folder',
-                active: sb.sideOpen,
-                className: 'rail-nav-btn',
-                tip: sb.foldersTip,
-                tipPos: 'r',
-                label: 'Папки и чаты',
-                'aria-pressed': String(!!sb.sideOpen),
-                onClick: sb.toggleSide
-              }, sb.navDot ? h('span', { className: 'rail-dot' }) : null),
-              h(L.IconButton, { key: 'agents', size: 'toolbar', icon: 'agents', label: 'Мои агенты', tip: 'Мои агенты', tipPos: 'r' }),
-              h(L.IconButton, { key: 'lib', size: 'toolbar', icon: 'layout-grid', label: 'Библиотека агентов', tip: 'Библиотека агентов', tipPos: 'r' }),
-              h(L.IconButton, { key: 'src', size: 'toolbar', icon: 'sources', label: 'Источники', tip: 'Источники', tipPos: 'r' }),
-              h('div', { key: 'foot', className: 'rail-foot' },
-                h(L.IconButton, { size: 'toolbar', icon: 'settings', label: 'Настройки', tip: 'Настройки', tipPos: 'r' }),
-                h(L.IconButton, { size: 'toolbar', label: 'Аккаунт', tip: 'Аккаунт', tipPos: 'r' }, h(L.Tile, { size: 'sm', className: 'rail-avatar' }, 'Д'))
-              )
+            brand: h(L.IconButton, { size: 'toolbar', label: 'Главная', tip: 'Главная', tipPos: 'r', 'aria-pressed': 'false' }, h('span', { className: 'rail-logo', 'aria-hidden': 'true' })),
+            items: [
+              { id: 'folders', icon: sb.sideOpen ? 'folder-open' : 'folder', active: !!sb.sideOpen, dot: !!sb.navDot, label: 'Папки и чаты', tip: sb.foldersTip, onClick: sb.toggleSide },
+              { id: 'agents', icon: 'agents', label: 'Мои агенты', tip: 'Мои агенты' },
+              { id: 'lib', icon: 'layout-grid', label: 'Библиотека агентов', tip: 'Библиотека агентов' },
+              { id: 'src', icon: 'sources', label: 'Источники', tip: 'Источники' }
+            ],
+            footer: [
+              h(L.IconButton, { key: 'set', size: 'toolbar', icon: 'settings', label: 'Настройки', tip: 'Настройки', tipPos: 'r' }),
+              h(L.IconButton, { key: 'acc', size: 'toolbar', label: 'Аккаунт', tip: 'Аккаунт', tipPos: 'r' }, h(L.Tile, { size: 'sm', className: 'rail-avatar', 'aria-hidden': 'true' }, 'Д'))
             ]
           };
 

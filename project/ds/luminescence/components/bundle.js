@@ -3959,12 +3959,6 @@
                 "div",
                 { key: i, className: "msg-fu" },
                 h("span", { className: "msg-elbow", "aria-hidden": "true" }),
-                h(
-                  "button",
-                  { type: "button", className: "msg-fu-label", onClick: fu.onClick },
-                  fu.label,
-                  renderIconSvg("arrow-right", 12),
-                ),
                 fu.onSave
                   ? h(IconButton, {
                       size: "sm",
@@ -3976,6 +3970,12 @@
                       onClick: fu.onSave,
                     })
                   : null,
+                h(
+                  "button",
+                  { type: "button", className: "msg-fu-label", onClick: fu.onClick },
+                  fu.label,
+                  renderIconSvg("arrow-right", 12),
+                ),
               );
             }),
           )

@@ -3224,26 +3224,16 @@
           const railProps = {
             shell: true,
             ariaLabel: 'Основные разделы',
-            children: [
-              h(L.IconButton, { key: 'home', size: 'toolbar', label: 'Главная', tip: 'Главная', tipPos: 'r', 'aria-pressed': 'false' }, h('span', { className: 'rail-logo', 'aria-hidden': 'true' })),
-              h(L.IconButton, {
-                key: 'folders',
-                size: 'toolbar',
-                icon: sb.sideOpen ? 'folder-open' : 'folder',
-                label: 'Папки и чаты',
-                tip: sb.foldersTip,
-                tipPos: 'r',
-                active: !!sb.sideOpen,
-                'aria-pressed': String(!!sb.sideOpen),
-                onClick: sb.toggleSide
-              }, sb.navDot ? h('span', { className: 'rail-dot', 'aria-hidden': 'true' }) : null),
-              h(L.IconButton, { key: 'agents', size: 'toolbar', icon: 'agents', label: 'Мои агенты', tip: 'Мои агенты', tipPos: 'r' }),
-              h(L.IconButton, { key: 'lib', size: 'toolbar', icon: 'library', label: 'Библиотека агентов', tip: 'Библиотека агентов', tipPos: 'r' }),
-              h(L.IconButton, { key: 'src', size: 'toolbar', icon: 'sources', label: 'Источники', tip: 'Источники', tipPos: 'r' }),
-              h('div', { key: 'foot', className: 'rail-foot' },
-                h(L.IconButton, { size: 'toolbar', icon: 'settings', label: 'Настройки', tip: 'Настройки', tipPos: 'r' }),
-                h(L.IconButton, { size: 'toolbar', label: 'Аккаунт', tip: 'Аккаунт', tipPos: 'r' }, h(L.Tile, { size: 'sm', className: 'rail-avatar', 'aria-hidden': 'true' }, 'Д'))
-              )
+            brand: h(L.IconButton, { size: 'toolbar', label: 'Главная', tip: 'Главная', tipPos: 'r', 'aria-pressed': 'false' }, h('span', { className: 'rail-logo', 'aria-hidden': 'true' })),
+            items: [
+              { id: 'folders', icon: sb.sideOpen ? 'folder-open' : 'folder', active: !!sb.sideOpen, dot: !!sb.navDot, label: 'Папки и чаты', tip: sb.foldersTip, onClick: sb.toggleSide },
+              { id: 'agents', icon: 'agents', label: 'Мои агенты', tip: 'Мои агенты' },
+              { id: 'lib', icon: 'layout-grid', label: 'Библиотека агентов', tip: 'Библиотека агентов' },
+              { id: 'src', icon: 'sources', label: 'Источники', tip: 'Источники' }
+            ],
+            footer: [
+              h(L.IconButton, { key: 'set', size: 'toolbar', icon: 'settings', label: 'Настройки', tip: 'Настройки', tipPos: 'r' }),
+              h(L.IconButton, { key: 'acc', size: 'toolbar', label: 'Аккаунт', tip: 'Аккаунт', tipPos: 'r' }, h(L.Tile, { size: 'sm', className: 'rail-avatar', 'aria-hidden': 'true' }, 'Д'))
             ]
           };
 
@@ -3828,11 +3818,12 @@
                   h('div', { className: 'ed-empty-name' }, out.ca.name),
                   h('div', { className: 'ed-empty-role' }, out.fp.role)
                 )
-              : h('div', { className: 'chat-panel-scroll', 'data-feed': 'true' },
+              : h(L.Panel.Messages, { className: 'chat-panel-scroll', 'data-feed': 'true' },
                   (out.msgs || []).map((m, mi) => {
                     if (m.isUser) {
                       return h(L.Message, {
                         key: mi,
+                        compact: true,
                         role: 'user',
                         children: (m.uparts || []).map((pt, pi) =>
                           pt.isAt ? h('span', { key: pi, className: 'ed-mention', style: { '--fg': pt.hue } }, '@' + pt.t) : pt.t
@@ -3897,6 +3888,7 @@
                       : undefined;
                     return h(L.Message, {
                       key: mi,
+                      compact: true,
                       role: 'assistant',
                       head: headEl,
                       children: bodyNodes,

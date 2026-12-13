@@ -2,6 +2,14 @@
 
 Перечень изменений дизайн системы и макетов Luminescence.
 
+## 2026-12-13.3
+
+- **UI Bugfixes (`Message`, `Agents`, `Edits`, `Home`):**
+  - **`Message` follow-up tree (`bundle.js`):** Moved the save/source icon (`.msg-fu-save`) to the left of the `.msg-fu-label` text (right after `.msg-elbow`) instead of after the trailing arrow.
+  - **`Agents.dc.html` & `Edits.dc.html` Rail:** Migrated `railProps` to canonical `L.Rail` `brand`/`items`/`footer` props so the active `folder-open` icon is no longer overwritten by `rail-dot` children.
+  - **`Edits.dc.html` Right Chat Panel:** Switched the message container to `L.Panel.Messages` with `compact: true` on `L.Message` to match `ChatPanel.dc.html` spacing and layout.
+  - **`Home.dc.html` Attention Rows & News Pill:** Changed `.home-row-what` from `flex: 1 1 0` to `flex: 0 1 auto` so `?` and `!` `StatusIndicator` badges sit immediately after the text just like in `Недавнее`, removed hover `actions` (`Открыть`) so attention rows behave identically to recent rows, tightened `.home-col` gap from `--space-8` to `--space-5`, and positioned `.home-news-pill` out of flow inside `.home-head` so dismissing it causes zero layout shift.
+
 ## 2026-12-13.2
 
 - **State Architecture Simplification (Knowledge Bases, Additive `#Вся библиотека`, Agent-Only `Composer`, Local vs Shared Agents & Canonical 6 Capabilities):**
