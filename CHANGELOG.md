@@ -2,6 +2,24 @@
 
 Changelog for the Luminescence design system and screen artboards.
 
+## 2026-12-13.5
+
+- **Tokens (`design-system/project/tokens.json`):**
+  - Updated `--icon-sm` from `12px` to `14px`.
+  - Unified small-icon stroke tokens (`--stroke-14`: `2.25` → `1.95`, `--stroke-12`: `2.6` → `2`, `--stroke-10`: `3` → `2`) so identical icons keep consistent visual stroke weight across all sizes.
+- **Design System Components (`bundle.css`, `bundle.js`, previews & specs):**
+  - **`Menu`:** Added `variant="wide"` (`.menu-wide`) and inline item descriptions (`item.desc` / `.menu-item-desc`), added `Menu/attach` reference shot and updated `Menu/README.md`.
+  - **`Panel` & `AgentPicker`:** Removed the right-hand `chat-settings` panel (`Panel/preview.html`, `Panel/README.md`, `shots/components/Panel/chat-settings.png`) and removed the `Настройки чата` footer action from `AgentPicker` (`AgentPicker/preview.html`, `AgentPicker/README.md`), keeping `Panel[variant="chat"]` (`folder-chat`) and `Panel.Knowledge`.
+  - **`Icon`, `IconButton`, `Tile`, `Island`:** Upgraded `ICON_SIZE_PX.sm`, `IconButton[size="sm"]`, and `12px` icons (except the `12px` checkmark inside `16px` `Checkbox`) to `14px`; bumped `Tile` `xs`/`sm` icons to `12px`/`14px`; unified all `.island .icon-btn > svg` to `var(--icon-md)` (`16×16`) with `var(--stroke-16)`.
+  - **`Message`:** Styled `.msg-quote` with a flush warm-stone `--line-control` left bar (`overflow: hidden`), moved the follow-up save/source icon inside `.msg-fu-label`, and unified `.cite-badge` + `.msg-source` concentric pill geometry (`box-sizing: border-box`, symmetric padding).
+  - **`Composer` & `SourcePicker`:** Added `.composer-field textarea:focus::placeholder { color: transparent; }` (no box focus highlight, clean caret on click) and forwarded `active`/`onClick` in `SourcePicker[variant="mention"]`.
+  - **`Dialog`:** Reset bottom margin on `<p class="dialog-sub">` (`margin: var(--space-0.5) 0 0`) to eliminate the doubled gap above visibility tabs in `AgentPublish` / `Dialog/agent-publish`.
+  - **Fullscreen Chat Scroll (`.chat-scroll` / `.chat-dock`):** Made `.chat-dock` sticky inside `.chat-scroll` (`position: sticky; bottom: 0; margin-top: auto`) so fullscreen chat scrollbars reach the bottom of the viewport while keeping `Panel[variant="chat"]` side-panel scroll unchanged.
+- **Screen Artboards (`project/*.dc.html`):**
+  - **`Home.dc.html`:** Wired paperclip to `Menu[variant="wide"]` below `Composer`, upgraded Folder/Agent selectors to full `FolderPicker`/`AgentPicker`, unified `#` source mention autocomplete (`SourcePicker[variant="mention"]` with `book` icon inside `Tile[md]` for `Вся библиотека`), and removed `autoFocus: true` from `Composer`.
+  - **`ChatDS.dc.html`, `Ask.dc.html`, `Confirm.dc.html`, `ChatPanel.dc.html`:** Removed chat-settings right panel from `ChatDS`/`ChatPanel`, moved `.chat-dock` inside `.chat-scroll` for fullscreen chats.
+  - **`Agents.dc.html` & `MyAgents.dc.html`:** Widened agent permission `SegmentedControl` (`.ag-perm-seg`, `.ma-perm-seg`) to `var(--sidebar-w)` (`280px`), removed `папка + N док.` knowledge count meta, replaced bottom red `Очистить память` button with a header `trash-2` `IconButton`, centered row `×` buttons, added inline 2-line `Показать полностью` / `Свернуть` toggle with a long memory note case, and made the manual-memory `+` button interactive (`--ink` when active).
+
 ## 2026-12-13.4
 
 - **`Message/preview.html` (`ready` shot):** Replaced nested `<button class="cite-badge">` (`L.Citation`) inside `<button class="chip msg-source">` with `<span class="cite-badge">` (matching all artboards) so HTML5 no longer auto-closes the outer source button and leaves empty white pills in `shots/components/Message/ready.png`.

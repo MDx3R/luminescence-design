@@ -14,7 +14,7 @@
   - Уровни оглавления: `tocLevel: 1` (`is-medium`), `tocLevel: 2` (`.menu-toc-h2`, `padding-left: var(--space-5)` 20px), `tocLevel: 3` (`.menu-toc-h3`, `padding-left: var(--space-8)` 32px).
   - Опасный пункт (`danger: true`): `.row.is-danger` — текст и иконка `var(--danger)` (`#C2410C`).
   - Активный пункт (`.menu .row.is-on`): фон `var(--selected)`, `.row-title` `font-weight: var(--weight-medium)`.
-- **Варианты:** `commands`, `account`, `toc` (+ вложенные flyout-меню фильтра/сортировки).
+- **Варианты:** `commands`, `account`, `toc`, `attach` (`variant="wide"`, полная ширина композера `max-width: var(--column-w)`, однострочное пояснение `item.desc` + шорткат `item.kbd`; открывается **под** `Composer` на Главной и **над** `Composer` на экранах чата) (+ вложенные flyout-меню фильтра/сортировки).
 - **Инварианты:** в одном меню не смешиваются чекбоксы и команды навигации; опасное действие («Удалить») всегда отделено сверху `.divider` и стоит последним.
 - **Текущие расхождения (drifts):**
   1. `bundle.js:1530–1531`: заголовок группы в `Menu` использует `.sidebar-section` вместо `.picker-group`, хотя стили у них общие (`bundle.css:1251–1258`).

@@ -253,7 +253,7 @@
             field-sizing: content;
           }
           .ma-perm-seg {
-            flex: 0 0 calc(var(--popover-w) - var(--space-6));
+            flex: 0 0 var(--sidebar-w);
           }
           .ma-agent-role-text {
             padding: var(--space-0\.5) 0;
@@ -2814,7 +2814,6 @@
           };
           const agentKnowledgeProps = {
             title: 'Где агент ищет',
-            meta: v.agp.reach,
             folderDocs: true,
             sources: (v.agp.srcs || []).map((sx) => ({
               isBase: !!sx.isBase,

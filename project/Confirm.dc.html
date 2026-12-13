@@ -57,24 +57,24 @@
                 dc-props="{{assistantMsgProps}}"
               ></x-import>
             </div>
-          </div>
 
-          <div class="chat-dock">
-            <div class="chat-dock-inner">
-              <!-- ЗАПРОС РАЗРЕШЕНИЯ -->
-              <sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
-                <x-import
-                  component-from-global-scope="Luminescence.Permission"
-                  dc-props="{{permProps}}"
-                ></x-import>
-              </sc-if>
+            <div class="chat-dock">
+              <div class="chat-dock-inner">
+                <!-- ЗАПРОС РАЗРЕШЕНИЯ -->
+                <sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
+                  <x-import
+                    component-from-global-scope="Luminescence.Permission"
+                    dc-props="{{permProps}}"
+                  ></x-import>
+                </sc-if>
 
-              <sc-if value="{{free}}" hint-placeholder-val="{{ false }}">
-                <x-import
-                  component-from-global-scope="Luminescence.Composer"
-                  dc-props="{{composerProps}}"
-                ></x-import>
-              </sc-if>
+                <sc-if value="{{free}}" hint-placeholder-val="{{ false }}">
+                  <x-import
+                    component-from-global-scope="Luminescence.Composer"
+                    dc-props="{{composerProps}}"
+                  ></x-import>
+                </sc-if>
+              </div>
             </div>
           </div>
         </main>

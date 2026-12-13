@@ -86,50 +86,42 @@
                 ></x-import>
               </sc-for>
             </div>
-          </div>
 
-          <!-- Поле ввода -->
-          <div class="chat-dock">
-            <div class="chat-dock-inner">
-              <!-- «#» упоминание источника -->
-              <sc-if value="{{hashOpen}}" hint-placeholder-val="{{ false }}">
+            <!-- Поле ввода -->
+            <div class="chat-dock">
+              <div class="chat-dock-inner">
+                <!-- «#» упоминание источника -->
+                <sc-if value="{{hashOpen}}" hint-placeholder-val="{{ false }}">
+                  <x-import
+                    component-from-global-scope="Luminescence.SourcePicker"
+                    dc-props="{{hashPickerProps}}"
+                  ></x-import>
+                </sc-if>
+
                 <x-import
-                  component-from-global-scope="Luminescence.SourcePicker"
-                  dc-props="{{hashPickerProps}}"
+                  component-from-global-scope="Luminescence.Composer"
+                  dc-props="{{composerProps}}"
                 ></x-import>
-              </sc-if>
 
-              <x-import
-                component-from-global-scope="Luminescence.Composer"
-                dc-props="{{composerProps}}"
-              ></x-import>
+                <!-- Выбор источников (в поле ввода) -->
+                <sc-if value="{{pickInComposer}}" hint-placeholder-val="{{ false }}">
+                  <x-import
+                    component-from-global-scope="Luminescence.SourcePicker"
+                    dc-props="{{sourcePickerProps}}"
+                  ></x-import>
+                </sc-if>
 
-              <!-- Выбор источников (в поле ввода) -->
-              <sc-if value="{{pickInComposer}}" hint-placeholder-val="{{ false }}">
-                <x-import
-                  component-from-global-scope="Luminescence.SourcePicker"
-                  dc-props="{{sourcePickerProps}}"
-                ></x-import>
-              </sc-if>
-
-              <!-- Выбор оркестратора (в поле ввода) -->
-              <sc-if value="{{presetMenuC}}" hint-placeholder-val="{{ false }}">
-                <x-import
-                  component-from-global-scope="Luminescence.AgentPicker"
-                  dc-props="{{agentPickerProps}}"
-                ></x-import>
-              </sc-if>
+                <!-- Выбор оркестратора (в поле ввода) -->
+                <sc-if value="{{presetMenuC}}" hint-placeholder-val="{{ false }}">
+                  <x-import
+                    component-from-global-scope="Luminescence.AgentPicker"
+                    dc-props="{{agentPickerProps}}"
+                  ></x-import>
+                </sc-if>
+              </div>
             </div>
           </div>
         </main>
-
-        <!-- ПРАВАЯ ПАНЕЛЬ: настройки чата -->
-        <sc-if value="{{settingsOpen}}" hint-placeholder-val="{{ true }}">
-          <x-import
-            component-from-global-scope="Luminescence.Panel"
-            dc-props="{{panelProps}}"
-          ></x-import>
-        </sc-if>
       </div>
     </x-dc>
     <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
@@ -202,7 +194,7 @@
           const depth = autoM ? 'гибкая' : (st.depth || v.cp.depth);
           const ctx = st.ctxMode || v.cp.ctx;
           const extraMods = [].concat(!autoM && depth !== v.cp.depth ? ['глубина'] : [], ctx !== v.cp.ctx ? ['история'] : []);
-          const mods = (v.cpModified ? v.cpState.replace('Изменено в этом чате: ', '').split(', ') : []).concat(extraMods);
+          const mods = (v.cpModified ? v.cpState.replace('Изменено: ', '').split(', ') : []).concat(extraMods);
           const attachedAll = [
             { name: 'Методичка кафедры.pdf', ext: 'PDF', tone: 'tone-pdf', meta: '42 стр. · добавлен в 13:52', lib: false },
             { name: 'Мой список литературы.docx', ext: 'DOC', tone: 'tone-doc', meta: '3 стр. · добавлен в 14:01', lib: false }
@@ -326,7 +318,7 @@
             presetTipCls: v.presetMenuA ? '' : 'tip tip-b',
             settingsOpen: sOpen,
             settingsCls: sOpen ? 'is-on' : '',
-            settingsTip: sOpen ? 'Скрыть настройки чата' : 'Настройки чата',
+            settingsTip: sOpen ? 'Скрыть настройки агента' : 'Настройки агента',
             toggleSettings: () => this.setState({ settings: !sOpen }),
             openAssistant: () => this.setState({ presetMenu: null, settings: true, sTab: 'model' }),
             cpModified: mods.length > 0,
@@ -373,16 +365,7 @@
             leading: h(L.IconButton, { icon: 'panel-left', label: 'Показать панель', tip: 'Показать панель · Ctrl + \\', tipPos: 'br', 'aria-pressed': 'false' }),
             scope: 'Без папки',
             icon: h(L.Icon, { name: 'chat', size: 'lg' }),
-            title: 'Как оформить список литературы',
-            actions: h(L.IconButton, {
-              icon: 'sliders-horizontal',
-              label: v.settingsTip,
-              tip: v.settingsTip,
-              tipPos: 'bl',
-              active: v.settingsOpen,
-              'aria-pressed': String(v.settingsOpen),
-              onClick: v.toggleSettings
-            })
+            title: 'Как оформить список литературы'
           };
 
           const STEP_ICON = { route: 'route', think: 'lightbulb', src: 'sources', web: 'globe', page: 'document', answer: 'arrow-right' };
@@ -726,13 +709,13 @@
               }))
             })),
             emptyText: 'Ничего не нашлось',
-            footerActions: [{ label: 'Настройки чата', onClick: v.openAssistant }]
+            footerActions: [{ icon: 'layout-grid', label: 'Библиотека агентов' }]
           };
 
           const panelProps = {
             shell: true,
-            ariaLabel: 'Настройки чата',
-            title: 'Настройки чата',
+            ariaLabel: 'Настройки агента',
+            title: 'Настройки агента',
             onClose: v.toggleSettings,
             subhead: [
               h(L.Panel.Orchestrator, {
@@ -757,7 +740,7 @@
               null,
               v.tabModel
                 ? [
-                    h('div', { key: 'st', className: 'panel-section-title' }, 'Модель в этом чате'),
+                    h('div', { key: 'st', className: 'panel-section-title' }, 'Модель'),
                     h(L.ModelConfig, {
                       key: 'mc',
                       panel: true,
@@ -792,22 +775,36 @@
                 : null,
               v.tabKnow
                 ? h(L.Panel.Knowledge, {
-                    title: 'Где чат ищет',
-                    meta: v.pickSummary,
-                    sources: !v.modeLib
+                    title: 'Источники агента',
+                    meta: st.allLib ? 'Вся библиотека' : v.pickSummary,
+                    allLibToggle: {
+                      checked: !!st.allLib,
+                      onChange: () => {
+                        const next = !st.allLib;
+                        this.setState({ allLib: next, srcMode: next ? 'lib' : 'custom' });
+                      },
+                      label: 'Вся библиотека',
+                      sub: 'Искать по всем источникам библиотеки'
+                    },
+                    sources: !st.allLib
                       ? (v.groups || []).flatMap((g) =>
                           (g.all || []).filter((it) => it.on).map((it) => ({
                             isBase: g.id === 'kb',
                             icon: g.id === 'kb' ? 'database' : undefined,
-                            label: g.id === 'tg' ? '#' + it.label : it.label,
+                            ext: g.id !== 'kb' ? (it.ext || 'PDF') : undefined,
+                            tone: g.id === 'kb' ? 'cite' : (it.tone ? it.tone.replace('tone-', '') : 'pdf'),
+                            label: it.label,
                             meta: it.count ? it.count + ' док.' : undefined,
                             onRemove: it.pick
                           }))
                         )
                       : [],
-                    onAdd: v.togglePickPanel,
-                    addLabel: v.pickLabel,
-                    attachedTitle: 'Прикреплено в чат',
+                    emptyText: !st.allLib
+                      ? 'Нет выбранных баз знаний. Подключите ниже или введите # в сообщении.'
+                      : undefined,
+                    onAdd: !st.allLib ? v.togglePickPanel : undefined,
+                    addLabel: 'Добавить источник',
+                    attachedTitle: 'Прикреплённые файлы',
                     attached: (v.attached || []).map((at) => ({
                       ext: at.ext,
                       tone: at.tone.replace('tone-', ''),
@@ -1089,7 +1086,7 @@
             isAuto: model === 'auto',
             cp,
             cpModified: model !== cp.model,
-            cpState: model !== cp.model ? 'Изменено в этом чате: модель' : 'Как у агента',
+            cpState: model !== cp.model ? 'Изменено: модель' : 'По умолчанию',
             cpParams,
             presetOpts,
             presetMenuC: st.presetMenu === 'c',

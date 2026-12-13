@@ -628,26 +628,26 @@
                   ></x-import>
                 </sc-for>
               </div>
-            </div>
 
-            <div class="cp-composer-wrap">
-              <div class="cp-composer-inner">
-                <sc-if value="{{ment.open}}" hint-placeholder-val="{{ false }}">
+              <div class="chat-dock">
+                <div class="cp-composer-inner">
+                  <sc-if value="{{ment.open}}" hint-placeholder-val="{{ false }}">
+                    <x-import
+                      component-from-global-scope="Luminescence.AgentPicker"
+                      dc-props="{{chatMentionPickerProps}}"
+                    ></x-import>
+                  </sc-if>
+                  <sc-if value="{{lp.open}}" hint-placeholder-val="{{ false }}">
+                    <x-import
+                      component-from-global-scope="Luminescence.AgentPicker"
+                      dc-props="{{chatLeadPickerProps}}"
+                    ></x-import>
+                  </sc-if>
                   <x-import
-                    component-from-global-scope="Luminescence.AgentPicker"
-                    dc-props="{{chatMentionPickerProps}}"
+                    component-from-global-scope="Luminescence.Composer"
+                    dc-props="{{chatComposerProps}}"
                   ></x-import>
-                </sc-if>
-                <sc-if value="{{lp.open}}" hint-placeholder-val="{{ false }}">
-                  <x-import
-                    component-from-global-scope="Luminescence.AgentPicker"
-                    dc-props="{{chatLeadPickerProps}}"
-                  ></x-import>
-                </sc-if>
-                <x-import
-                  component-from-global-scope="Luminescence.Composer"
-                  dc-props="{{chatComposerProps}}"
-                ></x-import>
+                </div>
               </div>
             </div>
           </main>
@@ -792,7 +792,6 @@
                       <div class="cp-section">
                         <div class="cp-section-head">
                           <span class="cp-ttl">Источники агента</span>
-                          <span class="num row-meta">{{agp.reach}}</span>
                         </div>
                         <div class="cp-card">
                           <div class="cp-card-row">
@@ -834,7 +833,12 @@
                       <div class="cp-section">
                         <div class="cp-section-head">
                           <span class="cp-ttl">Что агент помнит</span>
-                          <span class="num row-meta">{{agp.memN}}</span>
+                          <sc-if value="{{agp.hasMem}}" hint-placeholder-val="{{ true }}">
+                            <x-import
+                              component-from-global-scope="Luminescence.IconButton"
+                              dc-props="{{agClearMemBtnProps}}"
+                            ></x-import>
+                          </sc-if>
                         </div>
                         <div class="cp-card">
                           <sc-for list="{{agp.mems}}" as="me" hint-placeholder-count="3">
@@ -856,14 +860,6 @@
                             />
                           </div>
                         </div>
-                        <sc-if value="{{agp.hasMem}}" hint-placeholder-val="{{ true }}">
-                          <x-import
-                            component-from-global-scope="Luminescence.Button"
-                            dc-props="{{agClearMemBtnProps}}"
-                          >
-                            Очистить память
-                          </x-import>
-                        </sc-if>
                       </div>
                     </div>
                   </sc-if>
@@ -907,14 +903,6 @@
           <x-import
             component-from-global-scope="Luminescence.Panel"
             dc-props="{{chatPanelProps}}"
-          ></x-import>
-        </sc-if>
-
-        <!-- Настройки чата в полноэкранном режиме -->
-        <sc-if value="{{csPanel}}" hint-placeholder-val="{{ false }}">
-          <x-import
-            component-from-global-scope="Luminescence.Panel"
-            dc-props="{{csPanelProps}}"
           ></x-import>
         </sc-if>
 
@@ -2874,7 +2862,14 @@
             params: agp.fine.map((f) => ({ label: f.l, value: f.v, onChange: f.on }))
           };
           const agMemSwitchProps = { checked: !!agp.memOn, ariaLabel: 'Помнить между чатами', onChange: agp.toggleMem };
-          const agClearMemBtnProps = { variant: 'danger', size: 'sm', onClick: agp.clearMem };
+          const agClearMemBtnProps = {
+            size: 'sm',
+            icon: 'trash-2',
+            label: 'Очистить память',
+            tip: 'Очистить память',
+            tipPos: 'bl',
+            onClick: agp.clearMem
+          };
           const agIslandProps = {
             className: 'cp-bottom-island',
             children: [

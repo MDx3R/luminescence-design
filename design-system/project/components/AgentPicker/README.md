@@ -7,7 +7,7 @@
 - **Маппинг на Universal `Picker`:** 3 варианта (`picker`, `select`, `mention`).
   - `header`: `.picker-search` (только в `variant="picker"` при переданном `onQueryChange`).
   - `content`: `.picker-body` (опционально `.is-scroll`, `max-height: calc(var(--row-h) * 7)`) → `Picker.Group` + `PickerRow` (`leading`: строго **`Tile size="md"` (`24×24px`)** во всех вариантах; `body`: `name` + опциональный `sub`; `trailing`: `check` 12px `.picker-check` цвета `--accent`).
-  - `footer`: `.picker-foot.is-stack` (1–2 `ListRow`: «Библиотека агентов», «Настройки чата») **или** `.picker-kbd-foot` (в `mention`: `Kbd Enter` + `Kbd Esc`).
+  - `footer`: `.picker-foot.is-stack` (`ListRow`: «Библиотека агентов») **или** `.picker-kbd-foot` (в `mention`: `Kbd Enter` + `Kbd Esc`).
 - **Токенная геометрия:**
   - `variant="picker"` (оркестратор папки/чата): ширина `var(--panel-w)` (`340px`). `PickerRow`: `padding: var(--space-1.5) var(--space-2)`, `gap: var(--space-2.5)`.
   - `variant="select"` (смена оркестратора): ширина `var(--sidebar-w)` (`280px`), `PickerRow` (`Tile size="md"`, `padding: var(--space-1.5) var(--space-2)`, `gap: var(--space-2.5)`).

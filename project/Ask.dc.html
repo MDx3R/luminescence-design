@@ -81,23 +81,23 @@
                 </x-import>
               </sc-if>
             </div>
-          </div>
 
-          <div class="chat-dock">
-            <div class="chat-dock-inner">
-              <sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
-                <x-import
-                  component-from-global-scope="Luminescence.Ask"
-                  dc-props="{{askProps}}"
-                ></x-import>
-              </sc-if>
+            <div class="chat-dock">
+              <div class="chat-dock-inner">
+                <sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
+                  <x-import
+                    component-from-global-scope="Luminescence.Ask"
+                    dc-props="{{askProps}}"
+                  ></x-import>
+                </sc-if>
 
-              <sc-if value="{{free}}" hint-placeholder-val="{{ false }}">
-                <x-import
-                  component-from-global-scope="Luminescence.Composer"
-                  dc-props="{{composerProps}}"
-                ></x-import>
-              </sc-if>
+                <sc-if value="{{free}}" hint-placeholder-val="{{ false }}">
+                  <x-import
+                    component-from-global-scope="Luminescence.Composer"
+                    dc-props="{{composerProps}}"
+                  ></x-import>
+                </sc-if>
+              </div>
             </div>
           </div>
         </main>

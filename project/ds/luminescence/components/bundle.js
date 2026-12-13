@@ -570,7 +570,7 @@
     },
   };
 
-  const ICON_SIZE_PX = { xs: 10, sm: 12, md: 16, lg: 18 };
+  const ICON_SIZE_PX = { xs: 10, sm: 14, md: 16, lg: 18 };
   const ICON_WRAP_CLASS = { sm: "ico-sm", md: "ico-md", lg: "ico-lg" };
   const STROKE_VAR = {
     10: "var(--stroke-10)",
@@ -655,7 +655,7 @@
         content = h("span", { className: "tile-emoji" }, p.emoji);
       } else if (p.icon) {
         const iconPx =
-          size === "xs" ? 10 : size === "sm" ? 12 : size === "lg" || size === "xl" ? 18 : 16;
+          size === "xs" ? 12 : size === "sm" ? 14 : size === "lg" || size === "xl" ? 18 : 16;
         content = renderIconSvg(p.icon, iconPx);
       }
     }
@@ -1007,7 +1007,7 @@
     }
     if (p.label && !dom["aria-label"]) dom["aria-label"] = p.label;
     if (tip) dom["data-tip"] = tip;
-    const iconPx = size === "toolbar" ? 18 : size === "sm" ? 12 : 16;
+    const iconPx = size === "toolbar" ? 18 : size === "sm" ? 14 : 16;
     const content =
       p.children !== undefined
         ? p.children
@@ -1522,8 +1522,16 @@
     const p = props || {};
     const role = p.role || "menu";
     const isListbox = role === "listbox";
-    const cls = cx("pop", "menu", p.className || p["class"]);
-    const dom = pickDom(p, { role: 1, items: 1, header: 1, account: 1, backdrop: 1, onClose: 1 });
+    const cls = cx("pop", "menu", p.variant === "wide" && "menu-wide", p.className || p["class"]);
+    const dom = pickDom(p, {
+      role: 1,
+      variant: 1,
+      items: 1,
+      header: 1,
+      account: 1,
+      backdrop: 1,
+      onClose: 1,
+    });
 
     let acctEl = p.header || null;
     if (!acctEl && p.account) {
@@ -1560,9 +1568,9 @@
       const trailing = item.kbd
         ? h(Kbd, null, item.kbd)
         : item.checked || item.selected
-          ? renderIconSvg("check", 12, { className: "picker-check" })
+          ? renderIconSvg("check", 14, { className: "picker-check" })
           : item.children
-            ? renderIconSvg("chevron-right", 12, { className: "row-meta" })
+            ? renderIconSvg("chevron-right", 14, { className: "row-meta" })
             : null;
       const row = h(ListRow, {
         key: item.id !== undefined ? item.id : idx,
@@ -1575,7 +1583,12 @@
         danger: item.danger,
         disabled: item.disabled,
         leading: leading,
-        title: item.title || item.label,
+        title: item.desc
+          ? [
+              h("span", { key: "t" }, item.title || item.label),
+              h("span", { key: "d", className: "menu-item-desc" }, item.desc),
+            ]
+          : item.title || item.label,
         subtitle: item.sub,
         titleClass: titleCls || undefined,
         meta: item.meta,
@@ -1651,7 +1664,7 @@
               tipPos: "bl",
             })
           : isSingle && bool(p.selected)
-            ? renderIconSvg("check", 12, { className: "picker-check" })
+            ? renderIconSvg("check", 14, { className: "picker-check" })
             : null;
     return h(ListRow, {
       as: isLocked ? "div" : p.as,
@@ -2106,6 +2119,7 @@
                   key: item.id !== undefined ? item.id : ii,
                   selection: isMention ? "none" : "multi",
                   role: isMention ? "option" : "menuitemcheckbox",
+                  active: item.active,
                   checked: item.checked,
                   mixed: item.implied,
                   mixedTip: item.impliedTip,
@@ -2114,7 +2128,7 @@
                   titleClass: item.titleCls,
                   subtitle: item.sub,
                   meta: item.meta,
-                  onClick: item.onToggle || item.onSelect,
+                  onClick: item.onToggle || item.onSelect || item.onClick,
                 });
               }),
             );
@@ -2257,7 +2271,7 @@
         p.allModelsAction
           ? h(ListRow, {
               title: p.allModelsAction.label || "Все модели",
-              trailing: renderIconSvg("chevron-right", 12, { className: "row-meta" }),
+              trailing: renderIconSvg("chevron-right", 14, { className: "row-meta" }),
               onClick: p.allModelsAction.onClick,
             })
           : null,
@@ -2864,7 +2878,7 @@
       d.tile || null,
       d.title ? h("span", { className: "sidebar-title" }, d.title) : null,
       d.status || null,
-      renderIconSvg("chevron-down", 12),
+      renderIconSvg("chevron-down", 14),
       d.children,
     );
   };
@@ -2907,7 +2921,7 @@
             "aria-expanded": String(d.expanded !== false),
             onClick: d.onToggle,
           },
-          renderIconSvg(d.expanded !== false ? "chevron-down" : "chevron-right", 12),
+          renderIconSvg(d.expanded !== false ? "chevron-down" : "chevron-right", 14),
           d.title,
         )
       : d.title
@@ -3089,7 +3103,7 @@
         { className: cx("panel-chat-switch-text", bool(d.placeholder) && "is-placeholder") },
         d.title || d.children,
       ),
-      renderIconSvg("chevron-down", 12),
+      renderIconSvg("chevron-down", 14),
     );
   };
   Panel.Orchestrator = function PanelOrchestrator(p) {
@@ -3114,7 +3128,7 @@
               onClick: d.onClick,
             },
             h("span", { className: "truncate" }, d.name),
-            renderIconSvg("chevron-down", 12),
+            renderIconSvg("chevron-down", 14),
           ),
           h("span", { className: "panel-orchestrator-role" }, d.role || "Оркестратор"),
         ),
@@ -3136,7 +3150,8 @@
     const d = p || {};
     const srcs = d.sources || [];
     const attached = d.attached || [];
-    const hasMainCard = bool(d.folderDocs) || srcs.length > 0;
+    const hasToggle = !!d.allLibToggle;
+    const hasMainCard = hasToggle || bool(d.folderDocs) || srcs.length > 0 || !!d.emptyText;
     return h(
       Frag,
       null,
@@ -3155,6 +3170,18 @@
           ? h(
               "div",
               { className: "know-card" },
+              hasToggle
+                ? h(
+                    "div",
+                    { className: "know-row" },
+                    h(Switch, {
+                      checked: !!d.allLibToggle.checked,
+                      onChange: d.allLibToggle.onChange,
+                      label: d.allLibToggle.label || "Вся библиотека",
+                      sub: d.allLibToggle.sub,
+                    }),
+                  )
+                : null,
               bool(d.folderDocs)
                 ? h(
                     "div",
@@ -3167,7 +3194,7 @@
                         { className: "row-meta ico-sm" },
                         tipProps("Документы своей папки знает всегда", "bl"),
                       ),
-                      renderIconSvg("lock", 12),
+                      renderIconSvg("lock", 14),
                     ),
                   )
                 : null,
@@ -3176,16 +3203,14 @@
                 return h(
                   "div",
                   { key: i, className: "know-row" },
-                  h(Tile, {
-                    size: "md",
-                    tone: sx.tone || (isBase ? "cite" : "tag"),
-                    icon: sx.icon || (isBase ? "database" : "tag"),
-                  }),
-                  h(
-                    "span",
-                    { className: cx("row-title", isBase ? "is-scope" : "is-tag") },
-                    sx.label,
-                  ),
+                  sx.ext
+                    ? h(Tile, { size: "md", ext: true, tone: sx.tone || "pdf" }, sx.ext)
+                    : h(Tile, {
+                        size: "md",
+                        tone: sx.tone || (isBase ? "cite" : "folder"),
+                        icon: sx.icon || (isBase ? "database" : "document"),
+                      }),
+                  h("span", { className: "row-title" }, sx.label),
                   sx.meta ? h("span", { className: "num row-meta" }, sx.meta) : null,
                   sx.onRemove
                     ? h(IconButton, {
@@ -3200,13 +3225,17 @@
                     : null,
                 );
               }),
-            )
-          : null,
-        d.onAdd
-          ? h(
-              Button,
-              { variant: "line", icon: "plus", onClick: d.onAdd },
-              d.addLabel || "Добавить источник",
+              !bool(d.folderDocs) && srcs.length === 0 && d.emptyText
+                ? h("div", { className: "know-empty" }, d.emptyText)
+                : null,
+              d.onAdd
+                ? h(
+                    "button",
+                    { type: "button", className: "know-row know-add-row", onClick: d.onAdd },
+                    renderIconSvg("plus", 16),
+                    h("span", null, d.addLabel || "Добавить источник"),
+                  )
+                : null,
             )
           : null,
       ),
@@ -3456,7 +3485,7 @@
               { tile: !!p.agent.tile, strong: true, onClick: p.agent.onClick },
               p.agent.tile,
               p.agent.name,
-              p.agent.showChevron !== false ? renderIconSvg("chevron-down", 12) : null,
+              p.agent.showChevron !== false ? renderIconSvg("chevron-down", 14) : null,
             )
           : null,
         p.agent ? h(IslandDivider) : null,
@@ -3471,7 +3500,7 @@
           Button,
           { variant: "fill", size: "sm", pill: true, onClick: p.onNextFile },
           p.nextFileLabel || "Следующий файл",
-          renderIconSvg("arrow-right", 12),
+          renderIconSvg("arrow-right", 14),
         ),
       );
     }
@@ -3485,7 +3514,7 @@
             { tile: !!p.agent.tile, strong: true, onClick: p.agent.onClick },
             p.agent.tile,
             p.agent.name,
-            p.agent.showChevron !== false ? renderIconSvg("chevron-down", 12) : null,
+            p.agent.showChevron !== false ? renderIconSvg("chevron-down", 14) : null,
           )
         : null,
       p.agent ? h(IslandDivider) : null,
@@ -3744,7 +3773,7 @@
                   h(
                     "span",
                     { className: "msg-chev", "aria-hidden": "true" },
-                    renderIconSvg("chevron-right", 12),
+                    renderIconSvg("chevron-right", 14),
                   ),
                   h("span", { className: "msg-trace-label" }, p.trace.label),
                   p.trace.meta ? h("span", { className: "msg-trace-meta" }, p.trace.meta) : null,
@@ -3764,9 +3793,9 @@
                     };
                     const stepIcon =
                       typeof st.icon === "string"
-                        ? renderIconSvg(st.icon, 12)
+                        ? renderIconSvg(st.icon, 14)
                         : st.icon ||
-                          (stepToneIcon[st.tone] ? renderIconSvg(stepToneIcon[st.tone], 12) : null);
+                          (stepToneIcon[st.tone] ? renderIconSvg(stepToneIcon[st.tone], 14) : null);
                     return h(
                       "li",
                       { key: i, className: "msg-step" },
@@ -3950,7 +3979,7 @@
                   h(
                     "span",
                     { className: "msg-book is-done", "aria-hidden": "true" },
-                    renderIconSvg("check", 12),
+                    renderIconSvg("check", 14),
                   ),
                   h("span", null, fu.label),
                 );
@@ -3959,22 +3988,20 @@
                 "div",
                 { key: i, className: "msg-fu" },
                 h("span", { className: "msg-elbow", "aria-hidden": "true" }),
-                fu.onSave
-                  ? h(IconButton, {
-                      size: "sm",
-                      className: cx("msg-fu-save", fu.saved && "msg-fu-saved"),
-                      icon: fu.saved ? "check" : "book",
-                      label: fu.saved ? "Сохранено" : "Сохранить в источники",
-                      tip: fu.saveTip,
-                      tipPos: "b",
-                      onClick: fu.onSave,
-                    })
-                  : null,
                 h(
                   "button",
-                  { type: "button", className: "msg-fu-label", onClick: fu.onClick },
+                  {
+                    type: "button",
+                    className: "msg-fu-label",
+                    onClick: fu.onClick || fu.onSave,
+                  },
+                  fu.onSave
+                    ? renderIconSvg(fu.saved ? "check" : "book", 16, {
+                        className: cx("msg-fu-save", fu.saved && "msg-fu-saved"),
+                      })
+                    : null,
                   fu.label,
-                  renderIconSvg("arrow-right", 12),
+                  renderIconSvg("arrow-right", 14),
                 ),
               );
             }),
@@ -4023,10 +4050,10 @@
           h(
             Tile,
             { size: "sm", tone: p.tone || "info", className: "cite-logo" },
-            renderIconSvg(p.sourceType === "web" ? "globe" : "book", 12, {
+            renderIconSvg(p.sourceType === "web" ? "globe" : "book", 14, {
               className: "cite-mark",
             }),
-            renderIconSvg("arrow-up-right", 12, { className: "cite-go" }),
+            renderIconSvg("arrow-up-right", 14, { className: "cite-go" }),
           ),
         ),
       ),
@@ -4159,7 +4186,7 @@
                         h(
                           "span",
                           { className: "fe-chev", "aria-hidden": "true" },
-                          renderIconSvg("chevron-right", 12),
+                          renderIconSvg("chevron-right", 14),
                         ),
                         h(
                           "span",
@@ -4364,7 +4391,7 @@
         h(
           "label",
           { className: "ask-mine" },
-          renderIconSvg("pencil", 12, { className: "ask-pen" }),
+          renderIconSvg("pencil", 14, { className: "ask-pen" }),
           h("textarea", {
             className: "ask-input",
             rows: p.customRows || (p.customValue && p.customValue.length > 60 ? 2 : 1),
@@ -4494,7 +4521,7 @@
         h(
           "label",
           { className: "perm-note" },
-          renderIconSvg("pencil", 12, { className: "perm-pen" }),
+          renderIconSvg("pencil", 14, { className: "perm-pen" }),
           h("textarea", {
             className: "perm-input",
             rows: p.noteRows || (p.noteValue && p.noteValue.length > 60 ? 2 : 1),
@@ -5019,13 +5046,13 @@
               "span",
               { className: "agent-go" },
               p.actionLabel || "Открыть",
-              renderIconSvg("arrow-right", 12),
+              renderIconSvg("arrow-right", 14),
             )
           : h(
               "button",
               { type: "button", className: "agent-go", onClick: p.onAction },
               p.actionLabel || "Открыть",
-              renderIconSvg("arrow-right", 12),
+              renderIconSvg("arrow-right", 14),
             )
         : null;
 
@@ -5052,7 +5079,7 @@
                         { className: "agent-verified lib-official-badge" },
                         tipProps("Официальный агент", "b"),
                       ),
-                      renderIconSvg("shield-check", 12),
+                      renderIconSvg("shield-check", 14),
                     )
                   : null,
               )
@@ -5071,12 +5098,12 @@
           ? h(
               "span",
               Object.assign({ className: "agent-meta-item" }, tipProps(p.toolsTip, "t")),
-              renderIconSvg("pencil", 12),
+              renderIconSvg("pencil", 14),
               p.toolsCount,
             )
           : null,
         p.copiesCount !== undefined
-          ? h("span", { className: "agent-meta-item" }, renderIconSvg("copy", 12), p.copiesCount)
+          ? h("span", { className: "agent-meta-item" }, renderIconSvg("copy", 14), p.copiesCount)
           : null,
         p.freshBadge
           ? h("span", { className: "agent-badge is-fresh lib-fresh-badge" }, p.freshBadge)
@@ -5322,7 +5349,7 @@
                   { className: "row-title" },
                   p.model.name,
                   " ",
-                  renderIconSvg("chevron-down", 12),
+                  renderIconSvg("chevron-down", 14),
                 ),
                 p.model.sub ? h("span", { className: "row-sub" }, p.model.sub) : null,
               ),
@@ -5379,7 +5406,7 @@
                 "aria-expanded": String(!!p.paramsOpen),
                 onClick: p.onToggleParams,
               },
-              renderIconSvg("chevron-right", 12),
+              renderIconSvg("chevron-right", 14),
               "Параметры генерации",
             ),
             p.paramsOpen

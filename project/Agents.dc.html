@@ -89,11 +89,35 @@
             box-sizing: border-box;
           }
           .ag-card-row.is-mem {
-            align-items: flex-start;
             padding: var(--space-2\.5) var(--space-2) var(--space-2\.5) var(--space-3);
           }
+          .ag-card-stack .ag-card-label {
+            flex: 0 0 auto;
+          }
+          .ag-card-row.is-mem .ag-card-label {
+            overflow-wrap: anywhere;
+          }
+          .ag-mem-more {
+            display: inline;
+            border: 0;
+            padding: 0;
+            margin-left: var(--space-1);
+            background: transparent;
+            color: var(--accent-ink);
+            font: inherit;
+            font-size: var(--text-sm);
+            line-height: inherit;
+            cursor: pointer;
+          }
+          .ag-mem-more:hover {
+            text-decoration: underline;
+          }
+          .ag-mem-add.is-ready {
+            color: var(--ink);
+          }
           .ag-card-row.is-input {
-            padding: 0 var(--space-3);
+            gap: var(--space-1\.5);
+            padding: 0 var(--space-3) 0 var(--space-2);
           }
           .ag-card-row.is-perm {
             padding: var(--space-1\.5) var(--space-2) var(--space-1\.5) var(--space-3);
@@ -299,7 +323,7 @@
             background: var(--check-via);
           }
           .ag-perm-seg {
-            flex: 0 0 calc(var(--popover-w) - var(--space-6));
+            flex: 0 0 var(--sidebar-w);
           }
           .ag-island {
             position: absolute;
@@ -1223,15 +1247,31 @@
                       </div>
                     </div>
                     <section class="ag-section">
-                      <div class="ag-section-head is-baseline">
-                        <span class="ag-section-title">Что агент помнит</span
-                        ><span class="row-meta num">{{agp.memN}}</span>
+                      <div class="ag-section-head">
+                        <span class="ag-section-title">Что агент помнит</span>
+                        <sc-if value="{{agp.hasMem}}" hint-placeholder-val="{{ true }}">
+                          <x-import
+                            component-from-global-scope="Luminescence.IconButton"
+                            dc-props="{{agClearMemBtnProps}}"
+                          ></x-import>
+                        </sc-if>
                       </div>
                       <div class="ag-card {{agp.memCardCls}}">
                         <sc-for list="{{agp.mems}}" as="me" hint-placeholder-count="3"
                           ><div class="ag-card-row is-mem">
                             <span class="ag-card-stack"
-                              ><span class="ag-card-label">{{me.t}}</span
+                              ><span class="ag-card-label"
+                                >{{me.displayText}}<sc-if
+                                  value="{{me.isLong}}"
+                                  hint-placeholder-val="{{ false }}"
+                                  ><button
+                                    type="button"
+                                    onClick="{{me.toggleExp}}"
+                                    class="ag-mem-more"
+                                  >
+                                    {{me.moreLabel}}
+                                  </button></sc-if
+                                ></span
                               ><span class="ag-card-sub is-faint">{{me.from}}</span></span
                             ><button
                               type="button"
@@ -1248,8 +1288,8 @@
                         ></sc-for>
                         <div class="ag-card-row is-input">
                           <x-import
-                            component-from-global-scope="Luminescence.Icon"
-                            dc-props="{{plusFaintIconProps}}"
+                            component-from-global-scope="Luminescence.IconButton"
+                            dc-props="{{agMemAddBtnProps}}"
                           ></x-import
                           ><x-import
                             component-from-global-scope="Luminescence.TextInput"
@@ -1257,17 +1297,8 @@
                           ></x-import>
                         </div>
                       </div>
-                      <sc-if value="{{agp.hasMem}}" hint-placeholder-val="{{ true }}"
-                        ><x-import
-                          component-from-global-scope="Luminescence.Button"
-                          dc-props="{{agClearMemBtnProps}}"
-                        >
-                          Очистить память
-                        </x-import></sc-if
-                      >
-                    </section>
-                  </div></sc-if
-                >
+                    </section></div
+                ></sc-if>
 
                 <sc-if value="{{agt_perm}}" hint-placeholder-val="{{ false }}"
                   ><div class="ag-pane">
@@ -1686,7 +1717,8 @@
           auto: true, mem: true, srcs: [{ l: 'Курсовая по RAG', base: true, n: 6 }],
           mems: [MEM('Таблица обзора ведётся в «Заметки к теме», раздел «Литература»', 'из чата «Идеи для методологии» · 30 окт.'),
             MEM('Ссылки оформлять по ГОСТ Р 7.0.5-2008, в квадратных скобках', 'из чата «Выбор темы» · 28 окт.'),
-            MEM('Работы старше 2020 года — только классические, остальное отбрасывать', 'добавлено вручную · 1 нояб.')],
+            MEM('Работы старше 2020 года — только классические, остальное отбрасывать', 'добавлено вручную · 1 нояб.'),
+            MEM('При сравнении систем RAG обязательно фиксировать размер чанка, перекрытие, модель эмбеддингов, метрики Recall@5, MRR и Faithfulness, а также указывать, использовался ли кросс-энкодерный реранкер, на каком открытом или вузовском датасете проводилась оценка качества ответов и какие ограничения воспроизводимости авторы отдельно отметили в выводах статьи', 'из чата «Метрики качества ответов» · 2 нояб.')],
           perms: { search: 'auto', web: 'ask', edit: 'auto', create: 'ask', del: 'ask', code: 'no' } },
         { id: 'nk', name: 'Нормоконтролёр', role: 'Проверяет оформление глав по ГОСТ 7.32 и методичке кафедры.', g: 'shield', h: 2, from: 'Агент папки · создан 30 окт.', ver: 1, model: 'haiku',
           instr: 'Проверяй оформление по ГОСТ 7.32-2017 и методичке кафедры: поля, заголовки, нумерацию рисунков и таблиц, список литературы. Правки предлагай, а не вноси.',
@@ -2232,10 +2264,23 @@
               remove: () => ed({ srcs: a.srcs.filter((_, j) => j !== i) }) })),
             reach: 'папка + ' + a.srcs.reduce((n, x) => n + x.n, 0) + ' док.',
             memOn, memSw: memOn ? 'switch is-on' : 'switch', memCardCls: memOn ? '' : 'is-off', toggleMem: () => ed({ mem: !memOn }, false),
-            mems: a.mems.map((m, i) => ({ ...m, remove: () => { ed({ mems: a.mems.filter((_, j) => j !== i) }, false); this.agFlash('Запись забыта'); } })),
+            mems: a.mems.map((m, i) => {
+              const isLong = m.t.length > 140;
+              const expanded = !!(st.memExp && st.memExp[a.id + ':' + i]);
+              const shortText = isLong ? m.t.slice(0, 108).replace(/\s+\S*$/, '') + '…' : m.t;
+              return {
+                ...m,
+                isLong,
+                displayText: isLong && !expanded ? shortText : m.t,
+                moreLabel: expanded ? 'Свернуть' : 'Показать полностью',
+                toggleExp: () => this.setState({ memExp: { ...(st.memExp || {}), [a.id + ':' + i]: !expanded } }),
+                remove: () => { ed({ mems: a.mems.filter((_, j) => j !== i) }, false); this.agFlash('Запись забыта'); }
+              };
+            }),
             memN: String(a.mems.length), hasMem: a.mems.length > 0,
             clearMem: () => { ed({ mems: [] }, false); this.agFlash('Память агента очищена'); },
             memDraft: st.memDraft || '', onMemDraft: (e) => this.setState({ memDraft: e.target.value }),
+            addMem: () => { const t = (st.memDraft || '').trim(); if (!t) return; ed({ mems: a.mems.concat([{ t, from: 'добавлено вручную · сегодня' }]) }, false); this.setState({ memDraft: '' }); },
             onMemKey: (e) => { const t = (st.memDraft || '').trim(); if (e.key === 'Enter' && t) { ed({ mems: a.mems.concat([{ t, from: 'добавлено вручную · сегодня' }]) }, false); this.setState({ memDraft: '' }); } },
             perms: PERMS.map((p) => ({ name: p.name, gd: p.gd, opts: PERM_OPTS.filter(([k]) => !p.opts || p.opts.includes(k)).map(([k, l]) => { const on = a.perms[p.k] === k;
               return { l, on, cls: on ? 'is-on' : '', pick: () => { if (!a.shared) ed({ perms: { ...a.perms, [p.k]: k } }); } }; }) })),
@@ -2860,7 +2905,6 @@
           };
           const agKnowledgeProps = {
             title: 'Где агент ищет',
-            meta: agp.reach,
             folderDocs: true,
             sources: (agp.srcs || []).map((sx) => ({
               isBase: !!sx.isBase,
@@ -2879,7 +2923,17 @@
           const close16IconProps = { name: 'close', size: 16 };
           const agAddSrcBtnProps = { variant: 'quiet', icon: 'plus', onClick: res.agAddSrc };
           const agMemSwitchProps = { checked: agp.memOn, ariaLabel: 'Помнить между чатами', onChange: agp.toggleMem };
-          const plusFaintIconProps = { name: 'plus', size: 16, style: { stroke: 'var(--faint)' } };
+          const memReady = !!agp.memDraft.trim();
+          const agMemAddBtnProps = {
+            size: 'sm',
+            icon: 'plus',
+            className: memReady ? 'ag-mem-add is-ready' : 'ag-mem-add',
+            disabled: !memReady,
+            label: 'Добавить запись',
+            tip: memReady ? 'Добавить · Enter' : undefined,
+            tipPos: 't',
+            onClick: agp.addMem
+          };
           const agMemInputProps = {
             inline: true,
             value: agp.memDraft,
@@ -2888,7 +2942,14 @@
             placeholder: 'Запомнить вручную…',
             ariaLabel: 'Новая запись памяти'
           };
-          const agClearMemBtnProps = { variant: 'danger', size: 'sm', onClick: agp.clearMem };
+          const agClearMemBtnProps = {
+            size: 'sm',
+            icon: 'trash-2',
+            label: 'Очистить память',
+            tip: 'Очистить память',
+            tipPos: 'bl',
+            onClick: agp.clearMem
+          };
           agp.perms.forEach((pr) => {
             pr.segProps = {
               role: 'radiogroup',
@@ -3230,7 +3291,7 @@
             close16IconProps,
             agAddSrcBtnProps,
             agMemSwitchProps,
-            plusFaintIconProps,
+            agMemAddBtnProps,
             agMemInputProps,
             agClearMemBtnProps,
             agIslandProps,

@@ -29,8 +29,6 @@
   </head>
   <body>
     <div class="showcase-row">
-      <div data-shot="chat-settings"></div>
-
       <div data-shot="folder-chat"></div>
     </div>
     <script>
@@ -40,70 +38,6 @@
         var RD = window.ReactDOM;
 
         var shots = {
-          "chat-settings": h(
-            L.Panel,
-            { ariaLabel: "Настройки чата" },
-            h(
-              L.Panel.Head,
-              null,
-              h("span", { className: "panel-title" }, "Настройки чата"),
-              h(
-                L.IconButton,
-                { size: "sm", label: "Скрыть панель" },
-                h(L.Icon, { name: "close", size: 16 }),
-              ),
-            ),
-            h(L.Panel.Orchestrator, {
-              tile: h(L.Tile, {
-                size: "lg",
-                tone: "accent",
-                icon: "graduation-cap",
-                "aria-hidden": "true",
-              }),
-              name: "Научный руководитель",
-              role: "Оркестратор этого чата",
-            }),
-            h(L.Tabs, {
-              ariaLabel: "Раздел настроек",
-              value: "model",
-              items: [
-                { id: "model", label: "Модель" },
-                { id: "knowledge", label: "Знания" },
-              ],
-            }),
-            h(
-              L.Panel.Body,
-              null,
-              h("div", { className: "panel-section-title" }, "Модель в этом чате"),
-              h(L.ModelConfig, {
-                panel: true,
-                auto: true,
-                autoDesc: "Модель подбирается под каждый запрос",
-                depthOptions: [
-                  { value: "flex", label: "Гибкая" },
-                  { value: "low", label: "Низкая", disabled: true },
-                  { value: "med", label: "Средняя", disabled: true },
-                  { value: "high", label: "Высокая", disabled: true },
-                ],
-                depthValue: "flex",
-                historyOptions: [
-                  { value: "compress", label: "Сжимать" },
-                  { value: "window", label: "Окно" },
-                ],
-                historyValue: "compress",
-                paramsOpen: false,
-                params: [],
-              }),
-              h(L.Panel.Knowledge, {
-                title: "Базы знаний папки",
-                folderDocs: true,
-                sources: [
-                  { isBase: true, label: "Курсовая по RAG", meta: "14" },
-                  { isBase: true, label: "Оформление по ГОСТ", meta: "9" },
-                ],
-              }),
-            ),
-          ),
           "folder-chat": h(
             L.Panel,
             { variant: "chat", ariaLabel: "Чат по папке" },
