@@ -2585,7 +2585,7 @@
             sections: v.srcSecs.map((ss) => ({
               title: ss.title,
               items: ss.items.map((si) => ({
-                tile: h('span', { className: L.cx('tile tile-md', si.tileCls) }, si.lead),
+                tile: h(L.Tile, { size: 'md', className: si.tileCls }, si.lead),
                 name: si.name,
                 titleCls: si.nameCls.includes('is-scope') ? 'is-scope' : si.nameCls.includes('is-tag') ? 'is-tag' : undefined,
                 sub: si.imp ? 'через ' + si.vias.map((vi) => vi.l).join(' ') : undefined,
@@ -2606,7 +2606,7 @@
             className: 'ma-bottom-island',
             ariaLabel: 'Настройки папки',
             children: [
-              h(L.Island.Chip, { key: 'fld', tile: true, strong: true, className: v.moreTipCls, tip: 'Настройки папки', tipPos: 't', ariaLabel: 'Настройки папки ML-курсовая', onClick: v.openFolderSettings }, h(L.Tile, { size: 'sm', tone: 'accent' }, 'M'), 'ML-курсовая'),
+              h(L.Island.Chip, { key: 'fld', tile: true, strong: true, className: v.moreTipCls, tip: 'Настройки папки', tipPos: 't', ariaLabel: 'Настройки папки ML-курсовая', onClick: v.openFolderSettings }, h(L.Tile, { size: 'xs', tone: 'accent' }, 'M'), 'ML-курсовая'),
               h(L.Island.Divider, { key: 'd1' }),
               h(
                 L.Island.Chip,
@@ -2625,7 +2625,7 @@
               h(
                 L.Island.Chip,
                 { key: 'orc', tile: true, active: !!v.presetOpen, className: v.presetTipCls, tip: 'Оркестратор папки · отвечает в чатах, где не выбран свой', tipPos: 't', ariaLabel: 'Оркестратор папки: ' + v.fl.name, 'aria-haspopup': 'menu', 'aria-expanded': String(!!v.presetOpen), onClick: v.togglePreset },
-                tileEl(v.fl.cur, 'sm'),
+                tileEl(v.fl.cur, 'xs'),
                 h('span', { className: 'island-chip-label' }, v.fl.name),
                 h(L.Icon, { name: 'chevron-down', size: 12 })
               ),

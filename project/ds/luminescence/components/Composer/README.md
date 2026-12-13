@@ -1,18 +1,49 @@
 # Composer
 
-Поле сообщения на главной и внизу чата: текст, чипы выбора и круглая отправка.
+> Каноническая спецификация компонента `Luminescence.Composer`. Все токены сверяются с `../../tokens.json`, стили живут в `../bundle.css`, реализация — в `../bundle.js`.
 
-## Состояния
-- Покой. Слева «Прикрепить» и чип источников, на главной ещё короткий чип папки «где создать чат». Справа чип оркестратора, чип модели, микрофон и отправка.
-- Запись заменяет весь композер одной строкой: чипов источников, папки, оркестратора и модели нет. Слева тихая иконка-кнопка с крестиком — отмена, справа такая же с галочкой — готово, за ней обычная отправка. Между ними дорожка на всю свободную ширину и время 12px `--subtle`. Живой расшифровки нет.
-- Решётка. `#` открывает над полем список целых источников. Запрос уже стоит в поле. Enter вставляет название, Esc закрывает список. Ряд — одна строка, как у `@` в правой панели: плитка, имя, справа подпись. Выбранный источник в тексте — пилюля без рамки `#название`, фон `--cite-tint`, текст `--cite`, высота 24px, кегль 16px и обычное начертание, как у текста поля.
-- `@` в тексте — тот же однострочный список, что «Позвать в чат» в правой панели: плитка, имя, роль. Это не диалог оркестратора AgentPicker. Выбранный агент в тексте — пилюля без рамки `@имя`, фон `--accent-tint`, текст `--accent-ink`, высота 24px, кегль 16px и обычное начертание, как у текста поля.
-- В панели чата (`panel`): компактный вариант шириной `--chat-panel-w` (380px) с кнопками прикрепления, выбора источников, модели и отправки.
-- Над полем чата папки, и только пока есть о чём сказать, две отдельные полосы. «Сейчас работают» — кто думает прямо сейчас: плитка, имя, что делает, спиннер 14px `--accent`. Плитка нормоконтролёра `--wait-tint` / `--amber`. Строка пропадает, когда агент закончил. Один и двое остаются такими строками: задача видна сразу, и две строки ещё оставляют место полю. С третьего полоса сжимается в одну: шеврон, стопка из трёх плиток, счёт с падежом (3 агента, 4 агента, 5 агентов, 11 агентов, 22 агента) и один спиннер. Плитки заходят друг на друга на 6px и отделены кольцом 2px цвета `--surface`. Шеврон раскрывает те же строки. В этом шаге остаются и те, кто ещё думает, и те, кто уже закончил: справа знак StatusIndicator в столбце `--status` (20px), и каждый знак стоит по центру этого столбца. «Работает» — спиннер 14px, обод `--spin-border`. «Ждёт вас» — вопрос, «готово» — галочка, «ошибка» — знак на круге. Видно четыре строки, дальше список прокручивается. Высота окна — четыре строки: `--space-3` плюс этот столбец. Полоса прокрутки обычная, справа, шириной `--space-1.5` (6px). Правый отступ строки списка меньше левого на эти 6px. Когда работающих снова двое или один, стопка распадается обратно в строки. Это не список участников: здесь нет «убрать» и «позвать». Если оркестратор позвал другого, у того вторая часть строки начинается с «позвал». «Правки» — файлы, которые уже можно принять или отклонить: точка `--wait` 6px, счёт «2 файла», «Отклонить все» тихой кнопкой и «Принять все» круглой `--ink`. Шеврон раскрывает имена файлов тем же Inter 14px, что и строки списков, и счёт добавленного `--success` и убранного `--danger`. Пока агент ещё пишет файл, файл в эту полосу не попадает: он виден в «Сейчас работают». Разбор правки по месту остаётся на островке документа. Шеврон раскрытия стоит по центру плитки агента или знака документа: колонка агента `--icon-lg`, колонка документа `--icon-md`, знак шеврона `--icon-sm`. У строки файла слева знак документа. Спиннер и кнопки заканчиваются там же, где текст поля: по горизонтали это `--space-4`. Сверху у каждой строки тот же `--space-3`, что над текстом в поле, и такой же запас стоит под последней строкой перед чертой.
+### 1. Назначение и инварианты
+Единое поле ввода сообщений чата (на главной, в основном чате, в узкой правой панели чата папки `380px`). Поддерживает верхние контекстные полосы (работающие агенты, сводка и список правок файлов), ввод текста с инлайн-токенами `#источник` / `@агент`, и режим записи голоса.
+- **Инварианты:**
+  - Карточка ввода всегда на поверхности `--surface` с рамкой `1px solid var(--line-control)`, скруглением `--radius-xl` (`14px`) и тенью `--shadow-hairline`.
+  - В компактном режиме (`.composer-compact`) тулбар `.composer-bar` **не переносится** (`flex-wrap: nowrap`), чип агента обрезается через `text-overflow: ellipsis`, чип модели и разделитель скрываются.
+  - В режиме записи голоса (`recording`) поле ввода и нижний тулбар полностью заменяются однострочной полосой `.composer-rec`.
+  - Семантика: `<label class="composer-field">` допустим **только** если внутри находится реальный `<textarea>`; для статичного предпросмотра `draft` (`<div>`) должен использоваться `<div>`, а не `<label>`.
+  - Кнопки действий в полосе правок — компактные `Button` (`size="sm"` / pill, `26px`) и `IconButton` (`size="sm"`, `26px`); кнопка отправки — круглая `30×30px` (`--control-sm`, `--radius-pill`).
 
-## Правила
-- Рамка 1px `--line-control`, фон `--surface`, радиус `--radius-xl`, тень `--shadow-hairline`. Ширина в основном чате `--column-w`, в правой панели `--chat-panel-w`. Текст 16px / 1.5, плейсхолдер `--faint`.
-- Чип ряда — pill без своей рамки, текст 12px, шеврон `--icon-sm` цвета `--subtle`. Высота чипов источников, оркестратора и модели 28px, короткий чип папки той же высоты. У «Все источники» знак `--cite`, как у выбранной области. Плитки папки и агента одного размера, `--icon-lg`. Микрофон и круглая отправка — `--control-sm`.
-- Отправка — круг `--ink` со знаком `--on-ink`. Микрофон — тихая иконка-кнопка.
-- Иконки записи — те же `--control-sm` без рамки, что и остальные: крестик `--muted`, галочка `--ink`. Дорожка — штрихи `--ink` высотой до `--space-5`, толщина 1.75px, на всю ширину между кнопками.
-- Список `@` и `#` — тот же поповер, что Picker: `--surface`, рамка `--line-strong`, радиус `--radius-lg`, тень `--shadow-pop`. Ширина 400px. Заголовок группы 12px `--faint`. Строка как в Picker: высота `--row-h`, отступ `0` `--space-2`, радиус `--radius-sm`, зазор 10px, под курсором `--selected`. Плитка агента 20px со скруглением `--radius-check`, как в Picker. Плитка типа источника 22px, радиус `--radius-sm`, буква 8.5px. Имя 14px / 1.4. Справа одной подписью 12px роль агента или все области через запятую, точка и теги. Область `--cite`, тег `--tag`. Длинная подпись уходит в многоточие. Подвал `@` и `#` — клавиши Enter и Esc. Страницы и адрес в строке не пишутся.
+### 2. Анатомия (слоты)
+- **Корень:** `.composer` (опционально `.composer-compact`).
+- **Верхние полосы (`bands`, опц.):** один или несколько `.composer-band`, разделённых `border-bottom: 1px solid var(--line)`:
+  - Строка работающего агента (`.row` / `button.row`): `Tile` (`size="xs"`, `18px`) + `.composer-who` (`.composer-nm` + `.composer-task`) + `StatusIndicator` (`status="working"`).
+  - Свёрнутая/раскрытая сводка (`.composer-rsum`): кнопка `.composer-sum` (`Icon` `chevron-right` `12px` + стек плиток `.composer-faces` или точка ожидания + подпись) + справа `StatusIndicator` либо пара `Button` (`variant="quiet"/"fill"`, `size="sm"`).
+  - Список изменённых файлов (`.composer-files`): строки `.row` → кнопка `.composer-frow` (`Icon` `file-text` `16px` + `.composer-frow-path` + `.composer-diff` с `+N`/`−N`) + `.composer-row-actions` (`IconButton` `size="sm"` `check`, `close`).
+- **Поле ввода:** `.composer-field` → `<textarea>` (либо `.composer-mirror-wrap` с `.composer-mirror` + `.composer-mirror-ta` для подсветки токенов `.composer-tok.is-source` / `.is-agent`, либо `.composer-draft`).
+- **Нижний тулбар (`.composer-bar`):**
+  - `leftActions`: `IconButton` (`paperclip`), опционально `.composer-chip` папки (`Tile` `xs` + имя + `chevron-down` `12px`), `.composer-chip` источников (`Icon` `book` `16px` + подпись + `chevron-down` `12px`).
+  - `rightActions` (`.composer-right`, `margin-left: auto`): `.composer-chip` агента + `.divider-v` (`height: var(--icon-md)`) + `.composer-chip.is-auto` модели + `IconButton` (`mic`) + кнопка отправки `.composer-send` (`Icon` `send`).
+- **Режим записи (`.composer-rec`):** `IconButton` (`size="sm"`, `close`) + `.composer-wave` (SVG-волна) + `.composer-time` + `IconButton` (`size="sm"`, `check`, опц.) + `.composer-send` (`send`).
+
+### 3. Геометрия и токены
+- **Контейнер:** `width: 100%` (компактный: `width: var(--chat-panel-w)` = `380px`, `max-width: 100%`), `background: var(--surface)`, `border: 1px solid var(--line-control)`, `border-radius: var(--radius-xl)` (`14px`), `box-shadow: var(--shadow-hairline)`.
+- **Полосы (`.composer-band`):** `padding: var(--space-1.5)` (`6px`), `gap: var(--space-2)` (`8px`), `border-bottom: 1px solid var(--line)`; `.row` / `.composer-rsum`: `min-height: var(--control-sm)` (`30px`), `padding: 0 var(--space-2)` (`8px`).
+- **Поле (`.composer-field`):** `padding: var(--space-3) var(--space-4) var(--space-1)` (`12px 16px 4px`); `textarea`: `font-size: var(--text-base)` (`16px`), `line-height: var(--leading-normal)` (`1.5`), `color: var(--ink)`, placeholder `var(--faint)`.
+- **Инлайн-токены (`.composer-tok`):** `height: var(--tile-24)` (`24px`), `padding: 0 var(--space-2)` (`8px`), `border-radius: var(--radius-pill)`; `.is-source`: `--cite-tint`/`--cite`, `.is-agent`: `--accent-tint`/`--accent-ink`.
+- **Тулбар (`.composer-bar`):** `padding: var(--space-1) var(--space-2) var(--space-2)` (`4px 8px 8px`), `gap: var(--space-1)` (`4px`), `min-height: calc(var(--control-sm) + var(--space-3))` (`42px`).
+- **Чипы тулбара (`.composer-chip`):** `height: var(--control-sm)` (`30px`), `padding: 0 var(--space-2)` (`8px`), `gap: var(--space-1.5)` (`6px`), `border-radius: var(--radius-sm)` (`6px`), `font-size: var(--text-xs)` (`12px`), `line-height: var(--leading-snug)` (`1.35`), hover `var(--hover)`. `.is-auto`: `color: var(--accent-ink)`, `font-weight: var(--weight-medium)`.
+- **Отправка (`.composer-send`):** `width/height: var(--control-sm)` (`30px`), `border-radius: var(--radius-pill)`, `background: var(--ink)`, `color: var(--on-ink)`, `:disabled`: `background: var(--line-check)`.
+- **Запись (`.composer-rec`):** `padding: var(--space-3) var(--space-2)` (`12px 8px`), `gap: var(--space-2)` (`8px`); `.composer-wave`: `height: var(--space-5)` (`20px`); `.composer-time`: `var(--text-xs)` (`12px`), `var(--subtle)`, `tabular-nums`.
+
+### 4. Варианты и состояния
+- `default` (чат), `home` (с чипом папки), `compact` (`380px`), `recording` (голосовой ввод).
+- Полосы: `working-and-edits`, `two-working`, `many-agents` (свёрнуто/раскрыто), `edits-open`.
+- Инлайн-токены: `source-selected` (`#`), `agent-mention` (`@`).
+- Состояния: `sendDisabled`, hover на `.composer-chip` / `button.row`, раскрытие шеврона (`.composer-chev-open` — `rotate(90deg)`).
+
+### 5. Текущие расхождения с реализацией
+1. **Нарушение семантики HTML (`bundle.js:3538`):** `<label className="composer-field">` оборачивает `div.composer-draft`, когда передан `props.draft` (нет form control внутри `<label>`).
+2. **Конфликт размеров на `.composer-send` (`bundle.js:3478, 3549`):** рендерится `IconButton` с `size: "sm"` (`.icon-btn-sm` `26×26px`), но `.composer-send` переопределяет размер на `30×30px` (`--control-sm`).
+3. **Разнобой точки ожидания (`bundle.css:3983`):** `.composer-waitdot` имеет размер `var(--space-2)` (`8px`), тогда как в `FileEdits`/`Ask`/`Permission` — `6px` (`--space-1.5`), а в `StatusIndicator` — `7px` (`--dot-size`).
+4. **Расхождение цветов diff-счётчиков (`bundle.css:4046-4051` vs `3091-3096`):** в `Composer` `.composer-diff-add/del` используют `--diff-add`/`--diff-del`, тогда как в `FileEdits` `.fe-stat.is-add/del` используют `--success`/`--danger`.
+5. **Обход примитивов:** в `Composer/preview.html` спиннер рендерится сырым `<span className="spin">` вместо `StatusIndicator`; верхние полосы (`.composer-band`, `.composer-files`) не имеют структурированного API и собираются вручную в разметке.
+6. **Сломанный hover у `.composer-send` (`bundle.css:635–639` vs `4103–4116`):** как и у `.comment-send`, `.icon-btn:hover` перебивает тёмный фон `--ink` на светлый `--hover` и цвет текста на `--ink`.
+7. **Нецелевой токен `--focus-ring` в `.composer-faces .tile + .tile` (`bundle.css:3999`):** используется `var(--focus-ring)` (`2px`) как толщина кольца разделения стека плиток вместо `--border-accent` (`2px`, `[NEW]`).

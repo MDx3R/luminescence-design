@@ -36,6 +36,8 @@
 
       <div data-shot="source"></div>
 
+      <div data-shot="source-unsaved"></div>
+
       <div data-shot="chat-waiting"></div>
 
       <div data-shot="agent"></div>
@@ -84,7 +86,7 @@
               "Глава 1. Обзор литературы.md",
               h(
                 "span",
-                { className: "wh-status", title: "Сохранено" },
+                { className: "wh-status is-done", title: "Сохранено" },
                 h(L.Icon, { name: "check", size: 16 }),
               ),
             ),
@@ -128,11 +130,29 @@
             leading: h(L.IconButton, { icon: "panel-left", label: "Скрыть панель" }),
             path: makePath(
               "Источники",
-              h(L.Icon, { name: "document", size: 18 }),
+              h(L.Tile, { size: "xs", tone: "pdf", "aria-hidden": "true" }, "P"),
               "Систематический обзор RAG-систем.pdf",
               h(
                 "span",
-                { className: "wh-status", title: "Все правки сохранены" },
+                { className: "wh-status is-done", title: "Все правки сохранены" },
+                h(L.Icon, { name: "check", size: 16 }),
+              ),
+            ),
+            actions: [
+              viewSeg(),
+              h(L.IconButton, { key: "toc", icon: "list", label: "Оглавление" }),
+            ],
+          }),
+          "source-unsaved": h(L.WorkspaceHeader, {
+            ariaLabel: "Систематический обзор RAG-систем.pdf",
+            leading: h(L.IconButton, { icon: "panel-left", label: "Скрыть панель" }),
+            path: makePath(
+              "Источники",
+              h(L.Tile, { size: "xs", tone: "pdf", "aria-hidden": "true" }, "P"),
+              "Систематический обзор RAG-систем.pdf",
+              h(
+                "span",
+                { className: "wh-status", title: "Есть несохранённые правки" },
                 h(L.Icon, { name: "check", size: 16 }),
               ),
             ),
@@ -165,7 +185,7 @@
               "Аналитик литературы",
               h(
                 "span",
-                { className: "wh-status", title: "Сохранено" },
+                { className: "wh-status is-done", title: "Сохранено" },
                 h(L.Icon, { name: "check", size: 16 }),
               ),
             ),

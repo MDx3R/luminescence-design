@@ -2,6 +2,29 @@
 
 Перечень изменений дизайн системы и макетов Luminescence.
 
+## 2026-12-13
+
+- **UI Kit Component Specifications, Universal `Picker`, `Tile.ext`, `Chip`, `Activity` & Artboard Migration:**
+  - **Tokens & Documentation (`tokens.json`, `design-system/project/README.md`, 47 `components/*/README.md`):**
+    - Added canonical tokens: `--icon-xs` (`10px`), `--text-4xs` (`7px`), `--palette-w` (`640px`), `--radius-2xs` (`2px`), `--border-accent` (`2px`), and `type.families.math` (`--font-math`).
+    - Updated `ui-title` (`16px` -> `14px`) and `info` / `info-tint` descriptions to match canonical 14px headers and `StatusIndicator[new/unread]` blue 7px dot.
+    - Added per-component `README.md` specifications across all 47 canonical component folders (including `components/Picker/README.md` + `preview.html`).
+  - **Universal `Picker` + `PickerRow` + `Picker.Group` (`bundle.js`, `bundle.css`, `Picker/preview.html`):**
+    - Implemented and exported `Luminescence.Picker`, `Luminescence.PickerRow` (`Picker.Row`), and `Picker.Group` with fixed compact layout, unified `padding: var(--space-1.5)` across `header`/`content`/`footer`, full-bleed `1px solid var(--line)` dividers, and content-edge `PickerRow` padding (`padding: var(--space-1.5) var(--space-2)`, `gap: var(--space-2.5)` for 2-line/`tile-md` rows).
+    - Composed `FolderPicker`, `AgentPicker`, `SourcePicker`, `ModelPicker`, and `Participants` on top of `Picker` + `PickerRow` + `Picker.Group`; fixed `AgentPicker` row padding and `.row.is-on > .icon.picker-check` (`--accent`) specificity; unified `IconPicker` width (`280px`), `AgentPicker`/`Participants` (`340px`), `CommandPalette`/`Dialog wide` (`--palette-w` `640px`), and `.picker-group` contrast (`--subtle`, `--weight-medium`).
+  - **Primitives, Shell & Composites (`bundle.js`, `bundle.css`, `Activity/preview.html`):**
+    - Fixed `Tile.ext` sizing (`--text-4xs` `7px` in `xs`/`sm` and `.ext-4` in `md`, `--text-3xs` `8.5px` in `md`, `--text-tile-sm` `11px` in `lg`, `letter-spacing: -0.02em`) with automatic 2–4 character extension detection.
+    - Unified `Chip` (`scope`/`mention`/`tag`) to `height: var(--tile-24)` (`24px`) and `padding: 0 var(--space-2)` with `.has-leading`/`.has-close` modifiers.
+    - Fixed `ListRow` hover-hiding for `.status-done`/`.status-dot`, `Button`/`IconButton` `:not(:disabled)` and hover/active states, `Kbd` `inline-flex`, `Tooltip` `role="tooltip"`/`.tip-bl`, `SegmentedControl` `.seg.is-auto` cascade, `Sidebar` padding/group contrast, `WorkspaceHeader`/`Panel` `--line` borders and `Panel` scroll/width, `EditingIsland` `--weight-bold`/`--selected`/`--font-math`, `ReviewIsland` `26px` `Button[variant="fill"]` and `12px` icon, `Composer`/`Comment` send hover and `<label>` semantics, `Document` `.doc-lv` reset, `Ask`/`Permission` `12px` icon, and added full-bleed `1px solid var(--line)` header/footer dividers in `Dialog[variant="folder-settings"]`.
+    - Fixed `Activity` month-column alignment via computed `--act-weeks` (`W = Math.ceil(cells.length / 7)`), normalized `months` array, tail-label overflow guard (`w > W - 3`), `role="img"`, and `--radius-2xs` cells (`Activity/preview.html` synced to 39 weeks).
+  - **Artboard Cleanup (`Sources`, `Home`, `Edits`, `MyAgents`, `ChatPanel`, `Profile`, `AgentPublish`):**
+    - Migrated `Sources.dc.html` area pill (`Теория`) to `Chip[variant="mention"]`, source rows to `ListRow` + `actions` + `Tile[ext]` + `trailing` `StatusIndicator`, and `Sources` `WorkspaceHeader` icon (`WorkspaceHeader/source` & `Sources.dc.html`) to `Tile[size="xs"]` with first-letter extension (`P`, `D`, `X`, etc.) + canonical `.wh-status.is-done` (`--success` green for saved, `--subtle` muted for unsaved, added `WorkspaceHeader/source-unsaved` shot); moved `Home.dc.html` `StatusIndicator` to `trailing`; aligned `Tile` sizes and `.ico-md` wrappers across `Edits`, `MyAgents`, `ChatPanel`, `Profile`, and `AgentPublish`.
+    - Fixed `.gut` vertical margin bar alignment inside bullet lists (`Edits.dc.html` & `bundle.css` `.doc ul li > .gut`) so the purple gutter sits cleanly in the left margin aligned with paragraphs.
+  - **Interactive Editor Table (`Document.Table`), Claude Docs Margin Comments (`Comment`, `Document`) & Message Follow-up Tree (`Message`):**
+    - Promoted the interactive editor table (`.tbl`, `.tbl-grid`, `.tbl-grip`, `.tbl-handle`, active/selected cell states) into `Luminescence.Document.Table` with a canonical `Document/table` shot; unified outer table corners to rounded `var(--radius-md)` (`8px`) and enlarged `.tbl-handle` to `var(--space-2.5)` (`10px`) with a `var(--border-accent)` (`2px`) `--surface` ring.
+    - Redesigned document comments on a calm monochrome architecture: `Document.MarginLayout`, unified `Comment.Pin` (`[Icon|Tile] [count] [StatusIndicator?]` with `idle`/`working`/`unread` states), calm 2-state `.doc-note` highlights (`--note-tint` / `--highlight`, removed inline `.doc-note-badge` and purple text pulse), and monochrome `Comment` thread cards (`--gutter-w` `3px` neutral quote bar, right-aligned `.comment-head-acts` resolve/more actions, native `.comment-msg` working state with `StatusIndicator[working]` in `.comment-who` and muted `.is-status` placeholder text, disabled `.comment-send` when empty; edit review stays exclusively in `ReviewIsland`; added `Comment/pin-*`, `Comment/working`, and `Document/highlights` shots).
+    - Fixed `.msg-tree` / `.msg-fu` / `.msg-elbow` alignment and compact `fit-content` hover (subtle color + underline on `.msg-fu-label` with `cursor: pointer`, removing the full-width hover highlight bar).
+
 ## 2026-12-12
 
 - **Sidebar, Header, Panel, StatusIndicator & Profile Activity polish (`bundle.css`, `bundle.js`, `ChatPanel.dc.html`, `Agents.dc.html`):**

@@ -1,12 +1,30 @@
 # Tabs
 
-Линейные вкладки с подчёркиванием текущей, класс `.tabs`, используются на экранах «Библиотека агентов» и настройках.
+> Каноническая спецификация компонента `Luminescence.Tabs`. Все токены сверяются с `../../tokens.json`, стили живут в `../bundle.css`, реализация — в `../bundle.js`.
 
-## Правила
+### 1. Назначение и инварианты
+- Горизонтальная навигация по вкладкам раздела с нижней разделительной линией и акцентным индикатором активной вкладки.
+- **Инварианты:**
+  - Активная вкладка подчёркивается линией `2px` `--accent` поверх нижней границы `--line` (`bottom: -1px`).
+  - Всегда `role="tablist"` с кнопками `role="tab"` и `aria-selected`.
 
-- Контейнер `.tabs`: `display: flex`, зазор `--space-4`, `padding: 0`, нижняя граница `1px solid var(--line)`. Отступ до содержимого ниже (`--space-5`) задаётся на следующем элементе (`.tabs + :not(.chat-panel-scroll)`).
-- Кнопка `.tab`: высота `36px`, `padding: 0`, `border: 0`, фон прозрачный, цвет `--muted`, кегль `14px`, `line-height: 1.4`.
-- Наведение (`.is-hover`, `:hover`): цвет `--ink`.
-- Активная вкладка (`.tab-on`): цвет `--ink`, `font-weight: 500`, псевдоэлемент `::before` снизу (`bottom: -1px`, `height: 2px`, `border-radius: 2px`, `background: var(--accent)`).
-- Фокус (`.is-focus`, `:focus-visible`): `outline: var(--focus-ring) solid var(--accent)`, `outline-offset: 2px`, `border-radius: var(--radius-xs)`.
-- Отключённая (disabled): `opacity: 0.4`, `cursor: default`.
+### 2. Анатомия
+- `<div class="tabs" role="tablist">`:
+  - `<button type="button" class="tab [is-on|is-hover|is-focus]" role="tab" aria-selected="true|false">` → `item.label`.
+
+### 3. Геометрия и токены
+- **Контейнер (`.tabs`):** `display: flex; width: 100%; gap: var(--space-4)` (`16px`), `padding: 0`, `border-bottom: 1px solid var(--line)` (`#E8E6DC`).
+- **Вкладка (`.tab`):** `position: relative; display: inline-flex; align-items: center; height: var(--row-h)` (`36px`), `padding: 0; border: 0; background: transparent; color: var(--muted)` (`#66645E`), `font-size: var(--text-sm)` (`14px`), `line-height: var(--leading-ui)` (`1.4`).
+- **Состояния вкладки:**
+  - Hover (`.is-hover` / `:hover`): `color: var(--ink)` (`#43413E`).
+  - Active (`.is-on`): `color: var(--ink); font-weight: var(--weight-medium)` (`500`); `::before`: `height: var(--focus-ring)` (`2px`), `bottom: -1px`, `border-radius: var(--focus-ring)`, `background: var(--accent)` (`#5B5BD6`).
+  - Focus (`.is-focus` / `:focus-visible`): `outline: var(--focus-ring) solid var(--accent); outline-offset: var(--focus-ring); border-radius: var(--radius-xs)` (`4px`).
+  - Disabled (`:disabled`): `opacity: 0.4; cursor: default; color: var(--muted)`.
+
+### 4. Варианты и состояния
+- **Состояния:** `is-on`, `is-hover`, `is-focus`, `:disabled`.
+
+### 5. Текущие расхождения с реализацией
+- Отсутствует состояние `:active` / `.is-pressed`.
+- В `.tab.is-on::before` используется `border-radius: var(--focus-ring)` (токен размера фокуса вместо токена радиуса) и литерал `bottom: -1px`.
+- Нет поддержки roving `tabIndex` / `aria-controls`.

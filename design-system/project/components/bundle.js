@@ -647,10 +647,33 @@
     const tone = p.tone ? (String(p.tone).startsWith("tone-") ? p.tone : "tone-" + p.tone) : "";
     const isBtn = p.as === "button";
     const tip = p.tip || p.dataTip;
+    let content = p.children;
+    if (content === undefined || content === null) {
+      if (p.src) {
+        content = h("img", { src: p.src, alt: p.alt || "" });
+      } else if (p.emoji) {
+        content = h("span", { className: "tile-emoji" }, p.emoji);
+      } else if (p.icon) {
+        const iconPx =
+          size === "xs" ? 10 : size === "sm" ? 12 : size === "lg" || size === "xl" ? 18 : 16;
+        content = renderIconSvg(p.icon, iconPx);
+      }
+    }
+    const rawText = typeof content === "string" ? content.trim() : "";
+    const autoExt =
+      p.ext === undefined &&
+      !p.icon &&
+      !p.emoji &&
+      !p.src &&
+      rawText.length >= 2 &&
+      rawText.length <= 4;
+    const isExt = p.ext === undefined ? autoExt : bool(p.ext);
+    const isExt4 = isExt && rawText.length >= 4;
     const cls = cx(
       "tile",
       "tile-" + size,
-      bool(p.ext) && "ext",
+      isExt && "ext",
+      isExt4 && "ext-4",
       tone,
       p.className || p["class"],
       tip && "tip",
@@ -669,18 +692,6 @@
     });
     if (isBtn && !dom.type) dom.type = "button";
     if (tip) dom["data-tip"] = tip;
-    let content = p.children;
-    if (content === undefined || content === null) {
-      if (p.src) {
-        content = h("img", { src: p.src, alt: p.alt || "" });
-      } else if (p.emoji) {
-        content = h("span", { className: "tile-emoji" }, p.emoji);
-      } else if (p.icon) {
-        const iconPx =
-          size === "xs" ? 10 : size === "sm" ? 12 : size === "lg" || size === "xl" ? 18 : 16;
-        content = renderIconSvg(p.icon, iconPx);
-      }
-    }
     const tileEl = h(isBtn ? "button" : "span", Object.assign({ className: cls }, dom), content);
     if (bool(p.unread)) {
       return h("span", { className: "tile-wrap" }, tileEl, h("span", { className: "tile-dot" }));
@@ -696,6 +707,8 @@
     const cls = cx(
       isPlan ? "chip-plan" : "chip",
       !isPlan && "chip-" + variant,
+      !isPlan && p.leading && "has-leading",
+      !isPlan && p.onClose && "has-close",
       isPlan && bool(p.paid) && "is-paid",
       p.tone && (String(p.tone).startsWith("tone-") ? p.tone : "tone-" + p.tone),
       p.className || p["class"],
@@ -914,7 +927,7 @@
     const dom = pickDom(p, { text: 1, shortcut: 1 });
     return h(
       "span",
-      Object.assign({ className: cls }, dom),
+      Object.assign({ className: cls, role: dom.role || "tooltip" }, dom),
       p.children !== undefined ? p.children : p.text,
       p.shortcut ? h("kbd", null, p.shortcut) : null,
     );
@@ -989,6 +1002,9 @@
     });
     if (!dom.type) dom.type = "button";
     if (bool(p.disabled)) dom.disabled = true;
+    if (p.active !== undefined && dom["aria-pressed"] === undefined) {
+      dom["aria-pressed"] = String(active);
+    }
     if (p.label && !dom["aria-label"]) dom["aria-label"] = p.label;
     if (tip) dom["data-tip"] = tip;
     const iconPx = size === "toolbar" ? 18 : size === "sm" ? 12 : 16;
@@ -1015,6 +1031,7 @@
     );
     const dom = pickDom(p, { inline: 1, hover: 1, focus: 1, error: 1, disabled: 1 });
     if (bool(p.disabled)) dom.disabled = true;
+    if (bool(p.error) && dom["aria-invalid"] === undefined) dom["aria-invalid"] = "true";
     return h("input", Object.assign({ className: cls }, dom));
   }
 
@@ -1030,6 +1047,7 @@
     );
     const dom = pickDom(p, { tall: 1, hover: 1, focus: 1, error: 1, disabled: 1 });
     if (bool(p.disabled)) dom.disabled = true;
+    if (bool(p.error) && dom["aria-invalid"] === undefined) dom["aria-invalid"] = "true";
     return h("textarea", Object.assign({ className: cls }, dom), p.children);
   }
 
@@ -1594,28 +1612,210 @@
     return menuEl;
   }
 
+  function PickerGroup(props) {
+    const p = props || {};
+    return h(
+      Frag,
+      null,
+      p.title ? h("div", { className: cx("picker-group", p.titleClassName) }, p.title) : null,
+      p.children,
+    );
+  }
+
+  function PickerRow(props) {
+    const p = props || {};
+    const selection = p.selection || "none";
+    const isMulti = selection === "multi";
+    const isSingle = selection === "single";
+    const isLocked = selection === "locked" || bool(p.locked);
+    const role =
+      p.role ||
+      (isLocked
+        ? undefined
+        : isMulti
+          ? "menuitemcheckbox"
+          : isSingle
+            ? p.listbox
+              ? "option"
+              : "menuitemradio"
+            : undefined);
+    const trailing =
+      p.trailing !== undefined
+        ? p.trailing
+        : isMulti
+          ? h(Checkbox, {
+              decorative: true,
+              checked: p.checked,
+              mixed: p.mixed,
+              tip: p.mixed ? p.mixedTip : undefined,
+              tipPos: "bl",
+            })
+          : isSingle && bool(p.selected)
+            ? renderIconSvg("check", 12, { className: "picker-check" })
+            : null;
+    return h(ListRow, {
+      as: isLocked ? "div" : p.as,
+      className: p.className,
+      role: role,
+      "aria-selected": role === "option" ? String(!!p.selected) : p["aria-selected"],
+      "aria-checked":
+        role === "menuitemradio"
+          ? String(!!p.selected)
+          : role === "menuitemcheckbox"
+            ? String(p.mixed ? "mixed" : !!p.checked)
+            : p["aria-checked"],
+      "aria-current": p["aria-current"],
+      active: p.active !== undefined ? p.active : isSingle ? p.selected : false,
+      locked: isLocked,
+      leading: p.leading,
+      title: p.title,
+      subtitle: p.subtitle,
+      titleClass: p.titleClass,
+      meta: p.meta,
+      trailing: trailing,
+      actions: p.actions,
+      tip: p.tip,
+      tipPos: p.tipPos,
+      onClick: p.onClick || p.onSelect,
+      onMouseEnter: p.onMouseEnter,
+    });
+  }
+
+  function Picker(props) {
+    const p = props || {};
+    const variant = p.variant || "picker";
+    const isPalette = variant === "palette";
+    const isMention = variant === "mention";
+    const isCustom = variant === "custom";
+    const cls = cx(
+      !isPalette && "pop",
+      isPalette ? "palette" : isMention ? "mention-list" : isCustom ? null : "picker",
+      variant === "wide" && "picker-wide",
+      p.className || p["class"],
+    );
+    const dom = pickDom(p, {
+      variant: 1,
+      role: 1,
+      ariaLabel: 1,
+      search: 1,
+      header: 1,
+      bodyClassName: 1,
+      bodyRole: 1,
+      scrollable: 1,
+      empty: 1,
+      emptyText: 1,
+      footer: 1,
+      footerClassName: 1,
+      footerStack: 1,
+      kbdHint: 1,
+      kbdHints: 1,
+      backdrop: 1,
+      backdropClassName: 1,
+      onClose: 1,
+    });
+    const searchHasButton =
+      bool(p.search && p.search.asDiv) || !!(p.search && p.search.onClear && p.search.value);
+    const searchEl = p.search
+      ? h(
+          searchHasButton ? "div" : "label",
+          { className: "picker-search" },
+          p.search.leading !== undefined ? p.search.leading : renderIconSvg("search", 16),
+          p.search.prefix || null,
+          h("input", {
+            type: "text",
+            className: "picker-search-input",
+            value: p.search.value !== undefined ? p.search.value : undefined,
+            placeholder: p.search.placeholder || "Найти…",
+            autoFocus: p.search.autoFocus,
+            onChange: p.search.onChange
+              ? function (e) {
+                  p.search.onChange(e.target.value, e);
+                }
+              : undefined,
+            onKeyDown: p.search.onKeyDown,
+          }),
+          p.search.onClear && p.search.value
+            ? h(IconButton, {
+                size: "sm",
+                icon: "close",
+                label: "Очистить",
+                onClick: p.search.onClear,
+              })
+            : null,
+        )
+      : null;
+    const headerEl = p.header ? h("div", { className: "picker-header" }, p.header) : null;
+    const bodyEl = isCustom
+      ? p.children
+      : h(
+          "div",
+          {
+            className: cx(p.bodyClassName || "picker-body", bool(p.scrollable) && "is-scroll"),
+            role: p.bodyRole,
+          },
+          bool(p.empty)
+            ? h("div", { className: "picker-empty" }, p.emptyText || "Ничего не нашлось")
+            : p.children,
+        );
+    const footerEl = p.footer
+      ? h(
+          "div",
+          {
+            className: cx(p.footerClassName || "picker-foot", bool(p.footerStack) && "is-stack"),
+          },
+          p.footer,
+        )
+      : null;
+    const kbdEl = p.kbdHints
+      ? h(
+          "div",
+          { className: "picker-kbd-foot" },
+          p.kbdHints.map(function (kh, i) {
+            return h(
+              "span",
+              { key: i, className: "picker-kbd-item" },
+              kh.key ? h(Kbd, null, kh.key) : null,
+              kh.label,
+            );
+          }),
+        )
+      : p.kbdHint
+        ? h("div", { className: "picker-kbd-foot" }, p.kbdHint)
+        : null;
+    const el = h(
+      "div",
+      Object.assign(
+        {
+          className: cls,
+          role: p.role || "dialog",
+          "aria-label": p.ariaLabel || p["aria-label"],
+        },
+        dom,
+      ),
+      searchEl,
+      headerEl,
+      bodyEl,
+      footerEl,
+      kbdEl,
+    );
+    if (bool(p.backdrop) && p.onClose) {
+      if (p.backdropClassName === "dialog-backdrop") {
+        return h("div", { className: "dialog-backdrop", onClick: p.onClose }, el);
+      }
+      return h(Frag, null, renderBackdrop(p.onClose), el);
+    }
+    return el;
+  }
+  Picker.Row = PickerRow;
+  Picker.Group = PickerGroup;
+
   function FolderPicker(props) {
     const p = props || {};
-    const cls = cx("pop", "picker", p.className || p["class"]);
-    const dom = pickDom(p, {
-      query: 1,
-      onQueryChange: 1,
-      onKeyDown: 1,
-      searchPlaceholder: 1,
-      groups: 1,
-      emptyText: 1,
-      footerAction: 1,
-      onClose: 1,
-      backdrop: 1,
-    });
-
     function renderStatus(item) {
       if (item.status === "running")
-        return h("span", { className: "spin", "aria-label": "Работает" });
-      if (item.status === "sparkle")
-        return renderIconSvg("sparkles", 14, { className: "picker-sparkle" });
-      if (item.status === "unread")
-        return h(StatusIndicator, { status: "dot-unread", decorative: true });
+        return h(StatusIndicator, { status: "working", wrapped: true });
+      if (item.status === "unread" || item.status === "new")
+        return h(StatusIndicator, { status: "new" });
       if (item.status === "wait") {
         return h(
           "span",
@@ -1633,62 +1833,56 @@
       return g.items && g.items.length > 0;
     });
 
-    const el = h(
-      "div",
-      Object.assign(
-        { className: cls, role: "dialog", "aria-label": p.ariaLabel || "Выбор папки" },
-        dom,
-      ),
-      h(
-        "label",
-        { className: "picker-search" },
-        renderIconSvg("search", 16),
-        h("input", {
-          type: "text",
-          className: "picker-search-input",
-          value: p.query !== undefined ? p.query : undefined,
-          placeholder: p.searchPlaceholder || "Найти папку…",
-          onChange: p.onQueryChange
-            ? function (e) {
-                p.onQueryChange(e.target.value, e);
-              }
-            : undefined,
+    return h(
+      Picker,
+      {
+        className: p.className || p["class"],
+        style: p.style,
+        role: "dialog",
+        ariaLabel: p.ariaLabel || "Выбор папки",
+        search: {
+          value: p.query,
+          onChange: p.onQueryChange,
           onKeyDown: p.onKeyDown,
-        }),
-      ),
-      h(
-        "div",
-        { className: "picker-body" },
-        hasItems
-          ? groups.map(function (g, gi) {
-              return h(
-                Frag,
-                { key: gi },
-                g.title ? h("div", { className: "picker-group" }, g.title) : null,
-                (g.items || []).map(function (item, ii) {
-                  const lead = item.loose
-                    ? h("span", { className: "picker-loose" }, renderIconSvg("chat", 14))
-                    : item.tile ||
-                      h(
-                        Tile,
-                        { size: "xs", tone: item.tone || "folder" },
-                        item.initials || (item.name || "")[0],
-                      );
-                  return h(
-                    "div",
-                    { key: item.id !== undefined ? item.id : ii, className: "picker-frow" },
-                    h(ListRow, {
-                      active: item.active,
-                      "aria-current": item.active ? "true" : undefined,
-                      leading: lead,
-                      title: item.name,
-                      meta: renderStatus(item),
-                      onClick: item.onSelect,
-                    }),
+          placeholder: p.searchPlaceholder || "Найти папку…",
+        },
+        empty: !hasItems,
+        emptyText: p.emptyText || "Ничего не нашлось",
+        footer: p.footerAction
+          ? h(ListRow, {
+              leading: renderIconSvg("plus", 16),
+              title: p.footerAction.label,
+              trailing: p.footerAction.hint
+                ? h("span", { className: "picker-foot-hint" }, p.footerAction.hint)
+                : null,
+              onClick: p.footerAction.onClick,
+            })
+          : null,
+        footerStack: true,
+        backdrop: p.backdrop,
+        onClose: p.onClose,
+      },
+      groups.map(function (g, gi) {
+        return h(
+          PickerGroup,
+          { key: gi, title: g.title },
+          (g.items || []).map(function (item, ii) {
+            const lead = item.loose
+              ? h("span", { className: "picker-loose" }, renderIconSvg("chat", 16))
+              : item.tile ||
+                h(
+                  Tile,
+                  { size: "md", tone: item.tone || "folder" },
+                  item.initials || (item.name || "")[0],
+                );
+            const actions =
+              item.canPin || item.onMenu
+                ? h(
+                    Frag,
+                    null,
                     item.canPin
                       ? h(IconButton, {
                           size: "sm",
-                          className: "picker-pin",
                           icon: item.pinned ? "pin-off" : "pin",
                           active: item.pinned,
                           label: item.pinned ? "Открепить" : "Закрепить",
@@ -1700,35 +1894,27 @@
                     item.onMenu
                       ? h(IconButton, {
                           size: "sm",
-                          className: "picker-dots",
                           icon: "ellipsis",
                           label: "Действия",
                           onClick: item.onMenu,
                         })
                       : null,
-                  );
-                }),
-              );
-            })
-          : h("div", { className: "picker-empty" }, p.emptyText || "Ничего не нашлось"),
-      ),
-      p.footerAction
-        ? h(
-            "div",
-            { className: "picker-foot" },
-            h(
-              "button",
-              { type: "button", className: "row picker-foot-add", onClick: p.footerAction.onClick },
-              renderIconSvg("plus", 16),
-              h("span", { className: "row-title" }, p.footerAction.label),
-              p.footerAction.hint
-                ? h("span", { className: "picker-foot-hint" }, p.footerAction.hint)
-                : null,
-            ),
-          )
-        : null,
+                  )
+                : null;
+            return h(PickerRow, {
+              key: item.id !== undefined ? item.id : ii,
+              active: item.active,
+              "aria-current": item.active ? "true" : undefined,
+              leading: lead,
+              title: item.name,
+              trailing: renderStatus(item),
+              actions: actions,
+              onClick: item.onSelect,
+            });
+          }),
+        );
+      }),
     );
-    return bool(p.backdrop) && p.onClose ? h(Frag, null, renderBackdrop(p.onClose), el) : el;
   }
 
   function AgentPicker(props) {
@@ -1736,370 +1922,279 @@
     const variant = p.variant || "picker";
     const isSelect = variant === "select";
     const isMention = variant === "mention";
-    const cls = cx(
-      "pop",
-      isSelect ? "menu" : isMention ? "mention-list" : "picker",
-      bool(p.wide) && "picker-wide",
-      p.className || p["class"],
-    );
-    const dom = pickDom(p, {
-      variant: 1,
-      wide: 1,
-      scrollable: 1,
-      query: 1,
-      onQueryChange: 1,
-      searchPlaceholder: 1,
-      groups: 1,
-      emptyText: 1,
-      footerActions: 1,
-      kbdHint: 1,
-      backdrop: 1,
-      onClose: 1,
-    });
     const groups = p.groups || [];
     const hasItems = groups.some(function (g) {
       return g.items && g.items.length > 0;
     });
 
-    const el = h(
-      "div",
-      Object.assign(
-        {
-          className: cls,
-          role: isSelect || isMention ? "listbox" : "menu",
-          "aria-label": p.ariaLabel || "Выбор агента",
-        },
-        dom,
-      ),
-      !isSelect && !isMention && p.onQueryChange !== undefined
-        ? h(
-            "label",
-            { className: "picker-search" },
-            renderIconSvg("search", 16),
-            h("input", {
-              type: "text",
-              className: "picker-search-input",
-              value: p.query || "",
-              placeholder: p.searchPlaceholder || "Найти агента…",
-              onChange: function (e) {
-                p.onQueryChange(e.target.value, e);
-              },
-            }),
-          )
-        : null,
-      h(
-        "div",
-        { className: cx("picker-body", bool(p.scrollable) && "is-scroll") },
-        hasItems
-          ? groups.map(function (g, gi) {
-              return h(
-                Frag,
-                { key: gi },
-                g.title ? h("div", { className: "picker-group" }, g.title) : null,
-                (g.items || []).map(function (item, ii) {
-                  return h(ListRow, {
-                    key: item.id !== undefined ? item.id : ii,
-                    role: isSelect || isMention ? "option" : "menuitemradio",
-                    "aria-selected": isSelect || isMention ? String(!!item.selected) : undefined,
-                    "aria-checked": !isSelect && !isMention ? String(!!item.selected) : undefined,
-                    active: item.selected,
-                    leading: item.tile,
-                    title: item.name,
-                    subtitle: item.sub,
-                    titleClass: item.titleClass,
-                    meta: item.meta,
-                    trailing: item.selected
-                      ? renderIconSvg("check", 12, { className: "picker-check" })
-                      : null,
-                    onClick: item.onSelect,
-                  });
-                }),
-              );
-            })
-          : h("div", { className: "picker-empty" }, p.emptyText || "Ничего не нашлось"),
-      ),
-      p.footerActions && p.footerActions.length
-        ? h(
-            "div",
-            { className: "picker-foot is-stack" },
-            p.footerActions.map(function (act, i) {
-              return h(ListRow, {
-                key: i,
-                leading: act.icon ? renderIconSvg(act.icon, 16) : null,
-                title: act.label,
-                meta: act.meta,
-                onClick: act.onClick,
-              });
-            }),
-          )
-        : null,
-      p.kbdHint ? h("div", { className: "picker-kbd-foot" }, p.kbdHint) : null,
+    return h(
+      Picker,
+      {
+        variant: isMention ? "mention" : bool(p.wide) ? "wide" : "picker",
+        className: p.className || p["class"],
+        style: p.style,
+        role: isSelect || isMention ? "listbox" : "menu",
+        ariaLabel: p.ariaLabel || "Выбор агента",
+        search:
+          !isSelect && !isMention && p.onQueryChange !== undefined
+            ? {
+                value: p.query || "",
+                onChange: p.onQueryChange,
+                placeholder: p.searchPlaceholder || "Найти агента…",
+              }
+            : null,
+        scrollable: p.scrollable,
+        empty: !hasItems,
+        emptyText: p.emptyText || "Ничего не нашлось",
+        footer:
+          p.footerActions && p.footerActions.length
+            ? p.footerActions.map(function (act, i) {
+                return h(ListRow, {
+                  key: i,
+                  leading: act.icon ? renderIconSvg(act.icon, 16) : null,
+                  title: act.label,
+                  meta: act.meta,
+                  onClick: act.onClick,
+                });
+              })
+            : null,
+        footerStack: true,
+        kbdHint: p.kbdHint,
+        backdrop: p.backdrop,
+        onClose: p.onClose,
+      },
+      groups.map(function (g, gi) {
+        return h(
+          PickerGroup,
+          { key: gi, title: g.title },
+          (g.items || []).map(function (item, ii) {
+            return h(PickerRow, {
+              key: item.id !== undefined ? item.id : ii,
+              selection: "single",
+              listbox: isSelect || isMention,
+              selected: item.selected,
+              leading: item.tile,
+              title: item.name,
+              subtitle: item.sub,
+              titleClass: item.titleClass,
+              meta: item.meta,
+              onSelect: item.onSelect,
+            });
+          }),
+        );
+      }),
     );
-    return bool(p.backdrop) && p.onClose ? h(Frag, null, renderBackdrop(p.onClose), el) : el;
   }
 
   function SourcePicker(props) {
     const p = props || {};
     const isMention = p.variant === "mention";
-    const cls = cx("pop", isMention ? "mention-list" : "source-picker", p.className || p["class"]);
-    const dom = pickDom(p, {
-      variant: 1,
-      query: 1,
-      onQueryChange: 1,
-      searchPlaceholder: 1,
-      modeTabs: 1,
-      lockedRows: 1,
-      allRow: 1,
-      sections: 1,
-      emptyText: 1,
-      footerNote: 1,
-      onClear: 1,
-      onDone: 1,
-      kbdHints: 1,
-      backdrop: 1,
-      onClose: 1,
-    });
     const sections = p.sections || [];
     const hasItems = sections.some(function (s) {
       return s.items && s.items.length > 0;
     });
 
-    const el = h(
-      "div",
-      Object.assign(
-        {
-          className: cls,
-          role: isMention ? "listbox" : "dialog",
-          "aria-label": p.ariaLabel || "Источники",
-        },
-        dom,
-      ),
-      !isMention && p.onQueryChange !== undefined
-        ? h(
-            "label",
-            { className: "picker-search" },
-            renderIconSvg("search", 16),
-            h("input", {
-              type: "text",
-              className: "picker-search-input",
-              value: p.query || "",
-              placeholder: p.searchPlaceholder || "Найти источник…",
-              onChange: function (e) {
-                p.onQueryChange(e.target.value, e);
-              },
-            }),
-          )
-        : null,
-      h(
-        "div",
-        { className: isMention ? "picker-body" : "source-picker-body" },
-        p.modeTabs || null,
-        (p.lockedRows || []).map(function (lr, i) {
-          return h(ListRow, {
-            key: "l-" + i,
-            as: "div",
-            locked: true,
-            tip: lr.tip,
-            tipPos: "t",
-            leading: lr.tile || renderIconSvg(lr.icon || "lock", 16),
-            title: lr.title,
-            subtitle: lr.sub,
-          });
-        }),
-        p.allRow
-          ? h(
-              Frag,
-              null,
-              h("hr", { className: "divider" }),
-              h(ListRow, {
-                role: "menuitemradio",
-                "aria-checked": String(!!p.allRow.selected),
-                active: p.allRow.selected,
-                leading: renderIconSvg("layers", 16),
-                title: p.allRow.title,
-                subtitle: p.allRow.sub,
-                trailing: p.allRow.selected
-                  ? renderIconSvg("check", 12, { className: "picker-check" })
-                  : null,
-                onClick: p.allRow.onSelect,
-              }),
-            )
-          : null,
-        hasItems
-          ? sections.map(function (sec, si) {
-              return h(
-                Frag,
-                { key: si },
-                sec.title ? h("div", { className: "picker-group" }, sec.title) : null,
-                (sec.items || []).map(function (item, ii) {
-                  const lead = item.lead
-                    ? h(
-                        "span",
-                        { className: cx("mention-lead", item.leadTone && "is-" + item.leadTone) },
-                        renderIconSvg(item.lead, 14),
-                      )
-                    : item.tile;
-                  const trailing = !isMention
-                    ? h(Checkbox, {
-                        decorative: true,
-                        checked: item.checked,
-                        mixed: item.implied,
-                        tip: item.implied ? item.impliedTip : undefined,
-                        tipPos: "bl",
-                      })
-                    : null;
-                  return h(ListRow, {
-                    key: item.id !== undefined ? item.id : ii,
-                    role: isMention ? "option" : "menuitemcheckbox",
-                    "aria-checked": !isMention
-                      ? String(item.implied ? "mixed" : !!item.checked)
-                      : undefined,
-                    leading: lead,
-                    title: item.name,
-                    titleClass: item.titleCls,
-                    subtitle: item.sub,
-                    meta: item.meta,
-                    trailing: trailing,
-                    onClick: item.onToggle || item.onSelect,
-                  });
-                }),
-              );
-            })
-          : !p.allRow && !(p.lockedRows && p.lockedRows.length)
-            ? h("div", { className: "picker-empty" }, p.emptyText || "Ничего не нашлось")
+    return h(
+      Picker,
+      {
+        variant: isMention ? "mention" : "picker",
+        className: cx(!isMention && "source-picker", p.className || p["class"]),
+        style: p.style,
+        role: isMention ? "listbox" : "dialog",
+        ariaLabel: p.ariaLabel || "Источники",
+        bodyClassName: isMention ? undefined : "picker-body source-picker-body",
+        bodyRole: isMention ? undefined : "menu",
+        search:
+          !isMention && p.onQueryChange !== undefined
+            ? {
+                value: p.query || "",
+                onChange: p.onQueryChange,
+                placeholder: p.searchPlaceholder || "Найти источник…",
+              }
             : null,
-      ),
-      !isMention && (p.footerNote || p.onClear || p.onDone)
+        header: !isMention && p.modeTabs ? p.modeTabs : null,
+        footer:
+          !isMention && (p.footerNote || p.onClear || p.onDone)
+            ? h(
+                Frag,
+                null,
+                p.footerNote
+                  ? h("span", { className: "source-picker-foot-note" }, p.footerNote)
+                  : null,
+                p.onClear
+                  ? h(Button, { variant: "quiet", size: "sm", onClick: p.onClear }, "Сбросить")
+                  : null,
+                p.onDone
+                  ? h(Button, { variant: "fill", size: "sm", onClick: p.onDone }, "Готово")
+                  : null,
+              )
+            : null,
+        kbdHints: isMention ? p.kbdHints : null,
+        backdrop: p.backdrop,
+        onClose: p.onClose,
+      },
+      (p.lockedRows || []).map(function (lr, i) {
+        return h(PickerRow, {
+          key: "l-" + i,
+          selection: "locked",
+          tip: lr.tip,
+          tipPos: "t",
+          leading: lr.tile || renderIconSvg(lr.icon || "lock", 16),
+          title: lr.title,
+          subtitle: lr.sub,
+        });
+      }),
+      p.allRow
         ? h(
-            "div",
-            { className: "source-picker-foot" },
-            p.footerNote ? h("span", { className: "source-picker-foot-note" }, p.footerNote) : null,
-            p.onClear
-              ? h(Button, { variant: "quiet", size: "sm", onClick: p.onClear }, "Сбросить")
-              : null,
-            p.onDone
-              ? h(Button, { variant: "fill", size: "sm", onClick: p.onDone }, "Готово")
-              : null,
-          )
-        : null,
-      isMention && p.kbdHints
-        ? h(
-            "div",
-            { className: "picker-kbd-foot" },
-            p.kbdHints.map(function (kh, i) {
-              return h(
-                "span",
-                { key: i, className: "picker-kbd-item" },
-                kh.key ? h("b", null, kh.key) : null,
-                kh.label,
-              );
+            Frag,
+            null,
+            h("hr", { className: "divider" }),
+            h(PickerRow, {
+              selection: "single",
+              selected: p.allRow.selected,
+              leading: h(Tile, { size: "md", tone: "neutral", icon: "layers" }),
+              title: p.allRow.title,
+              subtitle: p.allRow.sub,
+              onSelect: p.allRow.onSelect,
             }),
           )
         : null,
+      hasItems
+        ? sections.map(function (sec, si) {
+            return h(
+              PickerGroup,
+              { key: si, title: sec.title },
+              (sec.items || []).map(function (item, ii) {
+                const lead = item.lead
+                  ? h(Tile, {
+                      size: "md",
+                      tone: item.leadTone === "web" ? "info" : item.leadTone || "neutral",
+                      icon: item.lead,
+                    })
+                  : item.tile;
+                return h(PickerRow, {
+                  key: item.id !== undefined ? item.id : ii,
+                  selection: isMention ? "none" : "multi",
+                  role: isMention ? "option" : "menuitemcheckbox",
+                  checked: item.checked,
+                  mixed: item.implied,
+                  mixedTip: item.impliedTip,
+                  leading: lead,
+                  title: item.name,
+                  titleClass: item.titleCls,
+                  subtitle: item.sub,
+                  meta: item.meta,
+                  onClick: item.onToggle || item.onSelect,
+                });
+              }),
+            );
+          })
+        : !p.allRow && !(p.lockedRows && p.lockedRows.length)
+          ? h("div", { className: "picker-empty" }, p.emptyText || "Ничего не нашлось")
+          : null,
     );
-    return bool(p.backdrop) && p.onClose ? h(Frag, null, renderBackdrop(p.onClose), el) : el;
   }
 
   function ModelPicker(props) {
     const p = props || {};
     const isCatalog = p.mode === "catalog";
-    const cls = cx("pop", "model-picker", isCatalog && "is-catalog", p.className || p["class"]);
-    const dom = pickDom(p, {
-      mode: 1,
-      autoOption: 1,
-      models: 1,
-      groups: 1,
-      onBack: 1,
-      query: 1,
-      onQueryChange: 1,
-      filters: 1,
-      moreAction: 1,
-      allModelsAction: 1,
-      thinkingToggle: 1,
-      configureAction: 1,
-      backdrop: 1,
-      onClose: 1,
-    });
     const groups = p.groups || (p.models ? [{ items: p.models }] : []);
 
-    const el = h(
-      "div",
-      Object.assign(
-        {
-          className: cls,
-          role: isCatalog ? "listbox" : "menu",
-          "aria-label": p.ariaLabel || "Выбор модели",
-        },
-        dom,
-      ),
-      isCatalog
+    const headerNode =
+      !isCatalog && p.autoOption
+        ? h(PickerRow, {
+            selection: "single",
+            selected: p.autoOption.selected,
+            leading:
+              p.autoOption.tile || h(Tile, { size: "md", tone: "accent", icon: "quick-actions" }),
+            title: p.autoOption.name || "Auto",
+            titleClass: "model-picker-auto",
+            subtitle: p.autoOption.sub,
+            onSelect: p.autoOption.onSelect,
+          })
+        : isCatalog && p.filters
+          ? h(
+              "div",
+              { className: "model-picker-chips" },
+              p.filters.map(function (f) {
+                return h(
+                  "button",
+                  {
+                    key: f.id,
+                    type: "button",
+                    className: cx("model-filter-chip", f.active && "is-on"),
+                    onClick: f.onSelect,
+                  },
+                  f.label,
+                );
+              }),
+            )
+          : null;
+
+    const footerNode =
+      p.thinkingToggle || p.configureAction
         ? h(
-            "label",
-            { className: "picker-search" },
-            p.onBack
-              ? h(IconButton, { size: "sm", icon: "arrow-left", label: "Назад", onClick: p.onBack })
-              : renderIconSvg("search", 16),
-            h("input", {
-              type: "text",
-              className: "picker-search-input",
+            Frag,
+            null,
+            p.thinkingToggle
+              ? h(ListRow, {
+                  className: "row-foot",
+                  active: !!p.thinkingToggle.checked,
+                  role: "menuitemcheckbox",
+                  "aria-checked": String(!!p.thinkingToggle.checked),
+                  title: p.thinkingToggle.label,
+                  trailing: h("span", { className: "switch", "aria-hidden": "true" }),
+                  onClick: p.thinkingToggle.onChange,
+                })
+              : null,
+            p.configureAction
+              ? h(ListRow, {
+                  className: "row-foot",
+                  leading: renderIconSvg("sliders-horizontal", 16),
+                  title: p.configureAction.label || "Настроить модель",
+                  onClick: p.configureAction.onClick,
+                })
+              : null,
+          )
+        : null;
+
+    return h(
+      Picker,
+      {
+        variant: "custom",
+        className: cx("pop", "model-picker", isCatalog && "is-catalog", p.className || p["class"]),
+        style: p.style,
+        role: isCatalog ? "listbox" : "menu",
+        ariaLabel: p.ariaLabel || "Выбор модели",
+        search: isCatalog
+          ? {
+              asDiv: !!p.onBack,
+              leading: p.onBack
+                ? h(IconButton, {
+                    size: "sm",
+                    icon: "arrow-left",
+                    label: "Назад",
+                    onClick: p.onBack,
+                  })
+                : renderIconSvg("search", 16),
               value: p.query || "",
+              onChange: p.onQueryChange,
               placeholder: "Найти модель…",
-              onChange: p.onQueryChange
-                ? function (e) {
-                    p.onQueryChange(e.target.value, e);
-                  }
-                : undefined,
-            }),
-          )
-        : null,
-      isCatalog && p.filters
-        ? h(
-            "div",
-            { className: "model-picker-chips" },
-            p.filters.map(function (f) {
-              return h(
-                "button",
-                {
-                  key: f.id,
-                  type: "button",
-                  className: cx("model-filter-chip", f.active && "is-on"),
-                  onClick: f.onSelect,
-                },
-                f.label,
-              );
-            }),
-          )
-        : null,
+            }
+          : null,
+        header: headerNode,
+        footer: footerNode,
+        footerStack: true,
+        backdrop: p.backdrop,
+        onClose: p.onClose,
+      },
       h(
         "div",
         { className: "model-picker-list" },
-        !isCatalog && p.autoOption
-          ? h(
-              Frag,
-              null,
-              h(ListRow, {
-                role: "menuitemradio",
-                "aria-checked": String(!!p.autoOption.selected),
-                active: p.autoOption.selected,
-                leading:
-                  p.autoOption.tile ||
-                  h(Tile, { size: "md", tone: "accent", icon: "quick-actions" }),
-                title: p.autoOption.name || "Auto",
-                titleClass: "model-picker-auto",
-                subtitle: p.autoOption.sub,
-                trailing: p.autoOption.selected
-                  ? renderIconSvg("check", 12, { className: "picker-check" })
-                  : null,
-                onClick: p.autoOption.onSelect,
-              }),
-              h("hr", { className: "divider" }),
-            )
-          : null,
         groups.map(function (g, gi) {
           return h(
-            Frag,
-            { key: gi },
-            g.title ? h("div", { className: "model-picker-group" }, g.title) : null,
+            PickerGroup,
+            { key: gi, title: g.title },
             (g.items || []).map(function (m, mi) {
               const tagEl = m.tag
                 ? h(
@@ -2108,20 +2203,16 @@
                     m.tag.label,
                   )
                 : null;
-              return h(ListRow, {
+              return h(PickerRow, {
                 key: m.id !== undefined ? m.id : mi,
-                role: isCatalog ? "option" : "menuitemradio",
-                "aria-selected": isCatalog ? String(!!m.selected) : undefined,
-                "aria-checked": !isCatalog ? String(!!m.selected) : undefined,
-                active: m.selected,
+                selection: "single",
+                listbox: isCatalog,
+                selected: m.selected,
                 leading: m.tile || null,
                 title: m.name,
                 subtitle: m.sub,
                 meta: tagEl,
-                trailing: m.selected
-                  ? renderIconSvg("check", 12, { className: "picker-check" })
-                  : null,
-                onClick: m.onSelect,
+                onSelect: m.onSelect,
               });
             }),
           );
@@ -2140,29 +2231,8 @@
               onClick: p.allModelsAction.onClick,
             })
           : null,
-        p.thinkingToggle || p.configureAction ? h("hr", { className: "divider" }) : null,
-        p.thinkingToggle
-          ? h(ListRow, {
-              className: "row-foot",
-              active: !!p.thinkingToggle.checked,
-              role: "menuitemcheckbox",
-              "aria-checked": String(!!p.thinkingToggle.checked),
-              title: p.thinkingToggle.label,
-              trailing: h("span", { className: "switch", "aria-hidden": "true" }),
-              onClick: p.thinkingToggle.onChange,
-            })
-          : null,
-        p.configureAction
-          ? h(ListRow, {
-              className: "row-foot",
-              leading: renderIconSvg("sliders-horizontal", 16),
-              title: p.configureAction.label || "Настроить модель",
-              onClick: p.configureAction.onClick,
-            })
-          : null,
       ),
     );
-    return bool(p.backdrop) && p.onClose ? h(Frag, null, renderBackdrop(p.onClose), el) : el;
   }
 
   function IconPicker(props) {
@@ -2564,31 +2634,31 @@
 
   function Participants(props) {
     const p = props || {};
-    const cls = cx("pop", "participants", p.className || p["class"]);
-    const dom = pickDom(p, {
-      orchestrator: 1,
-      members: 1,
-      emptyMembersText: 1,
-      onInvite: 1,
-      inviteLabel: 1,
-      inviteKbd: 1,
-      backdrop: 1,
-      onClose: 1,
-    });
     const members = p.members || [];
     const showMembers = members.length > 0 || !!p.emptyMembersText;
 
-    const el = h(
-      "div",
-      Object.assign(
-        { className: cls, role: "dialog", "aria-label": p.ariaLabel || "В этом чате" },
-        dom,
-      ),
+    return h(
+      Picker,
+      {
+        variant: "wide",
+        className: cx("participants", p.className || p["class"]),
+        style: p.style,
+        role: "dialog",
+        ariaLabel: p.ariaLabel || "В этом чате",
+        footer: h(ListRow, {
+          leading: renderIconSvg("plus", 16),
+          title: p.inviteLabel || "Позвать агента",
+          trailing: h(Kbd, null, p.inviteKbd || "@"),
+          onClick: p.onInvite,
+        }),
+        footerStack: true,
+        backdrop: p.backdrop,
+        onClose: p.onClose,
+      },
       p.orchestrator
         ? h(
-            Frag,
-            null,
-            h("div", { className: "participants-label" }, "Оркестратор"),
+            PickerGroup,
+            { title: "Оркестратор" },
             h(ListRow, {
               as: "div",
               leading: p.orchestrator.tile,
@@ -2613,41 +2683,35 @@
             Frag,
             null,
             h("hr", { className: "divider" }),
-            h("div", { className: "participants-label" }, "Участники"),
-            members.length > 0
-              ? members.map(function (m, i) {
-                  return h(ListRow, {
-                    key: m.id !== undefined ? m.id : i,
-                    as: "div",
-                    leading: m.tile,
-                    title: m.name,
-                    titleClass: "is-medium",
-                    subtitle: m.via,
-                    trailing: m.onRemove
-                      ? h(IconButton, {
-                          size: "sm",
-                          icon: "close",
-                          label: "Убрать участника",
-                          tip: m.removeTip || "Убрать из чата",
-                          tipPos: "bl",
-                          onClick: m.onRemove,
-                        })
-                      : null,
-                  });
-                })
-              : h("div", { className: "picker-empty" }, p.emptyMembersText),
+            h(
+              PickerGroup,
+              { title: "Участники" },
+              members.length > 0
+                ? members.map(function (m, i) {
+                    return h(ListRow, {
+                      key: m.id !== undefined ? m.id : i,
+                      as: "div",
+                      leading: m.tile,
+                      title: m.name,
+                      titleClass: "is-medium",
+                      subtitle: m.via,
+                      trailing: m.onRemove
+                        ? h(IconButton, {
+                            size: "sm",
+                            icon: "close",
+                            label: "Убрать участника",
+                            tip: m.removeTip || "Убрать из чата",
+                            tipPos: "bl",
+                            onClick: m.onRemove,
+                          })
+                        : null,
+                    });
+                  })
+                : h("div", { className: "picker-empty" }, p.emptyMembersText),
+            ),
           )
         : null,
-      h("hr", { className: "divider" }),
-      h(
-        "button",
-        { type: "button", className: "participants-invite", onClick: p.onInvite },
-        renderIconSvg("plus", 16),
-        h("span", { className: "row-title" }, p.inviteLabel || "Позвать агента"),
-        h(Kbd, null, p.inviteKbd || "@"),
-      ),
     );
-    return bool(p.backdrop) && p.onClose ? h(Frag, null, renderBackdrop(p.onClose), el) : el;
   }
 
   /* === Shell & Floating Islands (7) === */
@@ -2927,10 +2991,10 @@
       popovers: 1,
     });
     if (p.width !== undefined) {
-      dom.style = Object.assign(
-        { "--panel-w": typeof p.width === "number" ? p.width + "px" : p.width },
-        dom.style,
-      );
+      const wProp = isChat ? "--chat-panel-w" : "--panel-w";
+      const wStyle = {};
+      wStyle[wProp] = typeof p.width === "number" ? p.width + "px" : p.width;
+      dom.style = Object.assign(wStyle, dom.style);
     }
     const hdEl =
       p.head ||
@@ -3029,7 +3093,7 @@
         ? h(
             "div",
             { className: "panel-mod" },
-            h("span", { className: "fe-wait-dot" }),
+            h(StatusIndicator, { status: "dot-wait", decorative: true }),
             h("span", { className: "panel-mod-text" }, d.modifiedText),
             d.onReset
               ? h(Button, { variant: "quiet", size: "sm", onClick: d.onReset }, "Вернуть")
@@ -3317,7 +3381,7 @@
               p.agent.name,
             )
           : null,
-        h(IslandDivider),
+        p.agent ? h(IslandDivider) : null,
         p.onRetry
           ? h(IconButton, {
               size: "sm",
@@ -3362,7 +3426,7 @@
               p.agent.showChevron !== false ? renderIconSvg("chevron-down", 12) : null,
             )
           : null,
-        h(IslandDivider),
+        p.agent ? h(IslandDivider) : null,
         h(
           "span",
           { className: "island-done" },
@@ -3371,10 +3435,10 @@
         ),
         h(IslandDivider),
         h(
-          IslandChip,
-          { ink: true, onClick: p.onNextFile },
+          Button,
+          { variant: "fill", size: "sm", pill: true, onClick: p.onNextFile },
           p.nextFileLabel || "Следующий файл",
-          renderIconSvg("arrow-right", 14),
+          renderIconSvg("arrow-right", 12),
         ),
       );
     }
@@ -3391,7 +3455,7 @@
             p.agent.showChevron !== false ? renderIconSvg("chevron-down", 12) : null,
           )
         : null,
-      h(IslandDivider),
+      p.agent ? h(IslandDivider) : null,
       h(IconButton, {
         size: "sm",
         icon: "chevron-left",
@@ -3425,7 +3489,7 @@
         { variant: "quiet", size: "sm", pill: true, onClick: p.onRejectAll },
         "Отклонить все",
       ),
-      h(IslandChip, { ink: true, onClick: p.onAcceptAll }, "Принять все"),
+      h(Button, { variant: "fill", size: "sm", pill: true, onClick: p.onAcceptAll }, "Принять все"),
     );
   }
 
@@ -3535,7 +3599,9 @@
       "div",
       Object.assign({ className: cls }, dom),
       p.bands || null,
-      p.recording ? fieldBody : h("label", { className: "composer-field" }, fieldBody),
+      p.recording
+        ? fieldBody
+        : h(p.draft ? "div" : "label", { className: "composer-field" }, fieldBody),
       !p.recording
         ? h(
             "div",
@@ -4261,7 +4327,7 @@
         h(
           "label",
           { className: "ask-mine" },
-          renderIconSvg("pencil", 14, { className: "ask-pen" }),
+          renderIconSvg("pencil", 12, { className: "ask-pen" }),
           h("textarea", {
             className: "ask-input",
             rows: p.customRows || (p.customValue && p.customValue.length > 60 ? 2 : 1),
@@ -4391,7 +4457,7 @@
         h(
           "label",
           { className: "perm-note" },
-          renderIconSvg("pencil", 14, { className: "perm-pen" }),
+          renderIconSvg("pencil", 12, { className: "perm-pen" }),
           h("textarea", {
             className: "perm-input",
             rows: p.noteRows || (p.noteValue && p.noteValue.length > 60 ? 2 : 1),
@@ -4477,12 +4543,137 @@
       d.children,
     );
   };
+  Document.Table = function DocumentTable(p) {
+    const d = p || {};
+    const cols = d.columns || [];
+    const rows = d.rows || [];
+    const interactive = d.interactive !== false;
+    const track =
+      d.track ||
+      (cols.length
+        ? cols
+            .map(function (c) {
+              return c.width || "minmax(0, 1fr)";
+            })
+            .join(" ")
+        : undefined);
+    const gridStyle = d.minWidth ? { "--tbl-min-w": d.minWidth } : undefined;
+    const lineStyle = track ? { "--tbl-cols": track } : undefined;
+    return h(
+      "div",
+      { className: cx("doc-tbl-wrap", d.className || d["class"]) },
+      d.caption ? h("p", { className: "doc-tbl-cap" }, d.caption) : null,
+      h(
+        "div",
+        { className: "tbl" },
+        h(
+          "div",
+          { className: "tbl-scroll" },
+          h(
+            "div",
+            { className: "tbl-grid", role: "table", style: gridStyle },
+            cols.length
+              ? h(
+                  "div",
+                  { className: "tbl-line", role: "row", style: lineStyle },
+                  cols.map(function (c, ci) {
+                    return h(
+                      "div",
+                      {
+                        key: ci,
+                        className: cx(
+                          "tbl-h",
+                          bool(c.active) && "is-active",
+                          bool(c.selected) && "is-selected",
+                        ),
+                        role: "columnheader",
+                      },
+                      interactive
+                        ? h("span", {
+                            className: cx(
+                              "tbl-grip",
+                              "tbl-cgrip",
+                              bool(c.gripActive) && "tbl-grip-on",
+                            ),
+                            "aria-hidden": "true",
+                          })
+                        : null,
+                      c.label,
+                      bool(c.hasHandle)
+                        ? h("span", { className: "tbl-handle", "aria-hidden": "true" })
+                        : null,
+                    );
+                  }),
+                )
+              : null,
+            rows.map(function (r, ri) {
+              return h(
+                "div",
+                { key: ri, className: "tbl-line", role: "row", style: lineStyle },
+                (r.cells || []).map(function (cell, ci) {
+                  const isObj = cell && typeof cell === "object" && !React.isValidElement(cell);
+                  const content = isObj ? cell.content : cell;
+                  const active = isObj && bool(cell.active);
+                  const selected = isObj && bool(cell.selected);
+                  const hasHandle = isObj && (bool(cell.hasHandle) || active);
+                  return h(
+                    "div",
+                    {
+                      key: ci,
+                      className: cx("tbl-c", active && "is-active", selected && "is-selected"),
+                      role: "cell",
+                    },
+                    interactive && ci === 0
+                      ? h("span", {
+                          className: cx(
+                            "tbl-grip",
+                            "tbl-rgrip",
+                            bool(r.gripActive) && "tbl-grip-on",
+                          ),
+                          "aria-hidden": "true",
+                        })
+                      : null,
+                    content,
+                    hasHandle
+                      ? h("span", { className: "tbl-handle", "aria-hidden": "true" })
+                      : null,
+                  );
+                }),
+              );
+            }),
+          ),
+        ),
+      ),
+    );
+  };
+
+  Document.MarginLayout = function DocumentMarginLayout(props) {
+    const p = props || {};
+    const dom = pickDom(p, { margin: 1 });
+    return h(
+      "div",
+      Object.assign({ className: cx("doc-margin-layout", p.className || p["class"]) }, dom),
+      p.children,
+      h("div", { className: "doc-margin-col" }, p.margin),
+    );
+  };
 
   function Comment(props) {
     const p = props || {};
+    const status = p.status || "idle";
     const cls = cx("pop", "comment-card", p.className || p["class"]);
     const dom = pickDom(p, {
       mode: 1,
+      ariaLabel: 1,
+      quote: 1,
+      status: 1,
+      agent: 1,
+      statusText: 1,
+      statusActions: 1,
+      onResolve: 1,
+      onMore: 1,
+      moreRepliesLabel: 1,
+      onShowMoreReplies: 1,
       mention: 1,
       value: 1,
       onChange: 1,
@@ -4499,7 +4690,37 @@
       onReplyClick: 1,
     });
 
+    const quoteEl = p.quote
+      ? h(
+          "div",
+          { className: "comment-quote" },
+          h("span", { className: "comment-quote-bar", "aria-hidden": "true" }),
+          h("span", { className: "comment-quote-text" }, p.quote),
+        )
+      : null;
+
+    const workingMsgEl =
+      status === "working"
+        ? h(
+            "div",
+            { className: "comment-msg", role: "status" },
+            h(
+              "div",
+              { className: "comment-who" },
+              p.agent && p.agent.tile ? p.agent.tile : null,
+              h("strong", null, (p.agent && p.agent.name) || "Агент"),
+              h(StatusIndicator, { status: "working", decorative: true }),
+            ),
+            h(
+              "p",
+              { className: "is-status" },
+              p.statusText || (p.agent && p.agent.task) || "Работает…",
+            ),
+          )
+        : null;
+
     if (p.mode === "thread") {
+      const hasReply = !!(p.replyValue && String(p.replyValue).trim());
       return h(
         "div",
         Object.assign(
@@ -4510,26 +4731,69 @@
           },
           dom,
         ),
+        quoteEl,
         (p.messages || []).map(function (m, i) {
+          const headActs =
+            i === 0 && (p.onResolve || p.onMore)
+              ? h(
+                  "span",
+                  { className: "comment-head-acts" },
+                  p.onResolve
+                    ? h(IconButton, {
+                        size: "sm",
+                        icon: "check",
+                        label: "Отметить решённым",
+                        tip: "Решить",
+                        onClick: p.onResolve,
+                      })
+                    : null,
+                  p.onMore
+                    ? h(IconButton, {
+                        size: "sm",
+                        icon: "ellipsis",
+                        label: "Ещё",
+                        tip: "Ещё",
+                        onClick: p.onMore,
+                      })
+                    : null,
+                )
+              : null;
           return h(
-            "div",
-            { key: i, className: "comment-msg" },
+            Frag,
+            { key: i },
             h(
               "div",
-              { className: "comment-who" },
-              m.avatar || null,
-              h("strong", null, m.author),
-              m.time ? h("time", null, m.time) : null,
+              { className: "comment-msg", role: m.working ? "status" : undefined },
+              h(
+                "div",
+                { className: "comment-who" },
+                m.avatar || null,
+                h("strong", null, m.author),
+                m.working
+                  ? h(StatusIndicator, { status: "working", decorative: true })
+                  : m.time
+                    ? h("time", null, m.time)
+                    : null,
+                headActs,
+              ),
+              h(
+                "p",
+                { className: cx(m.working && "is-status") },
+                m.mention ? h(Chip, { variant: "mention" }, m.mention) : null,
+                m.mention ? " " : null,
+                m.text,
+              ),
             ),
-            h(
-              "div",
-              null,
-              m.mention ? h(Chip, { variant: "mention" }, m.mention) : null,
-              m.mention ? " " : null,
-              m.text,
-            ),
+            i === 0 && p.moreRepliesLabel
+              ? h(
+                  "button",
+                  { type: "button", className: "comment-more", onClick: p.onShowMoreReplies },
+                  p.moreRepliesLabel,
+                )
+              : null,
           );
         }),
+        workingMsgEl,
         p.onReplyClick
           ? h(
               "button",
@@ -4563,12 +4827,14 @@
                 label: "Ответить · Enter",
                 tip: p.sendTip || "Ответить · Enter",
                 tipPos: "bl",
+                disabled: !hasReply,
                 onClick: p.onReplySubmit,
               }),
             ),
       );
     }
 
+    const hasInput = !!(p.mention || (p.value && String(p.value).trim()));
     const inputEl =
       p.mention && !p.onChange
         ? h(
@@ -4584,6 +4850,7 @@
               rows: 2,
               value: p.value || "",
               placeholder: p.placeholder || "Комментарий или @агент…",
+              "aria-label": p.ariaLabel || "Текст комментария",
               onChange: p.onChange
                 ? function (e) {
                     p.onChange(e.target.value, e);
@@ -4596,6 +4863,7 @@
               className: "comment-input",
               value: p.value || "",
               placeholder: p.placeholder || "Комментарий или @агент…",
+              "aria-label": p.ariaLabel || "Текст комментария",
               onChange: p.onChange
                 ? function (e) {
                     p.onChange(e.target.value, e);
@@ -4620,16 +4888,58 @@
         "div",
         { className: "comment-foot" },
         h(IconButton, {
-          className: cx("comment-send", bool(p.isNote) && "is-note"),
+          className: "comment-send",
           icon: "send",
           label: "Отправить",
           tip: p.sendTip || "Отправить",
           tipPos: "bl",
+          disabled: !hasInput,
           onClick: p.onSend,
         }),
       ),
     );
   }
+
+  Comment.Pin = function CommentPin(props) {
+    const p = props || {};
+    const status = p.status || "idle";
+    const dom = pickDom(p, {
+      count: 1,
+      tile: 1,
+      status: 1,
+      active: 1,
+      ariaLabel: 1,
+    });
+    const statusNode =
+      status === "working"
+        ? h(StatusIndicator, { status: "working", decorative: true })
+        : status === "unread"
+          ? h(StatusIndicator, { status: "dot-unread", decorative: true })
+          : null;
+    return h(
+      "button",
+      Object.assign(
+        {
+          type: "button",
+          className: cx(
+            "doc-comment-pin",
+            bool(p.active) && "is-active",
+            p.className || p["class"],
+          ),
+          "aria-label": p.ariaLabel || p["aria-label"] || "Комментарии",
+          "aria-pressed": bool(p.active) ? "true" : undefined,
+        },
+        dom,
+      ),
+      h(
+        "span",
+        { className: "doc-comment-pin-lead" },
+        p.tile ? p.tile : renderIconSvg("comment", 16),
+      ),
+      p.count !== undefined && p.count !== null ? h("span", null, p.count) : null,
+      statusNode,
+    );
+  };
 
   function AgentCard(props) {
     const p = props || {};
@@ -4838,6 +5148,23 @@
     const p = props || {};
     const cls = cx("act-card", bool(p.full) && "act-card-full", p.className || p["class"]);
     const dom = pickDom(p, { full: 1, days: 1, months: 1, cells: 1, lessLabel: 1, moreLabel: 1 });
+    const cells = p.cells || [];
+    const weeks = Math.max(1, Math.ceil(cells.length / 7));
+    dom.style = Object.assign({ "--act-weeks": String(weeks) }, dom.style);
+    let normMonths = null;
+    if (p.months) {
+      normMonths = [];
+      let lastIdx = -3;
+      for (let i = 0; i < weeks; i++) {
+        const raw = i < p.months.length ? p.months[i] || "" : "";
+        if (raw && i <= weeks - 3 && i - lastIdx >= 3) {
+          normMonths.push(raw);
+          lastIdx = i;
+        } else {
+          normMonths.push("");
+        }
+      }
+    }
     return h(
       "div",
       Object.assign({ className: cls }, dom),
@@ -4856,19 +5183,19 @@
         h(
           "div",
           null,
-          p.months
+          normMonths
             ? h(
                 "div",
                 { className: "act-months" },
-                p.months.map(function (m, i) {
+                normMonths.map(function (m, i) {
                   return h("span", { key: i }, m);
                 }),
               )
             : null,
           h(
             "div",
-            { className: "act-grid", role: "grid", "aria-label": p.ariaLabel || "Активность" },
-            (p.cells || []).map(function (c, i) {
+            { className: "act-grid", role: "img", "aria-label": p.ariaLabel || "Активность" },
+            cells.map(function (c, i) {
               var lv = c.level !== undefined ? c.level : c.lv || 0;
               return h(
                 "span",
@@ -5090,6 +5417,8 @@
     Panel: Panel,
     Participants: Participants,
     Permission: Permission,
+    Picker: Picker,
+    PickerRow: PickerRow,
     Radio: Radio,
     Rail: Rail,
     ReviewIsland: ReviewIsland,

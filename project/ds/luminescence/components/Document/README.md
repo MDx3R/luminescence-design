@@ -1,15 +1,38 @@
 # Document
 
-Колонка документа в визуальном режиме и тот же текст сырым Markdown. Оба вида стоят отдельными рядами на всю ширину карточки.
+> Каноническая спецификация компонента `Luminescence.Document`, его таблицы `Luminescence.Document.Table` и раскладки комментариев на полях `Luminescence.Document.MarginLayout`. Все токены сверяются с `../../tokens.json`, стили живут в `../bundle.css`, реализация — в `../bundle.js`.
 
-## Блоки
-- Заголовок 1 — 26px / 600 / 1.25, межбуквенный −0.01em. Заголовок 2 — 18px / 600 / 1.35. Слева метка уровня: на строке с курсором она видна всегда, у остальных заголовков появляется при наведении. На холсте измерен только этот ряд, 26 и 18, третьего уровня в карточке нет.
-- Абзац 16px / 1.6. В строке виден результат, который ставит EditingIsland: полужирный, курсив, подчёркивание, зачёркивание, код, ссылка цветом `--accent-ink`. Номер источника — Citation, отдельной папки у знака здесь нет.
-- Маркированный список.
-- Подпись таблицы 14px / 500 с того же левого края, что и таблица, нижнее поле `--space-1`. Таблица 16px / 1.6 на всю ширину колонки, столбцы равные, текст слева: рамка `--line-strong` справа и снизу у ячейки, сверху у шапки и слева у первого столбца.
-- Цитата `>` — тот же абзац с отступом `--space-4`. Разделитель — линия `--line`. Блок кода — JetBrains Mono 15px / 1.6 на `--surface`, рамка `--line`: так же он выглядит в ответе чата. Изображение — плашка `--fill` на всю ширину колонки, подпись 14px / 500 по центру под изображением.
-- Формула — не код и без рамки, кегль тот же, что у абзаца: 16px. Строчная сидит в строке: переменная курсивом STIX Two Text, знак прямой, дробь через косую, номера нет. Выключная стоит по центру колонки, между частями зазор `--space-2`, поле сверху и снизу `--space-3`, дробь с чертой 1px. Номер только у выключной: Inter 16px у правого края. Скобки и цифра — отдельные знаки, между ними `--space-1`, цифра по центру своего шага, чтобы «1» не прилипала к правой скобке. В исходнике номера нет: вид нумерует выключные формулы по порядку. Строчная записана в `$…$`, выключная — блоком `$$`.
-- Сырой Markdown — второй вид этого же документа, своим рядом под визуальным, JetBrains Mono 15px / 1.6. Колонка документа до 660px, как в стиле doc-body.
+### 1. Назначение и инварианты
+Контейнер содержимого документа в редакторе в двух режимах: визуальном (`visual`, `<article class="doc">`) и исходного Markdown (`markdown`, `<pre class="doc-src">`).
+- **Инварианты:**
+  - Читабельная колонка документа ограничена `--doc-w` (`680px`), основной наборный текст — `16px / 1.6` (`--text-base` / `--leading-relaxed`), шрифт `Inter`.
+  - Математические формулы используют шрифт `STIX Two Text` (`--font-math`) того же кегля `16px`: строчные `.doc-mx` без номера; выключные `.doc-eq` по центру колонки (`1fr auto 1fr`) с номером `(1)` строго справа.
+  - Подпись таблицы `.doc-tbl-cap` (`14px / 500`) всегда стоит непосредственно над таблицей и выровнена по её левому краю.
+  - Код в тексте (`.doc-inl`) и блоке (`.doc-block`), а также режим `markdown` (`.doc-src`) — строго `JetBrains Mono` `15px / 1.6` (`--text-mono` / `--leading-relaxed`).
+  - Маркеры уровня заголовка `.doc-lv` (`H1`, `H2`) вынесены на левое поле (`right: 100%`).
+  - Подсветка комментируемого фрагмента в тексте (`.doc-note`) строго спокойная и без инлайн-плашек или пульсаций: **2 состояния** — `default` (`--note-tint` + `--note-line`) и `hover`/`is-active` (`--highlight` + усиленная линия `--note-line`). Все пины и ветки комментариев живут исключительно на правом поле внутри `Document.MarginLayout`.
 
-## Без токена
-Метка уровня на холсте 11px, высота 20px, поле 5px, радиус 5px: в образце 12px, высота 20px, `--space-1` и `--radius-xs`. Смещение сверху на холсте у H1 — 7px, у H2 — 3px: токена нет, в образце те же 7px и 3px. Отступ абзаца 14px, нижнее поле заголовка 1 — 18px, левое поле списка 22px, ячейка 7×10px, минимальная высота строки 34px, минимальная ширина столбца 60px, заливка шапки `#F8F7F3`, горизонтальное поле блока кода 14px и его радиус 10px, ширина сырого вида 680px. Эти величины в токены не заведены. Цитата — блок с чертой слева `--line-strong` толщиной `--space-0.5` и отступом `--space-4`. У разделителя и изображения отдельной рамки нет: меню вставки их называет, образец собирается из уже описанных стилей. Индекс у переменной в формуле — 0.72em, черта дроби 1px, боковое поле числителя 0.45em. Этих величин в токенах нет.
+### 2. Анатомия (слоты)
+- **`Document` (`mode="visual"`):** `<article class="doc">`, содержащий:
+  - `Document.Heading` (`h1` / `h2` с маркером `.doc-lv` — `<span>` или `<button>` при `onLevelClick`).
+  - `Document.Paragraph` (`p` с инлайн-форматированием `strong`, `em`, `u`, `s`, `a`, `code.doc-inl`, `Citation`, `.doc-mx`, а также редакторскими метками `.doc-note`, `.doc-selection`, `.chg`, `.gut`).
+  - Списки `ul`, цитаты `blockquote`, разделитель `hr`, блоки кода `pre.doc-block`.
+  - Таблицы: `.doc-tbl-cap` + `table.doc-tbl` либо интерактивная сетка `Document.Table` (`.tbl` с `.tbl-grid`, `.tbl-line`, `.tbl-grip`, `.tbl-handle`).
+  - Выключные формулы: `.doc-eq` (`role="math"`) = `.doc-eq-body` (вкл. дроби `.doc-frac` = `.doc-frac-num` + `.doc-frac-den`) + `.doc-eq-n`.
+  - Иллюстрации: `figure` = `.doc-img` (плейсхолдер или изображение) + `figcaption`.
+- **`Document.MarginLayout`:** 2-колоночная сетка `.doc-margin-layout` (`minmax(0, 1fr) var(--panel-w)`): слева документ, справа `.doc-margin-col` для якорных `Comment.Pin` и открытой карточки `Comment`.
+- **`Document` (`mode="markdown"`):** `<pre class="doc-src">` (опционально `.doc-page`).
+
+### 3. Геометрия и токены
+- **`.doc`:** `padding: var(--space-6) var(--space-6) var(--space-6) var(--space-10)` (`24px 24px 24px 40px`), `color: var(--ink)`, `font-size: var(--text-base)` (`16px`), `line-height: var(--leading-relaxed)` (`1.6`). (`.doc-page`: `width: min(100%, var(--doc-w))` = `680px`, `padding: var(--space-10) var(--space-6) var(--space-12)` = `40px 24px 48px`).
+- **`h1`:** `font-size: var(--text-2xl)` (`26px`), `line-height: var(--leading-tight)` (`1.25`), `font-weight: var(--weight-semibold)` (`600`), `letter-spacing: -0.01em`, `margin-bottom: var(--space-4)` (`16px`).
+- **`h2`:** `font-size: var(--text-lg)` (`18px`), `line-height: var(--leading-snug)` (`1.35`), `font-weight: var(--weight-semibold)` (`600`), `margin: var(--space-6) 0 var(--space-2)` (`24px 0 8px`).
+- **`.doc-lv`:** `height: var(--status)` (`20px`), `margin-right: var(--space-2)` (`8px`), `padding: 0 var(--space-1)` (`4px`), `color: var(--faint)`, `font-size: var(--text-xs)` (`12px`), `font-weight: var(--weight-semibold)` (`600`).
+- **Таблицы (`.doc-tbl` и `.tbl`):** внешние углы скруглены `var(--radius-md)` (`8px`), `font-size: var(--text-sm)` (`14px`), `line-height: var(--leading-normal)` (`1.5`); `th`: `background: var(--table-head)`, `font-weight: var(--weight-semibold)`; уголок выделения `.tbl-handle`: `var(--space-2.5)` (`10px`) с обводкой `var(--border-accent)` (`2px`) `var(--surface)`.
+- **Подсветка комментария (`.doc-note`):** `background: var(--note-tint)`, `border-bottom: var(--border-stroke) solid var(--note-line)`, `border-radius: var(--radius-2xs)`; `:hover` / `.is-active`: `background: var(--highlight)`, `box-shadow: inset 0 -1px 0 var(--note-line)`.
+- **Раскладка полей (`.doc-margin-layout`):** `grid-template-columns: minmax(0, 1fr) var(--panel-w)`, `gap: var(--space-6)`.
+- **Режим Markdown (`.doc-src`):** `padding: var(--space-6)` (`24px`), `font-family: var(--font-mono)`, `font-size: var(--text-mono)` (`15px`), `line-height: var(--leading-relaxed)` (`1.6`).
+
+### 4. Варианты и состояния
+- `visual` (полная типографика документа), `table` (`Document.Table`), `highlights` (изолированные состояния подсветки текста `.doc-note` / `.doc-note.is-active` для VRT; пины и карточки тестируются отдельно в `Comment`), `markdown` (сырой текст).
+- Редакторские подсветки в документе: `.doc-note` (`--note-tint`/`--note-line`, `.is-active`: `--highlight`), `.doc-selection` (`--selection`), `.chg` (`--success-tint`/`--diff-add`), `.gut` (`--gutter-w` `3px`, `--accent`).

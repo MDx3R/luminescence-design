@@ -52,8 +52,28 @@
       </section>
 
       <section>
+        <p class="showcase-cap">Агент взял комментарий в работу</p>
+        <div data-shot="working"></div>
+      </section>
+
+      <section>
         <p class="showcase-cap">Упоминание агента в поле</p>
         <div data-shot="agent-mention"></div>
+      </section>
+
+      <section>
+        <p class="showcase-cap">Пин на полях · по умолчанию</p>
+        <div data-shot="pin-default"></div>
+      </section>
+
+      <section>
+        <p class="showcase-cap">Пин на полях · агент работает</p>
+        <div data-shot="pin-working"></div>
+      </section>
+
+      <section>
+        <p class="showcase-cap">Пин на полях · новый ответ агента</p>
+        <div data-shot="pin-unread"></div>
       </section>
     </div>
     <script>
@@ -82,12 +102,17 @@
           },
           thread: {
             mode: "thread",
+            quote: "RAG заметно снижает долю выдуманных фактов",
+            onResolve: noop,
+            onMore: noop,
+            moreRepliesLabel: "Показать 3 ответа",
+            onShowMoreReplies: noop,
             "aria-label": "Комментарии к фрагменту",
             messages: [
               {
                 avatar: h(L.Tile, { size: "sm", tone: "folder" }, "Д"),
                 author: "Вы",
-                time: "сейчас",
+                time: "2 мин",
                 mention: "@Аналитик литературы",
                 text: "добавь пример из обзора",
               },
@@ -96,6 +121,28 @@
                 author: "Аналитик литературы",
                 time: "сейчас",
                 text: "Предложил правку прямо в тексте — примите или отклоните.",
+              },
+            ],
+          },
+          working: {
+            mode: "thread",
+            quote: "снижает долю выдуманных фактов по сравнению с ответами без поиска",
+            onResolve: noop,
+            onMore: noop,
+            status: "working",
+            agent: {
+              name: "Аналитик литературы",
+              tile: h(L.Tile, { size: "sm", tone: "wait" }, "А"),
+              task: "Ищет пример в обзоре 2024 года…",
+            },
+            "aria-label": "Комментарий в работе",
+            messages: [
+              {
+                avatar: h(L.Tile, { size: "sm", tone: "folder" }, "Д"),
+                author: "Вы",
+                time: "сейчас",
+                mention: "@Аналитик литературы",
+                text: "добавь конкретную цифру из обзора",
               },
             ],
           },
@@ -109,6 +156,31 @@
         Object.keys(shots).forEach(function (id) {
           var el = document.querySelector('[data-shot="' + id + '"]');
           if (el) RD.createRoot(el).render(h(L.Comment, shots[id]));
+        });
+        var pinShots = {
+          "pin-default": {
+            count: 3,
+            ariaLabel: "3 комментария",
+            onClick: noop,
+          },
+          "pin-working": {
+            tile: h(L.Tile, { size: "xs", tone: "wait" }, "А"),
+            count: 1,
+            status: "working",
+            ariaLabel: "Аналитик литературы работает над комментарием",
+            onClick: noop,
+          },
+          "pin-unread": {
+            tile: h(L.Tile, { size: "xs", tone: "wait" }, "А"),
+            count: 2,
+            status: "unread",
+            ariaLabel: "Новый ответ Аналитика литературы",
+            onClick: noop,
+          },
+        };
+        Object.keys(pinShots).forEach(function (id) {
+          var el = document.querySelector('[data-shot="' + id + '"]');
+          if (el) RD.createRoot(el).render(h(L.Comment.Pin, pinShots[id]));
         });
       })();
     </script>

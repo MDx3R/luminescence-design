@@ -618,7 +618,7 @@
                   <span aria-hidden="true">·</span>
                 </sc-if>
                 <sc-for list="{{cur.areas}}" as="ca" hint-placeholder-count="1">
-                  <x-import component-from-global-scope="Luminescence.Chip" variant="scope">
+                  <x-import component-from-global-scope="Luminescence.Chip" variant="mention">
                     {{ca}}
                   </x-import>
                 </sc-for>
@@ -1365,25 +1365,33 @@
               ];
             }
             return [
-              ...list.map((it) =>
-                h('div', { key: it.id, className: 'src-irow ' + it.mark, onContextMenu: it.ctx },
-                  h('button', { type: 'button', onClick: it.open, className: 'row src-src-row ' + it.cls },
-                    it.kFile ? h(L.Tile, { size: 'sm', tone: it.tone }, it.ext) : null,
-                    it.kLink ? h(L.Tile, { size: 'sm', tone: 'cite', icon: 'globe' }) : null,
-                    it.kChat ? h('span', { className: 'ico-md', 'aria-hidden': 'true' }, h(L.Icon, { name: 'chat', size: 16, style: { stroke: 'var(--accent-ink)' } })) : null,
-                    it.kDoc ? h('span', { className: 'ico-md', 'aria-hidden': 'true' }, h(L.Icon, { name: 'document', size: 16, style: { stroke: 'var(--amber)' } })) : null,
-                    it.isIdx ? h('span', { className: 'tip tip-br status', 'data-tip': it.stTip }, h('span', { className: 'spin' })) : null,
-                    it.isErr ? h('span', { className: 'tip tip-br ico-md', 'data-tip': it.stTip }, h(L.Icon, { name: 'circle-alert', size: 16, style: { stroke: 'var(--danger)' } })) : null,
-                    h('span', { className: 'row-stack' },
-                      h('span', { className: 'src-stack-in' },
-                        h('span', { className: 'row-title' }, it.isIdx ? h('span', { className: 'src-idx-txt' }, it.name) : it.name),
-                        it.hasQuote ? h('span', { className: 'row-sub truncate' }, '…', it.q1, h('mark', { className: 'src-mark' }, it.qm), it.q2, '…') : null
-                      )
-                    )
-                  ),
-                  h(L.IconButton, { size: 'sm', icon: 'ellipsis', className: 'src-row-act', tip: 'Действия', tipPos: 'bl', label: 'Действия', onClick: it.ctx })
-                )
-              ),
+              ...list.map((it) => {
+                const leadEl = it.kFile
+                  ? h(L.Tile, { size: 'sm', tone: it.tone, ext: true }, it.ext)
+                  : it.kLink
+                    ? h(L.Tile, { size: 'sm', tone: 'cite', icon: 'globe' })
+                    : it.kChat
+                      ? h('span', { className: 'ico-md', 'aria-hidden': 'true' }, h(L.Icon, { name: 'chat', size: 16, style: { stroke: 'var(--accent-ink)' } }))
+                      : it.kDoc
+                        ? h('span', { className: 'ico-md', 'aria-hidden': 'true' }, h(L.Icon, { name: 'document', size: 16, style: { stroke: 'var(--amber)' } }))
+                        : null;
+                const statusEl = it.isIdx
+                  ? h(L.StatusIndicator, { status: 'working', wrapped: true, tip: it.stTip, tipPos: 'bl' })
+                  : it.isErr
+                    ? h(L.StatusIndicator, { status: 'error', tip: it.stTip, tipPos: 'bl' })
+                    : null;
+                return h(L.ListRow, {
+                  key: it.id,
+                  active: !!(it.cls && it.cls.indexOf('is-on') !== -1),
+                  onClick: it.open,
+                  onContextMenu: it.ctx,
+                  leading: leadEl,
+                  title: it.isIdx ? h('span', { className: 'src-idx-txt' }, it.name) : it.name,
+                  subtitle: it.hasQuote ? h(R.Fragment, null, '…', it.q1, h('mark', { className: 'src-mark' }, it.qm), it.q2, '…') : undefined,
+                  trailing: statusEl,
+                  actions: h(L.IconButton, { size: 'sm', icon: 'ellipsis', tip: 'Действия', tipPos: 'bl', label: 'Действия', onClick: it.ctx })
+                });
+              }),
               list.length === 0 ? h(L.Sidebar.Empty, { key: 'empty' }, 'Ничего не нашлось') : null
             ];
           };
@@ -1416,7 +1424,7 @@
                 key: z.id,
                 active: zone === z.id,
                 'aria-pressed': z.pressed,
-                leading: h('span', { className: 'ico-lg', 'aria-hidden': 'true' }, h(L.Icon, { name: z.icon, size: 16 })),
+                leading: h('span', { className: 'ico-md', 'aria-hidden': 'true' }, h(L.Icon, { name: z.icon, size: 16 })),
                 title: z.name,
                 onClick: z.pick
               })
@@ -1464,6 +1472,11 @@
           };
 
           const curIconName = cur.kFile ? 'file-text' : cur.kLink ? 'globe' : cur.kChat ? 'chat' : 'document';
+          const curHeaderIcon = cur.kFile
+            ? h(L.Tile, { size: 'xs', tone: EXT_TONE[cs.ext] || 'neutral', 'aria-hidden': 'true' }, (cs.ext || 'F').charAt(0).toUpperCase())
+            : cur.kLink
+              ? h(L.Tile, { size: 'xs', tone: 'cite', icon: 'globe', 'aria-hidden': 'true' })
+              : h(L.Icon, { name: curIconName, size: 'lg' });
           const tocList = (() => {
             const hs = cur.blocks.filter((b) => b.h);
             const tList = [{ id: 'stoc-title', l: cur.title, lv: 1 }].concat(hs.map((b) => ({ id: b.id, l: b.t, lv: 2 })));
@@ -1484,12 +1497,12 @@
               onClick: () => this.setState({ sideOpen: !st.sideOpen })
             }),
             scope: 'Источники',
-            icon: h(L.Icon, { name: curIconName, size: 'lg' }),
+            icon: curHeaderIcon,
             title: cur.name,
             status: {
+              done: true,
               tip: 'Все правки сохранены',
-              label: 'Сохранено',
-              children: h(L.Icon, { name: 'check', size: 'md', style: { stroke: 'var(--csv)' } })
+              label: 'Сохранено'
             },
             actions: [
               h(L.SegmentedControl, {

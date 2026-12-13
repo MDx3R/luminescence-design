@@ -1,0 +1,106 @@
+<!-- @dsCard group="Поиск и ввод" height=420 -->
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Picker</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../bundle.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: var(--space-5) var(--space-6);
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: var(--text-base);
+        line-height: var(--leading-normal);
+      }
+      .showcase-grid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--space-8);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="showcase-grid">
+      <div data-shot="default"></div>
+      <div data-shot="empty"></div>
+    </div>
+    <script>
+      (function () {
+        var L = window.Luminescence;
+        var h = window.React.createElement;
+        var RD = window.ReactDOM;
+        var noop = function () {};
+        var elDefault = document.querySelector('[data-shot="default"]');
+        if (elDefault) {
+          RD.createRoot(elDefault).render(
+            h(
+              L.Picker,
+              {
+                role: "menu",
+                ariaLabel: "Универсальный выбор",
+                search: { placeholder: "Найти…", onChange: noop },
+                header: h(L.PickerRow, {
+                  selection: "single",
+                  selected: false,
+                  leading: h(L.Tile, { size: "md", tone: "accent", icon: "quick-actions" }),
+                  title: "Auto",
+                  subtitle: "Подбирает вариант автоматически",
+                  onSelect: noop,
+                }),
+                footer: h(L.ListRow, {
+                  leading: h(L.Icon, { name: "plus", size: 16 }),
+                  title: "Создать элемент",
+                  onClick: noop,
+                }),
+                footerStack: true,
+              },
+              h(
+                L.Picker.Group,
+                { title: "Недавние" },
+                h(L.PickerRow, {
+                  selection: "single",
+                  selected: true,
+                  leading: h(L.Tile, { size: "md", tone: "accent" }, "Н"),
+                  title: "Научный руководитель",
+                  subtitle: "Ведёт курсовую целиком",
+                  onSelect: noop,
+                }),
+                h(L.PickerRow, {
+                  selection: "single",
+                  selected: false,
+                  leading: h(L.Tile, { size: "md", tone: "teal" }, "С"),
+                  title: "Статистик",
+                  subtitle: "Проверяет гипотезы и метрики",
+                  onSelect: noop,
+                }),
+              ),
+            ),
+          );
+        }
+        var elEmpty = document.querySelector('[data-shot="empty"]');
+        if (elEmpty) {
+          RD.createRoot(elEmpty).render(
+            h(L.Picker, {
+              ariaLabel: "Пустой пикер",
+              search: { value: "квант", placeholder: "Найти…", onChange: noop },
+              empty: true,
+              emptyText: "Ничего не нашлось",
+              kbdHints: [
+                { key: "Enter", label: " выбрать" },
+                { key: "Esc", label: " закрыть" },
+              ],
+            }),
+          );
+        }
+      })();
+    </script>
+  </body>
+</html>

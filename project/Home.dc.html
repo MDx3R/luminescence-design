@@ -286,15 +286,16 @@
                 this.setState({ done: { ...st.done, [w.id]: true } });
                 this.flash('Открыт «' + w.title.split(' · ')[0] + '»');
               },
-              leading: h(L.StatusIndicator, {
+              leading: h(L.Icon, { name: 'chat', size: 16 }),
+              title: w.title,
+              titleClass: 'home-row-title',
+              meta: h('span', { className: 'home-row-what' }, w.what),
+              trailing: h(L.StatusIndicator, {
                 status: w.isErr ? 'error' : 'waiting',
                 tip: w.isErr ? 'Ошибка' : 'Ждёт вас',
                 tipPos: 't',
                 label: w.isErr ? 'Ошибка' : 'Ждёт вас'
               }),
-              title: w.title,
-              titleClass: 'home-row-title',
-              trailing: h('span', { className: 'home-row-what' }, w.what),
               actions: w.cta
             }
           }));
@@ -323,17 +324,15 @@
               rowProps: {
                 as: 'button',
                 onClick: () => this.flash('Открыт «' + r.title + '»'),
-                children: [
-                  h(L.Icon, {
-                    key: 'ico',
-                    name: r.kind === 'doc' ? 'document' : 'chat',
-                    size: 'md',
-                    ariaHidden: 'true'
-                  }),
-                  h('span', { key: 'title', className: 'row-title home-row-title' }, r.title),
-                  statusEl,
-                  h('span', { key: 'meta', className: 'row-meta' }, f.name + ' · ' + r.when)
-                ]
+                leading: h(L.Icon, {
+                  name: r.kind === 'doc' ? 'document' : 'chat',
+                  size: 'md',
+                  ariaHidden: 'true'
+                }),
+                title: r.title,
+                titleClass: 'home-row-title',
+                meta: f.name + ' · ' + r.when,
+                trailing: statusEl
               }
             };
           });

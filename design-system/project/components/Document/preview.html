@@ -43,6 +43,16 @@
       </section>
 
       <section>
+        <p class="showcase-cap">Интерактивная таблица редактора (Document.Table)</p>
+        <div data-shot="table"></div>
+      </section>
+
+      <section>
+        <p class="showcase-cap">Выделения комментариев: заметка · агент работает · готово</p>
+        <div data-shot="highlights"></div>
+      </section>
+
+      <section>
         <p class="showcase-cap">Исходный Markdown</p>
         <div data-shot="markdown"></div>
       </section>
@@ -288,6 +298,80 @@
             "[2]: source://Систематический обзор RAG-систем.pdf#p3",
           ].join("\n");
           RD.createRoot(mdEl).render(h(L.Document, { mode: "markdown", source: mdSource }));
+        }
+
+        var tableEl = document.querySelector('[data-shot="table"]');
+        if (tableEl) {
+          RD.createRoot(tableEl).render(
+            h(
+              L.Document,
+              null,
+              h(L.Document.Table, {
+                caption: "Таблица 1 — Сценарии и требования к источникам",
+                columns: [
+                  { label: "Сценарий" },
+                  { label: "Источники" },
+                  { label: "Как проверить" },
+                ],
+                rows: [
+                  {
+                    cells: ["Ассистент по курсу", "материалы дисциплины", "цитата из лекции"],
+                  },
+                  {
+                    cells: [
+                      "Курсовые и ВКР",
+                      "обзоры, статьи",
+                      {
+                        active: true,
+                        hasHandle: true,
+                        content: h(
+                          window.React.Fragment,
+                          null,
+                          "ссылка ",
+                          h("span", { className: "chg" }, "и номер страницы"),
+                        ),
+                      },
+                    ],
+                  },
+                  {
+                    cells: ["Проверка оформления", "ГОСТ, методичка", "пункт стандарта"],
+                  },
+                ],
+              }),
+            ),
+          );
+        }
+
+        var hlEl = document.querySelector('[data-shot="highlights"]');
+        if (hlEl) {
+          RD.createRoot(hlEl).render(
+            h(
+              L.Document,
+              null,
+              h(
+                "p",
+                null,
+                "В образовательном контексте это особенно важно, потому что ",
+                h(
+                  "span",
+                  { className: "doc-note" },
+                  "студентам нужны проверяемые ответы со ссылками на конкретные источники",
+                ),
+                ", а не просто правдоподобный текст.",
+              ),
+              h(
+                "p",
+                null,
+                "Отдельно разбираются сценарии ",
+                h(
+                  "span",
+                  { className: "doc-note is-active" },
+                  "помощи в написании курсовых и выпускных работ",
+                ),
+                " по стандартам вуза и ГОСТ.",
+              ),
+            ),
+          );
         }
       })();
     </script>

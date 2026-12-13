@@ -2206,7 +2206,7 @@
                 key: z.id,
                 active: z.pressed === 'true',
                 'aria-pressed': z.pressed,
-                leading: h('span', { className: 'ico-lg', 'aria-hidden': 'true' }, h(L.Icon, { name: z.agent ? 'agents' : z.chat ? 'chat' : 'file-text', size: 16 })),
+                leading: h('span', { className: 'ico-md', 'aria-hidden': 'true' }, h(L.Icon, { name: z.agent ? 'agents' : z.chat ? 'chat' : 'file-text', size: 16 })),
                 title: z.name,
                 onClick: z.pick
               })
@@ -2232,7 +2232,7 @@
                         })
                       );
                     }
-                    const leading = it.isAgent ? renderTile(it.ic, 'xs')
+                    const leading = it.isAgent ? renderTile(it.ic, 'sm')
                       : it.isSub ? [it.hasIndent ? h('span', { key: 'in', className: 'cp-indent', style: { '--indent': it.indentPx + 'px' } }) : null, h('span', { key: 'ch', className: 'cp-chev', style: { '--rot': it.rot + 'deg' } }, h(L.Icon, { name: 'chevron-right', size: 12 })), h(L.Icon, { key: 'f', name: it.folderOpen ? 'folder-open' : 'folder', size: 16 })]
                       : it.isDoc ? [it.hasIndent ? h('span', { key: 'in', className: 'cp-indent', style: { '--indent': it.indentPx + 'px' } }) : null, h(L.Icon, { key: 'd', name: 'document', size: 16 })]
                       : h(L.Icon, { name: it.isGChat ? 'chat-graph' : 'chat', size: 16 });
@@ -2524,7 +2524,7 @@
             className: 'cp-bottom-island',
             children: [
               h(L.Island.Chip, { key: 'fs', tile: true, strong: true, tip: 'Настройки папки', tipPos: 't', 'aria-label': 'Настройки папки ML-курсовая', onClick: v.openFolderSettings },
-                h(L.Tile, { size: 'sm', tone: 'accent', 'aria-hidden': 'true' }, 'M'),
+                h(L.Tile, { size: 'xs', tone: 'accent', 'aria-hidden': 'true' }, 'M'),
                 'ML-курсовая'
               ),
               h(L.Island.Divider, { key: 'd1' }),
@@ -2539,7 +2539,7 @@
                 h(L.Icon, { name: 'chevron-down', size: 12 })
               ),
               h(L.Island.Chip, { key: 'pr', tile: true, active: !!v.presetOpen, tip: 'Оркестратор папки · отвечает в чатах, где не выбран свой', tipPos: 't', 'aria-haspopup': 'menu', 'aria-expanded': String(!!v.presetOpen), 'aria-label': 'Оркестратор папки: ' + v.fl.name, onClick: v.togglePreset },
-                renderTile(v.fl.cur, 'sm'),
+                renderTile(v.fl.cur, 'xs'),
                 h('span', { className: 'truncate cp-island-label' }, v.fl.name),
                 h(L.Icon, { name: 'chevron-down', size: 12 })
               ),

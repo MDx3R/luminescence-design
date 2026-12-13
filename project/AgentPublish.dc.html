@@ -2786,7 +2786,7 @@
                     items: sec.items.map((it) => ({
                       title: it.name,
                       meta: it.meta,
-                      tile: h(L.Tile, { size: 'xs', tone: it.tone }, it.lead),
+                      tile: h(L.Tile, { size: 'md', tone: it.tone }, it.lead),
                       checked: it.on,
                       mixed: it.imp,
                       tip: it.impTip,
@@ -2804,7 +2804,7 @@
                   tipPos: 't',
                   onClick: v.togglePreset
                 },
-                  h(L.Tile, { size: 'sm', tone: v.fp.tone }, v.fp.init),
+                  h(L.Tile, { size: 'xs', tone: v.fp.tone }, v.fp.init),
                   v.fp.name
                 ),
                 v.presetOpen ? h(L.AgentPicker, {
@@ -2818,7 +2818,7 @@
                       id: p.id,
                       name: p.name,
                       sub: p.role,
-                      tile: h(L.Tile, { size: 'sm', tone: p.tone }, p.init),
+                      tile: h(L.Tile, { size: 'md', tone: p.tone }, p.init),
                       selected: p.on,
                       onSelect: p.pick
                     }))

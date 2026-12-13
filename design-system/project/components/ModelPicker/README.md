@@ -1,14 +1,26 @@
 # ModelPicker
 
-Выбор модели у композера и на странице агента. Каталог открывается из «Все модели…», отдельного меню в духе ChatGPT нет.
+> Каноническая спецификация компонента `Luminescence.ModelPicker`. Все токены сверяются с `../../tokens.json`, стили живут в `../bundle.css`, реализация — в `../bundle.js`.
 
-## Правила
-- Быстрое меню: Auto, недавние, «Все модели…». Выбранный пункт — галочка `--accent`, фон строки `--rail`. Внизу «Настроить модель». Знак Auto — клякса с холста.
-- «Все модели» открывает каталог того же окна без второй шапки. Пока поле пустое, на месте лупы стрелка назад в быстрое меню, плейсхолдер «Модель или провайдер…». Как только в поле есть текст, стрелка сменяется лупой. Так же устроен возврат из вложенного поиска в остальной системе: отдельной строки «назад и заголовок» нет. Дальше чипы «Все», «Рассуждения», «Быстрые». Чипа «Локальные» нет. Группы идут по провайдеру. В строке плитка провайдера, имя, мета вида «1M · медленнее · $$$» и тег. Имя провайдера стоит заголовком группы. Свёрнутый каталог кончается кнопкой «Показать больше».
-- В быстром меню у модели слева плитка провайдера. У пункта «Все модели» плитка со знаком сетки на `--fill`, цвет знака `--muted`.
-- Выбранная модель не Auto: в быстром меню строка на `--rail` и галочка `--accent`, Auto остаётся без галочки. В каталоге та же модель отмечена в «Недавние» и в группе провайдера: фон `--fill`, галочка после тега.
-- На странице агента тот же выбор сидит формой: переключатель Auto и строка модели. При Auto клякса 24px стоит слева, имя и подпись идут столбцом, как у карточки выбранной модели. Ниже сегмент «Глубина рассуждений», «Длинная история», свёрнутые «Параметры генерации».
-- При Auto сегмент глубины виден и не нажимается: «Гибкая» остаётся выбранной, остальные пункты `--faint`.
-- У карточки Auto на холсте нет токена: фон #F7F7FE, рамка #DCDCF7. Клякса того же квадрата 24px, что плитка модели.
-- Дорожка Auto на холсте — 30×18 с бегунком 14px, токена у размера нет; карточка оставляет Switch 36×20 с бегунком 16px.
-- С холста, без токена: свечение кляксы #8F8FEA, плитка Anthropic #F7E6DA / #B4532A, фон плитки модели #FBEFE7, ширина каталога 340px, чип 24px, радиус плитки 7px, высота тега 18px.
+> Базируется на универсальном контракте [`Picker`](../Picker/README.md) (`Luminescence.Picker` + `PickerRow` + `Picker.Group`).
+
+- **Маппинг на Universal `Picker`:** 2 режима — `quick` (быстрый выбор модели из композера) и `catalog` (полный каталог моделей).
+  - `header`:
+    - в `quick`: featured-строка `autoOption` (`Tile { size: "md", tone: "accent", icon: "quick-actions" }`, `titleClass="model-picker-auto"` цвета `--accent-ink`, `sub`, `check`) в слоте `header`.
+    - в `catalog`: `.picker-search` (слева `IconButton size="sm"` `arrow-left` или `search` 16px + input «Найти модель…») + `.model-picker-chips` (pill-фильтры «Все» / «Рассуждения» / «Быстрые»).
+  - `content`: `.model-picker-list` → группы `.model-picker-group` («Недавние», «Anthropic») + `ListRow` (`Tile size="md"`, `name` с `--weight-medium`, `sub`, опциональный `meta` `.model-tag` `is-reason` `--accent-tint`/`--accent-ink` или `is-fast` `--success-tint`/`--success`, `trailing`: `check` 12px) + опциональные `moreAction` («Показать больше») / `allModelsAction` («Все модели» с `chevron-right` 12px).
+  - `footer`: `.divider` + 1–2 строки `.row-foot` (`thinkingToggle` с `role="menuitemcheckbox"` и `Switch`, и/или `configureAction` с `sliders-horizontal` 16px «Настроить модель»).
+- **Токенная геометрия:**
+  - Ширина: `var(--sidebar-w)` (`280px`) в `quick`; `var(--panel-w)` (`340px`) в `catalog`.
+  - Внешний отступ списка: `padding: var(--space-1.5)` (`6px`).
+  - Строка `.model-picker-list .row` (**эталон двухстрочного `PickerRow`**): `padding: var(--space-1.5) var(--space-2)` (`6px 8px`), `gap: var(--space-2.5)` (`10px`).
+  - Фильтры `.model-filter-chip`: `height: var(--tile-24)` (`24px`), `padding: 0 var(--space-2.5)`, `radius-pill`, покой `--fill`/`--muted`, активный `--ink`/`--on-ink`.
+  - Тег `.model-tag`: `height: var(--tile-18)` (`18px`), `padding: 0 var(--space-1.5)`, `radius-pill`, `--text-2xs` (`10.5px`), `--weight-medium`.
+- **Варианты:** `quick-menu`, `sonnet-selected`, `catalog`, `catalog-query`.
+- **Инварианты:** в `quick` всегда первой идёт строка `Auto`, отделённая разделителем; переключатель «Расширенное мышление» остаётся в футере и не получает заливку `.is-on` при включённом `Switch`.
+- **Текущие расхождения (drifts):**
+  1. `bundle.js:2073–2163`: `autoOption` (header) и `thinkingToggle`/`configureAction` (footer) свалены **внутрь** одного `.model-picker-list` и отделены внутренним `<hr class="divider">` с `margin: var(--space-1) var(--space-0.5)` вместо настоящих слотов `header` и `footer` с `border-bottom`/`border-top: 1px solid var(--line)` на всю ширину. При появлении скролла `Auto` и футер уедут вместе со списком.
+  2. `bundle.css:1620–1627`: активная строка `.row.is-on` имеет разный фон в двух режимах (`var(--rail)` в `quick`, `var(--fill)` в `catalog`), хотя в остальных пикерах используется `var(--selected)`.
+  3. `bundle.css:1695–1700`: `.model-picker-group` дословно дублирует `.picker-group` (`bundle.css:1370–1375`).
+  4. `bundle.css:1669`: `.model-picker-chips` имеет `padding: var(--space-2) var(--space-2.5) var(--space-1)` без нижнего разделителя, и нет единого стиля с `.filter-chip` (`bundle.css:6105`).
+  5. `bundle.css:1133` vs `1350`: тот же баг цвета `.picker-check` на `.row.is-on`.

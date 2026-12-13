@@ -641,10 +641,10 @@
             position: relative;
           }
           .ed-doc-ul {
-            padding-left: calc(var(--space-5) * 2);
+            padding-left: var(--space-5);
           }
-          .ed-doc-ul > .ed-chg > .gut {
-            left: calc(-1 * (var(--space-5) * 3));
+          .ed-doc-ul .ed-chg > .gut {
+            left: calc(-1 * var(--space-10));
           }
           .ed-chg {
             position: relative;
@@ -3244,8 +3244,8 @@
           const sbMenuIcon = (mi) => mi.i_chat ? 'chat' : mi.i_rename ? 'pencil' : mi.i_pin ? 'pin' : mi.i_pinoff ? 'pin-off' : mi.i_move ? 'folder' : mi.i_read ? 'check' : mi.i_dup ? 'copy' : mi.i_plus ? 'plus' : mi.i_source ? 'sources' : mi.i_export ? 'download' : mi.i_trash ? 'trash-2' : 'circle';
           const curSection = (sb.sections || []).find((s) => s.show) || sb.sections[0];
           const sbFolderTile = sb.cur.loose
-            ? h('span', { className: 'picker-loose', 'aria-hidden': 'true' }, h(L.Icon, { name: 'chat', size: 14 }))
-            : h(L.Tile, { size: 'xs', tone: toneOf(sb.cur.tone), 'aria-hidden': 'true' }, sb.cur.init);
+            ? h('span', { className: 'picker-loose', 'aria-hidden': 'true' }, h(L.Icon, { name: 'chat', size: 12 }))
+            : h(L.Tile, { size: 'sm', tone: toneOf(sb.cur.tone), 'aria-hidden': 'true' }, sb.cur.init);
 
           const sidebarProps = {
             shell: true,
@@ -3271,7 +3271,7 @@
                 key: z.id,
                 active: z.pressed === 'true',
                 'aria-pressed': z.pressed,
-                leading: h('span', { className: 'ico-lg', 'aria-hidden': 'true' }, h(L.Icon, { name: z.agent ? 'agents' : z.chat ? 'chat' : 'document', size: 16 })),
+                leading: h('span', { className: 'ico-md', 'aria-hidden': 'true' }, h(L.Icon, { name: z.agent ? 'agents' : z.chat ? 'chat' : 'document', size: 16 })),
                 title: z.name,
                 onClick: z.pick
               })
@@ -3286,7 +3286,7 @@
                 h(L.Sidebar.Group, { key: 'g-' + gi, title: gp.hasLabel ? gp.label : undefined },
                   (gp.items || []).map((it, ii) => {
                     const leadEl = it.isAgent
-                      ? renderTile(it.ic, 'xs')
+                      ? renderTile(it.ic, 'sm')
                       : it.isSub
                         ? [
                             h('span', { key: 'ch', className: 'ed-chev', style: { '--rot': it.rot + 'deg' } }, h(L.Icon, { name: 'chevron-right', size: 12 })),
