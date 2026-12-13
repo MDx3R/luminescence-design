@@ -1,6 +1,12 @@
 # CHANGELOG
 
-Перечень изменений дизайн системы и макетов Luminescence.
+Changelog for the Luminescence design system and screen artboards.
+
+## 2026-12-13.4
+
+- **`Message/preview.html` (`ready` shot):** Replaced nested `<button class="cite-badge">` (`L.Citation`) inside `<button class="chip msg-source">` with `<span class="cite-badge">` (matching all artboards) so HTML5 no longer auto-closes the outer source button and leaves empty white pills in `shots/components/Message/ready.png`.
+- **`Home.dc.html` Composer vertical centering:** Centered the `Composer` vertically on the viewport (`padding-top: max(var(--space-12), calc(50vh - var(--space-14) * 3))`) without altering any internal layout.
+- **`CHANGELOG.md`:** Translated historical changelog entries up to `2026-11-29.3` (inclusive) into English.
 
 ## 2026-12-13.3
 
@@ -177,91 +183,91 @@
 
 ## 2026-11-29.3
 
-- **Контракт съёмки `Tabs`:** в `design-system/project/components/Tabs/preview.html` на `.tabs` задана явная ширина `width: 420px` (по `.col`), на `.tab` добавлено `display: inline-flex; align-items: center;` для точного вертикального центрирования текста, перегенерированы эталонные снимки `shots/components/Tabs/*.png`.
+- **`Tabs` snapshot contract:** Set explicit `width: 420px` on `.tabs` (matching `.col`) and added `display: inline-flex; align-items: center;` on `.tab` in `design-system/project/components/Tabs/preview.html` for exact vertical text centering; regenerated reference snapshots in `shots/components/Tabs/*.png`.
 
 ## 2026-11-29.2
 
-- **Токены и единая боковая панель:** добавлены семантические токены `sidebar-w` (`280px`), `auto-surface`, `auto-border`, `ai-line`, `table-head`, `ink-body`, `tag`/`tag-tint`, `csv`/`csv-tint`, `amber`/`amber-tint`, `teal`/`teal-tint`, `rose`/`rose-tint`, `slate`/`slate-tint`, `duration-*` и `ease-*`. Ширина левой боковой панели унифицирована к `--sidebar-w: 280px` во всех разделах (`Папки и чаты`, `Мои агенты`, `Источники`).
-- **Полная матрица состояний примитивов:** в `Button`, `IconButton`, `Checkbox`, `Switch`, `Radio`, `Field`, `SegmentedControl`, `Tabs` добавлены и снимаются (`data-shot`) все интерактивные состояния (`idle`, `hover`, `pressed`, `focus`, `disabled`, `on`/`selected`/`mixed`/`active`/`error`).
-- **Новые и расширенные композиты DS:** добавлены компоненты `FileEdits` (`inline-edit`, `pending-edit`, `folder-changes`) и `FolderChatPanel`; расширены варианты `ReviewIsland`, `AccountMenu`, `TocPopover` и `Message` (включая `reasoning`, `tool-call`, `action-log`, `file-edits`).
-- **Унификация артбордов (`project/*.dc.html`):**
-  - `ChatPanel`, `Edits`, `Agents`, `AgentPublish` и `MyAgents` переведены на единую боковую панель `280px` (`var(--sidebar-w)`).
-  - `Home.dc.html` выровнен с `Composer/preview.html` (`idle-home`: добавлены чип «Все источники», разделитель `1px` и кнопка голосового ввода); в панельных композерах `Edits`, `Agents`, `MyAgents`, `AgentPublish` устаревший розовый баннер записи `#FDF1F0` заменён на каноническое состояние `recording` компонента `Composer`.
-  - В `ChatDS`, `Ask` и `Confirm` снято активное состояние `ib-on` с кнопки «Папки и чаты» на рельсе при закрытой левой панели; отступ шапки `.wh` унифицирован до `0 10px` (`--space-2.5`) в `ChatDS`, `Ask`, `Confirm` и `Sources`.
-  - Иконки `arrow-right-left`, `panel-left`, `panel-right` и `mic` синхронизированы с `assets/Icons/*.svg`; подпись `esc` приведена к `Esc` в `CommandPalette` и на артбордах; raw hex-литералы заменены на CSS-переменные токенов.
+- **Tokens and unified sidebar:** Added semantic tokens `sidebar-w` (`280px`), `auto-surface`, `auto-border`, `ai-line`, `table-head`, `ink-body`, `tag`/`tag-tint`, `csv`/`csv-tint`, `amber`/`amber-tint`, `teal`/`teal-tint`, `rose`/`rose-tint`, `slate`/`slate-tint`, `duration-*`, and `ease-*`. Unified left sidebar width to `--sidebar-w: 280px` across all sections (`Папки и чаты`, `Мои агенты`, `Источники`).
+- **Full primitive state matrix:** Added and captured (`data-shot`) all interactive states (`idle`, `hover`, `pressed`, `focus`, `disabled`, `on`/`selected`/`mixed`/`active`/`error`) across `Button`, `IconButton`, `Checkbox`, `Switch`, `Radio`, `Field`, `SegmentedControl`, and `Tabs`.
+- **New and expanded DS composites:** Added `FileEdits` (`inline-edit`, `pending-edit`, `folder-changes`) and `FolderChatPanel` components; expanded `ReviewIsland`, `AccountMenu`, `TocPopover`, and `Message` variants (including `reasoning`, `tool-call`, `action-log`, and `file-edits`).
+- **Artboard unification (`project/*.dc.html`):**
+  - Migrated `ChatPanel`, `Edits`, `Agents`, `AgentPublish`, and `MyAgents` to the unified `280px` sidebar (`var(--sidebar-w)`).
+  - Aligned `Home.dc.html` with `Composer/preview.html` (`idle-home`: added the «Все источники» chip, `1px` divider, and voice input button); replaced the legacy pink recording banner `#FDF1F0` in `Edits`, `Agents`, `MyAgents`, and `AgentPublish` panel composers with the canonical `recording` state of `Composer`.
+  - Cleared the active `ib-on` state from the «Папки и чаты» rail button in `ChatDS`, `Ask`, and `Confirm` when the left sidebar is closed; unified `.wh` header padding to `0 10px` (`--space-2.5`) across `ChatDS`, `Ask`, `Confirm`, and `Sources`.
+  - Synced `arrow-right-left`, `panel-left`, `panel-right`, and `mic` icons with `assets/Icons/*.svg`; normalized `esc` label to `Esc` in `CommandPalette` and artboards; replaced raw hex literals with CSS token variables.
 
 ## 2026-11-29
 
-В `tokens.json` добавлены токены `ui-tooltip` (`12px/1.3`), `ui-xs` (`10.5px`), `body-sm` (`14px/1.5`), `hero-title` (`26px/1.25`, `letter-spacing: -0.015em`), `radius-xl` (`14px`) и `focus-ring` (`2px`), а в `type.fonts` зарегистрированы встроенные шрифты `Inter` (400/500/600) и `JetBrains Mono` (400/500) в формате `.woff2`.
+Added tokens `ui-tooltip` (`12px/1.3`), `ui-xs` (`10.5px`), `body-sm` (`14px/1.5`), `hero-title` (`26px/1.25`, `letter-spacing: -0.015em`), `radius-xl` (`14px`), and `focus-ring` (`2px`) to `tokens.json`, and registered bundled `Inter` (400/500/600) and `JetBrains Mono` (400/500) `.woff2` fonts in `type.fonts`.
 
-Одноцветные иконки во всех `preview.html` переведены с CSS-маски `.glyph` на единую разметку inline `<svg class="icon" ...>` с путями из `assets/Icons/*.svg` и `stroke-width="var(--stroke-<size>)"`. Способ рендера зафиксирован в `README.md` и `Icon/README.md`.
+Migrated monochrome icons across all `preview.html` files from CSS mask `.glyph` to unified inline `<svg class="icon" ...>` markup with paths from `assets/Icons/*.svg` and `stroke-width="var(--stroke-<size>)"`. Documented the rendering approach in `README.md` and `Icon/README.md`.
 
-Снимки в `shots/` переведены на детерминированную генерацию в контейнере `mcr.microsoft.com/playwright:v1.65.1-noble` (`make shots` / `make shots-ci` и GitHub Actions CI) с флагами Chromium `--font-render-hinting=none` и `--disable-lcd-text`, `reducedMotion: "reduce"`, `caret: "hide"` и офлайн-маршрутизацией шрифтов из `design-system/project/fonts/`.
+Moved `shots/` generation to deterministic Docker runs in `mcr.microsoft.com/playwright:v1.65.1-noble` (`make shots` / `make shots-ci` and GitHub Actions CI) with Chromium flags `--font-render-hinting=none` and `--disable-lcd-text`, `reducedMotion: "reduce"`, `caret: "hide"`, and offline font routing from `design-system/project/fonts/`.
 
-Исправлены контракты съёмки компонентов:
-- `Field`: подписи витрины вынесены за пределы `data-shot`, слот поля получил явную ширину `320px`.
-- `Dialog`, `Menu` и `bundle.css`: добавлено `box-sizing: border-box` на корни компонентов.
-- `Tabs` и `SegmentedControl`: сегментный переключатель `.seg` перенесён в `SegmentedControl`, а `Tabs` теперь описывает линейные вкладки `.tabs` / `.tab-on` с подчёркиванием `2px` `--accent`.
-- `EditingIsland`: убрано `position: absolute` у `.isl` для корректного захвата `toolbar.png`.
-- `Checkbox`, `Radio`, `Switch`: убраны английские заглушки `"Label"`, `data-shot` перенесён на чистые контролы.
-- `Cover`: удалена устаревшая папка компонента-обложки.
+Fixed component snapshot contracts:
+- `Field`: moved showcase captions outside `data-shot` and gave the field slot an explicit `320px` width.
+- `Dialog`, `Menu`, and `bundle.css`: added `box-sizing: border-box` to component roots.
+- `Tabs` and `SegmentedControl`: moved the `.seg` segmented switcher into `SegmentedControl`; `Tabs` now represents linear `.tabs` / `.tab-on` tabs with a `2px` `--accent` underline.
+- `EditingIsland`: removed `position: absolute` from `.isl` for accurate `toolbar.png` capture.
+- `Checkbox`, `Radio`, `Switch`: removed English `"Label"` placeholders and moved `data-shot` onto bare controls.
+- `Cover`: removed the obsolete cover component folder.
 
-В `Tile` убрана лишняя высота строки за счёт `display: flex` у `.tile` и `.wrap`, `data-shot="*-unread"` перенесён на `.wrap` (в кадр попадает оранжевая точка `.dot`), а иконка `*-folder` получила размер шага плитки (`32-folder` — 32×32, 64×64 с отступами).
+In `Tile`, eliminated extra line height via `display: flex` on `.tile` and `.wrap`, moved `data-shot="*-unread"` onto `.wrap` (so the orange `.dot` is included in the shot), and sized the `*-folder` icon to the tile step (`32-folder` — 32×32, 64×64 with padding).
 
-В `IconButton` состояние `.icon-button.foc` сохраняет фон и цвет наведения (`background: var(--hover); color: var(--ink)`).
+In `IconButton`, `.icon-button.foc` preserves hover background and color (`background: var(--hover); color: var(--ink)`).
 
-В `StatusIndicator` спиннер `.spin` получил `display: inline-block`.
+In `StatusIndicator`, set `display: inline-block` on `.spin`.
 
-В `Menu` пунктам `.mi` задан `line-height: 1.4` по токену `ui-row`.
+In `Menu`, set `line-height: 1.4` on `.mi` items per the `ui-row` token.
 
-В `Popover` размер шрифта у `.tile` приведён к `10.5px` (как в `Tile`).
+In `Popover`, aligned `.tile` font size to `10.5px` (matching `Tile`).
 
-В `Tooltip` и на «Главной» (`Home.dc.html`) зазор до триггера (`sideOffset`) выровнен к `6px` (`--space-1.5`).
+In `Tooltip` and `Home.dc.html`, aligned trigger offset (`sideOffset`) to `6px` (`--space-1.5`).
 
 ## 2026-11-26
 
-В `Composer` строка «2 файла» стоит по центру кнопок «Отклонить все» и «Принять все»: ряд больше не прижимает подпись к верхнему краю. На «Чате» та же строка выровнена так же. На «Правках агента» ряд уже был по центру.
+In `Composer`, vertically centered the «2 файла» row with the «Отклонить все» and «Принять все» buttons so the label is no longer pinned to the top edge; aligned the same row on `ChatDS` (`Edits` was already centered).
 
-У `Comment` ветка «Комментарии к фрагменту» получила ту же рамку карточки, что и поле: `--line-strong`, `--radius-lg`, `--shadow-pop`. Рамка на кнопке «Ответить…» снята на «Агентах папки», «Правках агента», «Правой панели чата», «Моих агентах» и «Публикации агента»: у ответа осталась только линия сверху.
+In `Comment`, gave the «Комментарии к фрагменту» thread card the same border and elevation as the input (`--line-strong`, `--radius-lg`, `--shadow-pop`). Removed the outer border on the «Ответить…» button across `Agents`, `Edits`, `ChatPanel`, `MyAgents`, and `AgentPublish`, leaving only the top divider line.
 
-Подпись «· сейчас» у строки автора в ветке снова отстоит от имени на `--space-1`: после Prettier пробел перед точкой во flex не держался.
+Restored `--space-1` spacing between the author name and «· сейчас» in comment threads after Prettier collapsed whitespace before the middot inside flex.
 
 ## 2026-11-25.7
 
-Токен `spin-border` теперь 2px. Тот же обод у колец «работает» на «Чате», «Правой панели чата», «Агентах папки», «Правках агента», «Моих агентах», «Публикации агента» и «Главной».
+Set `spin-border` token to `2px` and applied the same stroke width to working spinners across `ChatDS`, `ChatPanel`, `Agents`, `Edits`, `MyAgents`, `AgentPublish`, and `Home`.
 
 ## 2026-11-25.6
 
-На «Агентах папки», «Правках агента» и «Главной» статус чата сидит в слоте 20px: вспышка, ожидание и ошибка заполняют слот, кольцо «работает» 14px стоит в нём по центру. Кнопка «…» занимает тот же слот, 8px от правого края строки и по вертикали по центру, на этих списках и ещё на «Профиле», «Вопросе агента», «Подтверждении действия», «Источниках» и «Правой панели чата». На «Профиле» подписи оси Oy стоят у левого края карточки, горизонтали графика проходят через центр цифр, тогл настроек обёрнут и отступает от правого края колонки на 8px. На «Библиотеке агентов» кнопка с местом добавления выровнена по центру ряда с «Начать чат». На «Правках агента» ряд копирования начинается от текста сообщения, отступ знака задаёт padding кнопки 6px. На «Правой панели чата» лента сообщений не прокручивается по горизонтали, длинное имя источника сокращается в чипе. Окна на «Публикации агента» стоят по центру экрана. Подписи секций списка на «Агентах папки» и «Правках агента» получили отступ 12px 8px 4px, цвет `#75726B` и зазор строки 8px. Обод 1.8px у колец «работает» стоит на «Чате», «Правой панели чата», «Агентах папки», «Правках агента», «Моих агентах», «Публикации агента» и «Главной». На плашках «Почему так» у всех артбордов шрифт Inter. На «Профиле» у строк «Общие» у выпадающего списка и тогла нет горизонтального padding: правый край контрола совпадает с правым краем колонки, как левый край подписи с левым.
+Standardized chat status indicators into a `20px` slot on `Agents`, `Edits`, and `Home` (new/waiting/error fill the slot; the `14px` working ring is centered inside). Placed the `…` action button in the same slot (`8px` from the right edge, vertically centered) across those lists as well as `Profile`, `Ask`, `Confirm`, `Sources`, and `ChatPanel`. On `Profile`, aligned Y-axis labels to the left edge of the card, ran horizontal gridlines through tick label centers, wrapped the settings toggle with `8px` right margin, and removed horizontal padding from dropdowns and toggles in «Общие» so right edges align with the column. On `AgentLibrary`, vertically centered the «add destination» button with «Начать чат». On `Edits`, aligned the copy row with message text using `6px` button padding. On `ChatPanel`, prevented horizontal scrolling in the message feed and truncated long source names inside chips. Centered modals on `AgentPublish`. Styled list section headers on `Agents` and `Edits` (`padding: 12px 8px 4px`, `#75726B`, `8px` row gap). Applied `1.8px` spinner border across `ChatDS`, `ChatPanel`, `Agents`, `Edits`, `MyAgents`, `AgentPublish`, and `Home`, and set `Inter` on «Почему так» callout cards across all artboards.
 
 ## 2026-11-25.5
 
-В шапке Ask между точкой и «Вопрос агента» зазор `--space-2.5`, как у Permission.
+Set `--space-2.5` gap between the status dot and «Вопрос агента» in the `Ask` header to match `Permission`.
 
 ## 2026-11-25.4
 
-Обод спиннера «работает» — токен `spin-border`, 1.8px. Раньше обод был 1.6px и токена не имел. Тот же обод у колец 11px и 12px.
+Introduced `spin-border` token (`1.8px`, replacing untokenized `1.6px`) and applied it to `11px` and `12px` spinner rings.
 
 ## 2026-11-25.3
 
-Шаг `--space-2.5`, 10px. В шапке Permission между точкой и подписью «Нужно разрешение» теперь он, вместо `--space-2`.
+Added `--space-2.5` (`10px`) token and used it between the status dot and «Нужно разрешение» in the `Permission` header instead of `--space-2`.
 
 ## 2026-11-25.2
 
-Флажок: обводка покоя `line-check` `#C9C6BB`, толщина `check-border` `1.5px`, радиус `radius-check` `5px`, унаследованный фон `check-via` `#EEEEFB` и обводка `check-via-line` `#B9B9EE`. Тост: крестик удаления `toast-dismiss` `#E8928A`, горизонтальный отступ `toast-pad-x` `14px`. Меню: отступ окна `menu-pad` `5px`. Иконка-кнопка тулбара: `control-lg` `34px`. Ширина образца диалога `dialog-w` `360px`, ширина образца поповера `popover-w` `240px`.
+Added tokens: checkbox idle border `line-check` (`#C9C6BB`), border width `check-border` (`1.5px`), radius `radius-check` (`5px`), inherited fill `check-via` (`#EEEEFB`) and border `check-via-line` (`#B9B9EE`); toast dismiss button `toast-dismiss` (`#E8928A`) and horizontal padding `toast-pad-x` (`14px`); menu padding `menu-pad` (`5px`); toolbar icon button size `control-lg` (`34px`); dialog sample width `dialog-w` (`360px`); popover sample width `popover-w` (`240px`).
 
 ## 2026-11-25
 
-Заливка выделенной фразы — токен `selection`, `#D9E2FB`. Свечение точки-логотипа на рельсе — токен `shadow-logo`, `0 0 10px rgba(91,91,214,0.55)`.
+Added `selection` (`#D9E2FB`) highlight fill token and `shadow-logo` (`0 0 10px rgba(91,91,214,0.55)`) rail logo glow token.
 
 ## 2026-11-24.3
 
-Свечение кляксы быстрых действий — токен `accent-glow`, `#8F8FEA`.
+Added `accent-glow` (`#8F8FEA`) quick-actions sparkle glow token.
 
 ## 2026-11-24.2
 
-У бокового списка оболочки документа зазор строк 2px. В этот день запись уже была, поэтому у зазора свой заголовок.
+Set `2px` row gap on the document shell sidebar list (added as a separate entry for the same date).
 
 ## 2026-11-24
 
-Первая версия.
+Initial release.
