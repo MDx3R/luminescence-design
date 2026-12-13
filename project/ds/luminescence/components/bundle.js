@@ -833,13 +833,24 @@
       });
     }
 
+    if (status === "new" || status === "unread") {
+      return h(
+        "span",
+        Object.assign(
+          {
+            className: cx("status", p.className || p["class"], baseTip.className),
+            "data-tip": baseTip["data-tip"],
+            role: decorative ? undefined : "status",
+            "aria-label": decorative ? undefined : p.label || "Новое",
+            "aria-hidden": decorative ? "true" : undefined,
+          },
+          dom,
+        ),
+        h("span", { className: "status-dot is-unread", "aria-hidden": "true" }),
+      );
+    }
+
     const svgMap = {
-      new: {
-        label: "Новое",
-        bg: "var(--info-tint)",
-        fg: "var(--info)",
-        body: '<circle cx="15" cy="15" r="13" fill="var(--info-tint)"></circle><g transform="translate(3 3)" fill="none" stroke="var(--info)" stroke-width="var(--stroke-16)" stroke-linecap="round"><path d="M12 6v2.6M12 15.4v2.6M6 12h2.6M15.4 12h2.6"></path><path d="m7.2 7.2 1.8 1.8M15 15l1.8 1.8M16.8 7.2l-1.8 1.8M9 15l-1.8 1.8"></path></g>',
-      },
       waiting: {
         label: "Ждёт вас",
         body: '<circle cx="15" cy="15" r="13" fill="var(--wait-tint)"></circle><path d="M9 9.2a3 3 0 1 1 4.4 2.6c-.8.5-1.4 1-1.4 2M12 17.4v.5" transform="translate(3 3)" fill="none" stroke="var(--wait-ink)" stroke-width="var(--stroke-16)" stroke-linecap="round"></path>',
@@ -853,7 +864,7 @@
         body: '<circle cx="15" cy="15" r="13" fill="var(--fill)"></circle><path d="M9 6v12M15 6v12" transform="translate(3 3)" fill="none" stroke="var(--muted)" stroke-width="var(--stroke-16)" stroke-linecap="round"></path>',
       },
     };
-    const cfg = svgMap[status] || svgMap.new;
+    const cfg = svgMap[status] || svgMap.waiting;
     return h(
       "svg",
       Object.assign(

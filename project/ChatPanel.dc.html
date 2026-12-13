@@ -2235,17 +2235,20 @@
                     const leading = it.isAgent ? renderTile(it.ic, 'xs')
                       : it.isSub ? [it.hasIndent ? h('span', { key: 'in', className: 'cp-indent', style: { '--indent': it.indentPx + 'px' } }) : null, h('span', { key: 'ch', className: 'cp-chev', style: { '--rot': it.rot + 'deg' } }, h(L.Icon, { name: 'chevron-right', size: 12 })), h(L.Icon, { key: 'f', name: it.folderOpen ? 'folder-open' : 'folder', size: 16 })]
                       : it.isDoc ? [it.hasIndent ? h('span', { key: 'in', className: 'cp-indent', style: { '--indent': it.indentPx + 'px' } }) : null, h(L.Icon, { key: 'd', name: 'document', size: 16 })]
-                      : it.isRun ? h(L.StatusIndicator, { status: 'working', decorative: true })
-                      : it.isUnread ? h(L.StatusIndicator, { status: 'dot-unread', decorative: true })
-                      : it.isWait ? h(L.StatusIndicator, { status: 'dot-wait', decorative: true })
-                      : it.isErr ? h(L.Icon, { name: 'circle-alert', size: 12, style: { stroke: 'var(--danger)' } })
                       : h(L.Icon, { name: it.isGChat ? 'chat-graph' : 'chat', size: 16 });
+                    const trailingStatus = it.isRun ? h(L.StatusIndicator, { status: 'working', wrapped: true, className: 'row-meta', tip: 'Работает', label: 'Работает' })
+                      : it.isUnread ? h(L.StatusIndicator, { status: 'new', className: 'row-meta' })
+                      : it.isWait ? h(L.StatusIndicator, { status: 'waiting', className: 'row-meta' })
+                      : it.isErr ? h(L.StatusIndicator, { status: 'error', className: 'row-meta' })
+                      : null;
                     return h('div', { key: 'i-' + ii, className: 'cp-irow', onContextMenu: it.ctx },
                       h(L.ListRow, {
                         active: it.current,
                         leading,
                         title: it.name,
+                        titleClass: it.isUnread ? 'is-semibold' : undefined,
                         meta: it.hasMeta ? it.meta : undefined,
+                        trailing: trailingStatus,
                         onClick: it.pick
                       }),
                       it.canPin ? h('button', { type: 'button', className: 'pinx tip tip-b', 'data-tip': it.pinTip, 'aria-label': it.pinTip, onClick: it.togglePin }, h(L.Icon, { name: it.pinned ? 'pin-off' : 'pin', size: 12 })) : null,

@@ -4,7 +4,12 @@
 
 ## 2026-12-12
 
-- **Sidebar top spacing fix (`bundle.css`):** Removed duplicate top padding on `.sidebar-scroll` (`padding-top: 0`, matching `.sidebar-list`) and tightened `.sidebar-group:first-child` (`padding-top: var(--space-1)`) to eliminate the oversized gap between the `Чаты` pane header and the first date group (`Сегодня` / `Закреплённые`); regenerated affected `shots/`.
+- **Sidebar, Header, Panel, StatusIndicator & Profile Activity polish (`bundle.css`, `bundle.js`, `ChatPanel.dc.html`, `Agents.dc.html`):**
+  - Removed duplicate top padding on `.sidebar-scroll` (`padding-top: 0`, matching `.sidebar-list`) and tightened `.sidebar-group:first-child` (`padding-top: var(--space-1)`).
+  - Unified header/navbar title font size to `var(--text-sm)` (`14px`) across `.wh-path`, `.sidebar-title`, `.sidebar-pane-head`, `.panel-title`, and `.panel-chat-switch`.
+  - Increased top padding on `.panel-orchestrator-wrap` from `var(--space-1)` (`4px`) to `var(--space-3)` (`12px`) for balanced spacing below the `Настройки чата` header.
+  - Unified `StatusIndicator` `status="new"` to render the blue dot (`.status-dot.is-unread`) centered inside `.status`, and moved `ChatPanel.dc.html` sidebar status indicators from `leading` to `trailing` so item icons are never replaced by status indicators.
+  - Made `.act-card-full` stretch its grid and cells across the full card width in `Profile.dc.html` (`minmax(0, 1fr)` + `aspect-ratio: 1`), eliminating the right-side gap.
 
 ## 2026-12-06
 

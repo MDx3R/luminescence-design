@@ -2311,7 +2311,7 @@
                 it.notEditing ? h('span', { className: 'row-title ' + it.titleCls }, it.name) : null,
                 it.editing ? h('input', { value: it.draft, onChange: it.onDraft, onKeyDown: it.onEditKey, onBlur: it.onEditBlur, onClick: it.stop, 'aria-label': 'Новое название', className: 'row-edit-input' }) : null,
                 it.isRun ? h('span', { className: 'row-meta status', 'data-tip': 'Работает', 'aria-label': 'Работает' }, h('span', { className: 'spin' })) : null,
-                it.isUnread ? h('span', { className: 'row-meta status' }, h(L.StatusIndicator, { status: 'unread', label: 'Новое' })) : null,
+                it.isUnread ? h(L.StatusIndicator, { status: 'new', className: 'row-meta', label: 'Новое' }) : null,
                 it.isWait ? h('span', { className: 'row-meta status' }, h(L.StatusIndicator, { status: 'waiting', label: 'Ждёт вас' })) : null,
                 it.isErr ? h('span', { className: 'row-meta status' }, h(L.StatusIndicator, { status: 'error', label: 'Ошибка' })) : null,
                 it.hasMeta ? h('span', { className: 'row-meta' }, it.meta) : null
