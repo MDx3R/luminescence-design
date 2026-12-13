@@ -1993,6 +1993,51 @@
     const hasItems = sections.some(function (s) {
       return s.items && s.items.length > 0;
     });
+    const tagBarEl =
+      !isMention && p.tagFilters && p.tagFilters.length
+        ? h(
+            "div",
+            { className: "source-picker-tags" },
+            h(
+              "div",
+              { className: "publish-tag-bar", role: "group", "aria-label": "Фильтр по тегам" },
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: cx("publish-tag-pill is-all", !p.activeTag && "is-on"),
+                  "aria-pressed": String(!p.activeTag),
+                  onClick: p.onTagFilter
+                    ? function () {
+                        p.onTagFilter(null);
+                      }
+                    : undefined,
+                },
+                "Все",
+              ),
+              p.tagFilters.map(function (tag) {
+                const on = p.activeTag === tag;
+                return h(
+                  "button",
+                  {
+                    key: tag,
+                    type: "button",
+                    className: cx("publish-tag-pill", on && "is-on"),
+                    "aria-pressed": String(on),
+                    onClick: p.onTagFilter
+                      ? function () {
+                          p.onTagFilter(on ? null : tag);
+                        }
+                      : undefined,
+                  },
+                  tag,
+                );
+              }),
+            ),
+          )
+        : null;
+    const headerEl =
+      !isMention && (p.modeTabs || tagBarEl) ? h(Frag, null, p.modeTabs || null, tagBarEl) : null;
 
     return h(
       Picker,
@@ -2012,7 +2057,7 @@
                 placeholder: p.searchPlaceholder || "Найти источник…",
               }
             : null,
-        header: !isMention && p.modeTabs ? p.modeTabs : null,
+        header: headerEl,
         footer:
           !isMention && (p.footerNote || p.onClear || p.onDone)
             ? h(
@@ -2033,7 +2078,7 @@
         backdrop: p.backdrop,
         onClose: p.onClose,
       },
-      (p.lockedRows || []).map(function (lr, i) {
+      (!p.activeTag ? p.lockedRows || [] : []).map(function (lr, i) {
         return h(PickerRow, {
           key: "l-" + i,
           selection: "locked",
@@ -2044,21 +2089,6 @@
           subtitle: lr.sub,
         });
       }),
-      p.allRow
-        ? h(
-            Frag,
-            null,
-            h("hr", { className: "divider" }),
-            h(PickerRow, {
-              selection: "single",
-              selected: p.allRow.selected,
-              leading: h(Tile, { size: "md", tone: "neutral", icon: "layers" }),
-              title: p.allRow.title,
-              subtitle: p.allRow.sub,
-              onSelect: p.allRow.onSelect,
-            }),
-          )
-        : null,
       hasItems
         ? sections.map(function (sec, si) {
             return h(
@@ -2089,7 +2119,7 @@
               }),
             );
           })
-        : !p.allRow && !(p.lockedRows && p.lockedRows.length)
+        : !(p.lockedRows && p.lockedRows.length)
           ? h("div", { className: "picker-empty" }, p.emptyText || "Ничего не нашлось")
           : null,
     );
@@ -3142,17 +3172,18 @@
                   )
                 : null,
               srcs.map(function (sx, i) {
+                const isBase = !!(sx.isBase || sx.isArea);
                 return h(
                   "div",
                   { key: i, className: "know-row" },
                   h(Tile, {
                     size: "md",
-                    tone: sx.isArea ? "cite" : "tag",
-                    icon: sx.isArea ? "sources" : "tag",
+                    tone: sx.tone || (isBase ? "cite" : "tag"),
+                    icon: sx.icon || (isBase ? "database" : "tag"),
                   }),
                   h(
                     "span",
-                    { className: cx("row-title", sx.isArea ? "is-scope" : "is-tag") },
+                    { className: cx("row-title", isBase ? "is-scope" : "is-tag") },
                     sx.label,
                   ),
                   sx.meta ? h("span", { className: "num row-meta" }, sx.meta) : null,
@@ -3336,6 +3367,8 @@
       onToggleCleanView: 1,
       onRejectAll: 1,
       onAcceptAll: 1,
+      rejectAllLabel: 1,
+      acceptAllLabel: 1,
       doneLabel: 1,
       nextFileLabel: 1,
       onNextFile: 1,
@@ -3487,9 +3520,13 @@
       h(
         Button,
         { variant: "quiet", size: "sm", pill: true, onClick: p.onRejectAll },
-        "Отклонить все",
+        p.rejectAllLabel || "Отклонить в файле",
       ),
-      h(Button, { variant: "fill", size: "sm", pill: true, onClick: p.onAcceptAll }, "Принять все"),
+      h(
+        Button,
+        { variant: "fill", size: "sm", pill: true, onClick: p.onAcceptAll },
+        p.acceptAllLabel || "Принять в файле",
+      ),
     );
   }
 

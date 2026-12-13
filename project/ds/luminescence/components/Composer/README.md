@@ -6,7 +6,7 @@
 Единое поле ввода сообщений чата (на главной, в основном чате, в узкой правой панели чата папки `380px`). Поддерживает верхние контекстные полосы (работающие агенты, сводка и список правок файлов), ввод текста с инлайн-токенами `#источник` / `@агент`, и режим записи голоса.
 - **Инварианты:**
   - Карточка ввода всегда на поверхности `--surface` с рамкой `1px solid var(--line-control)`, скруглением `--radius-xl` (`14px`) и тенью `--shadow-hairline`.
-  - В компактном режиме (`.composer-compact`) тулбар `.composer-bar` **не переносится** (`flex-wrap: nowrap`), чип агента обрезается через `text-overflow: ellipsis`, чип модели и разделитель скрываются.
+  - В компактном режиме (`.composer-compact`) тулбар `.composer-bar` **не переносится** (`flex-wrap: nowrap`), чип агента обрезается через `text-overflow: ellipsis`.
   - В режиме записи голоса (`recording`) поле ввода и нижний тулбар полностью заменяются однострочной полосой `.composer-rec`.
   - Семантика: `<label class="composer-field">` допустим **только** если внутри находится реальный `<textarea>`; для статичного предпросмотра `draft` (`<div>`) должен использоваться `<div>`, а не `<label>`.
   - Кнопки действий в полосе правок — компактные `Button` (`size="sm"` / pill, `26px`) и `IconButton` (`size="sm"`, `26px`); кнопка отправки — круглая `30×30px` (`--control-sm`, `--radius-pill`).
@@ -19,8 +19,8 @@
   - Список изменённых файлов (`.composer-files`): строки `.row` → кнопка `.composer-frow` (`Icon` `file-text` `16px` + `.composer-frow-path` + `.composer-diff` с `+N`/`−N`) + `.composer-row-actions` (`IconButton` `size="sm"` `check`, `close`).
 - **Поле ввода:** `.composer-field` → `<textarea>` (либо `.composer-mirror-wrap` с `.composer-mirror` + `.composer-mirror-ta` для подсветки токенов `.composer-tok.is-source` / `.is-agent`, либо `.composer-draft`).
 - **Нижний тулбар (`.composer-bar`):**
-  - `leftActions`: `IconButton` (`paperclip`), опционально `.composer-chip` папки (`Tile` `xs` + имя + `chevron-down` `12px`), `.composer-chip` источников (`Icon` `book` `16px` + подпись + `chevron-down` `12px`).
-  - `rightActions` (`.composer-right`, `margin-left: auto`): `.composer-chip` агента + `.divider-v` (`height: var(--icon-md)`) + `.composer-chip.is-auto` модели + `IconButton` (`mic`) + кнопка отправки `.composer-send` (`Icon` `send`).
+  - `leftActions`: `IconButton` (`paperclip`); на главной (`home`) — чип выбора папки (`Без папки ▾`); при явном выборе `#Вся библиотека` — снимаемый чип-статус `Chip[variant="scope"]` («Вся библиотека ×»). Кнопка `SourcePicker` в композере не отображается.
+  - `rightActions` (`.composer-right`, `margin-left: auto`): `.composer-chip` агента + `IconButton` (`mic`) + кнопка отправки `.composer-send` (`Icon` `send`). Выбор модели в композере отсутствует — модель настраивается в карточке агента или в «Настройках чата».
 - **Режим записи (`.composer-rec`):** `IconButton` (`size="sm"`, `close`) + `.composer-wave` (SVG-волна) + `.composer-time` + `IconButton` (`size="sm"`, `check`, опц.) + `.composer-send` (`send`).
 
 ### 3. Геометрия и токены
@@ -29,7 +29,8 @@
 - **Поле (`.composer-field`):** `padding: var(--space-3) var(--space-4) var(--space-1)` (`12px 16px 4px`); `textarea`: `font-size: var(--text-base)` (`16px`), `line-height: var(--leading-normal)` (`1.5`), `color: var(--ink)`, placeholder `var(--faint)`.
 - **Инлайн-токены (`.composer-tok`):** `height: var(--tile-24)` (`24px`), `padding: 0 var(--space-2)` (`8px`), `border-radius: var(--radius-pill)`; `.is-source`: `--cite-tint`/`--cite`, `.is-agent`: `--accent-tint`/`--accent-ink`.
 - **Тулбар (`.composer-bar`):** `padding: var(--space-1) var(--space-2) var(--space-2)` (`4px 8px 8px`), `gap: var(--space-1)` (`4px`), `min-height: calc(var(--control-sm) + var(--space-3))` (`42px`).
-- **Чипы тулбара (`.composer-chip`):** `height: var(--control-sm)` (`30px`), `padding: 0 var(--space-2)` (`8px`), `gap: var(--space-1.5)` (`6px`), `border-radius: var(--radius-sm)` (`6px`), `font-size: var(--text-xs)` (`12px`), `line-height: var(--leading-snug)` (`1.35`), hover `var(--hover)`. `.is-auto`: `color: var(--accent-ink)`, `font-weight: var(--weight-medium)`.
+- **Чипы тулбара (`.composer-chip`):** `height: var(--control-sm)` (`30px`), `padding: 0 var(--space-2)` (`8px`), `gap: var(--space-1.5)` (`6px`), `border-radius: var(--radius-sm)` (`6px`), `font-size: var(--text-xs)` (`12px`), `line-height: var(--leading-snug)` (`1.35`), hover `var(--hover)`.
+- **Полоса правок (`composer-band`):** кнопка пакетного принятия подписывается как `Принять все` (в отличие от `Принять в файле` в `ReviewIsland`).
 - **Отправка (`.composer-send`):** `width/height: var(--control-sm)` (`30px`), `border-radius: var(--radius-pill)`, `background: var(--ink)`, `color: var(--on-ink)`, `:disabled`: `background: var(--line-check)`.
 - **Запись (`.composer-rec`):** `padding: var(--space-3) var(--space-2)` (`12px 8px`), `gap: var(--space-2)` (`8px`); `.composer-wave`: `height: var(--space-5)` (`20px`); `.composer-time`: `var(--text-xs)` (`12px`), `var(--subtle)`, `tabular-nums`.
 

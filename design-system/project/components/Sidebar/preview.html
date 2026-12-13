@@ -214,9 +214,8 @@
               zones: h(
                 L.Sidebar.Zones,
                 { role: "tablist", "aria-label": "Разделы источников" },
-                zoneTab("sources", "Области", true),
+                zoneTab("database", "Базы знаний", true),
                 zoneTab("tag", "Теги", false),
-                zoneTab("database", "Базы знаний", false),
                 zoneTab("document", "Все источники", false),
               ),
             },
@@ -224,19 +223,19 @@
             h(
               L.Sidebar.PaneHead,
               null,
-              h("span", null, "Области"),
+              h("span", null, "Базы знаний"),
               h(
                 L.IconButton,
-                { size: "sm", label: "Новая область" },
+                { size: "sm", label: "Новая база знаний" },
                 h(L.Icon, { name: "plus", size: 16 }),
               ),
             ),
             h(
               "div",
               { className: "sidebar-list" },
-              h(L.ListRow, { active: true, title: "Теория", meta: "14" }),
-              h(L.ListRow, { title: "Методика и ГОСТы", meta: "9" }),
-              h(L.ListRow, { title: "Эксперименты", meta: "19" }),
+              h(L.ListRow, { active: true, title: "Курсовая по RAG", meta: "14" }),
+              h(L.ListRow, { title: "Оформление по ГОСТ", meta: "9" }),
+              h(L.ListRow, { title: "Эксперименты и метрики", meta: "19" }),
             ),
           ),
           "my-agents": h(

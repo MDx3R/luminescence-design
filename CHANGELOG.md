@@ -2,6 +2,25 @@
 
 Перечень изменений дизайн системы и макетов Luminescence.
 
+## 2026-12-13.2
+
+- **State Architecture Simplification (Knowledge Bases, Additive `#Вся библиотека`, Agent-Only `Composer`, Local vs Shared Agents & Canonical 6 Capabilities):**
+  - **Knowledge Bases + Tags (removed «Области»):** Replaced «Области» (`areas`/`SCOPES`) with first-class **Базы знаний** (`database` icon, many-to-many collections) + flat `#теги` across `Sources.dc.html` (3 sidebar zones, header/island/upload/settings/`Ctrl+K`), `SourcePicker` (removed `allRow`), `Panel.Knowledge` (`isBase`), `Dialog/folder-settings` (kept row title `Источники`), `Sidebar/sources`, `Island`, `ChatPanel`, `Agents`, `ChatDS`, `Edits`, `MyAgents`, `AgentLibrary`, and `AgentPublish`.
+  - **Agent-Only `Composer` & Explicit `#Вся библиотека` (`Composer/preview.html`, `Home`, `ChatDS`, `ChatPanel`, `Edits`, `Ask`, `Confirm`):**
+    - Removed model selector and `SourcePicker` from `Composer` across all chats (leaving only the Agent picker on the right `[Агент ▾] [🎙] [↑]`; model settings stay in Chat Settings `Panel` / Agent page).
+    - Unified `Composer` bar across all real states (`[📎]` left; `[📎] [Без папки ▾]` on `Home`; removable `Chip[variant="scope"]` `Вся библиотека ×` only when explicitly invoked via `#Вся библиотека`).
+  - **Local Folder Agents vs Shared («Мои агенты») & Canonical 6 Capabilities (`MyAgents`, `AgentLibrary`, `AgentPublish`, `Agents`, `ChatPanel`, `Edits`, `Confirm`):**
+    - Separated local folder agents from linked shared agents (`Общий` meta, read-only banner with `Редактировать глобально` / `Сделать локальную копию`, local `Память`) and renamed promotion actions to `Перенести в Мои агенты` / `Сохранить копию в Мои агенты`.
+    - Unified permissions/tools to 6 canonical capabilities (`Поиск по источникам`, `Поиск в интернете`, `Правка документов` without pre-moderation `Спрашивать`, `Создание документов`, `Удаление документов` without `Всегда`, `Выполнение кода и расчётов`) and fixed `AgentLibrary` `Auto` templates to `depth: 'Гибкая'`.
+  - **Consistency & Tech Debt Cleanup:**
+    - Distinguished `ReviewIsland` (`Отклонить в файле` / `Принять в файле`) from `composer-band` (`Отклонить все` / `Принять все`, compact `Отклонить` / `Принять все` in 340px panels).
+    - Aligned sidebar `PaneHead` `+` icon to `16px` (`h(L.Icon, { name: 'plus', size: 16 })`) across all artboards to match `funnel` and DS `Sidebar/preview.html`.
+    - Fixed `FileEdits` / `Composer` file-row action gap (`gap: var(--space-2)` between diff stats and actions, `gap: 0` + `20×20px` `icon-btn-sm` inside `.fe-row-actions`/`.composer-row-actions` so `✓` and `×` sit tightly grouped).
+    - Unified UI typography scale in `bundle.css`: moved `Composer` inputs/draft/mirror, `Message` trace header/steps/generation-info title (`7 шагов · 14,0 с` → `12px`), `AgentCard` role description, `Ask`/`Permission` options & inputs, `Field`/`TextInput`/`Textarea`, `Checkbox`/`Radio`/`Switch`, and `FolderSettings` title from `16px` (`--text-base`) to `14px` (`--text-sm`) / `12px` (`--text-xs`), and stripped rogue internal DS CSS overrides from artboard `<style>` blocks.
+    - Made document `Island` status-only opening `Настройки папки` (removed duplicate `Автодополнение` toggle), switched fullscreen chat settings icon to `sliders-horizontal`, and removed legacy «Запуски графов» (`isGChat` / `chat-graph` / `kind: 'run'`) across `Home`, `Profile`, `ChatPanel`, `Agents`, `Edits`, `MyAgents`, and `AgentPublish`.
+    - Synchronized `Dialog/agent-publish`, `Dialog/agent-update`, `AgentPublish.dc.html`, `MyAgents.dc.html`, and `AgentLibrary.dc.html`: unified `--surface` + `1px solid var(--line)` card surfaces (`.publish-preview` with `Tile[lg]` + Name + Description only, scrollable `.publish-klist`), added `SegmentedControl` visibility (`По ссылке` / `В библиотеку`), restored canonical rectangular `Button` (`--radius-sm`, `36px`) inside modals and update banners, simplified agent update to 3 flat summary rows (`Инструкция · Изменена`, `Права · Изменены`, `Источники · Обновлены`) without breakdown or per-item checkboxes, and replaced purple-tinted update banners with calm `.upd-callout` / `.publish-banner` quotes with a rounded `--accent` vertical bar.
+    - Promoted `#теги` to lightweight source metadata (`#тег` without redundant `PDF · ` prefix) + DS-tinted pill-filter bars (`--tag-tint`/`--tag` in `SourcePicker` `tagFilters` and `.publish-tag-bar` in Publish) so tags publish with their sources and filter concrete Knowledge Bases & Sources without ever acting as standalone knowledge containers; added Knowledge Base duplication (`Дублировать` with undo toast) in `Sources.dc.html` context menu.
+
 ## 2026-12-13
 
 - **UI Kit Component Specifications, Universal `Picker`, `Tile.ext`, `Chip`, `Activity` & Artboard Migration:**

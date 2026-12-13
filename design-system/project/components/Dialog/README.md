@@ -15,7 +15,13 @@
   - `plans`: `var(--modal-wide-w)` (`1040px`), `padding: 0; gap: 0`.
 - **Оболочка:** `background: var(--surface)`, `border: 1px solid var(--line-strong)`, `border-radius: var(--radius-lg)` (`12px`), `box-shadow: var(--shadow-palette)`, `max-height: calc(100vh - var(--space-8))`, `overflow-y: auto`.
 - **Варианты (`variant`) и ARIA:** проп `variant` принимает `default`, `wide`, `folder-settings`, `publish`, `update`, `create-agent`, `plans`, `source` (шоты в `Dialog/preview.html`: `confirm` с `role="alertdialog"`, `folder-settings`, `agent-publish`, `agent-update`, `create-agent`, `source`, `plans`, `wide`). В модальном режиме всегда `aria-modal="true"`.
-- **Инварианты:** в диалогах используются только стандартные кнопки `.btn` (`36px`, `--radius-sm`), никогда pill-кнопки `26px`; клик по `.dialog-backdrop` и `Esc` закрывают диалог.
+- **Инварианты:**
+  - **Прямоугольные кнопки в модалках:** в `Dialog` используются строго стандартные прямоугольные кнопки `Button` (`height: var(--row-h)` 36px, `border-radius: var(--radius-sm)` 6px), **никогда `pill: true`**.
+  - **Единые поверхности карточек:** `.publish-preview`, `.publish-klist`, `.dialog-upd-list` всегда имеют `background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg)`.
+  - **Структура `agent-publish` и `agent-update`:**
+    - `agent-publish`: `SegmentedControl` видимости (`По ссылке` / `В библиотеку`), компактная `.publish-preview` (только `Tile[lg]` + имя + описание), секция «Базы знаний и источники» (переключатель `Приложить знания`, `.publish-tag-bar` с pill-фильтрами тегов `.publish-tag-pill` в фирменных цветах `--tag-tint`/`--tag` и нейтральным `.publish-tag-pill.is-all` для «Все», скроллящийся `.publish-klist` из БЗ и конкретных источников с реальными `Checkbox` и тегом `#тег` в метаданных), поле «Примечание к версии», футер с `.publish-ft-note` + `.publish-ft-acts`.
+    - `agent-update`: `.publish-banner` (цитата релиза с закруглённой левой полосой `::before` цвета `--accent`; для баннеров на страницах используется `.upd-callout`), простой список `.dialog-upd-list` из 3 строк без чекбоксов и breakdown («Инструкция» `Изменена`, «Права» `Изменены`, «Источники» `Обновлены`), футер с `.publish-ft-note` + прямоугольными кнопками.
+  - Клик по `.dialog-backdrop` и `Esc` закрывают диалог.
 - **Текущие расхождения (drifts):**
   1. `bundle.css:2049` vs `2261`: разделитель футера в `.dialog-ft` — `1px solid var(--line)`, а в `.publish-ft` — `1px solid var(--hover)`.
   2. `bundle.css:2008`: `.dialog-wide` использует `calc(var(--dialog-w) + var(--sidebar-w))` (640px) вместо выделенного токена.

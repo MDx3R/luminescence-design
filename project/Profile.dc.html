@@ -322,11 +322,6 @@
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
-            background: var(--surface);
-            border: 1px solid var(--line-strong);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-palette);
-            overflow: hidden;
           }
           .prof-modal-wide {
             width: var(--modal-wide-w);
@@ -908,7 +903,7 @@
           const year = st.bill === 'year';
           const own = (p) => p.org
             ? ['Общие папки организации', 'Агенты для команды', 'Управление участниками']
-            : [fmtN(p.msgs) + ' сообщений в месяц', p.runs + ' запусков графов', String(p.gb).replace('.', ',') + ' ГБ источников'].concat(p.agents ? ['Параллельные агенты'] : []);
+            : [fmtN(p.msgs) + ' сообщений в месяц', p.runs + ' запусков агентов', String(p.gb).replace('.', ',') + ' ГБ источников'].concat(p.agents ? ['Параллельные агенты'] : []);
           const versus = (p, cur) => {
             if (!cur || p.k === cur.k || p.org || cur.org) return own(p);
             const lines = [];

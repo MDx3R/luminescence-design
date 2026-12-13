@@ -5,12 +5,12 @@
 #### Назначение и инварианты
 - Плавающий островок разбора AI-правок в документе, построенный поверх `Island`.
 - Закрывает 4 фиксированных сценария (`mode`):
-  1. `reviewing` — сквозной разбор правок по файлу (агент/файл | навигация `‹ 1 из N ›` + режим «без пометок» `eye`/`eye-off` | `Отклонить все` + `Принять все`).
+  1. `reviewing` — сквозной разбор правок по файлу (агент/файл | навигация `‹ 1 из N ›` + режим «без пометок» `eye`/`eye-off` | `Отклонить в файле` + `Принять в файле`).
   2. `file-checked` — все правки в файле разобраны (агент/файл | `✓ Файл проверен` | `Следующий файл →`).
   3. `above-edit` — компактный островок над конкретной правкой (только `✓ Принять` и `✕ Отклонить`).
   4. `suggested-edit` — островок над предложенной правкой агента (агент | опционально `Повторить` + `✓ Принять` + `✕ Отклонить`).
 - Кнопки принятия/отклонения имеют семантический цвет иконки: `.is-accept` (`--success` `#256D47`) и `.is-reject` (`--diff-del` `#A61E1E`).
-- Пакетные текстовые действия («Отклонить все» / «Принять все») — строго компактные pill-кнопки (`--radius-pill`).
+- Пакетные текстовые действия («Отклонить в файле» / «Принять в файле») — строго компактные pill-кнопки (`--radius-pill`).
 
 #### Анатомия (слоты / DOM-структура)
 ```html
@@ -22,8 +22,8 @@
   <span class="island-count">1 из 3</span>
   <!-- IconButton[size="sm", chevron-right], IconButton[size="sm", eye|eye-off] -->
   <span class="divider-v" aria-hidden="true"></span>
-  <!-- Button[variant="quiet", size="sm", pill] "Отклонить все" -->
-  <!-- Island.Chip[ink] "Принять все" -->
+  <!-- Button[variant="quiet", size="sm", pill] "Отклонить в файле" -->
+  <!-- Button[variant="fill", size="sm", pill] "Принять в файле" -->
 </div|span>
 ```
 - `mode="file-checked"`: `Island.Chip` (агент) | `Island.Divider` | `<span class="island-done">` (`check` 16px + текст) | `Island.Divider` | `Island.Chip[ink]` («Следующий файл» + `arrow-right`).
@@ -35,7 +35,7 @@
 - Счётчик `.island-count`: `min-width: calc(var(--space-10) + var(--space-1))` (`44px`), `text-align: center`, `font-variant-numeric: tabular-nums`, `color: var(--muted)` (`#66645E`), `--text-sm` (`14px`).
 - Статус завершения `.island-done`: `gap: var(--space-1.5)` (`6px`), `padding: 0 var(--space-2)` (`0 8px`), `color: var(--success)` (`#256D47`), `--weight-medium` (`500`), `--text-sm` (`14px`).
 - Кнопки действий: `IconButton[size="sm"]` (`--seg-h`: `26px`, `border-radius: var(--radius-pill)`), `.is-accept` (`--success`), `.is-reject` (`--diff-del`).
-- Кнопка «Отклонить все»: `Button[variant="quiet", size="sm", pill]` (`height: var(--seg-h)` `26px`, `border-radius: var(--radius-pill)`).
+- Кнопка «Отклонить в файле»: `Button[variant="quiet", size="sm", pill]` (`height: var(--seg-h)` `26px`, `border-radius: var(--radius-pill)`).
 
 #### Варианты и состояния
 - Режимы: `reviewing`, `file-checked`, `above-edit`, `suggested-edit`.

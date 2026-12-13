@@ -107,34 +107,40 @@
           });
         }
 
-        function sourcesChip(muted) {
-          return h(
-            "button",
-            {
-              key: "src",
-              className: L.cx("composer-chip", muted && "is-muted"),
-              type: "button",
-              onClick: noop,
-            },
-            h(L.Icon, { name: "book", size: 16, className: "composer-book" }),
-            "Все источники",
-            !muted ? h(L.Icon, { name: "chevron-down", size: 12 }) : null,
-          );
-        }
-
         function folderChip() {
           return h(
             "button",
             { key: "folder", className: "composer-chip", type: "button", onClick: noop },
-            h(L.Tile, { size: "xs", tone: "accent" }, "M"),
-            "ML-курсовая",
+            h(
+              "span",
+              { className: "picker-loose", "aria-hidden": "true" },
+              h(L.Icon, { name: "chat", size: 12 }),
+            ),
+            "Без папки",
             h(L.Icon, { name: "chevron-down", size: 12 }),
+          );
+        }
+
+        function allLibraryChip() {
+          return h(
+            L.Chip,
+            {
+              key: "all-lib",
+              variant: "scope",
+              onClose: noop,
+              closeLabel: "Убрать «Вся библиотека»",
+              closeTip: "Вернуться к источникам папки",
+            },
+            "Вся библиотека",
           );
         }
 
         function standardRight(opts) {
           var o = opts || {};
-          var items = [
+          var agentLetter = o.agentLetter || "Н";
+          var agentTone = o.agentTone || "accent";
+          var agentName = o.agentName || "Научный руководитель";
+          return [
             h(
               "button",
               {
@@ -143,34 +149,17 @@
                 type: "button",
                 onClick: noop,
               },
-              h(L.Tile, { size: "xs", tone: "folder" }, "У"),
-              o.compact ? h("span", { className: "truncate" }, "Универсальный") : "Универсальный",
+              h(L.Tile, { size: "xs", tone: agentTone }, agentLetter),
+              o.compact ? h("span", { className: "truncate" }, agentName) : agentName,
               h(L.Icon, { name: "chevron-down", size: 12 }),
             ),
+            h(L.IconButton, {
+              key: "mic",
+              icon: "mic",
+              label: "Голосовой ввод",
+              onClick: noop,
+            }),
           ];
-          if (!o.compact) {
-            items.push(h("span", { key: "div", className: "divider-v", "aria-hidden": "true" }));
-            items.push(
-              h(
-                "button",
-                { key: "auto", className: "composer-chip is-auto", type: "button", onClick: noop },
-                h(L.Icon, { name: "quick-actions", size: 16 }),
-                "Auto",
-                h(L.Icon, { name: "chevron-down", size: 12 }),
-              ),
-            );
-          }
-          if (o.mic !== false) {
-            items.push(
-              h(L.IconButton, {
-                key: "mic",
-                icon: "mic",
-                label: "Голосовой ввод",
-                onClick: noop,
-              }),
-            );
-          }
-          return items;
         }
 
         function workingRow(tone, letter, name, task, asBtn) {
@@ -200,7 +189,7 @@
             rows: 2,
             placeholder: "Спросить или позвать @агента…",
             inputAriaLabel: "Сообщение агенту",
-            leftActions: [attachBtn(), sourcesChip(false)],
+            leftActions: [attachBtn()],
             rightActions: standardRight(),
             onSend: noop,
           },
@@ -208,8 +197,12 @@
             rows: 2,
             placeholder: "С чего начнём? # — документ или источник",
             inputAriaLabel: "Начать новый чат",
-            leftActions: [attachBtn(), folderChip(), sourcesChip(false)],
-            rightActions: standardRight(),
+            leftActions: [attachBtn(), folderChip()],
+            rightActions: standardRight({
+              agentLetter: "У",
+              agentTone: "folder",
+              agentName: "Универсальный",
+            }),
             onSend: noop,
           },
           compact: {
@@ -217,7 +210,7 @@
             rows: 2,
             placeholder: "Сообщение в чат папки",
             inputAriaLabel: "Сообщение в чат папки",
-            leftActions: [attachBtn(), sourcesChip(true)],
+            leftActions: [attachBtn()],
             rightActions: standardRight({ compact: true }),
             onSend: noop,
           },
@@ -245,6 +238,7 @@
             placeholder: "Сообщение в чат папки",
             inputAriaLabel: "Сообщение в чат папки",
             leftActions: [attachBtn()],
+            rightActions: standardRight(),
             onSend: noop,
             bands: [
               h(
@@ -285,7 +279,7 @@
             rows: 1,
             placeholder: "Сообщение в чат папки",
             inputAriaLabel: "Сообщение в чат папки",
-            leftActions: [attachBtn(), sourcesChip(false)],
+            leftActions: [attachBtn()],
             rightActions: standardRight(),
             onSend: noop,
             bands: h(
@@ -299,7 +293,7 @@
             rows: 1,
             placeholder: "Сообщение в чат папки",
             inputAriaLabel: "Сообщение в чат папки",
-            leftActions: [attachBtn(), sourcesChip(false)],
+            leftActions: [attachBtn()],
             rightActions: standardRight(),
             onSend: noop,
             bands: h(
@@ -334,7 +328,7 @@
             rows: 1,
             placeholder: "Сообщение в чат папки",
             inputAriaLabel: "Сообщение в чат папки",
-            leftActions: [attachBtn(), sourcesChip(false)],
+            leftActions: [attachBtn()],
             rightActions: standardRight(),
             onSend: noop,
             bands: h(
@@ -370,7 +364,7 @@
             rows: 1,
             placeholder: "Сообщение в чат папки",
             inputAriaLabel: "Сообщение в чат папки",
-            leftActions: [attachBtn(), sourcesChip(false)],
+            leftActions: [attachBtn()],
             rightActions: standardRight(),
             onSend: noop,
             bands: h(
@@ -446,8 +440,8 @@
               ),
               " проверь оформление ссылок",
             ],
-            leftActions: [attachBtn(), sourcesChip(false)],
-            rightActions: standardRight({ mic: false }),
+            leftActions: [attachBtn(), allLibraryChip()],
+            rightActions: standardRight(),
             onSend: noop,
           },
           "agent-mention": {
@@ -455,8 +449,8 @@
               h("span", { key: "tok", className: "composer-tok is-agent" }, "@Аналитик литературы"),
               " посмотри список литературы",
             ],
-            leftActions: [attachBtn(), sourcesChip(false)],
-            rightActions: standardRight({ mic: false }),
+            leftActions: [attachBtn()],
+            rightActions: standardRight(),
             onSend: noop,
           },
         };

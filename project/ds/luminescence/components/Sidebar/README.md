@@ -35,7 +35,7 @@
     <!-- StatusIndicator (working) + span.sidebar-banner-text -->
   </button|div>
 
-  <!-- 3. Опциональный блок зон (Папка: Агенты/Чаты/Документы; Источники: Области/Теги/Базы/Все) -->
+  <!-- 3. Опциональный блок зон (Папка: Агенты/Чаты/Документы; Источники: Базы знаний/Теги/Все источники) -->
   <div class="sidebar-zones" role="tablist">
     <!-- ListRow (min-height: --zone-h 40px, leading: Icon 16px, title) -->
   </div>
@@ -87,7 +87,7 @@
 - `Sidebar.Footer` (`.sidebar-foot`): `padding: var(--space-1) var(--space-2) 0` (`4px 8px 0`), `margin-top: var(--space-1)` (`4px`), `border-top: 1px solid var(--line)`.
 
 #### Варианты и состояния
-- Варианты: `folder` (переключатель папки + баннер + зоны + список), `loose-chats` (переключатель «Без папки» + список без зон), `sources` (заголовок + 4 зоны + `PaneHead` с фильтром/сортировкой + список), `my-agents` (заголовок + `SegmentedControl` + сворачиваемые группы + `footer`).
+- Варианты: `folder` (переключатель папки + баннер + зоны + список), `loose-chats` (переключатель «Без папки» + список без зон), `sources` (заголовок + 3 зоны + `PaneHead` с фильтром/сортировкой + список), `my-agents` (заголовок + `SegmentedControl` + сворачиваемые группы + `footer`).
 - Состояния `SidebarRow`: `default`, `hover` (`--hover`, показываются `actions`, скрываются `meta` и `trailing` статус), `active` (`--selected`, `--ink`), `unread` (`.row-title.is-unread` — `--weight-semibold`), `renaming` (`.row-rename-input`, `height: var(--tile-24)` `24px`, `border: 1px solid var(--accent)`), `focus-visible` (`--focus-ring` `2px` `--accent`).
 
 #### Текущие расхождения с реализацией

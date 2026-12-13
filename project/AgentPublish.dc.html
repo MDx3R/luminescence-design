@@ -311,18 +311,12 @@
             z-index: 80;
             left: 0;
             top: var(--control-lg);
-            width: var(--sidebar-w);
           }
           .ag-cr-cat-pop {
             position: absolute;
             z-index: 80;
             left: 0;
             bottom: var(--control-lg);
-            width: var(--sidebar-w);
-          }
-          .ag-instr {
-            min-height: calc(var(--textarea-min-h) * 2);
-            field-sizing: content;
           }
           .ag-instr-busy {
             display: flex;
@@ -993,7 +987,7 @@
                         </div>
                         <sc-for list="{{agp.srcs}}" as="sx" hint-placeholder-count="2">
                           <div class="ag-card-row">
-                            <sc-if value="{{sx.isArea}}" hint-placeholder-val="{{ true }}">
+                            <sc-if value="{{sx.isBase}}" hint-placeholder-val="{{ true }}">
                               <x-import
                                 component-from-global-scope="Luminescence.Tile"
                                 dc-props="{{agKnowAreaTileProps}}"
@@ -1026,7 +1020,7 @@
                         component-from-global-scope="Luminescence.Button"
                         dc-props="{{agAddSrcBtnProps}}"
                       >
-                        Добавить области, теги или документы
+                        Добавить базы знаний, теги или документы
                       </x-import>
                     </section>
                   </div>
@@ -1104,7 +1098,7 @@
                 <sc-if value="{{agt_perm}}" hint-placeholder-val="{{ false }}">
                   <div class="ag-pane">
                     <div class="ag-card">
-                      <sc-for list="{{agp.perms}}" as="pr" hint-placeholder-count="5">
+                      <sc-for list="{{agp.perms}}" as="pr" hint-placeholder-count="6">
                         <div class="ag-card-row is-perm">
                           <span class="dialog-well">
                             <x-import
@@ -1229,7 +1223,7 @@
           const shown = showAll ? chats : chats.slice(0, LIM);
           const row = (key, kind, extraP) => {
             const name = nm(key), sel = st.open === key, mOpen = !!st.menu && st.menu.key === key, editing = st.edit === key;
-            const r = { name, isChat: kind === 'chat', isGChat: kind === 'g', isDoc: kind === 'doc', isSub: kind === 'sub', isAgent: false, gd: '', pad: 8, rot: 0,
+            const r = { name, isChat: kind === 'chat' || kind === 'g', isDoc: kind === 'doc', isSub: kind === 'sub', isAgent: false, gd: '', pad: 8, rot: 0,
               current: sel, rowCls: sel || mOpen ? 'is-on' : '', titleCls: '', isRun: false, isUnread: false, isWait: false, isErr: false, hasMeta: false, meta: '',
               pick: () => { if (editing) return; if (this.onOpen && this.onOpen(key, kind)) set({ menu: null }); else set({ open: key, menu: null }); }, ...(extraP || {}) };
             const open = (top) => set({ menu: mOpen && top === 30 ? null : { key, kind, top } });
@@ -1494,14 +1488,15 @@
       // Агенты: знак (один контур на сетке 24) + цвет из палитры пресетов
       const GLYPHS = IC_GLYPHS, HUES = IC_HUES;
       const PERMS = [
-        { k: 'search', name: 'Поиск по источникам', gd: 'M11 5a6 6 0 1 0 0 12a6 6 0 1 0 0-12z M20 20l-4-4' },
-        { k: 'web', name: 'Поиск в интернете', gd: GLYPHS.globe[1] },
-        { k: 'edit', name: 'Правка документов папки', gd: GLYPHS.pen[1] },
-        { k: 'create', name: 'Создание документов', gd: 'M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z M14 3v5h5 M12 11.5v6 M9 14.5h6' },
-        { k: 'del', name: 'Удаление документов', gd: 'M4 7h16 M9 7V4.5h6V7 M6.5 7l1 13h9l1-13' }
+        { k: 'search', name: 'Поиск по источникам', gd: 'M11 5a6 6 0 1 0 0 12a6 6 0 1 0 0-12z M20 20l-4-4', opts: ['always', 'no'] },
+        { k: 'web', name: 'Поиск в интернете', gd: GLYPHS.globe[1], opts: ['always', 'ask', 'no'] },
+        { k: 'edit', name: 'Правка документов', gd: GLYPHS.pen[1], opts: ['always', 'no'] },
+        { k: 'create', name: 'Создание документов', gd: 'M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z M14 3v5h5 M12 11.5v6 M9 14.5h6', opts: ['always', 'ask', 'no'] },
+        { k: 'del', name: 'Удаление документов', gd: 'M4 7h16 M9 7V4.5h6V7 M6.5 7l1 13h9l1-13', opts: ['ask', 'no'] },
+        { k: 'code', name: 'Выполнение кода и расчётов', gd: GLYPHS.code[1], opts: ['always', 'ask', 'no'] }
       ];
       const AG_FINE = [['temp', 'Температура', '0,4'], ['topp', 'Top-p', '0,9'], ['topk', 'Top-k', '40'], ['max', 'Макс. токенов', '4 096'], ['seed', 'Seed', '—'], ['rep', 'Штраф повторов', '0']];
-      const PERM_OPTS = [['auto', 'Сам'], ['ask', 'Спросит'], ['no', 'Нельзя']];
+      const PERM_LABELS = { always: 'Всегда', ask: 'Спрашивать', no: 'Запретить' };
       const AG_PRESETS = [
         { id: 'p1', name: 'Аналитик литературы', init: 'А', tone: 'tone-amber', desc: 'Ищет и сравнивает статьи, ведёт обзор', g: 'book', h: 3 },
         { id: 'p2', name: 'Нормоконтроль', init: 'Н', tone: 'tone-success', desc: 'Проверяет оформление по ГОСТ', g: 'shield', h: 2 },
@@ -1513,19 +1508,19 @@
       const AGENTS0 = { ml: [
         { id: 'an', name: 'Аналитик литературы', role: 'Ищет и сравнивает статьи о RAG в образовании, ведёт таблицу обзора литературы.', g: 'book', h: 3, from: 'Создан на основе «Аналитик литературы» · 28 окт.', ver: 3,
           instr: 'Ты помогаешь с обзором литературы для курсовой о RAG в высшем образовании.\n\nИщи в первую очередь в источниках папки, затем в препринтах. Для каждой работы указывай авторов, год, метод и главный результат. Сравнивай работы таблицей. Не придумывай ссылки: если источника нет, так и скажи.',
-          auto: true, mem: true, srcs: [{ l: 'Теория', area: true, n: 6 }, { l: 'Препринты', area: true, n: 1 }, { l: '#препринт', area: false, n: 1 }],
+          auto: true, mem: true, srcs: [{ l: 'Курсовая по RAG', base: true, n: 14, tags: ['#препринт'] }, { l: 'Систематический обзор RAG-систем.pdf', base: false, ext: 'PDF', tone: 'pdf', n: 1, tags: ['#препринт'] }, { l: 'ГОСТ Р 7.0.100-2018.pdf', base: false, ext: 'PDF', tone: 'pdf', n: 1, tags: ['#методичка'] }],
           mems: [MEM('Таблица обзора ведётся в «Заметки к теме», раздел «Литература»', 'из чата «Идеи для методологии» · 30 окт.'),
             MEM('Ссылки оформлять по ГОСТ Р 7.0.5-2008, в квадратных скобках', 'из чата «Выбор темы» · 28 окт.'),
             MEM('Работы старше 2020 года — только классические, остальное отбрасывать', 'добавлено вручную · 1 нояб.')],
-          perms: { search: 'auto', web: 'ask', edit: 'ask', create: 'auto', del: 'no' } },
+          perms: { search: 'always', web: 'ask', edit: 'always', create: 'always', del: 'no', code: 'no' } },
         { id: 'nk', name: 'Нормоконтролёр', role: 'Проверяет оформление глав по ГОСТ 7.32 и методичке кафедры.', g: 'shield', h: 2, from: 'Создан с нуля · 30 окт.', ver: 1,
           instr: 'Проверяй оформление по ГОСТ 7.32-2017 и методичке кафедры: поля, заголовки, нумерацию рисунков и таблиц, список литературы. Правки предлагай, а не вноси.',
-          auto: false, depth: 'mid', mem: true, srcs: [{ l: 'Требования', area: true, n: 3 }], mems: [MEM('Шрифт Times New Roman 14, интервал 1,5 — требование кафедры', 'из чата «Оформление графиков» · 30 окт.')],
-          perms: { search: 'auto', web: 'no', edit: 'ask', create: 'no', del: 'no' } },
+          auto: false, depth: 'mid', mem: true, srcs: [{ l: 'Оформление по ГОСТ', base: true, n: 3 }], mems: [MEM('Шрифт Times New Roman 14, интервал 1,5 — требование кафедры', 'из чата «Оформление графиков» · 30 окт.')],
+          perms: { search: 'always', web: 'no', edit: 'always', create: 'no', del: 'no', code: 'no' } },
         { id: 'mt', name: 'Методолог', role: 'Помогает с планом эксперимента, выборкой и метриками качества ответов.', g: 'compass', h: 1, from: 'Создан на основе «Статистик» · 1 нояб.', ver: 2,
           instr: 'Помогай спланировать эксперимент: гипотезы, выборка, метрики качества ответов RAG, статистические тесты. Объясняй выбор метода в двух-трёх предложениях.',
-          auto: true, mem: false, srcs: [{ l: 'Методы', area: true, n: 1 }, { l: 'Данные', area: true, n: 2 }], mems: [],
-          perms: { search: 'auto', web: 'auto', edit: 'ask', create: 'ask', del: 'no' } }
+          auto: true, mem: false, srcs: [{ l: 'Курсовая по RAG', base: true, n: 4 }], mems: [],
+          perms: { search: 'always', web: 'always', edit: 'always', create: 'ask', del: 'no', code: 'ask' } }
       ] };
       AGENTS0.ml.forEach((a) => { a.k = 'glyph'; });
       const AG_NOTES = [
@@ -1533,9 +1528,9 @@
         { t: 'Своя иконка', d: 'Клик по плитке открывает общий выбор иконки — тот же у агентов и профиля: буква, знак (24 на сетке 24) или эмодзи и восемь цветов. У агента по умолчанию знак, в профиле есть ещё фото.' },
         { t: 'Создание в один шаг', d: 'Иконка, имя, что делает, категория, основа: с нуля или из «Моих агентов». ✦ составит инструкцию по описанию. Остальное — на странице агента, создавать без лишних полей.' },
         { t: 'Страница агента', d: 'Шапка с плиткой, имя и роль правятся на месте, под ними цвет и категория. Модель: Auto, глубина рассуждений («Гибкая» — подбирается под запрос; при Auto закреплена на ней), длинная история, параметры генерации. Новый чат — в «⋯» островка. Вкладки, островок с версией и «Сохранить». Правая панель скрыта: настройки получают всю ширину.' },
-        { t: 'Знания', d: 'Документы своей папки агент знает всегда — строка с замком. Сверху можно добавить области, теги и документы из источников.' },
+        { t: 'Знания', d: 'Документы своей папки агент знает всегда — строка с замком. Сверху можно добавить базы знаний, теги и документы из источников.' },
         { t: 'Память на виду', d: 'Каждая запись — с источником: из какого чата и когда. Запись можно забыть, добавить вручную или выключить память совсем.' },
-        { t: 'Права в три положения', d: 'Сам · Спросит · Нельзя для каждого действия. «Спросит» — это карточка разрешения с доски «Разрешение». Удаление по умолчанию запрещено.' }
+        { t: 'Единый реестр из 6 прав', d: 'Всегда · Спрашивать · Запретить с учётом безопасности: поиск по источникам и правка документов (через дифф Edits) — Всегда / Запретить; удаление — только Спрашивать / Запретить.' }
       ].map((n, i) => ({ ...n, n: i + 1 }));
 
       class Component extends DCLogic {
@@ -1543,7 +1538,7 @@
           super(props);
           this.state = { leftOpen: true, rightOpen: true, view: 'visual', inl: 'menu', act: false, plus: false, cmt: false, mention: true, cmtText: '', notes: [], thread: false, insTable: false, t1: { r: 0, c: 0, rt: 0, cl: 0 }, t2: { r: 0, c: 0, rt: 0, cl: 0 }, variant: null, alt: 0, accepted: null, inlQ: '',
             rc: 'c1', chatMenu: false, sent: {}, newChat: null, auto: true, moreOpen: false, presetOpen: false, toast: null,
-            pickOpen: false, srcMode: 'custom', pScopes: { th: true }, pTags: { 'вуз/методички': true, 'препринт': true }, pDocs: {}, pq: '', folderPreset: 'p1', sb: { ...SideLogic.init(), open: null }, ag: 'an', pubs: { nk: { ver: 1, vis: 'all', showInstr: true, know: false, picked: {}, adds: 12 }, mt: { ver: 1, vis: 'link', showInstr: false, know: false, picked: {}, adds: 3 } }, pubMenu: false, pd: { vis: 'all', showInstr: true, know: false, picked: {}, edit: false }, agents: AGENTS0, agTab: 'instr', dirty: {}, cr: null };
+            pickOpen: false, srcMode: 'custom', pScopes: { rag: true }, pTags: { 'препринт': true }, pDocs: {}, pq: '', folderPreset: 'p1', sb: { ...SideLogic.init(), open: null }, ag: 'an', pubs: { nk: { ver: 1, vis: 'all', showInstr: true, know: false, picked: {}, adds: 12 }, mt: { ver: 1, vis: 'link', showInstr: false, know: false, picked: {}, adds: 3 } }, pubMenu: false, pd: { vis: 'all', showInstr: true, know: true, picked: { 0: true, 1: true, 2: true }, tag: null, edit: false }, agents: AGENTS0, agTab: 'instr', dirty: {}, cr: null };
           this.side = new SideLogic(this);
           this.installAgents();
           // Чаты этой папки открываются в правой панели рядом с документом
@@ -1565,18 +1560,12 @@
             ['Педагогический дизайн курсов.pdf', ['курсовая/педагогика']], ['Положение о курсовых работах.pdf', ['вуз/положения']],
             ['Препринт arXiv 2409.01234.pdf', ['курсовая/обзоры', 'препринт']], ['Черновик введения.docx', ['курсовая/теория', 'черновик']]
           ].map(([name, tags]) => ({ name, tags }));
-          const SCOPES = [
-            { id: 'th', name: 'Теория', any: ['курсовая/теория', 'курсовая/обзоры'], ex: ['черновик'] },
-            { id: 'me', name: 'Методы', any: ['курсовая/методы'], ex: ['черновик'] },
-            { id: 'da', name: 'Данные', any: ['курсовая/данные'], ex: [] },
-            { id: 're', name: 'Требования', any: ['вуз/методички', 'вуз/положения'], ex: [] },
-            { id: 'stat', name: 'Статистика', any: ['курсовая/статистика'], ex: [] },
-            { id: 'eth', name: 'Этика ИИ', any: ['курсовая/этика'], ex: [] },
-            { id: 'ped', name: 'Педагогика', any: ['курсовая/педагогика'], ex: [] },
-            { id: 'pre', name: 'Препринты', any: ['препринт'], ex: [] }
+          const BASES = [
+            { id: 'rag', name: 'Курсовая по RAG', any: ['курсовая/теория', 'курсовая/обзоры', 'курсовая/методы', 'курсовая/данные'], ex: ['черновик'] },
+            { id: 'gost', name: 'Оформление по ГОСТ', any: ['вуз/методички', 'вуз/положения'], ex: [] }
           ];
           const TAGS = ['курсовая/теория', 'курсовая/обзоры', 'курсовая/методы', 'курсовая/данные', 'курсовая/статистика', 'курсовая/этика', 'курсовая/педагогика', 'вуз/методички', 'вуз/положения', 'препринт', 'черновик'];
-          const inScope = (d, sc) => d.tags.some((t) => sc.any.indexOf(t) >= 0) && !d.tags.some((t) => sc.ex.indexOf(t) >= 0);
+          const inBase = (d, sc) => d.tags.some((t) => sc.any.indexOf(t) >= 0) && !d.tags.some((t) => sc.ex.indexOf(t) >= 0);
           const short = (n) => n.replace(/\.[a-z]+$/, '');
           // Режим и выбор хранятся отдельно: «Вся библиотека» не стирает выбор
           const srcMode = st.srcMode || 'lib';
@@ -1585,10 +1574,10 @@
           const pq = (st.pq || '').toLowerCase();
           const match = (t) => !pq || t.toLowerCase().indexOf(pq) >= 0;
           const flip = (key, cur, id) => () => this.setState({ [key]: { ...cur, [id]: !cur[id] } });
-          const viaOf = (d) => SCOPES.filter((sc) => selS[sc.id] && inScope(d, sc)).map((sc) => sc.name)
+          const viaOf = (d) => BASES.filter((sc) => selS[sc.id] && inBase(d, sc)).map((sc) => sc.name)
             .concat(d.tags.filter((t) => selT[t]).map((t) => '#' + t));
           const union = DOCS.filter((d) => selD[d.name] || viaOf(d).length > 0);
-          const chosenS = SCOPES.filter((sc) => selS[sc.id]), chosenT = TAGS.filter((t) => selT[t]), chosenD = DOCS.filter((d) => selD[d.name]);
+          const chosenS = BASES.filter((sc) => selS[sc.id]), chosenT = TAGS.filter((t) => selT[t]), chosenD = DOCS.filter((d) => selD[d.name]);
           const nSel = chosenS.length + chosenT.length + chosenD.length;
           const selNames = chosenS.map((sc) => sc.name).concat(chosenT.map((t) => '#' + t), chosenD.map((d) => short(d.name)));
           const brief = selNames.slice(0, 2).join(', ') + (nSel > 2 ? ' +' + (nSel - 2) : '');
@@ -1598,8 +1587,8 @@
           const go = st.srcGroups || { sc: true, tg: true, dc: true };
           const onlyIn = !!st.onlyIn;
           const cbx = (on, implied) => ({ on, implied: !on && implied, cbBorder: on ? 'var(--accent)' : implied ? 'var(--check-via-line)' : 'var(--line-check)', cbBg: on ? 'var(--accent)' : implied ? 'var(--check-via)' : 'var(--surface)' });
-          const scItems = SCOPES.filter((sc) => match(sc.name)).map((sc) => ({ label: sc.name, ...cbx(!!selS[sc.id], false), hasSub: false, sub: '',
-            count: DOCS.filter((d) => inScope(d, sc)).length, pick: flip('pScopes', selS, sc.id) }));
+          const scItems = BASES.filter((sc) => match(sc.name)).map((sc) => ({ label: sc.name, ...cbx(!!selS[sc.id], false), hasSub: false, sub: '',
+            count: DOCS.filter((d) => inBase(d, sc)).length, pick: flip('pScopes', selS, sc.id) }));
           const tgItems = TAGS.filter(match).map((t) => ({ label: t, on: !!selT[t], bg: selT[t] ? 'var(--check-via)' : 'var(--surface)', fg: selT[t] ? 'var(--tag)' : 'var(--muted)', border: selT[t] ? 'var(--check-via-line)' : 'var(--line-strong)', pick: flip('pTags', selT, t) }));
           const dcItems = DOCS.filter((d) => match(d.name) && (!onlyIn || selD[d.name] || viaOf(d).length)).map((d) => {
             const via = viaOf(d);
@@ -1636,7 +1625,7 @@
             };
           };
           const groups = [
-            grp('sc', 'Области знаний', scItems, chosenS.length ? 'выбрано ' + chosenS.length + ' из ' + SCOPES.length : String(SCOPES.length), 'list'),
+            grp('sc', 'Базы знаний', scItems, chosenS.length ? 'выбрано ' + chosenS.length + ' из ' + BASES.length : String(BASES.length), 'list'),
             grp('tg', 'Теги', tgItems, chosenT.length ? 'выбрано ' + chosenT.length + ' из ' + TAGS.length : String(TAGS.length), 'tags'),
             grp('dc', 'Документы', dcItems, union.length ? 'попало ' + union.length + ' из ' + DOCS.length : String(DOCS.length), 'list')
           ];
@@ -1844,11 +1833,11 @@
             const isF = r.kind === 'folder' || r.kind === 'archive';
             const isOpen = isF && !!open[r.id];
             const isCur = !!r.current || (!!r.chat && r.chat === rc && rightOpen);
-            const unread = (r.st || []).some((x) => x.s === 'unread') && (r.kind === 'chat' || r.kind === 'gchat');
+            const unread = (r.st || []).some((x) => x.s === 'unread') && r.kind === 'chat';
             return { name: r.name, meta: r.meta || '', pad: 8 + r.d * 16 + (isF ? 0 : 24), hasChevron: isF, rot: isOpen ? 90 : 0, expanded: isF ? isOpen : null,
-              isFolder: r.kind === 'folder', isArchive: false, isRun: false, isGChat: r.kind === 'gchat', isDoc: r.kind === 'doc', isChat: r.kind === 'chat',
+              isFolder: r.kind === 'folder', isArchive: false, isRun: false, isDoc: r.kind === 'doc', isChat: r.kind === 'chat',
               iconFg: r.current ? 'var(--ink)' : 'var(--muted)', current: !!r.current, bg: r.current ? 'var(--hover)' : isCur ? 'var(--rail)' : 'transparent',
-              weight: r.current ? 500 : unread ? 600 : r.bold ? 500 : 400, hasPill: !!r.pill, nameTip: r.kind === 'gchat' ? 'Чат с оркестратором, начат с графа «' + (r.graph || 'Курсовая работа (стандарт)') + '»' : r.name, pill: r.pill || '',
+              weight: r.current ? 500 : unread ? 600 : r.bold ? 500 : 400, hasPill: !!r.pill, nameTip: r.name, pill: r.pill || '',
               ...foldStatus(r.st || [], r.kind === 'folder' ? !isOpen : true),
               pick: isF ? flipT(r.id) : r.chat ? () => this.setState({ rc: r.chat, rightOpen: true }) : () => {} };
           });
@@ -1911,7 +1900,7 @@
             pickTip: 'Источники папки: ' + (isLib ? 'все источники' : plural(union.length, 'источник', 'источника', 'источников') + '') + ' и 6 документов самой папки',
             modes: [
               { id: 'lib', name: 'Все источники', meta: plural(DOCS.length, 'источник', 'источника', 'источников') },
-              { id: 'custom', name: 'Выбранные', meta: nSel ? plural(nSel, 'пункт', 'пункта', 'пунктов') + ' → ' + union.length : 'области, теги, документы' }
+              { id: 'custom', name: 'Выбранные', meta: nSel ? plural(nSel, 'пункт', 'пункта', 'пунктов') + ' → ' + union.length : 'базы знаний, теги, документы' }
             ].map((m) => ({ ...m, on: m.id === srcMode, bg: m.id === srcMode ? 'var(--surface)' : 'transparent', fg: 'var(--ink)',
               shadow: m.id === srcMode ? 'var(--shadow-seg)' : 'none', pick: () => this.setState({ srcMode: m.id }) })),
             modeLib: isLib, modeCustom: !isLib, libTotal: DOCS.length,
@@ -1979,7 +1968,8 @@
             return [
               I('Переименовать', 'rename', () => side.setState({ edit: key, draft: n }), { hasKey: true, key: 'F2' }),
               I('Дублировать', 'dup', () => this.dupAgent(a)),
-              I('Сохранить в Мои агенты', 'source', () => side.flash('«' + n + '» сохранён в Мои агенты')),
+              I('Перенести в Мои агенты', 'source', () => side.flash('«' + n + '» перенесён в Мои агенты · текущая папка осталась подключена')),
+              I('Сохранить копию в Мои агенты', 'dup', () => side.flash('Копия «' + n + '» сохранена в Мои агенты · локальный агент независим')),
               SEP,
               I('Удалить', 'trash', () => this.delAgent(a), { cls: 'is-danger', hasKey: true, key: 'Delete' })];
           };
@@ -2020,7 +2010,7 @@
               const a = { id, name: c.name.trim(), role: c.role.trim(), k: c.k, g: c.g, e: c.e, t: c.t, photo: false, h: c.h, cat: c.cat || 'Общие', ver: 1,
                 from: c.mode === 'preset' && p ? 'Создан на основе «' + p.name + '» · сегодня' : 'Создан с нуля · сегодня',
                 instr: c.ai === 'done' ? 'Ты — ' + c.name.trim().toLowerCase() + ' в папке «ML-курсовая». ' + c.role.trim() + '\n\nОпирайся на документы папки и выбранные источники. Если чего-то нет в источниках, скажи об этом прямо.' : '',
-                auto: true, mem: true, srcs: [], mems: [], perms: { search: 'auto', web: 'ask', edit: 'ask', create: 'ask', del: 'no' } };
+                auto: true, mem: true, srcs: [], mems: [], perms: { search: 'always', web: 'ask', edit: 'always', create: 'ask', del: 'ask', code: 'no' } };
               this.setState({ cr: null, agents: { ...this.state.agents, [fid]: (this.state.agents[fid] || []).concat([a]) },
                 sb: { ...this.state.sb, closed: { ...this.state.sb.closed, [fid + 'a']: false } } });
               setTimeout(() => { this.openAgent(id); this.agFlash('Агент «' + a.name + '» создан'); }, 0);
@@ -2054,7 +2044,7 @@
             histMode: [['sum', 'Сжимать', 'Старые сообщения сжимаются в краткое содержание'], ['win', 'Окно', 'Агент видит только последние сообщения']].map(([k, l, tip]) => ({ l, tip, on: (a.hist || 'sum') === k, cls: (a.hist || 'sum') === k ? 'is-on' : '', pick: () => ed({ hist: k }) })),
             fineOpen: !!st.agFine, fineRot: st.agFine ? 90 : 0, toggleFine: () => this.setState({ agFine: !st.agFine }),
             fine: AG_FINE.map(([k, l, d]) => ({ l, v: (a.fine || {})[k] !== undefined ? a.fine[k] : d, on: (e) => ed({ fine: { ...(a.fine || {}), [k]: e.target.value } }) })),
-            srcs: a.srcs.map((x, i) => ({ l: x.l, n: x.n + ' док.', isArea: x.area, isTag: !x.area, cls: x.area ? 'is-scope' : 'is-tag',
+            srcs: a.srcs.map((x, i) => ({ l: x.l, n: x.n + ' док.', isBase: !!(x.base || x.area), isTag: !(x.base || x.area), cls: (x.base || x.area) ? 'is-scope' : 'is-tag',
               remove: () => ed({ srcs: a.srcs.filter((_, j) => j !== i) }) })),
             reach: 'папка + ' + a.srcs.reduce((n, x) => n + x.n, 0) + ' док.',
             memOn, memSw: memOn ? 'switch is-on' : 'switch', memCardCls: memOn ? '' : 'is-off', toggleMem: () => ed({ mem: !memOn }, false),
@@ -2064,13 +2054,13 @@
             memDraft: st.memDraft || '', onMemDraft: (e) => this.setState({ memDraft: e.target.value }),
             onMemKey: (e) => { const t = (st.memDraft || '').trim(); if (e.key === 'Enter' && t) { ed({ mems: a.mems.concat([{ t, from: 'добавлено вручную · сегодня' }]) }, false); this.setState({ memDraft: '' }); } },
             perms: PERMS.map((p) => {
-              const PERM_ICONS = { search: 'search', web: 'globe', edit: 'pencil', create: 'file-text', del: 'trash-2' };
+              const PERM_ICONS = { search: 'search', web: 'globe', edit: 'pencil', create: 'file-text', del: 'trash-2', code: 'code' };
               return { name: p.name, gd: p.gd,
                 iconProps: { name: PERM_ICONS[p.k] || 'search', size: 16 },
                 segProps: { className: 'ag-perm-seg', role: 'radiogroup', ariaLabel: p.name,
-                  options: PERM_OPTS.map(([k, l]) => { const on = a.perms[p.k] === k; return { value: k, label: l, active: on, onClick: () => ed({ perms: { ...a.perms, [p.k]: k } }) }; }) },
-                opts: PERM_OPTS.map(([k, l]) => { const on = a.perms[p.k] === k;
-                  return { l, on, cls: on ? 'is-on' : '', pick: () => ed({ perms: { ...a.perms, [p.k]: k } }) }; }) };
+                  options: p.opts.map((k) => { const on = a.perms[p.k] === k; return { value: k, label: PERM_LABELS[k], active: on, onClick: () => ed({ perms: { ...a.perms, [p.k]: k } }) }; }) },
+                opts: p.opts.map((k) => { const on = a.perms[p.k] === k;
+                  return { l: PERM_LABELS[k], on, cls: on ? 'is-on' : '', pick: () => ed({ perms: { ...a.perms, [p.k]: k } }) }; }) };
             }),
             save: () => { ed({ ver: a.ver + 1 }, false); this.setState({ dirty: { ...this.state.dirty, [a.id]: false } }); this.agFlash('Сохранено'); },
             hist: () => this.agFlash('Откроется история версий агента'),
@@ -2079,7 +2069,8 @@
               { item: true, l: 'Новый чат с агентом', i_chat: true, cls: '', run: () => { this.setState({ agMenu: false }); if (this.chatWith) this.chatWith(a.id); else this.agFlash('Новый чат с «' + this.agName(a) + '»'); } },
               { sep: true },
               { item: true, l: 'Дублировать', i_dup: true, cls: '', run: () => { this.setState({ agMenu: false }); this.dupAgent(a); } },
-              { item: true, l: 'Сохранить в Мои агенты', i_preset: true, cls: '', run: () => { this.setState({ agMenu: false }); this.agFlash('«' + this.agName(a) + '» сохранён в Мои агенты'); } },
+              { item: true, l: 'Перенести в Мои агенты', i_preset: true, cls: '', run: () => { this.setState({ agMenu: false }); this.agFlash('«' + this.agName(a) + '» перенесён в Мои агенты · текущая папка осталась подключена'); } },
+              { item: true, l: 'Сохранить копию в Мои агенты', i_dup: true, cls: '', run: () => { this.setState({ agMenu: false }); this.agFlash('Копия «' + this.agName(a) + '» сохранена в Мои агенты · локальный агент независим'); } },
               { sep: true },
               { item: true, l: 'Удалить агента', i_trash: true, cls: 'is-danger', run: () => { this.setState({ agMenu: false }); this.delAgent(a); } }]
           };
@@ -2099,55 +2090,83 @@
           const name = this.agName(a), pubs = st.pubs || {}, P = pubs[a.id] || null, d = st.pd;
           const pl = (n, one, few, many) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? few : many);
           const set = (p) => this.setState({ pd: { ...this.state.pd, ...p } });
-          const open = () => this.setState({ pubMenu: false, pd: P ? { vis: P.vis, showInstr: P.showInstr, know: P.know, picked: P.picked, edit: true } : { vis: 'all', showInstr: true, know: false, picked: {}, edit: false } });
-          const dv = d || { vis: 'all', showInstr: true, know: false, picked: {} };
+          const allPicked = Object.fromEntries(a.srcs.map((_, i) => [i, true]));
+          const open = () => this.setState({ pubMenu: false, pd: P ? { vis: P.vis, showInstr: P.showInstr, know: P.know, picked: P.picked, tag: null, edit: true } : { vis: 'all', showInstr: true, know: true, picked: allPicked, tag: null, edit: false } });
+          const dv = d || { vis: 'all', showInstr: true, know: true, picked: allPicked, tag: null };
           const kn = a.srcs.reduce((n, x) => n + x.n, 0), pickedN = a.srcs.filter((x, i) => dv.picked[i]).reduce((n, x) => n + x.n, 0);
+          const pdTag = dv.tag || null;
+          const pdTags = [];
+          a.srcs.forEach((x) => { (x.tags || []).forEach((t) => { if (!pdTags.includes(t)) pdTags.push(t); }); });
+          const pdAllSrcs = a.srcs.map((x, i) => {
+            const isBase = !!(x.base || x.area);
+            const tags = x.tags || [];
+            const ext = x.ext || 'PDF';
+            const meta = isBase ? pl(x.n, 'док.', 'док.', 'док.') : tags.join(' ');
+            return { idx: i, l: x.l, n: meta, on: !!dv.picked[i], isBase, ext, tone: x.tone || 'pdf', tags,
+              pick: () => set({ picked: { ...dv.picked, [i]: !dv.picked[i] } }) };
+          });
+          const pdShownSrcs = pdAllSrcs.filter((x) => !pdTag || (!x.isBase && x.tags.includes(pdTag)));
+          const pdSelCount = pdAllSrcs.filter((x) => x.on).length;
           const memN = (a.mems || []).length;
+          const PU_KNOW = [
+            { id: 'k1', l: 'Курсовая по RAG', isBase: true, badge: '+4 док.', removed: false, tags: ['#препринт'] },
+            { id: 'k2', l: 'ГОСТ Р 7.0.100-2018.pdf', isBase: false, ext: 'PDF', tone: 'pdf', meta: 'PDF · #гост', badge: 'Обновлён', removed: false, tags: ['#гост'] },
+            { id: 'k3', l: 'Черновик 2023.pdf', isBase: false, ext: 'PDF', tone: 'pdf', meta: '', badge: '−1 док.', removed: true, tags: ['#препринт'] }
+          ];
+          const PU_PERMS = [
+            { name: 'Создание документов', from: 'Запретить', to: 'Спрашивать' },
+            { name: 'Выполнение кода и расчётов', from: 'Запретить', to: 'Спрашивать' }
+          ];
           return {
             pub: { off: !P, on: !!P, open, menuOn: !!st.pubMenu, cls: st.pubMenu ? 'is-on' : '',
               tip: P && a.ver > P.ver ? 'Опубликован · есть неопубликованные правки' : 'Публикация в библиотеке',
               toggle: () => this.setState({ pubMenu: !st.pubMenu }), close: () => this.setState({ pubMenu: false }),
               title: P ? 'Опубликован' : '', sub: P ? (P.vis === 'all' ? 'В библиотеке' : 'По ссылке') + ' · добавили ' + pl(P.adds, 'человек', 'человека', 'человек') : '',
               behind: !!P && a.ver > P.ver, nextVer: 'Обновить',
-              update: () => this.setState({ pubMenu: false, pu: { note: '', ai: 'idle' } }),
+              update: () => this.setState({ pubMenu: false, pu: { note: 'Выводы теперь сверяются с задачами из введения. Добавлены актуальные материалы по RAG и обновлён ГОСТ.', instr: true, perms: true, know: { k1: true, k2: true, k3: true }, tag: null } }),
               edit: open, lib: () => { this.setState({ pubMenu: false }); this.agFlash('Откроется страница агента в библиотеке'); },
               link: () => { this.setState({ pubMenu: false }); this.agFlash('Ссылка скопирована'); },
               unpublish: () => { const n = { ...pubs }; delete n[a.id]; this.setState({ pubMenu: false, pubs: n }); this.agFlash('Снят с публикации · у добавивших копии остаются'); } },
             pdOpen: !!d && !!st.ag,
             puOpen: !!st.pu && !!st.ag && !!P,
-            pu: (() => { const u = st.pu || { note: '', ai: 'idle' }, setU = (p) => this.setState({ pu: { ...this.state.pu, ...p } }), note = (u.note || '').trim();
-              return { title: 'Обновить «' + name + '» в библиотеке', note: u.note, onNote: (e) => setU({ note: e.target.value }),
-                aiIdle: u.ai !== 'busy', aiBusy: u.ai === 'busy',
-                ai: () => { setU({ ai: 'busy' }); setTimeout(() => { if (this.state.pu) setU({ ai: 'idle', note: 'План эксперимента теперь начинается с гипотез и метрик. Агент сам предлагает статистический тест и объясняет выбор.' }); }, 1200); },
-                fields: [{ l: 'Инструкция' }, { l: 'Глубина рассуждений' }],
-                who: P ? 'Добавили ' + pl(P.adds, 'человек', 'человека', 'человек') + ' — им придёт предложение обновиться' : '',
-                cant: !note, op: note ? 1 : 0.4, close: () => this.setState({ pu: null }),
-                go: () => { if (!note) return; this.setState({ pu: null, pubs: { ...pubs, [a.id]: { ...P, ver: a.ver, note } } }); this.agFlash('Публикация обновлена · добавившим придёт предложение обновиться'); } }; })(),
+            pu: (() => {
+              const u = st.pu || { note: 'Выводы теперь сверяются с задачами из введения. Добавлены актуальные материалы по RAG и обновлён ГОСТ.', instr: true, perms: true, know: { k1: true, k2: true, k3: true }, tag: null };
+              const setU = (p) => this.setState({ pu: { ...u, ...p } });
+              const uTag = u.tag || null;
+              const uTags = ['#препринт', '#гост'];
+              const uKnowMap = u.know || { k1: true, k2: true, k3: true };
+              const uKnowShown = PU_KNOW.filter((k) => !uTag || k.tags.includes(uTag)).map((k) => ({
+                ...k, on: !!uKnowMap[k.id], toggle: () => setU({ know: { ...uKnowMap, [k.id]: !uKnowMap[k.id] } })
+              }));
+              return { title: 'Обновить «' + name + '»', sub: 'Новая версия · ' + (P ? pl(P.adds, 'добавил 1 человек', 'добавили ' + P.adds + ' человека', 'добавили ' + P.adds + ' человек') : 'v' + a.ver),
+                note: u.note, instrOn: u.instr !== false, toggleInstr: () => setU({ instr: !(u.instr !== false) }),
+                permsOn: u.perms !== false, togglePerms: () => setU({ perms: !(u.perms !== false) }),
+                perms: PU_PERMS,
+                tags: uTags, activeTag: uTag, setTag: (t) => setU({ tag: uTag === t ? null : t }), clearTag: () => setU({ tag: null }),
+                selectAllKnow: () => { const next = { ...uKnowMap }; uKnowShown.forEach((k) => { next[k.id] = true; }); setU({ know: next }); },
+                knowRows: uKnowShown,
+                close: () => this.setState({ pu: null }),
+                go: () => { this.setState({ pu: null, pubs: { ...pubs, [a.id]: { ...P, ver: a.ver, note: u.note } } }); this.agFlash('Публикация обновлена · добавившим придёт предложение обновиться'); } };
+            })(),
             pd: { name, role: a.role, ic: iconVals(a, name), ver: 'v' + a.ver,
-              card: (() => { const PN = { search: 'Поиск по источникам', web: 'Интернет', edit: 'Правка документов', create: 'Создание документов', del: 'Удаление' };
-                const ok = Object.keys(a.perms || {}).filter((k) => a.perms[k] !== 'no');
-                return { ic: iconVals(a, name), name, author: 'Дмитрий К.', official: false, mine: true, desc: a.role, auto: !!a.auto, model: a.auto ? 'Auto' : 'Claude Sonnet 5.5',
-                  mCls: a.auto ? 'agent-meta-item is-auto' : 'agent-meta-item', toolsN: String(ok.length), toolsTip: ok.map((k) => PN[k]).join(', '), copies: P ? String(P.adds) : '0', fresh: false, freshTip: '' }; })(),
+              card: { ic: iconVals(a, name), name, desc: a.role },
               author: 'Дмитрий К.', cat: catOf(a), catShort: catOf(a),
-              title: dv.edit ? 'Что видят в библиотеке' : 'Публикация агента',
-              vis: [['link', 'По ссылке'], ['all', 'В библиотеке']].map(([k, l]) => ({ l, on: dv.vis === k, cls: dv.vis === k ? 'is-on' : '', pick: () => set({ vis: k }) })),
+              title: dv.edit ? 'Что видят в библиотеке' : 'Опубликовать агента',
+              visVal: dv.vis === 'link' ? 'link' : 'all',
+              visOptions: [{ value: 'link', label: 'По ссылке' }, { value: 'all', label: 'В библиотеку' }],
+              onVisChange: (val) => set({ vis: val }),
               isAll: dv.vis === 'all', visSub: dv.vis === 'all' ? 'Агента найдут в библиотеке по названию и категории' : 'Увидят только те, у кого есть ссылка',
               knowOn: dv.know, knowSw: dv.know ? 'switch is-on' : 'switch', toggleKnow: () => set({ know: !dv.know }),
-              knowSub: dv.know ? (pickedN ? 'Приложено ' + pl(pickedN, 'документ', 'документа', 'документов') : 'Отметьте, что приложить') : 'Не прикладываются · ' + pl(kn, 'документ остаётся', 'документа остаются', 'документов остаются') + ' у вас',
-              srcs: a.srcs.map((x, i) => ({ l: x.l, n: pl(x.n, 'док.', 'док.', 'док.'), on: !!dv.picked[i], cls: dv.picked[i] ? 'checkbox is-on' : 'checkbox',
-                fg: x.area ? 'var(--cite)' : 'var(--tag)', pick: () => set({ picked: { ...dv.picked, [i]: !dv.picked[i] } }) })),
-              knowWarn: dv.know && pickedN > 0, warn: 'Эти файлы смогут открыть все, кто добавит агента. Ссылки и препринты — безопасно, личные заметки лучше не прикладывать.',
-              hasKnowPill: dv.know && pickedN > 0, knowPill: '+ ' + pl(pickedN, 'документ', 'документа', 'документов'),
-              never: [
-                { l: 'Память', sub: memN ? pl(memN, 'запись', 'записи', 'записей') + ' — у нового владельца память начнётся с нуля' : 'У нового владельца память начнётся с нуля' },
-                { l: 'Документы папки «ML-курсовая»', sub: 'Агент получит документы той папки, куда его добавят' },
-                { l: 'Чаты', sub: 'Ваши разговоры с агентом не видит никто' }],
-              after: dv.vis === 'all' ? 'Кто добавит агента, получит свою копию. Новые версии придут к нему предложением обновиться.' : 'По ссылке откроется та же страница агента, в общем списке его не будет.',
-              note: dv.note || '', onNote: (e) => set({ note: e.target.value }),
-              cant: false, op: 1, goLabel: dv.edit ? 'Сохранить' : (P ? 'Обновить' : 'Опубликовать'),
+              knowCountLabel: 'Выбрано ' + pdSelCount + ' из ' + pdAllSrcs.length,
+              knowSub: dv.know ? (pickedN ? 'Приложено ' + pl(pickedN, 'документ', 'документа', 'документов') : 'Отметьте, какие базы знаний и источники приложить') : 'Не прикладываются · ' + pl(kn, 'документ остаётся', 'документа остаются', 'документов остаются') + ' у вас',
+              tags: pdTags, activeTag: pdTag, setTag: (t) => set({ tag: pdTag === t ? null : t }), clearTag: () => set({ tag: null }),
+              selectAll: () => { const next = { ...dv.picked }; pdShownSrcs.forEach((x) => { next[x.idx] = true; }); set({ picked: next }); },
+              srcs: pdShownSrcs,
+              note: dv.note || 'Добавлена проверка источников по ГОСТ Р 7.0.100-2018 и сводная таблица методов.', onNote: (e) => set({ note: e.target.value }),
+              cant: false, op: 1, goLabel: dv.edit ? 'Сохранить' : (P ? 'Обновить' : (dv.vis === 'link' ? 'Опубликовать по ссылке' : 'Опубликовать')),
               close: () => this.setState({ pd: null }),
               go: () => { this.setState({ pd: null, pubs: { ...pubs, [a.id]: { ver: P ? P.ver : a.ver, vis: dv.vis, showInstr: dv.showInstr, know: dv.know, picked: dv.picked, note: dv.note || '', adds: P ? P.adds : 0 } } });
-                this.agFlash(dv.edit ? 'Публикация обновлена' : (P ? 'Публикация обновлена' : 'Опубликован')); } }
+                this.agFlash(dv.edit ? 'Публикация обновлена' : (P ? 'Публикация обновлена' : (dv.vis === 'link' ? 'Опубликован по ссылке' : 'Опубликован в библиотеке'))); } }
           };
         }
         renderValsDoc() {
@@ -2167,7 +2186,7 @@
               impTip: imp ? 'Уже входит через ' + via.join(', ') + '. Отметьте, чтобы оставить его отдельно' : '',
               cls: on ? 'is-on' : '', pick: toC(it.pick), meta: x.meta || '' }; };
           const secs = [
-            { title: 'Области', items: G('sc').map((it) => row(it, { name: it.label, meta: String(it.count), lead: it.label[0], tone: 'tone-cite' })) },
+            { title: 'Базы знаний', items: G('sc').map((it) => row(it, { name: it.label, isBase: true, meta: String(it.count), lead: it.label[0], tone: 'tone-cite' })) },
             { title: 'Теги', items: G('tg').map((it) => row(it, { name: it.label, lead: '#', tone: 'tone-tag' })) },
             { title: 'Документы', items: G('dc').map((it) => { const e = EXT[(it.label.split('.').pop() || '').toLowerCase()] || ['DOC', 'tone-neutral'];
               return row(it, { name: it.label.replace(/\.[a-z]+$/, ''), lead: e[0], tone: e[1] }); }) }
@@ -2210,7 +2229,7 @@
               { t: 'Островок папки — пилюля', d: 'Те же круглые чипы, что в поле ввода чата: источники, оркестратор, ⋮. Название папки открывает её настройки — те же, что кнопка с ползунками в левой панели.' },
               { t: 'Агентов может быть много', d: 'Выбор агента — с поиском и группами: агенты папки, затем «Мои агенты», список прокручивается. Внизу — переход в библиотеку агентов. Тот же компонент в чате.' },
               { t: 'Общие всплывающие окна', d: 'Источники, оркестратор, ⋮, оглавление, чаты папки, быстрые действия и «+» — один каркас: радиус 12, строки 24 px с плиткой или иконкой, галочка акцентом.' },
-              { t: 'Источники как в чате', d: 'Поиск, «Все источники», Области / Теги / Документы, три состояния галочки и строка «через …». Документы папки — закреплённая строка с замком: они входят всегда.' },
+              { t: 'Источники как в чате', d: 'Поиск, «Все источники», Базы знаний / Теги / Документы, три состояния галочки и строка «через …». Документы папки — закреплённая строка с замком: они входят всегда.' },
               { t: 'Уровень у каждого заголовка', d: 'Уровень везде показан одинаково, меткой H1–H6 слева от заголовка, без markdown-решёток. В строке с курсором метка видна всегда, у остальных заголовков появляется при наведении. Клик по метке меняет уровень.' },
               { t: 'Меньше текста', d: 'Под пунктами меню нет пояснений: автодополнение — переключатель с подсказкой при наведении, экспорт — плитка формата и название. Под полем комментария подсказки нет, режим понятен по @агенту и тексту в поле.' },
               { t: 'ИИ — акцентным цветом', d: '@агент в комментарии и в ветке теперь фиолетовый, как всё, что делает ИИ. Быстрые действия получили иконки из единого набора вместо символов.' },
@@ -2370,7 +2389,7 @@
             ),
             paneHead: h(L.Sidebar.PaneHead, null,
               h('span', null, sb.paneTitle),
-              h(L.IconButton, { size: 'sm', icon: 'plus', label: sb.paneAddLabel, onClick: sb.paneAdd })
+              h(L.IconButton, { size: 'sm', label: sb.paneAddLabel, onClick: sb.paneAdd }, h(L.Icon, { name: 'plus', size: 16 }))
             ),
             scrollable: true,
             children: sb.sections.filter((sc) => sc.show).map((sc) =>
@@ -2391,7 +2410,7 @@
                           it.isAgent ? tileEl(it.ic, 'sm') : null,
                           it.notAgent ? h('span', { className: 'ico-md', 'aria-hidden': 'true' },
                             h(L.Icon, {
-                              name: it.isChat ? 'chat' : it.isGChat ? 'chat-graph' : it.isDoc ? 'document' : it.folderOpen ? 'folder-open' : 'folder',
+                              name: it.isChat ? 'chat' : it.isDoc ? 'document' : it.folderOpen ? 'folder-open' : 'folder',
                               size: 16
                             })
                           ) : null,
@@ -2448,13 +2467,13 @@
                 h('div', { className: 'folder-settings-body' },
                   h('div', { className: 'dialog-group' }, 'Для всех чатов папки'),
                   h('button', { type: 'button', onClick: sb.fsSources, className: 'row folder-settings-row' },
-                    h('span', { className: 'folder-settings-lead tone-cite', 'aria-hidden': 'true' }, h(L.Icon, { name: 'sources', size: 16 })),
+                    h('span', { className: 'folder-settings-lead tone-cite', 'aria-hidden': 'true' }, h(L.Icon, { name: 'database', size: 16 })),
                     h('span', { className: 'row-stack' },
                       h('span', { className: 'row-title' }, 'Источники'),
                       h('span', { className: 'row-sub' },
-                        h('span', { className: 'island-scope' }, 'Теория'),
+                        h('span', { className: 'island-scope' }, 'Курсовая по RAG'),
                         ' ',
-                        h('span', { className: 'island-tag' }, '#вуз/методички, #препринт')
+                        h('span', { className: 'island-tag' }, '#препринт')
                       )
                     ),
                     h('span', { className: 'folder-settings-chev', 'aria-hidden': 'true' }, h(L.Icon, { name: 'chevron-right', size: 12 }))
@@ -2780,13 +2799,12 @@
                     options: v.modes.map((m) => ({ value: m.id, label: m.name, onClick: m.pick }))
                   }),
                   lockedRows: [{ title: 'Документы папки', sub: v.folderDocs, tip: 'Документы текущей папки всегда доступны агентам' }],
-                  allRow: v.srcAllShow ? { title: 'Все источники', meta: v.srcAllMeta, selected: v.srcAllOn, onSelect: v.srcAllPick } : null,
                   sections: v.srcSecs.map((sec) => ({
                     title: sec.title,
                     items: sec.items.map((it) => ({
                       title: it.name,
                       meta: it.meta,
-                      tile: h(L.Tile, { size: 'md', tone: it.tone }, it.lead),
+                      tile: it.isBase ? h(L.Tile, { size: 'md', tone: 'cite', icon: 'database' }) : h(L.Tile, { size: 'md', tone: it.tone }, it.lead),
                       checked: it.on,
                       mixed: it.imp,
                       tip: it.impTip,
@@ -2878,7 +2896,7 @@
 
           const agAiIconProps = { name: 'quick-actions', size: 16 };
           const agInstrProps = {
-            className: 'ag-instr',
+            tall: true,
             value: agp.instr,
             onChange: (e) => agp.onInstr(e),
             'aria-label': 'Инструкция агенту',
@@ -2923,7 +2941,7 @@
 
           const agKnowFolderTileProps = { size: 'md', tone: 'accent', icon: 'folder' };
           const agLockIconProps = { name: 'lock', size: 16 };
-          const agKnowAreaTileProps = { size: 'md', tone: 'cite', icon: 'book' };
+          const agKnowAreaTileProps = { size: 'md', tone: 'cite', icon: 'database' };
           const agKnowTagTileProps = { size: 'md', tone: 'tag', children: '#' };
           const agCloseIconProps = { name: 'close', size: 16 };
           const agAddSrcBtnProps = { variant: 'quiet', icon: 'plus', onClick: v.agAddSrc };
@@ -3242,98 +3260,118 @@
           const publishDialogProps = {
             open: v.pdOpen,
             variant: 'publish',
-            title: pd.title,
+            title: 'Опубликовать агента',
+            subtitle: 'Станет доступен в библиотеке',
             closable: true,
             onClose: pd.close,
             children: h('div', { className: 'publish-body' },
               h('div', { className: 'publish-section' },
-                h('div', { className: 'publish-lbl' }, 'Так увидят в библиотеке'),
-                h(L.AgentCard, {
-                  as: 'article',
-                  avatar: tileEl(pd.card.ic, 'lg'),
-                  name: pd.card.name,
-                  author: pd.card.author,
-                  badge: pd.card.mine ? 'ваш' : undefined,
-                  role: pd.card.desc,
-                  model: pd.card.model,
-                  isAuto: pd.card.auto,
-                  toolsCount: pd.card.toolsN,
-                  toolsTip: pd.card.toolsTip,
-                  copiesCount: pd.card.copies,
-                  actionLabel: false
-                })
+                h(L.SegmentedControl, {
+                  variant: 'text',
+                  ariaLabel: 'Видимость публикации',
+                  value: pd.visVal,
+                  options: pd.visOptions,
+                  onChange: pd.onVisChange
+                }),
+                h('div', { className: 'dialog-sub' }, pd.visSub)
+              ),
+              h('div', { className: 'publish-preview' },
+                tileEl(pd.card.ic, 'lg'),
+                h('div', { className: 'publish-preview-body' },
+                  h('div', { className: 'publish-preview-head' },
+                    h('span', { className: 'publish-preview-name' }, pd.card.name)
+                  ),
+                  h('p', { className: 'publish-preview-desc' }, pd.card.desc)
+                )
+              ),
+              h('div', { className: 'publish-section' },
+                h('div', { className: 'publish-toggle-row' },
+                  h('span', { className: 'publish-toggle-main' },
+                    h('span', { className: 'publish-toggle-title' }, 'Базы знаний и источники'),
+                    pd.knowOn ? h('span', { className: 'publish-toggle-meta' }, pd.knowCountLabel) : null
+                  ),
+                  h(L.Switch, { checked: !!pd.knowOn, ariaLabel: 'Приложить знания', onChange: pd.toggleKnow })
+                ),
+                pd.knowOn ? h(R.Fragment, null,
+                  h('div', { className: 'publish-tag-bar', role: 'group', 'aria-label': 'Фильтр по тегам' },
+                    h('button', { type: 'button', className: L.cx('publish-tag-pill is-all', !pd.activeTag && 'is-on'), 'aria-pressed': String(!pd.activeTag), onClick: pd.clearTag }, 'Все'),
+                    (pd.tags || []).map((t) => h('button', { key: t, type: 'button', className: L.cx('publish-tag-pill', pd.activeTag === t && 'is-on'), 'aria-pressed': String(pd.activeTag === t), onClick: () => pd.setTag(t) }, t))
+                  ),
+                  h('div', { className: 'publish-klist' },
+                    pd.srcs.map((sx) => h(L.Checkbox, { key: sx.idx, className: 'publish-krow', checked: !!sx.on, onChange: sx.pick },
+                      sx.isBase
+                        ? h(L.Tile, { size: 'sm', tone: 'cite', icon: 'database' })
+                        : h(L.Tile, { size: 'sm', tone: sx.tone || 'pdf', ext: true }, sx.ext),
+                      h('span', { className: 'publish-krow-title' }, sx.l),
+                      h('span', { className: 'publish-krow-meta' }, sx.n)
+                    ))
+                  )
+                ) : null
               ),
               h('div', { className: 'field' },
                 h('label', { className: 'publish-field-lbl', htmlFor: 'publish-comment' },
-                  'Комментарий к версии ',
+                  'Примечание к версии ',
                   h('span', { className: 'publish-opt' }, 'необязательно')
                 ),
                 h(L.Textarea, {
                   id: 'publish-comment',
-                  rows: 3,
+                  className: 'publish-textarea',
+                  rows: 2,
                   value: pd.note,
                   onChange: pd.onNote,
-                  placeholder: 'Что нового или чем полезен агент — увидят при обновлении…'
+                  placeholder: 'Что нового или чем полезен агент…'
                 })
-              ),
-              h('span', { className: 'publish-ft-note' },
-                h(L.Icon, { name: 'lock', size: 12 }),
-                ' Память, документы папок и ваши чаты не публикуются'
               )
             ),
             footer: h(R.Fragment, null,
-              h(L.Button, { variant: 'line', onClick: pd.close }, 'Отмена'),
-              h(L.Button, { variant: 'fill', onClick: pd.go }, pd.goLabel)
+              h('span', { className: 'publish-ft-note' },
+                h(L.Icon, { name: 'lock', size: 12 }),
+                ' Память и чаты останутся личными'
+              ),
+              h('span', { className: 'publish-ft-acts' },
+                h(L.Button, { variant: 'line', onClick: pd.close }, 'Отмена'),
+                h(L.Button, { variant: 'fill', onClick: pd.go }, pd.goLabel)
+              )
             )
           };
 
           // Update Publication Modal
           const updateDialogProps = {
             open: v.puOpen,
-            variant: 'publish',
+            variant: 'update',
             title: pu.title,
+            subtitle: pu.sub,
             closable: true,
             onClose: pu.close,
-            children: h('div', { className: 'publish-body' },
-              h('div', { className: 'field' },
-                h('label', { className: 'field-label', htmlFor: 'publish-update-note' }, 'Что нового'),
-                h(L.Textarea, {
-                  id: 'publish-update-note',
-                  rows: 4,
-                  autoFocus: true,
-                  value: pu.note,
-                  onChange: pu.onNote,
-                  'aria-label': 'Коротко, что поменялось в агенте',
-                  placeholder: 'Коротко, что поменялось в агенте'
-                }),
-                h('div', { className: 'ap-pu-ai-row' },
-                  pu.aiIdle ? h('button', { type: 'button', onClick: pu.ai, className: 'ap-pu-ai-btn tip tip-br', 'data-tip': 'По правкам с прошлой публикации' },
-                    h(L.Icon, { name: 'quick-actions', size: 16 }),
-                    'Составить по правкам'
-                  ) : null,
-                  pu.aiBusy ? h('span', { className: 'ag-pulse ap-pu-busy' },
-                    h(L.Icon, { name: 'quick-actions', size: 16 }),
-                    'Смотрим правки…'
-                  ) : null
-                )
-              ),
+            children: h('div', { className: 'publish-pad' },
+              h('div', { className: 'publish-banner' }, h('span', null, pu.note)),
               h('div', { className: 'publish-section' },
-                h('span', { className: 'publish-lbl' }, 'Изменилось с прошлой публикации'),
-                h('div', { className: 'publish-pills' },
-                  pu.fields.map((pf, pi) => h('span', { key: pi, className: 'publish-pill' }, pf.l))
+                h('div', { className: 'publish-lbl' }, 'Что изменится'),
+                h('div', { className: 'dialog-upd-list' },
+                  h('div', { className: 'dialog-upd-row' },
+                    h('div', { className: 'dialog-upd-main' }, h('div', { className: 'publish-upd-title' }, 'Инструкция')),
+                    h('span', { className: 'publish-pills' }, h('span', { className: 'publish-pill' }, 'Изменена'))
+                  ),
+                  h('div', { className: 'dialog-upd-row' },
+                    h('div', { className: 'dialog-upd-main' }, h('div', { className: 'publish-upd-title' }, 'Права')),
+                    h('span', { className: 'publish-pills' }, h('span', { className: 'publish-pill' }, 'Изменены'))
+                  ),
+                  h('div', { className: 'dialog-upd-row' },
+                    h('div', { className: 'dialog-upd-main' }, h('div', { className: 'publish-upd-title' }, 'Источники')),
+                    h('span', { className: 'publish-pills' }, h('span', { className: 'publish-pill' }, 'Обновлены'))
+                  )
                 )
               )
             ),
             footer: h(R.Fragment, null,
-              h('span', { className: 'publish-ft-note ap-pu-who' }, pu.who),
-              h(L.Button, { variant: 'line', onClick: pu.close }, 'Отмена'),
-              h(L.Button, {
-                variant: 'fill',
-                'aria-disabled': String(pu.cant),
-                className: 'ap-dyn-op',
-                style: { '--op': pu.op },
-                onClick: pu.go
-              }, 'Обновить')
+              h('span', { className: 'publish-ft-note' },
+                h(L.Icon, { name: 'lock', size: 12 }),
+                ' Память, папки и чаты не изменятся'
+              ),
+              h('span', { className: 'publish-ft-acts' },
+                h(L.Button, { variant: 'line', onClick: pu.close }, 'Отмена'),
+                h(L.Button, { variant: 'fill', onClick: pu.go }, 'Обновить')
+              )
             )
           };
 

@@ -79,6 +79,13 @@
           </div>
         </main>
 
+        <sc-if value="{{settingsOpen}}" hint-placeholder-val="{{ false }}">
+          <x-import
+            component-from-global-scope="Luminescence.Panel"
+            dc-props="{{settingsPanelProps}}"
+          ></x-import>
+        </sc-if>
+
         <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
           <x-import
             component-from-global-scope="Luminescence.Toast"
@@ -91,11 +98,19 @@
       const REQS = [
         { k: 'web', title: 'Искать в интернете?', sub: 'Запрос «RAG evaluation benchmark 2025–2026», откроет до 5 страниц.', allow: 'Разрешить', always: true, danger: false,
           iWeb: true, label: 'Поиск в интернете' },
-        { k: 'del', title: 'Удалить 2 файла из папки?', allow: 'Удалить', always: false, danger: true, iDel: true, label: 'Удаление черновиков',
+        { k: 'del', title: 'Удалить 2 файла из папки?', allow: 'Удалить', always: false, danger: true, iDel: true, label: 'Удаление документов',
           files: [{ n: 'Черновик введения (старый).md', m: 'изменён 12 сен' }, { n: 'Глава 2 — копия.md', m: 'изменён 3 окт' }],
           note: 'Файлы можно вернуть из корзины в течение 30 дней.' }
       ];
-      const INIT = () => ({ step: 0, dec: {}, alt: '', phase: 'ask', restored: false, toast: null });
+      const CANON_CAPS = [
+        { k: 'sources', title: 'Поиск по источникам', mode: 'Всегда' },
+        { k: 'web', title: 'Поиск в интернете', mode: 'Спрашивать' },
+        { k: 'edit', title: 'Правка документов', mode: 'Всегда' },
+        { k: 'create', title: 'Создание документов', mode: 'Спрашивать' },
+        { k: 'del', title: 'Удаление документов', mode: 'Спрашивать' },
+        { k: 'code', title: 'Выполнение кода и расчётов', mode: 'Запретить' }
+      ];
+      const INIT = () => ({ step: 0, dec: {}, chatGrants: { web: true }, alt: '', phase: 'ask', restored: false, settingsOpen: false, allLib: false, toast: null });
 
       class Component extends DCLogic {
         constructor(p) { super(p); this.state = { ...INIT(), sideOpen: false }; }
@@ -167,7 +182,54 @@
             icon: h(L.Icon, { name: 'chat', size: 'lg' }),
             title: 'Свежие работы и чистка папки',
             status: asking ? { children: h(L.StatusIndicator, { status: 'dot-wait', decorative: true }), tip: 'Ждёт вашего разрешения', label: 'Ждёт вашего разрешения' } : null,
-            actions: h(L.IconButton, { icon: 'panel-right', label: 'Показать панель', tip: 'Показать панель', tipPos: 'bl', 'aria-pressed': 'false' })
+            actions: h(L.IconButton, {
+              icon: 'sliders-horizontal',
+              label: 'Настройки чата',
+              tip: 'Настройки чата',
+              tipPos: 'bl',
+              active: !!st.settingsOpen,
+              'aria-pressed': String(!!st.settingsOpen),
+              onClick: () => this.setState({ settingsOpen: !st.settingsOpen })
+            })
+          };
+
+          const activeGrants = Object.keys(st.chatGrants || {}).filter((k) => st.chatGrants[k]);
+          const settingsPanelProps = {
+            shell: true,
+            title: 'Настройки чата',
+            ariaLabel: 'Настройки чата',
+            onClose: () => this.setState({ settingsOpen: false }),
+            children: h(L.Panel.Body, null,
+              h('section', { className: 'agent-section' },
+                h('div', { className: 'agent-section-head' },
+                  h('span', { className: 'agent-section-title' }, 'Временные разрешения чата'),
+                  activeGrants.length
+                    ? h(L.Button, { variant: 'quiet', size: 'sm', onClick: () => { this.setState({ chatGrants: {} }); this.flash('Временные разрешения чата сброшены'); } }, 'Сбросить')
+                    : null
+                ),
+                activeGrants.length
+                  ? activeGrants.map((gk) => {
+                      const cap = CANON_CAPS.find((c) => c.k === gk);
+                      return h(L.ListRow, {
+                        key: gk,
+                        leading: h(L.Icon, { name: 'check', size: 16 }),
+                        title: cap ? cap.title : gk,
+                        meta: 'В этом чате'
+                      });
+                    })
+                  : h('div', { className: 'row-meta' }, 'Нет активных временных разрешений')
+              ),
+              h('section', { className: 'agent-section' },
+                h('div', { className: 'agent-section-head' },
+                  h('span', { className: 'agent-section-title' }, 'Права агента')
+                ),
+                CANON_CAPS.map((cap) => h(L.ListRow, {
+                  key: cap.k,
+                  title: cap.title,
+                  meta: st.chatGrants && st.chatGrants[cap.k] ? 'В этом чате' : cap.mode
+                }))
+              )
+            )
           };
 
           const assistantMsgProps = {
@@ -225,26 +287,16 @@
           };
 
           const composerProps = {
-            placeholder: 'Спросите что-нибудь… # — документ или источник',
+            placeholder: 'Спросите что-нибудь… # — документ, база или #Вся библиотека',
             leftActions: [
               h(L.IconButton, { key: 'att', icon: 'paperclip', label: 'Прикрепить документ или файл', tip: 'Прикрепить документ или файл', tipPos: 't' }),
-              h('button', { key: 'src', type: 'button', className: 'composer-chip' },
-                h(L.Icon, { name: 'book', size: 'md', className: 'composer-book' }),
-                h('span', null, 'Все источники'),
-                h(L.Icon, { name: 'chevron-down', size: 'sm' })
-              )
-            ],
+              st.allLib ? h(L.Chip, { key: 'all-lib', variant: 'scope', onClose: () => this.setState({ allLib: false }), closeLabel: 'Убрать поиск по всей библиотеке', closeTip: 'Вернуть контекст папки' }, 'Вся библиотека') : null
+            ].filter(Boolean),
             rightActions: [
-              h('button', { key: 'model', type: 'button', className: 'composer-chip is-muted' },
-                h(L.Tile, { size: 'xs', tone: 'accent', 'aria-hidden': 'true' }, 'У'),
-                h('span', null, 'Универсальный'),
-                h(L.Icon, { name: 'chevron-down', size: 'sm' })
-              ),
-              h('span', { key: 'div', className: 'divider-v', 'aria-hidden': 'true' }),
-              h('button', { key: 'auto', type: 'button', className: 'composer-chip is-auto' },
-                h(L.Icon, { name: 'quick-actions', size: 'md' }),
-                h('span', null, 'Auto'),
-                h(L.Icon, { name: 'chevron-down', size: 'sm' })
+              h('button', { key: 'agent', type: 'button', className: 'composer-chip is-muted' },
+                h(L.Tile, { size: 'xs', tone: 'wait', 'aria-hidden': 'true' }, 'А'),
+                h('span', null, 'Аналитик литературы'),
+                h(L.Icon, { name: 'chevron-down', size: 12 })
               ),
               h(L.IconButton, { key: 'mic', icon: 'mic', label: 'Голосовой ввод', tip: 'Голосовой ввод', tipPos: 't' })
             ],
@@ -263,6 +315,8 @@
           return {
             railProps,
             headerProps,
+            settingsOpen: !!st.settingsOpen,
+            settingsPanelProps,
             assistantMsgProps,
             permProps,
             composerProps,

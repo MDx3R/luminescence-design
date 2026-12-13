@@ -86,7 +86,7 @@
                   h(
                     "span",
                     { className: "folder-settings-lead tone-cite", "aria-hidden": "true" },
-                    ico("sources", 16),
+                    ico("database", 16),
                   ),
                   h(
                     "span",
@@ -95,9 +95,9 @@
                     h(
                       "span",
                       { className: "row-sub" },
-                      h("span", { className: "island-scope" }, "Теория"),
+                      h("span", { className: "island-scope" }, "Курсовая по RAG"),
                       " ",
-                      h("span", { className: "island-tag" }, "#вуз/методички, #препринт"),
+                      h("span", { className: "island-tag" }, "#методичка"),
                     ),
                   ),
                   h(
@@ -167,57 +167,125 @@
           "agent-publish": {
             modal: false,
             variant: "publish",
-            ariaLabel: "Публикация агента",
-            title: "Публикация агента",
+            ariaLabel: "Опубликовать агента",
+            title: "Опубликовать агента",
             closable: true,
             onClose: noop,
             children: h(
               "div",
               { className: "publish-body" },
+              h(L.SegmentedControl, {
+                variant: "text",
+                ariaLabel: "Видимость публикации",
+                value: "library",
+                options: [
+                  { value: "link", label: "По ссылке" },
+                  { value: "library", label: "В библиотеку" },
+                ],
+                onChange: noop,
+              }),
               h(
                 "div",
-                { className: "publish-section" },
-                h("div", { className: "publish-lbl" }, "Так увидят в библиотеке"),
+                { className: "publish-preview" },
+                h(L.Tile, { size: "lg", tone: "accent", icon: "sources" }),
                 h(
-                  "article",
-                  { className: "agent-card", "aria-label": "Аналитик литературы" },
+                  "div",
+                  { className: "publish-preview-body" },
                   h(
                     "div",
-                    { className: "agent-top" },
-                    h(L.Tile, { size: "lg", tone: "accent", icon: "sources" }),
-                    h(
-                      "span",
-                      { className: "agent-id" },
-                      h("span", { className: "agent-name" }, "Аналитик литературы"),
-                      h("span", { className: "agent-by" }, "Дмитрий К."),
-                    ),
-                    h("span", { className: "chip agent-badge" }, "ваш"),
+                    { className: "publish-preview-head" },
+                    h("span", { className: "publish-preview-name" }, "Аналитик литературы"),
                   ),
                   h(
                     "p",
-                    { className: "agent-role" },
+                    { className: "publish-preview-desc" },
                     "Ищет и сравнивает статьи о RAG в образовании, ведёт таблицу обзора литературы.",
                   ),
+                ),
+              ),
+              h(
+                "div",
+                { className: "publish-section" },
+                h(
+                  "div",
+                  { className: "publish-toggle-row" },
                   h(
-                    "div",
-                    { className: "agent-meta" },
+                    "span",
+                    { className: "publish-toggle-main" },
+                    h("span", { className: "publish-toggle-title" }, "Базы знаний и источники"),
+                    h("span", { className: "publish-toggle-meta" }, "Выбрано 3 из 3"),
+                  ),
+                  h(L.Switch, {
+                    checked: true,
+                    ariaLabel: "Приложить знания",
+                    onChange: noop,
+                  }),
+                ),
+                h(
+                  "div",
+                  {
+                    className: "publish-tag-bar",
+                    role: "group",
+                    "aria-label": "Фильтр по тегам",
+                  },
+                  h(
+                    "button",
+                    {
+                      type: "button",
+                      className: "publish-tag-pill is-all is-on",
+                      "aria-pressed": "true",
+                      onClick: noop,
+                    },
+                    "Все",
+                  ),
+                  h(
+                    "button",
+                    {
+                      type: "button",
+                      className: "publish-tag-pill",
+                      "aria-pressed": "false",
+                      onClick: noop,
+                    },
+                    "#препринт",
+                  ),
+                  h(
+                    "button",
+                    {
+                      type: "button",
+                      className: "publish-tag-pill",
+                      "aria-pressed": "false",
+                      onClick: noop,
+                    },
+                    "#методичка",
+                  ),
+                ),
+                h(
+                  "div",
+                  { className: "publish-klist" },
+                  h(
+                    L.Checkbox,
+                    { className: "publish-krow", checked: true, onChange: noop },
+                    h(L.Tile, { size: "sm", tone: "cite", icon: "database" }),
+                    h("span", { className: "publish-krow-title" }, "Курсовая по RAG"),
+                    h("span", { className: "publish-krow-meta" }, "14 док."),
+                  ),
+                  h(
+                    L.Checkbox,
+                    { className: "publish-krow", checked: true, onChange: noop },
+                    h(L.Tile, { size: "sm", tone: "pdf", ext: true }, "PDF"),
                     h(
                       "span",
-                      { className: "agent-meta-item model-picker-auto qa" },
-                      ico("quick-actions", 16),
-                      " Auto",
+                      { className: "publish-krow-title" },
+                      "Систематический обзор RAG-систем.pdf",
                     ),
-                    h(
-                      "span",
-                      {
-                        className: "agent-meta-item",
-                        title:
-                          "Поиск по источникам, Интернет, Правка документов, Создание документов",
-                      },
-                      ico("pencil", 12),
-                      " 4",
-                    ),
-                    h("span", { className: "agent-meta-item" }, ico("copy", 12), " 0"),
+                    h("span", { className: "publish-krow-meta" }, "#препринт"),
+                  ),
+                  h(
+                    L.Checkbox,
+                    { className: "publish-krow", checked: true, onChange: noop },
+                    h(L.Tile, { size: "sm", tone: "pdf", ext: true }, "PDF"),
+                    h("span", { className: "publish-krow-title" }, "ГОСТ Р 7.0.100-2018.pdf"),
+                    h("span", { className: "publish-krow-meta" }, "#методичка"),
                   ),
                 ),
               ),
@@ -227,30 +295,34 @@
                 h(
                   "label",
                   { className: "publish-field-lbl", htmlFor: "publish-comment" },
-                  "Комментарий к версии ",
+                  "Примечание к версии ",
                   h("span", { className: "publish-opt" }, "необязательно"),
                 ),
                 h("textarea", {
                   id: "publish-comment",
-                  className: "field-control",
-                  rows: 3,
-                  placeholder: "Что нового или чем полезен агент — увидят при обновлении…",
+                  className: "textarea publish-textarea",
+                  rows: 2,
+                  placeholder: "Что нового или чем полезен агент…",
                   defaultValue:
                     "Добавлена проверка источников по ГОСТ Р 7.0.100-2018 и сводная таблица методов.",
                 }),
-              ),
-              h(
-                "span",
-                { className: "publish-ft-note" },
-                ico("lock", 12),
-                " Память, документы папок и ваши чаты не публикуются",
               ),
             ),
             footer: h(
               F,
               null,
-              h(L.Button, { variant: "line" }, "Отмена"),
-              h(L.Button, { variant: "fill" }, "Опубликовать"),
+              h(
+                "span",
+                { className: "publish-ft-note" },
+                ico("lock", 12),
+                " Память и чаты останутся личными",
+              ),
+              h(
+                "span",
+                { className: "publish-ft-acts" },
+                h(L.Button, { variant: "line", onClick: noop }, "Отмена"),
+                h(L.Button, { variant: "fill", onClick: noop }, "Опубликовать"),
+              ),
             ),
           },
           "agent-update": {
@@ -270,7 +342,7 @@
                 h(
                   "span",
                   null,
-                  "Выводы теперь сверяются с задачами из введения. Агент может создавать документы, но сначала спросит. Приложены требования к ВКР.",
+                  "Выводы теперь сверяются с задачами из введения. Добавлены актуальные материалы по RAG и обновлён ГОСТ.",
                 ),
               ),
               h(
@@ -287,11 +359,11 @@
                       "div",
                       { className: "dialog-upd-main" },
                       h("div", { className: "publish-upd-title" }, "Инструкция"),
-                      h(
-                        "div",
-                        { className: "dialog-sub" },
-                        "Сверка выводов с задачами из введения",
-                      ),
+                    ),
+                    h(
+                      "span",
+                      { className: "publish-pills" },
+                      h("span", { className: "publish-pill" }, "Изменена"),
                     ),
                   ),
                   h(
@@ -301,14 +373,11 @@
                       "div",
                       { className: "dialog-upd-main" },
                       h("div", { className: "publish-upd-title" }, "Права"),
-                      h("div", { className: "dialog-sub" }, "Создание документов"),
                     ),
                     h(
                       "span",
                       { className: "publish-pills" },
-                      h("span", { className: "publish-pill" }, "Нельзя"),
-                      ico("arrow-right", 12),
-                      h("span", { className: "publish-pill is-new" }, "Спросит"),
+                      h("span", { className: "publish-pill" }, "Изменены"),
                     ),
                   ),
                   h(
@@ -317,29 +386,32 @@
                     h(
                       "div",
                       { className: "dialog-upd-main" },
-                      h("div", { className: "publish-upd-title" }, "Знания"),
-                      h("div", { className: "dialog-sub" }, "Требования к ВКР"),
+                      h("div", { className: "publish-upd-title" }, "Источники"),
                     ),
                     h(
                       "span",
                       { className: "publish-pills" },
-                      h("span", { className: "publish-pill is-new" }, "+4 док."),
+                      h("span", { className: "publish-pill" }, "Обновлены"),
                     ),
                   ),
                 ),
-              ),
-              h(
-                "span",
-                { className: "publish-ft-note" },
-                ico("lock", 12),
-                " Память, папки и ваши чаты не меняются",
               ),
             ),
             footer: h(
               F,
               null,
-              h(L.Button, { variant: "line" }, "Отмена"),
-              h(L.Button, { variant: "fill" }, "Обновить"),
+              h(
+                "span",
+                { className: "publish-ft-note" },
+                ico("lock", 12),
+                " Память, папки и чаты не изменятся",
+              ),
+              h(
+                "span",
+                { className: "publish-ft-acts" },
+                h(L.Button, { variant: "line", onClick: noop }, "Отмена"),
+                h(L.Button, { variant: "fill", onClick: noop }, "Обновить"),
+              ),
             ),
           },
         };

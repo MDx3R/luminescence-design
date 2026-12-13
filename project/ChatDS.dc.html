@@ -119,14 +119,6 @@
                   dc-props="{{agentPickerProps}}"
                 ></x-import>
               </sc-if>
-
-              <!-- Выбор модели (в поле ввода) -->
-              <sc-if value="{{modelOpen}}" hint-placeholder-val="{{ false }}">
-                <x-import
-                  component-from-global-scope="Luminescence.ModelPicker"
-                  dc-props="{{modelPickerProps}}"
-                ></x-import>
-              </sc-if>
             </div>
           </div>
         </main>
@@ -144,8 +136,8 @@
       class Component extends DCLogic {
         constructor(props) {
           super(props);
-          this.state = { leftOpen: true, rightOpen: true, right: 'map', mapFor: 'a1', model: 'auto', modelOpen: false, openStep: null,
-            srcMode: 'lib', infoOpen: { a1: true }, blocks: { a1: true, a2: false }, pickOpen: false, pScopes: { th: true }, pTags: { 'вуз/методички': true, 'препринт': true }, pDocs: { 'Учебник по статистике.pdf': true }, pq: '' };
+          this.state = { leftOpen: true, rightOpen: true, right: 'map', mapFor: 'a1', model: 'auto', modelOpen: false, openStep: null, allLib: false,
+            srcMode: 'custom', infoOpen: { a1: true }, blocks: { a1: true, a2: false }, pickOpen: false, pBases: { rag: true }, pTags: {}, pDocs: { 'Учебник по статистике.pdf': true }, pq: '' };
         }
 
         renderVals() {
@@ -244,7 +236,10 @@
             ['llama', 'local', 'Llama 3.3 70B', 'на вашем сервере · бесплатно', ['локально']],
             ['qwen', 'local', 'Qwen 2.5 32B', 'на вашем сервере · бесплатно', ['локально']]
           ].map(([id, prov, name, meta, tags]) => ({ id, prov, name, meta, tags, init: PROV[prov][1], tint: PROV[prov][2], hue: PROV[prov][3] }));
-          const model = st.model || 'auto', isAutoM = model === 'auto';
+          const model = st.model || v.cp.model || 'auto', isAutoM = model === 'auto';
+          const modelOverride = !!st.modelOverride;
+          const cpModelObj = CAT.find((c) => c.id === v.cp.model);
+          const cpModelShort = v.cp.model === 'auto' ? 'Auto' : (cpModelObj ? cpModelObj.name.replace('Claude ', '') : 'Sonnet 5.5');
           const lastManual = st.lastManual || 'sonnet';
           const curId = isAutoM ? lastManual : model;
           const curM = CAT.find((c) => c.id === curId) || CAT[1];
@@ -252,14 +247,16 @@
           const catalog = {
             autoOn: isAutoM,
             autoSwCls: isAutoM ? 'is-on' : '',
-            toggleAuto: () => this.setState(isAutoM ? { model: lastManual } : { model: 'auto', catOpen: false }),
+            toggleAuto: () => this.setState(isAutoM ? { model: lastManual, modelOverride: true } : { model: 'auto', modelOverride: true, catOpen: false }),
             autoDesc: isAutoM ? 'Модель подбирается под каждый запрос' : PROV[curM.prov][0] + ' · ' + curM.meta,
-            models: [{ id: 'auto', name: 'Auto', desc: 'Модель подбирается под каждый запрос', on: isAutoM, ck: false, pick: () => this.setState({ model: 'auto', modelOpen: false }) }]
+            models: [{ id: 'auto', name: 'Auto', desc: 'Модель подбирается под каждый запрос', on: modelOverride && isAutoM, ck: false, pick: () => this.setState({ model: 'auto', modelOverride: true, modelOpen: false }) }]
               .concat(CAT.filter((c) => recentIds.includes(c.id) || (!isAutoM && c.id === model)).map((c) => ({
-                id: c.id, name: c.name, desc: PROV[c.prov][0] + ' · ' + c.meta, on: !isAutoM && c.id === model, ck: !isAutoM && c.id === model,
-                pick: () => this.setState({ model: c.id, lastManual: c.id, modelOpen: false })
+                id: c.id, name: c.name, desc: PROV[c.prov][0] + ' · ' + c.meta, on: modelOverride && !isAutoM && c.id === model, ck: modelOverride && !isAutoM && c.id === model,
+                pick: () => this.setState({ model: c.id, lastManual: c.id, modelOverride: true, modelOpen: false })
               }))),
             modelLabel: isAutoM ? 'Auto' : curM.name.replace('Claude ', ''),
+            modelOverride,
+            cpModelShort,
             modelAutoCls: isAutoM ? 'is-auto' : '',
             toggleModel: () => this.setState({ modelOpen: !st.modelOpen, pickOpen: false, presetMenu: null }),
             ...(() => {
@@ -282,17 +279,16 @@
                 };
               };
               const secs = [
-                { title: 'Области', items: G('sc').map((it) => row(it, { name: it.label, titleCls: 'is-scope', meta: String(it.count), lead: it.label[0], tone: 'tone-cite' })) },
-                { title: 'Теги', items: G('tg').map((it) => row(it, { name: it.label, titleCls: 'is-tag', lead: '#', tone: 'tone-tag' })) },
-                { title: 'Документы', items: G('dc').map((it) => { const e = EXT[(it.label.split('.').pop() || '').toLowerCase()] || ['DOC', 'tone-neutral']; return row(it, { name: it.label.replace(/\.[a-z]+$/, ''), lead: e[0], tone: e[1] }); }) }
+                ...(st.activeTag ? [] : [{ title: 'Базы знаний', items: G('kb').map((it) => row(it, { name: it.label, titleCls: 'is-scope', meta: String(it.count), leadIcon: 'database', tone: 'tone-cite' })) }]),
+                { title: 'Источники', items: G('dc').map((it) => { const e = EXT[(it.label.split('.').pop() || '').toLowerCase()] || ['DOC', 'tone-neutral']; return row(it, { name: it.label.replace(/\.[a-z]+$/, ''), lead: e[0], tone: e[1], meta: it.tagStr || '' }); }) }
               ].filter((x) => x.items.length);
-              const all = G('sc').concat(G('tg'), G('dc')), nSel = all.filter((it) => it.on).length;
+              const all = G('kb').concat(G('dc')), nSel = all.filter((it) => it.on).length;
               const reach = G('dc').filter((it) => it.on || it.implied).length;
               const pl = (n, a, b, c) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c);
               return {
-                srcAllShow: !v.pq, srcAllOn: lib, srcAllCls: lib ? 'is-on' : '', srcAllMeta: pl(v.libTotal, 'источник', 'источника', 'источников'),
-                srcAllPick: () => this.setState({ srcMode: 'lib' }), srcSecs: secs, srcNone: secs.length === 0,
-                srcFoot: lib ? '' : nSel ? 'Выбрано ' + nSel + ' · всего ' + pl(reach, 'источник', 'источника', 'источников') : 'Ничего не выбрано'
+                hasExplicitSrc: nSel > 0,
+                srcSecs: secs, srcNone: secs.length === 0,
+                srcFoot: nSel ? 'Выбрано ' + nSel + ' · всего ' + pl(reach, 'источник', 'источника', 'источников') : 'Выберите базу знаний или источник'
               };
             })(),
             togglePick: () => this.setState({ pickOpen: !st.pickOpen, modelOpen: false, presetMenu: null }),
@@ -379,7 +375,7 @@
             icon: h(L.Icon, { name: 'chat', size: 'lg' }),
             title: 'Как оформить список литературы',
             actions: h(L.IconButton, {
-              icon: 'panel-right',
+              icon: 'sliders-horizontal',
               label: v.settingsTip,
               tip: v.settingsTip,
               tipPos: 'bl',
@@ -635,8 +631,8 @@
                         h('span', { className: 'composer-waitdot', 'aria-hidden': 'true' }),
                         h('span', null, '2 файла')
                       ),
-                      h(L.Button, { variant: 'quiet', size: 'sm' }, 'Отклонить все'),
-                      h(L.Button, { variant: 'fill', size: 'sm' }, 'Принять все')
+                      h(L.Button, { variant: 'quiet', size: 'sm', pill: true }, 'Отклонить все'),
+                      h(L.Button, { variant: 'fill', size: 'sm', pill: true }, 'Принять все')
                     )
                   )
                 ]
@@ -644,25 +640,20 @@
             value: v.draft,
             onChange: (val) => this.setState({ draft: val, hashClosed: false, hashSel: /#[^\s#]*$/.test(val) ? (this.state.hashSel || 0) : 0 }),
             onKeyDown: v.onDraftKey,
-            placeholder: 'Напишите сообщение или # для источника…',
+            placeholder: 'Напишите сообщение или # для базы знаний, источника…',
             mirrorSegments: v.draftSegs.map((sg) => ({ type: sg.cls ? 'source' : undefined, text: sg.t })),
             leftActions: [
               h(L.IconButton, { key: 'att', icon: 'paperclip', label: 'Прикрепить файл', tip: 'Прикрепить файл', tipPos: 't' }),
-              h(
-                'button',
-                {
-                  key: 'pick',
-                  type: 'button',
-                  onClick: v.togglePick,
-                  'aria-expanded': String(!!v.pickOpen),
-                  className: L.cx('composer-chip tip tip-t', v.pickCls),
-                  'data-tip': v.pickTip
-                },
-                h(L.Icon, { name: 'sources', size: 16, className: 'composer-book' }),
-                h('span', null, v.pickLabel),
-                h(L.Icon, { name: 'chevron-down', size: 12 })
-              )
-            ],
+              st.allLib
+                ? h(L.Chip, {
+                    key: 'all-lib',
+                    variant: 'scope',
+                    onClose: () => this.setState({ allLib: false }),
+                    closeLabel: 'Убрать поиск по всей библиотеке',
+                    closeTip: 'Отключить поиск по всей библиотеке'
+                  }, 'Вся библиотека')
+                : null
+            ].filter(Boolean),
             rightActions: [
               h(
                 'button',
@@ -678,23 +669,6 @@
                 h('span', null, v.cp.name),
                 h(L.Icon, { name: 'chevron-down', size: 12 })
               ),
-              h('span', { key: 'div', className: 'divider-v', 'aria-hidden': 'true' }),
-              h(
-                'button',
-                {
-                  key: 'model',
-                  type: 'button',
-                  onClick: v.toggleModel,
-                  'aria-expanded': String(!!v.modelOpen),
-                  className: L.cx('composer-chip', v.modelAutoCls, 'tip tip-t', v.modelCls),
-                  'data-tip': 'Выбрать модель'
-                },
-                v.isAuto
-                  ? h(L.Icon, { name: 'quick-actions', size: 'md' })
-                  : null,
-                h('span', null, v.modelLabel),
-                h(L.Icon, { name: 'chevron-down', size: 12 })
-              ),
               h(L.IconButton, { key: 'voice', icon: 'mic', label: v.voiceTip, tip: v.voiceTip, tipPos: 't', active: !!v.voiceOn, onClick: v.toggleVoice })
             ],
             onSend: () => {},
@@ -707,12 +681,16 @@
             ariaLabel: 'Источники для ответа',
             query: v.pq,
             onQueryChange: (val) => this.setState({ pq: val }),
-            searchPlaceholder: 'Источник, область или тег',
-            allRow: v.srcAllShow ? { title: 'Все источники', sub: v.srcAllMeta, selected: v.srcAllOn, onSelect: v.srcAllPick } : null,
+            searchPlaceholder: 'База знаний или источник',
+            tagFilters: v.tagFilters,
+            activeTag: v.activeTag,
+            onTagFilter: v.onTagFilter,
             sections: v.srcSecs.map((ss) => ({
               title: ss.title,
               items: ss.items.map((si) => ({
-                tile: h(L.Tile, { size: 'md', tone: si.tone.replace('tone-', '') }, si.lead),
+                tile: si.leadIcon
+                  ? h(L.Tile, { size: 'md', tone: si.tone.replace('tone-', ''), icon: si.leadIcon })
+                  : h(L.Tile, { size: 'md', tone: si.tone.replace('tone-', '') }, si.lead),
                 name: si.name,
                 titleCls: si.titleCls,
                 sub: si.imp ? 'через ' + si.viasLabel : undefined,
@@ -749,24 +727,6 @@
             })),
             emptyText: 'Ничего не нашлось',
             footerActions: [{ label: 'Настройки чата', onClick: v.openAssistant }]
-          };
-
-          const modelPickerProps = {
-            className: 'chat-model-pop',
-            ariaLabel: 'Модель ответа',
-            autoOption: {
-              name: 'Auto',
-              sub: 'Модель подбирается под каждый запрос',
-              selected: isAutoM,
-              onSelect: () => this.setState({ model: 'auto', modelOpen: false })
-            },
-            models: v.models.filter((md) => md.id !== 'auto').map((md) => ({
-              id: md.id,
-              name: md.name,
-              sub: md.desc,
-              selected: md.on,
-              onSelect: md.pick
-            }))
           };
 
           const panelProps = {
@@ -837,7 +797,8 @@
                     sources: !v.modeLib
                       ? (v.groups || []).flatMap((g) =>
                           (g.all || []).filter((it) => it.on).map((it) => ({
-                            isArea: g.id !== 'tg',
+                            isBase: g.id === 'kb',
+                            icon: g.id === 'kb' ? 'database' : undefined,
                             label: g.id === 'tg' ? '#' + it.label : it.label,
                             meta: it.count ? it.count + ' док.' : undefined,
                             onRemove: it.pick
@@ -867,7 +828,6 @@
             composerProps,
             sourcePickerProps,
             agentPickerProps,
-            modelPickerProps,
             panelProps
           });
 
@@ -1051,36 +1011,43 @@
               cls: m ? 'composer-tok is-source' : ''
             }));
           })();
-          const SCOPES = [
-            { id: 'th', name: 'Теория', any: ['курсовая/теория', 'курсовая/обзоры'], ex: ['черновик'] },
-            { id: 'me', name: 'Методы', any: ['курсовая/методы'], ex: ['черновик'] },
-            { id: 'da', name: 'Данные', any: ['курсовая/данные'], ex: [] },
-            { id: 're', name: 'Требования', any: ['вуз/методички', 'вуз/положения'], ex: [] }
+          const BASES = [
+            { id: 'rag', name: 'Курсовая по RAG', any: ['курсовая/теория', 'курсовая/обзоры', 'курсовая/методы', 'курсовая/данные'], ex: ['черновик'] },
+            { id: 'gost', name: 'Оформление по ГОСТ', any: ['вуз/методички', 'вуз/положения'], ex: [] }
           ];
-          const TAGS = ['курсовая/теория', 'курсовая/обзоры', 'курсовая/методы', 'курсовая/данные', 'вуз/методички', 'препринт'];
-          const inScope = (d, sc) => d.tags.some((t) => sc.any.indexOf(t) >= 0) && !d.tags.some((t) => sc.ex.indexOf(t) >= 0);
+          const TAG_FILTERS = ['#препринт', '#методичка', '#гост', '#обзор'];
+          const docFilterTags = (d) => {
+            const out = [];
+            if (d.tags.some((t) => t.includes('препринт'))) out.push('#препринт');
+            if (d.tags.some((t) => t.includes('методичк'))) out.push('#методичка');
+            if (d.name.includes('ГОСТ') || d.tags.some((t) => t.includes('положени'))) out.push('#гост');
+            if (d.tags.some((t) => t.includes('обзор') || t.includes('теори'))) out.push('#обзор');
+            return out;
+          };
+          const inBase = (d, kb) => d.tags.some((t) => kb.any.indexOf(t) >= 0) && !d.tags.some((t) => kb.ex.indexOf(t) >= 0);
           const short = (n) => n.replace(/\.[a-z]+$/, '');
-          const srcMode = st.srcMode || 'lib', isLib = srcMode === 'lib';
-          const selS = st.pScopes || {}, selT = st.pTags || {}, selD = st.pDocs || {};
+          const srcMode = st.srcMode || 'custom', isLib = srcMode === 'lib';
+          const selS = st.pBases || {}, selD = st.pDocs || {};
+          const activeTag = st.activeTag || null;
           const pq = (st.pq || '').toLowerCase();
           const match = (t) => !pq || t.toLowerCase().indexOf(pq) >= 0;
           const flip = (key, cur, id) => () => this.setState({ [key]: { ...cur, [id]: !cur[id] } });
-          const viaOf = (d) => SCOPES.filter((sc) => selS[sc.id] && inScope(d, sc)).map((sc) => sc.name).concat(d.tags.filter((t) => selT[t]).map((t) => '#' + t));
+          const viaOf = (d) => BASES.filter((kb) => selS[kb.id] && inBase(d, kb)).map((kb) => kb.name);
           const union = DOCS.filter((d) => selD[d.name] || viaOf(d).length > 0);
-          const chosenS = SCOPES.filter((sc) => selS[sc.id]), chosenT = TAGS.filter((t) => selT[t]), chosenD = DOCS.filter((d) => selD[d.name]);
-          const nSel = chosenS.length + chosenT.length + chosenD.length;
-          const selNames = chosenS.map((sc) => sc.name).concat(chosenT.map((t) => '#' + t), chosenD.map((d) => short(d.name)));
+          const chosenS = BASES.filter((kb) => selS[kb.id]), chosenD = DOCS.filter((d) => selD[d.name]);
+          const nSel = chosenS.length + chosenD.length;
+          const selNames = chosenS.map((kb) => kb.name).concat(chosenD.map((d) => short(d.name)));
           const brief = selNames.slice(0, 2).join(', ') + (nSel > 2 ? ' +' + (nSel - 2) : '');
-          const scItems = SCOPES.filter((sc) => match(sc.name)).map((sc) => ({ label: sc.name, on: !!selS[sc.id], implied: false, sub: '', count: DOCS.filter((d) => inScope(d, sc)).length, pick: flip('pScopes', selS, sc.id) }));
-          const tgItems = TAGS.filter(match).map((t) => ({ label: t, on: !!selT[t], pick: flip('pTags', selT, t) }));
-          const dcItems = DOCS.filter((d) => match(d.name)).map((d) => {
+          const kbItems = BASES.filter((kb) => match(kb.name)).map((kb) => ({ label: kb.name, on: !!selS[kb.id], implied: false, sub: '', count: DOCS.filter((d) => inBase(d, kb)).length, pick: flip('pBases', selS, kb.id) }));
+          const filteredDocs = DOCS.filter((d) => match(d.name) && (!activeTag || docFilterTags(d).includes(activeTag)));
+          const dcItems = filteredDocs.map((d) => {
             const via = viaOf(d);
-            return { label: d.name, on: !!selD[d.name], implied: !selD[d.name] && via.length > 0, sub: selD[d.name] ? 'выбран вручную' : via.length ? 'через ' + via.join(', ') : '', count: '', pick: flip('pDocs', selD, d.name) };
+            const ftags = docFilterTags(d);
+            return { label: d.name, on: !!selD[d.name], implied: !selD[d.name] && via.length > 0, sub: selD[d.name] ? 'выбран вручную' : via.length ? 'через ' + via.join(', ') : '', tagStr: ftags.slice(0, 2).join(' '), count: '', pick: flip('pDocs', selD, d.name) };
           });
           const groups = [
-            { id: 'sc', title: 'Области', all: scItems },
-            { id: 'tg', title: 'Теги', all: tgItems },
-            { id: 'dc', title: 'Документы', all: dcItems }
+            { id: 'kb', title: 'Базы знаний', all: kbItems },
+            { id: 'dc', title: 'Источники', all: dcItems }
           ];
           const pickLabel = isLib ? 'Все источники' : nSel === 0 ? 'Источники не выбраны' : brief;
           const pickSummary = isLib ? plural(DOCS.length, 'источник', 'источника', 'источников') : nSel === 0 ? 'Ничего не выбрано' : plural(nSel, 'пункт', 'пункта', 'пунктов') + ' → ' + plural(union.length, 'источник', 'источника', 'источников');
@@ -1097,7 +1064,7 @@
           ];
           const cp = PRESETS.find((p) => p.id === (st.chatPreset || 'p6'));
           const cpParams = [['Температура', cp.temp], ['Top-p', cp.topP], ['Top-k', cp.topK], ['Макс. токенов', cp.maxTok], ['Seed', cp.seed]].map(([l, v]) => ({ l, v }));
-          const presetOpts = PRESETS.map((p) => ({ ...p, on: p.id === cp.id, meta: p.role + ' · ' + MODELS.find((m) => m.id === p.model).short, pick: () => this.setState({ chatPreset: p.id, model: p.model, toolsOff: {}, presetMenu: null }) }));
+          const presetOpts = PRESETS.map((p) => ({ ...p, on: p.id === cp.id, meta: p.role + ' · ' + MODELS.find((m) => m.id === p.model).short, pick: () => this.setState({ chatPreset: p.id, model: p.model, modelOverride: false, toolsOff: {}, presetMenu: null }) }));
 
           return {
             rightOpen,
@@ -1111,9 +1078,12 @@
             pq: st.pq || '',
             onPq: (e) => this.setState({ pq: e.target.value }),
             groups,
+            tagFilters: TAG_FILTERS,
+            activeTag,
+            onTagFilter: (tag) => this.setState({ activeTag: tag }),
             pickSummary,
             canClear: !isLib && nSel > 0,
-            clearPick: () => this.setState({ pScopes: {}, pTags: {}, pDocs: {} }),
+            clearPick: () => this.setState({ pBases: {}, pTags: {}, pDocs: {} }),
             modelOpen: !!st.modelOpen,
             modelCls: st.modelOpen ? 'is-on' : '',
             isAuto: model === 'auto',

@@ -111,9 +111,6 @@
             width: var(--tile-24);
             text-align: right;
           }
-          .src-src-row {
-            min-height: var(--row-h);
-          }
           .src-idx-txt {
             color: var(--subtle);
           }
@@ -128,32 +125,11 @@
             color: inherit;
             border-radius: var(--radius-xs);
           }
-          .src-hue-group {
-            display: flex;
-            gap: var(--space-2);
-            padding: var(--space-2) var(--space-2\.5);
-          }
-          .src-hue {
-            width: var(--icon-md);
-            height: var(--icon-md);
-            border-radius: var(--radius-pill);
-            border: 0;
-            padding: 0;
-            cursor: pointer;
-            background: var(--c);
-            box-shadow: inset 0 0 0 1px var(--line-control);
-          }
-          .src-hue.is-on {
-            box-shadow:
-              0 0 0 var(--focus-ring) var(--surface),
-              0 0 0 var(--space-1) var(--ink);
-          }
           .src-toc-menu {
             position: absolute;
             top: calc(100% + var(--space-1\.5));
             right: 0;
             z-index: 40;
-            width: var(--sidebar-w);
           }
           .src-doc-scroll {
             flex: 1 1 0;
@@ -528,7 +504,6 @@
             z-index: 80;
             left: 0;
             top: calc(100% + var(--space-1));
-            width: var(--sidebar-w);
           }
           .src-picker-create {
             color: var(--accent-ink);
@@ -556,7 +531,6 @@
             font-size: var(--text-base);
             color: var(--ink);
           }
-          .dialog-ft.is-split,
           .src-dialog-split {
             display: flex;
             flex: 1 1 0;
@@ -617,10 +591,11 @@
                 <sc-if value="{{cur.hasChips}}" hint-placeholder-val="{{ true }}">
                   <span aria-hidden="true">·</span>
                 </sc-if>
-                <sc-for list="{{cur.areas}}" as="ca" hint-placeholder-count="1">
-                  <x-import component-from-global-scope="Luminescence.Chip" variant="mention">
-                    {{ca}}
-                  </x-import>
+                <sc-for list="{{cur.bases}}" as="cb" hint-placeholder-count="1">
+                  <x-import
+                    component-from-global-scope="Luminescence.Chip"
+                    dc-props="{{cb.chipProps}}"
+                  ></x-import>
                 </sc-for>
                 <sc-for list="{{cur.tags}}" as="ct" hint-placeholder-count="2">
                   <x-import component-from-global-scope="Luminescence.Chip" variant="tag">
@@ -762,26 +737,28 @@
       </div>
     </x-dc>
     <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
-      const COLORS = ['var(--info)', 'var(--teal)', 'var(--accent)', 'var(--teal)', 'var(--tag)', 'var(--wait)', 'var(--danger)', 'var(--slate)'];
-      const AREAS0 = [{ k: 'th', name: 'Теория', color: 'var(--info)' }, { k: 'me', name: 'Методология', color: 'var(--teal)' }, { k: 'gost', name: 'Нормативка', color: 'var(--accent)' }, { k: 'data', name: 'Данные', color: 'var(--teal)' }];
       const TAGN = ['rag', 'обзор', 'препринт', 'оформление', 'гост', 'метрики', 'эмбеддинги', 'ml', 'код', 'эксперимент', 'датасет'];
       const TAGS0 = TAGN.map((n, i) => ({ k: 'g' + i, name: n }));
-      const BASES0 = [{ k: 'rag', name: 'Курсовая по RAG' }, { k: 'gost', name: 'Оформление по ГОСТ' }];
-      const BASE_OF = { s1: ['rag'], s2: ['rag'], s5: ['rag'], s6: ['rag'], s8: ['rag'], s10: ['rag'], s3: ['gost'], s4: ['gost'] };
+      const BASES0 = [
+        { k: 'rag', name: 'Курсовая по RAG' },
+        { k: 'gost', name: 'Оформление по ГОСТ' },
+        { k: 'meth', name: 'Методология и данные' }
+      ];
+      const BASE_OF = { s1: ['rag'], s2: ['rag'], s5: ['rag'], s6: ['rag', 'meth'], s7: ['meth'], s8: ['rag', 'meth'], s9: ['meth'], s10: ['rag'], s12: ['rag', 'meth'], s3: ['gost'], s4: ['gost', 'meth'] };
       const TK = (n) => 'g' + TAGN.indexOf(n);
       const SRC = [
-        { id: 's1', name: 'Систематический обзор RAG-систем.pdf', kind: 'file', ext: 'PDF', size: '4,2 МБ', areas: ['th'], tags: ['rag', 'обзор'], ver: 'v3', meta: 'PDF · 34 стр. · добавлен 12 окт.', q: 'retrieval-augmented generation снижает долю выдуманных фактов' },
-        { id: 's2', name: 'Обзор методов машинного обучения.pdf', kind: 'file', ext: 'PDF', size: '18,6 МБ', areas: ['th'], tags: ['ml', 'обзор'], ver: 'v1', meta: 'PDF · 212 стр. · добавлен 3 окт.', q: 'модели по памяти склонны к фактическим ошибкам' },
-        { id: 's3', name: 'ГОСТ Р 7.0.100-2018', kind: 'file', ext: 'PDF', size: '2,3 МБ', areas: ['gost'], tags: ['гост', 'оформление'], ver: 'v1', meta: 'PDF · 124 стр. · добавлен 1 окт.', q: 'библиографическая запись электронного ресурса' },
-        { id: 's4', name: 'Методичка кафедры по ВКР.docx', kind: 'file', ext: 'DOC', size: '640 КБ', areas: ['gost', 'me'], tags: ['оформление'], ver: 'v2', meta: 'DOCX · 18 стр. · добавлен 29 сент.', q: 'объём обзорной главы не более трети работы' },
-        { id: 's5', name: 'RAG for LLMs: A Survey', kind: 'link', ext: 'arX', areas: ['th'], tags: ['rag', 'препринт'], ver: 'v2', freq: 'week', meta: 'arxiv.org · проверяется раз в неделю', q: 'naive, advanced and modular RAG' },
-        { id: 's6', name: 'Документация LangChain: RAG', kind: 'link', ext: 'WEB', areas: ['me'], tags: ['rag', 'код'], ver: 'v5', freq: 'day', meta: 'python.langchain.com · проверяется раз в день', q: 'retriever возвращает документы по запросу' },
-        { id: 's7', name: 'Ответ про метрики Recall@k', kind: 'chat', ext: '', areas: ['me'], tags: ['метрики'], ver: 'v1', meta: 'Сохранено из чата', origin: 'Чат «Метрики качества ответов»', q: 'доля вопросов, где нужный фрагмент попал в top-k' },
-        { id: 's8', name: 'План эксперимента', kind: 'doc', ext: '', areas: ['me', 'data'], tags: ['эксперимент'], ver: 'v4', meta: 'Сохранено из документа папки', origin: 'ML-курсовая / План эксперимента', q: 'сравниваем три конфигурации ретривера' },
-        { id: 's9', name: 'Датасет вопросов студентов.csv', kind: 'file', ext: 'CSV', size: '310 КБ', areas: ['data'], tags: ['датасет'], ver: 'v1', meta: 'CSV · 1 240 строк · добавлен вчера', q: 'вопрос, курс, ответ преподавателя' },
-        { id: 's10', name: 'Лекция 4. Векторный поиск.pptx', kind: 'file', ext: 'PPT', size: '7,9 МБ', areas: ['th'], tags: ['эмбеддинги'], ver: '', status: 'index', meta: 'PPTX · загружено только что', q: '' },
-        { id: 's11', name: 'scan_2019_vak.pdf', kind: 'file', ext: 'PDF', size: '6,8 МБ', areas: [], tags: [], ver: '', status: 'error', meta: 'PDF · скан без текстового слоя', q: '' },
-        { id: 's12', name: 'Эмбеддинги для русского языка', kind: 'link', ext: 'WEB', areas: ['th', 'data'], tags: ['эмбеддинги', 'препринт'], ver: 'v1', freq: 'manual', meta: 'habr.com · без отслеживания', q: 'сравнение моделей на задаче поиска' }
+        { id: 's1', name: 'Систематический обзор RAG-систем.pdf', kind: 'file', ext: 'PDF', size: '4,2 МБ', tags: ['rag', 'обзор'], ver: 'v3', meta: 'PDF · 34 стр. · добавлен 12 окт.', q: 'retrieval-augmented generation снижает долю выдуманных фактов' },
+        { id: 's2', name: 'Обзор методов машинного обучения.pdf', kind: 'file', ext: 'PDF', size: '18,6 МБ', tags: ['ml', 'обзор'], ver: 'v1', meta: 'PDF · 212 стр. · добавлен 3 окт.', q: 'модели по памяти склонны к фактическим ошибкам' },
+        { id: 's3', name: 'ГОСТ Р 7.0.100-2018', kind: 'file', ext: 'PDF', size: '2,3 МБ', tags: ['гост', 'оформление'], ver: 'v1', meta: 'PDF · 124 стр. · добавлен 1 окт.', q: 'библиографическая запись электронного ресурса' },
+        { id: 's4', name: 'Методичка кафедры по ВКР.docx', kind: 'file', ext: 'DOC', size: '640 КБ', tags: ['оформление'], ver: 'v2', meta: 'DOCX · 18 стр. · добавлен 29 сент.', q: 'объём обзорной главы не более трети работы' },
+        { id: 's5', name: 'RAG for LLMs: A Survey', kind: 'link', ext: 'arX', tags: ['rag', 'препринт'], ver: 'v2', freq: 'week', meta: 'arxiv.org · проверяется раз в неделю', q: 'naive, advanced and modular RAG' },
+        { id: 's6', name: 'Документация LangChain: RAG', kind: 'link', ext: 'WEB', tags: ['rag', 'код'], ver: 'v5', freq: 'day', meta: 'python.langchain.com · проверяется раз в день', q: 'retriever возвращает документы по запросу' },
+        { id: 's7', name: 'Ответ про метрики Recall@k', kind: 'chat', ext: '', tags: ['метрики'], ver: 'v1', meta: 'Сохранено из чата', origin: 'Чат «Метрики качества ответов»', q: 'доля вопросов, где нужный фрагмент попал в top-k' },
+        { id: 's8', name: 'План эксперимента', kind: 'doc', ext: '', tags: ['эксперимент'], ver: 'v4', meta: 'Сохранено из документа папки', origin: 'ML-курсовая / План эксперимента', q: 'сравниваем три конфигурации ретривера' },
+        { id: 's9', name: 'Датасет вопросов студентов.csv', kind: 'file', ext: 'CSV', size: '310 КБ', tags: ['датасет'], ver: 'v1', meta: 'CSV · 1 240 строк · добавлен вчера', q: 'вопрос, курс, ответ преподавателя' },
+        { id: 's10', name: 'Лекция 4. Векторный поиск.pptx', kind: 'file', ext: 'PPT', size: '7,9 МБ', tags: ['эмбеддинги'], ver: '', status: 'index', meta: 'PPTX · загружено только что', q: '' },
+        { id: 's11', name: 'scan_2019_vak.pdf', kind: 'file', ext: 'PDF', size: '6,8 МБ', tags: [], ver: '', status: 'error', meta: 'PDF · скан без текстового слоя', q: '' },
+        { id: 's12', name: 'Эмбеддинги для русского языка', kind: 'link', ext: 'WEB', tags: ['эмбеддинги', 'препринт'], ver: 'v1', freq: 'manual', meta: 'habr.com · без отслеживания', q: 'сравнение моделей на задаче поиска' }
       ].map((s) => ({ ...s, tags: s.tags.map(TK), bases: BASE_OF[s.id] || [] }));
       const SECT = { s1: ['Введение', 'Три поколения RAG', 'Сравнение на открытых наборах', 'Метрики'] };
       const BODY = {
@@ -826,16 +803,16 @@
       const FREQ = [['day', 'Раз в день'], ['week', 'Раз в неделю'], ['month', 'Раз в месяц']];
       const FREQ_SET = [['manual', 'Вручную'], ['day', 'Раз в день'], ['week', 'Раз в неделю'], ['month', 'Раз в месяц']];
       const FREQ_TXT = { manual: 'без отслеживания', day: 'проверяется раз в день', week: 'проверяется раз в неделю', month: 'проверяется раз в месяц' };
-      const MK = ['pick', 'chat', 'sliders', 'hist', 'edit', 'export', 'retry', 'folder', 'trash'];
-      const MENU_ICON = { pick: 'list', chat: 'chat', sliders: 'sliders-horizontal', hist: 'presets', edit: 'pencil', export: 'download', retry: 'rotate-cw', folder: 'folder', trash: 'trash-2' };
+      const MK = ['pick', 'chat', 'sliders', 'hist', 'edit', 'copy', 'export', 'retry', 'folder', 'trash'];
+      const MENU_ICON = { pick: 'list', chat: 'chat', sliders: 'sliders-horizontal', hist: 'presets', edit: 'pencil', copy: 'copy', export: 'download', retry: 'rotate-cw', folder: 'folder', trash: 'trash-2' };
       const KIND_LABEL = { file: 'Файл', link: 'Ссылка', chat: 'Ответ из чата', doc: 'Документ папки' };
 
       class Component extends DCLogic {
         constructor(props) {
           super(props);
-          this.state = { q: '', search: false, zone: 'src', sort: 'recent', kind: 'all', stat: {}, filt: false, filtTop: 0, filtLeft: 0, area: null, tag: null, allTags: false, open: 's1', menu: null, gone: {}, toast: null,
-            areas: AREAS0, tags: TAGS0, bases: BASES0, srcEdit: {}, idx: { s10: 46 },
-            addingArea: false, newAreaName: '', addingTag: false, newTagName: '', addingBase: false, newBaseName: '', ren: null, renVal: '', editTags: false, pick: null, areaSort: 'name', tagSort: 'name', baseSort: 'name', zsort: null, base: null,
+          this.state = { q: '', search: false, zone: 'src', sort: 'recent', kind: 'all', stat: {}, filt: false, filtTop: 0, filtLeft: 0, tag: null, allTags: false, open: 's1', menu: null, gone: {}, toast: null,
+            tags: TAGS0, bases: BASES0, srcEdit: {}, idx: { s10: 46 },
+            addingTag: false, newTagName: '', addingBase: false, newBaseName: '', ren: null, renVal: '', editTags: false, pick: null, tagSort: 'name', baseSort: 'name', zsort: null, base: null,
             ap: null, set: null,
             hist: false, hpop: null, islMenu: false, sideOpen: true, hvSel: null, diff: true, vMenu: null, vNaming: null, vName: '', vNames: {}, vGone: {}, vAdded: {},
             up: false, mode: 'files', url: 'https://arxiv.org/abs/2312.10997', watch: true, freq: 'week',
@@ -845,7 +822,7 @@
               { id: 'q3', name: 'Конспект семинара 5.docx', ext: 'DOC', size: '480 КБ', st: 'load', pct: 32 },
               { id: 'q4', name: 'scan_page_12.pdf', ext: 'PDF', size: '6,8 МБ', st: 'err' }
             ],
-            upAreas: ['th'], upAreasSug: ['me'], upTags: [TK('rag')], upTagsSug: [TK('обзор'), TK('препринт')] };
+            upBases: ['rag'], upBasesSug: ['meth'], upTags: [TK('rag')], upTagsSug: [TK('обзор'), TK('препринт')] };
         }
         flash(t, undo) { this.setState({ toast: t }); this.undoFn = undo || null; clearTimeout(this.tt); this.tt = setTimeout(() => { this.undoFn = null; this.setState({ toast: null }); }, undo ? 6000 : 2600); }
 
@@ -876,18 +853,16 @@
           const kf = (k) => ({ kFile: k === 'file', kLink: k === 'link', kChat: k === 'chat', kDoc: k === 'doc' });
           const TONE_EXT = { PDF: 'tone-pdf', DOC: 'tone-doc', CSV: 'tone-xls', XLS: 'tone-xls', PPT: 'tone-wait' };
           const EXT_TONE = { PDF: 'pdf', DOC: 'doc', CSV: 'xls', XLS: 'xls', PPT: 'wait' };
-          const areaOf = (k) => st.areas.find((a) => a.k === k);
           const tagOf = (k) => st.tags.find((t) => t.k === k);
           const baseOf = (k) => st.bases.find((b) => b.k === k);
           const full = (s) => { const e = st.srcEdit[s.id] || {}; const m = { ...s, ...e };
-            return { ...m, areas: m.areas.filter(areaOf), tags: m.tags.filter(tagOf), bases: (m.bases || []).filter(baseOf), status: e.status !== undefined ? e.status : s.status }; };
+            return { ...m, tags: m.tags.filter(tagOf), bases: (m.bases || []).filter(baseOf), status: e.status !== undefined ? e.status : s.status }; };
           const live = SRC.filter((s) => !st.gone[s.id]).map(full);
           const kind = st.kind || 'all', stat = st.stat || {}, sort = st.sort || 'recent';
           const statOn = ['error', 'index', 'watch'].some((k) => stat[k]);
           const watched = (s) => s.kind === 'link' && (s.freq || 'manual') !== 'manual' && s.status !== 'index' && s.status !== 'error';
           const pass = (s) => {
             if (kind !== 'all' && s.kind !== kind) return false;
-            if (st.area && !s.areas.includes(st.area)) return false;
             if (st.tag && !s.tags.includes(st.tag)) return false;
             if (st.base && !s.bases.includes(st.base)) return false;
             if (!statOn) return true;
@@ -909,11 +884,6 @@
           });
           const ren = st.ren;
           const startRen = (kind, id, name) => this.setState({ ren: { kind, id }, renVal: name, menu: null });
-          const areas = st.areas.map((a) => { const editing = !!ren && ren.kind === 'area' && ren.id === a.k;
-            return { k: a.k, name: a.name, dot: a.color, n: live.filter((s) => s.areas.includes(a.k)).length, on: st.area === a.k, cls: st.area === a.k ? 'is-on' : '', editing, idle: !editing,
-              pick: () => { const on = st.area === a.k; this.setState({ area: on ? null : a.k, zone: on ? 'areas' : 'src', filt: false, zsort: null }); }, rename: () => startRen('area', a.k, a.name), ctx: (e) => menuAt(e, { kind: 'area', id: a.k }), open: st.menu && st.menu.kind === 'area' && st.menu.id === a.k ? 'is-open' : '' }; });
-          const areaSort = st.areaSort === 'count' ? 'count' : 'name';
-          areas.sort(areaSort === 'count' ? (a, b) => b.n - a.n || a.name.localeCompare(b.name, 'ru') : (a, b) => a.name.localeCompare(b.name, 'ru'));
           const tags = st.tags.map((t) => { const editing = !!ren && ren.kind === 'tag' && ren.id === t.k;
             return { k: t.k, name: t.name, n: live.filter((s) => s.tags.includes(t.k)).length, on: st.tag === t.k, cls: st.tag === t.k ? 'is-on' : '', editing, idle: !editing,
               pick: () => { const on = st.tag === t.k; this.setState({ tag: on ? null : t.k, zone: on ? 'tags' : 'src', filt: false, zsort: null }); }, rename: () => startRen('tag', t.k, t.name), ctx: (e) => menuAt(e, { kind: 'tag', id: t.k }), open: st.menu && st.menu.kind === 'tag' && st.menu.id === t.k ? 'is-open' : '' }; });
@@ -925,23 +895,24 @@
           const baseSort = st.baseSort === 'count' ? 'count' : 'name';
           bases.sort(baseSort === 'count' ? (a, b) => b.n - a.n || a.name.localeCompare(b.name, 'ru') : (a, b) => a.name.localeCompare(b.name, 'ru'));
           const plural = (n, a, b, c) => { const m = n % 10, h1 = n % 100; return n + ' ' + (m === 1 && h1 !== 11 ? a : m >= 2 && m <= 4 && (h1 < 12 || h1 > 14) ? b : c); };
-          const delArea = (k) => { const a = areaOf(k); const n = live.filter((s) => s.areas.includes(k)).length; const prev = st.areas;
-            this.setState({ areas: st.areas.filter((x) => x.k !== k), area: st.area === k ? null : st.area, menu: null });
-            this.flash('Область «' + a.name + '» удалена' + (n ? ' · ' + plural(n, 'источник остался', 'источника остались', 'источников остались') + ' без неё' : ''), () => this.setState({ areas: prev })); };
           const delTag = (k) => { const t = tagOf(k); const n = live.filter((s) => s.tags.includes(k)).length; const prev = this.state.tags;
             this.setState({ tags: this.state.tags.filter((x) => x.k !== k), tag: this.state.tag === k ? null : this.state.tag, menu: null });
             this.flash('Тег #' + t.name + ' удалён' + (n ? ' · снят с ' + plural(n, 'источника', 'источников', 'источников') : ''), () => this.setState({ tags: prev })); };
           const delBase = (k) => { const b = baseOf(k); const n = live.filter((s) => s.bases.includes(k)).length; const prev = this.state.bases;
             this.setState({ bases: this.state.bases.filter((x) => x.k !== k), base: this.state.base === k ? null : this.state.base, menu: null });
             this.flash('База «' + b.name + '» удалена' + (n ? ' · ' + plural(n, 'источник остался', 'источника остались', 'источников остались') + ' без неё' : ''), () => this.setState({ bases: prev })); };
-          const hasFilter = kind !== 'all' || statOn || sort !== 'recent' || !!st.area || !!st.tag || !!st.base;
-          const areaName = st.area ? ((areaOf(st.area) || {}).name || '') : '';
+          const dupBase = (k) => { const b = baseOf(k); if (!b) return; const nk = 'b' + Date.now(); const name = b.name + ' (копия)';
+            const prevBases = this.state.bases; const prevEdit = this.state.srcEdit; const nextEdit = { ...prevEdit }; let n = 0;
+            live.forEach((s) => { if (s.bases.includes(k)) { n++; nextEdit[s.id] = { ...(nextEdit[s.id] || {}), bases: [...s.bases, nk] }; } });
+            this.setState({ bases: [...prevBases, { ...b, k: nk, name }], srcEdit: nextEdit, menu: null });
+            this.flash('База «' + name + '» создана' + (n ? ' · ' + plural(n, 'источник', 'источника', 'источников') : ''), () => this.setState({ bases: prevBases, srcEdit: prevEdit, base: this.state.base === nk ? null : this.state.base })); };
+          const hasFilter = kind !== 'all' || statOn || sort !== 'recent' || !!st.tag || !!st.base;
           const tagName = st.tag ? ((tagOf(st.tag) || {}).name || '') : '';
           const baseName = st.base ? ((baseOf(st.base) || {}).name || '') : '';
           const delSrc = (id) => { this.setState({ gone: { ...this.state.gone, [id]: true }, open: this.state.open === id ? 's2' : this.state.open, set: null, menu: null }); this.flash('Источник удалён', () => this.setState({ gone: { ...this.state.gone, [id]: false } })); };
           // menus
-          const mi = (l, k, run, danger) => ({ item: true, sep: false, isColors: false, l, icon: MENU_ICON[k] || k, danger: !!danger, cls: 'row' + (danger ? ' is-danger' : ''), ...Object.fromEntries(MK.map((x) => ['i_' + x, x === k])), run: () => { this.setState({ menu: null }); run(); } });
-          const SEP = { sep: true, item: false, isColors: false };
+          const mi = (l, k, run, danger) => ({ item: true, sep: false, l, icon: MENU_ICON[k] || k, danger: !!danger, cls: 'row' + (danger ? ' is-danger' : ''), ...Object.fromEntries(MK.map((x) => ['i_' + x, x === k])), run: () => { this.setState({ menu: null }); run(); } });
+          const SEP = { sep: true, item: false };
           const M = st.menu;
           let menu = [];
           if (M && M.kind === 'src') { const s = live.find((x) => x.id === M.id);
@@ -949,22 +920,13 @@
                 : s.kind === 'link' ? [mi('Проверить обновления сейчас', 'retry', () => this.flash('Проверено · страница не изменилась'))]
                 : s.kind === 'chat' ? [mi('Перейти к чату', 'chat', () => {})] : [mi('Открыть документ папки', 'folder', () => {})];
               menu = [mi('Спросить в новом чате', 'chat', () => {}), mi('Настройки источника', 'sliders', () => this.setState({ set: s.id })), mi('История версий', 'hist', () => this.setState({ open: s.id, hpop: 'isl', hvSel: null, menu: null })), SEP, ...byType,
-                mi('Добавить в источники папки', 'folder', () => this.flash('Добавлено в источники папки «ML-курсовая»')), SEP,
+                mi('Добавить в папку', 'folder', () => this.flash('Источник добавлен в папку «ML-курсовая»')), SEP,
                 mi('Удалить', 'trash', () => delSrc(s.id), true)]; } }
-          if (M && M.kind === 'area') { const a = areaOf(M.id);
-            if (a) menu = [mi('Выбрать источники', 'pick', () => this.setState({ pick: { kind: 'area', id: a.k }, menu: null })), mi('Переименовать', 'edit', () => startRen('area', a.k, a.name)),
-              { item: false, sep: false, isColors: true, colors: COLORS.map((c) => ({ c, on: a.color === c, cls: 'src-hue' + (a.color === c ? ' is-on' : ''), pick: () => this.setState({ areas: this.state.areas.map((x) => x.k === a.k ? { ...x, color: c } : x) }) })) },
-              SEP, mi('Удалить область', 'trash', () => delArea(a.k), true)]; }
           if (M && M.kind === 'tag') { const t = tagOf(M.id);
             if (t) menu = [mi('Выбрать источники', 'pick', () => this.setState({ pick: { kind: 'tag', id: t.k }, menu: null })), mi('Переименовать', 'edit', () => startRen('tag', t.k, t.name)), SEP, mi('Удалить тег', 'trash', () => delTag(t.k), true)]; }
           if (M && M.kind === 'base') { const b = baseOf(M.id);
-            if (b) menu = [mi('Выбрать источники', 'pick', () => this.setState({ pick: { kind: 'base', id: b.k }, menu: null })), mi('Переименовать', 'edit', () => startRen('base', b.k, b.name)), SEP, mi('Удалить базу', 'trash', () => delBase(b.k), true)]; }
+            if (b) menu = [mi('Выбрать источники', 'pick', () => this.setState({ pick: { kind: 'base', id: b.k }, menu: null })), mi('Добавить в папку', 'folder', () => this.flash('База «' + b.name + '» добавлена в папку «ML-курсовая»')), mi('Переименовать', 'edit', () => startRen('base', b.k, b.name)), mi('Дублировать', 'copy', () => dupBase(b.k)), SEP, mi('Удалить базу', 'trash', () => delBase(b.k), true)]; }
           // new / rename inputs
-          const commitArea = (e) => { const v = st.newAreaName.trim();
-            if (e.type === 'keydown' && e.key === 'Escape') return this.setState({ addingArea: false, newAreaName: '' });
-            if (e.type === 'keydown' && e.key !== 'Enter') return;
-            if (!v) return this.setState({ addingArea: false });
-            this.setState({ areas: [...st.areas, { k: 'a' + Date.now(), name: v, color: COLORS[st.areas.length % COLORS.length] }], addingArea: false, newAreaName: '' }); this.flash('Область «' + v + '» создана'); };
           const commitBase = (e) => { const v = st.newBaseName.trim();
             if (e.type === 'keydown' && e.key === 'Escape') return this.setState({ addingBase: false, newBaseName: '' });
             if (e.type === 'keydown' && e.key !== 'Enter') return;
@@ -980,39 +942,40 @@
             if (e.type === 'keydown' && e.key !== 'Enter') return;
             const v = st.ren.kind === 'tag' ? st.renVal.trim().replace(/^#/, '').replace(/\s+/g, '-').toLowerCase() : st.renVal.trim();
             if (!v) return this.setState({ ren: null });
-            if (st.ren.kind === 'area') this.setState({ areas: st.areas.map((a) => a.k === st.ren.id ? { ...a, name: v } : a), ren: null });
-            else if (st.ren.kind === 'tag') this.setState({ tags: st.tags.map((t) => t.k === st.ren.id ? { ...t, name: v } : t), ren: null });
+            if (st.ren.kind === 'tag') this.setState({ tags: st.tags.map((t) => t.k === st.ren.id ? { ...t, name: v } : t), ren: null });
             else this.setState({ bases: st.bases.map((b) => b.k === st.ren.id ? { ...b, name: v } : b), ren: null }); };
           // current source
           const cs = live.find((s) => s.id === st.open) || live[0];
           const pct = st.idx[cs.id] || 0;
           const cur = { name: cs.name, title: cs.name.replace(/\.(pdf|docx|pptx|csv)$/i, ''), ...kf(cs.kind), ver: cs.ver || 'v1', verTip: 'Версия ' + (cs.ver || 'v1').slice(1) + ' · сохранена 28 окт.',
-            meta: cs.kind === 'link' ? cs.meta.split(' · ')[0] + ' · ' + FREQ_TXT[cs.freq || 'manual'] : cs.meta, areas: cs.areas.map((k) => areaOf(k).name), tags: cs.tags.map((k) => '#' + tagOf(k).name),
-            areaTxt: cs.areas.length ? cs.areas.map((k) => areaOf(k).name).join(', ') : 'Без области', tagTxt: cs.tags.length ? '#' + tagOf(cs.tags[0]).name + (cs.tags.length > 1 ? ' +' + (cs.tags.length - 1) : '') : '', areaOn: cs.areas.length > 0, noArea: !cs.areas.length, tagOn: cs.tags.length > 0,
-            hasChips: cs.areas.length + cs.tags.length > 0, hasVer: !!cs.ver, err: cs.status === 'error', idx: cs.status === 'index', pct, idxTitle: cs.id === 's11' ? 'Распознаём текст на сканах' : 'Читаем и индексируем',
+            meta: cs.kind === 'link' ? cs.meta.split(' · ')[0] + ' · ' + FREQ_TXT[cs.freq || 'manual'] : cs.meta,
+            bases: cs.bases.map((k) => { const nm = baseOf(k).name; return { k, name: nm, chipProps: { variant: 'mention', leading: h(L.Icon, { name: 'database', size: 12 }), children: nm } }; }),
+            tags: cs.tags.map((k) => '#' + tagOf(k).name),
+            baseTxt: cs.bases.length ? cs.bases.map((k) => baseOf(k).name).join(', ') : 'Без базы', tagTxt: cs.tags.length ? '#' + tagOf(cs.tags[0]).name + (cs.tags.length > 1 ? ' +' + (cs.tags.length - 1) : '') : '', baseOn: cs.bases.length > 0, noBase: !cs.bases.length, tagOn: cs.tags.length > 0,
+            hasChips: cs.bases.length + cs.tags.length > 0, hasVer: !!cs.ver, err: cs.status === 'error', idx: cs.status === 'index', pct, idxTitle: cs.id === 's11' ? 'Распознаём текст на сканах' : 'Читаем и индексируем',
             body: cs.status === 'error' ? [] : cs.status === 'index' ? ['Текст появится здесь, когда закончится индексация. Источник уже можно добавить в чат — ответы подтянутся, как только он будет готов.'] :
               BODY[cs.id] || [cs.q ? cs.q.charAt(0).toUpperCase() + cs.q.slice(1) + '.' : '', 'Источник открывается в том же редакторе, что и документы папки: правки из любого чата подсвечиваются и становятся новой версией только после «Сохранить».'] };
           cur.blocks = []; cur.body.forEach((t, i) => { const hd = (SECT[cs.id] || [])[i]; if (hd) cur.blocks.push({ h: true, p: false, t: hd, id: 'stoc-' + i }); if (t) cur.blocks.push({ h: false, p: true, t, id: '' }); });
           cur.md = cur.blocks.map((b) => (b.h ? '## ' : '') + b.t).join('\n\n');
-          // popover «+ Область / + Тег»
+          // popover «+ База / + Тег»
           const setSrc = st.set ? live.find((s) => s.id === st.set) : null;
-          const target = (key) => key === 'upAreas' ? st.upAreas : key === 'upTags' ? st.upTags : key === 'setAreas' ? (setSrc ? setSrc.areas : []) : (setSrc ? setSrc.tags : []);
+          const target = (key) => key === 'upBases' ? st.upBases : key === 'upTags' ? st.upTags : key === 'setBases' ? (setSrc ? setSrc.bases : []) : (setSrc ? setSrc.tags : []);
           const editSrc = (id, patch) => this.setState({ srcEdit: { ...this.state.srcEdit, [id]: { ...(this.state.srcEdit[id] || {}), ...patch } } });
-          const setTarget = (key, arr) => { if (key === 'upAreas') this.setState({ upAreas: arr }); else if (key === 'upTags') this.setState({ upTags: arr });
-            else if (setSrc) editSrc(setSrc.id, key === 'setAreas' ? { areas: arr } : { tags: arr }); };
+          const setTarget = (key, arr) => { if (key === 'upBases') this.setState({ upBases: arr }); else if (key === 'upTags') this.setState({ upTags: arr });
+            else if (setSrc) editSrc(setSrc.id, key === 'setBases' ? { bases: arr } : { tags: arr }); };
           const AP = st.ap;
           let ap = { q: '', ph: '', items: [], none: false, canCreate: false, createLabel: '' };
           let apCreate = () => {};
-          if (AP) { const isArea = AP.key.endsWith('Areas'); const pool = isArea ? st.areas : st.tags; const sel = target(AP.key); const qq = AP.q.trim().toLowerCase().replace(/^#/, '');
+          if (AP) { const isBase = AP.key.endsWith('Bases'); const pool = isBase ? st.bases : st.tags; const sel = target(AP.key); const qq = AP.q.trim().toLowerCase().replace(/^#/, '');
             const its = pool.filter((o) => !qq || o.name.toLowerCase().includes(qq));
-            ap = { q: AP.q, ph: isArea ? 'Найти или создать область' : 'Найти или создать тег', none: its.length === 0 && !qq,
-              items: its.map((o) => { const on = sel.includes(o.k); return { k: o.k, name: o.name, dot: o.color, isArea, isTag: !isArea, on, cb: 'checkbox' + (on ? ' is-on' : ''), toggle: () => setTarget(AP.key, on ? sel.filter((x) => x !== o.k) : [...sel, o.k]) }; }),
-              canCreate: !!qq && !pool.some((o) => o.name.toLowerCase() === qq), createLabel: isArea ? 'Создать область «' + AP.q.trim() + '»' : 'Создать тег #' + qq.replace(/\s+/g, '-') };
-            apCreate = () => { if (!ap.canCreate) return; const k = (isArea ? 'a' : 't') + Date.now();
-              if (isArea) this.setState({ areas: [...st.areas, { k, name: AP.q.trim(), color: COLORS[st.areas.length % COLORS.length] }], ap: { ...AP, q: '' } });
+            ap = { q: AP.q, ph: isBase ? 'Найти или создать базу' : 'Найти или создать тег', none: its.length === 0 && !qq,
+              items: its.map((o) => { const on = sel.includes(o.k); return { k: o.k, name: o.name, isBase, isTag: !isBase, on, cb: 'checkbox' + (on ? ' is-on' : ''), toggle: () => setTarget(AP.key, on ? sel.filter((x) => x !== o.k) : [...sel, o.k]) }; }),
+              canCreate: !!qq && !pool.some((o) => o.name.toLowerCase() === qq), createLabel: isBase ? 'Создать базу «' + AP.q.trim() + '»' : 'Создать тег #' + qq.replace(/\s+/g, '-') };
+            apCreate = () => { if (!ap.canCreate) return; const k = (isBase ? 'b' : 't') + Date.now();
+              if (isBase) this.setState({ bases: [...st.bases, { k, name: AP.q.trim() }], ap: { ...AP, q: '' } });
               else this.setState({ tags: [{ k, name: qq.replace(/\s+/g, '-') }, ...st.tags], ap: { ...AP, q: '' } });
               setTarget(AP.key, [...sel, k]); }; }
-          const apFns = {}; ['upAreas', 'upTags', 'setAreas', 'setTags'].forEach((k) => { apFns['apOpen_' + k] = () => this.setState({ ap: AP && AP.key === k ? null : { key: k, q: '' } }); apFns['apShow_' + k] = !!AP && AP.key === k; });
+          const apFns = {}; ['upBases', 'upTags', 'setBases', 'setTags'].forEach((k) => { apFns['apOpen_' + k] = () => this.setState({ ap: AP && AP.key === k ? null : { key: k, q: '' } }); apFns['apShow_' + k] = !!AP && AP.key === k; });
           // upload
           const queue = st.queue.map((f) => ({ ...f, tone: EXT_TONE[f.ext] || 'pdf', toneCls: TONE_EXT[f.ext] || 'tone-pdf', busy: f.st === 'load' || f.st === 'read', idle: f.st === 'ok' || f.st === 'err', ok: f.st === 'ok', err: f.st === 'err',
             status: f.st === 'ok' ? 'Готово' : f.st === 'read' ? 'Читаем текст · ' + f.pct + '%' : f.st === 'load' ? 'Загрузка · ' + f.pct + '%' : 'Не удалось прочитать',
@@ -1021,20 +984,20 @@
             retry: () => this.setState({ queue: this.state.queue.map((x) => x.id === f.id ? { ...x, st: 'read', pct: 4 } : x) }) }));
           const nOk = queue.filter((f) => !f.err).length, nErr = queue.filter((f) => f.err).length;
           const files = st.mode === 'files';
-          const chipsOf = (selKey, sugKey, isArea) => ({
-            sel: st[selKey].filter(isArea ? areaOf : tagOf).map((k) => { const o = isArea ? areaOf(k) : tagOf(k); return { k, name: o.name, label: isArea ? o.name : '#' + o.name, variant: isArea ? 'mention' : 'tag', cls: isArea ? 'chip chip-mention' : 'chip chip-tag', remove: () => this.setState({ [selKey]: this.state[selKey].filter((x) => x !== k) }) }; }),
-            sug: st[sugKey].filter(isArea ? areaOf : tagOf).map((k) => { const o = isArea ? areaOf(k) : tagOf(k); return { k, label: isArea ? o.name : '#' + o.name, add: () => this.setState({ [selKey]: [...this.state[selKey], k], [sugKey]: this.state[sugKey].filter((x) => x !== k) }) }; }) });
-          const ca = chipsOf('upAreas', 'upAreasSug', true), ct = chipsOf('upTags', 'upTagsSug', false);
+          const chipsOf = (selKey, sugKey, isBase) => ({
+            sel: st[selKey].filter(isBase ? baseOf : tagOf).map((k) => { const o = isBase ? baseOf(k) : tagOf(k); return { k, name: o.name, label: isBase ? o.name : '#' + o.name, variant: isBase ? 'mention' : 'tag', cls: isBase ? 'chip chip-mention' : 'chip chip-tag', remove: () => this.setState({ [selKey]: this.state[selKey].filter((x) => x !== k) }) }; }),
+            sug: st[sugKey].filter(isBase ? baseOf : tagOf).map((k) => { const o = isBase ? baseOf(k) : tagOf(k); return { k, label: isBase ? o.name : '#' + o.name, add: () => this.setState({ [selKey]: [...this.state[selKey], k], [sugKey]: this.state[sugKey].filter((x) => x !== k) }) }; }) });
+          const cb = chipsOf('upBases', 'upBasesSug', true), ct = chipsOf('upTags', 'upTagsSug', false);
           const up = { isFiles: files, isLink: !files, filesCls: files ? 'is-on' : '', linkCls: files ? '' : 'is-on', queue, hasQueue: queue.length > 0,
             url: st.url, hasUrl: /^https?:\/\/\S+\.\S+/.test(st.url), watch: st.watch, watchCls: 'switch' + (st.watch ? ' is-on' : ''),
             freq: FREQ.map(([k, l]) => ({ k, l, on: st.freq === k, cls: st.freq === k ? 'is-on' : '', pick: () => this.setState({ freq: k }) })),
-            areas: ca.sel, areasSug: ca.sug, tags: ct.sel, tagsSug: ct.sug,
+            bases: cb.sel, basesSug: cb.sug, tags: ct.sel, tagsSug: ct.sug,
             foot: files && nErr ? nErr + ' не прочитан' : '',
             submit: files ? (nOk ? 'Добавить ' + plural(nOk, 'источник', 'источника', 'источников') : 'Добавить') : 'Добавить ссылку',
             cantSubmit: files ? nOk === 0 : !/^https?:\/\/\S+\.\S+/.test(st.url) };
           // settings dialog
           const set = setSrc ? { ...kf(setSrc.kind), tone: EXT_TONE[setSrc.ext] || 'folder', toneCls: TONE_EXT[setSrc.ext] || 'tone-folder', kindLabel: KIND_LABEL[setSrc.kind] + ' · ' + setSrc.meta.split(' · ').slice(0, 2).join(' · '), name: setSrc.name,
-            areas: setSrc.areas.map((k) => ({ k, name: areaOf(k).name, label: areaOf(k).name, cls: 'chip chip-mention', remove: () => editSrc(setSrc.id, { areas: setSrc.areas.filter((x) => x !== k) }) })),
+            bases: setSrc.bases.map((k) => ({ k, name: baseOf(k).name, label: baseOf(k).name, cls: 'chip chip-mention', remove: () => editSrc(setSrc.id, { bases: setSrc.bases.filter((x) => x !== k) }) })),
             tags: setSrc.tags.map((k) => ({ k, name: tagOf(k).name, label: '#' + tagOf(k).name, cls: 'chip chip-tag', remove: () => editSrc(setSrc.id, { tags: setSrc.tags.filter((x) => x !== k) }) })),
             isLink: setSrc.kind === 'link', isFile: setSrc.kind === 'file', isSaved: setSrc.kind === 'chat' || setSrc.kind === 'doc',
             freq: FREQ_SET.map(([k, l]) => ({ k, l, on: (setSrc.freq || 'manual') === k, cls: (setSrc.freq || 'manual') === k ? 'is-on' : '', pick: () => editSrc(setSrc.id, { freq: k }) })),
@@ -1047,7 +1010,7 @@
             : cs.kind === 'link' ? [mi('Проверить обновления сейчас', 'retry', islRun(() => this.flash('Проверено · страница не изменилась')))]
             : cs.kind === 'chat' ? [mi('Перейти к чату', 'chat', islRun(() => {}))] : [mi('Открыть документ папки', 'folder', islRun(() => {}))];
           const islMenu = [mi('Спросить в новом чате', 'chat', islRun(() => this.flash('Новый чат с источником «' + cs.name + '»'))), SEP, ...islByType,
-            mi('Добавить в источники папки', 'folder', islRun(() => this.flash('Добавлено в источники папки «ML-курсовая»'))), SEP,
+            mi('Добавить в папку', 'folder', islRun(() => this.flash('Источник добавлен в папку «ML-курсовая»'))), SEP,
             mi('Удалить', 'trash', islRun(() => delSrc(cs.id)), true)];
           // version history of the open source
           const curBody = cur.body;
@@ -1091,14 +1054,14 @@
             title: 'v' + vSel.n + (selName ? ' «' + selName + '»' : '') + (isOld ? '' : ' · текущая'),
             sub: vSel.at + (isOld ? '' : ' · только просмотр')
               + (st.diff ? (vPrev ? ' · отличия от v' + vPrev.n : ' · первая версия') : '') };
-          const scopeName = st.tag ? '#' + tagName : st.area ? areaName : ({ file: 'Файлы', link: 'Ссылки', chat: 'Из чата', doc: 'Из документа' }[kind] || '');
+          const scopeName = st.tag ? '#' + tagName : st.base ? baseName : ({ file: 'Файлы', link: 'Ссылки', chat: 'Из чата', doc: 'Из документа' }[kind] || '');
           const canScope = !!scopeName, scoped = canScope && st.srcScope !== false;
           const pq = (st.q || '').trim().toLowerCase();
           const pool = live.filter((s) => !scoped || pass(s));
           const split = (name) => { const i = pq ? name.toLowerCase().indexOf(pq) : -1; return { pre: i < 0 ? name : name.slice(0, i), hit: i < 0 ? '' : name.slice(i, i + pq.length), post: i < 0 ? '' : name.slice(i + pq.length) }; };
           const whereOf = (s) => {
             if (pq && (s.q || '').toLowerCase().includes(pq) && !s.name.toLowerCase().includes(pq)) { const i = s.q.toLowerCase().indexOf(pq); return '…' + s.q.slice(Math.max(0, i - 12), i + pq.length + 16) + '…'; }
-            return (s.areas || []).map((k) => (areaOf(k) || {}).name).filter(Boolean).slice(0, 2).join(', ');
+            return (s.bases || []).map((k) => (baseOf(k) || {}).name).filter(Boolean).slice(0, 2).join(', ');
           };
           const mkSrc = (s) => { const w = whereOf(s); return { id: s.id, ...split(s.name), ...kf(s.kind), isCmd: false, hasWhere: !!w, where: w, hasKey: false, key: '', pick: () => this.setState({ search: false, q: '', palSel: 0, srcScope: true, open: s.id, menu: null, hvSel: null, vMenu: null }) }; };
           const addCmd = { name: 'Добавить источник', key: 'Ctrl + U', run: () => this.setState({ search: false, q: '', palSel: 0, srcScope: true, up: true }) };
@@ -1117,18 +1080,17 @@
           let findIdx = 0;
           const findGroups = rawFind.map((g) => ({ title: g.title, items: g.items.map((it) => { const i = findIdx++; return { ...it, active: i === findSel, cls: 'row' + (i === findSel ? ' is-on' : ''), hover: () => { if (st.palSel !== i) this.setState({ palSel: i }); } }; }) }));
           this.findFlat = findFlat; this.findSelNow = findSel;
-          const zone = st.zone === 'areas' || st.zone === 'tags' || st.zone === 'bases' ? st.zone : 'src';
+          const zone = st.zone === 'tags' || st.zone === 'bases' ? st.zone : 'src';
           const zones = [
-            { id: 'areas', name: 'Области', icon: 'sources', area: true, tag: false, base: false, src: false },
-            { id: 'tags', name: 'Теги', icon: 'hash', area: false, tag: true, base: false, src: false },
-            { id: 'bases', name: 'Базы знаний', icon: 'database', area: false, tag: false, base: true, src: false },
-            { id: 'src', name: 'Источники', icon: 'list', area: false, tag: false, base: false, src: true }
+            { id: 'bases', name: 'Базы знаний', icon: 'database', base: true, tag: false, src: false },
+            { id: 'tags', name: 'Теги', icon: 'hash', base: false, tag: true, src: false },
+            { id: 'src', name: 'Все источники', icon: 'list', base: false, tag: false, src: true }
           ].map((z) => ({ ...z, pressed: zone === z.id ? 'true' : 'false', cls: zone === z.id ? 'row is-on' : 'row', pick: () => this.setState({ zone: z.id, filt: false, menu: null, zsort: null }) }));
           const P = st.pick;
-          const pickRows = P ? live.map((s) => { const key = P.kind === 'area' ? 'areas' : P.kind === 'tag' ? 'tags' : 'bases'; const on = (s[key] || []).includes(P.id);
+          const pickRows = P ? live.map((s) => { const key = P.kind === 'tag' ? 'tags' : 'bases'; const on = (s[key] || []).includes(P.id);
             return { id: s.id, name: s.name, ...kf(s.kind), on, cb: 'checkbox' + (on ? ' is-on' : ''), toggle: () => { const next = on ? s[key].filter((k) => k !== P.id) : s[key].concat(P.id); editSrc(s.id, { [key]: next }); } }; }) : [];
           const pickN = 'Выбрано ' + pickRows.filter((r) => r.on).length;
-          const pickSub = !P ? '' : P.kind === 'area' ? 'Область «' + ((areaOf(P.id) || {}).name || '') + '»' : P.kind === 'tag' ? 'Тег #' + ((tagOf(P.id) || {}).name || '') : 'База «' + ((baseOf(P.id) || {}).name || '') + '»';
+          const pickSub = !P ? '' : P.kind === 'tag' ? 'Тег #' + ((tagOf(P.id) || {}).name || '') : 'База «' + ((baseOf(P.id) || {}).name || '') + '»';
           const onRow = (on) => ({ on, cls: on ? 'is-on' : '', pressed: on ? 'true' : 'false' });
           const icon = (name) => ({ clock: name === 'clock', alpha: name === 'alpha', alert: name === 'alert', layers: name === 'layers', file: name === 'file', globe: name === 'globe', chat: name === 'chat', doc: name === 'doc', bad: name === 'bad', book: name === 'book', bell: name === 'bell' });
           const filtSort = [['recent', 'Недавние', 'clock', 'clock'], ['name', 'По названию', 'alpha', 'arrow-down-a-z'], ['err', 'С ошибкой сверху', 'alert', 'circle-alert']].map(([k, l, ic, dsIc]) => ({ k, l, dsIc, ...onRow(sort === k), ...icon(ic), pick: () => this.setState({ sort: k }) }));
@@ -1150,8 +1112,8 @@
           const closeHPop = () => this.setState({ hpop: null });
           const closeIslMenu = () => this.setState({ islMenu: false });
           const apClose = () => this.setState({ ap: null });
-          const clearFilter = () => this.setState({ kind: 'all', stat: {}, sort: 'recent', area: null, tag: null, base: null });
-          const paneTitle = st.tag ? '#' + tagName : st.area ? areaName : st.base ? baseName : 'Источники';
+          const clearFilter = () => this.setState({ kind: 'all', stat: {}, sort: 'recent', tag: null, base: null });
+          const paneTitle = st.tag ? '#' + tagName : st.base ? baseName : 'Все источники';
 
           const kindIconEl = (k, size) => k.kFile ? h(L.Icon, { name: 'file-text', size })
             : k.kLink ? h(L.Icon, { name: 'globe', size, style: { stroke: 'var(--teal)' } })
@@ -1192,12 +1154,11 @@
                 ),
                 h(L.IconButton, {
                   size: 'sm',
-                  icon: 'plus',
                   tip: newTip,
                   tipPos: 'bl',
                   label: newTip,
                   onClick: onNew
-                }),
+                }, h(L.Icon, { name: 'plus', size: 16 })),
                 sortOpen ? h(L.Menu, {
                   backdrop: true,
                   onClose: closeZSort,
@@ -1230,24 +1191,18 @@
 
           const filtOpen = !!st.filt;
           const filtDot = kind !== 'all' || statOn || sort !== 'recent';
-          const paneHeadEl = zone === 'areas'
-            ? renderSortHead('Области', st.zsort === 'areas', areaSort === 'count',
-                () => this.setState({ zsort: st.zsort === 'areas' ? null : 'areas', menu: null, filt: false }),
-                () => this.setState({ addingArea: true, newAreaName: '', zone: 'areas', filt: false, zsort: null }),
-                'Новая область', 'Сортировка областей', areaSort !== 'count', areaSort === 'count',
-                () => this.setState({ areaSort: 'name' }), () => this.setState({ areaSort: 'count' }))
+          const paneHeadEl = zone === 'bases'
+            ? renderSortHead('Базы знаний', st.zsort === 'bases', baseSort === 'count',
+                () => this.setState({ zsort: st.zsort === 'bases' ? null : 'bases', menu: null, filt: false }),
+                () => this.setState({ addingBase: true, newBaseName: '', zone: 'bases', filt: false, zsort: null }),
+                'Новая база', 'Сортировка баз', baseSort !== 'count', baseSort === 'count',
+                () => this.setState({ baseSort: 'name' }), () => this.setState({ baseSort: 'count' }))
             : zone === 'tags'
             ? renderSortHead('Теги', st.zsort === 'tags', tagSort === 'count',
                 () => this.setState({ zsort: st.zsort === 'tags' ? null : 'tags', menu: null, filt: false }),
                 () => this.setState({ addingTag: true, newTagName: '', zone: 'tags', filt: false, zsort: null }),
                 'Новый тег', 'Сортировка тегов', tagSort !== 'count', tagSort === 'count',
                 () => this.setState({ tagSort: 'name' }), () => this.setState({ tagSort: 'count' }))
-            : zone === 'bases'
-            ? renderSortHead('Базы знаний', st.zsort === 'bases', baseSort === 'count',
-                () => this.setState({ zsort: st.zsort === 'bases' ? null : 'bases', menu: null, filt: false }),
-                () => this.setState({ addingBase: true, newBaseName: '', zone: 'bases', filt: false, zsort: null }),
-                'Новая база', 'Сортировка баз', baseSort !== 'count', baseSort === 'count',
-                () => this.setState({ baseSort: 'name' }), () => this.setState({ baseSort: 'count' }))
             : h(L.Sidebar.PaneHead, null,
                 h('span', null, paneTitle),
                 h('span', { className: 'src-head-actions' },
@@ -1288,34 +1243,33 @@
                   ),
                   h(L.IconButton, {
                     size: 'sm',
-                    icon: 'plus',
                     tip: 'Добавить источники · Ctrl + U',
                     tipPos: 'bl',
                     label: 'Добавить источники',
                     onClick: openUpload
-                  })
+                  }, h(L.Icon, { name: 'plus', size: 16 }))
                 )
               );
 
           const renderSidebarList = () => {
-            if (zone === 'areas') {
+            if (zone === 'bases') {
               return [
-                st.addingArea ? h('div', { key: 'add-area', className: 'src-row-edit' },
-                  h('span', { className: 'ico-md' }, h('span', { className: 'chart-swatch', style: { '--c': COLORS[st.areas.length % COLORS.length] } })),
-                  h('input', { value: st.newAreaName, onChange: (e) => this.setState({ newAreaName: e.target.value }), onKeyDown: commitArea, onBlur: commitArea, autoFocus: true, placeholder: 'Название области', 'aria-label': 'Название области', className: 'src-row-edit-input' })
+                st.addingBase ? h('div', { key: 'add-base', className: 'src-row-edit' },
+                  h('span', { className: 'ico-md' }, h(L.Icon, { name: 'database', size: 16 })),
+                  h('input', { value: st.newBaseName, onChange: (e) => this.setState({ newBaseName: e.target.value }), onKeyDown: commitBase, onBlur: commitBase, autoFocus: true, placeholder: 'Название базы', 'aria-label': 'Название базы', className: 'src-row-edit-input' })
                 ) : null,
-                ...areas.map((ar) => ar.editing
-                  ? h('div', { key: ar.k, className: 'src-row-edit' },
-                      h('span', { className: 'ico-md' }, h('span', { className: 'chart-swatch', style: { '--c': ar.dot } })),
-                      h('input', { value: st.renVal, onChange: (e) => this.setState({ renVal: e.target.value }), onKeyDown: commitRen, onBlur: commitRen, autoFocus: true, placeholder: 'Название области', 'aria-label': 'Название области', className: 'src-row-edit-input' })
+                ...bases.map((kb) => kb.editing
+                  ? h('div', { key: kb.k, className: 'src-row-edit' },
+                      h('span', { className: 'ico-md' }, h(L.Icon, { name: 'database', size: 16 })),
+                      h('input', { value: st.renVal, onChange: (e) => this.setState({ renVal: e.target.value }), onKeyDown: commitRen, onBlur: commitRen, autoFocus: true, placeholder: 'Название базы', 'aria-label': 'Название базы', className: 'src-row-edit-input' })
                     )
-                  : h('div', { key: ar.k, className: 'src-irow ' + ar.open, onContextMenu: ar.ctx },
-                      h('button', { type: 'button', onClick: ar.pick, onDoubleClick: ar.rename, className: 'row ' + ar.cls, 'aria-pressed': String(ar.on) },
-                        h('span', { className: 'ico-md' }, h('span', { className: 'chart-swatch', style: { '--c': ar.dot } })),
-                        h('span', { className: 'row-title' }, ar.name),
-                        h('span', { className: 'num row-meta src-row-meta-n' }, ar.n)
+                  : h('div', { key: kb.k, className: 'src-irow ' + kb.open, onContextMenu: kb.ctx },
+                      h('button', { type: 'button', onClick: kb.pick, onDoubleClick: kb.rename, className: 'row ' + kb.cls, 'aria-pressed': String(kb.on) },
+                        h('span', { className: 'ico-md' }, h(L.Icon, { name: 'database', size: 16 })),
+                        h('span', { className: 'row-title' }, kb.name),
+                        h('span', { className: 'num row-meta src-row-meta-n' }, kb.n)
                       ),
-                      h(L.IconButton, { size: 'sm', icon: 'ellipsis', className: 'src-row-act', tip: 'Действия', tipPos: 'bl', label: 'Действия с областью', onClick: ar.ctx })
+                      h(L.IconButton, { size: 'sm', icon: 'ellipsis', className: 'src-row-act', tip: 'Действия', tipPos: 'bl', label: 'Действия с базой', onClick: kb.ctx })
                     )
                 )
               ];
@@ -1342,28 +1296,6 @@
                 )
               ];
             }
-            if (zone === 'bases') {
-              return [
-                st.addingBase ? h('div', { key: 'add-base', className: 'src-row-edit' },
-                  h('span', { className: 'ico-md' }, h(L.Icon, { name: 'book', size: 16 })),
-                  h('input', { value: st.newBaseName, onChange: (e) => this.setState({ newBaseName: e.target.value }), onKeyDown: commitBase, onBlur: commitBase, autoFocus: true, placeholder: 'Название базы', 'aria-label': 'Название базы', className: 'src-row-edit-input' })
-                ) : null,
-                ...bases.map((kb) => kb.editing
-                  ? h('div', { key: kb.k, className: 'src-row-edit' },
-                      h('span', { className: 'ico-md' }, h(L.Icon, { name: 'book', size: 16 })),
-                      h('input', { value: st.renVal, onChange: (e) => this.setState({ renVal: e.target.value }), onKeyDown: commitRen, onBlur: commitRen, autoFocus: true, placeholder: 'Название базы', 'aria-label': 'Название базы', className: 'src-row-edit-input' })
-                    )
-                  : h('div', { key: kb.k, className: 'src-irow ' + kb.open, onContextMenu: kb.ctx },
-                      h('button', { type: 'button', onClick: kb.pick, onDoubleClick: kb.rename, className: 'row ' + kb.cls, 'aria-pressed': String(kb.on) },
-                        h('span', { className: 'ico-md' }, h(L.Icon, { name: 'book', size: 16 })),
-                        h('span', { className: 'row-title' }, kb.name),
-                        h('span', { className: 'num row-meta src-row-meta-n' }, kb.n)
-                      ),
-                      h(L.IconButton, { size: 'sm', icon: 'ellipsis', className: 'src-row-act', tip: 'Действия', tipPos: 'bl', label: 'Действия с базой', onClick: kb.ctx })
-                    )
-                )
-              ];
-            }
             return [
               ...list.map((it) => {
                 const leadEl = it.kFile
@@ -1371,9 +1303,9 @@
                   : it.kLink
                     ? h(L.Tile, { size: 'sm', tone: 'cite', icon: 'globe' })
                     : it.kChat
-                      ? h('span', { className: 'ico-md', 'aria-hidden': 'true' }, h(L.Icon, { name: 'chat', size: 16, style: { stroke: 'var(--accent-ink)' } }))
+                      ? h(L.Tile, { size: 'sm', tone: 'accent', icon: 'chat' })
                       : it.kDoc
-                        ? h('span', { className: 'ico-md', 'aria-hidden': 'true' }, h(L.Icon, { name: 'document', size: 16, style: { stroke: 'var(--amber)' } }))
+                        ? h(L.Tile, { size: 'sm', tone: 'wait', icon: 'document' })
                         : null;
                 const statusEl = it.isIdx
                   ? h(L.StatusIndicator, { status: 'working', wrapped: true, tip: it.stTip, tipPos: 'bl' })
@@ -1398,9 +1330,6 @@
 
           const renderMenuItems = (items) => items.map((m, idx) => {
             if (m.sep) return h('hr', { key: 's-' + idx, className: 'divider' });
-            if (m.isColors) return h('div', { key: 'c-' + idx, role: 'radiogroup', 'aria-label': 'Цвет области', className: 'src-hue-group' },
-              m.colors.map((c, ci) => h('button', { key: ci, type: 'button', onClick: c.pick, className: c.cls, role: 'radio', 'aria-checked': String(c.on), 'aria-label': 'Цвет', style: { '--c': c.c } }))
-            );
             return h(L.ListRow, {
               key: 'i-' + idx,
               role: 'menuitem',
@@ -1476,7 +1405,9 @@
             ? h(L.Tile, { size: 'xs', tone: EXT_TONE[cs.ext] || 'neutral', 'aria-hidden': 'true' }, (cs.ext || 'F').charAt(0).toUpperCase())
             : cur.kLink
               ? h(L.Tile, { size: 'xs', tone: 'cite', icon: 'globe', 'aria-hidden': 'true' })
-              : h(L.Icon, { name: curIconName, size: 'lg' });
+              : cur.kChat
+                ? h(L.Tile, { size: 'xs', tone: 'accent', icon: 'chat', 'aria-hidden': 'true' })
+                : h(L.Tile, { size: 'xs', tone: 'wait', icon: 'document', 'aria-hidden': 'true' });
           const tocList = (() => {
             const hs = cur.blocks.filter((b) => b.h);
             const tList = [{ id: 'stoc-title', l: cur.title, lv: 1 }].concat(hs.map((b) => ({ id: b.id, l: b.t, lv: 2 })));
@@ -1559,9 +1490,9 @@
           const islandProps = {
             className: 'src-island',
             children: [
-              h(L.Island.Chip, { key: 'chip', tip: 'Области, теги и настройки', tipPos: 't', onClick: openSettingsCur },
-                h('span', { className: 'ico-md' }, h(L.Icon, { name: 'sources', size: 16, style: { stroke: 'var(--cite)' } })),
-                cur.areaOn ? h(L.Island.Scope, null, cur.areaTxt) : cur.areaTxt,
+              h(L.Island.Chip, { key: 'chip', tip: 'Базы знаний, теги и настройки', tipPos: 't', onClick: openSettingsCur },
+                h('span', { className: 'ico-md' }, h(L.Icon, { name: 'database', size: 16, style: { stroke: 'var(--cite)' } })),
+                cur.baseOn ? h(L.Island.Scope, null, cur.baseTxt) : cur.baseTxt,
                 cur.tagOn ? h(L.Island.Tag, null, cur.tagTxt) : null,
                 h(L.Icon, { name: 'chevron-down', size: 12 })
               ),
@@ -1627,7 +1558,7 @@
             ]
           };
 
-          const renderAreaTagPicker = (key) => {
+          const renderBaseTagPicker = (key) => {
             if (!AP || AP.key !== key) return null;
             return h(R.Fragment, null,
               h('div', { onClick: apClose, className: 'pop-backdrop' }),
@@ -1640,7 +1571,7 @@
                   ap.items.map((o) =>
                     h('button', { key: o.k, type: 'button', onClick: o.toggle, className: 'row', role: 'menuitemcheckbox', 'aria-checked': String(o.on) },
                       h(L.Checkbox, { decorative: true, checked: o.on }),
-                      o.isArea ? [h('span', { key: 'dot', className: 'chart-swatch', style: { '--c': o.dot } }), h('span', { key: 'nm', className: 'row-title' }, o.name)] : null,
+                      o.isBase ? [h(L.Icon, { key: 'ic', name: 'database', size: 16 }), h('span', { key: 'nm', className: 'row-title' }, o.name)] : null,
                       o.isTag ? h('span', { className: 'row-title is-tag' }, '#' + o.name) : null
                     )
                   ),
@@ -1745,17 +1676,17 @@
                   ] : null
                 ] : null,
                 h('hr', { key: 'div', className: 'divider' }),
-                h('div', { key: 'areas', className: 'field' },
-                  h('span', { className: 'field-label' }, 'Области'),
+                h('div', { key: 'bases', className: 'field' },
+                  h('span', { className: 'field-label' }, 'Базы знаний'),
                   h('div', { className: 'src-chips-wrap' },
-                    up.areas.map((c) => h(L.Chip, { key: c.k, variant: 'mention', onClose: c.remove, closeLabel: 'Убрать ' + c.name, closeTip: 'Убрать', closeTipPos: 't' }, c.label)),
-                    up.areasSug.map((c) => h('button', { key: 's-' + c.k, type: 'button', onClick: c.add, className: 'src-sug tip tip-t', 'data-tip': 'Предложено по содержанию · добавить' },
+                    up.bases.map((c) => h(L.Chip, { key: c.k, variant: 'mention', leading: h(L.Icon, { name: 'database', size: 12 }), onClose: c.remove, closeLabel: 'Убрать ' + c.name, closeTip: 'Убрать', closeTipPos: 't' }, c.label)),
+                    up.basesSug.map((c) => h('button', { key: 's-' + c.k, type: 'button', onClick: c.add, className: 'src-sug tip tip-t', 'data-tip': 'Предложено по содержанию · добавить' },
                       h(L.Icon, { name: 'sparkles', size: 16 }),
                       c.label
                     )),
                     h('span', { className: 'pop-anchor' },
-                      h('button', { type: 'button', onClick: apFns.apOpen_upAreas, className: 'chip' }, h(L.Icon, { name: 'plus', size: 12 }), 'Область'),
-                      renderAreaTagPicker('upAreas')
+                      h('button', { type: 'button', onClick: apFns.apOpen_upBases, className: 'chip' }, h(L.Icon, { name: 'plus', size: 12 }), 'База'),
+                      renderBaseTagPicker('upBases')
                     )
                   )
                 ),
@@ -1769,7 +1700,7 @@
                     )),
                     h('span', { className: 'pop-anchor' },
                       h('button', { type: 'button', onClick: apFns.apOpen_upTags, className: 'chip' }, h(L.Icon, { name: 'plus', size: 12 }), 'Тег'),
-                      renderAreaTagPicker('upTags')
+                      renderBaseTagPicker('upTags')
                     )
                   )
                 )
@@ -1793,12 +1724,12 @@
             children: h('div', { className: 'src-modal-body' },
               h(L.Field, { as: 'label', label: 'Название', control: 'input', value: set.name, onChange: (e) => editSrc(setSrc.id, { name: e.target.value }) }),
               h('div', { className: 'field' },
-                h('span', { className: 'field-label' }, 'Области'),
+                h('span', { className: 'field-label' }, 'Базы знаний'),
                 h('div', { className: 'src-chips-wrap' },
-                  set.areas.map((c) => h(L.Chip, { key: c.k, variant: 'mention', onClose: c.remove, closeLabel: 'Убрать ' + c.name, closeTip: 'Убрать', closeTipPos: 't' }, c.label)),
+                  set.bases.map((c) => h(L.Chip, { key: c.k, variant: 'mention', leading: h(L.Icon, { name: 'database', size: 12 }), onClose: c.remove, closeLabel: 'Убрать ' + c.name, closeTip: 'Убрать', closeTipPos: 't' }, c.label)),
                   h('span', { className: 'pop-anchor' },
-                    h('button', { type: 'button', onClick: apFns.apOpen_setAreas, className: 'chip' }, h(L.Icon, { name: 'plus', size: 12 }), 'Область'),
-                    renderAreaTagPicker('setAreas')
+                    h('button', { type: 'button', onClick: apFns.apOpen_setBases, className: 'chip' }, h(L.Icon, { name: 'plus', size: 12 }), 'База'),
+                    renderBaseTagPicker('setBases')
                   )
                 )
               ),
@@ -1808,7 +1739,7 @@
                   set.tags.map((c) => h(L.Chip, { key: c.k, variant: 'tag', onClose: c.remove, closeLabel: 'Убрать ' + c.name, closeTip: 'Убрать', closeTipPos: 't' }, c.label)),
                   h('span', { className: 'pop-anchor' },
                     h('button', { type: 'button', onClick: apFns.apOpen_setTags, className: 'chip' }, h(L.Icon, { name: 'plus', size: 12 }), 'Тег'),
-                    renderAreaTagPicker('setTags')
+                    renderBaseTagPicker('setTags')
                   )
                 )
               ),
@@ -1921,16 +1852,16 @@
               if ((e.ctrlKey || e.metaKey) && (e.key === 'u' || e.key === 'U')) { e.preventDefault(); this.setState({ up: true }); }
             },
             notes: [
-              { t: 'Четыре зоны, как в папке', d: 'Области, теги, базы знаний и источники переключаются строкой, под ними один список. «+» у зоны создаёт область, тег, базу или открывает загрузку. У областей, тегов и баз слева от «+» сразу попап сортировки: по имени или по количеству. Фильтр источников — дерево: наведение открывает сортировку или показ. Сортировка одна, тип один, а «С ошибкой», «Читается» и «Следим за страницей» включаются вместе с типом. Клик по области, тегу или базе открывает источники с этим отбором. «…» появляется на месте числа при наведении: выбрать источники, переименовать или удалить. База знаний есть только в этой панели.' },
-              { t: 'Области и теги — ваши', d: 'Новая область или тег создаются прямо в списке: поле на месте, Enter — готово. Область переименовывается двойным кликом или из «…», там же цвет и удаление. Теги — карандашом: появляются × и переименование по клику.' },
-              { t: 'Удаление не трогает источники', d: 'Удаление области или тега снимает их с источников, сами источники остаются. Тост говорит, скольких это коснулось, и даёт «Отменить».' },
-              { t: 'Настройки источника', d: 'Из шапки, «…» в списке или чипа областей на островке: название, области и теги (поиск по своим и «Создать …» в одном поле), а дальше по типу — частота проверки ссылки и «Проверить сейчас», файл и распознавание сканов, откуда сохранён ответ или документ.' },
+              { t: 'Три зоны, два ортогональных слоя', d: 'Базы знаний, теги и все источники переключаются строкой, под ними один список. «+» у зоны создаёт базу, тег или открывает загрузку. У баз и тегов слева от «+» сразу попап сортировки: по имени или по количеству. Фильтр источников — дерево: наведение открывает сортировку, тип или состояние. Клик по базе или тегу открывает источники с этим отбором. «…» появляется на месте числа при наведении: выбрать источники, добавить базу в папку, переименовать, дублировать базу (с копией привязок источников и undo-тостом) или удалить.' },
+              { t: 'Базы знаний и теги — ваши', d: 'Новая база или тег создаются прямо в списке: поле на месте, Enter — готово. Один источник может входить в несколько баз без дублирования файла, а базу можно дублировать через «…» → «Дублировать» для новой подборки. Теги (#теги) — это строковые фильтры и метаданные на источниках (публикуются вместе с источником, не как самостоятельная сущность знаний).' },
+              { t: 'Удаление не трогает источники', d: 'Удаление базы знаний или тега снимает их с источников, сами источники остаются. Тост говорит, скольких это коснулось, и даёт «Отменить».' },
+              { t: 'Настройки источника', d: 'Из шапки, «…» в списке или чипа баз на островке: название, базы знаний и теги (поиск по своим и «Создать …» в одном поле), а дальше по типу — частота проверки ссылки и «Проверить сейчас», файл и распознавание сканов, откуда сохранён ответ или документ.' },
               { t: 'Статус — слева от названия', d: 'Между значком типа и названием: пока источник читается — спиннер (процент в подсказке), при ошибке — оранжевый «!». Тип и статус видны одновременно. Справа в строке только «…» при наведении, ничего не сдвигается. Версий в панели нет: они в истории открытого источника. Ошибка ведёт в источник, где сверху причина и «Распознать текст».' },
-              { t: 'Шапка — путь, вид и настройки', d: 'В шапке путь, галочка сохранения, вид содержимого (как у документа папки: отрисованный Markdown или исходный текст), оглавление по заголовкам и настройки источника. Вид меняет только содержимое под метаданными — название, тип и области остаются как есть. Работа с текстом — на островке: области, версии, сохранение и «…» (спросить в новом чате, скачать или проверить, добавить в папку, удалить).' },
+              { t: 'Шапка — путь, вид и настройки', d: 'В шапке путь, галочка сохранения, вид содержимого (отрисованный Markdown или исходный текст), оглавление по заголовкам и настройки источника. Под заголовком — чипы баз знаний и тегов. Работа с текстом — на островке: базы и теги, версии, сохранение и «…» (спросить в новом чате, скачать или проверить, добавить в папку, удалить).' },
               { t: 'Версии — один список', d: 'Иконка истории на островке открывает список: номер, дата и сколько строк добавлено и удалено. Клик — версия в редакторе только для чтения с подсветкой изменений и «Восстановить». Без отдельной панели.' },
-              { t: 'Откуда берутся версии', d: 'Только когда меняется текст: «Сохранить» после правок (ваших или из чата — видно, откуда), замена файла, изменение страницы по ссылке, повторное распознавание скана. Области, теги, название и настройки — не версии.' },
+              { t: 'Откуда берутся версии', d: 'Только когда меняется текст: «Сохранить» после правок (ваших или из чата — видно, откуда), замена файла, изменение страницы по ссылке, повторное распознавание скана. Базы знаний, теги, название и настройки — не версии.' },
               { t: 'Ничего не теряется', d: '«Восстановить» не откатывает историю, а делает копию новой текущей версией. В чат и поиск всегда идёт последняя версия.' },
-              { t: 'Загрузка — одно окно', d: 'Файлы или ссылка, очередь с реальными шагами, предложения ИИ пунктиром. «+ Область» и «+ Тег» — то же поле с поиском и созданием, что в настройках.' }
+              { t: 'Загрузка — одно окно', d: 'Файлы или ссылка, очередь с реальными шагами, предложения ИИ пунктиром. «+ База» и «+ Тег» — то же поле с поиском и созданием, что в настройках.' }
             ].map((n, i) => ({ ...n, n: i + 1 }))
           };
         }

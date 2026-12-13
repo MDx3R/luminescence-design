@@ -185,7 +185,7 @@
             icon: h(L.Icon, { name: 'chat', size: 'lg' }),
             title: 'Обзор литературы по RAG',
             status: asking ? { children: h(L.StatusIndicator, { status: 'dot-wait', decorative: true }), tip: 'Ждёт вашего ответа', label: 'Ждёт вашего ответа' } : null,
-            actions: h(L.IconButton, { icon: 'panel-right', label: 'Показать панель', tip: 'Показать панель', tipPos: 'bl', 'aria-pressed': 'false' })
+            actions: h(L.IconButton, { icon: 'sliders-horizontal', label: 'Настройки чата', tip: 'Настройки чата', tipPos: 'bl', 'aria-pressed': 'false' })
           };
 
           const introMsgProps = {
@@ -270,13 +270,13 @@
           };
 
           const composerProps = {
-            placeholder: 'Спросите что-нибудь… # — документ или источник',
+            placeholder: 'Спросите что-нибудь… # — документ, база или #Вся библиотека',
             leftActions: [
               h(L.IconButton, { key: 'att', icon: 'paperclip', label: 'Прикрепить документ или файл', tip: 'Прикрепить документ или файл', tipPos: 't' }),
-              h('button', { key: 'src', type: 'button', className: 'composer-chip' }, h(L.Icon, { name: 'book', size: 'md', className: 'composer-book' }), 'Документы папки и 1 источник')
-            ],
+              st.allLib ? h(L.Chip, { key: 'all-lib', variant: 'scope', onClose: () => this.setState({ allLib: false }), closeLabel: 'Убрать поиск по всей библиотеке', closeTip: 'Вернуть контекст папки' }, 'Вся библиотека') : null
+            ].filter(Boolean),
             rightActions: [
-              h('button', { key: 'model', type: 'button', className: 'composer-chip is-auto' }, 'Auto', h(L.Icon, { name: 'chevron-down', size: 'sm' })),
+              h('button', { key: 'agent', type: 'button', className: 'composer-chip is-muted' }, h(L.Tile, { size: 'xs', tone: 'folder', 'aria-hidden': 'true' }, 'У'), h('span', null, 'Универсальный'), h(L.Icon, { name: 'chevron-down', size: 12 })),
               h(L.IconButton, { key: 'mic', icon: 'mic', label: 'Голосовой ввод', tip: 'Голосовой ввод', tipPos: 't' })
             ],
             onSend: () => {},

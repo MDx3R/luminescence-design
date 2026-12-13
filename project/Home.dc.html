@@ -91,6 +91,22 @@
             top: calc(var(--control-sm) + var(--space-1));
             width: var(--popover-w);
           }
+          .home-right-pop {
+            position: absolute;
+            z-index: 80;
+            right: 0;
+            top: calc(var(--control-sm) + var(--space-1));
+          }
+          .home-agent-pop {
+            width: var(--popover-w);
+          }
+          .home-hash-pop {
+            position: absolute;
+            z-index: 80;
+            left: var(--space-3);
+            top: calc(100% + var(--space-1));
+            width: var(--popover-w);
+          }
           .home-section {
             display: flex;
             flex-direction: column;
@@ -120,9 +136,6 @@
             text-overflow: ellipsis;
             color: var(--subtle);
           }
-          .home-list .row-meta {
-            margin-left: auto;
-          }
         </style>
       </helmet>
       <div class="app-shell" onKeyDown="{{onKey}}" tabindex="-1">
@@ -145,7 +158,7 @@
                           component-from-global-scope="Luminescence.Icon"
                           dc-props="{{newsIconProps}}"
                         ></x-import>
-                        Новое в 0.9: параллельные агенты в запуске графа
+                        Новое в 0.9: параллельные агенты в одном чате
                       </button>
                       <x-import
                         component-from-global-scope="Luminescence.IconButton"
@@ -156,11 +169,17 @@
                   <h1 class="home-hero">{{greet}}</h1>
                 </div>
 
-                <div class="home-compose">
+                <div class="home-compose pop-anchor">
                   <x-import
                     component-from-global-scope="Luminescence.Composer"
                     dc-props="{{composerProps}}"
                   ></x-import>
+                  <sc-if value="{{hashOpen}}" hint-placeholder-val="{{ false }}">
+                    <x-import
+                      component-from-global-scope="Luminescence.Menu"
+                      dc-props="{{hashMenuProps}}"
+                    ></x-import>
+                  </sc-if>
 
                   <sc-if value="{{hasWait}}" hint-placeholder-val="{{ true }}">
                     <div class="home-list" aria-label="Ждёт вас">
@@ -231,8 +250,14 @@
           isErr: true
         }
       ];
+      const AGENTS = [
+        { id: 'univ', name: 'Универсальный', letter: 'У', tone: 'folder' },
+        { id: 'sup', name: 'Научный руководитель', letter: 'Н', tone: 'accent' },
+        { id: 'meth', name: 'Методолог', letter: 'М', tone: 'teal' },
+        { id: 'norm', name: 'Нормоконтролёр', letter: 'К', tone: 'amber' }
+      ];
       const RECENT = [
-        { kind: 'run', title: 'Курсовая работа (стандарт)', f: 'ml', when: 'сейчас', s: 'work' },
+        { kind: 'chat', title: 'Курсовая работа: структура и план', f: 'ml', when: 'сейчас', s: 'work' },
         { kind: 'chat', title: 'Метрики качества ответов', f: 'ml', when: '14:20', s: 'new' },
         { kind: 'doc', title: 'Глава 1. Обзор литературы.md', f: 'ml', when: '13:05' },
         { kind: 'doc', title: 'Введение.md', f: 'art', when: '11:40' },
@@ -248,20 +273,22 @@
             draft: '',
             where: 'none',
             whereOpen: false,
+            allLib: false,
+            agent: 'univ',
+            agentOpen: false,
             news: true,
             done: {},
             acct: false,
-            toast: null
+            toast: null,
+            toastAction: null
           };
         }
-        flash(t, undo) {
-          this.setState({ toast: t });
-          this.undoFn = undo || null;
+        flash(t, action, actionLabel) {
+          this.setState({ toast: t, toastAction: action ? { fn: action, label: actionLabel || 'Отменить' } : null });
           clearTimeout(this.tt);
           this.tt = setTimeout(() => {
-            this.undoFn = null;
-            this.setState({ toast: null });
-          }, undo ? 6000 : 2600);
+            this.setState({ toast: null, toastAction: null });
+          }, action ? 6000 : 2600);
         }
 
         renderVals() {
@@ -271,6 +298,8 @@
           const L = window.Luminescence;
           const fOf = (id) => (id === 'none' ? NONE : FOLDERS.find((f) => f.id === id));
           const W = fOf(st.where);
+          const A = AGENTS.find((a) => a.id === st.agent) || AGENTS[0];
+          const hashOpen = !st.allLib && /(^|\s)#$/.test(st.draft);
           const send = () => {
             const t = st.draft.trim();
             if (!t) return;
@@ -434,10 +463,50 @@
             ]
           };
 
+          const onDraftChange = (v) => {
+            if (/#Вся библиотека\s$/i.test(v)) {
+              this.setState({
+                draft: v.replace(/#Вся библиотека\s$/i, ''),
+                allLib: true
+              });
+              return;
+            }
+            this.setState({ draft: v });
+          };
+
+          const hashMenuProps = {
+            role: 'listbox',
+            ariaLabel: 'Добавить контекст',
+            className: 'home-hash-pop',
+            items: [
+              {
+                id: 'all-lib',
+                icon: 'sources',
+                title: 'Вся библиотека',
+                subtitle: 'Искать по всем источникам в этом чате',
+                onClick: () =>
+                  this.setState({
+                    allLib: true,
+                    draft: st.draft.replace(/(^|\s)#$/, '$1')
+                  })
+              },
+              {
+                id: 'kb-rag',
+                icon: 'database',
+                title: 'Курсовая по RAG',
+                subtitle: 'База знаний · 6 источников',
+                onClick: () =>
+                  this.setState({
+                    draft: st.draft.replace(/(^|\s)#$/, '$1#Курсовая по RAG ')
+                  })
+              }
+            ]
+          };
+
           const composerProps = {
             rows: 2,
             value: st.draft,
-            onChange: (v) => this.setState({ draft: v }),
+            onChange: onDraftChange,
             onKeyDown: (e) => {
               if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
@@ -462,7 +531,11 @@
                   'button',
                   {
                     type: 'button',
-                    onClick: () => this.setState({ whereOpen: !st.whereOpen }),
+                    onClick: () =>
+                      this.setState({
+                        whereOpen: !st.whereOpen,
+                        agentOpen: false
+                      }),
                     'aria-haspopup': 'listbox',
                     'aria-expanded': String(st.whereOpen),
                     className: 'composer-chip tip tip-t',
@@ -489,49 +562,76 @@
                           f.name[0]
                         ),
                         title: f.name,
-                        onClick: () => this.setState({ where: f.id, whereOpen: false })
+                        onClick: () =>
+                          this.setState({
+                            where: f.id,
+                            whereOpen: false
+                          })
                       }))
                     })
                   : null
               ),
-              h(
-                'button',
-                {
-                  key: 'src',
-                  type: 'button',
-                  className: 'composer-chip tip tip-t',
-                  'data-tip': 'Источники'
-                },
-                h(L.Icon, { name: 'sources', size: 'md', className: 'composer-book' }),
-                'Все источники',
-                h(L.Icon, { name: 'chevron-down', size: 'sm' })
-              )
+              st.allLib
+                ? h(
+                    L.Chip,
+                    {
+                      key: 'all-lib',
+                      variant: 'scope',
+                      onClose: () => this.setState({ allLib: false }),
+                      closeLabel: 'Убрать «Вся библиотека»',
+                      closeTip:
+                        st.where === 'none'
+                          ? 'Отключить поиск по библиотеке'
+                          : 'Вернуться к источникам папки',
+                      closeTipPos: 't'
+                    },
+                    'Вся библиотека'
+                  )
+                : null
             ],
             rightActions: [
               h(
-                'button',
-                {
-                  key: 'orch',
-                  type: 'button',
-                  className: 'composer-chip tip tip-t',
-                  'data-tip': 'Оркестратор'
-                },
-                h(L.Tile, { size: 'xs', tone: 'accent', 'aria-hidden': 'true' }, 'У'),
-                'Универсальный',
-                h(L.Icon, { name: 'chevron-down', size: 'sm' })
-              ),
-              h('span', { key: 'div', className: 'divider-v', 'aria-hidden': 'true' }),
-              h(
-                'button',
-                {
-                  key: 'model',
-                  type: 'button',
-                  className: 'composer-chip is-auto tip tip-t',
-                  'data-tip': 'Модель'
-                },
-                h(L.Icon, { name: 'quick-actions', size: 'md' }),
-                'Auto',
-                h(L.Icon, { name: 'chevron-down', size: 'sm' })
+                'span',
+                { key: 'agent', className: 'pop-anchor' },
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    onClick: () =>
+                      this.setState({
+                        agentOpen: !st.agentOpen,
+                        whereOpen: false
+                      }),
+                    'aria-haspopup': 'listbox',
+                    'aria-expanded': String(st.agentOpen),
+                    className: 'composer-chip tip tip-t',
+                    'data-tip': 'Агент'
+                  },
+                  h(L.Tile, { size: 'xs', tone: A.tone, 'aria-hidden': 'true' }, A.letter),
+                  A.name,
+                  h(L.Icon, { name: 'chevron-down', size: 'sm' })
+                ),
+                st.agentOpen
+                  ? h(L.Menu, {
+                      role: 'listbox',
+                      ariaLabel: 'Выбор агента',
+                      className: 'home-right-pop home-agent-pop',
+                      backdrop: true,
+                      onClose: () => this.setState({ agentOpen: false }),
+                      items: AGENTS.map((ag) => ({
+                        id: ag.id,
+                        role: 'option',
+                        selected: ag.id === st.agent,
+                        tile: h(
+                          L.Tile,
+                          { size: 'xs', tone: ag.tone, 'aria-hidden': 'true' },
+                          ag.letter
+                        ),
+                        title: ag.name,
+                        onClick: () => this.setState({ agent: ag.id, agentOpen: false })
+                      }))
+                    })
+                  : null
               ),
               h(L.IconButton, {
                 key: 'mic',
@@ -549,19 +649,23 @@
 
           const toastProps = {
             className: 'screen-toast',
-            actionLabel: this.undoFn ? 'Отменить' : undefined,
+            actionLabel: st.toastAction ? st.toastAction.label : undefined,
             onAction: () => {
-              const f = this.undoFn;
-              this.undoFn = null;
-              this.setState({ toast: null });
-              if (f) f();
+              const fn = st.toastAction && st.toastAction.fn;
+              this.setState({ toast: null, toastAction: null });
+              if (fn) fn();
             },
             children: st.toast || ''
           };
 
           return {
             onKey: (e) => {
-              if (e.key === 'Escape') this.setState({ whereOpen: false, acct: false });
+              if (e.key === 'Escape')
+                this.setState({
+                  whereOpen: false,
+                  agentOpen: false,
+                  acct: false
+                });
             },
             railProps,
             newsIconProps: { name: 'quick-actions', size: 'md', ariaHidden: 'true' },
@@ -574,6 +678,8 @@
               onClick: () => this.setState({ news: false })
             },
             composerProps,
+            hashOpen,
+            hashMenuProps,
             greet:
               hr < 6
                 ? 'Доброй ночи, Дмитрий'

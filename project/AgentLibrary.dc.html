@@ -281,32 +281,7 @@
             position: relative;
             display: inline-flex;
             align-items: center;
-            gap: var(--space-1\.5);
-          }
-          .lib-added-btn {
-            box-sizing: border-box;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: var(--space-1);
-            height: var(--seg-h);
-            padding: 0 var(--space-2\.5);
-            border-radius: var(--radius-pill);
-            border: 1px solid var(--line-strong);
-            background: var(--surface);
-            color: var(--success);
-            font: inherit;
-            font-size: var(--text-xs);
-            line-height: var(--leading-snug);
-            font-weight: var(--weight-medium);
-            cursor: pointer;
-          }
-          .lib-added-btn:hover {
-            background: var(--hover);
-          }
-          .lib-added-btn:focus-visible {
-            outline: var(--focus-ring) solid var(--accent);
-            outline-offset: var(--focus-ring);
+            gap: var(--space-2);
           }
           .lib-add-menu {
             position: absolute;
@@ -390,62 +365,6 @@
             height: var(--space-0\.5);
             border-radius: var(--radius-pill);
             background: var(--line-check);
-          }
-          .lib-upd-card {
-            padding: var(--space-3);
-            border: 1px solid var(--auto-border);
-            border-radius: var(--radius-lg);
-            background: var(--auto-surface);
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-2\.5);
-          }
-          .lib-upd-head {
-            display: flex;
-            align-items: center;
-            gap: var(--space-2);
-          }
-          .lib-upd-title {
-            flex: 1 1 0;
-            font-size: var(--text-base);
-            font-weight: var(--weight-semibold);
-            line-height: var(--leading-ui);
-            color: var(--ink);
-          }
-          .lib-upd-note {
-            font-size: var(--text-base);
-            line-height: var(--leading-relaxed);
-            color: var(--ink-body);
-          }
-          .lib-upd-actions {
-            display: flex;
-            align-items: center;
-            gap: var(--space-3);
-          }
-          .lib-upd-later {
-            box-sizing: border-box;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: var(--space-1);
-            height: var(--seg-h);
-            padding: 0 var(--space-2\.5);
-            border-radius: var(--radius-pill);
-            border: 1px solid transparent;
-            background: transparent;
-            color: var(--muted);
-            font: inherit;
-            font-size: var(--text-xs);
-            line-height: var(--leading-snug);
-            font-weight: var(--weight-medium);
-            cursor: pointer;
-          }
-          .lib-upd-later:hover {
-            background: var(--hover);
-          }
-          .lib-upd-later:focus-visible {
-            outline: var(--focus-ring) solid var(--accent);
-            outline-offset: var(--focus-ring);
           }
           .lib-tab-pane {
             display: flex;
@@ -794,22 +713,10 @@
                         dc-props="{{addBtnProps}}"
                       ></x-import></sc-if
                     ><sc-if value="{{add.added}}" hint-placeholder-val="{{ false }}"
-                      ><button
-                        type="button"
-                        onClick="{{add.toggle}}"
-                        aria-haspopup="menu"
-                        aria-expanded="{{add.open}}"
-                        class="tip tip-b lib-added-btn"
-                        data-tip="Добавить ещё куда-то"
-                      >
-                        <x-import
-                          component-from-global-scope="Luminescence.Icon"
-                          dc-props="{{checkIconProps}}"
-                        ></x-import
-                        >{{add.where}}<x-import
-                          component-from-global-scope="Luminescence.Icon"
-                          dc-props="{{chevronDownSmProps}}"
-                        ></x-import></button
+                      ><x-import
+                        component-from-global-scope="Luminescence.Button"
+                        dc-props="{{addedBtnProps}}"
+                      ></x-import
                       ><x-import
                         component-from-global-scope="Luminescence.Button"
                         dc-props="{{startChatBtnProps}}"
@@ -920,26 +827,22 @@
                 </div>
               </div>
               <sc-if value="{{upd.on}}" hint-placeholder-val="{{ false }}"
-                ><div class="lib-upd-card">
-                  <div class="lib-upd-head">
-                    <x-import
-                      component-from-global-scope="Luminescence.Icon"
-                      dc-props="{{updIconProps}}"
-                    ></x-import
-                    ><span class="lib-upd-title">{{upd.title}}</span>
-                  </div>
-                  <span class="lib-upd-note">{{upd.note}}</span>
-                  <div class="lib-upd-actions">
-                    <x-import
-                      component-from-global-scope="Luminescence.Button"
-                      dc-props="{{updGoBtnProps}}"
-                    ></x-import
-                    ><button type="button" onClick="{{upd.later}}" class="lib-upd-later">
-                      Не сейчас
-                    </button>
-                  </div>
-                </div></sc-if
-              >
+                ><section class="lib-sec">
+                  <h2 class="lib-sec-title">{{upd.title}}</h2>
+                  <div class="upd-callout is-surface">
+                    <p class="upd-callout-text">{{upd.note}}</p>
+                    <div class="upd-callout-acts">
+                      <x-import
+                        component-from-global-scope="Luminescence.Button"
+                        dc-props="{{updLaterBtnProps}}"
+                      ></x-import>
+                      <x-import
+                        component-from-global-scope="Luminescence.Button"
+                        dc-props="{{updGoBtnProps}}"
+                      ></x-import>
+                    </div>
+                  </div></section
+              ></sc-if>
               <x-import
                 component-from-global-scope="Luminescence.SegmentedControl"
                 dc-props="{{ltabsSegProps}}"
@@ -1087,7 +990,7 @@
                   </div>
                   <div class="lib-sec">
                     <div class="lib-sec-head">
-                      <h2 class="lib-sec-title">Инструменты</h2>
+                      <h2 class="lib-sec-title">Права и инструменты</h2>
                       <span class="lib-sec-count">{{pv.toolsN}}</span>
                     </div>
                     <div class="lib-spec-card">
@@ -1178,49 +1081,49 @@
         ['Предметные', ['Право', 'Экономика', 'Медицина']],
         ['Прочее', ['Карьера', 'Общие']]];
       const TOP = 5;
-      const TN = { search: 'Поиск по источникам', globe: 'Веб-поиск', folder: 'Чтение документов папки', edit: 'Правка документов', code: 'Выполнение кода', ask: 'Вопрос пользователю' };
+      const TN = { search: 'Поиск по источникам', web: 'Поиск в интернете', edit: 'Правка документов', create: 'Создание документов', del: 'Удаление документов', code: 'Выполнение кода и расчётов' };
       const LIB = [
-        { id: 'l1', tab: 'tpl', name: 'Научный руководитель', cat: 'Исследование', h: 1, author: 'Luminescence', official: true, copies: 4820, date: 20, model: 'Auto', depth: 'Высокая', tools: ['search', 'folder', 'ask'],
+        { id: 'l1', tab: 'tpl', name: 'Научный руководитель', cat: 'Исследование', h: 1, author: 'Luminescence', official: true, copies: 4820, date: 20, model: 'Auto', depth: 'Гибкая', tools: ['search', 'edit', 'create'],
           desc: 'Смотрит на работу целиком: структура, логика глав, соответствие темы и выводов. Даёт замечания, как на консультации, — по пунктам и с приоритетом.',
           starters: ['Оцени структуру моей курсовой', 'Что слабее всего во второй главе?', 'Сформулируй замечания к введению'],
           prompt: 'Ты — научный руководитель студента. Твоя задача — помочь довести работу до защиты, а не написать её за студента.\n\n1. Сначала оцени структуру: соответствие темы, цели, задач и выводов.\n2. Замечания давай списком, от важных к мелким, с указанием главы и абзаца.\n3. Не переписывай текст целиком — предлагай, что и почему изменить.\n4. Опирайся на источники папки и методичку кафедры, если она подключена.' },
-        { id: 'l2', tab: 'tpl', name: 'Исследователь литературы', cat: 'Исследование', h: 0, author: 'Luminescence', official: true, copies: 6110, date: 18, model: 'Auto', depth: 'Средняя', tools: ['search', 'globe', 'folder', 'ask'],
+        { id: 'l2', tab: 'tpl', name: 'Исследователь литературы', cat: 'Исследование', h: 0, author: 'Luminescence', official: true, copies: 6110, date: 18, model: 'Auto', depth: 'Гибкая', tools: ['search', 'web', 'create'],
           desc: 'Находит и сравнивает работы по теме, собирает обзор с цитатами и страницами, оформляет список литературы по ГОСТ.',
           starters: ['Собери обзор по RAG в образовании', 'Сравни три подхода из моих источников', 'Чего не хватает в списке литературы?'],
           prompt: 'Ты помогаешь с обзором литературы. Каждое утверждение подкрепляй ссылкой на источник и страницу.\n\nЕсли источников папки не хватает, предложи, что найти, и ищи в вебе только с разрешения пользователя. Список литературы — по ГОСТ Р 7.0.100-2018.' },
-        { id: 'l3', tab: 'tpl', name: 'Консультант по статистике', cat: 'Данные и код', h: 2, author: 'Luminescence', official: true, copies: 2390, date: 15, model: 'Claude Sonnet 5.5', depth: 'Высокая', tools: ['search', 'code', 'ask'],
+        { id: 'l3', tab: 'tpl', name: 'Консультант по статистике', cat: 'Данные и код', h: 2, author: 'Luminescence', official: true, copies: 2390, date: 15, model: 'Claude Sonnet 5.5', depth: 'Высокая', tools: ['search', 'code'],
           desc: 'Помогает выбрать метод, проверить допущения и правильно описать результаты. Считает в Python и объясняет каждый шаг.',
           starters: ['Какой тест подойдёт для моих данных?', 'Проверь допущения регрессии', 'Опиши результаты для главы 3'], prompt: 'Ты — консультант по статистике. Сначала уточни дизайн исследования и тип данных, затем предлагай метод и объясняй, почему он подходит.' },
-        { id: 'l4', tab: 'tpl', name: 'Аннотатор', cat: 'Учёба', h: 3, author: 'Luminescence', official: true, copies: 3150, date: 12, model: 'Auto', depth: 'Низкая', tools: ['search', 'folder'],
+        { id: 'l4', tab: 'tpl', name: 'Аннотатор', cat: 'Учёба', h: 3, author: 'Luminescence', official: true, copies: 3150, date: 12, model: 'Auto', depth: 'Гибкая', tools: ['search', 'create'],
           desc: 'Делает конспекты и выжимки статей: тезисы, метод, результаты, ограничения. Удобно для карточек к литобзору.', starters: ['Сделай выжимку этой статьи', 'Тезисы по главе 2 учебника', 'Карточки для повторения'], prompt: 'Делай выжимки по схеме: тезис, метод, результаты, ограничения. Не больше 150 слов на источник.' },
-        { id: 'l5', tab: 'tpl', name: 'Помощник по общим вопросам', cat: 'Учёба', h: 7, author: 'Luminescence', official: true, copies: 9870, date: 10, model: 'Auto', depth: 'Средняя', tools: ['search', 'globe', 'ask'],
+        { id: 'l5', tab: 'tpl', name: 'Помощник по общим вопросам', cat: 'Учёба', h: 7, author: 'Luminescence', official: true, copies: 9870, date: 10, model: 'Auto', depth: 'Гибкая', tools: ['search', 'web'],
           desc: 'Универсальный помощник: отвечает по источникам и вебу, помогает разобраться в теме и спланировать работу.', starters: ['Объясни, что такое эмбеддинги', 'Составь план на неделю', 'Помоги разобраться в задании'], prompt: 'Отвечай по источникам, а если их нет — по вебу, и всегда показывай, откуда информация.' },
-        { id: 'l6', tab: 'com', name: 'Рецензент ВАК', cat: 'Проверка', h: 4, author: 'Ирина Соколова', copies: 1240, date: 22, model: 'Auto', depth: 'Высокая', tools: ['search', 'folder'], prompt: 'Читай статью как рецензент журнала из перечня ВАК: актуальность, новизна, методология, выводы. Замечания давай списком, от главного к мелкому, и к каждому предлагай, как исправить.',
+        { id: 'l6', tab: 'com', name: 'Рецензент ВАК', cat: 'Проверка', h: 4, author: 'Ирина Соколова', copies: 1240, date: 22, model: 'Auto', depth: 'Гибкая', tools: ['search', 'edit'], prompt: 'Читай статью как рецензент журнала из перечня ВАК: актуальность, новизна, методология, выводы. Замечания давай списком, от главного к мелкому, и к каждому предлагай, как исправить.',
           desc: 'Читает статью глазами рецензента журнала из перечня ВАК: новизна, методология, оформление. Выдаёт рецензию по форме журнала.', starters: ['Отрецензируй мою статью', 'Насколько сильна новизна?', 'Что спросит рецензент?'] },
-        { id: 'l7', tab: 'com', name: 'Редактор научного стиля', cat: 'Письмо', h: 5, author: 'Мария Петрова', copies: 870, date: 25, model: 'Claude Sonnet 5.5', depth: 'Средняя', tools: ['folder', 'edit'],
+        { id: 'l7', tab: 'com', name: 'Редактор научного стиля', cat: 'Письмо', h: 5, author: 'Мария Петрова', copies: 870, date: 25, model: 'Claude Sonnet 5.5', depth: 'Средняя', tools: ['search', 'edit'],
           desc: 'Убирает канцелярит и воду, выравнивает терминологию, сохраняя академический тон. Правит прямо в документе с подсветкой.', starters: ['Отредактируй введение', 'Найди повторы терминов', 'Сделай текст короче на 20%'], prompt: 'Редактируй научный текст: убирай канцелярит и повторы, сохраняй термины и академический тон. Правки вноси в документ, каждую — с причиной.' },
-        { id: 'l8', tab: 'com', name: 'Тренер по защите', cat: 'Учёба', h: 6, author: 'Алексей Ким', copies: 1530, date: 27, model: 'Auto', depth: 'Средняя', tools: ['search', 'folder', 'ask'],
+        { id: 'l8', tab: 'com', name: 'Тренер по защите', cat: 'Учёба', h: 6, author: 'Алексей Ким', copies: 1530, date: 27, model: 'Auto', depth: 'Гибкая', tools: ['search'],
           desc: 'Задаёт вопросы как комиссия, оценивает ответы и подсказывает, где слабо. Готовит речь на 7 минут.', starters: ['Устрой пробную защиту', 'Какие вопросы задаст комиссия?', 'Сократи речь до 7 минут'], prompt: 'Играй роль комиссии на защите. Задавай по одному вопросу, жди ответа, затем коротко оценивай и переходи к следующему.' },
-        { id: 'l9', tab: 'com', name: 'Помощник по pandas', cat: 'Данные и код', h: 1, author: 'Data Club ВШЭ', copies: 640, date: 16, model: 'Claude Sonnet 5.5', depth: 'Средняя', tools: ['code', 'folder'], prompt: 'Помогай с анализом данных в pandas: сначала покажи, как выглядят данные, потом предлагай код по шагам и объясняй каждый шаг. Не придумывай столбцы, которых нет.',
+        { id: 'l9', tab: 'com', name: 'Помощник по pandas', cat: 'Данные и код', h: 1, author: 'Data Club ВШЭ', copies: 640, date: 16, model: 'Claude Sonnet 5.5', depth: 'Средняя', tools: ['search', 'code', 'create'], prompt: 'Помогай с анализом данных в pandas: сначала покажи, как выглядят данные, потом предлагай код по шагам и объясняй каждый шаг. Не придумывай столбцы, которых нет.',
           desc: 'Чистит и анализирует таблицы, строит графики для курсовой, объясняет код построчно.', starters: ['Почисти мой датасет', 'Построй график распределения', 'Объясни этот код'] },
-        { id: 'l10', tab: 'com', name: 'Антиплагиат-консультант', cat: 'Проверка', h: 7, author: 'Ирина Соколова', copies: 2210, date: 26, model: 'Auto', depth: 'Средняя', tools: ['search', 'folder'],
+        { id: 'l10', tab: 'com', name: 'Антиплагиат-консультант', cat: 'Проверка', h: 7, author: 'Ирина Соколова', copies: 2210, date: 26, model: 'Auto', depth: 'Гибкая', tools: ['search', 'edit'],
           desc: 'Находит места, слишком близкие к источникам, и помогает переписать их своими словами с корректными ссылками.', starters: ['Где текст близок к источникам?', 'Перепиши абзац своими словами', 'Проверь оформление цитат'], prompt: 'Сравнивай текст пользователя с источниками папки. Отмечай близкие фрагменты и предлагай пересказ с правильной ссылкой.' },
-        { id: 'l11', tab: 'mine', name: 'Научный руководитель', cat: 'Исследование', h: 1, author: 'Вы', mine: true, copies: 34, date: 21, model: 'Auto', depth: 'Высокая', tools: ['search', 'folder', 'ask'],
+        { id: 'l11', tab: 'mine', name: 'Научный руководитель', cat: 'Исследование', h: 1, author: 'Вы', mine: true, copies: 34, date: 21, model: 'Auto', depth: 'Гибкая', tools: ['search', 'edit', 'create'],
           desc: 'Моя версия шаблона: строже к методологии и всегда сверяется с методичкой кафедры.', starters: ['Проверь главу 2 по методичке', 'Замечания к выводам', 'Что спросят на предзащите?'], prompt: 'Ты — научный руководитель. Сверяй каждую главу с методичкой кафедры и указывай пункт.' },
-        { id: 'l12', tab: 'mine', name: 'Корректор по ГОСТ', cat: 'Письмо', h: 6, author: 'Вы', mine: true, copies: 112, date: 19, model: 'Auto', depth: 'Низкая', tools: ['search', 'folder', 'edit'],
+        { id: 'l12', tab: 'mine', name: 'Корректор по ГОСТ', cat: 'Письмо', h: 6, author: 'Вы', mine: true, copies: 112, date: 19, model: 'Auto', depth: 'Гибкая', tools: ['search', 'edit'],
           desc: 'Проверяет оформление ссылок, таблиц и списка литературы по ГОСТ Р 7.0.100-2018 и правит документ.', starters: ['Проверь список литературы', 'Оформи подписи таблиц', 'Найди ошибки в ссылках'], prompt: 'Проверяй оформление по ГОСТ Р 7.0.100-2018. Каждую ошибку показывай с исправленным вариантом.' }
       ,
-        { id: 'l13', tab: 'tpl', name: 'Переводчик научных текстов', cat: 'Перевод', h: 2, author: 'Luminescence', official: true, copies: 2870, date: 14, model: 'Auto', depth: 'Средняя', tools: ['search', 'folder', 'edit'],
+        { id: 'l13', tab: 'tpl', name: 'Переводчик научных текстов', cat: 'Перевод', h: 2, author: 'Luminescence', official: true, copies: 2870, date: 14, model: 'Auto', depth: 'Гибкая', tools: ['search', 'edit'],
           desc: 'Переводит статьи с английского и обратно, держит единый глоссарий терминов папки.', starters: ['Переведи аннотацию', 'Составь глоссарий', 'Проверь мой перевод'], prompt: 'Переводи научный текст точно, сохраняя термины из глоссария папки. Сомнительные места помечай.' },
-        { id: 'l14', tab: 'com', name: 'Юрист по договорам', cat: 'Право', h: 4, author: 'Юрклиника МГУ', copies: 980, date: 24, model: 'Claude Sonnet 5.5', depth: 'Высокая', tools: ['search', 'folder', 'ask'],
+        { id: 'l14', tab: 'com', name: 'Юрист по договорам', cat: 'Право', h: 4, author: 'Юрклиника МГУ', copies: 980, date: 24, model: 'Claude Sonnet 5.5', depth: 'Высокая', tools: ['search', 'edit'],
           desc: 'Разбирает договор по пунктам, находит риски и объясняет простыми словами со ссылками на статьи ГК РФ.', starters: ['Найди риски в договоре', 'Объясни пункт 4.2', 'Сравни две редакции'] , prompt: 'Разбирай договор по пунктам. Для каждого риска — ссылка на норму и вариант формулировки.' },
-        { id: 'l15', tab: 'com', name: 'Экономист-аналитик', cat: 'Экономика', h: 3, author: 'Пётр Орлов', copies: 520, date: 23, model: 'Auto', depth: 'Высокая', tools: ['search', 'globe', 'code'],
+        { id: 'l15', tab: 'com', name: 'Экономист-аналитик', cat: 'Экономика', h: 3, author: 'Пётр Орлов', copies: 520, date: 23, model: 'Auto', depth: 'Гибкая', tools: ['search', 'web', 'code'],
           desc: 'Считает показатели по отчётности, строит модели и объясняет выводы для курсовой по экономике.', starters: ['Посчитай рентабельность', 'Построй регрессию', 'Объясни выводы'], prompt: 'Помогай с курсовой по экономике: считай показатели по отчётности, строй модели и объясняй выводы простыми словами. Формулы показывай, данные не придумывай.' },
-        { id: 'l16', tab: 'com', name: 'Мастер презентаций', cat: 'Презентации', h: 5, author: 'Анна Белова', copies: 1760, date: 28, model: 'Auto', depth: 'Низкая', tools: ['folder', 'edit'],
+        { id: 'l16', tab: 'com', name: 'Мастер презентаций', cat: 'Презентации', h: 5, author: 'Анна Белова', copies: 1760, date: 28, model: 'Auto', depth: 'Гибкая', tools: ['search', 'edit', 'create'],
           desc: 'Превращает главу в план слайдов: заголовки, тезисы и что показать на каждом слайде.', starters: ['Сделай план на 10 слайдов', 'Сократи тезисы', 'Что вынести в график?'], prompt: 'Делай план презентации: по слайду — заголовок, до трёх тезисов и подсказка, что показать.' },
-        { id: 'l17', tab: 'com', name: 'Код-ревьюер', cat: 'Программирование', h: 1, author: 'Data Club ВШЭ', copies: 730, date: 17, model: 'Claude Sonnet 5.5', depth: 'Высокая', tools: ['code', 'folder'],
+        { id: 'l17', tab: 'com', name: 'Код-ревьюер', cat: 'Программирование', h: 1, author: 'Data Club ВШЭ', copies: 730, date: 17, model: 'Claude Sonnet 5.5', depth: 'Высокая', tools: ['search', 'code'],
           desc: 'Смотрит код лабораторной, находит ошибки и плохие места и объясняет, как исправить.', starters: ['Проверь мой код', 'Почему падает тест?', 'Как упростить функцию?'], prompt: 'Делай ревью кода: ошибки, стиль, сложность. Каждое замечание — с исправлением.' },
-        { id: 'l18', tab: 'com', name: 'Карьерный консультант', cat: 'Карьера', h: 7, author: 'Центр карьеры', copies: 1120, date: 21, model: 'Auto', depth: 'Средняя', tools: ['globe', 'ask'],
+        { id: 'l18', tab: 'com', name: 'Карьерный консультант', cat: 'Карьера', h: 7, author: 'Центр карьеры', copies: 1120, date: 21, model: 'Auto', depth: 'Гибкая', tools: ['web', 'edit'],
           desc: 'Помогает с резюме и сопроводительным письмом под вакансию, готовит к собеседованию.', starters: ['Улучши моё резюме', 'Напиши сопроводительное', 'Проведи пробное интервью'], prompt: 'Помогай с резюме и откликами. Сначала спроси вакансию, затем предлагай правки по пунктам.' }
       ];
       const TABS = [['tpl', 'Шаблоны'], ['com', 'Сообщество'], ['mine', 'Мои']];
@@ -1268,43 +1171,54 @@
 
       // Изменения новой версии «Научного руководителя» (демо). def — отмечено ли по умолчанию.
       // «Что нового» пишет автор при обновлении публикации — одна заметка на версию
-      const UPD_NOTE = { by: 'Luminescence · 3 нояб.', t: 'Выводы теперь сверяются с задачами из введения. Агент может создавать документы, но сначала спросит. Приложены требования к ВКР.' };
-      const UPD_DEMO = [
-        { k: 'instr', t: 'Инструкция', what: '', conflict: true,
-          diff: [['', 'Ты — научный руководитель студента. Помогай довести работу до защиты, а не пиши её за студента.'],
-            ['del', 'Сначала оцени структуру: тема, цель, задачи и выводы должны совпадать.'],
-            ['add', 'Сначала сверь выводы с задачами из введения: у каждой задачи — свой вывод. Если вывода нет, назови задачу.'],
-            ['', 'Замечания давай по пунктам и с приоритетом.']] },
-        { k: 'perm', t: 'Права', what: 'Новое право «Создание документов»', from: 'Нельзя', to: 'Спросит', def: true },
-        { k: 'model', t: 'Модель', what: 'Глубина рассуждений', from: 'Средняя', to: 'Гибкая', def: true },
-        { k: 'know', t: 'Знания', what: 'Автор приложил область «Требования к ВКР»', from: 'нет', to: '4 док.', def: true },
-        { k: 'desc', t: 'Описание', what: '«Ведёт курсовую или ВКР целиком и зовёт нужных агентов»', def: true }
-      ];
+      const UPD_NOTE = { by: 'Luminescence · 3 нояб.', t: 'Выводы теперь сверяются с задачами из введения. Добавлены актуальные материалы по RAG и обновлён ГОСТ.' };
+      const UPD_DEMO = {
+        instr: { t: 'Инструкция', badge: 'Изменена', def: true },
+        perms: {
+          t: 'Права',
+          def: true,
+          items: [
+            { name: 'Создание документов', from: 'Запретить', to: 'Спрашивать' },
+            { name: 'Выполнение кода и расчётов', from: 'Запретить', to: 'Спрашивать' }
+          ]
+        },
+        know: [
+          { id: 'k1', l: 'Курсовая по RAG', isBase: true, badge: '+4 док.', removed: false, tags: ['#препринт'], def: true },
+          { id: 'k2', l: 'ГОСТ Р 7.0.100-2018.pdf', isBase: false, ext: 'PDF', tone: 'pdf', meta: 'PDF · #гост', badge: 'Обновлён', removed: false, tags: ['#гост'], def: true },
+          { id: 'k3', l: 'Черновик 2023.pdf', isBase: false, ext: 'PDF', tone: 'pdf', meta: '', badge: '−1 док.', removed: true, tags: ['#препринт'], def: true }
+        ]
+      };
       function updModal(host, o) {
-        const st = host.state, U = st.um, changes = UPD_DEMO;
-        const defPick = () => Object.fromEntries(changes.map((c) => [c.k, c.conflict ? !o.edited : !!c.def]));
-        const pick = U ? U.pick : defPick(), open = U ? (U.open || {}) : {};
-        const set = (p) => host.setState({ um: { ...host.state.um, ...p } });
-        const n = changes.filter((c) => pick[c.k]).length, total = changes.length, allOn = n === total;
-        const rows = changes.map((c) => { const on = !!pick[c.k], conflict = !!c.conflict && o.edited, isOpen = !!open[c.k];
-          return { t: c.t, what: c.what, hasWhat: !!c.what, on, rowBg: on ? 'var(--surface)' : 'var(--bg)', cbCls: 'checkbox' + (on ? ' is-on' : ''),
-            toggle: () => set({ pick: { ...pick, [c.k]: !on } }),
-            hasFromTo: !!c.from, from: c.from || '', to: c.to || '',
-            hasDiff: !!c.diff, open: isOpen, expandL: isOpen ? 'Скрыть' : 'Что изменилось', expand: () => set({ open: { ...open, [c.k]: !isOpen } }),
-            warn: conflict && on, warnText: 'Вы меняли инструкцию — ваши правки заменятся',
-            keep: conflict && !on, keepText: 'Останется ваша инструкция' }; });
+        const st = host.state, U = st.um;
+        const defKnow = () => Object.fromEntries(UPD_DEMO.know.map((k) => [k.id, !!k.def]));
+        const defState = () => ({ instr: true, perms: true, know: defKnow(), tag: null });
+        const cur = U || defState();
+        const set = (p) => host.setState({ um: { ...cur, ...p } });
+        const activeTag = cur.tag || null;
+        const tags = [];
+        UPD_DEMO.know.forEach((k) => { (k.tags || []).forEach((t) => { if (!tags.includes(t)) tags.push(t); }); });
+        const knowMap = cur.know || defKnow();
+        const knowRows = UPD_DEMO.know
+          .filter((k) => !activeTag || (k.tags || []).includes(activeTag))
+          .map((k) => ({ ...k, on: !!knowMap[k.id], toggle: () => set({ know: { ...knowMap, [k.id]: !knowMap[k.id] } }) }));
+        const total = 2 + UPD_DEMO.know.length;
+        const pickedCount = (cur.instr ? 1 : 0) + (cur.perms ? 1 : 0) + UPD_DEMO.know.filter((k) => knowMap[k.id]).length;
         return { umOpen: !!U, um: {
-          title: 'Обновить «' + o.name + '»', sub: 'Новая версия от ' + UPD_NOTE.by, note: UPD_NOTE.t, noteBy: UPD_NOTE.by, rows, total: String(total), allLabel: allOn ? 'Снять все' : 'Выбрать все',
-          all: () => set({ pick: Object.fromEntries(changes.map((c) => [c.k, !allOn])) }),
-          cant: false, op: 1, goLabel: 'Обновить',
+          title: 'Обновить «' + o.name + '»', sub: 'Новая версия от ' + UPD_NOTE.by, note: UPD_NOTE.t, noteBy: UPD_NOTE.by,
+          instrOn: !!cur.instr, toggleInstr: () => set({ instr: !cur.instr }), instrBadge: UPD_DEMO.instr.badge,
+          permsOn: !!cur.perms, togglePerms: () => set({ perms: !cur.perms }), perms: UPD_DEMO.perms.items,
+          tags, activeTag, setTag: (t) => set({ tag: activeTag === t ? null : t }), clearTag: () => set({ tag: null }),
+          selectAllKnow: () => { const next = { ...knowMap }; knowRows.forEach((k) => { next[k.id] = true; }); set({ know: next }); },
+          knowRows,
+          cant: false, goLabel: 'Обновить',
           close: () => host.setState({ um: null }),
-          go: () => { host.setState({ um: null }); o.onApply(total, total); },
-          start: () => host.setState({ um: { pick: defPick(), open: {} } }) } };
+          go: () => { host.setState({ um: null }); o.onApply(pickedCount, total); },
+          start: () => host.setState({ um: defState() }) } };
       }
 
       // Агенты в библиотеке носят знак (общая модель иконки)
       const LIB_G = { l1: 'cap', l2: 'book', l3: 'chart', l4: 'pen', l5: 'sparkle', l6: 'target', l7: 'pen', l8: 'talk', l9: 'code', l10: 'shield', l11: 'cap', l12: 'shield', l13: 'lang', l14: 'law', l15: 'chart', l16: 'star', l17: 'code', l18: 'rocket' };
-      const LIB_KNOW = { l2: ['Обзоры RAG', 6], l6: ['Требования ВАК', 3], l12: ['ГОСТ Р 7.0.100', 2] };
+      const LIB_KNOW = { l2: ['Курсовая по RAG', 6], l6: ['Оформление по ГОСТ', 3], l12: ['Оформление по ГОСТ', 2] };
       const FOLDERS = [['ml', 'ML-курсовая', 'М', 0, 14], ['dp', 'Диплом', 'Д', 2, 31], ['st', 'Статьи', 'С', 6, 9]];
 
       class Component extends DCLogic {
@@ -1346,7 +1260,7 @@
             'var(--hover)': 'tone-neutral',
             'var(--fill)': 'tone-neutral',
           };
-          const TOOL_ICON_MAP = { search: 'search', globe: 'globe', folder: 'folder', edit: 'pencil', code: 'code', ask: 'chat' };
+          const TOOL_ICON_MAP = { search: 'search', web: 'globe', edit: 'pencil', create: 'file-text', del: 'trash-2', code: 'code' };
           const cards = items.map((x) => {
             const ic = iconVals({ k: 'glyph', g: LIB_G[x.id] || 'star', h: x.h }, x.name);
             const tone = TONE_MAP[ic.tint] || 'tone-neutral';
@@ -1395,8 +1309,8 @@
           const KN = P ? LIB_KNOW[P.id] : null;
           const pv = P ? { ic: iconVals({ k: 'glyph', g: LIB_G[P.id] || 'star', h: P.h }, P.name),
             getInstr: 'Открыта — сможете поменять у себя',
-            getRights: 'Как у автора, по умолчанию. Поиск — сам, правка документов — спросит; поменяете у себя',
-            getKnow: KN ? 'Автор приложил «' + KN[0] + '» · ' + KN[1] + ' док. Плюс документы папки, куда добавите' : 'Автор ничего не приложил: агент работает с документами папки, куда добавите',
+            getRights: 'Как у автора, по умолчанию. Поиск и правка (через дифф) — всегда, интернет и создание — спрашивать; поменяете у себя',
+            getKnow: KN ? 'Автор приложил базу знаний «' + KN[0] + '» · ' + KN[1] + ' док. Плюс документы и базы знаний папки, куда добавите' : 'Автор ничего не приложил: агент работает с документами и базами знаний папки, куда добавите',
             name: P.name, init: P.name[0], hue: HUES[P.h][0], tint: HUES[P.h][1], author: P.author, official: !!P.official, cat: P.cat, copies: fmt(P.copies) + ' ' + word(P.copies), desc: P.desc,
             starters: P.starters.map((t) => ({ t, go: () => { this.setState({ pv: null }); this.flash('Новый чат с «' + P.name + '» · «' + t + '»'); } })),
             showPrompt: !P.hidden, hidden: !!P.hidden, prompt: P.prompt || '',
@@ -1515,7 +1429,7 @@
           const openEditor = () => { this.setState({ pv: null }); this.flash('Откроется страница вашего агента'); };
 
           const pageState = (() => {
-            if (!P) return { add: {}, upd: {}, umOpen: false, addBtnProps: {}, startChatBtnProps: {}, tryItBtnProps: {}, updGoBtnProps: {}, umDialogProps: {} };
+            if (!P) return { add: {}, upd: {}, umOpen: false, addBtnProps: {}, startChatBtnProps: {}, tryItBtnProps: {}, updGoBtnProps: {}, updLaterBtnProps: {}, umDialogProps: {} };
             const A = AD[P.id], cv = curV(P), F = (k) => FOLDERS.find((f) => f[0] === k);
             const whereL = (w) => w === 'mine' ? 'Мои агенты' : F(w)[1];
             const put = (w) => { this.setState({ addOpen: false, added: { ...AD, [P.id]: { where: w, ver: cv } } });
@@ -1536,10 +1450,17 @@
               title: UM.um.title,
               subtitle: UM.um.sub,
               onClose: UM.um.close,
-              footer: [
-                h(L.Button, { key: 'cancel', variant: 'line', onClick: UM.um.close }, 'Отмена'),
-                h(L.Button, { key: 'go', variant: 'fill', onClick: UM.um.go }, UM.um.goLabel)
-              ],
+              footer: h(
+                R.Fragment,
+                null,
+                h('span', { className: 'publish-ft-note' }, h(L.Icon, { name: 'lock', size: 'sm', ariaHidden: 'true' }), ' Память, папки и чаты не изменятся'),
+                h(
+                  'span',
+                  { className: 'publish-ft-acts' },
+                  h(L.Button, { variant: 'line', onClick: UM.um.close }, 'Отмена'),
+                  h(L.Button, { variant: 'fill', onClick: UM.um.go }, UM.um.goLabel)
+                )
+              ),
               children: h(
                 'div',
                 { className: 'publish-pad' },
@@ -1554,62 +1475,39 @@
                     h(
                       'div',
                       { className: 'dialog-upd-row' },
-                      h(
-                        'div',
-                        { className: 'dialog-upd-main' },
-                        h('div', { className: 'publish-upd-title' }, 'Инструкция'),
-                        h('div', { className: 'dialog-sub' }, 'Сверка выводов с задачами из введения')
-                      )
+                      h('div', { className: 'dialog-upd-main' }, h('div', { className: 'publish-upd-title' }, 'Инструкция')),
+                      h('span', { className: 'publish-pills' }, h('span', { className: 'publish-pill' }, 'Изменена'))
                     ),
                     h(
                       'div',
                       { className: 'dialog-upd-row' },
-                      h(
-                        'div',
-                        { className: 'dialog-upd-main' },
-                        h('div', { className: 'publish-upd-title' }, 'Права'),
-                        h('div', { className: 'dialog-sub' }, 'Создание документов')
-                      ),
-                      h(
-                        'span',
-                        { className: 'publish-pills' },
-                        h('span', { className: 'publish-pill' }, 'Нельзя'),
-                        h(L.Icon, { name: 'arrow-right', size: 'sm', ariaHidden: 'true' }),
-                        h('span', { className: 'publish-pill is-new' }, 'Спросит')
-                      )
+                      h('div', { className: 'dialog-upd-main' }, h('div', { className: 'publish-upd-title' }, 'Права')),
+                      h('span', { className: 'publish-pills' }, h('span', { className: 'publish-pill' }, 'Изменены'))
                     ),
                     h(
                       'div',
                       { className: 'dialog-upd-row' },
-                      h(
-                        'div',
-                        { className: 'dialog-upd-main' },
-                        h('div', { className: 'publish-upd-title' }, 'Знания'),
-                        h('div', { className: 'dialog-sub' }, 'Требования к ВКР')
-                      ),
-                      h('span', { className: 'publish-pills' }, h('span', { className: 'publish-pill is-new' }, '+4 док.'))
+                      h('div', { className: 'dialog-upd-main' }, h('div', { className: 'publish-upd-title' }, 'Источники')),
+                      h('span', { className: 'publish-pills' }, h('span', { className: 'publish-pill' }, 'Обновлены'))
                     )
                   )
-                ),
-                h(
-                  'span',
-                  { className: 'publish-ft-note' },
-                  h(L.Icon, { name: 'lock', size: 'sm', ariaHidden: 'true' }),
-                  'Память, папки и ваши чаты не меняются'
                 )
               )
             };
+            const updLaterFn = () => this.setState({ updLater: { ...(st.updLater || {}), [P.id]: true } });
             return { ...UM,
               add: addObj,
               addBtnProps: { variant: 'fill', icon: 'plus', ariaHaspopup: 'menu', ariaExpanded: String(addObj.open), onClick: addObj.toggle, children: ['Добавить', h(L.Icon, { key: 'ch', name: 'chevron-down', size: 'sm', ariaHidden: 'true' })] },
+              addedBtnProps: { variant: 'line', className: 'tip tip-b', 'data-tip': 'Добавить ещё куда-то', ariaHaspopup: 'menu', ariaExpanded: String(addObj.open), onClick: addObj.toggle, children: [h(L.Icon, { key: 'ck', name: 'check', size: 'sm', style: { color: 'var(--success)' }, ariaHidden: 'true' }), addObj.where, h(L.Icon, { key: 'ch', name: 'chevron-down', size: 'sm', ariaHidden: 'true' })] },
               startChatBtnProps: { variant: 'fill', icon: 'chat', onClick: addObj.chat, children: 'Начать чат' },
               tryItBtnProps: { icon: 'chat', label: 'Попробовать в чате без папки', tip: 'Попробовать в чате без папки', tipPos: 'b', onClick: addObj.tryIt },
               upd: { on: behind, title: 'Вышла новая версия', edited: !!(A && A.edited),
                 note: UPD_NOTE.t,
                 goLabel: 'Обновить',
                 go: UM.um.start,
-                later: () => this.setState({ updLater: { ...(st.updLater || {}), [P.id]: true } }) },
+                later: updLaterFn },
               updGoBtnProps: { variant: 'fill', onClick: UM.um.start, children: 'Обновить' },
+              updLaterBtnProps: { variant: 'quiet', onClick: updLaterFn, children: 'Не сейчас' },
               umDialogProps
             };
           })();
@@ -1638,7 +1536,7 @@
             autoSparkleProps: { name: 'quick-actions', size: 'md', ariaHidden: 'true' },
             specInstrTileProps: { size: 'md', tone: 'rail', icon: 'file-text' },
             specRightsTileProps: { size: 'md', tone: 'rail', icon: 'sliders-horizontal' },
-            specKnowTileProps: { size: 'md', tone: 'rail', icon: 'sources' },
+            specKnowTileProps: { size: 'md', tone: 'rail', icon: 'database' },
             copyLinkBtnProps: { icon: 'link', label: 'Скопировать ссылку', tip: 'Скопировать ссылку', tipPos: 'b', onClick: copyLink },
             openEditorBtnProps: { icon: 'pencil', label: 'Открыть вашего агента', tip: 'Открыть вашего агента', tipPos: 'b', onClick: openEditor },
             tabsSegProps: {

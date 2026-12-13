@@ -94,6 +94,14 @@
                 paramsOpen: false,
                 params: [],
               }),
+              h(L.Panel.Knowledge, {
+                title: "Базы знаний папки",
+                folderDocs: true,
+                sources: [
+                  { isBase: true, label: "Курсовая по RAG", meta: "14" },
+                  { isBase: true, label: "Оформление по ГОСТ", meta: "9" },
+                ],
+              }),
             ),
           ),
           "folder-chat": h(
@@ -180,6 +188,7 @@
               ),
             ),
             h(L.Composer, {
+              compact: true,
               rows: 2,
               placeholder: "Сообщение в чат папки",
               inputAriaLabel: "Сообщение в чат папки",
@@ -189,19 +198,21 @@
                   { key: "attach", size: "sm", label: "Прикрепить" },
                   h(L.Icon, { name: "paperclip", size: 16 }),
                 ),
+              ],
+              rightActions: [
                 h(
                   "button",
-                  { key: "src", className: "composer-chip is-muted", type: "button" },
-                  h(L.Icon, { name: "sources", size: 16 }),
-                  "Все источники",
+                  { key: "agent", className: "composer-chip panel-lead-chip", type: "button" },
+                  h(L.Tile, { size: "xs", tone: "accent" }, "Н"),
+                  h("span", { className: "truncate" }, "Научный руководитель"),
+                  h(L.Icon, { name: "chevron-down", size: 12 }),
                 ),
+                h(L.IconButton, {
+                  key: "mic",
+                  icon: "mic",
+                  label: "Голосовой ввод",
+                }),
               ],
-              rightActions: h(
-                "button",
-                { className: "composer-chip", type: "button" },
-                "Sonnet 5.5",
-                h(L.Icon, { name: "chevron-down", size: 12 }),
-              ),
               onSend: function () {},
             }),
           ),
