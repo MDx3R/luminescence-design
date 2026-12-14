@@ -17,6 +17,7 @@
   - Строка работающего агента (`.row` / `button.row`): `Tile` (`size="xs"`, `18px`) + `.composer-who` (`.composer-nm` + `.composer-task`) + `StatusIndicator` (`status="working"`).
   - Свёрнутая/раскрытая сводка (`.composer-rsum`): кнопка `.composer-sum` (`Icon` `chevron-right` `12px` + стек плиток `.composer-faces` или точка ожидания + подпись) + справа `StatusIndicator` либо пара `Button` (`variant="quiet"/"fill"`, `size="sm"`).
   - Список изменённых файлов (`.composer-files`): строки `.row` → кнопка `.composer-frow` (`Icon` `file-text` `16px` + `.composer-frow-path` + `.composer-diff` с `+N`/`−N`) + `.composer-row-actions` (`IconButton` `size="sm"` `check`, `close`).
+- **Полоса прикреплённых файлов (`attachments`, опц.):** `.composer-att-wrap` → `.composer-attachments` (горизонтальный однострочный скролл с кнопками-стрелками `.composer-att-nav.is-prev/is-next` при переполнении) с компактными карточками `.composer-att` (`height: var(--control-md)` `36px`, `padding: 0 var(--space-2) 0 var(--space-2.5)`, `max-width: var(--popover-w)` `240px`, фон `--surface`, рамка `1px solid var(--line)`, `--radius-md`) над `.composer-field`. Внутри в 1 ряд: `Tile[size="sm", ext]` (`20×20px`) + `.composer-att-name` (`--text-sm` `14px`, обрезка `ellipsis`) + кнопка удаления `.composer-att-x` (`24×24px`, `close` `14px`).
 - **Поле ввода:** `.composer-field` → `<textarea>` (либо `.composer-mirror-wrap` с `.composer-mirror` + `.composer-mirror-ta` для подсветки токенов `.composer-tok.is-source` / `.is-agent`, либо `.composer-draft`).
 - **Нижний тулбар (`.composer-bar`):**
   - `leftActions`: `IconButton` (`paperclip`); на главной (`home`) — чип выбора папки (`Без папки ▾`); при явном выборе `#Вся библиотека` — снимаемый чип-статус `Chip[variant="scope"]` («Вся библиотека ×»). Кнопка `SourcePicker` в композере не отображается.
@@ -35,7 +36,7 @@
 - **Запись (`.composer-rec`):** `padding: var(--space-3) var(--space-2)` (`12px 8px`), `gap: var(--space-2)` (`8px`); `.composer-wave`: `height: var(--space-5)` (`20px`); `.composer-time`: `var(--text-xs)` (`12px`), `var(--subtle)`, `tabular-nums`.
 
 ### 4. Варианты и состояния
-- `default` (чат), `home` (с чипом папки), `compact` (`380px`), `recording` (голосовой ввод).
+- `default` (чат), `home` (с чипом папки), `with-attachments` / `with-attachments-overflow` (с прикреплёнными файлами и горизонтальной прокруткой), `compact` (`380px`), `recording` (голосовой ввод).
 - Полосы: `working-and-edits`, `two-working`, `many-agents` (свёрнуто/раскрыто), `edits-open`.
 - Инлайн-токены: `source-selected` (`#`), `agent-mention` (`@`).
 - Состояния: `sendDisabled`, hover на `.composer-chip` / `button.row`, раскрытие шеврона (`.composer-chev-open` — `rotate(90deg)`).

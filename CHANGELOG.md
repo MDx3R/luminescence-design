@@ -2,6 +2,14 @@
 
 Changelog for the Luminescence design system and screen artboards.
 
+## 2026-12-14
+
+- **`Composer` File Attachments (`bundle.css`, `bundle.js`, `Composer/preview.html`, `Composer/README.md`, `Home.dc.html`):**
+  - Added canonical `attachments` prop to `Luminescence.Composer` rendering a single-row horizontal strip (`.composer-att-wrap` / `.composer-attachments`) above `.composer-field` with compact DeepSeek-inspired cards (`.composer-att`: `height: var(--control-md)` `36px`, `background: var(--surface)`, `1px solid var(--line)`, `--radius-md`, `Tile[size="sm", ext]` `20×20` + `--text-sm` filename + inline `×` remove button).
+  - Added horizontal overflow carousel controls (`.composer-att-nav.is-prev` / `.is-next` with soft fade and exact edge snapping) so overflowing files scroll cleanly without clipping card borders.
+  - Added `with-attachments` and `with-attachments-overflow` reference shots to `Composer/preview.html` and documented the new slot in `Composer/README.md`.
+  - Updated `Home.dc.html` to attach files via `Composer` `attachments` (instead of bottom-bar scope chips) and expand `Composer` upward (`.home-col.has-att`) without shifting the input or sections below.
+
 ## 2026-12-13.5
 
 - **Tokens (`design-system/project/tokens.json`):**

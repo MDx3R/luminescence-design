@@ -3568,6 +3568,7 @@
     const dom = pickDom(p, {
       compact: 1,
       bands: 1,
+      attachments: 1,
       recording: 1,
       value: 1,
       defaultValue: 1,
@@ -3661,10 +3662,136 @@
       });
     }
 
+    function attMeta(att) {
+      const rawName = String((att && att.name) || "");
+      const m = rawName.match(/\.([a-z0-9]{1,5})$/i);
+      const rawExt = (att && att.ext) || (m ? m[1].toUpperCase() : "FILE");
+      const low = rawExt.toLowerCase();
+      const tone =
+        (att && att.tone) ||
+        (low === "pdf"
+          ? "pdf"
+          : low === "doc" || low === "docx"
+            ? "doc"
+            : low === "csv" || low === "xls" || low === "xlsx"
+              ? "csv"
+              : "folder");
+      const extLabel = rawExt.length > 3 ? rawExt.slice(0, 3) : rawExt;
+      return { extLabel, tone };
+    }
+
+    const attRef = React.useRef(null);
+    const attScrollState = React.useState({ prev: false, next: false });
+    const attNav = attScrollState[0];
+    const setAttNav = attScrollState[1];
+    const hasAtts = !p.recording && Array.isArray(p.attachments) && p.attachments.length > 0;
+
+    function syncAttNav() {
+      const el = attRef.current;
+      if (!el) return;
+      const prev = Math.round(el.scrollLeft) > 0;
+      const next = Math.ceil(el.scrollLeft + el.clientWidth) < el.scrollWidth;
+      setAttNav(function (cur) {
+        return cur.prev === prev && cur.next === next ? cur : { prev: prev, next: next };
+      });
+    }
+
+    React.useEffect(
+      function () {
+        if (!hasAtts) return;
+        syncAttNav();
+      },
+      [hasAtts, hasAtts ? p.attachments.length : 0],
+    );
+
+    const attList = hasAtts
+      ? h(
+          "div",
+          { className: "composer-att-wrap" },
+          attNav.prev
+            ? h(
+                "button",
+                {
+                  type: "button",
+                  className: "composer-att-nav is-prev",
+                  "aria-label": "Прокрутить файлы влево",
+                  onClick: function () {
+                    const el = attRef.current;
+                    if (!el) return;
+                    if (el.scrollLeft <= 220) {
+                      el.scrollTo({ left: 0, behavior: "smooth" });
+                    } else {
+                      el.scrollBy({ left: -200, behavior: "smooth" });
+                    }
+                  },
+                },
+                renderIconSvg("chevron-left", 14),
+              )
+            : null,
+          h(
+            "div",
+            {
+              ref: attRef,
+              className: "composer-attachments",
+              role: "list",
+              "aria-label": "Прикреплённые файлы",
+              onScroll: syncAttNav,
+            },
+            p.attachments.map(function (att, i) {
+              const meta = attMeta(att);
+              return h(
+                "div",
+                { key: att.id || att.name || i, className: "composer-att", role: "listitem" },
+                h(
+                  Tile,
+                  { size: "sm", tone: meta.tone, ext: true, "aria-hidden": "true" },
+                  meta.extLabel,
+                ),
+                h("span", { className: "composer-att-name", title: att.name }, att.name),
+                att.onRemove
+                  ? h(
+                      "button",
+                      {
+                        type: "button",
+                        className: "composer-att-x tip tip-t",
+                        "data-tip": "Убрать файл",
+                        "aria-label": att.removeLabel || "Убрать файл " + (att.name || ""),
+                        onClick: att.onRemove,
+                      },
+                      renderIconSvg("close", 14),
+                    )
+                  : null,
+              );
+            }),
+          ),
+          attNav.next
+            ? h(
+                "button",
+                {
+                  type: "button",
+                  className: "composer-att-nav is-next",
+                  "aria-label": "Прокрутить файлы вправо",
+                  onClick: function () {
+                    const el = attRef.current;
+                    if (!el) return;
+                    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 220) {
+                      el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+                    } else {
+                      el.scrollBy({ left: 200, behavior: "smooth" });
+                    }
+                  },
+                },
+                renderIconSvg("chevron-right", 14),
+              )
+            : null,
+        )
+      : null;
+
     return h(
       "div",
       Object.assign({ className: cls }, dom),
       p.bands || null,
+      attList,
       p.recording
         ? fieldBody
         : h(p.draft ? "div" : "label", { className: "composer-field" }, fieldBody),

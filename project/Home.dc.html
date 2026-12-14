@@ -38,6 +38,9 @@
             flex-direction: column;
             gap: var(--space-5);
           }
+          .home-col.has-att {
+            padding-top: max(var(--space-4), calc(50vh - var(--space-14) * 3 - var(--space-12)));
+          }
           .home-stage {
             display: flex;
             flex-direction: column;
@@ -155,7 +158,7 @@
         <!-- ГЛАВНАЯ -->
         <main class="app-main is-bg" aria-label="Главная" style="width: 1393px; height: 905px">
           <div class="main-scroll">
-            <div class="home-col">
+            <div class="home-col {{homeColCls}}">
               <div class="home-stage">
                 <div class="home-head">
                   <sc-if value="{{newsOn}}" hint-placeholder-val="{{ true }}">
@@ -508,9 +511,18 @@
             this.setState({ draft: v, hashIdx: 0, hashDismissed: false });
           };
 
+          const DEMO_ATTACH_FILES = [
+            'Черновик_главы.pdf',
+            'Данные_эксперимента.csv',
+            'Методика_оценки.docx',
+            'ГОСТ_7_0_100.pdf',
+            'Заметки_к_теме.md'
+          ];
           const attachFile = () => {
-            const name = st.files.length ? 'Данные_эксперимента.csv' : 'Черновик_главы.pdf';
-            const next = st.files.includes(name) ? st.files : [...st.files, name];
+            const name =
+              DEMO_ATTACH_FILES.find((f) => !(st.files || []).includes(f)) ||
+              'Файл_' + ((st.files || []).length + 1) + '.pdf';
+            const next = [...(st.files || []), name];
             this.setState({ files: next, attachOpen: false });
             this.flash('Файл прикреплён: ' + name);
           };
@@ -730,6 +742,11 @@
 
           const composerProps = {
             rows: 2,
+            attachments: (st.files || []).map((fn) => ({
+              id: fn,
+              name: fn,
+              onRemove: () => this.setState({ files: st.files.filter((x) => x !== fn) })
+            })),
             value: st.draft,
             onChange: onDraftChange,
             onKeyDown: (e) => {
@@ -841,21 +858,7 @@
                     },
                     'Вся библиотека'
                   )
-                : null,
-              ...(st.files || []).map((fn) =>
-                h(
-                  L.Chip,
-                  {
-                    key: 'f-' + fn,
-                    variant: 'scope',
-                    onClose: () => this.setState({ files: st.files.filter((x) => x !== fn) }),
-                    closeLabel: 'Убрать файл ' + fn,
-                    closeTip: 'Убрать файл',
-                    closeTipPos: 't'
-                  },
-                  fn
-                )
-              )
+                : null
             ],
             rightActions: [
               h(
@@ -947,6 +950,7 @@
               }
             },
             railProps,
+            homeColCls: (st.files || []).length > 0 ? 'has-att' : '',
             newsIconProps: { name: 'quick-actions', size: 'md', ariaHidden: 'true' },
             newsCloseProps: {
               size: 'sm',

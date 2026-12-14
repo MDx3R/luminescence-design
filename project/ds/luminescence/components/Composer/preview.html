@@ -47,6 +47,16 @@
       </section>
 
       <section>
+        <p class="showcase-cap">С прикреплёнными файлами</p>
+        <div data-shot="with-attachments"></div>
+      </section>
+
+      <section>
+        <p class="showcase-cap">С прикреплёнными файлами · прокрутка</p>
+        <div data-shot="with-attachments-overflow"></div>
+      </section>
+
+      <section>
         <p class="showcase-cap">Компактный (боковая панель)</p>
         <div data-shot="compact"></div>
       </section>
@@ -203,6 +213,33 @@
               agentTone: "folder",
               agentName: "Универсальный",
             }),
+            onSend: noop,
+          },
+          "with-attachments": {
+            rows: 2,
+            placeholder: "Спросить о прикреплённых файлах…",
+            inputAriaLabel: "Сообщение агенту",
+            attachments: [
+              { id: "f1", name: "Черновик_главы.pdf", onRemove: noop },
+              { id: "f2", name: "Данные_эксперимента.csv", onRemove: noop },
+            ],
+            leftActions: [attachBtn()],
+            rightActions: standardRight(),
+            onSend: noop,
+          },
+          "with-attachments-overflow": {
+            rows: 2,
+            placeholder: "Спросить о прикреплённых файлах…",
+            inputAriaLabel: "Сообщение агенту",
+            attachments: [
+              { id: "f1", name: "Черновик_главы.pdf", onRemove: noop },
+              { id: "f2", name: "Данные_эксперимента.csv", onRemove: noop },
+              { id: "f3", name: "Методика_оценки.docx", onRemove: noop },
+              { id: "f4", name: "ГОСТ_7_0_100.pdf", onRemove: noop },
+              { id: "f5", name: "Заметки_к_теме.md", onRemove: noop },
+            ],
+            leftActions: [attachBtn()],
+            rightActions: standardRight(),
             onSend: noop,
           },
           compact: {
