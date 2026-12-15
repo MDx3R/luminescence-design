@@ -465,15 +465,20 @@
             flex-direction: column;
           }
           .cp-panel-who-pop {
+            position: absolute;
             right: var(--space-2);
             top: calc(var(--rail-w) - var(--space-0\.5));
             width: calc(var(--sidebar-w) + var(--space-5));
+            z-index: 30;
           }
           .cp-panel-chat-pop {
+            position: absolute;
             left: var(--space-2);
             right: var(--space-2);
             top: calc(var(--rail-w) - var(--space-0\.5));
+            width: auto;
             max-height: calc(var(--space-10) * 15);
+            z-index: 30;
           }
           .cp-panel-mention {
             width: auto;
@@ -494,6 +499,7 @@
             bottom: calc(100% + var(--space-1\.5));
           }
           .cp-island-pop-right {
+            left: auto;
             right: 0;
             bottom: calc(100% + var(--space-1\.5));
           }
@@ -2172,38 +2178,30 @@
           }
           if (sb.swOpen) {
             sidebarPopovers.push(
-              h('div', { key: 'sw', className: 'pop picker cp-side-pop', role: 'dialog', 'aria-label': 'Выбор папки' },
-                h('label', { className: 'picker-search' },
-                  h(L.Icon, { name: 'search', size: 16 }),
-                  h('input', { value: sb.swQ, onChange: sb.onSwQ, placeholder: 'Найти папку…', 'aria-label': 'Поиск папки', className: 'picker-search-input', autoFocus: true })
-                ),
-                h('div', { className: 'picker-body is-scroll' },
-                  sb.swGroups.map((g, gi) =>
-                    h('div', { key: gi, className: 'picker-group' },
-                      g.title ? h('div', { className: 'sidebar-section' }, g.title, g.count ? h('span', { className: 'num row-meta' }, ' · ' + g.count) : null) : null,
-                      g.items.map((f, fi) =>
-                        h(L.ListRow, {
-                          key: fi,
-                          active: f.current,
-                          leading: f.isLoose ? h(L.Icon, { name: 'folder', size: 16 }) : h(L.Tile, { size: 'sm', tone: toneOf(f.tint === 'var(--hover)' ? 'neutral' : f.tone) }, f.init),
-                          title: f.name,
-                          trailing: f.hasWait ? h(L.StatusIndicator, { status: 'dot-wait', tip: f.waitTip, label: f.waitTip })
-                            : f.hasErr ? h(L.Icon, { name: 'circle-alert', size: 12, style: { stroke: 'var(--danger)' } })
-                            : f.hasRun ? h(L.StatusIndicator, { status: 'working', decorative: true })
-                            : f.hasUnread ? h(L.StatusIndicator, { status: 'dot-unread', decorative: true })
-                            : f.canPin ? h(L.IconButton, { size: 'sm', icon: f.pinned ? 'pin-off' : 'pin', label: f.pinTip, tip: f.pinTip, tipPos: 'bl', onClick: (e) => { e.stopPropagation(); f.togglePin(); } })
-                            : null,
-                          onClick: f.pick
-                        })
-                      )
-                    )
-                  ),
-                  sb.swNone ? h('div', { className: 'picker-empty' }, 'Ничего не нашлось') : null
-                ),
-                h('div', { className: 'picker-foot' },
-                  h(L.ListRow, { leading: h(L.Icon, { name: 'plus', size: 16 }), title: 'Новая папка', onClick: sb.newFolder })
-                )
-              )
+              h(L.FolderPicker, {
+                key: 'sw',
+                className: 'cp-side-pop',
+                query: sb.swQ,
+                onQueryChange: (val) => sb.onSwQ({ target: { value: val } }),
+                groups: sb.swGroups.map((g) => ({
+                  title: g.title ? g.title + (g.count ? ' · ' + g.count : '') : undefined,
+                  items: (g.items || []).map((f, fi) => ({
+                    id: f.id || fi,
+                    name: f.name,
+                    active: !!f.current,
+                    loose: !!f.isLoose,
+                    initials: f.init,
+                    tone: toneOf(f.tint === 'var(--hover)' ? 'neutral' : f.tone),
+                    status: f.hasWait ? 'wait' : f.hasErr ? 'error' : f.hasRun ? 'running' : f.hasUnread ? 'unread' : undefined,
+                    waitTip: f.waitTip,
+                    canPin: !!f.canPin,
+                    pinned: !!f.pinned,
+                    onPin: (e) => { if (e && e.stopPropagation) e.stopPropagation(); f.togglePin(); },
+                    onSelect: f.pick
+                  }))
+                })),
+                footerAction: { label: 'Новая папка', onClick: sb.newFolder }
+              })
             );
           }
           if (sb.menuOn) {
@@ -2474,14 +2472,75 @@
           const docSourceProps = { mode: 'markdown', page: true, source: v.mdSource };
 
           const docIslandPopovers = [];
+          if (v.pickOpen) {
+            const spGroups = v.groups || [];
+            const isLib = !!v.modeLib;
+            const EXT_TONE_MAP = { pdf: 'pdf', docx: 'doc', doc: 'doc', xlsx: 'xls', xls: 'xls', csv: 'xls', md: 'neutral' };
+            const EXT_TAG_MAP = { pdf: 'PDF', docx: 'DOC', doc: 'DOC', xlsx: 'XLS', xls: 'XLS', csv: 'CSV', md: 'MD' };
+            const srcSections = spGroups
+              .filter((g) => (g.all || []).length > 0)
+              .map((g) => ({
+                title: g.title,
+                items: (g.all || []).map((it, ii) => {
+                  const rawExt = g.id === 'dc' ? ((it.label || '').match(/\.([a-z0-9]+)$/i) || [])[1] : null;
+                  const ext = rawExt ? rawExt.toLowerCase() : null;
+                  return {
+                    id: g.id + '-' + ii,
+                    name: g.id === 'tg' ? '#' + it.label : it.label,
+                    sub: it.sub || (it.count ? it.count + ' источников' : ''),
+                    checked: !isLib && !!it.on,
+                    implied: !isLib && !it.on && !!it.implied,
+                    tile: ext
+                      ? h(L.Tile, { size: 'md', ext: true, tone: EXT_TONE_MAP[ext] || 'neutral' }, EXT_TAG_MAP[ext] || ext.toUpperCase())
+                      : h(L.Tile, { size: 'md', tone: g.id === 'kb' ? 'cite' : g.id === 'tg' ? 'accent' : 'neutral', icon: g.id === 'kb' ? 'database' : g.id === 'tg' ? 'hash' : 'file-text' }),
+                    onToggle: () => {
+                      if (isLib) this.setState({ srcMode: 'custom' });
+                      if (it.pick) it.pick();
+                    }
+                  };
+                })
+              }));
+            docIslandPopovers.push(
+              h(L.SourcePicker, {
+                key: 'sp',
+                className: 'cp-island-pop',
+                ariaLabel: 'Источники папки',
+                backdrop: true,
+                onClose: () => this.setState({ pickOpen: false }),
+                query: v.pq || '',
+                onQueryChange: (val) => this.setState({ pq: val }),
+                lockedRows: [
+                  {
+                    tile: h(L.Tile, { size: 'md', tone: 'accent', icon: 'folder' }),
+                    title: 'Документы папки',
+                    sub: v.folderDocs,
+                    tip: 'Всегда доступны агентам этой папки'
+                  }
+                ],
+                modeTabs: h(L.SegmentedControl, {
+                  role: 'radiogroup',
+                  ariaLabel: 'Режим источников',
+                  value: isLib ? 'lib' : 'custom',
+                  options: [
+                    { value: 'lib', label: 'Вся библиотека', onClick: () => this.setState({ srcMode: 'lib' }) },
+                    { value: 'custom', label: 'Выбранные', onClick: () => this.setState({ srcMode: 'custom' }) }
+                  ]
+                }),
+                sections: isLib ? [] : srcSections,
+                footerNote: isLib ? 'Вся библиотека + документы папки' : v.pickLabel,
+                onDone: () => this.setState({ pickOpen: false })
+              })
+            );
+          }
           if (v.presetOpen) {
             docIslandPopovers.push(
               h(L.AgentPicker, {
                 key: 'ap',
                 wide: true,
-                scrollable: true,
-                className: 'cp-island-pop cp-island-pop-center',
+                className: 'cp-island-pop cp-island-pop-right',
                 ariaLabel: 'Оркестратор папки',
+                backdrop: true,
+                onClose: () => this.setState({ presetOpen: false }),
                 query: v.fl.q,
                 onQueryChange: (val, e) => v.fl.onQ(e || { target: { value: val } }),
                 searchPlaceholder: 'Найти агента',
@@ -2497,7 +2556,7 @@
                   }))
                 })),
                 emptyText: 'Ничего не нашлось',
-                footerActions: [{ icon: 'library', label: 'Библиотека агентов', meta: v.fl.libN, onClick: v.fl.lib }]
+                footerActions: [{ icon: 'layout-grid', label: 'Библиотека агентов', onClick: v.fl.lib }]
               })
             );
           }
@@ -2522,12 +2581,12 @@
           const docIslandProps = {
             className: 'cp-bottom-island',
             children: [
-              h(L.Island.Chip, { key: 'fs', tile: true, strong: true, tip: 'Настройки папки', tipPos: 't', 'aria-label': 'Настройки папки ML-курсовая', onClick: v.openFolderSettings },
+              h(L.Island.Chip, { key: 'fs', as: 'span', tile: true, strong: true },
                 h(L.Tile, { size: 'xs', tone: 'accent', 'aria-hidden': 'true' }, 'M'),
                 'ML-курсовая'
               ),
               h(L.Island.Divider, { key: 'd1' }),
-              h(L.Island.Chip, { key: 'pk', tip: 'Базы знаний и источники папки · открыть «Настройки папки»', tipPos: 't', 'aria-label': 'Базы знаний и источники папки', onClick: v.openFolderSettings },
+              h(L.Island.Chip, { key: 'pk', active: !!v.pickOpen, tip: 'Базы знаний и источники папки', tipPos: 't', 'aria-label': 'Базы знаний и источники папки', 'aria-haspopup': 'dialog', 'aria-expanded': String(!!v.pickOpen), onClick: v.togglePick },
                 h(L.Icon, { name: 'database', size: 16, style: { stroke: 'var(--cite)' } }),
                 h('span', { className: 'truncate cp-island-label' },
                   v.pickPlainOn ? v.pickLabel : null,
@@ -2536,7 +2595,7 @@
                   v.pickHasDocs ? h('span', null, v.pickDocs) : null
                 )
               ),
-              h(L.Island.Chip, { key: 'pr', tile: true, tip: 'Оркестратор папки · открыть «Настройки папки»', tipPos: 't', 'aria-label': 'Оркестратор папки: ' + v.fl.name, onClick: v.openFolderSettings },
+              h(L.Island.Chip, { key: 'pr', tile: true, active: !!v.presetOpen, tip: 'Оркестратор папки', tipPos: 't', 'aria-label': 'Оркестратор папки: ' + v.fl.name, 'aria-haspopup': 'menu', 'aria-expanded': String(!!v.presetOpen), onClick: v.togglePreset },
                 renderTile(v.fl.cur, 'xs'),
                 h('span', { className: 'truncate cp-island-label' }, v.fl.name)
               ),
@@ -2712,9 +2771,10 @@
 
           const chatLeadPickerProps = {
             wide: true,
-            scrollable: true,
             className: 'cp-composer-pop',
             ariaLabel: 'Оркестратор чата',
+            backdrop: true,
+            onClose: () => this.setState({ lpOpen: false }),
             query: v.lp.q,
             onQueryChange: (val, e) => v.lp.onQ(e || { target: { value: val } }),
             searchPlaceholder: 'Найти агента',
@@ -2730,7 +2790,7 @@
               }))
             })),
             emptyText: 'Ничего не нашлось',
-            footerActions: [{ icon: 'library', label: 'Библиотека агентов', meta: v.lp.libN, onClick: v.lp.lib }]
+            footerActions: [{ icon: 'layout-grid', label: 'Библиотека агентов', onClick: v.lp.lib }]
           };
 
           const makeComposerProps = (compact) => ({

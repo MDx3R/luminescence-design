@@ -2250,11 +2250,16 @@ select.field-control {
 }
 .folder-settings-row.row-danger,
 .folder-settings-row.row-danger .row-title,
-.folder-settings-row.row-danger .folder-settings-lead {
+.folder-settings-row.row-danger .folder-settings-lead,
+.folder-settings-row.is-danger,
+.folder-settings-row.is-danger .row-title,
+.folder-settings-row.is-danger .folder-settings-lead {
   color: var(--danger);
 }
 .folder-settings-row.row-danger:hover,
-.folder-settings-row.row-danger.is-hover {
+.folder-settings-row.row-danger.is-hover,
+.folder-settings-row.is-danger:hover,
+.folder-settings-row.is-danger.is-hover {
   background: var(--danger-tint);
 }
 
@@ -2890,6 +2895,7 @@ select.field-control {
 
 /* === Panel === */
 .panel {
+  position: relative;
   box-sizing: border-box;
   width: var(--panel-w);
   background: var(--surface);
@@ -3030,7 +3036,9 @@ select.field-control {
   background: var(--hover);
 }
 .panel-chat-switch-text {
+  flex: 1;
   min-width: 0;
+  text-align: left;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -3110,6 +3118,13 @@ select.field-control {
 }
 .island-chip.is-strong {
   font-weight: var(--weight-medium);
+}
+.island-chip.is-static {
+  cursor: default;
+  user-select: none;
+}
+.island-chip.is-static:hover {
+  background: transparent;
 }
 .island-chip.is-ink {
   background: var(--ink);
@@ -4658,7 +4673,8 @@ button.doc-lv {
   margin: 0 0 var(--space-4);
   padding-left: var(--space-5);
 }
-.doc-tbl-cap {
+.doc-tbl-cap,
+.doc p.doc-tbl-cap {
   margin: 0 0 var(--space-1);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
@@ -6531,7 +6547,7 @@ button.agent-card {
   box-sizing: border-box;
   width: 100%;
   min-width: var(--tbl-min-w, auto);
-  padding: var(--space-5) 0 var(--space-3);
+  padding: var(--space-2) 0 var(--space-3);
 }
 .tbl-line {
   display: grid;

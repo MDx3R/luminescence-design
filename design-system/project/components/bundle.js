@@ -3287,6 +3287,7 @@
 
   function IslandChip(props) {
     const p = props || {};
+    const isStatic = p.as === "span" || bool(p.static);
     const tip = p.tip || p.dataTip;
     const cls = cx(
       "island-chip",
@@ -3294,15 +3295,26 @@
       bool(p.strong) && "is-strong",
       bool(p.ink) && "is-ink",
       bool(p.active) && "is-on",
+      isStatic && "is-static",
       p.className || p["class"],
       tip && "tip",
       tip && "tip-" + (p.tipPos || "t"),
     );
-    const dom = pickDom(p, { tile: 1, strong: 1, ink: 1, active: 1, disabled: 1 });
-    if (!dom.type) dom.type = "button";
-    if (bool(p.disabled)) dom.disabled = true;
+    const dom = pickDom(p, {
+      as: 1,
+      static: 1,
+      tile: 1,
+      strong: 1,
+      ink: 1,
+      active: 1,
+      disabled: 1,
+    });
+    if (!isStatic) {
+      if (!dom.type) dom.type = "button";
+      if (bool(p.disabled)) dom.disabled = true;
+    }
     if (tip) dom["data-tip"] = tip;
-    return h("button", Object.assign({ className: cls }, dom), p.children);
+    return h(isStatic ? "span" : "button", Object.assign({ className: cls }, dom), p.children);
   }
 
   function IslandDivider() {

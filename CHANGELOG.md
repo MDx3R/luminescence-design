@@ -2,6 +2,15 @@
 
 Changelog for the Luminescence design system and screen artboards.
 
+## 2026-12-15
+
+- **Panel, Island.Chip, FolderSettings & `ChatPanel` Canvas Comment Fixes (`bundle.css`, `bundle.js`, `ChatPanel.dc.html`):**
+  - Expanded `.panel-chat-switch-text` (`flex: 1; text-align: left;`) so the chat switcher chevron fills available header space matching `.sidebar-folder-btn`, and added `position: relative;` on `.panel` so panel popovers position within the panel.
+  - Added `.folder-settings-row.is-danger` alongside `.row-danger` so the `trash-2` icon in «Удалить папку» renders in `var(--danger)`.
+  - Added `as="span"` / `static` (`.island-chip.is-static`) support to `Luminescence.Island.Chip` for non-interactive, non-selectable folder badges.
+  - Fixed oversized gap between `.doc-tbl-cap` and `.tbl` (`.doc p.doc-tbl-cap` specificity + tightened `.tbl-grid` top padding to `var(--space-2)`).
+  - Updated `project/ChatPanel.dc.html`: migrated folder switcher to canonical `Luminescence.FolderPicker`, fixed `.cp-panel-chat-pop` / `.cp-panel-who-pop` / `.cp-island-pop-right` positioning, made the `ML-курсовая` island badge static, wired island source & agent chips to open `Luminescence.SourcePicker` and `Luminescence.AgentPicker` above the island, and aligned `AgentPicker` props (`layout-grid` icon, `backdrop`, `onClose`) with `Home.dc.html`.
+
 ## 2026-12-14
 
 - **`Composer` File Attachments (`bundle.css`, `bundle.js`, `Composer/preview.html`, `Composer/README.md`, `Home.dc.html`):**
